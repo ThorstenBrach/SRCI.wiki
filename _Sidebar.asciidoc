@@ -46,7 +46,7 @@
 - link:./MC_MoveDirectRelative[MC_MoveDirectRelative]
 - link:./MC_MoveLinearAbsoluteJ[MC_MoveLinearAbsoluteJ]
 - link:./MC_MoveLinearCam[MC_MoveLinearCam]
-- link:./MC_MoveLinearOffset[-MC_MoveLinearOffset]
+- link:./MC_MoveLinearOffset[MC_MoveLinearOffset]
 - link:./MC_MoveLinearRelative[MC_MoveLinearRelative]
 - link:./MC_MovePickPlaceDirect[MC_MovePickPlaceDirect]
 - link:./MC_MovePickPlaceLinear[MC_MovePickPlaceLinear]
