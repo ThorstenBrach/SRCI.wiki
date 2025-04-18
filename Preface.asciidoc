@@ -68,16 +68,16 @@ Thanks for visiting - I really appreciate your interest in my SRCI project!
 |===
 | Parameter     | Data Type           | Default Value | Description                                                       | Required
 
-| CommandData      | CommandDataFB       | -             | For internal usage only                                           | -
-| ResponseData     | ResponseDataFB      | -             | For internal usage only                                           | -
+| CommandData      | RobotLibraryCommandDataFB       | -             | For internal usage only                                           | -
+| ResponseData     | RobotLibraryResponseDataFB      | -             | For internal usage only                                           | -
 | Error            | BOOL                | FALSE         | Error occurred during execution. See ErrorID for details          | M
 | ErrorID          | WORD                | 0             | Error ID as raw value for error diagnosis                         | M
-| ErrorIDEnum      | ErrorIdEnum         | NONE          | Error ID as enumeration for error diagnosis                       | M
+| ErrorIDEnum      | RobotLibraryErrorIdEnum         | NONE          | Error ID as enumeration for error diagnosis                       | M
 | ErrorAddTxt      | STRING              | -             | Additional error text information                                 | M
 | WarningID        | WORD                | 0             | Warning ID as raw value for identifying warnings                  | M
-| WarningIDEnum    | WarningIdEnum       | 0             | Warning ID as enumeration for identifying warning                 | M
+| WarningIDEnum    | RobotLibraryWarningIdEnum       | 0             | Warning ID as enumeration for identifying warning                 | M
 | InfoID           | WORD                | 0             | Info ID for as raw value for identifying additional information   | M
-| InfoIDEnum       | InfoIdEnum          | 0             | Info ID for as enumeration for identifying additional information | M
+| InfoIDEnum       | RobotLibraryInfoIdEnum          | 0             | Info ID for as enumeration for identifying additional information | M
 | Done             | BOOL                | FALSE         | Command executed successfully                                     | M
 | Busy             | BOOL                | FALSE         | Function block is being processed                                 | M
 | CommmandBuffered | BOOL                | FALSE         | Command was transferred to the robot-controller and confirmed     | M
