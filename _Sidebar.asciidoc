@@ -17,7 +17,7 @@
 .Additional commands
 [%collapsible]
 ====
-- link:FunctionBlocks/Additional/MC_AbortMeasuringInputFB/Content.adoc[MC_AbortMeasuringInputFB]
+- link:FunctionBlocks/Additional/MC_AbortMeasuringInputFB/Content[MC_AbortMeasuringInputFB]
 - link:FunctionBlocks/Additional/MC_ActivateNextCommandFB/Content.adoc[MC_ActivateNextCommandFB]
 - link:FunctionBlocks/Additional/MC_AvoidSingularityFB/Content.adoc[MC_AvoidSingularityFB]
 - link:FunctionBlocks/Additional/MC_BrakeTestFB/Content.adoc[MC_BrakeTestFB]
