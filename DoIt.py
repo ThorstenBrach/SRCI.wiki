@@ -4,11 +4,11 @@ import re
 # === KONFIGURATION ===
 WORKING_DIR = "."
 KEEP_FILES = {"Home.asciidoc", "_sidebar.asciidoc"}
-SIDEBAR_FILE = "SidebarTemplate.adoc"
+SIDEBAR_FILE = "SidebarTemplate.asciidoc"
 
-# === SCHRITT 1: Alte .adoc-Dateien im Root löschen
+# === SCHRITT 1: Alte .asciidoc-Dateien im Root löschen (außer Ausnahmen)
 for file in os.listdir(WORKING_DIR):
-    if file.endswith(".adoc") and file not in KEEP_FILES:
+    if file.endswith(".asciidoc") and file not in KEEP_FILES:
         file_path = os.path.join(WORKING_DIR, file)
         os.remove(file_path)
         print(f"🗑️ Gelöscht: {file}")
@@ -27,14 +27,15 @@ for root, dirs, files in os.walk(WORKING_DIR):
 sidebar_entries = []
 
 for rel_path, full_path in adoc_files:
+    # Flacher Zieldateiname (neu mit .asciidoc)
     flat_name = rel_path.replace("/", "-").replace("\\", "-")
     if flat_name.endswith("-Content.adoc"):
-        flat_name = flat_name.replace("-Content.adoc", ".adoc")
+        flat_name = flat_name.replace("-Content.adoc", ".asciidoc")
     else:
-        flat_name = flat_name.replace(".adoc", ".adoc")
+        flat_name = flat_name.replace(".adoc", ".asciidoc")
     target_file = os.path.join(WORKING_DIR, flat_name)
 
-    # Anzeige-Name aus dem vorletzten Pfadteil extrahieren
+    # Anzeigename = Ordnername der Function-Block-Datei
     parts = rel_path.replace("\\", "/").split("/")
     display_name = parts[-2] if len(parts) >= 2 else os.path.splitext(parts[-1])[0]
 
@@ -43,14 +44,14 @@ for rel_path, full_path in adoc_files:
     with open(full_path, "r", encoding="utf-8") as f:
         content = f.read()
 
-    # Link-Ziele anpassen
+    # Links auf andere .adoc-Dateien → .asciidoc + flacher Name
     content = re.sub(
         r'link:([.\w/-]+)\.adoc',
-        lambda m: f"link:{m.group(1).replace('/', '-').replace('\\', '-')}.adoc",
+        lambda m: f"link:{m.group(1).replace('/', '-').replace('\\', '-')}.asciidoc",
         content,
     )
 
-    # Bilder & Includes anpassen
+    # image:: / include:: anpassen → Originalpfad relativ von flacher Datei aus
     def adjust_media_path(match):
         directive = match.group(1)
         media_path = match.group(2)
@@ -61,7 +62,7 @@ for rel_path, full_path in adoc_files:
 
     content = re.sub(r'(image|include)::([.\w/-]+)', adjust_media_path, content)
 
-    # Flache Datei schreiben
+    # Datei schreiben
     with open(target_file, "w", encoding="utf-8") as f:
         f.write(content)
 
@@ -75,5 +76,5 @@ with open(sidebar_path, "w", encoding="utf-8") as f:
     for entry in sorted(sidebar_entries):
         f.write(entry + "\n")
 
-print(f"\n🧭 SidebarTemplate.adoc wurde erzeugt: {sidebar_path}")
-print(f"📁 Alle Dateien liegen unter: {WORKING_DIR}/")
+print(f"\n🧭 SidebarTemplate.asciidoc wurde erzeugt: {sidebar_path}")
+print(f"📁 Alle Dateien wurden flach mit .asciidoc-Endung in '{WORKING_DIR}/' abgelegt.")
