@@ -1,6 +1,6 @@
 # MC_CollisionDetectionFB
 
-image::FunctionBlocks/Additional/MC_CollisionDetectionFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/Additional/MC_CollisionDetectionFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Optional functions
 
