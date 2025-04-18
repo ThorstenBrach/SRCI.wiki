@@ -106,3 +106,15 @@ Work in progress – more content coming soon.
 
 == :bulb: Additional Information: [[AdditionalInformation]]
 Work in progress – more content coming soon.
+
+
+== Test
+
+.1 Ebene
+[%collapsible]
+====
+.2. Ebene
+[%collapsible]
+
+====
+
