@@ -1,6 +1,6 @@
 # MC_BrakeTestFB
 
-image::FunctionBlocks/Additional/MC_BrakeTestFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/Additional/MC_BrakeTestFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Optional functions
 
