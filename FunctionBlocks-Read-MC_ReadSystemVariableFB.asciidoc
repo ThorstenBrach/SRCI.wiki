@@ -1,6 +1,6 @@
 # MC_ReadSystemVariableFB
 
-image::FunctionBlocks/Read/MC_ReadSystemVariableFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/Read/MC_ReadSystemVariableFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Extended functions
 

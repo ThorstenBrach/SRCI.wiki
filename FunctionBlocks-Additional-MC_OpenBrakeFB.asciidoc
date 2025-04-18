@@ -1,6 +1,6 @@
 # MC_OpenBrakeFB
 
-image::FunctionBlocks/Additional/MC_OpenBrakeFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/Additional/MC_OpenBrakeFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Optional functions
 

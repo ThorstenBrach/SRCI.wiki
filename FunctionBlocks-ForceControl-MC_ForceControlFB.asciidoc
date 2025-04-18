@@ -1,6 +1,6 @@
 # MC_ForceControlFB
 
-image::FunctionBlocks/ForceControl/MC_ForceControlFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/ForceControl/MC_ForceControlFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Optional functions
 

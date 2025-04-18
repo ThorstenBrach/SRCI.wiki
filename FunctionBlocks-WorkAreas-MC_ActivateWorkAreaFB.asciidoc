@@ -1,6 +1,6 @@
 # MC_ActivateWorkAreaFB
 
-image::FunctionBlocks/WorkAreas/MC_ActivateWorkAreaFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/WorkAreas/MC_ActivateWorkAreaFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Optional functions
 

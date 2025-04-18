@@ -1,6 +1,6 @@
 # MC_ChangeSpeedOverrideFB
 
-image::FunctionBlocks/BasicMove/MC_ChangeSpeedOverrideFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/BasicMove/MC_ChangeSpeedOverrideFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Core functions
 

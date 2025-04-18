@@ -1,6 +1,6 @@
 # MC_ReadServerLogFB
 
-image::FunctionBlocks/General/MC_ReadServerLogFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/General/MC_ReadServerLogFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Optional functions
 

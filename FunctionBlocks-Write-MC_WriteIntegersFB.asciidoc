@@ -1,6 +1,6 @@
 # MC_WriteIntegersFB
 
-image::FunctionBlocks/Write/MC_WriteIntegersFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/Write/MC_WriteIntegersFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Extended functions
 

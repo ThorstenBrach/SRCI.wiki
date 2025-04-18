@@ -1,6 +1,6 @@
 # MC_StopSubprogramFB
 
-image::FunctionBlocks/Additional/MC_StopSubprogramFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/Additional/MC_StopSubprogramFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Extended functions
 

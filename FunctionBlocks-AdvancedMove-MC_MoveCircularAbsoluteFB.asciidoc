@@ -1,6 +1,6 @@
 # MC_MoveCircularAbsoluteFB
 
-image::FunctionBlocks/AdvancedMove/MC_MoveCircularAbsoluteFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/AdvancedMove/MC_MoveCircularAbsoluteFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Optional functions
 

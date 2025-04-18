@@ -1,6 +1,6 @@
 # MC_MovePickPlaceLinearFB
 
-image::FunctionBlocks/AdvancedMove/MC_MovePickPlaceLinearFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/AdvancedMove/MC_MovePickPlaceLinearFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Optional functions
 

@@ -1,6 +1,6 @@
 # MC_ReadDigitalInputsFB
 
-image::FunctionBlocks/Read/MC_ReadDigitalInputsFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/Read/MC_ReadDigitalInputsFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Extended functions
 

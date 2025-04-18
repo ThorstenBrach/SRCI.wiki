@@ -1,6 +1,6 @@
 # MC_CalculateInverseKinematicFB
 
-image::FunctionBlocks/Calculation/MC_CalculateInverseKinematicFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/Calculation/MC_CalculateInverseKinematicFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Extended functions
 

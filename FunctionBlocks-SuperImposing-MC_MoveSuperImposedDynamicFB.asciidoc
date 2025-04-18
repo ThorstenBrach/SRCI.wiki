@@ -1,6 +1,6 @@
 # MC_MoveSuperImposedDynamicFB
 
-image::FunctionBlocks/SuperImposing/MC_MoveSuperImposedDynamicFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/SuperImposing/MC_MoveSuperImposedDynamicFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Optional functions
 

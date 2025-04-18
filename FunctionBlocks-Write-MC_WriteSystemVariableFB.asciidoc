@@ -1,6 +1,6 @@
 # MC_WriteSystemVariableFB
 
-image::FunctionBlocks/Write/MC_WriteSystemVariableFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/Write/MC_WriteSystemVariableFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Extended functions
 

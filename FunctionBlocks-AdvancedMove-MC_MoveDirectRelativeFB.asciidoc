@@ -1,6 +1,6 @@
 # MC_MoveDirectRelativeFB
 
-image::FunctionBlocks/AdvancedMove/MC_MoveDirectRelativeFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/AdvancedMove/MC_MoveDirectRelativeFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Extended functions
 

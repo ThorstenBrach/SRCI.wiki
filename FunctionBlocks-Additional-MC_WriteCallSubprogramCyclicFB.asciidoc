@@ -1,6 +1,6 @@
 # MC_WriteCallSubprogramCyclicFB
 
-image::FunctionBlocks/Additional/MC_WriteCallSubprogramCyclicFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/Additional/MC_WriteCallSubprogramCyclicFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Extended functions
 

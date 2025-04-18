@@ -1,6 +1,6 @@
 # MC_MeasuringInputFB
 
-image::FunctionBlocks/Additional/MC_MeasuringInputFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/Additional/MC_MeasuringInputFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Optional functions
 

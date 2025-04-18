@@ -1,6 +1,6 @@
 # MC_MoveLinearOffsetFB
 
-image::FunctionBlocks/AdvancedMove/MC_MoveLinearOffsetFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/AdvancedMove/MC_MoveLinearOffsetFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Extended functions
 

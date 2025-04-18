@@ -1,6 +1,6 @@
 # MC_SetSequenceFB
 
-image::FunctionBlocks/General/MC_SetSequenceFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/General/MC_SetSequenceFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Core functions
 

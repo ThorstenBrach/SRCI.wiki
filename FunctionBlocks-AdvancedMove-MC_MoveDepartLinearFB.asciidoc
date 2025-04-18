@@ -1,6 +1,6 @@
 # MC_MoveDepartLinearFB
 
-image::FunctionBlocks/AdvancedMove/MC_MoveDepartLinearFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/AdvancedMove/MC_MoveDepartLinearFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Optional functions
 

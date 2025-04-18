@@ -1,6 +1,6 @@
 # MC_CalculateFrameFB
 
-image::FunctionBlocks/Calculation/MC_CalculateFrameFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/Calculation/MC_CalculateFrameFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Extended functions
 

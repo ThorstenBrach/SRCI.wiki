@@ -1,6 +1,6 @@
 # MC_GroupStopFB
 
-image::FunctionBlocks/BasicMove/MC_GroupStopFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/BasicMove/MC_GroupStopFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Core functions
 

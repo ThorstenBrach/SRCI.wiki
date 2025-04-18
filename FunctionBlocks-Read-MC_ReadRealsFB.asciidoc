@@ -1,6 +1,6 @@
 # MC_ReadRealsFB
 
-image::FunctionBlocks/Read/MC_ReadRealsFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/Read/MC_ReadRealsFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Extended functions
 

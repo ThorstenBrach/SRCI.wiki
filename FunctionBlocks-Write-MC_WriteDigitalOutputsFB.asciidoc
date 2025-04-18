@@ -1,6 +1,6 @@
 # MC_WriteDigitalOutputsFB
 
-image::FunctionBlocks/Write/MC_WriteDigitalOutputsFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/Write/MC_WriteDigitalOutputsFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Extended functions
 

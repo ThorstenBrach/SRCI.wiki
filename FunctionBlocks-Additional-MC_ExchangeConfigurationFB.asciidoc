@@ -1,6 +1,6 @@
 # MC_ExchangeConfigurationFB
 
-image::FunctionBlocks/Additional/MC_ExchangeConfigurationFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/Additional/MC_ExchangeConfigurationFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Core functions
 

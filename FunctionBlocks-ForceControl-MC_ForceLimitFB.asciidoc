@@ -1,6 +1,6 @@
 # MC_ForceLimitFB
 
-image::FunctionBlocks/ForceControl/MC_ForceLimitFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/ForceControl/MC_ForceLimitFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Optional functions
 

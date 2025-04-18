@@ -1,6 +1,6 @@
 # MC_SetTriggerRegisterFB
 
-image::FunctionBlocks/Trigger/MC_SetTriggerRegisterFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/Trigger/MC_SetTriggerRegisterFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Extended functions
 

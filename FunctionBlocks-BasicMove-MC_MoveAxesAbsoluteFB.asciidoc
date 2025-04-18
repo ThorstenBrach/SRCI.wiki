@@ -1,6 +1,6 @@
 # MC_MoveAxesAbsoluteFB
 
-image::FunctionBlocks/BasicMove/MC_MoveAxesAbsoluteFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/BasicMove/MC_MoveAxesAbsoluteFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Core functions
 

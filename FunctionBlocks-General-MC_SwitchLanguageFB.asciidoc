@@ -1,6 +1,6 @@
 # MC_SwitchLanguageFB
 
-image::FunctionBlocks/General/MC_SwitchLanguageFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/General/MC_SwitchLanguageFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Optional functions
 

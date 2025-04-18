@@ -1,6 +1,6 @@
 # MC_LoadMeasurementAutomaticFB
 
-image::FunctionBlocks/Calculation/MC_LoadMeasurementAutomaticFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/Calculation/MC_LoadMeasurementAutomaticFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Optional functions
 

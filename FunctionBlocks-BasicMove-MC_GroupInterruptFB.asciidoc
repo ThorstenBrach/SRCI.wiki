@@ -1,6 +1,6 @@
 # MC_GroupInterruptFB
 
-image::FunctionBlocks/BasicMove/MC_GroupInterruptFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/BasicMove/MC_GroupInterruptFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Core functions
 

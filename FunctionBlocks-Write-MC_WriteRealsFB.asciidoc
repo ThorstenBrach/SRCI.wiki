@@ -1,6 +1,6 @@
 # MC_WriteRealsFB
 
-image::FunctionBlocks/Write/MC_WriteRealsFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/Write/MC_WriteRealsFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Extended functions
 

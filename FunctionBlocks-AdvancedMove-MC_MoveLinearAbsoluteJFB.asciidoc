@@ -1,6 +1,6 @@
 # MC_MoveLinearAbsoluteJFB
 
-image::FunctionBlocks/AdvancedMove/MC_MoveLinearAbsoluteJFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/AdvancedMove/MC_MoveLinearAbsoluteJFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Extended functions
 

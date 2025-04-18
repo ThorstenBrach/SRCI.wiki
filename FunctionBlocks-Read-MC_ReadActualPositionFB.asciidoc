@@ -1,6 +1,6 @@
 # MC_ReadActualPositionFB
 
-image::FunctionBlocks/Read/MC_ReadActualPositionFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/Read/MC_ReadActualPositionFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Core functions
 

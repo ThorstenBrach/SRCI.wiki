@@ -1,6 +1,6 @@
 # MC_UnitMeasurementFB
 
-image::FunctionBlocks/Additional/MC_UnitMeasurementFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/Additional/MC_UnitMeasurementFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Optional functions
 

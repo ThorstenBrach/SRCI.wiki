@@ -1,6 +1,6 @@
 # MC_ReadRobotDataFB
 
-image::FunctionBlocks/Read/MC_ReadRobotDataFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/Read/MC_ReadRobotDataFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Core functions
 

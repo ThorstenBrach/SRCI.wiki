@@ -1,6 +1,6 @@
 # MC_EnableRobotFB
 
-image::FunctionBlocks/General/MC_EnableRobotFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/General/MC_EnableRobotFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Core functions
 

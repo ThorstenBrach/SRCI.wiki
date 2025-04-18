@@ -1,6 +1,6 @@
 # MC_MonitorWorkAreaFB
 
-image::FunctionBlocks/WorkAreas/MC_MonitorWorkAreaFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/WorkAreas/MC_MonitorWorkAreaFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Optional functions
 

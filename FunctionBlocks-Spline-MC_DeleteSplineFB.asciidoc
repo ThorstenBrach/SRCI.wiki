@@ -1,6 +1,6 @@
 # MC_DeleteSplineFB
 
-image::FunctionBlocks/Spline/MC_DeleteSplineFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/Spline/MC_DeleteSplineFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Optional functions
 

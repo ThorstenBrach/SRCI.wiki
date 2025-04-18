@@ -1,6 +1,6 @@
 # MC_WriteFrameDataFB
 
-image::FunctionBlocks/Write/MC_WriteFrameDataFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/Write/MC_WriteFrameDataFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Core functions
 

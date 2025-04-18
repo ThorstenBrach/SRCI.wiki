@@ -1,6 +1,6 @@
 # MC_ReactAtTriggerFB
 
-image::FunctionBlocks/Trigger/MC_ReactAtTriggerFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/Trigger/MC_ReactAtTriggerFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Extended functions
 

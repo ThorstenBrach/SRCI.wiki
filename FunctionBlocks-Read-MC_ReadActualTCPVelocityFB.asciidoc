@@ -1,6 +1,6 @@
 # MC_ReadActualTCPVelocityFB
 
-image::FunctionBlocks/Read/MC_ReadActualTCPVelocityFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/Read/MC_ReadActualTCPVelocityFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Optional functions
 

@@ -1,6 +1,6 @@
 # MC_ReadMessagesFB
 
-image::FunctionBlocks/Read/MC_ReadMessagesFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/Read/MC_ReadMessagesFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Core functions
 

@@ -1,6 +1,6 @@
 # MC_ReadAnalogInputFB
 
-image::FunctionBlocks/Read/MC_ReadAnalogInputFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/Read/MC_ReadAnalogInputFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Optional functions
 

@@ -1,6 +1,6 @@
 # MC_ReadIntegersFB
 
-image::FunctionBlocks/Read/MC_ReadIntegersFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/Read/MC_ReadIntegersFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Extended functions
 

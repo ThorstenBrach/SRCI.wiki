@@ -1,6 +1,6 @@
 # MC_ReadWorkAreaFB
 
-image::FunctionBlocks/WorkAreas/MC_ReadWorkAreaFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/WorkAreas/MC_ReadWorkAreaFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Optional functions
 

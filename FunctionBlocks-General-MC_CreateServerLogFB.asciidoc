@@ -1,6 +1,6 @@
 # MC_CreateServerLogFB
 
-image::FunctionBlocks/General/MC_CreateServerLogFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/General/MC_CreateServerLogFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Optional functions
 

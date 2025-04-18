@@ -1,6 +1,6 @@
 # MC_UserLoginFB
 
-image::FunctionBlocks/General/MC_UserLoginFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/General/MC_UserLoginFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Optional functions
 

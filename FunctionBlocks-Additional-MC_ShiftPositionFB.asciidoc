@@ -1,6 +1,6 @@
 # MC_ShiftPositionFB
 
-image::FunctionBlocks/Additional/MC_ShiftPositionFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/Additional/MC_ShiftPositionFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Extended functions
 

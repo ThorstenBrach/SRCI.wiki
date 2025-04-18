@@ -1,6 +1,6 @@
 # MC_RedefineTrackingPosFB
 
-image::FunctionBlocks/ConveyorTracking/MC_RedefineTrackingPosFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/ConveyorTracking/MC_RedefineTrackingPosFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Optional functions
 

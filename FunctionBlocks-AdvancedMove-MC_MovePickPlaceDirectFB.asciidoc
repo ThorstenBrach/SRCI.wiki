@@ -1,6 +1,6 @@
 # MC_MovePickPlaceDirectFB
 
-image::FunctionBlocks/AdvancedMove/MC_MovePickPlaceDirectFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/AdvancedMove/MC_MovePickPlaceDirectFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Optional functions
 

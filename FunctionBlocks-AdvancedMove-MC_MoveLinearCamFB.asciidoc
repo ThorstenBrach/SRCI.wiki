@@ -1,6 +1,6 @@
 # MC_MoveLinearCamFB
 
-image::FunctionBlocks/AdvancedMove/MC_MoveLinearCamFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/AdvancedMove/MC_MoveLinearCamFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Extended functions
 

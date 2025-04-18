@@ -1,6 +1,6 @@
 # MC_MoveSplineFB
 
-image::FunctionBlocks/Spline/MC_MoveSplineFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/Spline/MC_MoveSplineFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Optional functions
 

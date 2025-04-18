@@ -1,6 +1,6 @@
 # MC_CalculateCartesianPositionFB
 
-image::FunctionBlocks/Calculation/MC_CalculateCartesianPositionFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/Calculation/MC_CalculateCartesianPositionFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Extended functions
 

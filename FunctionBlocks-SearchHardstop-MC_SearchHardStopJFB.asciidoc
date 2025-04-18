@@ -1,6 +1,6 @@
 # MC_SearchHardStopJFB
 
-image::FunctionBlocks/SearchHardstop/MC_SearchHardStopJFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/SearchHardstop/MC_SearchHardStopJFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Optional functions
 

@@ -1,6 +1,6 @@
 # MC_GroupContinueFB
 
-image::FunctionBlocks/BasicMove/MC_GroupContinueFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/BasicMove/MC_GroupContinueFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Core functions
 

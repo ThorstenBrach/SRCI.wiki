@@ -1,6 +1,6 @@
 # MC_ConfigureConveyorFB
 
-image::FunctionBlocks/ConveyorTracking/MC_ConfigureConveyorFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/ConveyorTracking/MC_ConfigureConveyorFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Optional functions
 

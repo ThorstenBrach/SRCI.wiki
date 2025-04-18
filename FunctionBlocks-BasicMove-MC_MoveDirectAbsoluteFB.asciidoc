@@ -1,6 +1,6 @@
 # MC_MoveDirectAbsoluteFB
 
-image::FunctionBlocks/BasicMove/MC_MoveDirectAbsoluteFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/BasicMove/MC_MoveDirectAbsoluteFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Core functions
 

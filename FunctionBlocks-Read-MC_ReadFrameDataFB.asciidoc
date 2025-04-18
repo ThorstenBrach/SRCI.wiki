@@ -1,6 +1,6 @@
 # MC_ReadFrameDataFB
 
-image::FunctionBlocks/Read/MC_ReadFrameDataFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/Read/MC_ReadFrameDataFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Core functions
 

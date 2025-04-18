@@ -1,6 +1,6 @@
 # MC_SearchHardStopFB
 
-image::FunctionBlocks/SearchHardstop/MC_SearchHardStopFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/SearchHardstop/MC_SearchHardStopFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Optional functions
 

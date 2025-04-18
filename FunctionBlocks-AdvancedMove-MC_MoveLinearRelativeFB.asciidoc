@@ -1,7 +1,7 @@
 # MC_MoveLinearRelativeFB
 
 
-image::FunctionBlocks/AdvancedMove/MC_MoveLinearRelativeFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/AdvancedMove/MC_MoveLinearRelativeFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Extended functions
 

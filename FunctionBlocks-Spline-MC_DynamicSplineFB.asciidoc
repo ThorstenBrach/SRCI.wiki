@@ -1,6 +1,6 @@
 # MC_DynamicSplineFB
 
-image::FunctionBlocks/Spline/MC_DynamicSplineFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/Spline/MC_DynamicSplineFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Optional functions
 

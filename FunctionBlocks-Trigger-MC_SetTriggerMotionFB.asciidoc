@@ -1,6 +1,6 @@
 # MC_SetTriggerMotionFB
 
-image::FunctionBlocks/Trigger/MC_SetTriggerMotionFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/Trigger/MC_SetTriggerMotionFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Optional functions
 

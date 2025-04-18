@@ -1,6 +1,6 @@
 # MC_LoadMeasurementSequentialFB
 
-image::FunctionBlocks/Calculation/MC_LoadMeasurementSequentialFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/Calculation/MC_LoadMeasurementSequentialFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Optional functions
 

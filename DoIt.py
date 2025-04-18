@@ -20,14 +20,13 @@ for root, dirs, files in os.walk(WORKING_DIR):
         if file.endswith(".adoc"):
             full_path = os.path.join(root, file)
             rel_path = os.path.relpath(full_path, WORKING_DIR)
-            # Nur Dateien aus Unterverzeichnissen
+            # Nur Unterverzeichnisse
             if "/" in rel_path or "\\" in rel_path:
                 adoc_files.append((rel_path, full_path))
 
 sidebar_entries = []
 
 for rel_path, full_path in adoc_files:
-    # Flacher Zieldateiname (neu mit .asciidoc)
     flat_name = rel_path.replace("/", "-").replace("\\", "-")
     if flat_name.endswith("-Content.adoc"):
         flat_name = flat_name.replace("-Content.adoc", ".asciidoc")
@@ -35,7 +34,7 @@ for rel_path, full_path in adoc_files:
         flat_name = flat_name.replace(".adoc", ".asciidoc")
     target_file = os.path.join(WORKING_DIR, flat_name)
 
-    # Anzeigename = Ordnername der Function-Block-Datei
+    # Anzeigename aus Pfad
     parts = rel_path.replace("\\", "/").split("/")
     display_name = parts[-2] if len(parts) >= 2 else os.path.splitext(parts[-1])[0]
 
@@ -44,14 +43,14 @@ for rel_path, full_path in adoc_files:
     with open(full_path, "r", encoding="utf-8") as f:
         content = f.read()
 
-    # Links auf andere .adoc-Dateien → .asciidoc + flacher Name
+    # Link-Anpassung im Dateitext (.adoc → .asciidoc + flach)
     content = re.sub(
         r'link:([.\w/-]+)\.adoc',
         lambda m: f"link:{m.group(1).replace('/', '-').replace('\\', '-')}.asciidoc",
         content,
     )
 
-    # image:: / include:: anpassen → Originalpfad relativ von flacher Datei aus
+    # Bilder/Includes anpassen
     def adjust_media_path(match):
         directive = match.group(1)
         media_path = match.group(2)
@@ -62,14 +61,17 @@ for rel_path, full_path in adoc_files:
 
     content = re.sub(r'(image|include)::([.\w/-]+)', adjust_media_path, content)
 
-    # Datei schreiben
+    # Flach schreiben
     with open(target_file, "w", encoding="utf-8") as f:
         f.write(content)
 
     print(f"✓ {rel_path} → {flat_name}")
-    sidebar_entries.append(f"- link:{flat_name}[{display_name}]")
 
-# === SCHRITT 4: Sidebar schreiben
+    # === WICHTIG: Link in Sidebar OHNE Dateiendung
+    flat_name_without_ext = os.path.splitext(flat_name)[0]
+    sidebar_entries.append(f"- link:{flat_name_without_ext}[{display_name}]")
+
+# === Sidebar schreiben
 sidebar_path = os.path.join(WORKING_DIR, SIDEBAR_FILE)
 with open(sidebar_path, "w", encoding="utf-8") as f:
     f.write("== Dokumentation\n\n")
@@ -77,4 +79,4 @@ with open(sidebar_path, "w", encoding="utf-8") as f:
         f.write(entry + "\n")
 
 print(f"\n🧭 SidebarTemplate.asciidoc wurde erzeugt: {sidebar_path}")
-print(f"📁 Alle Dateien wurden flach mit .asciidoc-Endung in '{WORKING_DIR}/' abgelegt.")
+print(f"📁 Alle Dateien wurden flach und verlinkbar in '{WORKING_DIR}/' abgelegt.")

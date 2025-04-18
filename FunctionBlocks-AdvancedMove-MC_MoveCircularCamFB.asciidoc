@@ -1,6 +1,6 @@
 # MC_MoveCircularAbsoluteFB
 
-image::FunctionBlocks/AdvancedMove/MC_MoveCircularCamFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/AdvancedMove/MC_MoveCircularCamFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Extended functions
 

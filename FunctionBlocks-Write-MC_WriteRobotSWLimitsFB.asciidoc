@@ -1,6 +1,6 @@
 # MC_WriteRobotSWLimitsFB
 
-image::FunctionBlocks/Write/MC_WriteRobotSWLimitsFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/Write/MC_WriteRobotSWLimitsFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Core functions
 

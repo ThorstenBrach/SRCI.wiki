@@ -1,6 +1,6 @@
 # MC_WriteLoadDataFB
 
-image::FunctionBlocks/Write/MC_WriteLoadDataFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/Write/MC_WriteLoadDataFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Core functions
 

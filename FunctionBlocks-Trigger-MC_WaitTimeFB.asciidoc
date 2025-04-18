@@ -1,6 +1,6 @@
 # MC_WaitTimeFB
 
-image::FunctionBlocks/Trigger/MC_WaitTimeFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/Trigger/MC_WaitTimeFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Extended functions
 

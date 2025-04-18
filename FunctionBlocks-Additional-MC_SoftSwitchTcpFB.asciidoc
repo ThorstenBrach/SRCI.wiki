@@ -1,6 +1,6 @@
 # MC_SoftSwitchTcpFB
 
-image::FunctionBlocks/Additional/MC_SoftSwitchTcpFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/Additional/MC_SoftSwitchTcpFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Optional functions
 

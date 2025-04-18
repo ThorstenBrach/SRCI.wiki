@@ -1,6 +1,6 @@
 # MC_GroupResetFB
 
-image::FunctionBlocks/General/MC_GroupResetFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/General/MC_GroupResetFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Core functions
 

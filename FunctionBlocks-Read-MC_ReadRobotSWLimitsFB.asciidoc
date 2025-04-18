@@ -1,6 +1,6 @@
 # MC_ReadRobotSWLimitsFB
 
-image::FunctionBlocks/Read/MC_ReadRobotSWLimitsFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/Read/MC_ReadRobotSWLimitsFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Core functions
 

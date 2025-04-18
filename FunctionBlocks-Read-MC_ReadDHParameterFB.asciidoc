@@ -1,6 +1,6 @@
 # MC_ReadDHParameterFB
 
-image::FunctionBlocks/Read/MC_ReadDHParameterFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/Read/MC_ReadDHParameterFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Optional functions
 

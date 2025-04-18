@@ -1,6 +1,6 @@
 # MC_WriteRobotDefaultDynamicsFB
 
-image::FunctionBlocks/Write/MC_WriteRobotDefaultDynamicsFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/Write/MC_WriteRobotDefaultDynamicsFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Core functions
 

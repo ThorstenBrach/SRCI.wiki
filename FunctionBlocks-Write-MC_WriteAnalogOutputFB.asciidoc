@@ -1,6 +1,6 @@
 # MC_WriteAnalogOutputFB
 
-image::FunctionBlocks/Write/MC_WriteAnalogOutputFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/Write/MC_WriteAnalogOutputFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Optional functions
 

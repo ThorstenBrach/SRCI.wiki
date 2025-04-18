@@ -1,6 +1,6 @@
 # MC_MoveAxesRelativeFB
 
-image::FunctionBlocks/AdvancedMove/MC_MoveAxesRelativeFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/AdvancedMove/MC_MoveAxesRelativeFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Extended functions
 

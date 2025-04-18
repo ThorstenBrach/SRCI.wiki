@@ -1,6 +1,6 @@
 # MC_PathAccuracyModeFB
 
-image::FunctionBlocks/Additional/MC_PathAccuracyModeFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/Additional/MC_PathAccuracyModeFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Optional functions
 
