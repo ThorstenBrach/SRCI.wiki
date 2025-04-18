@@ -1,0 +1,79 @@
+import os
+import re
+
+# === KONFIGURATION ===
+WORKING_DIR = "."
+KEEP_FILES = {"Home.asciidoc", "_sidebar.asciidoc"}
+SIDEBAR_FILE = "SidebarTemplate.adoc"
+
+# === SCHRITT 1: Alte .adoc-Dateien im Root löschen
+for file in os.listdir(WORKING_DIR):
+    if file.endswith(".adoc") and file not in KEEP_FILES:
+        file_path = os.path.join(WORKING_DIR, file)
+        os.remove(file_path)
+        print(f"🗑️ Gelöscht: {file}")
+
+# === SCHRITT 2: Alle .adoc-Dateien in Unterordnern finden
+adoc_files = []
+for root, dirs, files in os.walk(WORKING_DIR):
+    for file in files:
+        if file.endswith(".adoc"):
+            full_path = os.path.join(root, file)
+            rel_path = os.path.relpath(full_path, WORKING_DIR)
+            # Nur Dateien aus Unterverzeichnissen
+            if "/" in rel_path or "\\" in rel_path:
+                adoc_files.append((rel_path, full_path))
+
+sidebar_entries = []
+
+for rel_path, full_path in adoc_files:
+    flat_name = rel_path.replace("/", "-").replace("\\", "-")
+    if flat_name.endswith("-Content.adoc"):
+        flat_name = flat_name.replace("-Content.adoc", ".adoc")
+    else:
+        flat_name = flat_name.replace(".adoc", ".adoc")
+    target_file = os.path.join(WORKING_DIR, flat_name)
+
+    # Anzeige-Name aus dem vorletzten Pfadteil extrahieren
+    parts = rel_path.replace("\\", "/").split("/")
+    display_name = parts[-2] if len(parts) >= 2 else os.path.splitext(parts[-1])[0]
+
+    original_dir = os.path.dirname(rel_path).replace("\\", "/")
+
+    with open(full_path, "r", encoding="utf-8") as f:
+        content = f.read()
+
+    # Link-Ziele anpassen
+    content = re.sub(
+        r'link:([.\w/-]+)\.adoc',
+        lambda m: f"link:{m.group(1).replace('/', '-').replace('\\', '-')}.adoc",
+        content,
+    )
+
+    # Bilder & Includes anpassen
+    def adjust_media_path(match):
+        directive = match.group(1)
+        media_path = match.group(2)
+        if media_path.startswith("http") or media_path.startswith("/"):
+            return match.group(0)
+        new_path = f"{original_dir}/{media_path}"
+        return f"{directive}::{new_path}"
+
+    content = re.sub(r'(image|include)::([.\w/-]+)', adjust_media_path, content)
+
+    # Flache Datei schreiben
+    with open(target_file, "w", encoding="utf-8") as f:
+        f.write(content)
+
+    print(f"✓ {rel_path} → {flat_name}")
+    sidebar_entries.append(f"- link:{flat_name}[{display_name}]")
+
+# === SCHRITT 4: Sidebar schreiben
+sidebar_path = os.path.join(WORKING_DIR, SIDEBAR_FILE)
+with open(sidebar_path, "w", encoding="utf-8") as f:
+    f.write("== Dokumentation\n\n")
+    for entry in sorted(sidebar_entries):
+        f.write(entry + "\n")
+
+print(f"\n🧭 SidebarTemplate.adoc wurde erzeugt: {sidebar_path}")
+print(f"📁 Alle Dateien liegen unter: {WORKING_DIR}/")
