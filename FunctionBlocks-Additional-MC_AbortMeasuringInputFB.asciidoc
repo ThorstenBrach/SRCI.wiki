@@ -1,6 +1,6 @@
 # MC_AbortMeasuringInputFB
 
-image::FunctionBlocks/Additional/MC_AbortMeasuringInputFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/Additional/MC_AbortMeasuringInputFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Optional functions
 
