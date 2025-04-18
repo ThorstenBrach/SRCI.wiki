@@ -1,1 +1,61 @@
-== :memo: Test
+# MC_AbortMeasuringInputFB
+
+image::images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+
+Classification: Optional functions
+
+***
+
+Quick Links :
+
+-  :memo: <<Description>> 
+-  :gear: <<Inputs>> 
+-  :gear: <<Outputs>> 
+-  :hourglass_flowing_sand: <<TimingDiagram>> 
+-  :rocket: <<Examples>> 
+-  :bulb: <<AdditionalInformation>> 
+
+***
+
+== Description: [[Description]]
+
+Work in progress – more content coming soon.
+
+Thanks for visiting - I really appreciate your interest in my SRCI project!
+
+
+== Inputs: [[Inputs]]
+
+.Common 
+[%collapsible]
+====
+====
+
+
+.Command Parameter (ParCmd)
+[%collapsible]
+====
+====
+
+
+== Outputs: [[Outputs]]
+
+.Common
+[%collapsible]
+====
+====
+
+.Command Outputs (OutCmd)
+[%collapsible]
+====
+====
+
+
+== Timing Diagram: [[TimingDiagram]]
+Work in progress – more content coming soon.
+
+== Examples: [[Examples]]
+Work in progress – more content coming soon.
+
+== Additional Information: [[AdditionalInformation]]
+Work in progress – more content coming soon.
