@@ -102,7 +102,7 @@ Thanks for visiting - I really appreciate your interest in my SRCI project!
 == :hourglass_flowing_sand: Timing Diagram: [[TimingDiagram]]
 Work in progress – more content coming soon.
 
-== :rocket: Examples: [[Examples]]
+== :clipboard: Examples: [[Examples]]
 Work in progress – more content coming soon.
 
 == :bulb: Additional Information: [[AdditionalInformation]]
