@@ -35,20 +35,21 @@ Thanks for visiting - I really appreciate your interest in my SRCI project!
 .Command Parameter (ParCmd)
 [%collapsible]
 ====
+
 [cols="1,1,1,1,3,1", options="header"]
 |===
-| Parameter     | Direction   | Data Type           | Default Value | Description                                                                                 | Group
+| Parameter     | Direction   | Data Type           | Default Value | Description | Classification
 
-| Execute       | IN          | BOOL                | FALSE         | Command starts on rising edge                                                              | Core
-| Name          | IN          | STRING[20]          | '<cmd_name>'  | User-defined command name                                                                  | Core
-| Done          | OUT         | BOOL                | FALSE         | Command executed successfully                                                              | Core
-| Busy          | OUT         | BOOL                | FALSE         | Function block is being processed                                                          | Core
-| CommandBuffered | OUT       | BOOL                | FALSE         | Command transferred and acknowledged by robot controller                                   | Core
-| Error         | OUT         | BOOL                | FALSE         | Error occurred during execution. See `ErrorID` for details                                 | Core
-| ErrorID       | OUT         | WORD                | 16#0000       | Error ID for diagnosing an error, see Table 7-1                                            | Core
-| WarningID     | OUT         | WORD                | 16#0000       | Warning ID for identifying a warning, see Table 7-2                                        | Core
-| InfoID        | OUT         | WORD                | 16#0000       | Info ID for identifying additional information, see Table 7-3                              | Core
-| AxesGroup     | IN_OUT      | LRob_type AxesGroup | -             | Robot group assigned to the function                                                       | Core
+| Execute       | IN          | BOOL                | FALSE         | Command starts on rising edge                                 | Core
+| Name          | IN          | STRING[20]          | '<cmd_name>'  | User-defined command name                                     | Core
+| Done          | OUT         | BOOL                | FALSE         | Command executed successfully                                 | Core
+| Busy          | OUT         | BOOL                | FALSE         | Function block is being processed                             | Core
+| CommandBuffered | OUT       | BOOL                | FALSE         | Command transferred and acknowledged by robot controller      | Core
+| Error         | OUT         | BOOL                | FALSE         | Error occurred during execution. See `ErrorID` for details    | Core
+| ErrorID       | OUT         | WORD                | 16#0000       | Error ID for diagnosing an error, see Table 7-1               | Core
+| WarningID     | OUT         | WORD                | 16#0000       | Warning ID for identifying a warning, see Table 7-2           | Core
+| InfoID        | OUT         | WORD                | 16#0000       | Info ID for identifying additional information, see Table 7-3 | Core
+| AxesGroup     | IN_OUT      | LRob_type AxesGroup | -             | Robot group assigned to the function                          | Core
 |===
 ====
 
