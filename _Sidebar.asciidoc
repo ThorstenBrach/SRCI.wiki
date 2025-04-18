@@ -200,7 +200,8 @@
 ====
 
 == Robot specific information
-
+[%collapsible]
+====
 - link:RobotSpecificInformation-ABB[ABB]
 - link:RobotSpecificInformation-Comau[Comau]
 - link:RobotSpecificInformation-Duco[Duco]
@@ -217,3 +218,4 @@
 - link:RobotSpecificInformation-UniversalRobots[UniversalRobots]
 - link:RobotSpecificInformation-Yaskawa[Yaskawa]
 - link:RobotSpecificInformation-iNextBot[iNextBot]
+====
