@@ -1,0 +1,219 @@
+== Preface
+[%collapsible]
+====
+- link:./Preface[Preface]
+====
+
+== Introduction
+[%collapsible]
+====
+- link:./Introduction[Introduction]
+====
+
+== Basic principles
+
+== Function-Blocks
+
+.Additional commands
+[%collapsible]
+====
+- link:FunctionBlocks-Additional-MC_AbortMeasuringInputFB[MC_AbortMeasuringInputFB]
+- link:FunctionBlocks-Additional-MC_ActivateNextCommandFB[MC_ActivateNextCommandFB]
+- link:FunctionBlocks-Additional-MC_AvoidSingularityFB[MC_AvoidSingularityFB]
+- link:FunctionBlocks-Additional-MC_BrakeTestFB[MC_BrakeTestFB]
+- link:FunctionBlocks-Additional-MC_CallSubprogramFB[MC_CallSubprogramFB]
+- link:FunctionBlocks-Additional-MC_CollisionDetectionFB[MC_CollisionDetectionFB]
+- link:FunctionBlocks-Additional-MC_ExchangeConfigurationFB[MC_ExchangeConfigurationFB]
+- link:FunctionBlocks-Additional-MC_FreeDriveFB[MC_FreeDriveFB]
+- link:FunctionBlocks-Additional-MC_MeasuringInputFB[MC_MeasuringInputFB]
+- link:FunctionBlocks-Additional-MC_OpenBrakeFB[MC_OpenBrakeFB]
+- link:FunctionBlocks-Additional-MC_PathAccuracyModeFB[MC_PathAccuracyModeFB]
+- link:FunctionBlocks-Additional-MC_ReadCallSubprogramCyclicFB[MC_ReadCallSubprogramCyclicFB]
+- link:FunctionBlocks-Additional-MC_ShiftPositionFB[MC_ShiftPositionFB]
+- link:FunctionBlocks-Additional-MC_SoftSwitchTcpFB[MC_SoftSwitchTcpFB]
+- link:FunctionBlocks-Additional-MC_StopSubprogramFB[MC_StopSubprogramFB]
+- link:FunctionBlocks-Additional-MC_UnitMeasurementFB[MC_UnitMeasurementFB]
+- link:FunctionBlocks-Additional-MC_WriteCallSubprogramCyclicFB[MC_WriteCallSubprogramCyclicFB]
+====
+
+.AdvancedMove commands
+[%collapsible]
+====
+- link:FunctionBlocks-AdvancedMove-MC_MoveApproachDirectFB.adoc[MC_MoveApproachDirectFB]
+- link:FunctionBlocks-AdvancedMove-MC_MoveApproachLinearFB.adoc[MC_MoveApproachLinearFB]
+- link:FunctionBlocks-AdvancedMove-MC_MoveAxesRelativeFB.adoc[MC_MoveAxesRelativeFB]
+- link:FunctionBlocks-AdvancedMove-MC_MoveCircularAbsoluteFB.adoc[MC_MoveCircularAbsoluteFB]
+- link:FunctionBlocks-AdvancedMove-MC_MoveCircularCamFB.adoc[MC_MoveCircularCamFB]
+- link:FunctionBlocks-AdvancedMove-MC_MoveCircularRelativeFB.adoc[MC_MoveCircularRelativeFB]
+- link:FunctionBlocks-AdvancedMove-MC_MoveDepartDirectFB.adoc[MC_MoveDepartDirectFB]
+- link:FunctionBlocks-AdvancedMove-MC_MoveDepartLinearFB.adoc[MC_MoveDepartLinearFB]
+- link:FunctionBlocks-AdvancedMove-MC_MoveDirectOffsetFB.adoc[MC_MoveDirectOffsetFB]
+- link:FunctionBlocks-AdvancedMove-MC_MoveDirectRelativeFB.adoc[MC_MoveDirectRelativeFB]
+- link:FunctionBlocks-AdvancedMove-MC_MoveLinearAbsoluteJFB.adoc[MC_MoveLinearAbsoluteJFB]
+- link:FunctionBlocks-AdvancedMove-MC_MoveLinearCamFB.adoc[MC_MoveLinearCamFB]
+- link:FunctionBlocks-AdvancedMove-MC_MoveLinearOffsetFB.adoc[MC_MoveLinearOffsetFB]
+- link:FunctionBlocks-AdvancedMove-MC_MoveLinearRelativeFB.adoc[MC_MoveLinearRelativeFB]
+- link:FunctionBlocks-AdvancedMove-MC_MovePickPlaceDirectFB.adoc[MC_MovePickPlaceDirectFB]
+- link:FunctionBlocks-AdvancedMove-MC_MovePickPlaceLinearFB.adoc[MC_MovePickPlaceLinearFB]
+====
+
+.BasicMove commands
+[%collapsible]
+====
+- link:FunctionBlocks-BasicMove-MC_ChangeSpeedOverrideFB.adoc[MC_ChangeSpeedOverrideFB]
+- link:FunctionBlocks-BasicMove-MC_GroupContinueFB.adoc[MC_GroupContinueFB]
+- link:FunctionBlocks-BasicMove-MC_GroupInterruptFB.adoc[MC_GroupInterruptFB]
+- link:FunctionBlocks-BasicMove-MC_GroupJogFB.adoc[MC_GroupJogFB]
+- link:FunctionBlocks-BasicMove-MC_GroupStopFB.adoc[MC_GroupStopFB]
+- link:FunctionBlocks-BasicMove-MC_MoveAxesAbsoluteFB.adoc[MC_MoveAxesAbsoluteFB]
+- link:FunctionBlocks-BasicMove-MC_MoveDirectAbsoluteFB.adoc[MC_MoveDirectAbsoluteFB]
+- link:FunctionBlocks-BasicMove-MC_MoveLinearAbsoluteFB.adoc[MC_MoveLinearAbsoluteFB]
+- link:FunctionBlocks-BasicMove-MC_ReturnToPrimaryFB.adoc[MC_ReturnToPrimaryFB]
+====
+
+.Calculation commands
+[%collapsible]
+====
+- link:FunctionBlocks-Calculation-MC_CalculateCartesianPositionFB.adoc[MC_CalculateCartesianPositionFB]
+- link:FunctionBlocks-Calculation-MC_CalculateForwardKinematicFB.adoc[MC_CalculateForwardKinematicFB]
+- link:FunctionBlocks-Calculation-MC_CalculateFrameFB.adoc[MC_CalculateFrameFB]
+- link:FunctionBlocks-Calculation-MC_CalculateInverseKinematicFB.adoc[MC_CalculateInverseKinematicFB]
+- link:FunctionBlocks-Calculation-MC_CalculateToolFB.adoc[MC_CalculateToolFB]
+- link:FunctionBlocks-Calculation-MC_LoadMeasurementAutomaticFB.adoc[MC_LoadMeasurementAutomaticFB]
+- link:FunctionBlocks-Calculation-MC_LoadMeasurementSequentialFB.adoc[MC_LoadMeasurementSequentialFB]
+====
+
+.ConveyorTracking commands
+[%collapsible]
+====
+- link:FunctionBlocks-ConveyorTracking-MC_ActivateConveyorTrackingFB.adoc[MC_ActivateConveyorTrackingFB]
+- link:FunctionBlocks-ConveyorTracking-MC_ConfigureConveyorFB.adoc[MC_ConfigureConveyorFB]
+- link:FunctionBlocks-ConveyorTracking-MC_RedefineTrackingPosFB.adoc[MC_RedefineTrackingPosFB]
+- link:FunctionBlocks-ConveyorTracking-MC_SyncToConveyorFB.adoc[MC_SyncToConveyorFB]
+====
+
+.ForceControl commands
+[%collapsible]
+====
+- link:FunctionBlocks-ForceControl-MC_ForceControlFB.adoc[MC_ForceControlFB]
+- link:FunctionBlocks-ForceControl-MC_ForceLimitFB.adoc[MC_ForceLimitFB]
+- link:FunctionBlocks-ForceControl-MC_ReadActualForceFB.adoc[MC_ReadActualForceFB]
+====
+
+.General commands
+[%collapsible]
+====
+- link:FunctionBlocks-General-MC_CreateServerLogFB.adoc[MC_CreateServerLogFB]
+- link:FunctionBlocks-General-MC_EnableRobotFB.adoc[MC_EnableRobotFB]
+- link:FunctionBlocks-General-MC_GroupResetFB.adoc[MC_GroupResetFB]
+- link:FunctionBlocks-General-MC_ReadServerLogFB.adoc[MC_ReadServerLogFB]
+- link:FunctionBlocks-General-MC_RestartControllerFB.adoc[MC_RestartControllerFB]
+- link:FunctionBlocks-General-MC_RobotTaskFB.adoc[MC_RobotTaskFB]
+- link:FunctionBlocks-General-MC_SetOperationModeFB.adoc[MC_SetOperationModeFB]
+- link:FunctionBlocks-General-MC_SetSequenceFB.adoc[MC_SetSequenceFB]
+- link:FunctionBlocks-General-MC_SwitchLanguageFB.adoc[MC_SwitchLanguageFB]
+- link:FunctionBlocks-General-MC_UserLoginFB.adoc[MC_UserLoginFB]
+====
+
+.Read commands
+[%collapsible]
+====
+- link:FunctionBlocks-Read-MC_ReadActualPositionCyclicFB.adoc[MC_ReadActualPositionCyclicFB]
+- link:FunctionBlocks-Read-MC_ReadActualPositionFB.adoc[MC_ReadActualPositionFB]
+- link:FunctionBlocks-Read-MC_ReadActualTCPVelocityFB.adoc[MC_ReadActualTCPVelocityFB]
+- link:FunctionBlocks-Read-MC_ReadAnalogInputFB.adoc[MC_ReadAnalogInputFB]
+- link:FunctionBlocks-Read-MC_ReadDHParameterFB.adoc[MC_ReadDHParameterFB]
+- link:FunctionBlocks-Read-MC_ReadDigitalInputsFB.adoc[MC_ReadDigitalInputsFB]
+- link:FunctionBlocks-Read-MC_ReadDigitalOutputsFB.adoc[MC_ReadDigitalOutputsFB]
+- link:FunctionBlocks-Read-MC_ReadFrameDataFB.adoc[MC_ReadFrameDataFB]
+- link:FunctionBlocks-Read-MC_ReadIntegersFB.adoc[MC_ReadIntegersFB]
+- link:FunctionBlocks-Read-MC_ReadLoadDataFB.adoc[MC_ReadLoadDataFB]
+- link:FunctionBlocks-Read-MC_ReadMessagesFB.adoc[MC_ReadMessagesFB]
+- link:FunctionBlocks-Read-MC_ReadRealsFB.adoc[MC_ReadRealsFB]
+- link:FunctionBlocks-Read-MC_ReadRobotDataFB.adoc[MC_ReadRobotDataFB]
+- link:FunctionBlocks-Read-MC_ReadRobotDefaultDynamicsFB.adoc[MC_ReadRobotDefaultDynamicsFB]
+- link:FunctionBlocks-Read-MC_ReadRobotReferenceDynamicsFB.adoc[MC_ReadRobotReferenceDynamicsFB]
+- link:FunctionBlocks-Read-MC_ReadRobotSWLimitsFB.adoc[MC_ReadRobotSWLimitsFB]
+- link:FunctionBlocks-Read-MC_ReadSystemVariableFB.adoc[MC_ReadSystemVariableFB]
+- link:FunctionBlocks-Read-MC_ReadToolDataFB.adoc[MC_ReadToolDataFB]
+====
+
+.SearchHardstop commands
+[%collapsible]
+====
+- link:FunctionBlocks-SearchHardstop-MC_SearchHardStopFB.adoc[MC_SearchHardStopFB]
+- link:FunctionBlocks-SearchHardstop-MC_SearchHardStopJFB.adoc[MC_SearchHardStopJFB]
+====
+
+.Spline commands
+[%collapsible]
+====
+- link:FunctionBlocks-Spline-MC_CreateSplineFB.adoc[MC_CreateSplineFB]
+- link:FunctionBlocks-Spline-MC_DeleteSplineFB.adoc[MC_DeleteSplineFB]
+- link:FunctionBlocks-Spline-MC_DynamicSplineFB.adoc[MC_DynamicSplineFB]
+- link:FunctionBlocks-Spline-MC_MoveSplineFB.adoc[MC_MoveSplineFB]
+====
+
+.SuperImposing commands
+[%collapsible]
+====
+- link:FunctionBlocks-SuperImposing-MC_MoveSuperImposedDynamicFB.adoc[MC_MoveSuperImposedDynamicFB]
+- link:FunctionBlocks-SuperImposing-MC_MoveSuperImposedFB.adoc[MC_MoveSuperImposedFB]
+====
+
+.Trigger commands
+[%collapsible]
+====
+- link:FunctionBlocks-Trigger-MC_ReactAtTriggerFB.adoc[MC_ReactAtTriggerFB]
+- link:FunctionBlocks-Trigger-MC_SetTriggerErrorFB.adoc[MC_SetTriggerErrorFB]
+- link:FunctionBlocks-Trigger-MC_SetTriggerLimitFB.adoc[MC_SetTriggerLimitFB]
+- link:FunctionBlocks-Trigger-MC_SetTriggerMotionFB.adoc[MC_SetTriggerMotionFB]
+- link:FunctionBlocks-Trigger-MC_SetTriggerRegisterFB.adoc[MC_SetTriggerRegisterFB]
+- link:FunctionBlocks-Trigger-MC_SetTriggerUserFB.adoc[MC_SetTriggerUserFB]
+- link:FunctionBlocks-Trigger-MC_WaitForTriggerFB.adoc[MC_WaitForTriggerFB]
+- link:FunctionBlocks-Trigger-MC_WaitTimeFB.adoc[MC_WaitTimeFB]
+====
+
+.WorkAreas commands
+[%collapsible]
+====
+- link:FunctionBlocks-WorkAreas-MC_ActivateWorkAreaFB.adoc[MC_ActivateWorkAreaFB]
+- link:FunctionBlocks-WorkAreas-MC_MonitorWorkAreaFB.adoc[MC_MonitorWorkAreaFB]
+- link:FunctionBlocks-WorkAreas-MC_ReadWorkAreaFB.adoc[MC_ReadWorkAreaFB]
+- link:FunctionBlocks-WorkAreas-MC_WriteWorkAreaFB.adoc[MC_WriteWorkAreaFB]
+====
+
+.Write commands
+[%collapsible]
+====
+- link:FunctionBlocks-Write-MC_WriteAnalogOutputFB.adoc[MC_WriteAnalogOutputFB]
+- link:FunctionBlocks-Write-MC_WriteDigitalOutputsFB.adoc[MC_WriteDigitalOutputsFB]
+- link:FunctionBlocks-Write-MC_WriteFrameDataFB.adoc[MC_WriteFrameDataFB]
+- link:FunctionBlocks-Write-MC_WriteIntegersFB.adoc[MC_WriteIntegersFB]
+- link:FunctionBlocks-Write-MC_WriteLoadDataFB.adoc[MC_WriteLoadDataFB]
+- link:FunctionBlocks-Write-MC_WriteRealsFB.adoc[MC_WriteRealsFB]
+- link:FunctionBlocks-Write-MC_WriteRobotDefaultDynamicsFB.adoc[MC_WriteRobotDefaultDynamicsFB]
+- link:FunctionBlocks-Write-MC_WriteRobotReferenceDynamicsFB.adoc[MC_WriteRobotReferenceDynamicsFB]
+- link:FunctionBlocks-Write-MC_WriteRobotSWLimitsFB.adoc[MC_WriteRobotSWLimitsFB]
+- link:FunctionBlocks-Write-MC_WriteSystemVariableFB.adoc[MC_WriteSystemVariableFB]
+- link:FunctionBlocks-Write-MC_WriteToolDataFB.adoc[MC_WriteToolDataFB]
+====
+
+== Robot specific information
+
+- link:RobotSpecificInformation-ABB.adoc[ABB]
+- link:RobotSpecificInformation-Comau.adoc[Comau]
+- link:RobotSpecificInformation-Duco.adoc[Duco]
+- link:RobotSpecificInformation-Epson.adoc[Epson]
+- link:RobotSpecificInformation-Fairino.adoc[Fairino]
+- link:RobotSpecificInformation-Fanuc.adoc[Fanuc]
+- link:RobotSpecificInformation-HuayanRobots.adoc[HuayanRobots]
+- link:RobotSpecificInformation-Jaka.adoc[Jaka]
+- link:RobotSpecificInformation-Kawasaki.adoc[Kawasaki]
+- link:RobotSpecificInformation-Kuka.adoc[Kuka]
+- link:RobotSpecificInformation-Mitsubishi.adoc[Mitsubishi]
+- link:RobotSpecificInformation-Staubli.adoc[Staubli]
+- link:RobotSpecificInformation-TechmanRobot.adoc[TechmanRobot]
+- link:RobotSpecificInformation-UniversalRobots.adoc[UniversalRobots]
+- link:RobotSpecificInformation-Yaskawa.adoc[Yaskawa]
+- link:RobotSpecificInformation-iNextBot.adoc[iNextBot]
