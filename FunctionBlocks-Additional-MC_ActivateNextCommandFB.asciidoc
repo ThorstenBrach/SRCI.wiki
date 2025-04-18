@@ -1,6 +1,6 @@
 # MC_ActivateNextCommandFB
 
-image::FunctionBlocks/Additional/MC_ActivateNextCommandFB/images/FunctionBlockDiagram.png[FunctionBlockDiagram]
+image::FunctionBlocks/Additional/MC_ActivateNextCommandFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
 Classification: Extended functions
 
