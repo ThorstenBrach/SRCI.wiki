@@ -186,16 +186,16 @@
 [%collapsible]
 ====
 - link:FunctionBlocks/Write/MC_WriteAnalogOutputFB/Content.adoc[MC_WriteAnalogOutputFB]
-- link:FunctionBlocks//MC_WriteDigitalOutputsFB/Content.adoc[MC_WriteDigitalOutputsFB]
-- link:FunctionBlocks//MC_WriteFrameDataFB/Content.adoc[MC_WriteFrameDataFB]
-- link:FunctionBlocks//MC_WriteIntegersFB/Content.adoc[MC_WriteIntegersFB]
-- link:FunctionBlocks//MC_WriteLoadDataFB/Content.adoc[MC_WriteLoadDataFB]
-- link:FunctionBlocks//MC_WriteRealsFB/Content.adoc[MC_WriteRealsFB]
-- link:FunctionBlocks//MC_WriteRobotDefaultDynamicsFB/Content.adoc[MC_WriteRobotDefaultDynamicsFB]
-- link:FunctionBlocks//MC_WriteRobotReferenceDynamicsFB/Content.adoc[MC_WriteRobotReferenceDynamicsFB]
-- link:FunctionBlocks//MC_WriteRobotSWLimitsFB/Content.adoc[MC_WriteRobotSWLimitsFB]
-- link:FunctionBlocks//MC_WriteSystemVariableFB/Content.adoc[MC_WriteSystemVariableFB]
-- link:FunctionBlocks//MC_WriteToolDataFB/Content.adoc[MC_WriteToolDataFB]
+- link:FunctionBlocks/MC_WriteDigitalOutputsFB/Content.adoc[MC_WriteDigitalOutputsFB]
+- link:FunctionBlocks/MC_WriteFrameDataFB/Content.adoc[MC_WriteFrameDataFB]
+- link:FunctionBlocks/MC_WriteIntegersFB/Content.adoc[MC_WriteIntegersFB]
+- link:FunctionBlocks/MC_WriteLoadDataFB/Content.adoc[MC_WriteLoadDataFB]
+- link:FunctionBlocks/MC_WriteRealsFB/Content.adoc[MC_WriteRealsFB]
+- link:FunctionBlocks/MC_WriteRobotDefaultDynamicsFB/Content.adoc[MC_WriteRobotDefaultDynamicsFB]
+- link:FunctionBlocks/MC_WriteRobotReferenceDynamicsFB/Content.adoc[MC_WriteRobotReferenceDynamicsFB]
+- link:FunctionBlocks/MC_WriteRobotSWLimitsFB/Content.adoc[MC_WriteRobotSWLimitsFB]
+- link:FunctionBlocks/MC_WriteSystemVariableFB/Content.adoc[MC_WriteSystemVariableFB]
+- link:FunctionBlocks/MC_WriteToolDataFB/Content.adoc[MC_WriteToolDataFB]
 ====
 
 == Robot specific information
