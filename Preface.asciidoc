@@ -8,12 +8,12 @@ Classification: Optional functions
 
 Quick Links :
 
--  :memo: <<Description>> 
--  :gear: <<Inputs>> 
--  :gear: <<Outputs>> 
--  :hourglass_flowing_sand: <<TimingDiagram>> 
--  :rocket: <<Examples>> 
--  :bulb: <<AdditionalInformation>> 
+-  <<Description>> 
+-  <<Inputs>> 
+-  <<Outputs>> 
+-  <<TimingDiagram>> 
+-  <<Examples>> 
+-  <<AdditionalInformation>> 
 
 ***
 
@@ -24,7 +24,7 @@ Work in progress – more content coming soon.
 Thanks for visiting - I really appreciate your interest in my SRCI project!
 
 
-== Inputs: [[Inputs]]
+== :gear: Inputs: [[Inputs]]
 
 .Common 
 [%collapsible]
@@ -38,7 +38,7 @@ Thanks for visiting - I really appreciate your interest in my SRCI project!
 ====
 
 
-== Outputs: [[Outputs]]
+== :gear: Outputs: [[Outputs]]
 
 .Common
 [%collapsible]
@@ -51,11 +51,11 @@ Thanks for visiting - I really appreciate your interest in my SRCI project!
 ====
 
 
-== Timing Diagram: [[TimingDiagram]]
+== :hourglass_flowing_sand: Timing Diagram: [[TimingDiagram]]
 Work in progress – more content coming soon.
 
-== Examples: [[Examples]]
+== :rocket: Examples: [[Examples]]
 Work in progress – more content coming soon.
 
-== Additional Information: [[AdditionalInformation]]
+== :bulb: Additional Information: [[AdditionalInformation]]
 Work in progress – more content coming soon.
