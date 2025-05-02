@@ -19,9 +19,11 @@ Quick Links :
 
 == :memo: Description: [[Description]]
 
-Work in progress – more content coming soon.
+This command terminates the current instruction in the sequence buffer and proceeds with the next one.
 
-Thanks for visiting - I really appreciate your interest in my SRCI project!
+The input parameter ProcessingMode determines whether the function is executed once in the parallel buffer or waits for a trigger signal. If the function is set to wait for a trigger, it can be configured to run either once (Trigger Once) or repeatedly (Trigger Multiple) until the user disables it. The ListenerID parameter specifies which trigger action to listen for.
+
+If an error occurs during execution or if the RC is unable to process the command, an error message along with a corresponding ErrorID is returned.
 
 
 == :gear: Inputs: [[Inputs]]
@@ -53,8 +55,7 @@ Thanks for visiting - I really appreciate your interest in my SRCI project!
 |===
 | Parameter     | Data Type           | Default Value    | Description                                              | Required
 
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
+| ProcessingMode| ProcessingMode      | -                | The processing mode                                                         | -
 |===
 ====
 

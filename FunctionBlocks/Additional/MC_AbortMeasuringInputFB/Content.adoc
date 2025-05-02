@@ -95,7 +95,7 @@ If an error occurs during execution or if the RC is unable to process the comman
 |===
 | Parameter     | Data Type           | Default Value    | Description                                              | Required
 
-| -             | -                   | -                | No command output parameter                              | -
+| -             | -                   | -                | -                                                        | -
 |===
 ====
 

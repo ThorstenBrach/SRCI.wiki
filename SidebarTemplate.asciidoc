@@ -2,6 +2,8 @@
 
 - link:Abbreviation[Abbreviation]
 - link:BasicPrinciples-BasicDataTypes[BasicDataTypes]
+- link:BasicPrinciples-FunctionalPrinciple[FunctionalPrinciple]
+- link:BasicPrinciples-Profiles[Profiles]
 - link:FunctionBlocks-Additional-MC_AbortMeasuringInputFB[MC_AbortMeasuringInputFB]
 - link:FunctionBlocks-Additional-MC_ActivateNextCommandFB[MC_ActivateNextCommandFB]
 - link:FunctionBlocks-Additional-MC_AvoidSingularityFB[MC_AvoidSingularityFB]

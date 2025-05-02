@@ -1,0 +1,154 @@
+# Profiles
+
+.SRCI Profiles
+[cols="1,3", options="header"]
+|===
+|Profile |Description
+
+|Profile "Core"
+|• Contains core functionalities of the interface +
+• Contains basic commands
+
+|Profile "Extended"
+|• Contains all mandatory commands that are not featured by the profile "Core"
+
+|Optional function
+|• Contains all optional functions
+|===
+
+image::BasicPrinciples/Profiles/Images/Profiles.png[Profiles]
+
+
+
+
+== Functions of the Profile: Core
+
+[options="header", cols="2,1"]
+|===
+| Function | M/O
+
+| link:FunctionBlocks-General-MC_RobotTaskFB[MC_RobotTaskFB] | M
+| link:link:FunctionBlocks-Read-MC_ReadRobotDataFB[MC_ReadRobotDataFB] | M
+| link:FunctionBlocks-General-MC_EnableRobotFB[MC_EnableRobotFB] | M
+| link:FunctionBlocks-General-MC_GroupResetFB[MC_GroupResetFB] | M
+| link:FunctionBlocks-Read-MC_ReadActualPositionFB[MC_ReadActualPositionFB] | M
+| link:FunctionBlocks-Additional-MC_ExchangeConfigurationFB[MC_ExchangeConfigurationFB] | M
+| link:FunctionBlocks-General-MC_SetSequenceFB[MC_SetSequenceFB] | M
+| link:FunctionBlocks-BasicMove-MC_ChangeSpeedOverrideFB[MC_ChangeSpeedOverrideFB] | M
+| link:FunctionBlocks-Read-MC_ReadMessagesFB[MC_ReadMessagesFB] | M
+| link:FunctionBlocks-Read-MC_ReadRobotReferenceDynamicsFB[MC_ReadRobotReferenceDynamicsFB] | M
+| link:FunctionBlocks-Write-MC_WriteFrameDataFB[MC_WriteFrameDataFB] | M
+| link:FunctionBlocks-Write-MC_WriteToolDataFB[MC_WriteToolDataFB] | M
+| link:FunctionBlocks-Write-MC_WriteLoadDataFB[MC_WriteLoadDataFB] | M
+| link:FunctionBlocks-Write-MC_WriteRobotReferenceDynamicsFB[MC_WriteRobotReferenceDynamicsFB] | M
+| link:FunctionBlocks-Write-MC_WriteRobotDefaultDynamicsFB[MC_WriteRobotDefaultDynamicsFB] | M
+| link:FunctionBlocks-Read-MC_ReadRobotDefaultDynamicsFB[MC_ReadRobotDefaultDynamicsFB] | M
+| link:FunctionBlocks-Read-MC_ReadFrameDataFB[MC_ReadFrameDataFB] | M
+| link:FunctionBlocks-Read-MC_ReadToolDataFB[MC_ReadToolDataFB] | M
+| link:FunctionBlocks-Read-MC_ReadLoadDataFB[MC_ReadLoadDataFB] | M
+| link:FunctionBlocks-Read-MC_ReadRobotSWLimitsFB[MC_ReadRobotSWLimitsFB] | M
+| link:FunctionBlocks-BasicMove-MC_GroupJogFB[MC_GroupJogFB] | M
+| link:FunctionBlocks-BasicMove-MC_MoveLinearAbsoluteFB[MC_MoveLinearAbsoluteFB] | M
+| link:FunctionBlocks-BasicMove-MC_MoveDirectAbsoluteFB[MC_MoveDirectAbsoluteFB] | M
+| link:FunctionBlocks-BasicMove-MC_MoveAxesAbsoluteFB[MC_MoveAxesAbsoluteFB] | M
+| link:FunctionBlocks-BasicMove-MC_GroupStopFB[MC_GroupStopFB] | M
+| link:FunctionBlocks-BasicMove-MC_GroupInterruptFB[MC_GroupInterruptFB] | M
+| link:FunctionBlocks-BasicMove-MC_GroupContinueFB[MC_GroupContinueFB] | M
+| link:FunctionBlocks-BasicMove-MC_ReturnToPrimaryFB[MC_ReturnToPrimaryFB] | M
+|===
+
+== Functions of the Profile: Extended
+[cols="2,1"]
+|===
+| Function | M/O
+| link:FunctionBlocks-AdvancedMove-MC_MoveLinearRelativeFB[MC_MoveLinearRelativeFB] | M
+| link:FunctionBlocks-AdvancedMove-MC_MoveDirectRelativeFB[MC_MoveDirectRelativeFB] | M
+| link:FunctionBlocks-AdvancedMove-MC_MoveAxesRelativeFB[MC_MoveAxesRelativeFB] | M
+| link:FunctionBlocks-BasicMove-MC_MoveLinearAbsoluteFB[MC_MoveLinearAbsoluteFB] | M
+| link:FunctionBlocks-AdvancedMove-MC_MoveCircularAbsoluteFB[MC_MoveCircularAbsoluteFB] | M
+| link:FunctionBlocks-AdvancedMove-MC_MoveCircularRelativeFB[MC_MoveCircularRelativeFB] | M
+| link:FunctionBlocks-AdvancedMove-MC_MoveLinearOffsetFB[MC_MoveLinearOffsetFB] | M
+| link:FunctionBlocks-AdvancedMove-MC_MoveDirectOffsetFB[MC_MoveDirectOffsetFB] | M
+| link:FunctionBlocks-Trigger-MC_WaitTimeFB[MC_WaitTimeFB] | M
+| link:FunctionBlocks-Read-MC_ReadDigitalInputsFB[MC_ReadDigitalInputsFB] | M
+| link:FunctionBlocks-Read-MC_ReadDigitalOutputsFB[MC_ReadDigitalOutputsFB] | M
+| link:FunctionBlocks-Write-MC_WriteDigitalOutputsFB[MC_WriteDigitalOutputsFB] | M
+| link:FunctionBlocks-Read-MC_ReadIntegersFB[MC_ReadIntegersFB] | M
+| link:FunctionBlocks-Read-MC_ReadRealsFB[MC_ReadRealsFB] | M
+| link:FunctionBlocks-Write-MC_WriteIntegersFB[MC_WriteIntegersFB] | M
+| link:FunctionBlocks-Write-MC_WriteRealsFB[MC_WriteRealsFB] | M
+| link:FunctionBlocks-AdvancedMove-MC_MoveLinearCamFB[MC_MoveLinearCamFB] | M
+| link:FunctionBlocks-AdvancedMove-MC_MoveDirectCamFB[MC_MoveDirectCamFB] | M
+| link:FunctionBlocks-AdvancedMove-MC_MoveCircularCamFB[MC_MoveCircularCamFB] | M
+| link:FunctionBlocks-Trigger-MC_SetTriggerRegisterFB[MC_SetTriggerRegisterFB] | M
+| link:FunctionBlocks-Trigger-MC_SetTriggerLimitFB[MC_SetTriggerLimitFB] | M
+| link:FunctionBlocks-Trigger-MC_SetTriggerUserFB[MC_SetTriggerUserFB] | M
+| link:FunctionBlocks-Trigger-MC_SetTriggerErrorFB[MC_SetTriggerErrorFB] | M
+| link:FunctionBlocks-Trigger-MC_ReactAtTriggerFB[MC_ReactAtTriggerFB] | M
+| link:FunctionBlocks-Trigger-MC_WaitForTriggerFB[MC_WaitForTriggerFB] | M
+| link:FunctionBlocks-Read-MC_ReadSystemVariableFB[MC_ReadSystemVariableFB] | M
+| link:FunctionBlocks-Write-MC_WriteSystemVariableFB[MC_WriteSystemVariableFB] | M
+| link:FunctionBlocks-Calculation-MC_CalculateForwardKinematicFB[MC_CalculateForwardKinematicFB] | M
+| link:FunctionBlocks-Calculation-MC_CalculateInverseKinematicFB[MC_CalculateInverseKinematicFB] | M
+| link:FunctionBlocks-Calculation-MC_CalculateCartesianPositionFB[MC_CalculateCartesianPositionFB] | M
+| link:FunctionBlocks-Calculation-MC_CalculateToolFB[MC_CalculateToolFB] | M
+| link:FunctionBlocks-Calculation-MC_CalculateFrameFB[MC_CalculateFrameFB] | M
+| link:FunctionBlocks-Additional-MC_ActivateNextCommandFB[MC_ActivateNextCommandFB] | M
+| link:FunctionBlocks-Additional-MC_ShiftPositionFB[MC_ShiftPositionFB] | M
+|===
+
+
+== Functions of the Profile: Optional
+[cols="2,1"]
+|===
+| Function | M/O
+| link:FunctionBlocks-Read-MC_ReadDHParameterFB[MC_ReadDHParameterFB] | O
+| link:FunctionBlocks-General-MC_RestartControllerFB[MC_RestartControllerFB] | O
+| link:FunctionBlocks-Read-MC_ReadActualTCPVelocityFB[MC_ReadActualTCPVelocityFB] | O
+| link:FunctionBlocks-General-MC_UserLoginFB[MC_UserLoginFB] | O
+| link:FunctionBlocks-General-MC_SwitchLanguageFB[MC_SwitchLanguageFB] | O
+| link:FunctionBlocks-Write-MC_WriteRobotSWLimitsFB[MC_WriteRobotSWLimitsFB] | O
+| link:FunctionBlocks-General-MC_SetOperationModeFB[MC_SetOperationModeFB] | O
+| link:FunctionBlocks-WorkAreas-MC_ReadWorkAreaFB[MC_ReadWorkAreaFB] | O
+| link:FunctionBlocks-WorkAreas-MC_WriteWorkAreaFB[MC_WriteWorkAreaFB] | O
+| link:FunctionBlocks-WorkAreas-MC_ActivateWorkAreaFB[MC_ActivateWorkAreaFB] | O
+| link:FunctionBlocks-WorkAreas-MC_MonitorWorkAreaFB[MC_MonitorWorkAreaFB] | O
+| link:FunctionBlocks-AdvancedMove-MC_MoveApproachLinearFB[MC_MoveApproachLinearFB] | O
+| link:FunctionBlocks-AdvancedMove-MC_MoveDepartLinearFB[MC_MoveDepartLinearFB] | O
+| link:FunctionBlocks-AdvancedMove-MC_MoveApproachDirectFB[MC_MoveApproachDirectFB] | O
+| link:FunctionBlocks-AdvancedMove-MC_MoveDepartDirectFB[MC_MoveDepartDirectFB] | O
+| link:FunctionBlocks-SearchHardstop-MC_SearchHardStopFB[MC_SearchHardStopFB] | O
+| link:FunctionBlocks-SearchHardstop-MC_SearchHardStopJFB[MC_SearchHardStopJFB] | O
+| link:FunctionBlocks-AdvancedMove-MC_MovePickPlaceLinearFB[MC_MovePickPlaceLinearFB] | O
+| link:FunctionBlocks-AdvancedMove-MC_MovePickPlaceDirectFB[MC_MovePickPlaceDirectFB] | O
+| link:FunctionBlocks-ConveyorTracking-MC_ActivateConveyorTrackingFB[MC_ActivateConveyorTrackingFB] | O
+| link:FunctionBlocks-ConveyorTracking-MC_RedefineTrackingPosFB[MC_RedefineTrackingPosFB] | O
+| link:FunctionBlocks-ConveyorTracking-MC_SyncToConveyorFB[MC_SyncToConveyorFB] | O
+| link:FunctionBlocks-ConveyorTracking-MC_ConfigureConveyorFB[MC_ConfigureConveyorFB] | O
+| link:FunctionBlocks-SuperImposing-MC_MoveSuperImposedFB[MC_MoveSuperImposedFB] | O
+| link:FunctionBlocks-SuperImposing-MC_MoveSuperImposedDynamicFB[MC_MoveSuperImposedDynamicFB] | O
+| link:FunctionBlocks-Read-MC_ReadAnalogInputFB[MC_ReadAnalogInputFB] | O
+| link:FunctionBlocks-Read-MC_ReadAnalogOutputFB[MC_ReadAnalogOutputFB] | O
+| link:FunctionBlocks-Read-MC_WriteAnalogOutputFB[MC_WriteAnalogOutputFB] | O
+| link:FunctionBlocks-Additional-MC_MeasuringInputFB[MC_MeasuringInputFB] | O
+| link:FunctionBlocks-Additional-MC_AbortMeasuringInputFB[MC_AbortMeasuringInputFB] | O
+| link:FunctionBlocks-Trigger-MC_SetTriggerMotionFB[MC_SetTriggerMotionFB] | O
+| link:FunctionBlocks-Additional-MC_OpenBrakeFB[MC_OpenBrakeFB] | O
+| link:FunctionBlocks-Additional-MC_CallSubprogramFB[MC_CallSubprogramFB] | O
+| link:FunctionBlocks-Additional-MC_PathAccuracyModeFB[MC_PathAccuracyModeFB] | O
+| link:FunctionBlocks-Additional-MC_AvoidSingularityFB[MC_AvoidSingularityFB] | O
+| link:FunctionBlocks-ForceControl-MC_ForceControlFB[MC_ForceControlFB] | O
+| link:FunctionBlocks-ForceControl-MC_ForceLimitFB[MC_ForceLimitFB] | O
+| link:FunctionBlocks-ForceControl-MC_ReadActualForceFB[MC_ReadActualForceFB] | O
+| link:FunctionBlocks-Additional-MC_BrakeTestFB[MC_BrakeTestFB] | O
+| link:FunctionBlocks-Additional-MC_SoftSwitchTcpFB[MC_SoftSwitchTcpFB] | O
+| link:FunctionBlocks-Spline-MC_CreateSplineFB[MC_CreateSplineFB] | O
+| link:FunctionBlocks-Spline-MC_DeleteSplineFB[MC_DeleteSplineFB] | O
+| link:FunctionBlocks-Spline-MC_MoveSplineFB[MC_MoveSplineFB] | O
+| link:FunctionBlocks-Spline-MC_DynamicSplineFB[MC_DynamicSplineFB] | O
+| link:FunctionBlocks-Calculation-MC_LoadMeasurementAutomaticFB[MC_LoadMeasurementAutomaticFB] | O
+| link:FunctionBlocks-Calculation-MC_LoadMeasurementSequentialFB[MC_LoadMeasurementSequentialFB] | O
+| link:FunctionBlocks-Additional-MC_CollisionDetectionFB[MC_CollisionDetectionFB] | O
+| link:FunctionBlocks-Additional-MC_FreeDriveFB[MC_FreeDriveFB] | O
+| link:FunctionBlocks-Additional-MC_UnitMeasurementFB[MC_UnitMeasurementFB] | O
+|===
