@@ -28,7 +28,7 @@ image::Images/Profiles.png[Profiles]
 | Function | M/O
 
 | link:FunctionBlocks-General-MC_RobotTaskFB[MC_RobotTaskFB] | M
-| link:link:FunctionBlocks-Read-MC_ReadRobotDataFB[MC_ReadRobotDataFB] | M
+| link:FunctionBlocks-Read-MC_ReadRobotDataFB[MC_ReadRobotDataFB] | M
 | link:FunctionBlocks-General-MC_EnableRobotFB[MC_EnableRobotFB] | M
 | link:FunctionBlocks-General-MC_GroupResetFB[MC_GroupResetFB] | M
 | link:FunctionBlocks-Read-MC_ReadActualPositionFB[MC_ReadActualPositionFB] | M

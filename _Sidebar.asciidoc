@@ -14,13 +14,14 @@
 [%collapsible]
 ====
 - link:./Introduction[Introduction]
+- link:./BasicPrinciples-Profiles[Profiles]
+- link:./BasicPrinciples-FunctionalPrinciple[FunctionalPrinciple]
+
 ====
 
 == Basic principles
 [%collapsible]
 ====
-- link:./BasicPrinciples-Profiles[Profiles]
-- link:./BasicPrinciples-FunctionalPrinciple[FunctionalPrinciple]
 - link:./BasicPrinciples-BasicDataTypes[BasicDataTypes]
 ====
 
