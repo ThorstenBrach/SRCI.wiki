@@ -8,7 +8,7 @@ The server, often referred to as the interpreter, is implemented on the robot co
 
 This architecture ensures a standardized and structured communication mechanism between PLCs and robots, making it possible to abstract complex robotic actions into clearly defined command messages.
 
-SRCI is primarily designed to operate over industrial fieldbus systems commonly used in automation environments. However, since the communication is based on the exchange of simple byte arrays, it is not limited to fieldbus technologies. The same principle can be applied over other communication protocols such as TCP/IP, OPC UA.
+SRCI is primarily designed to operate over industrial fieldbus systems commonly used in automation environments. However, since the communication is based on the exchange of simple byte arrays, it is not limited to fieldbus technologies. The same principle can be applied over other communication protocols such as TCP/IP or OPC UA.
 
 
 image::Images/FunctionalPrinciple.png[Profiles]
