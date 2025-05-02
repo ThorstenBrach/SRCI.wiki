@@ -1,28 +1,24 @@
 == Abbreviation
-[%collapsible]
 ====
 - link:./Abbreviation[Abbreviation]
 ====
 
 == Preface
-[%collapsible]
 ====
 - link:./Preface[Preface]
 ====
 
 == Introduction
-[%collapsible]
 ====
 - link:./Introduction-Introduction[Introduction]
 - link:./Introduction-Profiles[Profiles]
-- link:./Introduction-FunctionalPrinciple[FunctionalPrinciple]
+- link:./Introduction-FunctionalPrinciple[Functional Principle]
 
 ====
 
 == Basic principles
-[%collapsible]
 ====
-- link:./BasicPrinciples-BasicDataTypes[BasicDataTypes]
+- link:./BasicPrinciples-BasicDataTypes[Basic Data-Types]
 ====
 
 == Function-Blocks
@@ -232,3 +228,8 @@
 - link:RobotSpecificInformation-Yaskawa[Yaskawa]
 - link:RobotSpecificInformation-iNextBot[iNextBot]
 ====
+
+== FAQ
+
+- link:Faq[Frequently Asked Questions]
+
