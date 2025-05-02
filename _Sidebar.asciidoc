@@ -19,6 +19,8 @@
 == Basic principles
 [%collapsible]
 ====
+- link:./BasicPrinciples-Profiles[Profiles]
+- link:./BasicPrinciples-FunctionalPrinciple[FunctionalPrinciple]
 - link:./BasicPrinciples-BasicDataTypes[BasicDataTypes]
 ====
 
