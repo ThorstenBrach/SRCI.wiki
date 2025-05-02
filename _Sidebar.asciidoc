@@ -13,9 +13,9 @@
 == Introduction
 [%collapsible]
 ====
-- link:./Introduction[Introduction]
-- link:./BasicPrinciples-Profiles[Profiles]
-- link:./BasicPrinciples-FunctionalPrinciple[FunctionalPrinciple]
+- link:./Introduction-Introduction[Introduction]
+- link:./Introduction-Profiles[Profiles]
+- link:./Introduction-FunctionalPrinciple[FunctionalPrinciple]
 
 ====
 
