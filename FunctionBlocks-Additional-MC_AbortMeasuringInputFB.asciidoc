@@ -19,9 +19,11 @@ Quick Links :
 
 == :memo: Description: [[Description]]
 
-Work in progress – more content coming soon.
+This command allows the PLC to cancel active measurement commands that were initiated using the "MeasuringInput" function. The command is triggered on the rising edge of the "Execute" input.
 
-Thanks for visiting - I really appreciate your interest in my SRCI project!
+The input parameter "MeasuringID" specifies which active measurement should be canceled. If "MeasuringID" is set to zero, all active measurements will be canceled. If no active measurement exists, the function block returns an error message along with a corresponding ErrorID.
+
+If an error occurs during execution or if the RC is unable to process the command, it will also return an error message and the appropriate ErrorID.
 
 
 == :gear: Inputs: [[Inputs]]
@@ -53,8 +55,9 @@ Thanks for visiting - I really appreciate your interest in my SRCI project!
 |===
 | Parameter     | Data Type           | Default Value    | Description                                              | Required
 
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
+| MeasuringID   | UINT                | 0                | Define an active measurement that is to be aborted.  +
+• `0`: Abort all existing measurements  +
+• `>0`: Abort the measurement with the specific `MeasuringID`              | M
 |===
 ====
 
@@ -92,8 +95,7 @@ Thanks for visiting - I really appreciate your interest in my SRCI project!
 |===
 | Parameter     | Data Type           | Default Value    | Description                                              | Required
 
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
+| -             | -                   | -                | No command output parameter                              | -
 |===
 ====
 
