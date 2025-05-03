@@ -204,6 +204,7 @@
 - link:Introduction-FunctionalPrinciple[FunctionalPrinciple]
 - link:Introduction-Introduction[Introduction]
 - link:Introduction-Profiles[Profiles]
+- link:Introduction-RobotVendors[RobotVendors]
 - link:Preface[Preface]
 - link:RobotSpecificInformation-ABB[ABB]
 - link:RobotSpecificInformation-Comau[Comau]

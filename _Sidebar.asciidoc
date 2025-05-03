@@ -13,6 +13,7 @@
 - link:./Introduction-Introduction[Introduction]
 - link:./Introduction-Profiles[Profiles]
 - link:./Introduction-FunctionalPrinciple[Functional Principle]
+- link:./Introduction-RobotVendors[Robot Vendors]
 
 ====
 
