@@ -1,0 +1,16 @@
+== CmdMessageState : USINT
+
+[cols="1,2,3", options="header"]
+|===
+| Enum-Item             | Value | Description
+| EMPTY                 | 0     | No operation or process is active
+| CREATED               | 1     | Created but not yet started
+| BUFFERED              | 2     | Buffered and awaiting execution
+| BUFFERED_IN_PLANNER   | 3     | Buffered in planner for future execution
+| ACTIVE                | 4     | Currently active and in progress
+| INTERRUPTED           | 5     | Interrupted and awaiting continuation
+| ABORT_REQUEST         | 6     | Requested for abort
+| DONE                  | 10    | Successfully completed
+| ABORTED               | 14    | Aborted before completion
+| ERROR                 | 15    | Encountered an error during execution
+|===

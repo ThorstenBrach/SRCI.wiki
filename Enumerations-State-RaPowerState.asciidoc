@@ -1,0 +1,8 @@
+== RaPowerState : USINT
+
+[cols="1,2,3", options="header"]
+|===
+| Enum-Item   | Value | Description
+| NOT_ENABLED | 0     | Robot drives disabled. Robot cannot be moved
+| ENABLED     | 1     | Robot drives powered on. Robot can be moved according to sequence state
+|===

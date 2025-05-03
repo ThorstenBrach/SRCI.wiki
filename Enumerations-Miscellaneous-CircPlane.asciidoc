@@ -1,0 +1,9 @@
+== CircPlane : SINT
+
+[cols="1,2,3", options="header"]
+|===
+| Enum-Item | Value | Description
+| XZ_PLANE | 0 | X-Z-plane
+| YZ_PLANE | 1 | Y-Z-plane
+| XY_PLANE | 2 | X-Y-plane
+|===

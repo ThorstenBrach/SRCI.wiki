@@ -1,0 +1,8 @@
+== ConnectionMode : SINT
+
+[cols="1,2,3", options="header"]
+|===
+| Enum-Item     | Value | Description
+| RC_CONNECTED  | 0     | Encoder is connected to RC
+| PLC_CONNECTED | 1     | Encoder is connected to PLC
+|===

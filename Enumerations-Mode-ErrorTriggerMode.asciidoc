@@ -1,0 +1,16 @@
+== ErrorTriggerMode : SINT
+
+[cols="1,2,3", options="header"]
+|===
+| Enum-Item                        | Value | Description
+| ANY_COMMAND                      | 0     | Any command (default)
+| GENERAL_COMMANDS                 | 1     | General commands
+| ADMINISTRATIVE_COMMANDS         | 2     | Administrative commands
+| MOVE_COMMANDS                   | 3     | Move commands
+| PERIPHERY_COMMANDS              | 4     | Periphery commands
+| EXTENDED_COMMANDS               | 5     | Extended commands
+| SPECIFIC_COMMAND_OR_RI_MESSAGE  | 6     | Specific command or RI message
+| SPECIFIC_RC_OR_RA_MESSAGE_CODE  | 7     | Specific RC or RA message code
+| ANY_RI_MESSAGE_CODE             | 8     | Any RI message code
+| ANY_RC_OR_RA_MESSAGE_CODE       | 9     | Any RC or RA message code
+|===

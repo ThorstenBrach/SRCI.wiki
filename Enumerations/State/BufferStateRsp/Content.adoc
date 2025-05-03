@@ -1,0 +1,10 @@
+== BufferStateRsp : INT
+
+[cols="1,2,3", options="header"]
+|===
+| Enum-Item | Value | Description
+| EMPTY     | 0     | Empty
+| RECEIVING | 1     | Response payload is receiving
+| RECEIVED  | 2     | Response received
+| PROCESSED | 3     | Response processed
+|===

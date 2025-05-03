@@ -1,0 +1,9 @@
+== TrajectoryMode : USINT
+
+[cols="1,2,3", options="header"]
+|===
+| Enum-Item          | Value | Description
+| INVALID            | 0     | Invalid (default).
+| LINEAR_MOVEMENT    | 1     | Linear movement.
+| PTP_MOVEMENT       | 2     | PTP movement.
+|===

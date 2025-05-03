@@ -1,0 +1,12 @@
+== Severity : SINT
+
+[cols="1,2,3", options="header"]
+|===
+| Enum-Item     | Value | Description
+| DEACTIVATE    | 0     | No events will be logged
+| DEBUG         | 4     | Debug message; No user action required
+| INFO          | 5     | Informative message; No user action required
+| WARNING       | 20    | Warning message; User action will be required at some point
+| ERROR         | 28    | Error message; User action required immediately
+| FATAL_ERROR   | 29    | Fatal error message; User action required immediately; Reinitialization of RI required
+|===

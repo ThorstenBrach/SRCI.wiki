@@ -1,0 +1,8 @@
+== DefinitionMode : USINT
+
+[cols="1,2,3", options="header"]
+|===
+| Enum-Item | Value | Description
+| Center    | 1     | ZeroPoint describes center point of body
+| Face      | 2     | ZeroPoint describes point on face of body. Parameter values for X2, Y2, Z2 will be ignored
+|===

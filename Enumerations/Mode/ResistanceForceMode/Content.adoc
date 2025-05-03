@@ -1,0 +1,8 @@
+== ResistanceForceMode : USINT
+
+[cols="1,2,3", options="header"]
+|===
+| Enum-Item               | Value | Description
+| RESISTANCE_FORCE_TCP     | 0     | Set "0" to set the resistance of the RA against the external force at the TCP.
+| RESISTANCE_FORCE_AXIS    | 1     | Set "1" to set the resistance of the RA against the external force for each axis independently.
+|===

@@ -1,0 +1,9 @@
+== LogonMode : SINT
+
+[cols="1,2,3", options="header"]
+|===
+| Enum-Item                | Value | Description
+| PASSWORD_ONLY            | 0     | Password only (default).
+| USERNAME_AND_PASSWORD    | 1     | Username and Password.
+| LEVEL_ID_AND_PASSWORD    | 2     | Level ID and Password.
+|===

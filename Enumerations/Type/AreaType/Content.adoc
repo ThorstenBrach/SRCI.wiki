@@ -1,0 +1,10 @@
+== AreaType : USINT
+
+[cols="1,2,3", options="header"]
+|===
+| Enum-Item | Value | Description
+| AXES      | 0     | Axes
+| BOX       | 1     | Box (default)
+| CYLINDER  | 2     | Cylinder
+| SPHERE    | 3     | Sphere (only DefinitionMode 1)
+|===

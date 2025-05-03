@@ -1,0 +1,11 @@
+== MeasuringIoMode : USINT
+
+[cols="1,2,3", options="header"]
+|===
+| Enum-Item                                         | Value | Description
+| MEASUREMENT_AT_NEXT_RISING_EDGE                  | 0     | Measurement at next rising edge. Output "MeasuredPosition_1" used.
+| MEASUREMENT_AT_NEXT_FALLING_EDGE                 | 1     | Measurement at next falling edge. Output "MeasuredPosition_1" used.
+| MEASUREMENT_AT_NEXT_EDGE                         | 2     | Measurement at next edges, regardless of rising or falling edges. First position stored in output "MeasuredPosition_1", second position in "MeasuredPosition_2".
+| MEASUREMENT_AT_TWO_EDGES_BEGIN_WITH_RISING       | 3     | Measurement at two edges, beginning with the rising edge. Rising edge = "MeasuredPosition_1", falling edge = "MeasuredPosition_2".
+| MEASUREMENT_AT_TWO_EDGES_BEGIN_WITH_FALLING      | 4     | Measurement at two edges, beginning with the falling edge. Falling edge = "MeasuredPosition_1", rising edge = "MeasuredPosition_2".
+|===

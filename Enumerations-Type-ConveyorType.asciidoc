@@ -1,0 +1,8 @@
+== ConveyorType : USINT
+
+[cols="1,1,3"]
+|===
+| Enum-Item | Value | Description
+| LINEAR_CONVEYOR_TRACKING | 0 | Linear Conveyor Tracking (default)
+| CIRCULAR_CONVEYOR_TRACKING | 1 | Circular Conveyor Tracking
+|===

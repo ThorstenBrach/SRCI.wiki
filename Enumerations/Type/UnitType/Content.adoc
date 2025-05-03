@@ -1,0 +1,8 @@
+== UnitType : USINT
+
+[cols="1,1,3"]
+|===
+| Enum-Item | Value | Description
+| VOLT | 0 | Volt
+| AMPERE | 1 | Ampere
+|===

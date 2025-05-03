@@ -1,0 +1,8 @@
+== SyncTime : DINT
+
+[cols="1,2,3", options="header"]
+|===
+| Enum-Item        | Value | Description
+| DURING_START_UP  | 0     | Synchronization during startup
+| AFTER_START_UP   | 1     | Synchronization after startup
+|===
