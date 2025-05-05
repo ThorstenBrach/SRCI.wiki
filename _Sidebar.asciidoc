@@ -354,6 +354,49 @@
 
 == Structures
 
+.AxesGroup
+[%collapsible]
+====
+- link:Structures-AxesGroup[AxesGroup]
+- link:Structures-AxesGroupCyclic[AxesGroupCyclic]
+- link:Structures-AxesGroupCyclicPlcToRob[AxesGroupCyclicPlcToRob]
+- link:Structures-AxesGroupCyclicRobToPlc[AxesGroupCyclicRobToPlc]
+
+- link:Structures-AxesGroupCyclicOptionalData[AxesGroupCyclicOptionalData]
+- link:Structures-AxesGroupCyclicOptionalDataPlcToRob[AxesGroupCyclicOptionalDataPlcToRob]
+- link:Structures-AxesGroupCyclicOptionalDataRobToPlc[AxesGroupCyclicOptionalDataRobToPlc]
+
+- link:Structures-AxesGroupCyclicOptionalDataCartesianPositionExt[AxesGroupCyclicOptionalDataCartesianPositionExt]
+- link:Structures-AxesGroupCyclicOptionalDataCartesianPosition[AxesGroupCyclicOptionalDataCartesianPosition]
+- link:Structures-AxesGroupCyclicOptionalDataCurrentExt[AxesGroupCyclicOptionalDataCurrentExt]
+- link:Structures-AxesGroupCyclicOptionalDataCurrent[AxesGroupCyclicOptionalDataCurrent]
+- link:Structures-AxesGroupCyclicOptionalDataForceExt[AxesGroupCyclicOptionalDataForceExt]
+- link:Structures-AxesGroupCyclicOptionalDataForce[AxesGroupCyclicOptionalDataForce]
+- link:Structures-AxesGroupCyclicOptionalDataJointPositionExt[AxesGroupCyclicOptionalDataJointPositionExt]
+- link:Structures-AxesGroupCyclicOptionalDataJointPosition[AxesGroupCyclicOptionalDataJointPosition]
+- link:Structures-AxesGroupCyclicOptionalDataSubProgram[AxesGroupCyclicOptionalDataSubProgram]
+
+- link:Structures-AxesGroupParameterOptionalCyclic[AxesGroupParameterOptionalCyclic]
+- link:Structures-AxesGroupParameterOptionalCyclicPlcToRob[AxesGroupParameterOptionalCyclicPlcToRob]
+- link:Structures-AxesGroupParameterOptionalCyclicRobToPlc[AxesGroupParameterOptionalCyclicRobToPlc]
+
+- link:Structures-AxesGroupParameter[AxesGroupParameter]
+- link:Structures-AxesGroupParameterPlc[AxesGroupParameterPlc]
+- link:Structures-AxesGroupParameterPlcParameter[AxesGroupParameterPlcParameter]
+- link:Structures-AxesGroupParameterPlcOptionalCyclic[AxesGroupParameterPlcOptionalCyclic]
+- link:Structures-AxesGroupParameterRob[AxesGroupParameterRob]
+- link:Structures-AxesGroupParameterRobParameter[AxesGroupParameterRobParameter]
+- link:Structures-AxesGroupParameterRobOptionalCyclic[AxesGroupParameterRobOptionalCyclic]
+
+- link:Structures-AxesGroupState[AxesGroupState]
+- link:Structures-AxesGroupStateSynchronizing[AxesGroupStateSynchronizing]
+- link:Structures-AxesGroupStateDataChanged[AxesGroupStateDataChanged]
+- link:Structures-AxesGroupStateSyncStateNo[AxesGroupStateSyncStateNo]
+- link:Structures-AxesGroupStateSyncStatePlc[AxesGroupStateSyncStatePlc]
+- link:Structures-AxesGroupStateSyncStateRob[AxesGroupStateSyncStateRob]
+- link:Structures-AxesGroupStateSyncState[AxesGroupStateSyncState]
+====
+
 .Axis
 [%collapsible]
 ====

@@ -1,0 +1,10 @@
+== AxesGroupCyclic
+
+[cols="1,1,1,3", options="header"]
+|===
+| Parameter | Data Type                | Default Value | Description
+
+| PlcToRob  | AxesGroupCyclicPlcToRob  | -             | Cyclic data from PLC to Robot
+| RobToPlc  | AxesGroupCyclicRobToPlc  | -             | Cyclic data from Robot to PLC
+
+|===

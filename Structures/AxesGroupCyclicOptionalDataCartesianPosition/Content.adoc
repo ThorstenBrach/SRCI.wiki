@@ -1,0 +1,10 @@
+== AxesGroupCyclicOptionalDataCartesianPosition EXTENDS  RobotCartesianPositionShort
+
+[cols="1,1,1,3", options="header"]
+|===
+| Parameter         | Data Type                        | Default Value | Description
+
+| Active            | BOOL                             | -             | Indicates that this optional parameter will be used
+| CoordinateSystem  | RobotCoordinateSystemParameters  | -             | Corresponding coordinate systems
+
+|===

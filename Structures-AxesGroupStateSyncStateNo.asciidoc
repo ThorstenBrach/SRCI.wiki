@@ -1,0 +1,13 @@
+== AxesGroupStateSyncStateNo
+
+[cols="1,1,1,3", options="header"]
+|===
+| Parameter | Data Type | Default Value | Description
+
+| Tool      | USINT      | -             | Amount of unsynchronized tool data
+| Frame     | USINT      | -             | Amount of unsynchronized frame data
+| Load      | USINT      | -             | Amount of unsynchronized load data
+| WorkArea  | USINT      | -             | Amount of unsynchronized work areas
+
+|===
+

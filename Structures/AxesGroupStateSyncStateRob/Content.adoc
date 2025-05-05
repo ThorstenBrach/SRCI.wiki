@@ -1,0 +1,10 @@
+== AxesGroupStateSyncStateRob
+
+[cols="1,1,1,3", options="header"]
+|===
+| Parameter | Data Type                    | Default Value | Description
+
+| InSync    | AxesGroupStateSyncState      | -             | Synchronization state of the datasets
+| UnSyncNo  | AxesGroupStateSyncStateNo    | -             | Number of the datasets which have been changed locally
+
+|===

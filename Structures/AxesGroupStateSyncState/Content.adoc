@@ -1,0 +1,24 @@
+== AxesGroupStateSyncState
+
+[cols="1,1,1,3", options="header"]
+|===
+| Parameter          | Data Type | Default Value | Description
+
+| Tool               | BOOL      | -             | Tool
+| Frame              | BOOL      | -             | Frame
+| Load               | BOOL      | -             | Load
+| WorkArea           | BOOL      | -             | WorkArea
+| SwLimits           | BOOL      | -             | SwLimits
+| DefaultDynamics    | BOOL      | -             | DefaultDynamics
+| ReferenceDynamics  | BOOL      | -             | ReferenceDynamics
+| Bit07              | BOOL      | -             | Bit 07
+| Bit08              | BOOL      | -             | Bit 08
+| Bit09              | BOOL      | -             | Bit 09
+| Bit10              | BOOL      | -             | Bit 10
+| Bit11              | BOOL      | -             | Bit 11
+| Bit12              | BOOL      | -             | Bit 12
+| Bit13              | BOOL      | -             | Bit 13
+| Bit14              | BOOL      | -             | Bit 14
+| Bit15              | BOOL      | -             | Bit 15
+
+|===

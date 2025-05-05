@@ -1,0 +1,9 @@
+== AxesGroupCyclicOptionalDataJointPositionExt EXTENDS  RobotJointPositionExt
+
+[cols="1,1,1,3", options="header"]
+|===
+| Parameter | Data Type | Default Value | Description
+
+| Active    | BOOL      | FALSE         | Indicates that this optional parameter will be used
+
+|===

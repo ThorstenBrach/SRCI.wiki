@@ -1,0 +1,11 @@
+== AxesGroupParameterPlc
+
+[cols="1,1,1,3", options="header"]
+|===
+| Parameter      | Data Type                             | Default Value | Description
+
+| Parameter      | AxesGroupParameterPlcParameter        | -             | Parameter
+| OptionalCyclic | AxesGroupParameterPlcOptionalCyclic   | -             | Optional cyclic
+
+|===
+
