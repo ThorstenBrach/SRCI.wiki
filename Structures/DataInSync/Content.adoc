@@ -1,0 +1,16 @@
+== DataInSync
+
+[cols="1,1,1,3", options="header"]
+|===
+| Parameter                | Data Type | Default Value | Description
+
+| ToolsInSync              | BOOL      | -             | TRUE, if no tool has been modified
+| FramesInSync             | BOOL      | -             | TRUE, if no frame has been modified
+| LoadsInSync              | BOOL      | -             | TRUE, if no load has been modified
+| WorkAreasInSync          | BOOL      | -             | TRUE, if no work area has been modified
+| SoftwareLimitsInSync     | BOOL      | -             | TRUE, if no software limit has been modified
+| DefaultDynamicsInSync    | BOOL      | -             | TRUE, if no default dynamic parameter has been modified
+| ReferenceDynamicsInSync  | BOOL      | -             | TRUE, if no reference dynamic parameter has been modified
+
+|===
+

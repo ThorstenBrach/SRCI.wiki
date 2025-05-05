@@ -1,0 +1,12 @@
+== RobotJointCurrentShort
+
+[cols="1,1,1,3", options="header"]
+|===
+| Parameter | Data Type | Default Value | Description
+| J1        | REAL      | -             | Current of first joint of the robot
+| J2        | REAL      | -             | Current of second joint of the robot
+| J3        | REAL      | -             | Current of third joint of the robot
+| J4        | REAL      | -             | Current of fourth joint of the robot
+| J5        | REAL      | -             | Current of fifth joint of the robot
+| J6        | REAL      | -             | Current of sixth joint of the robot
+|===

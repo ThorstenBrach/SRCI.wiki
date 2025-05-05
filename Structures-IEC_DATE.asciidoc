@@ -1,0 +1,3 @@
+== IEC_DATE
+
+Alias for UINT

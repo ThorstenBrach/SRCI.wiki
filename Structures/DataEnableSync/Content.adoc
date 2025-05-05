@@ -1,0 +1,15 @@
+== DataEnableSync
+
+[cols="1,1,1,3", options="header"]
+|===
+| Parameter                   | Data Type | Default Value | Description
+
+| EnableSyncTool              | BOOL      | -             | Set TRUE (default), to activate the synchronization-related comparison mechanism for tool data
+| EnableSyncFrame             | BOOL      | -             | Set TRUE (default), to activate the synchronization-related comparison mechanism for frame data
+| EnableSyncLoad              | BOOL      | -             | Set TRUE (default), to activate the synchronization-related comparison mechanism for load data
+| EnableSyncWorkArea          | BOOL      | -             | Set TRUE (default), to activate the synchronization-related comparison mechanism for work area data
+| EnableSyncSWLimits          | BOOL      | -             | Set TRUE (default), to activate the synchronization-related comparison mechanism for software limits
+| EnableSyncDefaultDynamics   | BOOL      | -             | Set TRUE (default), to activate the synchronization-related comparison mechanism for default dynamics
+| EnableSyncReferenceDynamics | BOOL      | -             | Set TRUE (default), to activate the synchronization-related comparison mechanism for reference dynamics
+
+|===

@@ -22,132 +22,6 @@
 - link:./BasicPrinciples-BasicDataTypes[Basic Data-Types]
 ====
 
-== Enumerations
-
-.ArmConfig
-[%collapsible]
-====
-- link:Enumerations-ArmConfig-ArmConfigElbow[ArmConfigElbow]
-- link:Enumerations-ArmConfig-ArmConfigShoulder[ArmConfigShoulder]
-- link:Enumerations-ArmConfig-ArmConfigWrist[ArmConfigWrist]
-====
-
-.Events
-[%collapsible]
-====
-- link:Enumerations-Events-RobotLibraryErrorIdEnum[RobotLibraryErrorIdEnum]
-- link:Enumerations-Events-RobotLibraryInfoIdEnum[RobotLibraryInfoIdEnum]
-- link:Enumerations-Events-RobotLibraryWarningIdEnum[RobotLibraryWarningIdEnum]
-====
-
-.Flag
-[%collapsible]
-====
-- link:Enumerations-Flag-SequenceFlagEnum[SequenceFlagEnum]
-- link:Enumerations-Flag-SequenceFlag[SequenceFlag]
-====
-
-.Level
-[%collapsible]
-====
-- link:Enumerations-Level-LogLevelEnum[LogLevelEnum]
-- link:Enumerations-Level-LogLevel[LogLevel]
-- link:Enumerations-Level-MessageLevelEnum[MessageLevelEnum]
-- link:Enumerations-Level-MessageLevel[MessageLevel]
-====
-
-.Miscellaneous
-[%collapsible]
-====
-- link:Enumerations-Miscellaneous-AxisUnit[AxisUnit]
-- link:Enumerations-Miscellaneous-CircPlane[CircPlane]
-- link:Enumerations-Miscellaneous-ComDirection[ComDirection]
-- link:Enumerations-Miscellaneous-ControlHalfByte[ControlHalfByte]
-- link:Enumerations-Miscellaneous-ErrorReaction[ErrorReaction]
-- link:Enumerations-Miscellaneous-LoadMeasurementSteps[LoadMeasurementSteps]
-- link:Enumerations-Miscellaneous-PathChoice[PathChoice]
-- link:Enumerations-Miscellaneous-ReferenceElement[ReferenceElement]
-- link:Enumerations-Miscellaneous-Severity[Severity]
-- link:Enumerations-Miscellaneous-SyncDirection[SyncDirection]
-- link:Enumerations-Miscellaneous-SyncReaction[SyncReaction]
-- link:Enumerations-Miscellaneous-SyncTime[SyncTime]
-- link:Enumerations-Miscellaneous-TriggerCondition[TriggerCondition]
-- link:Enumerations-Miscellaneous-UnitLimitAxis[UnitLimitAxis]
-====
-
-.Mode
-[%collapsible]
-====
-- link:Enumerations-Mode-AbortingModeEnum[AbortingModeEnum]
-- link:Enumerations-Mode-AbortingMode[AbortingMode]
-- link:Enumerations-Mode-BlendingMode[BlendingMode]
-- link:Enumerations-Mode-CircMode[CircMode]
-- link:Enumerations-Mode-ConnectionMode[ConnectionMode]
-- link:Enumerations-Mode-DefinitionMode[DefinitionMode]
-- link:Enumerations-Mode-DetectionMode[DetectionMode]
-- link:Enumerations-Mode-ErrorTriggerMode[ErrorTriggerMode]
-- link:Enumerations-Mode-ExecutionMode[ExecutionMode]
-- link:Enumerations-Mode-FrameCalculationMode[FrameCalculationMode]
-- link:Enumerations-Mode-InterpolationMode[InterpolationMode]
-- link:Enumerations-Mode-JogMode[JogMode]
-- link:Enumerations-Mode-LimitMode[LimitMode]
-- link:Enumerations-Mode-LoadMeasurementMode[LoadMeasurementMode]
-- link:Enumerations-Mode-LogonMode[LogonMode]
-- link:Enumerations-Mode-MeasuringIoMode[MeasuringIoMode]
-- link:Enumerations-Mode-MeasuringUnitMode[MeasuringUnitMode]
-- link:Enumerations-Mode-OperationMode[OperationMode]
-- link:Enumerations-Mode-OriMode[OriMode]
-- link:Enumerations-Mode-OrientationMode[OrientationMode]
-- link:Enumerations-Mode-ProcessingModeEnum[ProcessingModeEnum]
-- link:Enumerations-Mode-ProcessingMode[ProcessingMode]
-- link:Enumerations-Mode-ResistanceForceMode[ResistanceForceMode]
-- link:Enumerations-Mode-ReturnMode[ReturnMode]
-- link:Enumerations-Mode-SensorConnectionMode[SensorConnectionMode]
-- link:Enumerations-Mode-SingularityAvoidanceMode[SingularityAvoidanceMode]
-- link:Enumerations-Mode-SplineMode[SplineMode]
-- link:Enumerations-Mode-StepMode[StepMode]
-- link:Enumerations-Mode-StopMode[StopMode]
-- link:Enumerations-Mode-SyncInMode[SyncInMode]
-- link:Enumerations-Mode-SyncMode[SyncMode]
-- link:Enumerations-Mode-ThresholdMode[ThresholdMode]
-- link:Enumerations-Mode-ToolCalculationMode[ToolCalculationMode]
-- link:Enumerations-Mode-TrajectoryMode[TrajectoryMode]
-- link:Enumerations-Mode-TransformMode[TransformMode]
-- link:Enumerations-Mode-TriggerModeIo[TriggerModeIo]
-- link:Enumerations-Mode-TriggerModeLimit[TriggerModeLimit]
-- link:Enumerations-Mode-TriggerModeMeasurement[TriggerModeMeasurement]
-- link:Enumerations-Mode-TriggerReactionMode[TriggerReactionMode]
-- link:Enumerations-Mode-TurnMode[TurnMode]
-- link:Enumerations-Mode-WorkAreaReactionMode[WorkAreaReactionMode]
-====
-
-.State
-[%collapsible]
-====
-- link:Enumerations-State-ActiveCommandRegisterState[ActiveCommandRegisterState]
-- link:Enumerations-State-BufferStateCmd[BufferStateCmd]
-- link:Enumerations-State-BufferStateRsp[BufferStateRsp]
-- link:Enumerations-State-CmdMessageState[CmdMessageState]
-- link:Enumerations-State-InitializationState[InitializationState]
-- link:Enumerations-State-RaPowerState[RaPowerState]
-- link:Enumerations-State-RaSequenceState[RaSequenceState]
-- link:Enumerations-State-RiState[RiState]
-- link:Enumerations-State-TelegramState[TelegramState]
-====
-
-.Type
-[%collapsible]
-====
-- link:Enumerations-Type-AreaType[AreaType]
-- link:Enumerations-Type-CmdType[CmdType]
-- link:Enumerations-Type-ConveyorType[ConveyorType]
-- link:Enumerations-Type-DataType[DataType]
-- link:Enumerations-Type-MessageType[MessageType]
-- link:Enumerations-Type-ReferenceType[ReferenceType]
-- link:Enumerations-Type-UnitType[UnitType]
-====
-
-
 == Function-Blocks
 
 .Additional commands
@@ -335,6 +209,265 @@
 - link:FunctionBlocks-Write-MC_WriteToolDataFB[MC_WriteToolDataFB]
 ====
 
+== Functions
+
+====
+====
+
+== Enumerations
+
+.ArmConfig
+[%collapsible]
+====
+- link:Enumerations-ArmConfigElbow[ArmConfigElbow]
+- link:Enumerations-ArmConfigShoulder[ArmConfigShoulder]
+- link:Enumerations-ArmConfigWrist[ArmConfigWrist]
+====
+
+.Events
+[%collapsible]
+====
+- link:Enumerations-RobotLibraryErrorIdEnum[RobotLibraryErrorIdEnum]
+- link:Enumerations-RobotLibraryInfoIdEnum[RobotLibraryInfoIdEnum]
+- link:Enumerations-RobotLibraryWarningIdEnum[RobotLibraryWarningIdEnum]
+====
+
+.Flag
+[%collapsible]
+====
+- link:Enumerations-SequenceFlagEnum[SequenceFlagEnum]
+- link:Enumerations-SequenceFlag[SequenceFlag]
+====
+
+.Level
+[%collapsible]
+====
+- link:Enumerations-LogLevelEnum[LogLevelEnum]
+- link:Enumerations-LogLevel[LogLevel]
+- link:Enumerations-MessageLevelEnum[MessageLevelEnum]
+- link:Enumerations-MessageLevel[MessageLevel]
+====
+
+.Miscellaneous
+[%collapsible]
+====
+- link:Enumerations-AxisUnit[AxisUnit]
+- link:Enumerations-CircPlane[CircPlane]
+- link:Enumerations-ComDirection[ComDirection]
+- link:Enumerations-ControlHalfByte[ControlHalfByte]
+- link:Enumerations-ErrorReaction[ErrorReaction]
+- link:Enumerations-LoadMeasurementSteps[LoadMeasurementSteps]
+- link:Enumerations-PathChoice[PathChoice]
+- link:Enumerations-ReferenceElement[ReferenceElement]
+- link:Enumerations-Severity[Severity]
+- link:Enumerations-UnitLimitAxis[UnitLimitAxis]
+====
+
+.Mode
+[%collapsible]
+====
+- link:Enumerations-AbortingModeEnum[AbortingModeEnum]
+- link:Enumerations-AbortingMode[AbortingMode]
+- link:Enumerations-BlendingMode[BlendingMode]
+- link:Enumerations-CircMode[CircMode]
+- link:Enumerations-ConnectionMode[ConnectionMode]
+- link:Enumerations-DefinitionMode[DefinitionMode]
+- link:Enumerations-DetectionMode[DetectionMode]
+- link:Enumerations-ExecutionMode[ExecutionMode]
+- link:Enumerations-FrameCalculationMode[FrameCalculationMode]
+- link:Enumerations-InterpolationMode[InterpolationMode]
+- link:Enumerations-JogMode[JogMode]
+- link:Enumerations-LimitMode[LimitMode]
+- link:Enumerations-LoadMeasurementMode[LoadMeasurementMode]
+- link:Enumerations-LogonMode[LogonMode]
+- link:Enumerations-MeasuringIoMode[MeasuringIoMode]
+- link:Enumerations-MeasuringUnitMode[MeasuringUnitMode]
+- link:Enumerations-OperationMode[OperationMode]
+- link:Enumerations-OriMode[OriMode]
+- link:Enumerations-OrientationMode[OrientationMode]
+- link:Enumerations-ProcessingModeEnum[ProcessingModeEnum]
+- link:Enumerations-ProcessingMode[ProcessingMode]
+- link:Enumerations-ResistanceForceMode[ResistanceForceMode]
+- link:Enumerations-ReturnMode[ReturnMode]
+- link:Enumerations-SensorConnectionMode[SensorConnectionMode]
+- link:Enumerations-SingularityAvoidanceMode[SingularityAvoidanceMode]
+- link:Enumerations-SplineMode[SplineMode]
+- link:Enumerations-StepMode[StepMode]
+- link:Enumerations-StopMode[StopMode]
+- link:Enumerations-ThresholdMode[ThresholdMode]
+- link:Enumerations-ToolCalculationMode[ToolCalculationMode]
+- link:Enumerations-TrajectoryMode[TrajectoryMode]
+- link:Enumerations-TransformMode[TransformMode]
+- link:Enumerations-TurnMode[TurnMode]
+- link:Enumerations-WorkAreaReactionMode[WorkAreaReactionMode]
+====
+
+.State
+[%collapsible]
+====
+- link:Enumerations-ActiveCommandRegisterState[ActiveCommandRegisterState]
+- link:Enumerations-BufferStateCmd[BufferStateCmd]
+- link:Enumerations-BufferStateRsp[BufferStateRsp]
+- link:Enumerations-CmdMessageState[CmdMessageState]
+- link:Enumerations-InitializationState[InitializationState]
+- link:Enumerations-RaPowerState[RaPowerState]
+- link:Enumerations-RaSequenceState[RaSequenceState]
+- link:Enumerations-RiState[RiState]
+- link:Enumerations-TelegramState[TelegramState]
+====
+
+.Sync
+[%collapsible]
+====
+- link:Enumerations-SyncDirection[SyncDirection]
+- link:Enumerations-SyncReaction[SyncReaction]
+- link:Enumerations-SyncTime[SyncTime]
+- link:Enumerations-SyncInMode[SyncInMode]
+- link:Enumerations-SyncMode[SyncMode]
+====
+
+
+.Trigger
+[%collapsible]
+====
+- link:Enumerations-TriggerCondition[TriggerCondition]
+- link:Enumerations-ErrorTriggerMode[ErrorTriggerMode]
+- link:Enumerations-TriggerModeIo[TriggerModeIo]
+- link:Enumerations-TriggerModeLimit[TriggerModeLimit]
+- link:Enumerations-TriggerModeMeasurement[TriggerModeMeasurement]
+- link:Enumerations-TriggerReactionMode[TriggerReactionMode]
+
+====
+
+
+.Type
+[%collapsible]
+====
+- link:Enumerations-AreaType[AreaType]
+- link:Enumerations-CmdType[CmdType]
+- link:Enumerations-ConveyorType[ConveyorType]
+- link:Enumerations-DataType[DataType]
+- link:Enumerations-MessageType[MessageType]
+- link:Enumerations-ReferenceType[ReferenceType]
+- link:Enumerations-UnitType[UnitType]
+====
+
+== Structures
+
+.Axis
+[%collapsible]
+====
+- link:Structures-AxisExternalUnit[AxisExternalUnit]
+- link:Structures-AxisExternalUsed[AxisExternalUsed]
+- link:Structures-AxisJointUnit[AxisJointUnit]
+- link:Structures-AxisJointUsed[AxisJointUsed]
+====
+
+.Cartesian
+[%collapsible]
+====
+- link:Structures-RobotCartesianForceExt[RobotCartesianForceExt]
+- link:Structures-RobotCartesianForceShort[RobotCartesianForceShort]
+- link:Structures-RobotCartesianForce[RobotCartesianForce]
+- link:Structures-RobotCartesianPositionBase[RobotCartesianPositionBase]
+- link:Structures-RobotCartesianPositionExt[RobotCartesianPositionExt]
+- link:Structures-RobotCartesianPositionShort[RobotCartesianPositionShort]
+- link:Structures-RobotCartesianPosition[RobotCartesianPosition]
+====
+
+.Common
+[%collapsible]
+====
+- link:Structures-RobotCoordinateSystemParameters[RobotCoordinateSystemParameters]
+- link:Structures-CoordinateSystem[CoordinateSystem]
+====
+
+
+.Data
+[%collapsible]
+====
+- link:Structures-Frame[Frame]
+- link:Structures-FrameData[FrameData]
+- link:Structures-Load[Load]
+- link:Structures-LoadData[LoadData]
+- link:Structures-Tool[Tool]
+- link:Structures-ToolData[ToolData]
+- link:Structures-RobotWorkArea[RobotWorkArea]
+- link:Structures-RobotWorkAreaData[RobotWorkAreaData]
+- link:Structures-RobotSubProgramData[RobotSubProgramData]
+- link:Structures-SplineData[SplineData]
+====
+
+.DateAndTime
+[%collapsible]
+====
+- link:Structures-IEC_DATE[IEC_DATE]
+- link:Structures-IEC_TIMESTAMP[IEC_TIMESTAMP]
+- link:Structures-IEC_TIME[IEC_TIME]
+====
+
+.Dynamics
+[%collapsible]
+====
+- link:Structures-DefaultDynamics[DefaultDynamics]
+- link:Structures-ReferenceDynamics[ReferenceDynamics]
+====
+
+.Joint
+[%collapsible]
+====
+- link:Structures-RobotJointCurrentExt[RobotJointCurrentExt]
+- link:Structures-RobotJointCurrentShort[RobotJointCurrentShort]
+- link:Structures-RobotJointCurrent[RobotJointCurrent]
+- link:Structures-RobotJointPositionExt[RobotJointPositionExt]
+- link:Structures-RobotJointPositionShort[RobotJointPositionShort]
+- link:Structures-RobotJointPosition[RobotJointPosition]
+====
+
+.Miscellaneous
+[%collapsible]
+====
+- link:Structures-AlarmMessage[AlarmMessage]
+- link:Structures-ArmConfigParameter[ArmConfigParameter]
+- link:Structures-AuxOffset[AuxOffset]
+- link:Structures-AxesGroupAcyclic[AxesGroupAcyclic]
+- link:Structures-DHParameter[DHParameter]
+- link:Structures-ExecutionModeAllowed[ExecutionModeAllowed]
+- link:Structures-ExternalAxesFlags[ExternalAxesFlags]
+- link:Structures-ForceStatus[ForceStatus]
+- link:Structures-FragmentAction[FragmentAction]
+- link:Structures-JogControl[JogControl]
+- link:Structures-MeasuringInputResult[MeasuringInputResult]
+- link:Structures-ProcessingModeAllowed[ProcessingModeAllowed]
+- link:Structures-RCSupportedFunctions[RCSupportedFunctions]
+- link:Structures-RaStatusWord[RaStatusWord]
+- link:Structures-RobotAxesFlags[RobotAxesFlags]
+- link:Structures-SystemTime[SystemTime]
+- link:Structures-TrackingStatus[TrackingStatus]
+- link:Structures-TurnNumber[TurnNumber]
+- link:Structures-UserData[UserData]
+- link:Structures-VersionStruct[VersionStruct]
+====
+
+.Limits
+[%collapsible]
+====
+- link:Structures-RobotWorkAreaDataLimitCartesian[RobotWorkAreaDataLimitCartesian]
+- link:Structures-RobotWorkAreaDataLimitJoint[RobotWorkAreaDataLimitJoint]
+- link:Structures-SWLimits[SWLimits]
+====
+
+
+.Sync
+[%collapsible]
+====
+- link:Structures-DataEnableSync[DataEnableSync]
+- link:Structures-DataInSync[DataInSync]
+- link:Structures-SyncUserInteraction[SyncUserInteraction]
+- link:Structures-SynchronizationModes[SynchronizationModes]
+====
+
+
 == Robot specific information
 [%collapsible]
 ====
@@ -355,6 +488,12 @@
 - link:RobotSpecificInformation-Yaskawa[Yaskawa]
 - link:RobotSpecificInformation-iNextBot[iNextBot]
 ====
+
+
+== License
+
+- link:https://github.com/ThorstenBrach/SRCI/blob/main/LICENSE[License]
+
 
 == FAQ
 

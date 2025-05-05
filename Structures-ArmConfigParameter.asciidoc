@@ -1,0 +1,9 @@
+== ArmConfigParameter
+
+[cols="1,1,1,3", options="header"]
+|===
+| Parameter | Data Type          | Default Value | Description
+| Shoulder  | ArmConfigShoulder  | -             | Configuration of shoulder
+| Elbow     | ArmConfigElbow     | -             | Configuration of elbow
+| Wrist     | ArmConfigWrist     | -             | Configuration of wrist
+|===

@@ -1,0 +1,14 @@
+== SyncUserInteraction
+
+[cols="1,1,1,3", options="header"]
+|===
+| Parameter         | Data Type | Default Value | Description
+| Tool              | BOOL      | -             | Synchronization of tool needs user interaction
+| Frame             | BOOL      | -             | Synchronization of frame needs user interaction
+| Load              | BOOL      | -             | Synchronization of load needs user interaction
+| WorkAreas         | BOOL      | -             | Synchronization of work areas needs user interaction
+| SWLimits          | BOOL      | -             | Synchronization of SW limits needs user interaction
+| DefaultDynamics   | BOOL      | -             | Synchronization of default dynamics needs user interaction
+| ReferenceDynamics | BOOL      | -             | Synchronization of reference dynamics needs user interaction
+
+|===

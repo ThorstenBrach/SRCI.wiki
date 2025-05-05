@@ -1,0 +1,16 @@
+== ExecutionModeAllowed
+
+[cols="1,1,1,3", options="header"]
+|===
+| Parameter           | Data Type | Default Value | Description
+
+| PRIMARY_SEQ         | BOOL      | -             | –
+| PRIMARY_SEQ_ABORT   | BOOL      | -             | –
+| SECONDARY_SEQ       | BOOL      | -             | –
+| SECONDARY_SEQ_ABORT | BOOL      | -             | –
+| PAR                 | BOOL      | TRUE          | –
+| PAR_TASK            | BOOL      | -             | –
+| PAR_TRIGGER         | BOOL      | -             | –
+| PAR_TRIGGER_TASK    | BOOL      | -             | –
+
+|===

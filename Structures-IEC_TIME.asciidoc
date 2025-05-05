@@ -1,0 +1,3 @@
+== IEC_TIME
+
+Alias for TIME_OF_DAY

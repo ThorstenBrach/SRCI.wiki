@@ -1,0 +1,10 @@
+== RobotWorkAreaDataLimitCartesian
+
+[cols="1,1,1,3", options="header"]
+|===
+| Parameter  | Data Type | Default Value | Description
+| LowerLimit | REAL      | -             | Distance in negative direction (relates to AreaType Box, Cylinder and Sphere)
+| UpperLimit | REAL      | -             | Distance in positive direction (relates to AreaType Box, Cylinder and Sphere)
+|===
+
+

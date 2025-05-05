@@ -1,0 +1,11 @@
+== RobotJointPositionExt
+
+[cols="1,1,1,3", options="header"]
+|===
+| Parameter | Data Type | Default Value | Description
+| E2        | REAL      | -             | Position of second external axis
+| E3        | REAL      | -             | Position of third external axis
+| E4        | REAL      | -             | Position of fourth external axis
+| E5        | REAL      | -             | Position of fifth external axis
+| E6        | REAL      | -             | Position of sixth external axis
+|===

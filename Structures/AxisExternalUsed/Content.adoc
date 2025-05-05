@@ -1,0 +1,12 @@
+== AxisExternalUsed
+
+[cols="1,1,1,3", options="header"]
+|===
+| Parameter | Data Type | Default Value | Description
+| E1        | BOOL      | FALSE          | External Axis 1 used
+| E2        | BOOL      | FALSE          | External Axis 2 used
+| E3        | BOOL      | FALSE          | External Axis 3 used
+| E4        | BOOL      | FALSE          | External Axis 4 used
+| E5        | BOOL      | FALSE          | External Axis 5 used
+| E6        | BOOL      | FALSE          | External Axis 6 used
+|===
