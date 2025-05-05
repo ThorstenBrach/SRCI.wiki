@@ -123,7 +123,9 @@ Work in progress – more content coming soon.
 == :clipboard: Examples: [[Examples]]
 
 
-=== Declaration
+.Declaration 
+[%collapsible]
+====
 [source, ST]
 ----
 VAR_GLOBAL
@@ -162,23 +164,26 @@ VAR_GLOBAL
 
 END_VAR
 ----
+====
 
 
-=== Parameterize RobotTask
+.Parameterization
+[%collapsible]
+====
 [source, ST]
 ----
 // Communication settings
-RobotTask.ParCfg.Com.LifeSignTimeOut                                  := T#100MS;
-RobotTask.ParCfg.Com.TelegramLengthPlcToRob                           := 256;
-RobotTask.ParCfg.Com.TelegramLengthRobToPlc                           := 256;
+RobotTask.ParCfg.Com.LifeSignTimeOut                        := T#100MS;
+RobotTask.ParCfg.Com.TelegramLengthPlcToRob                 := 256;
+RobotTask.ParCfg.Com.TelegramLengthRobToPlc                 := 256;
 
 // PLC settings
-RobotTask.ParCfg.PLC.CycleTime                                        := REAL_TO_TIME(UDINT_TO_REAL(TwinCAT_SystemInfoVarList._TaskInfo[1].CycleTime)/10000);
-RobotTask.ParCfg.PLC.Parameter.ManufacturedID                         := 99;                     
-RobotTask.ParCfg.PLC.Parameter.OrderID                                := '12345678901234567890'; 
-RobotTask.ParCfg.PLC.Parameter.SerialNumber                           := '1234567890123456';     
-RobotTask.ParCfg.PLC.Parameter.FirmwareVersion                        := '12345678';             
-RobotTask.ParCfg.PLC.Parameter.InterfaceVersion                       := '1.3';                  
+RobotTask.ParCfg.PLC.CycleTime                              := REAL_TO_TIME(UDINT_TO_REAL(TwinCAT_SystemInfoVarList._TaskInfo[1].CycleTime)/10000);
+RobotTask.ParCfg.PLC.Parameter.ManufacturedID               := 99;                     
+RobotTask.ParCfg.PLC.Parameter.OrderID                      := '12345678901234567890'; 
+RobotTask.ParCfg.PLC.Parameter.SerialNumber                 := '1234567890123456';     
+RobotTask.ParCfg.PLC.Parameter.FirmwareVersion              := '12345678';             
+RobotTask.ParCfg.PLC.Parameter.InterfaceVersion             := '1.3';                  
 
 // PLC synchronization settings
 RobotTask.ParCfg.PLC.Parameter.SynchronizationModes.Tool             [SyncTime.DURING_START_UP] := SyncMode.SERVER_TO_CLIENT;
@@ -243,8 +248,11 @@ RobotTask.ParCfg.Rob.OptionalCyclic.Bit13                   := FALSE;
 RobotTask.ParCfg.Rob.OptionalCyclic.Bit14                   := FALSE;    
 RobotTask.ParCfg.Rob.OptionalCyclic.Bit15                   := FALSE;  
 ----
+====
 
-=== Call
+.Call
+[%collapsible]
+====
 [source, ST]
 ----
 // Call Robot Task
@@ -269,7 +277,7 @@ RobotTask(  RobotName           := 'SRCI_Robot',
           );
 
 ----
-
+====
 
 == :bulb: Additional Information: [[AdditionalInformation]]
 Work in progress – more content coming soon.
