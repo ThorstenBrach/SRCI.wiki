@@ -9,9 +9,7 @@ Classification: Core functions
 Quick Links :
 
 -  <<Description>> 
--  <<VAR_INPUT>> 
--  <<VAR_IN_OUT>> 
--  <<VAR_OUTPUT>> 
+-  <<FB_Variables>> 
 -  <<TimingDiagram>> 
 -  <<Examples>> 
 -  <<AdditionalInformation>> 
@@ -49,7 +47,7 @@ The function also handles message logging, provides user data storage, and suppo
 
 
 
-== :gear: VAR_INPUT: [[VAR_INPUT]]
+== :gear: FB_Variables: [[FB_Variables]]
 
 .VAR_INPUT
 [%collapsible]
@@ -69,7 +67,6 @@ The function also handles message logging, provides user data storage, and suppo
 |===
 ====
 
-== :gear: VAR_IN_OUT: [[VAR_IN_OUT]]
 .VAR_IN_OUT
 [%collapsible]
 ====
@@ -91,9 +88,6 @@ The function also handles message logging, provides user data storage, and suppo
 | AxesGroup         | AxesGroup                                                                                         | -             | Robot assignment of function             | M
 |===
 ====
-
-
-== :gear: VAR_OUTPUT: [[VAR_OUTPUT]]
 
 .VAR_OUTPUT
 [%collapsible]
