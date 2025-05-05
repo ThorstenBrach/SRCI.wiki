@@ -3,7 +3,7 @@ import re
 
 # === KONFIGURATION ===
 WORKING_DIR = "."
-KEEP_FILES = {"Home.asciidoc", "_sidebar.asciidoc"}
+KEEP_FILES = {"Home.asciidoc", "_sidebar.asciidoc", "_Footer.asciidoc"}
 SIDEBAR_FILE = "SidebarTemplate.asciidoc"
 
 # === SCHRITT 1: Alte .asciidoc-Dateien im Root löschen (außer Ausnahmen)
