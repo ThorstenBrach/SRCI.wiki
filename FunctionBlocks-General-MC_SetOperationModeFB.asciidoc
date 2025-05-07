@@ -19,9 +19,8 @@ Quick Links :
 
 == :memo: Description: [[Description]]
 
-Work in progress – more content coming soon.
-
-Thanks for visiting - I really appreciate your interest in my SRCI project!
+Switch operation mode of RC (Automatic External, T1 External,
+T2 External).
 
 
 == :gear: Inputs: [[Inputs]]

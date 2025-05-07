@@ -19,9 +19,7 @@ Quick Links :
 
 == :memo: Description: [[Description]]
 
-Work in progress – more content coming soon.
-
-Thanks for visiting - I really appreciate your interest in my SRCI project!
+Abort actual movement and delete buffer.
 
 
 == :gear: Inputs: [[Inputs]]

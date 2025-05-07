@@ -19,9 +19,8 @@ Quick Links :
 
 == :memo: Description: [[Description]]
 
-Work in progress – more content coming soon.
-
-Thanks for visiting - I really appreciate your interest in my SRCI project!
+Read error codes of pending errors and move them into user data
+block "RobotData".
 
 
 == :gear: Inputs: [[Inputs]]

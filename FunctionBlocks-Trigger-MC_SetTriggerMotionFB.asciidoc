@@ -19,9 +19,8 @@ Quick Links :
 
 == :memo: Description: [[Description]]
 
-Work in progress – more content coming soon.
-
-Thanks for visiting - I really appreciate your interest in my SRCI project!
+Trigger an action based on a motion related parameter (e.g.
+progress of trajectory).
 
 
 == :gear: Inputs: [[Inputs]]

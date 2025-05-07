@@ -19,9 +19,7 @@ Quick Links :
 
 == :memo: Description: [[Description]]
 
-Work in progress – more content coming soon.
-
-Thanks for visiting - I really appreciate your interest in my SRCI project!
+Push robot: Robot calculates opposite vector and moves slowly in that direction.
 
 
 == :gear: Inputs: [[Inputs]]

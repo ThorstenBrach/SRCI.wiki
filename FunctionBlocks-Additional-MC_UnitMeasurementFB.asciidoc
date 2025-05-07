@@ -19,9 +19,9 @@ Quick Links :
 
 == :memo: Description: [[Description]]
 
-Work in progress – more content coming soon.
-
-Thanks for visiting - I really appreciate your interest in my SRCI project!
+Measure the length of objects in the cartesian space, execution
+time for specified section of a job or signal output time of a
+specified signal.
 
 
 == :gear: Inputs: [[Inputs]]

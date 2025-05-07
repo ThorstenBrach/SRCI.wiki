@@ -19,9 +19,8 @@ Quick Links :
 
 == :memo: Description: [[Description]]
 
-Work in progress – more content coming soon.
-
-Thanks for visiting - I really appreciate your interest in my SRCI project!
+Enables the RC to apply user defined force/ torque through RA’s
+TCP movement.
 
 
 == :gear: Inputs: [[Inputs]]

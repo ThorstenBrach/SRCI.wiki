@@ -19,9 +19,8 @@ Quick Links :
 
 == :memo: Description: [[Description]]
 
-Work in progress – more content coming soon.
-
-Thanks for visiting - I really appreciate your interest in my SRCI project!
+Command several interpolated movement of robot arm on linear
+paths from actual position.
 
 
 == :gear: Inputs: [[Inputs]]

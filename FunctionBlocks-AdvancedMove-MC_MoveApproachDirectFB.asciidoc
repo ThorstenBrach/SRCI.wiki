@@ -19,9 +19,8 @@ Quick Links :
 
 == :memo: Description: [[Description]]
 
-Work in progress – more content coming soon.
-
-Thanks for visiting - I really appreciate your interest in my SRCI project!
+Direct Move to target position through auxiliary position defined
+by offset in all dimensions (movement to target posi tion PTP).
 
 
 == :gear: Inputs: [[Inputs]]

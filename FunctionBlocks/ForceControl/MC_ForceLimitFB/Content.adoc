@@ -19,9 +19,8 @@ Quick Links :
 
 == :memo: Description: [[Description]]
 
-Work in progress – more content coming soon.
-
-Thanks for visiting - I really appreciate your interest in my SRCI project!
+Commands specified reaction from RA when defined force/torque
+detected.
 
 
 == :gear: Inputs: [[Inputs]]

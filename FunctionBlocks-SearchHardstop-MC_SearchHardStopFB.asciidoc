@@ -19,9 +19,8 @@ Quick Links :
 
 == :memo: Description: [[Description]]
 
-Work in progress – more content coming soon.
-
-Thanks for visiting - I really appreciate your interest in my SRCI project!
+Move robot into contact with obstruction (mechanical Limit) and
+hold it in this position.
 
 
 == :gear: Inputs: [[Inputs]]

@@ -19,9 +19,7 @@ Quick Links :
 
 == :memo: Description: [[Description]]
 
-Work in progress – more content coming soon.
-
-Thanks for visiting - I really appreciate your interest in my SRCI project!
+Reads and writes specific configuration parameters on RC that are required for the RI to work.
 
 
 == :gear: Inputs: [[Inputs]]
