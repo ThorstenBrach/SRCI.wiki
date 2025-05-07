@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="generator" content="Asciidoctor 2.0.22">
-<title>MC_EnableRobotFB</title>
+<title>MC_SetSequenceFB</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700">
 <style>
 /*! Asciidoctor default stylesheet | MIT License | https://asciidoctor.org */
@@ -436,7 +436,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </head>
 <body class="article">
 <div id="header">
-<h1>MC_EnableRobotFB</h1>
+<h1>MC_SetSequenceFB</h1>
 </div>
 <div id="content">
 <div id="preamble">
@@ -482,7 +482,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <h2 id="Description">:memo: Description:</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Enable/Disable robot into RA power state "Enabled".</p>
+<p>Set active sequence.</p>
 </div>
 </div>
 </div>
@@ -534,42 +534,35 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Name</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">STRING[20]</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">'&lt;cmd_name&gt;'</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">User defined command name</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">O</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">ExecMode</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">ExecutionMode</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">SEQUENCE_PRIMARY</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ExecutionMode.PARALLEL</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Execution mode of the command</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">M</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Priority</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">PriorityMode</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">NORMAL</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PriorityMode.NORMAL</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Priority of the command</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">M</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">AxesGroup</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">AxesGroup</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Robot group assigned to the function</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">M</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Enable</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Execute</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">BOOL</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">FALSE</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Enable / Disable the command at rising / falling edge</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Start of the command at the rising edge</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">M</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">ParCmd</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#EnableRobotParCmd">[EnableRobotParCmd]</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">FALSE</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#SetSequenceParCmd">[SetSequenceParCmd]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Command specific parameter</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">M</p></td>
 </tr>
@@ -647,21 +640,21 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Error</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">BOOL</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">FALSE</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Error occurred during execution. See ErrorID for details</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">M</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">ErrorID</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">WORD</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Error ID as raw value for error diagnosis</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">M</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">ErrorIDEnum</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">RobotLibraryErrorIdEnum</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">NONE</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Error ID as enumeration for error diagnosis</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">M</p></td>
 </tr>
@@ -675,49 +668,49 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">WarningID</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">WORD</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Warning ID as raw value for identifying warnings</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">M</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">WarningIDEnum</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">RobotLibraryWarningIdEnum</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Warning ID as enumeration for identifying warning</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">M</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">InfoID</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">WORD</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Info ID for as raw value for identifying additional information</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">M</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">InfoIDEnum</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">RobotLibraryInfoIdEnum</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Info ID for as enumeration for identifying additional information</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">M</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Enabled</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Done</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">BOOL</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">FALSE</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Command enabled successfully</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Command executed successfully</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">M</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Busy</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">BOOL</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">FALSE</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Function block is being processed</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">M</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">CommmandBuffered</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">BOOL</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">FALSE</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Command was transferred to the robot-controller and confirmed</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">M</p></td>
 </tr>
@@ -731,7 +724,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <h2 id="FB_Structures">:gear: FB Structures:</h2>
 <div class="sectionbody">
 <details>
-<summary class="title">EnableRobotParCmd <a id="EnableRobotParCmd"></a></summary>
+<summary class="title">SetSequenceParCmd <a id="SetSequenceParCmd"></a></summary>
 <div class="content">
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
@@ -752,25 +745,11 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">HoldToRun</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">BOOL</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TargetSequence</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="Enumerations-SequenceFlag">SequenceFlag</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The robot will move while HoldToRun is set TRUE</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">M</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">StepMode</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="Enumerations-StepMode">StepMode</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">While activated the RI state switches to interrupted when a buffered command returns Done TRUE - at least one of the optional modes must be supported.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">M</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">ManualStep</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">BOOL</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Relates to StepMode 1 (Blending) and 2 (Exact stop) - Start the next buffered command with the rising edge in T1 External or T2 External</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">O</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Defines sequence to be activated when function is executed</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">M/O</p></td>
 </tr>
 </tbody>
 </table>
@@ -789,166 +768,23 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="sect1">
 <h2 id="Examples">:clipboard: Examples:</h2>
 <div class="sectionbody">
-<details>
-<summary class="title">Declaration</summary>
-<div class="content">
-<div class="listingblock">
-<div class="content">
-<pre class="highlight"><code class="language-ST" data-lang="ST">VAR_GLOBAL
-  /// Robot assignment of function
-  AxesGroup   : AxesGroup;
-  /// Robot Task
-  RobotTask   : MC_RobotTaskFB;
-  /// Enable Robot
-  EnableRobot : MC_EnableRobotFB;
-END_VAR</code></pre>
+<div class="paragraph">
+<p>Work in progress – more content coming soon.</p>
 </div>
-</div>
-</div>
-</details>
-<details>
-<summary class="title">Parameterization</summary>
-<div class="content">
-<div class="listingblock">
-<div class="content">
-<pre class="highlight"><code class="language-ST" data-lang="ST">EnableRobot.ParCmd.ManualStep := FALSE;
-EnableRobot.ParCmd.StepMode   := StepMode.DEACTIVATE;
-EnableRobot.ExecMode          := ExecutionMode.PARALLEL;</code></pre>
-</div>
-</div>
-</div>
-</details>
-<details>
-<summary class="title">Call</summary>
-<div class="content">
-<div class="listingblock">
-<div class="content">
-<pre class="highlight"><code class="language-ST" data-lang="ST">// call function block
-EnableRobot
-(
-  Name      := 'SRCI_Robot',
-  AxesGroup := AxesGroup,
-);</code></pre>
-</div>
-</div>
-</div>
-</details>
-<details>
-<summary class="title">Usage</summary>
-<div class="content">
-<div class="listingblock">
-<div class="content">
-<pre class="highlight"><code class="language-ST" data-lang="ST">VAR_INPUT
-  /// Request enable robot
-  EnableRequest : BOOL;
-END_VAR
-
-VAR_OUTPUT
-  /// Error ID
-  ErrorID     : DINT;
-  /// Error addition text
-  ErrorAddTxt : STRING;
-END_VAR
-
-VAR
-  /// internal step counter
- _stepCmd    : DINT;
-  /// internal timer for command
- _timerCmd   : TON;
-  /// internal timeout for command
- _timeoutCmd : TIME := T#5S;
-END_VAR</code></pre>
-</div>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="highlight"><code class="language-ST" data-lang="ST">CASE _stepCmd OF
-
-  0: // Enable or disable the Robot ?
-     IF (( EnableRequest    ) XOR
-         ( UserData.Enabled ))
-     THEN
-       // set timeout
-       SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
-       // inc step counter
-      _stepCmd := _stepCmd + 1;
-     END_IF
-
-
-  1: // Start Execution
-     IF (( NOT EnableRobot.Busy  ) AND
-         ( NOT EnableRobot.Error ))
-     THEN
-       // enable/disable robot
-       EnableRobot.Enable := EnableRequest;
-       // set timeout
-       SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
-       // inc step counter
-      _stepCmd := _stepCmd + 1;
-     ELSE
-       // timeout exceeded ?
-       IF (CheckTimeout(_timerCmd) = RobotLibraryConstants.OK)
-       THEN
-         ErrorID     := RobotLibraryErrorIdEnum.ERR_TIMEOUT_CMD;
-         ErrorAddTxt := CONCAT('_stepCmd = ' , DINT_TO_STRING(_stepCmd));
-       END_IF
-
-       // Error occurred ?
-       IF (EnableRobot.Error)
-       THEN
-         ErrorID     := EnableRobot.ErrorID;
-         ErrorAddTxt := CONCAT('_stepCmd = ' , DINT_TO_STRING(_stepCmd));
-       END_IF
-     END_IF
-
-
-  2: // Wait Execution done ?
-     IF (( NOT EnableRobot.Busy                    ) AND
-         (     EnableRobot.Enabled = EnableRequest ))
-     THEN
-       // set timeout
-       SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
-       // set step counter
-      _stepCmd := 0;
-     ELSE
-       // timeout exceeded ?
-       IF (CheckTimeout(_timerCmd) = RobotLibraryConstants.OK)
-       THEN
-         ErrorID     := RobotLibraryErrorIdEnum.ERR_TIMEOUT_CMD;
-         ErrorAddTxt := CONCAT('_stepCmd = ' , DINT_TO_STRING(_stepCmd));
-       END_IF
-
-       // Check error ?
-       IF (EnableRobot.Error)
-       THEN
-         ErrorID     := EnableRobot.ErrorID;
-         ErrorAddTxt := CONCAT('_stepCmd = ' , DINT_TO_STRING(_stepCmd));
-       END_IF
-     END_IF
-
-ELSE
-  // invalid step
-  ErrorID     := RobotLibraryErrorIdEnum.ERR_INVALID_STEP;
-  ErrorAddTxt := CONCAT('_stepCmd = ' , DINT_TO_STRING(_stepCmd));
-END_CASE</code></pre>
-</div>
-</div>
-</div>
-</details>
 </div>
 </div>
 <div class="sect1">
 <h2 id="AdditionalInformation">:bulb: Additional Information:</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Work in progress – more content coming soon.!</p>
+<p>Work in progress – more content coming soon.</p>
 </div>
 </div>
 </div>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2025-05-07 21:52:58 +0200
+Last updated 2025-05-07 23:23:10 +0200
 </div>
 </div>
 </body>
