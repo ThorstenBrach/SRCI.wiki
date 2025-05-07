@@ -2,7 +2,7 @@
 
 image::FunctionBlocks/BasicMove/MC_GroupInterruptFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
-Classification: Core functions
+Classification: link:./Introduction-ProfileCore[Core functions]
 
 ***
 

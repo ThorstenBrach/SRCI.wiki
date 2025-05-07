@@ -2,7 +2,7 @@
 
 image::FunctionBlocks/General/MC_GroupResetFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
-Classification: Core functions
+Classification: link:./Introduction-ProfileCore[Core functions]
 
 ***
 

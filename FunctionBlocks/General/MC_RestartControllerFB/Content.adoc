@@ -2,7 +2,7 @@
 
 image::Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
-Classification: Optional functions
+Classification: link:./Introduction-ProfileCore[Core functions]
 
 ***
 

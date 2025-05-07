@@ -2,7 +2,7 @@
 
 image::FunctionBlocks/BasicMove/MC_GroupStopFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
-Classification: Core functions
+Classification: link:./Introduction-ProfileCore[Core functions]
 
 ***
 

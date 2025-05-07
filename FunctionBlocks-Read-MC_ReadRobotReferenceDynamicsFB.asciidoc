@@ -2,7 +2,7 @@
 
 image::FunctionBlocks/Read/MC_ReadRobotReferenceDynamicsFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
-Classification: Core functions
+Classification: link:./Introduction-ProfileCore[Core functions]
 
 ***
 

@@ -2,7 +2,7 @@
 
 image::FunctionBlocks/Additional/MC_ExchangeConfigurationFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
-Classification: Core functions
+Classification: link:./Introduction-ProfileCore[Core functions]
 
 ***
 

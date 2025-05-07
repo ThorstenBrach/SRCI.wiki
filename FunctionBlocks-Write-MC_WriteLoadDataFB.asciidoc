@@ -2,7 +2,7 @@
 
 image::FunctionBlocks/Write/MC_WriteLoadDataFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
-Classification: Core functions
+Classification: link:./Introduction-ProfileCore[Core functions]
 
 ***
 

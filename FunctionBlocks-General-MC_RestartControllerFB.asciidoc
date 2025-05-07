@@ -2,7 +2,7 @@
 
 image::FunctionBlocks/General/MC_RestartControllerFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
-Classification: Optional functions
+Classification: link:./Introduction-ProfileCore[Core functions]
 
 ***
 
