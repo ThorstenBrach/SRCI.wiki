@@ -11,20 +11,19 @@
 == Introduction
 ====
 - link:./Introduction-Introduction[Introduction]
-
-.Profiles
-[%collapsible]
-====
-- link:./Introduction-Profiles[Profiles]
-- link:./Introduction-ProfileCore[Profile Core]
-- link:./Introduction-ProfileExtended[Profile Extended]
-- link:./Introduction-ProfileOptional[Profile Optional]
-====
-
 - link:./Introduction-FunctionalPrinciple[Functional Principle]
 - link:./Introduction-RobotVendors[Robot Vendors]
 
 ====
+
+== Profiles
+====
+- link:./Introduction-Profiles[Overview]
+- link:./Introduction-ProfileCore[Core]
+- link:./Introduction-ProfileExtended[Extended]
+- link:./Introduction-ProfileOptional[Optional]
+====
+
 
 == Basic principles
 ====
