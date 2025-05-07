@@ -18,6 +18,3 @@
 
 image::Images/Profiles.png[Profiles]
 
-
-
-
