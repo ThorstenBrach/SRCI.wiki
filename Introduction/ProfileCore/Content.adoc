@@ -1,0 +1,121 @@
+== Functions of the Profile: Core
+
+[options="header", cols="2,2,1"]
+|===
+| Function | Description |M/O
+
+| link:FunctionBlocks-General-MC_RobotTaskFB[MC_RobotTaskFB] 
+| Handles multiple mechanisms required for operation of the interface.
+| M
+
+
+| link:FunctionBlocks-Read-MC_ReadRobotDataFB[MC_ReadRobotDataFB] 
+| Read robot-specific data from the RC
+| M
+
+| link:FunctionBlocks-General-MC_EnableRobotFB[MC_EnableRobotFB] 
+| Enable/Disable robot into RA power state "Enabled"
+| M
+
+| link:FunctionBlocks-General-MC_GroupResetFB[MC_GroupResetFB] 
+| Acknowledgement all pending errors
+| M
+
+| link:FunctionBlocks-Read-MC_ReadActualPositionFB[MC_ReadActualPositionFB] 
+| Read the actual position 
+– TCP: X…RZ + config/Turn, …
+- Joint: (J1…E6)
+| M
+
+| link:FunctionBlocks-Additional-MC_ExchangeConfigurationFB[MC_ExchangeConfigurationFB] 
+| Reads and writes specific configuration parameters on RC that are required for the RI to work
+| M
+
+| link:FunctionBlocks-General-MC_SetSequenceFB[MC_SetSequenceFB] 
+| Set active sequence
+| M
+
+| link:FunctionBlocks-BasicMove-MC_ChangeSpeedOverrideFB[MC_ChangeSpeedOverrideFB] 
+| Change actual speed override
+| M
+
+| link:FunctionBlocks-Read-MC_ReadMessagesFB[MC_ReadMessagesFB] 
+| Read error codes of pending errors and move them into user data block "RobotData"
+| M
+
+| link:FunctionBlocks-Read-MC_ReadRobotReferenceDynamicsFB[MC_ReadRobotReferenceDynamicsFB] 
+| Read reference values of robot dynamics for path movement
+| M
+
+| link:FunctionBlocks-Write-MC_WriteFrameDataFB[MC_WriteFrameDataFB] 
+| Change configuration of selected user frame number
+| M
+
+| link:FunctionBlocks-Write-MC_WriteToolDataFB[MC_WriteToolDataFB] 
+| Change configuration of selected tool number
+| M
+
+| link:FunctionBlocks-Write-MC_WriteLoadDataFB[MC_WriteLoadDataFB] 
+| Change configuration of selected payload number
+| M
+
+| link:FunctionBlocks-Write-MC_WriteRobotReferenceDynamicsFB[MC_WriteRobotReferenceDynamicsFB] 
+| Write reference values of robot dynamics for path movement
+| M
+
+| link:FunctionBlocks-Write-MC_WriteRobotDefaultDynamicsFB[MC_WriteRobotDefaultDynamicsFB] 
+| Write default values of dynamic parameters used by move commands
+| M
+
+| link:FunctionBlocks-Read-MC_ReadRobotDefaultDynamicsFB[MC_ReadRobotDefaultDynamicsFB] 
+| Read default values of dynamic parameters used by move commands
+| M
+
+| link:FunctionBlocks-Read-MC_ReadFrameDataFB[MC_ReadFrameDataFB] 
+| Read content of selected user frame number
+| M
+
+| link:FunctionBlocks-Read-MC_ReadToolDataFB[MC_ReadToolDataFB] 
+| Read content of selected tool number
+| M
+
+| link:FunctionBlocks-Read-MC_ReadLoadDataFB[MC_ReadLoadDataFB] 
+| Read content of selected payload number
+| M
+
+| link:FunctionBlocks-Read-MC_ReadRobotSWLimitsFB[MC_ReadRobotSWLimitsFB] 
+| Read actual software limits of the axes Positive and negative Limit of Joint J1…J6, E1…E6
+| M
+
+| link:FunctionBlocks-BasicMove-MC_GroupJogFB[MC_GroupJogFB] 
+| Jog robot manually
+| M
+
+| link:FunctionBlocks-BasicMove-MC_MoveLinearAbsoluteFB[MC_MoveLinearAbsoluteFB] 
+| Move the TCP to an absolute cartesian position (linear interpolation)
+| M
+
+| link:FunctionBlocks-BasicMove-MC_MoveDirectAbsoluteFB[MC_MoveDirectAbsoluteFB] 
+| Move Joints to an absolute cartesian position (Absolute cartesian PTP) (Joint interpolated movement)
+| M
+
+| link:FunctionBlocks-BasicMove-MC_MoveAxesAbsoluteFB[MC_MoveAxesAbsoluteFB] 
+| Move all joints to an absolute joint position (Absolute Joint PTP)
+| M
+
+| link:FunctionBlocks-BasicMove-MC_GroupStopFB[MC_GroupStopFB] 
+| Abort actual movement and delete buffer
+| M
+
+| link:FunctionBlocks-BasicMove-MC_GroupInterruptFB[MC_GroupInterruptFB] 
+| Interrupt active movement, possible to continue movement
+| M
+
+| link:FunctionBlocks-BasicMove-MC_GroupContinueFB[MC_GroupContinueFB] 
+| Continue interrupted path
+| M
+
+| link:FunctionBlocks-BasicMove-MC_ReturnToPrimaryFB[MC_ReturnToPrimaryFB] 
+| Return to path left during active interrupt
+| M
+|===

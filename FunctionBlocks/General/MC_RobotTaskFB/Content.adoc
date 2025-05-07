@@ -132,13 +132,96 @@ The function also handles message logging, provides user data storage, and suppo
 ====
 [cols="1,1,1,3,1", options="header"]
 |===
-| Parameter               | Data Type | Default Value | Description                                                                                         | Required
-| LifeSignTimeOut         | TIME      | T#50MS        | Maximum allowed time between LifeSign increments before communication error. See chapter 5.6.6.2.   | M
+| Parameter              | Data Type | Default Value | Description                                                                                         | Required
+| LifeSignTimeOut        | TIME      | T#50MS        | Maximum allowed time between LifeSign increments before communication error. See chapter 5.6.6.2.   | M
 | TelegramLengthPlcToRob | UINT      | 256           | Frame size (bytes) for telegram from client (PLC) to server (robot)                                 | M
 | TelegramLengthRobToPlc | UINT      | 256           | Frame size (bytes) for telegram from server (robot) to client (PLC)                                 | M
 |===
 ====
 
+.RobotTaskParCfgPlc
+[%collapsible]
+====
+[cols="1,1,1,3,1", options="header"]
+|===
+| Parameter       | Data Type                           | Default Value | Description                                              | Required
+| CycleTime       | TIME                                | T#10MS        | PLC cycle time                                           | M
+| Parameter       | RobotTaskParCfgPlcParameter         | -             | Configuration of plc parameter                           | M
+| OptionalCyclic  | AxesGroupParameterPlcOptionalCyclic | -             | Configuration of optional cyclic data send to the Robot  | M
+|===
+====
+
+
+.RobotTaskParCfgRob
+[%collapsible]
+====
+[cols="1,1,1,3,1", options="header"]
+|===
+| Parameter       | Data Type                           | Default Value | Description                                                   | Required
+| Parameter       | RobotTaskParCfgRobParameter         | -             | Configuration of robot parameter                              | M
+| OptionalCyclic  | AxesGroupParameterRobOptionalCyclic | -             | Configuration of optional cyclic data received from the Robot | M
+|===
+====
+
+.RobotTaskParCfgRobParameter
+[%collapsible]
+====
+[cols="1,1,1,3,1", options="header"]
+|===
+| Parameter | Data Type | Default Value | Description | Required
+
+| WaitAtBlendingZone
+| BOOL
+| -
+| Configuration of robot parameter
+| M
+
+| AllowSecSeqWhileSubprogram
+| BOOL
+| -
+| Configuration of robot parameter
+| M
+
+| AllowDynamicBlending
+| BOOL
+| -                        
+| Allows blending when CallSubprogram is called in sequence and removed afterwards. + 
+• 0 (default): Dynamic blending is prevented + 
+• 1: Dynamic blending is allowed  
+| M
+
+| DelayTime
+| UINT
+| -
+| Defines waiting time of RC between receiving a first move command when motion queue is empty and starting the first movement
+| M
+
+| WaitForNrOfCmd
+| UINT
+| -
+| Define number of points required to calculate the blending.
+| M
+
+| SyncDelay
+| UINT
+| 0
+| Defines a delay time between detecting an inconsistency of configuration data between server and client and executing the defined SyncReaction. 
+| M
+
+| SyncReaction 
+| SyncReaction 
+| -
+| Specifies system reaction in case inconsistency of synchronization data is detected according to Table 6-81.
+| M
+
+| MessageLevel
+| MessageLevel
+| MessageLevelEnum.WARNING
+| Defines up to which level of severity messages will be transmitted to the PLC’s message buffer
+| M
+
+|===
+====
 
 
 == :hourglass_flowing_sand: Timing Diagram: [[TimingDiagram]]

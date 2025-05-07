@@ -12,6 +12,9 @@
 ====
 - link:./Introduction-Introduction[Introduction]
 - link:./Introduction-Profiles[Profiles]
+- link:./Introduction-ProfileCore[Profile Core]
+- link:./Introduction-ProfileExtended[Profile Extended]
+- link:./Introduction-ProfileOptional[Profile Optional]
 - link:./Introduction-FunctionalPrinciple[Functional Principle]
 - link:./Introduction-RobotVendors[Robot Vendors]
 
@@ -433,12 +436,13 @@
 - link:Structures-FrameData[FrameData]
 - link:Structures-Load[Load]
 - link:Structures-LoadData[LoadData]
+- link:Structures-SplineData[SplineData]
 - link:Structures-Tool[Tool]
 - link:Structures-ToolData[ToolData]
+- link:Structures-UserData[UserData]
 - link:Structures-RobotWorkArea[RobotWorkArea]
 - link:Structures-RobotWorkAreaData[RobotWorkAreaData]
 - link:Structures-RobotSubProgramData[RobotSubProgramData]
-- link:Structures-SplineData[SplineData]
 ====
 
 .DateAndTime
@@ -488,7 +492,6 @@
 - link:Structures-SystemTime[SystemTime]
 - link:Structures-TrackingStatus[TrackingStatus]
 - link:Structures-TurnNumber[TurnNumber]
-- link:Structures-UserData[UserData]
 - link:Structures-VersionStruct[VersionStruct]
 ====
 
