@@ -2,7 +2,7 @@
 
 image::FunctionBlocks/AdvancedMove/MC_MoveCircularRelativeFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
-Classification: Extended functions
+Classification: link:./Introduction-ProfileExtended[Extended functions]
 
 ***
 

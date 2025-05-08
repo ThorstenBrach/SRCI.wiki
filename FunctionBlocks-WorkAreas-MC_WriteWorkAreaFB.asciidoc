@@ -2,7 +2,7 @@
 
 image::FunctionBlocks/WorkAreas/MC_WriteWorkAreaFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
-Classification: Optional functions
+Classification: link:./Introduction-ProfileOptional[Optional functions]
 
 ***
 

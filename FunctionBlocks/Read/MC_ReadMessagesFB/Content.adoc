@@ -9,8 +9,8 @@ Classification: link:./Introduction-ProfileCore[Core functions]
 Quick Links :
 
 -  <<Description>> 
--  <<Inputs>> 
--  <<Outputs>> 
+-  <<FB_Variables>> 
+-  <<FB_Structures>> 
 -  <<TimingDiagram>> 
 -  <<Examples>> 
 -  <<AdditionalInformation>> 
@@ -22,45 +22,44 @@ Quick Links :
 Read error codes of pending errors and move them into user data
 block "RobotData".
 
+image::Images/Caution.png[width=100]
 
-== :gear: Inputs: [[Inputs]]
+This command is used internally by the RobotTask functionblock and should not be used directly within the application. 
+The RobotTask functionblock automatically provides the extracted data in the UserData.
 
-.Common 
+== :gear: FB Variables: [[FB_Variables]]
+
+.VAR_INPUT 
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
 |===
-| Parameter     | Data Type           | Default Value    | Description                                              | Required
+| Parameter     | Data Type              | Default Value          | Description                                              | Required
 
-| InternalLogger| IMessageLogger      | -                | For internal usage only                                  | -
-| ExternalLogger| IMessageLogger      | -                | For internal usage only                                  | -
-| LogLevel      | LogLevelEnum        | -                | For internal usage only                                  | -
-| Name          | STRING[20]          | '<cmd_name>'     | User defined command name                                | O
-| ExecMode      | ExecutionMode       | SEQUENCE_PRIMARY | Execution mode of the command                            | M
-| Priority      | PriorityMode        | NORMAL           | Priority of the command                                  | M
-| AxesGroup     | AxesGroup           | -                | Robot group assigned to the function                     | M
-| Enable        | BOOL                | FALSE            | Enable / Disable the command at rising / falling edge    | M
-| ParCmd        | ParCmd              | FALSE            | Command specific parameter                               | M
+| InternalLogger| IMessageLogger         | -                      | For internal usage only                                  | -
+| ExternalLogger| IMessageLogger         | -                      | For internal usage only                                  | -
+| LogLevel      | LogLevelEnum           | -                      | For internal usage only                                  | -
+| Name          | STRING[20]             | -                      | User defined command name                                | O
+| ExecMode      | ExecutionMode          | ExecutionMode.PARALLEL | Execution mode of the command                            | M
+| Priority      | PriorityMode           | PriorityMode.NORMAL    | Priority of the command                                  | M
+| AxesGroup     | AxesGroup              | -                      | Robot group assigned to the function                     | M
+| Enable        | BOOL                   | -                      | Enable / Disable the command at rising / falling edge    | M
+| ParCmd        | <<ReadMessagesParCmd>> | -                      | Command specific parameter                               | M
 |===
 ====
 
-
-.Command Parameter (ParCmd)
+.VAR_IN_OUT
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
 |===
-| Parameter     | Data Type           | Default Value    | Description                                              | Required
+| Parameter     | Data Type           | Default Value    | Description                          | Required
 
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
+| AxesGroup     | AxesGroup           | -                | Robot group assigned to the function | M
 |===
 ====
 
-
-== :gear: Outputs: [[Outputs]]
-
-.Common
+.VAR_OUTPUT
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
@@ -69,39 +68,251 @@ block "RobotData".
 
 | CommandData      | RobotLibraryCommandDataFB   | -             | For internal usage only                                           | -
 | ResponseData     | RobotLibraryResponseDataFB  | -             | For internal usage only                                           | -
-| Error            | BOOL                        | FALSE         | Error occurred during execution. See ErrorID for details          | M
-| ErrorID          | WORD                        | 0             | Error ID as raw value for error diagnosis                         | M
-| ErrorIDEnum      | RobotLibraryErrorIdEnum     | NONE          | Error ID as enumeration for error diagnosis                       | M
+| Error            | BOOL                        | -             | Error occurred during execution. See ErrorID for details          | M
+| ErrorID          | WORD                        | -             | Error ID as raw value for error diagnosis                         | M
+| ErrorIDEnum      | RobotLibraryErrorIdEnum     | -             | Error ID as enumeration for error diagnosis                       | M
 | ErrorAddTxt      | STRING(MAX_ADD_TEXT_LENGTH) | -             | Additional error text information                                 | M
-| WarningID        | WORD                        | 0             | Warning ID as raw value for identifying warnings                  | M
-| WarningIDEnum    | RobotLibraryWarningIdEnum   | 0             | Warning ID as enumeration for identifying warning                 | M
-| InfoID           | WORD                        | 0             | Info ID for as raw value for identifying additional information   | M
-| InfoIDEnum       | RobotLibraryInfoIdEnum      | 0             | Info ID for as enumeration for identifying additional information | M
-| Enabled          | BOOL                        | FALSE         | Command enabled successfully                                      | M
-| Busy             | BOOL                        | FALSE         | Function block is being processed                                 | M
-| CommmandBuffered | BOOL                        | FALSE         | Command was transferred to the robot-controller and confirmed     | M
-| OutCmd           | OutCmd                      | -             | Command specific outputs                                          | M
+| WarningID        | WORD                        | -             | Warning ID as raw value for identifying warnings                  | M
+| WarningIDEnum    | RobotLibraryWarningIdEnum   | -             | Warning ID as enumeration for identifying warning                 | M
+| InfoID           | WORD                        | -             | Info ID for as raw value for identifying additional information   | M
+| InfoIDEnum       | RobotLibraryInfoIdEnum      | -             | Info ID for as enumeration for identifying additional information | M
+| Enabled          | BOOL                        | -             | Command enabled successfully                                      | M
+| Busy             | BOOL                        | -             | Function block is being processed                                 | M
+| CommmandBuffered | BOOL                        | -             | Command was transferred to the robot-controller and confirmed     | M
+| Valid            | BOOL                        | -             | TRUE, while the following outputs return valid values: • Values   | M
+| OutCmd           | <<ReadMessagesOutCmd>>      | -             | Command specific outputs                                          | M
 |===
 ====
 
-.Command Outputs (OutCmd)
+
+== :gear: FB Structures: [[FB_Structures]]
+
+.ReadMessagesParCmd [[ReadMessagesParCmd]]
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
 |===
-| Parameter     | Data Type           | Default Value    | Description                                              | Required
+| Parameter | Data Type | Default Value | Description | Required
 
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
+| MsgID
+| USINT
+| -                
+| ID for function specific acknowledgement mechanism
+| M
+
+| MessageLevel
+| MessageLevel
+| -
+| Defines up to which level of severity messages will be transmitted to the PLC’s message buffer
+| M
 |===
 ====
+
+.ReadMessagesOutCmd [[ReadMessagesOutCmd]]
+[%collapsible]
+====
+[cols="1,1,1,3,1", options="header"]
+|===
+| Parameter | Data Type | Default Value | Description | Required
+
+| MsgId
+| USINT
+| -
+| ID for function-specific acknowledgement mechanism
+| M
+
+| NumberOfActiveErrors
+| USINT
+| -
+| Number of pending errors on RC
+| M
+
+| NumberOfActiveWarnings
+| USINT
+| -
+| Number of pending warnings on RC
+| M
+
+| Timestamp
+| IEC_TIMESTAMP
+| -
+| Timestamp
+| M
+
+| MsgType
+| MessageType
+| -
+| Message Type
+| M
+
+| Severity
+| Severity
+| -
+| Severity of returned message 
+| M
+
+| ErrorCode
+| DWORD
+| -
+| Error code
+| M
+
+| Text
+| STRING(255)
+| -
+| Message text
+| M
+
+|===
+====
+
 
 
 == :hourglass_flowing_sand: Timing Diagram: [[TimingDiagram]]
 Work in progress – more content coming soon.
 
 == :clipboard: Examples: [[Examples]]
-Work in progress – more content coming soon.
+
+.Declaration 
+[%collapsible]
+====
+[source, ST]
+----
+VAR_GLOBAL
+  /// Robot assignment of function
+  AxesGroup    : AxesGroup;
+  /// Robot Task
+  RobotTask    : MC_RobotTaskFB;
+  /// Read messages
+  ReadMessages : MC_ReadMessagesFB;
+END_VAR
+----
+====
+
+.Call 
+[%collapsible]
+====
+[source, ST]
+----
+// Call functionblock
+ExchangeConfiguration
+( 
+  Name           := 'SRCI_Robot',
+  ExecMode       := ExecutionMode.PARALLEL,  
+  Priority       := PriorityLevel.NORMAL,
+  AxesGroup      := AxesGroup
+);
+----
+====
+
+.Usage 
+[%collapsible]
+====
+
+[source, ST]
+----
+VAR_INPUT
+  /// Request enable read messages
+  EnableRequest : BOOL;
+END_VAR 
+
+VAR_OUTPUT
+  /// Error ID
+  ErrorID      : DINT;
+  /// Error addition text
+  ErrorAddTxt  : STRING;
+  /// Message
+  Message      : ReadMessagesOutCmd;
+END_VAR
+
+VAR
+  /// internal step counter
+ _stepCmd    : DINT;
+  /// internal timer for command 
+ _timerCmd   : TON;
+  /// internal timeout for command
+ _timeoutCmd : TIME := T#5S; 
+END_VAR
+----
+
+
+[source, ST]
+----
+CASE _stepCmd OF
+
+  0: // Enable or disable the Robot ? 
+     IF (( EnableRequest        ) XOR
+         ( ReadMessages.Enabled )) 
+     THEN 
+       // Set parameter
+       ReadMessages.ParCmd.MsgID        := 1;
+       ReadMessages.ParCmd.MessageLevel := MessageLevel.WARNING;       
+       // set timeout
+       SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
+       // inc step counter
+      _stepCmd := _stepCmd + 1;
+     END_IF
+     
+  1: // Start Execution
+     IF (( NOT ReadMessages.Busy  ) AND
+         ( NOT ReadMessages.Error ))
+     THEN 
+       // enable/disable read messages
+       ReadMessages.Enable := EnableRequest;
+       // set timeout
+       SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
+       // inc step counter
+      _stepCmd := _stepCmd + 1;
+     ELSE
+       // timeout exceeded ? 
+       IF (CheckTimeout(_timerCmd) = RobotLibraryConstants.OK)
+       THEN
+         ErrorID     := RobotLibraryErrorIdEnum.ERR_TIMEOUT_CMD;
+         ErrorAddTxt := CONCAT('_stepCmd = ' , DINT_TO_STRING(_stepCmd));
+       END_IF
+
+       // Error occurred ? 
+       IF (ReadMessages.Error)
+       THEN
+         ErrorID     := ReadMessages.ErrorID;
+         ErrorAddTxt := CONCAT('_stepCmd = ' , DINT_TO_STRING(_stepCmd));
+       END_IF
+     END_IF
+
+
+  2: // Wait Execution done ? 
+     IF (( NOT ReadMessages.Busy                    ) AND
+         (     ReadMessages.Enabled = EnableRequest ))
+     THEN
+       // copy result
+       Message := ReadMessages.OutCmd;
+       // set timeout
+       SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
+       // set step counter
+      _stepCmd := 0;
+     ELSE
+       // timeout exceeded ? 
+       IF (CheckTimeout(_timerCmd) = RobotLibraryConstants.OK)
+       THEN
+         ErrorID     := RobotLibraryErrorIdEnum.ERR_TIMEOUT_CMD;
+         ErrorAddTxt := CONCAT('_stepCmd = ' , DINT_TO_STRING(_stepCmd));
+       END_IF
+
+       // Error occurred ? 
+       IF (ReadMessages.Error)
+       THEN
+         ErrorID     := ReadMessages.ErrorID;
+         ErrorAddTxt := CONCAT('_stepCmd = ' , DINT_TO_STRING(_stepCmd));
+       END_IF
+     END_IF     
+     
+ELSE
+  // invalid step
+  ErrorID     := RobotLibraryErrorIdEnum.ERR_INVALID_STEP;
+  ErrorAddTxt := CONCAT('_stepCmd = ' , DINT_TO_STRING(_stepCmd));
+END_CASE
+----
+====
 
 == :bulb: Additional Information: [[AdditionalInformation]]
 Work in progress – more content coming soon.

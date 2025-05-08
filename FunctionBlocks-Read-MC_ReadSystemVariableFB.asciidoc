@@ -2,7 +2,7 @@
 
 image::FunctionBlocks/Read/MC_ReadSystemVariableFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
-Classification: Extended functions
+Classification: link:./Introduction-ProfileExtended[Extended functions]
 
 ***
 

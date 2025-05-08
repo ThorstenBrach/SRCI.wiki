@@ -9,8 +9,8 @@ Classification: link:./Introduction-ProfileCore[Core functions]
 Quick Links :
 
 -  <<Description>> 
--  <<Inputs>> 
--  <<Outputs>> 
+-  <<FB_Variables>> 
+-  <<FB_Structures>> 
 -  <<TimingDiagram>> 
 -  <<Examples>> 
 -  <<AdditionalInformation>> 
@@ -22,76 +22,71 @@ Quick Links :
 Read reference values of robot dynamics for path movement.
 
 
-== :gear: Inputs: [[Inputs]]
+== :gear: FB Variables: [[FB_Variables]]
 
-.Common 
+.VAR_INPUT 
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
 |===
 | Parameter     | Data Type           | Default Value    | Description                                              | Required
 
-| InternalLogger| IMessageLogger      | -                | For internal usage only                                  | -
-| ExternalLogger| IMessageLogger      | -                | For internal usage only                                  | -
-| LogLevel      | LogLevelEnum        | -                | For internal usage only                                  | -
-| Name          | STRING[20]          | '<cmd_name>'     | User defined command name                                | O
-| ExecMode      | ExecutionMode       | SEQUENCE_PRIMARY | Execution mode of the command                            | M
-| Priority      | PriorityMode        | NORMAL           | Priority of the command                                  | M
+| InternalLogger| IMessageLogger      | -                      | For internal usage only                            | -
+| ExternalLogger| IMessageLogger      | -                      | For internal usage only                            | -
+| LogLevel      | LogLevelEnum        | -                      | For internal usage only                            | -
+| Name          | STRING[20]          | -                      | User defined command name                          | O
+| ExecMode      | ExecutionMode       | ExecutionMode.PARALLEL | Execution mode of the command                      | M
+| Priority      | PriorityMode        | NORMAL                 | Priority of the command                            | M
+| Execute       | BOOL                | -                      | Start of the command at the rising edge            | M
+|===
+====
+
+.VAR_IN_OUT
+[%collapsible]
+====
+[cols="1,1,1,3,1", options="header"]
+|===
+| Parameter     | Data Type           | Default Value    | Description                                              | Required
+
 | AxesGroup     | AxesGroup           | -                | Robot group assigned to the function                     | M
-| Execute       | BOOL                | FALSE            | Start of the command at the rising edge                  | M
-| ParCmd        | ParCmd              | FALSE            | Command specific parameter                               | M
+|===
+====
+
+.VAR_OUTPUT
+[%collapsible]
+====
+[cols="1,1,1,3,1", options="header"]
+|===
+| Parameter        | Data Type                            | Default Value | Description                                                       | Required
+
+| CommandData      | RobotLibraryCommandDataFB            | -             | For internal usage only                                           | -
+| ResponseData     | RobotLibraryResponseDataFB           | -             | For internal usage only                                           | -
+| Error            | BOOL                                 | FALSE         | Error occurred during execution. See ErrorID for details          | M
+| ErrorID          | WORD                                 | 0             | Error ID as raw value for error diagnosis                         | M
+| ErrorIDEnum      | RobotLibraryErrorIdEnum              | NONE          | Error ID as enumeration for error diagnosis                       | M
+| ErrorAddTxt      | STRING(MAX_ADD_TEXT_LENGTH)          | -             | Additional error text information                                 | M
+| WarningID        | WORD                                 | 0             | Warning ID as raw value for identifying warnings                  | M
+| WarningIDEnum    | RobotLibraryWarningIdEnum            | 0             | Warning ID as enumeration for identifying warning                 | M
+| InfoID           | WORD                                 | 0             | Info ID for as raw value for identifying additional information   | M
+| InfoIDEnum       | RobotLibraryInfoIdEnum               | 0             | Info ID for as enumeration for identifying additional information | M
+| Done             | BOOL                                 | FALSE         | Command executed successfully                                     | M
+| Busy             | BOOL                                 | FALSE         | Function block is being processed                                 | M
+| CommmandBuffered | BOOL                                 | FALSE         | Command was transferred to the robot-controller and confirmed     | M
+| OutCmd           | <<ReadRobotReferenceDynamicsOutCmd>> | -             | Command specific outputs                                          | M
 |===
 ====
 
 
-.Command Parameter (ParCmd)
+== :gear: FB Structures: [[FB_Structures]]
+
+.ReadRobotReferenceDynamicsOutCmd [[ReadRobotReferenceDynamicsOutCmd]]
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
 |===
 | Parameter     | Data Type           | Default Value    | Description                                              | Required
 
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-|===
-====
-
-
-== :gear: Outputs: [[Outputs]]
-
-.Common
-[%collapsible]
-====
-[cols="1,1,1,3,1", options="header"]
-|===
-| Parameter        | Data Type                   | Default Value | Description                                                       | Required
-
-| CommandData      | RobotLibraryCommandDataFB   | -             | For internal usage only                                           | -
-| ResponseData     | RobotLibraryResponseDataFB  | -             | For internal usage only                                           | -
-| Error            | BOOL                        | FALSE         | Error occurred during execution. See ErrorID for details          | M
-| ErrorID          | WORD                        | 0             | Error ID as raw value for error diagnosis                         | M
-| ErrorIDEnum      | RobotLibraryErrorIdEnum     | NONE          | Error ID as enumeration for error diagnosis                       | M
-| ErrorAddTxt      | STRING(MAX_ADD_TEXT_LENGTH) | -             | Additional error text information                                 | M
-| WarningID        | WORD                        | 0             | Warning ID as raw value for identifying warnings                  | M
-| WarningIDEnum    | RobotLibraryWarningIdEnum   | 0             | Warning ID as enumeration for identifying warning                 | M
-| InfoID           | WORD                        | 0             | Info ID for as raw value for identifying additional information   | M
-| InfoIDEnum       | RobotLibraryInfoIdEnum      | 0             | Info ID for as enumeration for identifying additional information | M
-| Done             | BOOL                        | FALSE         | Command executed successfully                                     | M
-| Busy             | BOOL                        | FALSE         | Function block is being processed                                 | M
-| CommmandBuffered | BOOL                        | FALSE         | Command was transferred to the robot-controller and confirmed     | M
-| OutCmd           | OutCmd                      | -             | Command specific outputs                                          | M
-|===
-====
-
-.Command Outputs (OutCmd)
-[%collapsible]
-====
-[cols="1,1,1,3,1", options="header"]
-|===
-| Parameter     | Data Type           | Default Value    | Description                                              | Required
-
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
+| DynamicValues | ReferenceDynamics   | -                | Reference dynamics values according to Table 6-109.      | M
 |===
 ====
 
@@ -100,7 +95,146 @@ Read reference values of robot dynamics for path movement.
 Work in progress – more content coming soon.
 
 == :clipboard: Examples: [[Examples]]
-Work in progress – more content coming soon.
+
+.Declaration 
+[%collapsible]
+====
+[source, ST]
+----
+VAR_GLOBAL
+  /// Robot assignment of function
+  AxesGroup                  : AxesGroup;
+  /// Robot Task
+  RobotTask                  : MC_RobotTaskFB;
+  /// Read robot reference dynamics
+  ReadRobotReferenceDynamics : MC_ReadRobotReferenceDynamicsFB;
+END_VAR
+----
+====
+
+.Call 
+[%collapsible]
+====
+[source, ST]
+----
+// Call functionblock
+ReadRobotReferenceDynamics
+( 
+  Name      := 'SRCI_Robot',
+  ExecMode  := ExecutionMode.PARALLEL,
+  Priority  := PriorityLevel.VERY_HIGH,
+  AxesGroup := AxesGroup
+);
+----
+====
+
+.Usage 
+[%collapsible]
+====
+
+[source, ST]
+----
+VAR_INPUT
+  /// Request to read reference dynamics
+  ReadReferenceDynamics : BOOL;
+END_VAR 
+
+VAR_OUTPUT
+  /// Error ID
+  ErrorID           : DINT;
+  /// Error addition text
+  ErrorAddTxt       : STRING;
+  /// Reference Dynamics
+  ReferenceDynamics : ReadRobotReferenceDynamicsOutCmd;
+END_VAR
+
+VAR
+  /// internal step counter
+ _stepCmd    : DINT;
+  /// internal timer for command 
+ _timerCmd   : TON;
+  /// internal timeout for command
+ _timeoutCmd : TIME := T#5S; 
+END_VAR
+----
+
+
+[source, ST]
+----
+CASE _stepCmd OF
+
+  0: // Request to read reference dynamics ?   
+     IF ( ReferenceDynamics ) 
+     THEN 
+       // Reset request
+       ReferenceDynamics := FALSE;
+       // set timeout
+       SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
+       // inc step counter
+      _stepCmd := _stepCmd + 1;
+     END_IF
+     
+  1: // Start Execution
+     IF (( NOT ReadRobotReferenceDynamics.Busy  ) AND
+         ( NOT ReadRobotReferenceDynamics.Error ))
+     THEN 
+       // start execution
+       ReadRobotReferenceDynamics.Execute := TRUE;
+       // set timeout
+       SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
+       // inc step counter
+      _stepCmd := _stepCmd + 1;
+     ELSE
+       // timeout exceeded ? 
+       IF (CheckTimeout(_timerCmd) = RobotLibraryConstants.OK)
+       THEN
+         ErrorID     := RobotLibraryErrorIdEnum.ERR_TIMEOUT_CMD;
+         ErrorAddTxt := CONCAT('_stepCmd = ' , DINT_TO_STRING(_stepCmd));
+       END_IF
+
+       // Error occurred ? 
+       IF (ReadRobotReferenceDynamics.Error)
+       THEN
+         ErrorID     := ReadRobotReferenceDynamics.ErrorID;
+         ErrorAddTxt := CONCAT('_stepCmd = ' , DINT_TO_STRING(_stepCmd));
+       END_IF
+     END_IF
+
+  2: // Wait Execution done ? 
+     IF (( NOT ReadRobotReferenceDynamics.Busy ) AND
+         (     ReadRobotReferenceDynamics.Done ))
+     THEN
+       // copy results
+       ReferenceDynamics := ReadRobotReferenceDynamics.OutCmd; 
+       // stop execution
+       ReadRobotReferenceDynamics.Execute := FALSE;       
+       // set timeout
+       SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
+       // set step counter
+      _stepCmd := 0;
+     ELSE
+       // timeout exceeded ? 
+       IF (CheckTimeout(_timerCmd) = RobotLibraryConstants.OK)
+       THEN
+         ErrorID     := RobotLibraryErrorIdEnum.ERR_TIMEOUT_CMD;
+         ErrorAddTxt := CONCAT('_stepCmd = ' , DINT_TO_STRING(_stepCmd));
+       END_IF
+
+       // Error occurred ? 
+       IF (ReadRobotReferenceDynamics.Error)
+       THEN
+         ErrorID     := ReadRobotReferenceDynamics.ErrorID;
+         ErrorAddTxt := CONCAT('_stepCmd = ' , DINT_TO_STRING(_stepCmd));
+       END_IF
+     END_IF     
+     
+ELSE
+  // invalid step
+  ErrorID     := RobotLibraryErrorIdEnum.ERR_INVALID_STEP;
+  ErrorAddTxt := CONCAT('_stepCmd = ' , DINT_TO_STRING(_stepCmd));
+END_CASE
+----
+====
 
 == :bulb: Additional Information: [[AdditionalInformation]]
 Work in progress – more content coming soon.

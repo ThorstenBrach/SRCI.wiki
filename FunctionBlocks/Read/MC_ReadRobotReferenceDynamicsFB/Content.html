@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="generator" content="Asciidoctor 2.0.22">
-<title>MC_ChangeSpeedOverrideFB</title>
+<title>MC_ReadRobotReferenceDynamicsFB</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700">
 <style>
 /*! Asciidoctor default stylesheet | MIT License | https://asciidoctor.org */
@@ -436,7 +436,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </head>
 <body class="article">
 <div id="header">
-<h1>MC_ChangeSpeedOverrideFB</h1>
+<h1>MC_ReadRobotReferenceDynamicsFB</h1>
 </div>
 <div id="content">
 <div id="preamble">
@@ -459,10 +459,10 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <p><a href="#Description">:memo: Description:</a></p>
 </li>
 <li>
-<p><a href="#FB_Variables">:gear: FB_Variables:</a></p>
+<p><a href="#FB_Variables">:gear: FB Variables:</a></p>
 </li>
 <li>
-<p><a href="#FB_Structures">:gear: FB_Structures:</a></p>
+<p><a href="#FB_Structures">:gear: FB Structures:</a></p>
 </li>
 <li>
 <p><a href="#TimingDiagram">:hourglass_flowing_sand: Timing Diagram:</a></p>
@@ -482,12 +482,12 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <h2 id="Description">:memo: Description:</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Change actual speed override.</p>
+<p>Read reference values of robot dynamics for path movement.</p>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="FB_Variables">:gear: FB_Variables:</h2>
+<h2 id="FB_Variables">:gear: FB Variables:</h2>
 <div class="sectionbody">
 <details>
 <summary class="title">VAR_INPUT</summary>
@@ -548,7 +548,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Priority</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">PriorityMode</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">PriorityMode.NORMAL</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">NORMAL</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Priority of the command</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">M</p></td>
 </tr>
@@ -557,13 +557,6 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <td class="tableblock halign-left valign-top"><p class="tableblock">BOOL</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Start of the command at the rising edge</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">M</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">ParCmd</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#ChangeSpeedOverrideParCmd">[ChangeSpeedOverrideParCmd]</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Command specific parameter</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">M</p></td>
 </tr>
 </tbody>
@@ -640,21 +633,21 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Error</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">BOOL</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">FALSE</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Error occurred during execution. See ErrorID for details</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">M</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">ErrorID</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">WORD</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Error ID as raw value for error diagnosis</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">M</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">ErrorIDEnum</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">RobotLibraryErrorIdEnum</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">NONE</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Error ID as enumeration for error diagnosis</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">M</p></td>
 </tr>
@@ -668,50 +661,57 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">WarningID</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">WORD</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Warning ID as raw value for identifying warnings</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">M</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">WarningIDEnum</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">RobotLibraryWarningIdEnum</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Warning ID as enumeration for identifying warning</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">M</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">InfoID</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">WORD</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Info ID for as raw value for identifying additional information</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">M</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">InfoIDEnum</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">RobotLibraryInfoIdEnum</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Info ID for as enumeration for identifying additional information</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">M</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Done</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">BOOL</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">FALSE</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Command executed successfully</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">M</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Busy</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">BOOL</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">FALSE</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Function block is being processed</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">M</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">CommmandBuffered</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">BOOL</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">FALSE</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Command was transferred to the robot-controller and confirmed</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">M</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">OutCmd</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#ReadRobotReferenceDynamicsOutCmd">[ReadRobotReferenceDynamicsOutCmd]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Command specific outputs</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">M</p></td>
 </tr>
 </tbody>
@@ -721,10 +721,10 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 </div>
 <div class="sect1">
-<h2 id="FB_Structures">:gear: FB_Structures:</h2>
+<h2 id="FB_Structures">:gear: FB Structures:</h2>
 <div class="sectionbody">
 <details>
-<summary class="title">ChangeSpeedOverrideParCmd <a id="ChangeSpeedOverrideParCmd"></a></summary>
+<summary class="title">ReadRobotReferenceDynamicsOutCmd <a id="ReadRobotReferenceDynamicsOutCmd"></a></summary>
 <div class="content">
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
@@ -745,13 +745,10 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Override</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">REAL</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DynamicValues</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ReferenceDynamics</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Set value for override<br>
-  • 0% No movement of the robot<br>
-  • 10% default<br>
-  • ≤100%: use input parameter value</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Reference dynamics values according to Table 6-109.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">M</p></td>
 </tr>
 </tbody>
@@ -778,11 +775,11 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="content">
 <pre class="highlight"><code class="language-ST" data-lang="ST">VAR_GLOBAL
   /// Robot assignment of function
-  AxesGroup           : AxesGroup;
+  AxesGroup                  : AxesGroup;
   /// Robot Task
-  RobotTask           : MC_RobotTaskFB;
-  /// Change speed override
-  ChangeSpeedOverride : MC_ChangeSpeedOverrideFB;
+  RobotTask                  : MC_RobotTaskFB;
+  /// Read robot reference dynamics
+  ReadRobotReferenceDynamics : MC_ReadRobotReferenceDynamicsFB;
 END_VAR</code></pre>
 </div>
 </div>
@@ -794,11 +791,11 @@ END_VAR</code></pre>
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-ST" data-lang="ST">// Call functionblock
-ChangeSpeedOverride
+ReadRobotReferenceDynamics
 (
   Name      := 'SRCI_Robot',
   ExecMode  := ExecutionMode.PARALLEL,
-  Priority  := PriorityLevel.NORMAL,
+  Priority  := PriorityLevel.VERY_HIGH,
   AxesGroup := AxesGroup
 );</code></pre>
 </div>
@@ -811,17 +808,17 @@ ChangeSpeedOverride
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-ST" data-lang="ST">VAR_INPUT
-  /// Request to change the speed
-  ChangeSpeed : BOOL;
-  /// new Override value
-  Override    : REAL;
+  /// Request to read reference dynamics
+  ReadReferenceDynamics : BOOL;
 END_VAR
 
 VAR_OUTPUT
   /// Error ID
-  ErrorID     : DINT;
+  ErrorID           : DINT;
   /// Error addition text
-  ErrorAddTxt : STRING;
+  ErrorAddTxt       : STRING;
+  /// Reference Dynamics
+  ReferenceDynamics : ReadRobotReferenceDynamicsOutCmd;
 END_VAR
 
 VAR
@@ -838,11 +835,11 @@ END_VAR</code></pre>
 <div class="content">
 <pre class="highlight"><code class="language-ST" data-lang="ST">CASE _stepCmd OF
 
-  0: // Change speed ?
-     IF ( ChangeSpeed )
+  0: // Request to read reference dynamics ?
+     IF ( ReferenceDynamics )
      THEN
        // Reset request
-       ChangeSpeed := FALSE;
+       ReferenceDynamics := FALSE;
        // set timeout
        SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
        // inc step counter
@@ -850,13 +847,11 @@ END_VAR</code></pre>
      END_IF
 
   1: // Start Execution
-     IF (( NOT ChangeSpeedOverride.Busy  ) AND
-         ( NOT ChangeSpeedOverride.Error ))
+     IF (( NOT ReadRobotReferenceDynamics.Busy  ) AND
+         ( NOT ReadRobotReferenceDynamics.Error ))
      THEN
-       // set parameter
-       ChangeSpeedOverride.ParCmd.Override := Override;
        // start execution
-       SetSequence.Execute := TRUE;
+       ReadRobotReferenceDynamics.Execute := TRUE;
        // set timeout
        SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
        // inc step counter
@@ -870,19 +865,21 @@ END_VAR</code></pre>
        END_IF
 
        // Error occurred ?
-       IF (ChangeSpeedOverride.Error)
+       IF (ReadRobotReferenceDynamics.Error)
        THEN
-         ErrorID     := ChangeSpeedOverride.ErrorID;
+         ErrorID     := ReadRobotReferenceDynamics.ErrorID;
          ErrorAddTxt := CONCAT('_stepCmd = ' , DINT_TO_STRING(_stepCmd));
        END_IF
      END_IF
 
   2: // Wait Execution done ?
-     IF (( NOT ChangeSpeedOverride.Busy ) AND
-         (     ChangeSpeedOverride.Done ))
+     IF (( NOT ReadRobotReferenceDynamics.Busy ) AND
+         (     ReadRobotReferenceDynamics.Done ))
      THEN
+       // copy results
+       ReferenceDynamics := ReadRobotReferenceDynamics.OutCmd;
        // stop execution
-       ChangeSpeedOverride.Execute := FALSE;
+       ReadRobotReferenceDynamics.Execute := FALSE;
        // set timeout
        SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
        // set step counter
@@ -896,9 +893,9 @@ END_VAR</code></pre>
        END_IF
 
        // Error occurred ?
-       IF (ChangeSpeedOverride.Error)
+       IF (ReadRobotReferenceDynamics.Error)
        THEN
-         ErrorID     := ChangeSpeedOverride.ErrorID;
+         ErrorID     := ReadRobotReferenceDynamics.ErrorID;
          ErrorAddTxt := CONCAT('_stepCmd = ' , DINT_TO_STRING(_stepCmd));
        END_IF
      END_IF
@@ -925,7 +922,7 @@ END_CASE</code></pre>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2025-05-08 17:35:55 +0200
+Last updated 2025-05-08 19:50:33 +0200
 </div>
 </div>
 </body>

@@ -2,7 +2,7 @@
 
 image::FunctionBlocks/Write/MC_WriteRealsFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
-Classification: Extended functions
+Classification: link:./Introduction-ProfileExtended[Extended functions]
 
 ***
 

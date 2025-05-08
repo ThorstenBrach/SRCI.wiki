@@ -3,7 +3,7 @@
 
 image::FunctionBlocks/AdvancedMove/MC_MoveLinearRelativeFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
-Classification: Extended functions
+Classification: link:./Introduction-ProfileExtended[Extended functions]
 
 ***
 

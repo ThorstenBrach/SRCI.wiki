@@ -2,7 +2,7 @@
 
 image::FunctionBlocks/Calculation/MC_CalculateCartesianPositionFB/Images/FunctionBlockDiagram.png[FunctionBlockDiagram]
 
-Classification: Extended functions
+Classification: link:./Introduction-ProfileExtended[Extended functions]
 
 ***
 
