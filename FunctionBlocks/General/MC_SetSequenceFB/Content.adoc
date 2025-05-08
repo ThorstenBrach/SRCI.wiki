@@ -183,7 +183,7 @@ CASE _stepCmd OF
          SetSequence.ParCmd.TargetSequence := SequenceFlag.PRIMARY_SEQUENCE;
        ELSE 
          SetSequence.ParCmd.TargetSequence := SequenceFlag.SECONDARY_SEQUENCE;
-			 END_IF
+	   END_IF
 
        // start execution
        SetSequence.Execute := TRUE;
