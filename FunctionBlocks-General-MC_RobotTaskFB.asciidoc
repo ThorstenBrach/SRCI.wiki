@@ -74,19 +74,84 @@ The function also handles message logging, provides user data storage, and suppo
 [cols="1,1,1,3,1", options="header"]
 |===
 | Parameter         | Data Type                                                                                         | Default Value | Description                              | Required
-| RobotInData       | ARRAY[0..RobotLibraryParameter.ROBOT_IN_DATA_MAX ] OF BYTE                                        | -             | Inputs of PLC for communication from RC  | M
-| RobotOutData      | ARRAY[0..RobotLibraryParameter.ROBOT_OUT_DATA_MAX] OF BYTE                                        | -             | Outputs of PLC for communication to RC   | M
-| UserData          | UserData                                                                                          | -             | User data stored on the PLC              | M
-| ToolData          | ARRAY[0..RobotLibraryParameter.TOOL_MAX -1      ] OF Tool                                         | -             | ToolData stored on PLC                   | M
-| FrameData         | ARRAY[0..RobotLibraryParameter.FRAME_MAX -1     ] OF Frame                                        | -             | FrameData stored on PLC                  | M
-| LoadData          | ARRAY[0..RobotLibraryParameter.LOAD_MAX -1      ] OF Load                                         | -             | LoadData stored on PLC                   | M
-| WorkAreas         | ARRAY[0..RobotLibraryParameter.WORK_AREAS_MAX -1] OF RobotWorkArea                                | -             | Work areas stored on PLC                 | M
-| SWLimits          | SWLimits                                                                                          | -             | Software limits stored on PLC            | M
-| DefaultDynamics   | DefaultDynamics                                                                                   | -             | Default dynamics stored on PLC           | M
-| ReferenceDynamics | ReferenceDynamics                                                                                 | -             | Reference dynamics stored on PLC         | M
-| SystemLog         | ARRAY[0..RobotLibraryParameter.SYSTEM_LOG_MAX ] OF STRING(RobotLibraryParameter.MESSAGE_TEXT_LEN) | -             | System log on PLC                        | M
-| MessageLog        | ARRAY[0..RobotLibraryParameter.MESSAGE_LOG_MAX] OF AlarmMessage                                   | -             | Message buffer on the PLC                | M
-| AxesGroup         | AxesGroup                                                                                         | -             | Robot assignment of function             | M
+| RobotInData
+| ARRAY[0..RobotLibraryParameter.ROBOT_IN_DATA_MAX ] OF BYTE
+| -
+| Inputs of PLC for communication from RC
+| M
+
+| RobotOutData
+| ARRAY[0..RobotLibraryParameter.ROBOT_OUT_DATA_MAX] OF BYTE
+| -
+| Outputs of PLC for communication to RC
+| M
+
+| UserData
+| UserData
+| -
+| User data stored on the PLC
+| M
+
+| ToolData
+| ARRAY[0..RobotLibraryParameter.TOOL_MAX -1      ] OF Tool
+| -
+| ToolData stored on PLC
+| M
+
+| FrameData
+| ARRAY[0..RobotLibraryParameter.FRAME_MAX -1     ] OF Frame
+| -
+| FrameData stored on PLC
+| M
+
+| LoadData
+| ARRAY[0..RobotLibraryParameter.LOAD_MAX -1      ] OF Load 
+| - 
+| LoadData stored on PLC 
+| M
+
+| WorkAreas 
+| ARRAY[0..RobotLibraryParameter.WORK_AREAS_MAX -1] OF RobotWorkArea 
+| - 
+| Work areas stored on PLC 
+| M
+
+| SWLimits 
+| SWLimits
+| -
+| Software limits stored on PLC
+| M
+
+| DefaultDynamics
+| DefaultDynamics
+| -
+| Default dynamics stored on PLC
+| M
+
+| ReferenceDynamics 
+| ReferenceDynamics
+| -
+| Reference dynamics stored on PLC
+| M
+
+| SystemLog
+| ARRAY[0..RobotLibraryParameter.SYSTEM_LOG_MAX ] OF STRING(RobotLibraryParameter.MESSAGE_TEXT_LEN) 
+| -
+| System log on PLC
+| M
+
+| MessageLog
+| ARRAY[0..RobotLibraryParameter.MESSAGE_LOG_MAX] OF AlarmMessage
+| -
+| Message buffer on the PLC
+| M
+
+| AxesGroup
+| AxesGroup
+| -
+| Robot assignment of function
+| M
+
 |===
 ====
 
@@ -96,18 +161,18 @@ The function also handles message logging, provides user data storage, and suppo
 [cols="1,1,1,3,1", options="header"]
 |===
 | Parameter        | Data Type                   | Default Value | Description                                                       | Required
-| Busy             | BOOL                        | FALSE         | FB is being processed                                             | M
-| Initialized      | BOOL                        | FALSE         | Interface is initialized.                                         | M
-| Synchronized     | BOOL                        | FALSE         | Server and client were successfully synchronized.                 | M
-| Error            | BOOL                        | FALSE         | Error occurred during execution. See ErrorID for details          | M
-| ErrorID          | WORD                        | 0             | Error ID as raw value for error diagnosis                         | M
-| ErrorIDEnum      | RobotLibraryErrorIdEnum     | NONE          | Error ID as enumeration for error diagnosis                       | M
+| Busy             | BOOL                        | -             | FB is being processed                                             | M
+| Initialized      | BOOL                        | -             | Interface is initialized.                                         | M
+| Synchronized     | BOOL                        | -             | Server and client were successfully synchronized.                 | M
+| Error            | BOOL                        | -             | Error occurred during execution. See ErrorID for details          | M
+| ErrorID          | WORD                        | -             | Error ID as raw value for error diagnosis                         | M
+| ErrorIDEnum      | RobotLibraryErrorIdEnum     | -             | Error ID as enumeration for error diagnosis                       | M
 | ErrorAddTxt      | STRING(MAX_ADD_TEXT_LENGTH) | -             | Additional error text information                                 | M
-| WarningID        | WORD                        | 0             | Warning ID as raw value for identifying warnings                  | M
-| WarningIDEnum    | RobotLibraryWarningIdEnum   | 0             | Warning ID as enumeration for identifying warning                 | M
-| InfoID           | WORD                        | 0             | Info ID for as raw value for identifying additional information   | M
-| InfoIDEnum       | RobotLibraryInfoIdEnum      | 0             | Info ID for as enumeration for identifying additional information | M
-| InvalidFrames    | UDINT                       | 0             | Amount of counted invalid frames                                  | M 
+| WarningID        | WORD                        | -             | Warning ID as raw value for identifying warnings                  | M
+| WarningIDEnum    | RobotLibraryWarningIdEnum   | -             | Warning ID as enumeration for identifying warning                 | M
+| InfoID           | WORD                        | -             | Info ID for as raw value for identifying additional information   | M
+| InfoIDEnum       | RobotLibraryInfoIdEnum      | -             | Info ID for as enumeration for identifying additional information | M
+| InvalidFrames    | UDINT                       | -             | Amount of counted invalid frames                                  | M 
 |===
 ====
 
@@ -132,10 +197,10 @@ The function also handles message logging, provides user data storage, and suppo
 ====
 [cols="1,1,1,3,1", options="header"]
 |===
-| Parameter              | Data Type | Default Value | Description                                                                                         | Required
-| LifeSignTimeOut        | TIME      | T#50MS        | Maximum allowed time between LifeSign increments before communication error. See chapter 5.6.6.2.   | M
-| TelegramLengthPlcToRob | UINT      | 256           | Frame size (bytes) for telegram from client (PLC) to server (robot)                                 | M
-| TelegramLengthRobToPlc | UINT      | 256           | Frame size (bytes) for telegram from server (robot) to client (PLC)                                 | M
+| Parameter              | Data Type | Default Value | Description                                                                   | Required
+| LifeSignTimeOut        | TIME      | T#50MS        | Maximum allowed time between LifeSign increments before communication error.  | M
+| TelegramLengthPlcToRob | UINT      | 256           | Frame size (bytes) for telegram from client (PLC) to server (robot)           | M
+| TelegramLengthRobToPlc | UINT      | 256           | Frame size (bytes) for telegram from server (robot) to client (PLC)           | M
 |===
 ====
 

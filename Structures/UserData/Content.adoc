@@ -22,8 +22,7 @@
 
 | LifeSignTimeOut                | TIME                 | -             | Maximum allowed time [ms] between LifeSign increments +
 - <10 ms: Invalid +
-- 50 ms: default +
-See also chapter 5.6.6.2
+- 50 ms: default
 
 | SyncReaction                   | USINT                | -             | System reaction when inconsistency of sync data is detected 
 | SyncDelay                      | UINT                 | -             | Delay [ms] between detecting config inconsistency and applying SyncReaction

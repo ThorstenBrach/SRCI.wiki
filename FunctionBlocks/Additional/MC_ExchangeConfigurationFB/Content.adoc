@@ -116,22 +116,19 @@ The RobotTask functionblock automatically provides the extracted data in the Use
 | -
 | Allows blending when `CallSubprogram` is called in sequence and removed afterwards. +
 • 0 (default): Dynamic blending is prevented +
-• 1: Dynamic blending is allowed +
-See chapter 6.5.21
+• 1: Dynamic blending is allowed
 | M
 
 | DelayTime
 | UINT
 | -
-| Waiting time of RC between receiving first move command (when queue is empty) and starting movement +
-See chapter 5.6.8
+| Waiting time of RC between receiving first move command (when queue is empty) and starting movement
 | M
 
 | WaitForNrOfCmd
 | UINT
 | -
-| Number of points required to calculate the blending +
-See chapter 5.6.8
+| Number of points required to calculate the blending
 | M
 
 | LifeSignTimeOut
@@ -139,8 +136,7 @@ See chapter 5.6.8
 | 50
 | Maximum allowed time between LifeSign updates before communication error +
 • <10 ms: Invalid +
-• 50 ms: default +
-See chapter 5.6.6.2
+• 50 ms: default
 | M
 
 | SyncDelay
@@ -154,8 +150,7 @@ Default: 0 ms
 | SyncReaction
 | SyncReaction
 | -
-| Reaction in case of synchronization data inconsistency +
-See Table 6-81 and chapter 5.6.7.2
+| Reaction in case of synchronization data inconsistency 
 | M
 
 | DataInSync
@@ -250,64 +245,55 @@ See Table 6-81 and chapter 5.6.7.2
 | BrakeTestRequired
 | BOOL
 | -
-| Signals that a brake test is required within monitoring time +
-See chapter 6.5.27
+| Signals that a brake test is required within monitoring time 
 | M
 
 | StepModeExactStopActive
 | BOOL
 | -
-| StepMode is active and set to ExactStop +
-See chapter 6.1.3
+| StepMode is active and set to ExactStop
 | M
 
 | StepModeBlendingActive
 | BOOL
 | -
-| StepMode is active and set to Blending +
-See chapter 6.1.3
+| StepMode is active and set to Blending
 | M
 
 | PathAccuracyMode
 | BOOL
 | -
-| PathAccuracyMode is active +
-See chapter 6.5.22
+| PathAccuracyMode is active
 | M
 
 | AvoidSingularity
 | BOOL
 | -
-| AvoidSingularity is active +
-See chapter 6.5.23
+| AvoidSingularity is active
 | M
 
 | CollisionDetectionEnabled
 | BOOL
 | -
-| CollisionDetection is active +
-See chapter 6.5.35
+| CollisionDetection is active
 | M
 
 | AcceleratingSupported
 | BOOL
 | -
-| RC supports cyclic dynamics status bit: Accelerating +
-See chapter 5.5.3.2
+| RC supports cyclic dynamics status bit: Accelerating
 | M
 
 | DecceleratingSupported
 | BOOL
 | -
-| RC supports cyclic dynamics status bit: Decelerating +
-See chapter 5.5.3.2
+| RC supports cyclic dynamics status bit: Decelerating
 | M
 
 | ConstantVelocitySupported
 | BOOL
 | -
-| RC supports cyclic dynamics status bit: ConstantVelocity +
-See chapter 5.5.3.2
+| RC supports cyclic dynamics status bit: ConstantVelocity
 | M
 
 | RCWorkingHours

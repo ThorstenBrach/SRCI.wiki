@@ -5,10 +5,10 @@
 | Parameter      | Data Type                    | Default Value | Description
 
 | Parameter      | AxesGroupParameter           | -             | Parameter
-| State          | AxesGroupState               | -             | RI state information (see chapter 5.5.3)
-| MessageLog     | AxesGroupMessageLogFB        | -             | RC, RA, RI, and CMD warnings and errors (see chapter 5.5.11)
-| Cyclic         | AxesGroupCyclic              | -             | Cyclic data exchanged between server and client (see chapter 5.6.6.5)
-| CyclicOptional | AxesGroupCyclicOptionalData  | -             | Optional cyclic data exchanged between server and client (see chapter 5.6.6.2)
-| Acyclic        | AxesGroupAcyclic             | -             | Execution order list and ACR entries (see chapter 5.6.4.2)
+| State          | AxesGroupState               | -             | RI state information 
+| MessageLog     | AxesGroupMessageLogFB        | -             | RC, RA, RI, and CMD warnings and errors 
+| Cyclic         | AxesGroupCyclic              | -             | Cyclic data exchanged between server and client 
+| CyclicOptional | AxesGroupCyclicOptionalData  | -             | Optional cyclic data exchanged between server and client 
+| Acyclic        | AxesGroupAcyclic             | -             | Execution order list and ACR entries
 
 |===

@@ -5,7 +5,7 @@
 | Parameter | Data Type             | Default Value | Description
 
 | Plc       | AxesGroupParameterPlc | -             | PLC specific data
-| Rob       | AxesGroupParameterRob | -             | RC data read by the function "ReadRobotData" (see chapter 6.1.2)
+| Rob       | AxesGroupParameterRob | -             | RC data read by the function "ReadRobotData"
 
 |===
 

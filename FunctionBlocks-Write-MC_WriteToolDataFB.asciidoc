@@ -102,8 +102,7 @@ Change configuration of selected tool number.
 | ToolData
 | ToolData
 | -
-| Tool data +
-See chapter 5.5.6.3
+| Tool data
 | M
 
 |===

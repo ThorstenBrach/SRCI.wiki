@@ -5,7 +5,7 @@
 |===
 |Vendor                  | Release State   | Expected Release
 |ABB                     | in Progress     | ?
-|COMAU                   | Broad Release   | **Done**
+|COMAU                   | Broad Release   | Done
 |DOBOT                   | -               | -
 |DOOSAN                  | -               | -
 |DUCO                    | In Progress     | ?
@@ -16,10 +16,12 @@
 |HUAYAN Robotics (Han's) | In Progress     | ?
 |iNextBot                | In Progress     | ?
 |INOVANCE                | -               | - 
+|IntervalZero            | -               | - 
 |JAKA                    | Limited Release | Broad Release until end of 2025
 |Kawasaki Robotics       | Limited Release | Broad Release until end of 2025
 |KUKA                    | In Progress     | Broad Release until end of 2025
 |Mitsubishi Electric     | In Progress     | ?
+|Nachi                   | -               | -
 |SEW EURODRIVE           | -               | -
 |Stäubli                 | Broad Release   | Done
 |TM Robot                | In Progress     | Broad Release until end of 2025

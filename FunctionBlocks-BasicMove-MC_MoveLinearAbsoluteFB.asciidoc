@@ -9,8 +9,8 @@ Classification: link:./Introduction-ProfileCore[Core functions]
 Quick Links :
 
 -  <<Description>> 
--  <<Inputs>> 
--  <<Outputs>> 
+-  <<FB_Variables>> 
+-  <<FB_Structures>> 
 -  <<TimingDiagram>> 
 -  <<Examples>> 
 -  <<AdditionalInformation>> 
@@ -23,85 +23,369 @@ Move the TCP to an absolute cartesian position (linear
 interpolation).
 
 
-== :gear: Inputs: [[Inputs]]
+== :gear: FB Variables: [[FB_Variables]]
 
-.Common 
+.VAR_INPUT 
+[%collapsible]
+====
+[cols="1,1,1,3,1", options="header"]
+|===
+| Parameter     | Data Type                    | Default Value                  | Description                                              | Required
+
+| InternalLogger| IMessageLogger               | -                              | For internal usage only                                  | -
+| ExternalLogger| IMessageLogger               | -                              | For internal usage only                                  | -
+| LogLevel      | LogLevelEnum                 | -                              | For internal usage only                                  | -
+| Name          | STRING[20]                   | -                              | User defined command name                                | O
+| ExecMode      | ExecutionMode                | ExecutionMode.SEQUENCE_PRIMARY | Execution mode of the command                            | M
+| Priority      | PriorityMode                 | PriorityMode.NORMAL            | Priority of the command                                  | M
+| AbortingMode  | AbortingMode                 | AbortingMode.BUFFER            |                                                          | M 
+| SequenceFlag  | SequenceFlag                 | SequenceFlag.PRIMARY_SEQUENCE  |                                                          | M 
+| Execute       | BOOL                         | -                              | Start of the command at the rising edge                  | M
+| ParCmd        | <<MoveLinearAbsoluteParCmd>> | -                              | Command specific parameter                               | M
+|===
+====
+
+.VAR_IN_OUT
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
 |===
 | Parameter     | Data Type           | Default Value    | Description                                              | Required
 
-| InternalLogger| IMessageLogger      | -                | For internal usage only                                  | -
-| ExternalLogger| IMessageLogger      | -                | For internal usage only                                  | -
-| LogLevel      | LogLevelEnum        | -                | For internal usage only                                  | -
-| Name          | STRING[20]          | '<cmd_name>'     | User defined command name                                | O
-| ExecMode      | ExecutionMode       | SEQUENCE_PRIMARY | Execution mode of the command                            | M
-| Priority      | PriorityMode        | NORMAL           | Priority of the command                                  | M
 | AxesGroup     | AxesGroup           | -                | Robot group assigned to the function                     | M
-| Execute       | BOOL                | FALSE            | Start of the command at the rising edge                  | M
-| ParCmd        | ParCmd              | FALSE            | Command specific parameter                               | M
 |===
 ====
 
-
-.Command Parameter (ParCmd)
+.VAR_OUTPUT
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
 |===
-| Parameter     | Data Type           | Default Value    | Description                                              | Required
+| Parameter          | Data Type                    | Default Value | Description                                                              | Required
 
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
+| CommandData        | RobotLibraryCommandDataFB    | -             | For internal usage only                                                  | -
+| ResponseData       | RobotLibraryResponseDataFB   | -             | For internal usage only                                                  | -
+| Error              | BOOL                         | -             | Error occurred during execution. See ErrorID for details                 | M
+| ErrorID            | WORD                         | -             | Error ID as raw value for error diagnosis                                | M
+| ErrorIDEnum        | RobotLibraryErrorIdEnum      | -             | Error ID as enumeration for error diagnosis                              | M
+| ErrorAddTxt        | STRING(MAX_ADD_TEXT_LENGTH)  | -             | Additional error text information                                        | M
+| WarningID          | WORD                         | -             | Warning ID as raw value for identifying warnings                         | M
+| WarningIDEnum      | RobotLibraryWarningIdEnum    | -             | Warning ID as enumeration for identifying warning                        | M
+| InfoID             | WORD                         | -             | Info ID for as raw value for identifying additional information          | M
+| InfoIDEnum         | RobotLibraryInfoIdEnum       | -             | Info ID for as enumeration for identifying additional information        | M
+| Done               | BOOL                         | -             | Command executed successfully                                            | M
+| Busy               | BOOL                         | -             | Function block is being processed                                        | M
+| CommmandBuffered   | BOOL                         | -             | Command was transferred to the robot-controller and confirmed            | M
+| CommandAborted     | BOOL                         | -             | The command was aborted by another command.                              | M
+| CommandInterrupted | BOOL                         | -             | TRUE, while command is interrupted during execution and can be continued | M
+| Active             | BOOL                         | -             | The command takes control of the motion of the according axis group      | M
+| OutCmd             | <<MoveLinearAbsoluteOutCmd>> | -             | Command specific outputs                                                 | M
 |===
 ====
 
+== :gear: FB Structures: [[FB_Structures]]
 
-== :gear: Outputs: [[Outputs]]
-
-.Common
+.MoveLinearAbsoluteParCmd [[MoveLinearAbsoluteParCmd]]
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
 |===
-| Parameter        | Data Type                   | Default Value | Description                                                       | Required
+| Parameter | Data Type | Default Value | Description | Required
 
-| CommandData      | RobotLibraryCommandDataFB   | -             | For internal usage only                                           | -
-| ResponseData     | RobotLibraryResponseDataFB  | -             | For internal usage only                                           | -
-| Error            | BOOL                        | FALSE         | Error occurred during execution. See ErrorID for details          | M
-| ErrorID          | WORD                        | 0             | Error ID as raw value for error diagnosis                         | M
-| ErrorIDEnum      | RobotLibraryErrorIdEnum     | NONE          | Error ID as enumeration for error diagnosis                       | M
-| ErrorAddTxt      | STRING(MAX_ADD_TEXT_LENGTH) | -             | Additional error text information                                 | M
-| WarningID        | WORD                        | 0             | Warning ID as raw value for identifying warnings                  | M
-| WarningIDEnum    | RobotLibraryWarningIdEnum   | 0             | Warning ID as enumeration for identifying warning                 | M
-| InfoID           | WORD                        | 0             | Info ID for as raw value for identifying additional information   | M
-| InfoIDEnum       | RobotLibraryInfoIdEnum      | 0             | Info ID for as enumeration for identifying additional information | M
-| Done             | BOOL                        | FALSE         | Command executed successfully                                     | M
-| Busy             | BOOL                        | FALSE         | Function block is being processed                                 | M
-| CommmandBuffered | BOOL                        | FALSE         | Command was transferred to the robot-controller and confirmed     | M
-| OutCmd           | OutCmd                      | -             | Command specific outputs                                          | M
+| Position
+| RobotCartesianPosition
+| -
+| Absolute target coordinates in the selected coordinate system (see `ToolNo` and `FrameNo`)
+| M
+
+| VelocityRate
+| REAL
+| -
+| TCP velocity in % of nominal velocity +
+• <0%: Use default velocity (default) +
+• 0%: Use internal minimal velocity +
+• 100%: Use maximum reference velocity 
+| M
+
+| AccelerationRate
+| REAL
+| -
+| Acceleration in % of nominal acceleration +
+• <0%: Use default acceleration (default) +
+• 0%: Use internal minimal acceleration +
+• 100%: Use maximum reference acceleration 
+| M
+
+| DecelerationRate
+| REAL
+| -
+| Deceleration in % of nominal deceleration +
+• <0%: Use default deceleration (default) +
+• 0%: Use internal minimal deceleration +
+• 100%: Use maximum reference deceleration 
+| M
+
+| JerkRate
+| REAL
+| -
+| Jerk in % of nominal jerk +
+• <0%: Use default jerk (default) +
+• 0%: Use internal minimal jerk +
+• 100%: Use maximum reference jerk 
+| M
+
+| ToolNo
+| USINT
+| -
+| Tool index +
+• 0: Flange (default) +
+• 1..254: Tool frames
+| M
+
+| FrameNo
+| USINT
+| -
+| Frame index +
+• 0: WCS (default) +
+• 1..254: User frames
+| M
+
+| BlendingMode
+| BlendingMode
+| -
+| Defines the transition behavior at the end of the movement for blending into the next command
+| M
+
+| BlendingParameter
+| ARRAY[0..1] OF REAL
+| -
+| Additional parameters for blending mode, such as velocity limit (%) or blending radius
+| M
+
+| MoveTime
+| TIME
+| -
+| Used if >0 (default) +
+• Overrides velocity +
+• Defines the fixed duration to reach target +
+Error returned if duration cannot be held
+| M
+
+| OriMode
+| OriMode
+| -
+| Describes how the orientation axes (RX, RY, RZ) are interpolated during motion
+| M
+
+| ConfigMode
+| ArmConfigParameter
+| -
+| Defines how the configuration byte in the position is used 
+| M
+
+| TurnMode
+| TurnMode
+| -
+| Defines how the TurnNumber byte in the position is used
+| M
+
+| Manipulation
+| BOOL
+| -
+| Set `TRUE` to allow superimposed manipulation of the movement
+| M
+
+| EmitterID
+| ARRAY[0..3] OF SINT
+| -
+| ID of Action triggered during command execution +
+• >0: Start Action (ListenerID match) +
+• <0: Stop Action (ListenerID match) +
+• 0: No trigger (default) 
+| M
 |===
 ====
 
-.Command Outputs (OutCmd)
+
+.MoveLinearAbsoluteOutCmd [[MoveLinearAbsoluteOutCmd]]
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
 |===
-| Parameter     | Data Type           | Default Value    | Description                                              | Required
+| Parameter | Data Type | Default Value | Description | Required
 
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
+| Progress
+| REAL
+| -
+| Percentage of already traversed distance of the current job +
+• -1: Not supported
+| M
+
+| RemainingDistance
+| REAL
+| -
+| Distance-to-go of the current job +
+• -1: No valid value (command not yet active or unsupported) +
+• >0: Actual distance to target position +
+• 0: Target position reached
+| M
+
+| FollowID
+| DINT
+| -
+| Unique system-generated ID of the trigger function when called by the user 
+| M
+
 |===
 ====
+
 
 
 == :hourglass_flowing_sand: Timing Diagram: [[TimingDiagram]]
 Work in progress – more content coming soon.
 
 == :clipboard: Examples: [[Examples]]
-Work in progress – more content coming soon.
+
+.Declaration 
+[%collapsible]
+====
+[source, ST]
+----
+VAR_GLOBAL
+  /// Robot assignment of function
+  AxesGroup          : AxesGroup;
+  /// Robot Task
+  RobotTask          : MC_RobotTaskFB;
+  /// Move linear absolute
+  MoveLinearAbsolute : MC_MoveLinearAbsoluteFB;
+END_VAR
+----
+====
+
+.Call 
+[%collapsible]
+====
+[source, ST]
+----
+// call function block
+MoveLinearAbsolute
+( 
+  Name         := 'SRCI_Robot',
+  ExecMode     := ExecutionMode.SEQUENCE_PRIMARY,
+  SequenceFlag := SequenceFlag.PRIMARY_SEQUENCE,
+  Priority     := PriorityLevel.NORMAL,
+  AxesGroup    := AxesGroup
+);
+----
+====
+
+.Usage 
+[%collapsible]
+====
+
+[source, ST]
+----
+VAR_INPUT
+  /// Request to start movement
+  StartMove : BOOL;
+  /// Move parameter
+  ParamMove  : MoveLinearAbsoluteParCmd;
+END_VAR 
+
+VAR_OUTPUT
+  /// Error ID
+  ErrorID     : DINT;
+  /// Error addition text
+  ErrorAddTxt : STRING;
+END_VAR
+
+VAR
+  /// internal step counter
+ _stepCmd    : DINT;
+  /// internal timer for command 
+ _timerCmd   : TON;
+  /// internal timeout for command
+ _timeoutCmd : TIME := T#5S; 
+END_VAR
+----
+
+
+[source, ST]
+----
+CASE _stepCmd OF
+
+  0: // Request to start movement ?  
+     IF ( StartMove ) 
+     THEN 
+       // Reset request
+       StartMove := FALSE;
+       // set timeout
+       SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
+       // inc step counter
+      _stepCmd := _stepCmd + 1;
+     END_IF
+     
+  1: // Start Execution
+     IF (( NOT MoveLinearAbsolute.Busy  ) AND
+         ( NOT MoveLinearAbsolute.Error ))
+     THEN 
+       // set parameter
+       MoveLinearAbsolute.ParCmd := ParamMove;
+       // start execution
+       MoveLinearAbsolute.Execute := TRUE;
+       // set timeout
+       SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
+       // inc step counter
+      _stepCmd := _stepCmd + 1;
+     ELSE
+       // timeout exceeded ? 
+       IF (CheckTimeout(_timerCmd) = RobotLibraryConstants.OK)
+       THEN
+         ErrorID     := RobotLibraryErrorIdEnum.ERR_TIMEOUT_CMD;
+         ErrorAddTxt := CONCAT('_stepCmd = ' , DINT_TO_STRING(_stepCmd));
+       END_IF
+
+       // Error occurred ? 
+       IF (MoveLinearAbsolute.Error)
+       THEN
+         ErrorID     := MoveLinearAbsolute.ErrorID;
+         ErrorAddTxt := CONCAT('_stepCmd = ' , DINT_TO_STRING(_stepCmd));
+       END_IF
+     END_IF
+
+  2: // Wait Execution done ? 
+     IF (( NOT MoveLinearAbsolute.Busy ) AND
+         (     MoveLinearAbsolute.Done ))
+     THEN
+       // stop execution
+       MoveLinearAbsolute.Execute := FALSE;
+       // set timeout
+       SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
+       // set step counter
+      _stepCmd := 0;
+     ELSE
+       // timeout exceeded ? 
+       IF (CheckTimeout(_timerCmd) = RobotLibraryConstants.OK)
+       THEN
+         ErrorID     := RobotLibraryErrorIdEnum.ERR_TIMEOUT_CMD;
+         ErrorAddTxt := CONCAT('_stepCmd = ' , DINT_TO_STRING(_stepCmd));
+       END_IF
+
+       // Error occurred ? 
+       IF (MoveLinearAbsolute.Error)
+       THEN
+         ErrorID     := MoveLinearAbsolute.ErrorID;
+         ErrorAddTxt := CONCAT('_stepCmd = ' , DINT_TO_STRING(_stepCmd));
+       END_IF
+     END_IF     
+     
+ELSE
+  // invalid step
+  ErrorID     := RobotLibraryErrorIdEnum.ERR_INVALID_STEP;
+  ErrorAddTxt := CONCAT('_stepCmd = ' , DINT_TO_STRING(_stepCmd));
+END_CASE
+----
+====
 
 == :bulb: Additional Information: [[AdditionalInformation]]
 Work in progress – more content coming soon.

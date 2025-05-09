@@ -15,8 +15,7 @@
 | TCP velocity in % of nominal velocity +
   - <0%: Use default velocity (default) +
   - 0%: Use internal minimal velocity +
-  - 100%: Use maximal reference velocity +
-  - See chapter 5.5.7 Robot dynamics
+  - 100%: Use maximal reference velocity 
 
 | AccelerationRate
 | REAL
@@ -24,8 +23,7 @@
 | Acceleration in % of nominal acceleration +
   - <0%: Use default acceleration (default) +
   - 0%: Use internal minimal acceleration +
-  - 100%: Use maximal reference acceleration +
-  - See chapter 5.5.7 Robot dynamics
+  - 100%: Use maximal reference acceleration
 
 | DecelerationRate
 | REAL
@@ -33,8 +31,7 @@
 | Deceleration in % of nominal deceleration +
   - <0%: Use default deceleration (default) +
   - 0%: Use internal minimal deceleration +
-  - 100%: Use maximal reference deceleration +
-  - See chapter 5.5.7 Robot dynamics
+  - 100%: Use maximal reference deceleration
 
 | JerkRate
 | REAL
@@ -42,8 +39,7 @@
 | Jerk in % of nominal jerk +
   - <0%: Use default jerk (default) +
   - 0%: Use internal minimal jerk +
-  - 100%: Use maximal reference jerk +
-  - See chapter 5.5.7 Robot dynamics
+  - 100%: Use maximal reference jerk
 
 | ToolNo
 | USINT
