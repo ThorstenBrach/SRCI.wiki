@@ -4,11 +4,17 @@
 |===
 | Parameter  | Data Type | Default Value | Description
 
-| LowerLimit | REAL      | -             | Negative work area limit for Joint (relates to AreaType Axes) +
+| LowerLimit 
+| link:./BasicPrinciples-BasicDataTypes[REAL]
+| -
+| Negative work area limit for Joint (relates to AreaType Axes) +
 - 0 (default): No work area restriction if lower and upper limits are 0 +
 - 16#FFFF_FFFF: No lower work area restrictions for Joint
 
-| UpperLimit | REAL      | -             | Positive work area limit for Joint (relates to AreaType Axes) +
+| UpperLimit 
+| link:./BasicPrinciples-BasicDataTypes[REAL]
+| -
+| Positive work area limit for Joint (relates to AreaType Axes) +
 - 0 (default): No work area restriction if lower and upper limits are 0 +
 - 16#FFFF_FFFF: No lower work area restrictions for Joint
 

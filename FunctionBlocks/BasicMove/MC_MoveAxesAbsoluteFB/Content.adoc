@@ -98,7 +98,7 @@ Move all joints to an absolute joint position (Absolute Joint PTP).
 | M
 
 | VelocityRate
-| REAL
+| link:./BasicPrinciples-BasicDataTypes[REAL]
 | -
 | Axes velocity in % of nominal velocity +
 • <0%: Use default velocity (default) +
@@ -107,7 +107,7 @@ Move all joints to an absolute joint position (Absolute Joint PTP).
 | M
 
 | AccelerationRate
-| REAL
+| link:./BasicPrinciples-BasicDataTypes[REAL]
 | -
 | Acceleration in % of nominal acceleration +
 • <0%: Use default acceleration (default) +
@@ -116,7 +116,7 @@ Move all joints to an absolute joint position (Absolute Joint PTP).
 | M
 
 | DecelerationRate
-| REAL
+| link:./BasicPrinciples-BasicDataTypes[REAL]
 | -
 | Deceleration in % of nominal deceleration +
 • <0%: Use default deceleration (default) +
@@ -125,7 +125,7 @@ Move all joints to an absolute joint position (Absolute Joint PTP).
 | M
 
 | JerkRate
-| REAL
+| link:./BasicPrinciples-BasicDataTypes[REAL]
 | -
 | Jerk in % of nominal jerk +
 • <0%: Use default jerk (default) +
@@ -148,7 +148,7 @@ Move all joints to an absolute joint position (Absolute Joint PTP).
 | M
 
 | BlendingParameter
-| ARRAY[0..1] OF REAL
+| ARRAY[0..1] OF link:./BasicPrinciples-BasicDataTypes[REAL]
 | -
 | Additional parameters for blending mode, such as velocity limit (%) or blending radius
 | M
@@ -195,7 +195,7 @@ Error returned if time cannot be kept
 | Parameter | Data Type | Default Value | Description | Required
 
 | Progress
-| REAL
+| link:./BasicPrinciples-BasicDataTypes[REAL]
 | -
 | Percentage of already traversed distance of the current job +
 • -1: Not supported

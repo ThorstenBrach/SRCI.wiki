@@ -97,7 +97,7 @@ Jog robot manually.
 
 | Override
 | UINT
-| 10%
+| 5%
 | Velocity in % of monitoring or reference speed, je nach Betriebsmodus +
 • 0%: No movement +
 • 10%: Default +
@@ -112,7 +112,7 @@ Jog robot manually.
 
 | ToolNo
 | USINT
-| 0
+| -
 | Index of tool (for Mode 0: JogFrame, and Mode 1: JogTool) +
 • 0: Flange (default) +
 • 1..254: Tool frames
@@ -120,23 +120,23 @@ Jog robot manually.
 
 | FrameNo
 | USINT
-| 0
+| -
 | Index of frame (only for Mode 0: JogFrame) +
 • 0: WCS (default) +
 • 1..254: User frames
 | M
 
 | IncrementalTranslation
-| REAL
-| 0
+| link:./BasicPrinciples-BasicDataTypes[REAL]
+| -
 | Increment for translational jogging axes +
 • 0: Incremental mode OFF (default) – Motion continues until Control is reset or error occurs +
 • >0: Incremental mode ON – Motion continues until distance is reached or Control is reset or error occurs
 | M
 
 | IncrementalRotation
-| REAL
-| 0
+| link:./BasicPrinciples-BasicDataTypes[REAL]
+| -
 | Increment for rotational jogging axes +
 • 0: Incremental mode OFF (default) – Motion continues until Control is reset or error occurs +
 • >0: Incremental mode ON – Motion continues until distance is reached or Control is reset or error occurs

@@ -99,7 +99,7 @@ Return to path left during active interrupt.
 | M
 
 | VelocityRate
-| REAL
+| link:./BasicPrinciples-BasicDataTypes[REAL]
 | -
 | TCP velocity in % of nominal velocity +
 • <0%: Use default velocity (default) +
@@ -108,7 +108,7 @@ Return to path left during active interrupt.
 | M
 
 | AccelerationRate
-| REAL
+| link:./BasicPrinciples-BasicDataTypes[REAL]
 | -
 | Acceleration in % of nominal acceleration +
 • <0%: Use default acceleration (default) +
@@ -117,7 +117,7 @@ Return to path left during active interrupt.
 | M
 
 | DecelerationRate
-| REAL
+| link:./BasicPrinciples-BasicDataTypes[REAL]
 |-
 | Deceleration in % of nominal deceleration +
 • <0%: Use default deceleration (default) +
@@ -126,7 +126,7 @@ Return to path left during active interrupt.
 | M
 
 | JerkRate
-| REAL
+| link:./BasicPrinciples-BasicDataTypes[REAL]
 | -
 | Jerk in % of nominal jerk +
 • <0%: Use default jerk (default) +
@@ -151,7 +151,7 @@ Return to path left during active interrupt.
 | M
 
 | DistanceLimit
-| REAL
+| link:./BasicPrinciples-BasicDataTypes[REAL]
 | -
 | Used if >0 (default). +
 Maximum allowed distance between current and target position per `ReturnMode`. +
@@ -195,7 +195,7 @@ Error returned if time cannot be held
 | Parameter | Data Type | Default Value | Description | Required
 
 | RemainingDistance
-| REAL
+| link:./BasicPrinciples-BasicDataTypes[REAL]
 | -
 | Distance-to-go of the current job +
 • -1: No valid value (command not active or not supported) +
@@ -204,7 +204,7 @@ Error returned if time cannot be held
 | M
 
 | Progress
-| REAL
+| link:./BasicPrinciples-BasicDataTypes[REAL]
 | -
 | Percentage of already traversed distance of current job +
 • -1: Not supported

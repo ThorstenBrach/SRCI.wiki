@@ -2,11 +2,11 @@
 
 [cols="1,1,1,3", options="header"]
 |===
-| Parameter | Data Type | Default Value | Description
-| X         | REAL      | -             | Offset in X-Direction
-| Y         | REAL      | -             | Offset in Y-direction
-| Z         | REAL      | -             | Offset in Z-direction
-| Rx        | REAL      | -             | Offset in Rx-Direction
-| Ry        | REAL      | -             | Offset in Ry-direction
-| Rz        | REAL      | -             | Offset in Rz-direction
+| Parameter | Data Type                                   | Default Value | Description
+| X         | link:./BasicPrinciples-BasicDataTypes[REAL] | -             | Offset in X-Direction
+| Y         | link:./BasicPrinciples-BasicDataTypes[REAL] | -             | Offset in Y-direction
+| Z         | link:./BasicPrinciples-BasicDataTypes[REAL] | -             | Offset in Z-direction
+| Rx        | link:./BasicPrinciples-BasicDataTypes[REAL] | -             | Offset in Rx-Direction
+| Ry        | link:./BasicPrinciples-BasicDataTypes[REAL] | -             | Offset in Ry-direction
+| Rz        | link:./BasicPrinciples-BasicDataTypes[REAL] | -             | Offset in Rz-direction
 |===

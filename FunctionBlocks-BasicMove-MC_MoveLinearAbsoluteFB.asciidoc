@@ -99,7 +99,7 @@ interpolation).
 | M
 
 | VelocityRate
-| REAL
+| link:./BasicPrinciples-BasicDataTypes[REAL]
 | -
 | TCP velocity in % of nominal velocity +
 • <0%: Use default velocity (default) +
@@ -108,7 +108,7 @@ interpolation).
 | M
 
 | AccelerationRate
-| REAL
+| link:./BasicPrinciples-BasicDataTypes[REAL]
 | -
 | Acceleration in % of nominal acceleration +
 • <0%: Use default acceleration (default) +
@@ -117,7 +117,7 @@ interpolation).
 | M
 
 | DecelerationRate
-| REAL
+| link:./BasicPrinciples-BasicDataTypes[REAL]
 | -
 | Deceleration in % of nominal deceleration +
 • <0%: Use default deceleration (default) +
@@ -126,7 +126,7 @@ interpolation).
 | M
 
 | JerkRate
-| REAL
+| link:./BasicPrinciples-BasicDataTypes[REAL]
 | -
 | Jerk in % of nominal jerk +
 • <0%: Use default jerk (default) +
@@ -157,7 +157,7 @@ interpolation).
 | M
 
 | BlendingParameter
-| ARRAY[0..1] OF REAL
+| ARRAY[0..1] OF link:./BasicPrinciples-BasicDataTypes[REAL]
 | -
 | Additional parameters for blending mode, such as velocity limit (%) or blending radius
 | M
@@ -215,14 +215,14 @@ Error returned if duration cannot be held
 | Parameter | Data Type | Default Value | Description | Required
 
 | Progress
-| REAL
+| link:./BasicPrinciples-BasicDataTypes[REAL]
 | -
 | Percentage of already traversed distance of the current job +
 • -1: Not supported
 | M
 
 | RemainingDistance
-| REAL
+| link:./BasicPrinciples-BasicDataTypes[REAL]
 | -
 | Distance-to-go of the current job +
 • -1: No valid value (command not yet active or unsupported) +

@@ -2,25 +2,39 @@
 
 [cols="1,1,1,3", options="header"]
 |===
-| Parameter              | Data Type     | Default Value | Description
+| Parameter | Data Type | Default Value | Description
 
-| Timestamp              | IEC_TIMESTAMP | -             | Timestamp
+| Timestamp              
+| IEC_TIMESTAMP 
+| -
+| Timestamp
 
-| VelocityReference      | REAL          | -             | Path velocity [mm/s] (tangent) at 100% +
+| VelocityReference
+| link:./BasicPrinciples-BasicDataTypes[REAL]
+| -
+| Path velocity [mm/s] (tangent) at 100% +
 - <0 (default): Do not change values +
 - ≥0: Change values according to input value
 
-| AccelerationReference  | REAL          | -             | Path acceleration [mm/s²] at 100% +
+| AccelerationReference  
+| link:./BasicPrinciples-BasicDataTypes[REAL]
+| -
+| Path acceleration [mm/s²] at 100% +
 - <0 (default): Do not change values +
 - ≥0: Change values according to input value
 
-| DecelerationReference  | REAL          | -             | Path deceleration [mm/s²] at 100% +
+| DecelerationReference  
+| link:./BasicPrinciples-BasicDataTypes[REAL]
+| -
+| Path deceleration [mm/s²] at 100% +
 - <0 (default): Do not change values +
 - ≥0: Change values according to input value
 
-| JerkReference          | REAL          | -             | Jerk [mm/s³] at 100% +
+| JerkReference
+| link:./BasicPrinciples-BasicDataTypes[REAL]
+| -
+| Jerk [mm/s³] at 100% +
 - <0 (default): Do not change values +
 - ≥0: Change values according to input value
 
 |===
-

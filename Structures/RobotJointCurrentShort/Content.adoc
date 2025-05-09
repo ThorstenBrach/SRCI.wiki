@@ -2,11 +2,11 @@
 
 [cols="1,1,1,3", options="header"]
 |===
-| Parameter | Data Type | Default Value | Description
-| J1        | REAL      | -             | Current of first joint of the robot
-| J2        | REAL      | -             | Current of second joint of the robot
-| J3        | REAL      | -             | Current of third joint of the robot
-| J4        | REAL      | -             | Current of fourth joint of the robot
-| J5        | REAL      | -             | Current of fifth joint of the robot
-| J6        | REAL      | -             | Current of sixth joint of the robot
+| Parameter | Data Type                                   | Default Value | Description
+| J1        | link:./BasicPrinciples-BasicDataTypes[REAL] | -             | Current of first joint of the robot
+| J2        | link:./BasicPrinciples-BasicDataTypes[REAL] | -             | Current of second joint of the robot
+| J3        | link:./BasicPrinciples-BasicDataTypes[REAL] | -             | Current of third joint of the robot
+| J4        | link:./BasicPrinciples-BasicDataTypes[REAL] | -             | Current of fourth joint of the robot
+| J5        | link:./BasicPrinciples-BasicDataTypes[REAL] | -             | Current of fifth joint of the robot
+| J6        | link:./BasicPrinciples-BasicDataTypes[REAL] | -             | Current of sixth joint of the robot
 |===

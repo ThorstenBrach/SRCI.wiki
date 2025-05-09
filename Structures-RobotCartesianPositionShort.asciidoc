@@ -2,9 +2,9 @@
 
 [cols="1,1,1,3", options="header"]
 |===
-| Parameter  | Data Type           | Default Value | Description
-| Config     | ArmConfigParameter  | -             | Configuration data of the robot (Config)
-| TurnNumber | TurnNumber          | -             | Turn number of the axes (TurnNumber)
-| E1         | REAL                | -             | Position of first external axis
+| Parameter  | Data Type                                   | Default Value | Description
+| Config     | ArmConfigParameter                          | -             | Configuration data of the robot (Config)
+| TurnNumber | TurnNumber                                  | -             | Turn number of the axes (TurnNumber)
+| E1         | link:./BasicPrinciples-BasicDataTypes[REAL] | -             | Position of first external axis
 |===
 

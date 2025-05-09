@@ -2,11 +2,11 @@
 
 [cols="1,1,1,3", options="header"]
 |===
-| Parameter | Data Type | Default Value | Description
-| X         | REAL      | -             | Force on the X-Axis
-| Y         | REAL      | -             | Force on the Y-Axis
-| Z         | REAL      | -             | Force on the Z-Axis
-| Rx        | REAL      | -             | Force around the X-Axis (RX)
-| Ry        | REAL      | -             | Force around the Y-Axis (RY)
-| Rz        | REAL      | -             | Force around the Z-Axis (RZ)
+| Parameter | Data Type                                   | Default Value | Description
+| X         | link:./BasicPrinciples-BasicDataTypes[REAL] | -             | Force on the X-Axis
+| Y         | link:./BasicPrinciples-BasicDataTypes[REAL] | -             | Force on the Y-Axis
+| Z         | link:./BasicPrinciples-BasicDataTypes[REAL] | -             | Force on the Z-Axis
+| Rx        | link:./BasicPrinciples-BasicDataTypes[REAL] | -             | Force around the X-Axis (RX)
+| Ry        | link:./BasicPrinciples-BasicDataTypes[REAL] | -             | Force around the Y-Axis (RY)
+| Rz        | link:./BasicPrinciples-BasicDataTypes[REAL] | -             | Force around the Z-Axis (RZ)
 |===

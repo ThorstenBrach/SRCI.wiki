@@ -2,18 +2,18 @@
 
 [cols="1,1,1,3", options="header"]
 |===
-| Parameter | Data Type | Default Value | Description
+| Parameter | Data Type                                   | Default Value | Description
 
-| J1        | REAL      | -             | Position [°] of first joint of the robot
-| J2        | REAL      | -             | Position [°] of second joint of the robot
-| J3        | REAL      | -             | Position [°] of third joint of the robot
-| J4        | REAL      | -             | Position [°] of fourth joint of the robot
-| J5        | REAL      | -             | Position [°] of fifth joint of the robot
-| J6        | REAL      | -             | Position [°] of sixth joint of the robot
-| E1        | REAL      | -             | Position [°] of first external axis
-| E2        | REAL      | -             | Position [°] of second external axis
-| E3        | REAL      | -             | Position [°] of third external axis
-| E4        | REAL      | -             | Position [°] of fourth external axis
-| E5        | REAL      | -             | Position [°] of fifth external axis
-| E6        | REAL      | -             | Position [°] of sixth external axis
+| J1        | link:./BasicPrinciples-BasicDataTypes[REAL] | -             | Position [°] of first joint of the robot
+| J2        | link:./BasicPrinciples-BasicDataTypes[REAL] | -             | Position [°] of second joint of the robot
+| J3        | link:./BasicPrinciples-BasicDataTypes[REAL] | -             | Position [°] of third joint of the robot
+| J4        | link:./BasicPrinciples-BasicDataTypes[REAL] | -             | Position [°] of fourth joint of the robot
+| J5        | link:./BasicPrinciples-BasicDataTypes[REAL] | -             | Position [°] of fifth joint of the robot
+| J6        | link:./BasicPrinciples-BasicDataTypes[REAL] | -             | Position [°] of sixth joint of the robot
+| E1        | link:./BasicPrinciples-BasicDataTypes[REAL] | -             | Position [°] of first external axis
+| E2        | link:./BasicPrinciples-BasicDataTypes[REAL] | -             | Position [°] of second external axis
+| E3        | link:./BasicPrinciples-BasicDataTypes[REAL] | -             | Position [°] of third external axis
+| E4        | link:./BasicPrinciples-BasicDataTypes[REAL] | -             | Position [°] of fourth external axis
+| E5        | link:./BasicPrinciples-BasicDataTypes[REAL] | -             | Position [°] of fifth external axis
+| E6        | link:./BasicPrinciples-BasicDataTypes[REAL] | -             | Position [°] of sixth external axis
 |===

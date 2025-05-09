@@ -90,7 +90,7 @@ Change actual speed override.
 | Parameter | Data Type | Default Value | Description | Required
 
 | Override          
-| REAL            
+| link:./BasicPrinciples-BasicDataTypes[REAL]            
 | -                
 | Set value for override +
   • 0% No movement of the robot +
