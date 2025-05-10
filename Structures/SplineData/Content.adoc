@@ -42,14 +42,14 @@
   - 100%: Use maximal reference jerk
 
 | ToolNo
-| USINT
+| link:./BasicPrinciples-BasicDataTypes[USINT]
 | -
 | Index of tool +
   - 0: Flange (default) +
   - 1..254: Tool frames
 
 | FrameNo
-| USINT
+| link:./BasicPrinciples-BasicDataTypes[USINT]
 | -
 | Index of frame +
   - 0: WCS (default) +

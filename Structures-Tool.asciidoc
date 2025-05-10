@@ -2,8 +2,7 @@
 
 [cols="1,1,1,3", options="header"]
 |===
-| Parameter | Data Type  | Default Value | Description
-| Available | BOOL       | FALSE         | Tool is available
-| Data      | ToolData   | -             | Tool data
+| Parameter | Data Type                                   | Default Value | Description
+| Available | link:./BasicPrinciples-BasicDataTypes[BOOL] | FALSE         | Tool is available
+| Data      | ToolData                                    | -             | Tool data
 |===
-

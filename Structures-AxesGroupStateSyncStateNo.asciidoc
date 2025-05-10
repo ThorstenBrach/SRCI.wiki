@@ -4,10 +4,10 @@
 |===
 | Parameter | Data Type | Default Value | Description
 
-| Tool      | USINT      | -             | Amount of unsynchronized tool data
-| Frame     | USINT      | -             | Amount of unsynchronized frame data
-| Load      | USINT      | -             | Amount of unsynchronized load data
-| WorkArea  | USINT      | -             | Amount of unsynchronized work areas
+| Tool      | link:./BasicPrinciples-BasicDataTypes[USINT] | -             | Amount of unsynchronized tool data
+| Frame     | link:./BasicPrinciples-BasicDataTypes[USINT] | -             | Amount of unsynchronized frame data
+| Load      | link:./BasicPrinciples-BasicDataTypes[USINT] | -             | Amount of unsynchronized load data
+| WorkArea  | link:./BasicPrinciples-BasicDataTypes[USINT] | -             | Amount of unsynchronized work areas
 
 |===
 

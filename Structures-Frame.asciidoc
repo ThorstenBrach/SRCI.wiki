@@ -2,8 +2,8 @@
 
 [cols="1,1,1,3", options="header"]
 |===
-| Parameter | Data Type  | Default Value | Description
-| Available | BOOL       | FALSE         | Frame is available
-| Data      | FrameData  | -             | Frame data
+| Parameter                                               | Data Type | Default Value | Description
+| Available | link:./BasicPrinciples-BasicDataTypes[BOOL] | FALSE     | Frame is available
+| Data      | FrameData                                   | -         | Frame data
 |===
 

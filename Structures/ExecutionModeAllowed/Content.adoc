@@ -4,13 +4,13 @@
 |===
 | Parameter           | Data Type | Default Value | Description
 
-| PRIMARY_SEQ         | BOOL      | -             | –
-| PRIMARY_SEQ_ABORT   | BOOL      | -             | –
-| SECONDARY_SEQ       | BOOL      | -             | –
-| SECONDARY_SEQ_ABORT | BOOL      | -             | –
-| PAR                 | BOOL      | TRUE          | –
-| PAR_TASK            | BOOL      | -             | –
-| PAR_TRIGGER         | BOOL      | -             | –
-| PAR_TRIGGER_TASK    | BOOL      | -             | –
+| PRIMARY_SEQ         | link:./BasicPrinciples-BasicDataTypes[BOOL]       | -             | –
+| PRIMARY_SEQ_ABORT   | link:./BasicPrinciples-BasicDataTypes[BOOL]       | -             | –
+| SECONDARY_SEQ       | link:./BasicPrinciples-BasicDataTypes[BOOL]       | -             | –
+| SECONDARY_SEQ_ABORT | link:./BasicPrinciples-BasicDataTypes[BOOL]       | -             | –
+| PAR                 | link:./BasicPrinciples-BasicDataTypes[BOOL]       | TRUE          | –
+| PAR_TASK            | link:./BasicPrinciples-BasicDataTypes[BOOL]       | -             | –
+| PAR_TRIGGER         | link:./BasicPrinciples-BasicDataTypes[BOOL]       | -             | –
+| PAR_TRIGGER_TASK    | link:./BasicPrinciples-BasicDataTypes[BOOL]       | -             | –
 
 |===

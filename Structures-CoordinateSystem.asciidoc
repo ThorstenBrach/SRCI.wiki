@@ -4,11 +4,17 @@
 |===
 | Parameter | Data Type | Default Value | Description
 
-| ToolNo    | USINT     | 0             | Tool index +
+| ToolNo    
+| link:./BasicPrinciples-BasicDataTypes[USINT]
+| 0
+| Tool index +
 - 0: Flange +
 - 1..254: Tool frames
 
-| FrameNo   | USINT     | 0             | Frame index +
+| FrameNo
+| link:./BasicPrinciples-BasicDataTypes[USINT]
+| 0
+| Frame index +
 - 0: WCS +
 - 1..254: User frames
 

@@ -2,14 +2,14 @@
 
 [cols="1,1,1,3", options="header"]
 |===
-| Parameter            | Data Type            | Default Value | Description
+| Parameter            | Data Type                                   | Default Value | Description
 
-| ManufacturedID       | UINT                 | -             | Manufactured ID
-| OrderID              | STRING(20)           | -             | Order ID
-| SerialNumber         | STRING(16)           | -             | Serial Number
-| FirmwareVersion      | STRING(8)            | -             | Firmware Version
-| InterfaceVersion     | STRING(8)            | -             | Client Interface Version
-| SynchronizationModes | SynchronizationModes | -             | Synchronization Modes
-| SyncUserInteraction  | SyncUserInteraction  | -             | Synchronization needs user interaction
+| ManufacturedID       | link:./BasicPrinciples-BasicDataTypes[UINT] | -             | Manufactured ID
+| OrderID              | STRING(20)                                  | -             | Order ID
+| SerialNumber         | STRING(16)                                  | -             | Serial Number
+| FirmwareVersion      | STRING(8)                                   | -             | Firmware Version
+| InterfaceVersion     | STRING(8)                                   | -             | Client Interface Version
+| SynchronizationModes | SynchronizationModes                        | -             | Synchronization Modes
+| SyncUserInteraction  | SyncUserInteraction                         | -             | Synchronization needs user interaction
 
 |===

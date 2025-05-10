@@ -2,11 +2,11 @@
 
 [cols="1,1,1,3", options="header"]
 |===
-| Parameter     | Data Type | Default Value | Description
+| Parameter     | Data Type                                    | Default Value | Description
 
-| MajorVersion  | USINT     | -             | Major version
-| MinorVersion  | USINT     | -             | Minor version
-| PatchVersion  | USINT     | -             | Patch version
+| MajorVersion  | link:./BasicPrinciples-BasicDataTypes[USINT] | -             | Major version
+| MinorVersion  | link:./BasicPrinciples-BasicDataTypes[USINT] | -             | Minor version
+| PatchVersion  | link:./BasicPrinciples-BasicDataTypes[USINT] | -             | Patch version
 
 |===
 

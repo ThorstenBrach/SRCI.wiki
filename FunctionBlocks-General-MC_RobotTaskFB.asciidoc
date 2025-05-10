@@ -55,16 +55,16 @@ The function also handles message logging, provides user data storage, and suppo
 ====
 [cols="1,1,1,3,1", options="header"]
 |===
-| Parameter     | Data Type           | Default Value    | Description                                                         | Required
-| InternalLogger| IMessageLogger      | -                | For internal usage only                                             | -
-| ExternalLogger| IMessageLogger      | -                | For internal usage only                                             | -
-| LogLevel      | LogLevelEnum        | -                | For internal usage only                                             | -
-| Enable        | BOOL                | -                | Set TRUE (default) to initialize the interface                      | M
-| RobotName     | STRING[20]          | -                | User defined command name                                           | M
-| SystemTime    | SystemTime          | -                | Date and time of the PLC                                            | M
-| OnlineChange  | BOOL                | -                | Online change detected -> recalculate pointer/references            | M
-| AxesGroupID   | BYTE                | -                | For convenience, an RC with only one RA must assign ID 1 to this RA | M
-| ParCfg        | RobotTaskParCfg     | -                | Configuration parameter to configure the                            | M
+| Parameter     | Data Type                                    | Default Value    | Description                                                         | Required
+| InternalLogger| IMessageLogger                               | -                | For internal usage only                                             | -
+| ExternalLogger| IMessageLogger                               | -                | For internal usage only                                             | -
+| LogLevel      | link:Enumerations-LogLevelEnum[LogLevelEnum] | -                | For internal usage only                                             | -
+| Enable        | link:./BasicPrinciples-BasicDataTypes[BOOL]  | -                | Set TRUE (default) to initialize the interface                      | M
+| RobotName     | STRING[20]                                   | -                | User defined command name                                           | M
+| SystemTime    | SystemTime                                   | -                | Date and time of the PLC                                            | M
+| OnlineChange  | link:./BasicPrinciples-BasicDataTypes[BOOL]  | -                | Online change detected -> recalculate pointer/references            | M
+| AxesGroupID   | link:./BasicPrinciples-BasicDataTypes[BYTE]  | -                | For convenience, an RC with only one RA must assign ID 1 to this RA | M
+| ParCfg        | RobotTaskParCfg                              | -                | Configuration parameter to configure the                            | M
 |===
 ====
 
@@ -73,15 +73,15 @@ The function also handles message logging, provides user data storage, and suppo
 ====
 [cols="1,1,1,3,1", options="header"]
 |===
-| Parameter         | Data Type                                                                                         | Default Value | Description                              | Required
+| Parameter | Data Type | Default Value | Description | Required
 | RobotInData
-| ARRAY[0..RobotLibraryParameter.ROBOT_IN_DATA_MAX ] OF BYTE
+| ARRAY[0..RobotLibraryParameter.ROBOT_IN_DATA_MAX ] OF link:./BasicPrinciples-BasicDataTypes[BYTE]
 | -
 | Inputs of PLC for communication from RC
 | M
 
 | RobotOutData
-| ARRAY[0..RobotLibraryParameter.ROBOT_OUT_DATA_MAX] OF BYTE
+| ARRAY[0..RobotLibraryParameter.ROBOT_OUT_DATA_MAX] OF link:./BasicPrinciples-BasicDataTypes[BYTE]
 | -
 | Outputs of PLC for communication to RC
 | M
@@ -147,7 +147,7 @@ The function also handles message logging, provides user data storage, and suppo
 | M
 
 | AxesGroup
-| AxesGroup
+| link:Structures-AxesGroup[AxesGroup]
 | -
 | Robot assignment of function
 | M
@@ -160,19 +160,19 @@ The function also handles message logging, provides user data storage, and suppo
 ====
 [cols="1,1,1,3,1", options="header"]
 |===
-| Parameter        | Data Type                   | Default Value | Description                                                       | Required
-| Busy             | BOOL                        | -             | FB is being processed                                             | M
-| Initialized      | BOOL                        | -             | Interface is initialized.                                         | M
-| Synchronized     | BOOL                        | -             | Server and client were successfully synchronized.                 | M
-| Error            | BOOL                        | -             | Error occurred during execution. See ErrorID for details          | M
-| ErrorID          | WORD                        | -             | Error ID as raw value for error diagnosis                         | M
-| ErrorIDEnum      | RobotLibraryErrorIdEnum     | -             | Error ID as enumeration for error diagnosis                       | M
-| ErrorAddTxt      | STRING(MAX_ADD_TEXT_LENGTH) | -             | Additional error text information                                 | M
-| WarningID        | WORD                        | -             | Warning ID as raw value for identifying warnings                  | M
-| WarningIDEnum    | RobotLibraryWarningIdEnum   | -             | Warning ID as enumeration for identifying warning                 | M
-| InfoID           | WORD                        | -             | Info ID for as raw value for identifying additional information   | M
-| InfoIDEnum       | RobotLibraryInfoIdEnum      | -             | Info ID for as enumeration for identifying additional information | M
-| InvalidFrames    | UDINT                       | -             | Amount of counted invalid frames                                  | M 
+| Parameter        | Data Type                                   | Default Value | Description                                                       | Required
+| Busy             | link:./BasicPrinciples-BasicDataTypes[BOOL] | -             | FB is being processed                                             | M
+| Initialized      | link:./BasicPrinciples-BasicDataTypes[BOOL] | -             | Interface is initialized.                                         | M
+| Synchronized     | link:./BasicPrinciples-BasicDataTypes[BOOL] | -             | Server and client were successfully synchronized.                 | M
+| Error            | link:./BasicPrinciples-BasicDataTypes[BOOL] | -             | Error occurred during execution. See ErrorID for details          | M
+| ErrorID          | link:./BasicPrinciples-BasicDataTypes[WORD] | -             | Error ID as raw value for error diagnosis                         | M
+| ErrorIDEnum      | RobotLibraryErrorIdEnum                     | -             | Error ID as enumeration for error diagnosis                       | M
+| ErrorAddTxt      | STRING(MAX_ADD_TEXT_LENGTH)                 | -             | Additional error text information                                 | M
+| WarningID        | link:./BasicPrinciples-BasicDataTypes[WORD] | -             | Warning ID as raw value for identifying warnings                  | M
+| WarningIDEnum    | RobotLibraryWarningIdEnum                   | -             | Warning ID as enumeration for identifying warning                 | M
+| InfoID           | link:./BasicPrinciples-BasicDataTypes[WORD] | -             | Info ID for as raw value for identifying additional information   | M
+| InfoIDEnum       | RobotLibraryInfoIdEnum                      | -             | Info ID for as enumeration for identifying additional information | M
+| InvalidFrames    | UDINT                                       | -             | Amount of counted invalid frames                                  | M 
 |===
 ====
 
@@ -197,10 +197,10 @@ The function also handles message logging, provides user data storage, and suppo
 ====
 [cols="1,1,1,3,1", options="header"]
 |===
-| Parameter              | Data Type | Default Value | Description                                                                   | Required
-| LifeSignTimeOut        | TIME      | T#50MS        | Maximum allowed time between LifeSign increments before communication error.  | M
-| TelegramLengthPlcToRob | UINT      | 256           | Frame size (bytes) for telegram from client (PLC) to server (robot)           | M
-| TelegramLengthRobToPlc | UINT      | 256           | Frame size (bytes) for telegram from server (robot) to client (PLC)           | M
+| Parameter              | Data Type                                   | Default Value | Description  | Required
+| LifeSignTimeOut        | TIME                                        | T#50MS        | Maximum allowed time between LifeSign increments before communication error.  | M
+| TelegramLengthPlcToRob | link:./BasicPrinciples-BasicDataTypes[UINT] | 256           | Frame size (bytes) for telegram from client (PLC) to server (robot)           | M
+| TelegramLengthRobToPlc | link:./BasicPrinciples-BasicDataTypes[UINT] | 256           | Frame size (bytes) for telegram from server (robot) to client (PLC)           | M
 |===
 ====
 
@@ -236,19 +236,19 @@ The function also handles message logging, provides user data storage, and suppo
 | Parameter | Data Type | Default Value | Description | Required
 
 | WaitAtBlendingZone
-| BOOL
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
 | -
 | Configuration of robot parameter
 | M
 
 | AllowSecSeqWhileSubprogram
-| BOOL
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
 | -
 | Configuration of robot parameter
 | M
 
 | AllowDynamicBlending
-| BOOL
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
 | -                        
 | Allows blending when CallSubprogram is called in sequence and removed afterwards. + 
 • 0 (default): Dynamic blending is prevented + 
@@ -256,19 +256,19 @@ The function also handles message logging, provides user data storage, and suppo
 | M
 
 | DelayTime
-| UINT
+| link:./BasicPrinciples-BasicDataTypes[UINT]
 | -
 | Defines waiting time of RC between receiving a first move command when motion queue is empty and starting the first movement
 | M
 
 | WaitForNrOfCmd
-| UINT
+| link:./BasicPrinciples-BasicDataTypes[UINT]
 | -
 | Define number of points required to calculate the blending.
 | M
 
 | SyncDelay
-| UINT
+| link:./BasicPrinciples-BasicDataTypes[UINT]
 | 0
 | Defines a delay time between detecting an inconsistency of configuration data between server and client and executing the defined SyncReaction. 
 | M

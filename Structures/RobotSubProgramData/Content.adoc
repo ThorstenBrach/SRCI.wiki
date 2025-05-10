@@ -2,6 +2,9 @@
 
 [cols="1,1,1,3", options="header"]
 |===
-| Parameter | Data Type             | Default Value | Description
-| Data      | ARRAY [0..25] OF BYTE | -             | Sub program data
+| Parameter | Data Type | Default Value | Description
+| Data 
+| ARRAY [0..25] OF link:./BasicPrinciples-BasicDataTypes[BYTE] 
+| - 
+| Sub program data
 |===

@@ -10,7 +10,7 @@
 | state of the synchronizationrelated comparison mechanism
 
 | ActivateTwoSequences
-| BOOL
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
 | -
 | Set TRUE to define two sequences in one Telegram.
 
@@ -19,29 +19,29 @@
 | Synchronisation modes
 
 | DelayTime
-| UINT
+| link:./BasicPrinciples-BasicDataTypes[UINT]
 | -
 | Defines waiting time [ms] between receiving first move command and starting movement. 
 
 | WaitForNrOfCmd
-| UINT
+| link:./BasicPrinciples-BasicDataTypes[UINT]
 | -
 | Define number of points required to calculate the blending. 
 
 | WaitAtBlendingZone
-| BOOL
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
 | -
 | Defines blending behavior for single move commands +
 - 0 (default): Move to end position: Robot moves exactly to target position +
 - 1: Wait at blending parameter: Robot stops when blending parameter is reached
 
 | AllowSecSeqWhileSubprogram
-| BOOL
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
 | -
 | Allow a sequence switch from primary to secondary while a subprogram called via CallSubprogram
 
 | AllowDynamicBlending
-| BOOL
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
 | -
 | Allows blending when CallSubprogram is used and removed +
 - 0 (default): Dynamic blending is prevented +
@@ -55,12 +55,12 @@
 - 50 ms: default
 
 | SyncReaction
-| USINT
+| link:./BasicPrinciples-BasicDataTypes[USINT]
 | -
 | System reaction when inconsistency of sync data is detected 
 
 | SyncDelay
-| UINT
+| link:./BasicPrinciples-BasicDataTypes[UINT]
 | -
 | Delay [ms] between detecting config inconsistency and applying SyncReaction
 
@@ -135,107 +135,107 @@
 | TRUE = mm, FALSE = °. 
 
 | Initialized
-| BOOL
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
 | -
 | Interface is initialized and ready to process commands.
 
 | Synchronized
-| BOOL
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
 | -
 | All synchronization-related configuration data between client and server is synchronized.
 
 | ToolDataSynchronizing
-| BOOL
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
 | -
 | ToolData synchronization is activated.
 
 | FrameDataSynchronizing
-| BOOL
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
 | -
 | FrameData synchronization is activated.
 
 | LoadDataSynchronizing
-| BOOL
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
 | -
 | LoadData synchronization is activated.
 
 | WorkAreaDataSynchronizing
-| BOOL
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
 | -
 | WorkAreaData synchronization is activated.
 
 | SWLimitsSynchronizing
-| BOOL
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
 | -
 | SWLimits synchronization is activated.
 
 | DefaultDynamicsSynchronizing
-| BOOL
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
 | -
 | DefaultDynamics synchronization is activated.
 
 | ReferenceDynamicsSynchronizing 
-| BOOL
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
 | -
 | ReferenceDynamics synchronization is activated.
 
 | IsMoving
-| BOOL
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
 | -
 | TRUE, when robot’s axes values change due to physical movement of axes. Can only be TRUE in sequence state "Executing".
 
 | PrimarySequencePaused
-| BOOL
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
 | -
 | TRUE, when move commands buffered by the primary sequence are currently not processed.
 
 | InPrimaryPos
-| BOOL
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
 | -
 | TRUE, when robot is moving in the primary sequence. FALSE, when it moves otherwise.
 
 | SecondarySequenceActive
-| BOOL
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
 | -
 | TRUE, when secondary sequence is active.
 
 | ErrorPending
-| BOOL
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
 | -
 | Shows that an error acknowledgement by the client is necessary.
 
 | RestartInProgress
-| BOOL
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
 | -
 | TRUE, when RC is restarting.
 
 | BrakeTestRequired
-| BOOL
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
 | -
 | Signals that a brake test is required in the defined monitoring time 
 
 | Enabled
-| BOOL
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
 | -
 | RA power state.
 
 | Idle
-| BOOL
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
 | -
 | TRUE, while RA sequence state returns Idle.
 
 | Executing
-| BOOL
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
 | -
 | TRUE, while RA sequence state returns Executing.
 
 | Interrupted
-| BOOL
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
 | -
 | TRUE, while RA sequence state returns Interrupted.
 
 | IsBlending
-| BOOL
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
 | -
 | TRUE, when robot is blending between move commands (only in Executing).
 
@@ -245,27 +245,27 @@
 | Operation Mode 
 
 | PathAccuracyMode
-| BOOL
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
 | -
 | PathAccuracyMode is active 
 
 | AvoidSingularity
-| BOOL
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
 | -
 | AvoidSingularity is active 
 
 | CollisionDetectionEnabled
-| BOOL
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
 | -
 | TRUE, while CollisionDetection is enabled 
 
 | CollisionDetected
-| BOOL
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
 | -
 | TRUE, when collision was detected while CollisionDetection was active
 
 | RestartRequested
-| BOOL
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
 | -
 | TRUE, when RC requests restart due to specific function calls (e.g., WriteRobotSWLimits)
 
@@ -275,62 +275,62 @@
 | Actual override
 
 | StepModeExactStopActive
-| BOOL
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
 | -
 | StepMode is active and set to ExactStop 
 
 | StepModeBlendingActive
-| BOOL
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
 | -
 | StepMode is active and set to Blending 
 
 | AcceleratingSupported
-| BOOL
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
 | -
 | Accelerating status bit is supported 
 
 | Accelerating
-| BOOL
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
 | -
 | TRUE, when robot is currently accelerating
 
 | DeceleratingSupported
-| BOOL
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
 | -
 | Decelerating status bit is supported 
 
 | Decelerating
-| BOOL
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
 | -
 | TRUE, when robot is currently decelerating
 
 | ConstantVelocitySupported
-| BOOL
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
 | -
 | ConstantVelocity status bit is supported 
 
 | ConstantVelocity
-| BOOL
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
 | -
 | TRUE, while the robot velocity is constant
 
 | ReadingCartesianPosition
-| BOOL
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
 | -
 | TRUE, while the CartesianPosition is returned cyclically 
 
 | ReadingExtCartesianPosition
-| BOOL
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
 | -
 | TRUE, while the ExtCartesianPosition is returned cyclically 
 
 | ReadingJointPosition
-| BOOL
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
 | -
 | TRUE, while the JointPosition is returned cyclically
 
 | ReadingExtJointPosition
-| BOOL
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
 | -
 | TRUE, while the ExtJointPosition is returned cyclically
 

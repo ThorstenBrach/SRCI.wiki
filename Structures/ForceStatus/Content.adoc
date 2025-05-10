@@ -3,13 +3,45 @@
 [cols="1,1,1,3", options="header"]
 |===
 | Parameter                  | Data Type | Default Value | Description
-| ForceControlEnabled         | BOOL      | -             | TRUE, while a "ForceControl" function is enabled
-| ForceLimitEnabled           | BOOL      | -             | TRUE, while a "ForceLimit" function is enabled
-| ApplyingForce               | BOOL      | -             | TRUE, while robot is adjusting its movement to apply specified force
-| MaxDeviationReached         | BOOL      | -             | TRUE, while maximum deviation according to input parameter "MaxDeviation" is reached
-| SpecifiedForceTorqueReached | BOOL      | -             | TRUE, while currently applied force/torque is identical to specified force/torque
-| SpecifiedForceLimitReached  | BOOL      | -             | TRUE, while currently detected force is identical to specified force limit
-| Bit06                       | BOOL      | -             | Bit 06 Reserve
-| Bit07                       | BOOL      | -             | Bit 07 Reserve
+
+| ForceControlEnabled
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
+| -
+| TRUE, while a "ForceControl" function is enabled
+
+| ForceLimitEnabled
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
+| -
+| TRUE, while a "ForceLimit" function is enabled
+
+| ApplyingForce
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
+| -
+| TRUE, while robot is adjusting its movement to apply specified force
+
+| MaxDeviationReached
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
+| -
+| TRUE, while maximum deviation according to input parameter "MaxDeviation" is reached
+
+| SpecifiedForceTorqueReached 
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
+| -
+| TRUE, while currently applied force/torque is identical to specified force/torque
+
+| SpecifiedForceLimitReached  
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
+| -
+| TRUE, while currently detected force is identical to specified force limit
+
+| Bit06
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
+| -
+| Bit 06 Reserve
+
+| Bit07
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
+| -
+| Bit 07 Reserve
 |===
 

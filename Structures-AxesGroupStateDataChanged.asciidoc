@@ -2,14 +2,41 @@
 
 [cols="1,1,1,3", options="header"]
 |===
-| Parameter         | Data Type                                                  | Default Value | Description
+| Parameter | Data Type | Default Value | Description
 
-| Tool              | ARRAY[0..RobotLibraryParameter.TOOL_MAX       -1] OF BOOL  | -             | Indicates that tool data has changed
-| Frame             | ARRAY[0..RobotLibraryParameter.FRAME_MAX      -1] OF BOOL  | -             | Indicates that frame data has changed
-| Load              | ARRAY[0..RobotLibraryParameter.LOAD_MAX       -1] OF BOOL  | -             | Indicates that load data has changed
-| WorkArea          | ARRAY[0..RobotLibraryParameter.WORK_AREAS_MAX -1] OF BOOL  | -             | Indicates that work area has changed
-| DefaultDynamics   | BOOL                                                       | FALSE         | Indicates that default dynamics has changed
-| ReferenceDynamics | BOOL                                                       | FALSE         | Indicates that reference dynamics has changed
-| SwLimits          | BOOL                                                       | FALSE         | Indicates that software limits have changed
+| Tool
+| ARRAY[0..RobotLibraryParameter.TOOL_MAX       -1] OF link:./BasicPrinciples-BasicDataTypes[BOOL]   
+| -
+| Indicates that tool data has changed
+
+| Frame
+| ARRAY[0..RobotLibraryParameter.FRAME_MAX      -1] OF link:./BasicPrinciples-BasicDataTypes[BOOL]   
+| -
+| Indicates that frame data has changed
+
+| Load
+| ARRAY[0..RobotLibraryParameter.LOAD_MAX       -1] OF link:./BasicPrinciples-BasicDataTypes[BOOL]   
+| -
+| Indicates that load data has changed
+
+| WorkArea
+| ARRAY[0..RobotLibraryParameter.WORK_AREAS_MAX -1] OF link:./BasicPrinciples-BasicDataTypes[BOOL]   
+| -
+| Indicates that work area has changed
+
+| DefaultDynamics   
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
+| FALSE         
+| Indicates that default dynamics has changed
+
+| ReferenceDynamics 
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
+| FALSE
+| Indicates that reference dynamics has changed
+
+| SwLimits
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
+| FALSE
+| Indicates that software limits have changed
 
 |===

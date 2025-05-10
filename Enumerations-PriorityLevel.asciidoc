@@ -1,0 +1,10 @@
+== PriorityLevel : BYTE
+
+[cols="1,2,3", options="header"]
+|===
+| Enum-Item | Value | Description
+| VERY_HIGH | 1     | Priority level is very high 
+| HIGH      | 2     | Priority level is high
+| NORMAL    | 3     | Priority level is normal 
+| LOW       | 4     | Priority level is low
+|===

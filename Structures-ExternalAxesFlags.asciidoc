@@ -2,14 +2,14 @@
 
 [cols="1,1,1,3", options="header"]
 |===
-| Parameter | Data Type | Default Value | Description
+| Parameter | Data Type                                   | Default Value | Description
 
-| Bit00     | BOOL      | FALSE         | Bit 00: Not used
-| AxisE1    | BOOL      | FALSE         | Bit 01: External axis E1 – property depends on usage
-| AxisE2    | BOOL      | FALSE         | Bit 02: External axis E2 – property depends on usage
-| AxisE3    | BOOL      | FALSE         | Bit 03: External axis E3 – property depends on usage
-| AxisE4    | BOOL      | FALSE         | Bit 04: External axis E4 – property depends on usage
-| AxisE5    | BOOL      | FALSE         | Bit 05: External axis E5 – property depends on usage
-| AxisE6    | BOOL      | FALSE         | Bit 06: External axis E6 – property depends on usage
-| Bit07     | BOOL      | FALSE         | Bit 07: Not used
+| Bit00     | link:./BasicPrinciples-BasicDataTypes[BOOL] | FALSE         | Bit 00: Not used
+| AxisE1    | link:./BasicPrinciples-BasicDataTypes[BOOL] | FALSE         | Bit 01: External axis E1 – property depends on usage
+| AxisE2    | link:./BasicPrinciples-BasicDataTypes[BOOL] | FALSE         | Bit 02: External axis E2 – property depends on usage
+| AxisE3    | link:./BasicPrinciples-BasicDataTypes[BOOL] | FALSE         | Bit 03: External axis E3 – property depends on usage
+| AxisE4    | link:./BasicPrinciples-BasicDataTypes[BOOL] | FALSE         | Bit 04: External axis E4 – property depends on usage
+| AxisE5    | link:./BasicPrinciples-BasicDataTypes[BOOL] | FALSE         | Bit 05: External axis E5 – property depends on usage
+| AxisE6    | link:./BasicPrinciples-BasicDataTypes[BOOL] | FALSE         | Bit 06: External axis E6 – property depends on usage
+| Bit07     | link:./BasicPrinciples-BasicDataTypes[BOOL] | FALSE         | Bit 07: Not used
 |===

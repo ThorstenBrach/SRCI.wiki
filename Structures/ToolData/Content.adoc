@@ -10,12 +10,12 @@
 | Timestamp
 
 | ID
-| USINT,
+| link:./BasicPrinciples-BasicDataTypes[USINT],
 | -
 | Identification of physical tool Default: 0
 
 | ExternalTCP 
-| BOOL
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
 | -
 | True: Tool fixed False: Tool on flange
 
@@ -50,7 +50,7 @@
 | Orientation of the tool coordinate system relative to the flange coordinate system. RX value [°]
 
 | LoadNo
-| USINT
+| link:./BasicPrinciples-BasicDataTypes[USINT]
 | -
 | Index of the payload Information of tool and workpiece weight, center of gravity and inertia
 |===

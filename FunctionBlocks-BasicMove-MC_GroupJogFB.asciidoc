@@ -29,16 +29,16 @@ Jog robot manually.
 ====
 [cols="1,1,1,3,1", options="header"]
 |===
-| Parameter     | Data Type           | Default Value                    | Description                                              | Required
+| Parameter     | Data Type                                      | Default Value                    | Description                                              | Required
 
-| InternalLogger| IMessageLogger      | -                                | For internal usage only                                  | -
-| ExternalLogger| IMessageLogger      | -                                | For internal usage only                                  | -
-| LogLevel      | LogLevelEnum        | -                                | For internal usage only                                  | -
-| Name          | STRING[20]          | -                                | User defined command name                                | O
-| ExecMode      | ExecutionMode       | ExecutionMode.SEQUENCE_SECONDARY | Execution mode of the command                            | M
-| Priority      | PriorityMode        | PriorityMode.NORMAL              | Priority of the command                                  | M
-| Enable        | BOOL                | -                                | Enable / Disable the command at rising / falling edge    | M
-| ParCmd        | <<GroupJogParCmd>>  | -                                | Command specific parameter                               | M
+| InternalLogger| IMessageLogger                                 | -                                | For internal usage only                                  | -
+| ExternalLogger| IMessageLogger                                 | -                                | For internal usage only                                  | -
+| LogLevel      | link:Enumerations-LogLevelEnum[LogLevelEnum]   | -                                | For internal usage only                                  | -
+| Name          | STRING[20]                                     | -                                | User defined command name                                | O
+| ExecMode      | link:Enumerations-ExecutionMode[ExecutionMode] | ExecutionMode.SEQUENCE_SECONDARY | Execution mode of the command                            | M
+| Priority      | link:Enumerations-PriorityLevel[PriorityLevel] | PriorityMode.NORMAL              | Priority of the command                                  | M
+| Enable        | link:./BasicPrinciples-BasicDataTypes[BOOL]    | -                                | Enable / Disable the command at rising / falling edge    | M
+| ParCmd        | <<GroupJogParCmd>>                             | -                                | Command specific parameter                               | M
 |===
 ====
 
@@ -47,9 +47,9 @@ Jog robot manually.
 ====
 [cols="1,1,1,3,1", options="header"]
 |===
-| Parameter     | Data Type           | Default Value    | Description                                              | Required
+| Parameter     | Data Type                            | Default Value    | Description                                              | Required
 
-| AxesGroup     | AxesGroup           | -                | Robot group assigned to the function                     | M
+| AxesGroup     | link:Structures-AxesGroup[AxesGroup] | -                | Robot group assigned to the function                     | M
 |===
 ====
 
@@ -59,22 +59,22 @@ Jog robot manually.
 ====
 [cols="1,1,1,3,1", options="header"]
 |===
-| Parameter        | Data Type                   | Default Value | Description                                                       | Required
+| Parameter        | Data Type                                   | Default Value | Description                                                       | Required
 
-| CommandData      | RobotLibraryCommandDataFB   | -             | For internal usage only                                           | -
-| ResponseData     | RobotLibraryResponseDataFB  | -             | For internal usage only                                           | -
-| Error            | BOOL                        | -             | Error occurred during execution. See ErrorID for details          | M
-| ErrorID          | WORD                        | -             | Error ID as raw value for error diagnosis                         | M
-| ErrorIDEnum      | RobotLibraryErrorIdEnum     | -             | Error ID as enumeration for error diagnosis                       | M
-| ErrorAddTxt      | STRING(MAX_ADD_TEXT_LENGTH) | -             | Additional error text information                                 | M
-| WarningID        | WORD                        | -             | Warning ID as raw value for identifying warnings                  | M
-| WarningIDEnum    | RobotLibraryWarningIdEnum   | -             | Warning ID as enumeration for identifying warning                 | M
-| InfoID           | WORD                        | -             | Info ID for as raw value for identifying additional information   | M
-| InfoIDEnum       | RobotLibraryInfoIdEnum      | -             | Info ID for as enumeration for identifying additional information | M
-| Enabled          | BOOL                        | -             | Command enabled successfully                                      | M
-| Busy             | BOOL                        | -             | Function block is being processed                                 | M
-| CommmandBuffered | BOOL                        | -             | Command was transferred to the robot-controller and confirmed     | M
-| OutCmd           | <<GroupJogOutCmd>>          | -             | Command specific outputs                                          | M
+| CommandData      | RobotLibraryCommandDataFB                   | -             | For internal usage only                                           | -
+| ResponseData     | RobotLibraryResponseDataFB                  | -             | For internal usage only                                           | -
+| Error            | link:./BasicPrinciples-BasicDataTypes[BOOL] | -             | Error occurred during execution. See ErrorID for details          | M
+| ErrorID          | link:./BasicPrinciples-BasicDataTypes[WORD] | -             | Error ID as raw value for error diagnosis                         | M
+| ErrorIDEnum      | RobotLibraryErrorIdEnum                     | -             | Error ID as enumeration for error diagnosis                       | M
+| ErrorAddTxt      | STRING(MAX_ADD_TEXT_LENGTH)                 | -             | Additional error text information                                 | M
+| WarningID        | link:./BasicPrinciples-BasicDataTypes[WORD] | -             | Warning ID as raw value for identifying warnings                  | M
+| WarningIDEnum    | RobotLibraryWarningIdEnum                   | -             | Warning ID as enumeration for identifying warning                 | M
+| InfoID           | link:./BasicPrinciples-BasicDataTypes[WORD] | -             | Info ID for as raw value for identifying additional information   | M
+| InfoIDEnum       | RobotLibraryInfoIdEnum                      | -             | Info ID for as enumeration for identifying additional information | M
+| Enabled          | link:./BasicPrinciples-BasicDataTypes[BOOL] | -             | Command enabled successfully                                      | M
+| Busy             | link:./BasicPrinciples-BasicDataTypes[BOOL] | -             | Function block is being processed                                 | M
+| CommmandBuffered | link:./BasicPrinciples-BasicDataTypes[BOOL] | -             | Command was transferred to the robot-controller and confirmed     | M
+| OutCmd           | <<GroupJogOutCmd>>                          | -             | Command specific outputs                                          | M
 |===
 ====
 
@@ -96,7 +96,7 @@ Jog robot manually.
 | M
 
 | Override
-| UINT
+| link:./BasicPrinciples-BasicDataTypes[UINT]
 | 5%
 | Velocity in % of monitoring or reference speed, je nach Betriebsmodus +
 • 0%: No movement +
@@ -111,7 +111,7 @@ Jog robot manually.
 | M
 
 | ToolNo
-| USINT
+| link:./BasicPrinciples-BasicDataTypes[USINT]
 | -
 | Index of tool (for Mode 0: JogFrame, and Mode 1: JogTool) +
 • 0: Flange (default) +
@@ -119,7 +119,7 @@ Jog robot manually.
 | M
 
 | FrameNo
-| USINT
+| link:./BasicPrinciples-BasicDataTypes[USINT]
 | -
 | Index of frame (only for Mode 0: JogFrame) +
 • 0: WCS (default) +
@@ -154,14 +154,14 @@ Jog robot manually.
 | Parameter | Data Type | Default Value | Description | Required
 
 | DistanceReached
-| BOOL
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
 | -
 | Applies when incremental mode is ON: +
 TRUE when the robot's TCP or axes have reached the defined distance (`IncrementalTranslation` or `IncrementalRotation`)
 | M
 
 | MotionActive
-| BOOL
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
 | -
 | TRUE when the command has control over the motion of the respective axis group
 | M

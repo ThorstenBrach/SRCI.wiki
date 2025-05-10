@@ -4,13 +4,28 @@
 |===
 | Parameter                | Data Type             | Default Value | Description
 
-| MeasuredCartesianPosition | RobotCartesianPosition | -           | Measured robot position value at the rising edge of the digital input in selected coordinate systems (see input parameters ToolNo and FrameNo)
-| ToolNo                   | USINT                | -              | Index of tool of returned position +
+| MeasuredCartesianPosition 
+| RobotCartesianPosition 
+| -
+| Measured robot position value at the rising edge of the digital input in selected coordinate systems (see input parameters ToolNo and FrameNo)
+
+| ToolNo
+| link:./BasicPrinciples-BasicDataTypes[USINT]
+| -
+| Index of tool of returned position +
 - 0: Flange +
 - 1..254: Tool frames
-| FrameNo                  | USINT                | -             | Index of frame of returned position +
+
+| FrameNo
+| link:./BasicPrinciples-BasicDataTypes[USINT]
+| -
+| Index of frame of returned position +
 - 0: WCS +
 - 1..254: User frames
-| MeasuredJointPosition    | RobotJointPosition   | -             | Measured robot position value at the rising edge of the digital input in Joint position
+
+| MeasuredJointPosition
+| RobotJointPosition
+| -
+| Measured robot position value at the rising edge of the digital input in Joint position
 
 |===

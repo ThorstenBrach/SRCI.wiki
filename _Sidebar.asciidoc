@@ -254,6 +254,7 @@
 - link:Enumerations-LogLevel[LogLevel]
 - link:Enumerations-MessageLevelEnum[MessageLevelEnum]
 - link:Enumerations-MessageLevel[MessageLevel]
+- link:Enumerations-PriorityLevel[PriorityLevel]
 ====
 
 .Miscellaneous

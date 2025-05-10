@@ -4,30 +4,93 @@
 |===
 | Parameter              | Data Type | Default Value | Description
 
-| UseCallSubprogram       | BOOL      | -             | Transmit cyclic data from PLC to RC for use in a subprogram called via “CallSubprogram”
-| UseCartesianPosition    | BOOL      | -             | Send short cartesian position +
+| UseCallSubprogram
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
+| -
+| Transmit cyclic data from PLC to RC for use in a subprogram called via “CallSubprogram”
+
+| UseCartesianPosition
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
+| -
+| Send short cartesian position +
 - X, Y, Z +
 - RX, RY, RZ +
 - Config, TurnNumber +
 - E1 +
 - ToolNo, FrameNo
-| UseJointPosition        | BOOL      | -             | Send short joint position +
+
+| UseJointPosition
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
+| -
+| Send short joint position +
 - J1–J6 +
 - E1
-| UseForce                | BOOL      | -             | Send force values +
+
+| UseForce
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
+| -
+| Send force values +
 - X, Y, Z +
 - RX, RY, RZ
-| UseCurrent              | BOOL      | -             | Transmit actual current of joints J1–J6
-| Bit05                   | BOOL      | -             | Bit 05
-| Bit06                   | BOOL      | -             | Bit 06
-| Bit07                   | BOOL      | -             | Bit 07
-| UseTwoSequences         | BOOL      | -             | Set to 1 to define two sequences in one telegram. Also activate in server-client direction.
-| UseCartesianPositionExt | BOOL      | -             | Send E2–E6 for extended cartesian position
-| UseJointPositionExt     | BOOL      | -             | Send E2–E6 for extended joint position
-| UseForceExt             | BOOL      | -             | Transmit force for external axes E1–E6
-| UseCurrentExt           | BOOL      | -             | Transmit current for external axes E1–E6
-| Bit13                   | BOOL      | -             | Bit 13
-| Bit14                   | BOOL      | -             | Bit 14
-| Bit15                   | BOOL      | -             | Bit 15
+
+| UseCurrent
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
+| -
+| Transmit actual current of joints J1–J6
+
+| Bit05
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
+| -
+| Bit 05
+
+| Bit06
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
+| -
+| Bit 06
+
+| Bit07
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
+| -
+| Bit 07
+
+| UseTwoSequences
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
+| -
+| Set to 1 to define two sequences in one telegram. Also activate in server-client direction.
+
+| UseCartesianPositionExt 
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
+| -
+| Send E2–E6 for extended cartesian position
+
+| UseJointPositionExt
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
+| -
+| Send E2–E6 for extended joint position
+
+| UseForceExt
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
+| -
+| Transmit force for external axes E1–E6
+
+| UseCurrentExt
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
+| -
+| Transmit current for external axes E1–E6
+
+| Bit13
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
+| -
+| Bit 13
+
+| Bit14
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
+| -
+| Bit 14
+
+| Bit15
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
+| -
+| Bit 15
 
 |===

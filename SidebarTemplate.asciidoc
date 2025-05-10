@@ -46,6 +46,7 @@
 - link:Enumerations-OriMode[OriMode]
 - link:Enumerations-OrientationMode[OrientationMode]
 - link:Enumerations-PathChoice[PathChoice]
+- link:Enumerations-PriorityLevel[PriorityLevel]
 - link:Enumerations-ProcessingModeEnum[ProcessingModeEnum]
 - link:Enumerations-ProcessingMode[ProcessingMode]
 - link:Enumerations-RaPowerState[RaPowerState]

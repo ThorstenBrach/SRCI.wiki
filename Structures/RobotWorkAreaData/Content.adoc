@@ -15,7 +15,7 @@
 | Defines type of work area
 
 | AreaMode
-| BOOL
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
 | -
 | Defines violation condition +
 - FALSE (default): Robot must not leave defined area +
@@ -27,7 +27,7 @@
 | Defines RC’s and robot’s behavior when robot violates work area
 
 | ActiveModification 
-| BOOL
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
 | -
 | Specifies whether an active work area can be edited by function WriteWorkArea +
 - TRUE: Modification of active work area possible +
@@ -39,7 +39,7 @@
 | Relates to AreaType Box, Cylinder and Sphere
 
 | FrameNo
-| USINT
+| link:./BasicPrinciples-BasicDataTypes[USINT]
 | -
 | Index of reference frame +
 - 0: WCS (default) +
