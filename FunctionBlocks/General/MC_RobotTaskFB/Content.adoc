@@ -55,16 +55,61 @@ The function also handles message logging, provides user data storage, and suppo
 ====
 [cols="1,1,1,3,1", options="header"]
 |===
-| Parameter     | Data Type                                    | Default Value    | Description                                                         | Required
-| InternalLogger| IMessageLogger                               | -                | For internal usage only                                             | -
-| ExternalLogger| IMessageLogger                               | -                | For internal usage only                                             | -
-| LogLevel      | link:Enumerations-LogLevelEnum[LogLevelEnum] | -                | For internal usage only                                             | -
-| Enable        | link:./BasicPrinciples-BasicDataTypes[BOOL]  | -                | Set TRUE (default) to initialize the interface                      | M
-| RobotName     | STRING[20]                                   | -                | User defined command name                                           | M
-| SystemTime    | SystemTime                                   | -                | Date and time of the PLC                                            | M
-| OnlineChange  | link:./BasicPrinciples-BasicDataTypes[BOOL]  | -                | Online change detected -> recalculate pointer/references            | M
-| AxesGroupID   | link:./BasicPrinciples-BasicDataTypes[BYTE]  | -                | For convenience, an RC with only one RA must assign ID 1 to this RA | M
-| ParCfg        | RobotTaskParCfg                              | -                | Configuration parameter to configure the                            | M
+| Parameter | Data Type | Default Value | Description | Required
+
+| InternalLogger
+| IMessageLogger
+| -
+| For internal usage only
+| -
+
+| ExternalLogger
+| IMessageLogger
+| -
+| For internal usage only
+| -
+
+| LogLevel
+| link:Enumerations-LogLevelEnum[LogLevelEnum]
+| -
+| For internal usage only
+| -
+
+| Enable
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| Set TRUE (default) to initialize the interface
+| M
+
+| RobotName
+| link:BasicPrinciples-BasicDataTypes[STRING](20)
+| -
+| User defined command name
+| M
+
+| SystemTime
+| SystemTime
+| -
+| Date and time of the PLC
+| M
+
+| OnlineChange
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| Online change detected -> recalculate pointer/references
+| M
+
+| AxesGroupID
+| link:./BasicPrinciples-BasicDataTypes[BYTE]
+| -
+| For convenience, an RC with only one RA must assign ID 1 to this RA
+| M
+
+| ParCfg
+| RobotTaskParCfg
+| -
+| Configuration parameter to configure the
+| M
 |===
 ====
 
@@ -160,19 +205,79 @@ The function also handles message logging, provides user data storage, and suppo
 ====
 [cols="1,1,1,3,1", options="header"]
 |===
-| Parameter        | Data Type                                   | Default Value | Description                                                       | Required
-| Busy             | link:./BasicPrinciples-BasicDataTypes[BOOL] | -             | FB is being processed                                             | M
-| Initialized      | link:./BasicPrinciples-BasicDataTypes[BOOL] | -             | Interface is initialized.                                         | M
-| Synchronized     | link:./BasicPrinciples-BasicDataTypes[BOOL] | -             | Server and client were successfully synchronized.                 | M
-| Error            | link:./BasicPrinciples-BasicDataTypes[BOOL] | -             | Error occurred during execution. See ErrorID for details          | M
-| ErrorID          | link:./BasicPrinciples-BasicDataTypes[WORD] | -             | Error ID as raw value for error diagnosis                         | M
-| ErrorIDEnum      | RobotLibraryErrorIdEnum                     | -             | Error ID as enumeration for error diagnosis                       | M
-| ErrorAddTxt      | STRING(MAX_ADD_TEXT_LENGTH)                 | -             | Additional error text information                                 | M
-| WarningID        | link:./BasicPrinciples-BasicDataTypes[WORD] | -             | Warning ID as raw value for identifying warnings                  | M
-| WarningIDEnum    | RobotLibraryWarningIdEnum                   | -             | Warning ID as enumeration for identifying warning                 | M
-| InfoID           | link:./BasicPrinciples-BasicDataTypes[WORD] | -             | Info ID for as raw value for identifying additional information   | M
-| InfoIDEnum       | RobotLibraryInfoIdEnum                      | -             | Info ID for as enumeration for identifying additional information | M
-| InvalidFrames    | UDINT                                       | -             | Amount of counted invalid frames                                  | M 
+| Parameter | Data Type | Default Value | Description | Required
+
+| Busy
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| FB is being processed
+| M
+
+| Initialized
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| Interface is initialized.
+| M
+
+| Synchronized
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| Server and client were successfully synchronized.
+| M
+
+| Error
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| Error occurred during execution. See ErrorID for details
+| M
+
+| ErrorID
+| link:./BasicPrinciples-BasicDataTypes[WORD]
+| -
+| Error ID as raw value for error diagnosis
+| M
+
+| ErrorIDEnum
+| link:Enumerations-RobotLibraryErrorIdEnum[RobotLibraryErrorIdEnum]
+| -
+| Error ID as enumeration for error diagnosis
+| M
+
+| ErrorAddTxt
+| link:BasicPrinciples-BasicDataTypes[STRING](MAX_ADD_TEXT_LENGTH)
+| -
+| Additional error text information
+| M
+
+| WarningID
+| link:./BasicPrinciples-BasicDataTypes[WORD]
+| -
+| Warning ID as raw value for identifying warnings
+| M
+
+| WarningIDEnum
+| link:Enumerations-RobotLibraryWarningIdEnum[RobotLibraryWarningIdEnum]
+| -
+| Warning ID as enumeration for identifying warning
+| M
+
+| InfoID
+| link:./BasicPrinciples-BasicDataTypes[WORD]
+| -
+| Info ID for as raw value for identifying additional information
+| M
+
+| InfoIDEnum
+| link:Enumerations-RobotLibraryInfoIdEnum[RobotLibraryInfoIdEnum]
+| -
+| Info ID for as enumeration for identifying additional information
+| M
+
+| InvalidFrames
+| UDINT
+| -
+| Amount of counted invalid frames
+| M 
 |===
 ====
 
