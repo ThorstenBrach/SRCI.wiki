@@ -69,7 +69,7 @@ PTP) (Joint interpolated movement).
 | M
 
 | AbortingMode
-| AbortingMode
+| link:Enumerations-AbortingMode[AbortingMode]
 | AbortingMode.BUFFER
 |
 | M 
@@ -229,7 +229,7 @@ PTP) (Joint interpolated movement).
 | Parameter | Data Type | Default Value | Description | Required
 
 | Position
-| RobotCartesianPosition
+| link:Structures-RobotCartesianPosition[RobotCartesianPosition]
 | -
 | Absolute target coordinates in the selected coordinate system (see `ToolNo` and `FrameNo`)
 | M
@@ -287,7 +287,7 @@ PTP) (Joint interpolated movement).
 | M
 
 | BlendingMode
-| BlendingMode
+| link:Enumerations-BlendingMode[BlendingMode]
 | -
 | Defines the transition behavior at the end of the movement for blending into the next command
 | M
@@ -308,13 +308,13 @@ Error returned if time cannot be kept
 | M
 
 | ConfigMode
-| ArmConfigParameter
+| link:Structures-ArmConfigParameter[ArmConfigParameter]
 | -
 | Defines the use of the configuration byte in the position
 | M
 
 | TurnMode
-| TurnMode
+| link:Enumerations-TurnMode[TurnMode]
 | -
 | Defines the use of the TurnNumber byte in the position
 | M

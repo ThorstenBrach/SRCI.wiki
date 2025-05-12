@@ -5,7 +5,7 @@
 | Parameter              | Data Type      | Default Value | Description
 
 | SRCIVersion
-| VersionStruct
+| link:Structures-VersionStruct[VersionStruct]
 | -
 | Version of SRCI specification +
 - Bit 0–4: Minor version (features 0–31) +
@@ -37,7 +37,7 @@
 | Control AxesGroupID telegram state control
 
 | Control
-| ControlHalfByte
+| link:Enumerations-ControlHalfByte[ControlHalfByte]
 | -
 | Telegram state control
 
@@ -57,12 +57,12 @@
 | Optional cyclic telegram number – server to client
 
 | ClientDate
-| IEC_DATE
+| link:Structures-IEC_DATE[IEC_DATE]
 | -
 | Client date in days since 1990-01-01
 
 | ClientTime
-| IEC_TIME
+| link:Structures-IEC_TIME[IEC_TIME]
 | -
 | Client time in ms since start of day
 

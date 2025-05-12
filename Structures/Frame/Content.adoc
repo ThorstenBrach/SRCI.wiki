@@ -4,6 +4,6 @@
 |===
 | Parameter                                               | Data Type | Default Value | Description
 | Available | link:./BasicPrinciples-BasicDataTypes[BOOL] | FALSE     | Frame is available
-| Data      | FrameData                                   | -         | Frame data
+| Data      | link:Structures-FrameData[FrameData]        | -         | Frame data
 |===
 

@@ -19,7 +19,7 @@
 |UDINT     |Unsigned Double INT|Integer         |32            |0 to 4294967295
 |REAL      |REAL              |Floating point   |32            |-3.402823e+38 to +3.402823e+38
 |CHAR      |Character         |Character        |8             |ASCII (Unicode - U+0000 to U+009F)
-|STRING    |STRING            |STRING           |Up to 2048    |ASCII (Unicode - U+0000 to U+009F)
+|STRING    |String            |String           |Up to 2048    |ASCII (Unicode - U+0000 to U+009F)
 |DATE      |Date              |Date and time    |16            |D#1990-01-01 to D#2169-06-06
 |TOD       |Time of day       |Date and time    |32            |TOD#00:00:00.000 to TOD#23:59:59.999
 |===

@@ -2,13 +2,39 @@
 
 [cols="1,1,1,3", options="header"]
 |===
-| Parameter      | Data Type                    | Default Value | Description
+| Parameter | Data Type | Default Value | Description
 
-| Parameter      | AxesGroupParameter           | -             | Parameter
-| State          | AxesGroupState               | -             | RI state information 
-| MessageLog     | AxesGroupMessageLogFB        | -             | RC, RA, RI, and CMD warnings and errors 
-| Cyclic         | AxesGroupCyclic              | -             | Cyclic data exchanged between server and client 
-| CyclicOptional | AxesGroupCyclicOptionalData  | -             | Optional cyclic data exchanged between server and client 
-| Acyclic        | AxesGroupAcyclic             | -             | Execution order list and ACR entries
+| Parameter
+| link:Structures-AxesGroupParameter[AxesGroupParameter]
+| -
+| 
+
+
+| State
+| link:Structures-AxesGroupState[AxesGroupState]
+| -
+| RI state information
+
+
+| MessageLog
+| AxesGroupMessageLogFB
+| -
+| RC, RA, RI, and CMD warnings and errors
+
+
+| Cyclic
+| link:Structures-AxesGroupCyclic[AxesGroupCyclic]
+| -
+| Cyclic data exchanged between server and client 
+
+| CyclicOptional
+| link:Structures-AxesGroupCyclicOptionalData[AxesGroupCyclicOptionalData]
+| -
+| Optional cyclic data exchanged between server and client 
+
+| Acyclic
+| link:Structures-AxesGroupAcyclic[AxesGroupAcyclic]
+| -
+| Execution order list and ACR entries
 
 |===

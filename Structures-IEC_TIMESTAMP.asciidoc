@@ -2,9 +2,9 @@
 
 [cols="1,1,1,3", options="header"]
 |===
-| Parameter | Data Type | Default Value | Description
+| Parameter | Data Type                           | Default Value | Description
 
-| IEC_DATE  | IEC_DATE  | -             | Date
-| IEC_TIME  | IEC_TIME  | -             | Time
+| IEC_DATE  | link:Structures-IEC_DATE[IEC_DATE]  | -             | Date
+| IEC_TIME  | link:Structures-IEC_TIME[IEC_TIME]  | -             | Time
 
 |===

@@ -2,8 +2,8 @@
 
 [cols="1,1,1,3", options="header"]
 |===
-| Parameter | Data Type | Default Value | Description
-| TsData    | IEC_DATE  | -             | Date of the timestamp
-| TsTime    | IEC_TIME  | -             | Time of the timestamp
+| Parameter | Data Type                           | Default Value | Description
+| TsData    | link:Structures-IEC_DATE[IEC_DATE]  | -             | Date of the timestamp
+| TsTime    | link:Structures-IEC_TIME[IEC_TIME]  | -             | Time of the timestamp
 |===
 

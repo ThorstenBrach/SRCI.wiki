@@ -206,7 +206,7 @@ The RobotTask functionblock automatically provides the extracted data in the Use
 | Parameter | Data Type | Default Value | Description | Required
 
 | LogLevel
-| LogLevel
+| link:Enumerations-LogLevel[LogLevel]
 | -
 | Defines up to which level of severity messages will be logged in the RC's server log
 | M
@@ -262,7 +262,7 @@ Default: 0 ms
 | M
 
 | SyncReaction
-| SyncReaction
+| link:Enumerations-SyncReaction[SyncReaction]
 | -
 | Reaction in case of synchronization data inconsistency 
 | M
@@ -274,7 +274,7 @@ Default: 0 ms
 | M
 
 | DataEnableSync
-| DataEnableSync
+| link:Structures-DataEnableSync[DataEnableSync]
 | -
 | Enable datas to synchronize
 | M
@@ -321,7 +321,7 @@ Default: 0 ms
 | M
 
 | DataInSync
-| DataInSync
+| link:Structures-DataInSync[DataInSync]
 | -
 | Datas which are synchronized
 | M
@@ -454,7 +454,7 @@ END_VAR
 ExchangeConfiguration
 ( 
   Name           := 'SRCI_Robot',
-  ProcessingMode := ProcessingMode.PARALLEL,
+  ExecutionMode  := ExecutionMode.PARALLEL,
   SequenceFlag   := SequenceFlag.PRIMARY_SEQUENCE,
   Priority       := PriorityLevel.NORMAL,
   AxesGroup      := AxesGroup

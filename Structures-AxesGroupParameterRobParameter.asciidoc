@@ -37,7 +37,7 @@ After `ReadRobotData`, the correct ARC length is returned.
 | Highest index of available work areas on the RC
 
 | DataInSync
-| DataInSync 
+| link:Structures-DataInSync[DataInSync] 
 | -
 | Data which are synchronized
 

@@ -198,7 +198,7 @@ Return to path left during active interrupt.
 | Parameter | Data Type | Default Value | Description | Required
 
 | ReturnMode
-| ReturnMode
+| link:Enumerations-ReturnMode[ReturnMode]
 | -
 | Defines target position when function is executed: +
 • 0: Interrupt position (default) – Returns to position active when interrupt was executed +
@@ -266,7 +266,7 @@ Error returned if exceeded
 | M
 
 | TrajectoryMode
-| TrajectoryMode
+| link:Enumerations-TrajectoryMode[TrajectoryMode]
 | -
 | Defines type of movement command. +
 One of the optional modes must be supported

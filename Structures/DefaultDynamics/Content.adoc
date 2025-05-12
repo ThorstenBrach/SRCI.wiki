@@ -5,7 +5,7 @@
 | Parameter | Data Type | Default Value | Description
 
 | Timestamp
-| IEC_TIMESTAMP | -
+| link:Structures-IEC_TIMESTAMP[IEC_TIMESTAMP] | -
 | Timestamp
 
 | VelocityRate 

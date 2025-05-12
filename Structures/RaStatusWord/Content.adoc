@@ -50,12 +50,12 @@ Independent of RA state
 | Bit 07: RA power state
 
 | RaSequenceState
-| RaSequenceState  
+| link:Enumerations-RaSequenceState[RaSequenceState]  
 | -
 | Bit 08–09: RA sequence states: Idle, Interrupt active, Axes controlled
 
 | OperationMode
-| OperationMode
+| link:Enumerations-OperationMode[OperationMode]
 | -
 | Bit 10–12: Operation Mode (T1 Local, T2 Local, Auto, etc.)
 

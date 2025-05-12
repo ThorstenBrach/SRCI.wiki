@@ -199,7 +199,7 @@ Jog robot manually.
 | Parameter | Data Type | Default Value | Description | Required
 
 | Mode
-| JogMode
+| link:Enumerations-JogMode[JogMode]
 | -
 | Specifies in which mode the robot is jogged
 | M
@@ -214,7 +214,7 @@ Jog robot manually.
 | M
 
 | Control
-| JogControl
+| link:Structures-JogControl[JogControl]
 | -
 | Change to jog and define direction according to `Mode` 
 | M

@@ -69,7 +69,7 @@ interpolation).
 | M
 
 | AbortingMode
-| AbortingMode
+| link:Enumerations-AbortingMode[AbortingMode]
 | AbortingMode.BUFFER
 |
 | M 
@@ -226,7 +226,7 @@ interpolation).
 | Parameter | Data Type | Default Value | Description | Required
 
 | Position
-| RobotCartesianPosition
+| link:Structures-RobotCartesianPosition[RobotCartesianPosition]
 | -
 | Absolute target coordinates in the selected coordinate system (see `ToolNo` and `FrameNo`)
 | M
@@ -284,7 +284,7 @@ interpolation).
 | M
 
 | BlendingMode
-| BlendingMode
+| link:Enumerations-BlendingMode[BlendingMode]
 | -
 | Defines the transition behavior at the end of the movement for blending into the next command
 | M
@@ -305,19 +305,19 @@ Error returned if duration cannot be held
 | M
 
 | OriMode
-| OriMode
+| link:Enumerations-OriMode[OriMode]
 | -
 | Describes how the orientation axes (RX, RY, RZ) are interpolated during motion
 | M
 
 | ConfigMode
-| ArmConfigParameter
+| link:Structures-ArmConfigParameter[ArmConfigParameter]
 | -
 | Defines how the configuration byte in the position is used 
 | M
 
 | TurnMode
-| TurnMode
+| link:Enumerations-TurnMode[TurnMode]
 | -
 | Defines how the TurnNumber byte in the position is used
 | M

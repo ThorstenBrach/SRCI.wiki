@@ -3,7 +3,7 @@
 [cols="1,1,1,3", options="header"]
 |===
 | Parameter      | Data Type                                    | Default Value | Description
-| Timestamp      | IEC_TIMESTAMP                                | -             | Timestamp
+| Timestamp      | link:Structures-IEC_TIMESTAMP[IEC_TIMESTAMP] | -             | Timestamp
 | ReferenceFrame | link:./BasicPrinciples-BasicDataTypes[USINT] | -             | Frame to which the shifting and rotation is relative M
 | X              | link:./BasicPrinciples-BasicDataTypes[REAL]  | -             | Origin of the coordinate system relative to the BCS/WCS/UCS – X value [mm]
 | Y              | link:./BasicPrinciples-BasicDataTypes[REAL]  | -             | Origin of the coordinate system relative to the BCS/WCS/UCS – Y value [mm]

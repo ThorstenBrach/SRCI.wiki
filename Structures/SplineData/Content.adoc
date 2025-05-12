@@ -5,7 +5,7 @@
 | Parameter         | Data Type             | Default Value | Description
 
 | Position
-| RobotCartesianPosition
+| link:Structures-RobotCartesianPosition[RobotCartesianPosition]
 | -
 | Absolute target coordinates in the selected coordinate system (see ToolNo and FrameNo)
 

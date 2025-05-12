@@ -213,7 +213,7 @@ The RobotTask functionblock automatically provides the extracted data in the Use
 | M
 
 | MessageLevel
-| MessageLevel
+| link:Enumerations-MessageLevel[MessageLevel]
 | -
 | Defines up to which level of severity messages will be transmitted to the PLC’s message buffer
 | M
@@ -246,13 +246,13 @@ The RobotTask functionblock automatically provides the extracted data in the Use
 | M
 
 | Timestamp
-| IEC_TIMESTAMP
+| link:Structures-IEC_TIMESTAMP[IEC_TIMESTAMP]
 | -
 | Timestamp
 | M
 
 | MsgType
-| MessageType
+| link:Enumerations-MessageType[MessageType]
 | -
 | Message Type
 | M

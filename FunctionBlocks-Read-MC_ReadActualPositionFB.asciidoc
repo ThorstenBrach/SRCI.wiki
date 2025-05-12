@@ -267,13 +267,13 @@ Number of successful trigger-based command invocations
 | M
 
 | ActualCartesianPosition
-| RobotCartesianPosition
+| link:Structures-RobotCartesianPosition[RobotCartesianPosition]
 | -
 | Absolute coordinates in the active coordinate system
 | M
 
 | ActualJointPosition
-| RobotJointPosition
+| link:Structures-RobotJointPosition[RobotJointPosition]
 | -
 | Absolute position of the robot in Joint position
 | M
@@ -313,7 +313,7 @@ END_VAR
 ReadActualPosition
 ( 
   Name           := 'SRCI_Robot',
-  ProcessingMode := ProcessingMode.PARALLEL,
+  ProcessingMode := ExecutionMode.PARALLEL,
   SequenceFlag   := SequenceFlag.PRIMARY_SEQUENCE,
   Priority       := PriorityLevel.NORMAL,
   AxesGroup      := AxesGroup

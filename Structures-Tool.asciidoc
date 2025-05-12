@@ -4,5 +4,5 @@
 |===
 | Parameter | Data Type                                   | Default Value | Description
 | Available | link:./BasicPrinciples-BasicDataTypes[BOOL] | FALSE         | Tool is available
-| Data      | ToolData                                    | -             | Tool data
+| Data      | link:Structures-ToolData[ToolData]          | -             | Tool data
 |===

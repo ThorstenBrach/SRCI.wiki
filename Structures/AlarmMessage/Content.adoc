@@ -3,9 +3,9 @@
 [cols="1,1,1,3", options="header"]
 |===
 | Parameter   | Data Type                                      | Default Value | Description
-| Timestamp   | SystemTime                                     | -             | Timestamp
-| MessageType | MessageType                                    | -             | Type of message according to Table 5-46
-| Severity    | Severity                                       | -             | Severity of message according to Table 5-47: Debug, Info, Warning, Error, Fatal error
+| Timestamp   | link:Structures-SystemTime[SystemTime]         | -             | Timestamp
+| MessageType | link:Enumerations-MessageType[MessageType]     | -             | Type of message according to Table 5-46
+| Severity    | link:Enumerations-Severity[Severity]           | -             | Severity of message according to Table 5-47: Debug, Info, Warning, Error, Fatal error
 | MessageCode | link:./BasicPrinciples-BasicDataTypes[DWORD]   | -             | Code of messages
 | MessageText | STRING(RobotLibraryParameter.MESSAGE_TEXT_LEN) | -             | Static text of message
 |===

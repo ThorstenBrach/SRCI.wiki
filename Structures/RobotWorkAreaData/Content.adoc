@@ -5,12 +5,12 @@
 | Parameter | Data Type | Default Value | Description
 
 | Timestamp
-| IEC_TIMESTAMP
+| link:Structures-IEC_TIMESTAMP[IEC_TIMESTAMP]
 | -
 | Timestamp
 
 | AreaType
-| AreaType
+| link:Enumerations-AreaType[AreaType]
 | -
 | Defines type of work area
 
@@ -22,7 +22,7 @@
 - TRUE: Robot must not enter defined area
 
 | ReactionMode
-| WorkAreaReactionMode
+| link:Enumerations-WorkAreaReactionMode[WorkAreaReactionMode]
 | -
 | Defines RC’s and robot’s behavior when robot violates work area
 
@@ -34,7 +34,7 @@
 - FALSE (default): Modification of active work areas not possible
 
 | DefinitionMode
-| DefinitionMode
+| link:Enumerations-DefinitionMode[DefinitionMode]
 | -
 | Relates to AreaType Box, Cylinder and Sphere
 
@@ -61,17 +61,17 @@
 | Z-value of reference point in specified frame
 
 | X
-| RobotWorkAreaDataLimitCartesian  
+| link:Structures-RobotWorkAreaDataLimitCartesian[RobotWorkAreaDataLimitCartesian]  
 | -
 | Limit for cartesian X
 
 | Y
-| RobotWorkAreaDataLimitCartesian  
+| link:Structures-RobotWorkAreaDataLimitCartesian[RobotWorkAreaDataLimitCartesian]  
 | -
 | Limit for cartesian Y
 
 | Z
-| RobotWorkAreaDataLimitCartesian  
+| link:Structures-RobotWorkAreaDataLimitCartesian[RobotWorkAreaDataLimitCartesian]  
 | -
 | Limit for cartesian Z
 
@@ -81,62 +81,62 @@
 | Radius of cylinder or sphere
 
 | J1Limit
-| RobotWorkAreaDataLimitJoint
+| link:Structures-RobotWorkAreaDataLimitJoint[RobotWorkAreaDataLimitJoint]
 | -
 | Limits for Joint J1
 
 | J2Limit
-| RobotWorkAreaDataLimitJoint
+| link:Structures-RobotWorkAreaDataLimitJoint[RobotWorkAreaDataLimitJoint]
 | -
 | Limits for Joint J2
 
 | J3Limit
-| RobotWorkAreaDataLimitJoint
+| link:Structures-RobotWorkAreaDataLimitJoint[RobotWorkAreaDataLimitJoint]
 | -
 | Limits for Joint J3
 
 | J4Limit
-| RobotWorkAreaDataLimitJoint
+| link:Structures-RobotWorkAreaDataLimitJoint[RobotWorkAreaDataLimitJoint]
 | -
 | Limits for Joint J4
 
 | J5Limit
-| RobotWorkAreaDataLimitJoint
+| link:Structures-RobotWorkAreaDataLimitJoint[RobotWorkAreaDataLimitJoint]
 | -
 | Limits for Joint J5
 
 | J6Limit
-| RobotWorkAreaDataLimitJoint
+| link:Structures-RobotWorkAreaDataLimitJoint[RobotWorkAreaDataLimitJoint]
 | -
 | Limits for Joint J6
 
 | E1Limit
-| RobotWorkAreaDataLimitJoint
+| link:Structures-RobotWorkAreaDataLimitJoint[RobotWorkAreaDataLimitJoint]
 | -
 | Limits for Joint E1
 
 | E2Limit
-| RobotWorkAreaDataLimitJoint
+| link:Structures-RobotWorkAreaDataLimitJoint[RobotWorkAreaDataLimitJoint]
 | -
 | Limits for Joint E2
 
 | E3Limit
-| RobotWorkAreaDataLimitJoint
+| link:Structures-RobotWorkAreaDataLimitJoint[RobotWorkAreaDataLimitJoint]
 | -
 | Limits for Joint E3
 
 | E4Limit
-| RobotWorkAreaDataLimitJoint
+| link:Structures-RobotWorkAreaDataLimitJoint[RobotWorkAreaDataLimitJoint]
 | -
 | Limits for Joint E4
 
 | E5Limit
-| RobotWorkAreaDataLimitJoint
+| link:Structures-RobotWorkAreaDataLimitJoint[RobotWorkAreaDataLimitJoint]
 | -
 | Limits for Joint E5
 
 | E6Limit
-| RobotWorkAreaDataLimitJoint
+| link:Structures-RobotWorkAreaDataLimitJoint[RobotWorkAreaDataLimitJoint]
 | -
 | Limits for Joint E6
 |===

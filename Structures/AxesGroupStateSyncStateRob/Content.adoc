@@ -2,9 +2,16 @@
 
 [cols="1,1,1,3", options="header"]
 |===
-| Parameter | Data Type                    | Default Value | Description
+| Parameter | Data Type | Default Value | Description
 
-| InSync    | AxesGroupStateSyncState      | -             | Synchronization state of the datasets
-| UnSyncNo  | AxesGroupStateSyncStateNo    | -             | Number of the datasets which have been changed locally
+| InSync
+| link:Structures-AxesGroupStateSyncState[AxesGroupStateSyncState]
+| -
+| Synchronization state of the datasets
+
+| UnSyncNo
+| link:Structures-AxesGroupStateSyncStateNo[AxesGroupStateSyncStateNo]
+| -
+| Number of the datasets which have been changed locally
 
 |===

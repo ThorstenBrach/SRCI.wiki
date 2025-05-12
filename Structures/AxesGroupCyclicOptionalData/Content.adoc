@@ -2,11 +2,16 @@
 
 [cols="1,1,1,3", options="header"]
 |===
-| Parameter | Data Type                          | Default Value | Description
+| Parameter | Data Type | Default Value | Description
 
-| PlcToRob  | AxesGroupCyclicOptionalDataPlcToRob | -             | Optional cyclic data from PLC to Robot
-| RobToPlc  | AxesGroupCyclicOptionalDataRobToPlc | -             | Optional cyclic data from Robot to PLC
+| PlcToRob  
+| link:Structures-AxesGroupCyclicOptionalDataPlcToRob[AxesGroupCyclicOptionalDataPlcToRob]
+| -
+| Optional cyclic data from PLC to Robot
+
+| RobToPlc
+| link:Structures-AxesGroupCyclicOptionalDataRobToPlc[AxesGroupCyclicOptionalDataRobToPlc]
+| -
+| Optional cyclic data from Robot to PLC
 
 |===
-
-

@@ -4,22 +4,49 @@
 |===
 | Parameter            | Data Type                                      | Default Value | Description
 
-| SubProgramData       | AxesGroupCyclicOptionalDataSubProgram          | -             | Transmit cyclic data from PLC to RC for use in a subprogram called via “CallSubprogram”
-| CartesianPosition    | AxesGroupCyclicOptionalDataCartesianPosition   | -             | Short cartesian position +
+| SubProgramData
+| link:Structures-AxesGroupCyclicOptionalDataSubProgram[AxesGroupCyclicOptionalDataSubProgram]
+| -
+| Transmit cyclic data from PLC to RC for use in a subprogram called via “CallSubprogram”
+
+| CartesianPosition
+| AxesGroupCyclicOptionalDataCartesianPosition
+| -
+| Short cartesian position +
 - X, Y, Z +
 - RX, RY, RZ +
 - Config, TurnNumber +
 - E1 +
 - ToolNo, FrameNo
-| CartesianPositionExt | AxesGroupCyclicOptionalDataCartesianPositionExt| -             | External axis values for extended cartesian position +
+
+| CartesianPositionExt
+| link:Structures-AxesGroupCyclicOptionalDataCartesianPositionExt[AxesGroupCyclicOptionalDataCartesianPositionExt]
+| -
+| External axis values for extended cartesian position +
 Tool and Frame are sent cyclically
-| JointPosition        | AxesGroupCyclicOptionalDataJointPosition       | -             | Short joint position +
+
+| JointPosition
+| AxesGroupCyclicOptionalDataJointPosition
+| -
+| Short joint position +
 - J1–J6 +
 - E1
-| JointPositionExt     | AxesGroupCyclicOptionalDataJointPositionExt    | -             | External axis values for extended joint position (E2–E6)
-| Force                | AxesGroupCyclicOptionalDataForce               | -             | Force in individual directions +
+
+| JointPositionExt
+| link:Structures-AxesGroupCyclicOptionalDataJointPositionExt[AxesGroupCyclicOptionalDataJointPositionExt]
+| -
+| External axis values for extended joint position (E2–E6)
+
+| Force
+| AxesGroupCyclicOptionalDataForce
+| -
+| Force in individual directions +
 - X, Y, Z +
 - RX, RY, RZ
-| ForceExt             | AxesGroupCyclicOptionalDataForceExt            | -             | Current force for external axes E1–E6
+
+| ForceExt
+| link:Structures-AxesGroupCyclicOptionalDataForceExt[AxesGroupCyclicOptionalDataForceExt]
+| -
+| Current force for external axes E1–E6
 
 |===

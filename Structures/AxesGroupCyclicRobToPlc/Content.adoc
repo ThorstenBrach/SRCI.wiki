@@ -5,7 +5,7 @@
 | Parameter      | Data Type      | Default Value | Description
 
 | SRCIVersion
-| VersionStruct
+| link:Structures-VersionStruct[VersionStruct]
 | -
 | Version of SRCI specification +
 - Bit 0–4: Minor version = Features (0–31) +
@@ -22,12 +22,12 @@
 | Reserved byte
 
 | TelegramState
-| TelegramState
+| link:Enumerations-TelegramState[TelegramState]
 | -
 | Initialization and telegram control state
 
 | StatusRobotArm
-| RaStatusWord
+| link:Structures-RaStatusWord[RaStatusWord]
 | -
 | Combination of various robot arm related states
 

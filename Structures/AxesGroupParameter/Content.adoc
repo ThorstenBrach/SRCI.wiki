@@ -2,10 +2,17 @@
 
 [cols="1,1,1,3", options="header"]
 |===
-| Parameter | Data Type             | Default Value | Description
+| Parameter | Data Type | Default Value | Description
 
-| Plc       | AxesGroupParameterPlc | -             | PLC specific data
-| Rob       | AxesGroupParameterRob | -             | RC data read by the function "ReadRobotData"
+| Plc
+| link:Structures-AxesGroupParameterPlc[AxesGroupParameterPlc] 
+| -
+| PLC specific data
+
+| Rob
+| link:Structures-AxesGroupParameterRob[AxesGroupParameterRob]
+| -
+| RC data read by the function "ReadRobotData"
 
 |===
 

@@ -5,7 +5,7 @@
 | Parameter                      | Data Type            | Default Value | Description
 
 | EnableSync
-| DataEnableSync
+| link:Structures-DataEnableSync[DataEnableSync]
 | -
 | state of the synchronizationrelated comparison mechanism
 
@@ -15,7 +15,8 @@
 | Set TRUE to define two sequences in one Telegram.
 
 | SynchronizationModes
-| SynchronizationModes | -
+| link:Structures-SynchronizationModes[SynchronizationModes] 
+| -
 | Synchronisation modes
 
 | DelayTime
@@ -65,17 +66,17 @@
 | Delay [ms] between detecting config inconsistency and applying SyncReaction
 
 | LogLevel
-| LogLevel
+| link:Enumerations-LogLevel[LogLevel]
 | -
 | Severity level of messages stored in RC log
 
 | MessageLevel
-| MessageLevel
+| link:Enumerations-MessageLevel[MessageLevel]
 | -
 | Severity level of messages sent to PLC message buffer
 
 | PLCLibraryVersion
-| VersionStruct
+| link:Structures-VersionStruct[VersionStruct]
 | -
 | Version of client implementation in format (X.X.X)
 
@@ -105,32 +106,32 @@
 | Robot firmware version in manufacturer-specific format
 
 | RCInterpreterVersion
-| VersionStruct
+| link:Structures-VersionStruct[VersionStruct]
 | -
 | Version of server implementation in format (X.X.X)
 
 | RCSRCIVersion
-| VersionStruct
+| link:Structures-VersionStruct[VersionStruct]
 | -
 | Version of SRCI specification on which server implementation is based in format (X.X.X)
 
 | AxisJointUsed
-| AxisJointUsed
+| link:Structures-AxisJointUsed[AxisJointUsed]
 | -
 | TRUE = Axis used in Robot, FALSE = Axis NOT used. 
 
 | AxisExternalUsed
-| AxisExternalUsed
+| link:Structures-AxisExternalUsed[AxisExternalUsed]
 | -
 | TRUE = Axis used by Robot, FALSE = Axis NOT used. 
 
 | AxisJointUnit
-| AxisJointUnit
+| link:Structures-AxisJointUnit[AxisJointUnit]
 | -
 | TRUE = mm, FALSE = °. 
 
 | AxisExternalUnit
-| AxisExternalUnit
+| link:Structures-AxisExternalUnit[AxisExternalUnit]
 | -
 | TRUE = mm, FALSE = °. 
 
@@ -240,7 +241,7 @@
 | TRUE, when robot is blending between move commands (only in Executing).
 
 | OperationMode
-| OperationMode
+| link:Enumerations-OperationMode[OperationMode]
 | -
 | Operation Mode 
 
@@ -335,27 +336,27 @@
 | TRUE, while the ExtJointPosition is returned cyclically
 
 | CartesianPosition
-| RobotCartesianPositionShort 
+| link:Structures-RobotCartesianPositionShort[RobotCartesianPositionShort] 
 | -      
 | Cyclically returned, absolute coordinates of current position in selected coordinate systems (see input parameters ToolNo and FrameNo of function ReadActualPositionCyclic 6.1.6)
 
 | ExtCartesianPosition
-| RobotCartesianPositionExt
+| link:Structures-RobotCartesianPositionExt[RobotCartesianPositionExt]
 | -
 | Cyclically returned, absolute cartesian position of the external axes of the robot in selected coordinate systems (see input parameters ToolNo and FrameNo of function ReadActualPositionCyclic 6.1.6)
 
 | JointPosition
-| RobotJointPositionShort
+| link:Structures-RobotJointPositionShort[RobotJointPositionShort]
 | -
 | Cyclically returned, absolute position of the robot in Joint position
 
 | ExtJointPosition
-| RobotJointPositionExt
+| link:Structures-RobotJointPositionExt[RobotJointPositionExt]
 | -
 | Cyclically returned, absolute joint position of the external axes of the robot
 
 | RCSupportedFunctions
-| RCSupportedFunctions
+| link:Structures-RCSupportedFunctions[RCSupportedFunctions]
 | -
 | TRUE: Function is supported by RC, FALSE: Function is not supported by RC
 

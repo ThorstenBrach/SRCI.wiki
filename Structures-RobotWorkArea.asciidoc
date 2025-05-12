@@ -2,8 +2,8 @@
 
 [cols="1,1,1,3", options="header"]
 |===
-| Parameter | Data Type                                   | Default Value | Description
-| Available | link:./BasicPrinciples-BasicDataTypes[BOOL] | FALSE         | WorkArea is available
-| Data      | RobotWorkAreaData                           | -             | WorkArea data
+| Parameter | Data Type                                            | Default Value | Description
+| Available | link:./BasicPrinciples-BasicDataTypes[BOOL]          | FALSE         | WorkArea is available
+| Data      | link:Structures-RobotWorkAreaData[RobotWorkAreaData] | -             | WorkArea data
 |===
 

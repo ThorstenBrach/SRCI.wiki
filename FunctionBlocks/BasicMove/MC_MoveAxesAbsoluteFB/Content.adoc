@@ -68,7 +68,7 @@ Move all joints to an absolute joint position (Absolute Joint PTP).
 | M
 
 | AbortingMode
-| AbortingMode
+| link:Enumerations-AbortingMode[AbortingMode]
 | AbortingMode.BUFFER            |
 | M 
 
@@ -224,7 +224,7 @@ Move all joints to an absolute joint position (Absolute Joint PTP).
 | Parameter | Data Type | Default Value | Description | Required
 
 | JointPosition
-| RobotJointPosition
+| link:Structures-RobotJointPosition[RobotJointPosition]
 | -
 | Absolute end position of the robot in joint space
 | M
@@ -274,7 +274,7 @@ Move all joints to an absolute joint position (Absolute Joint PTP).
 | M
 
 | BlendingMode
-| BlendingMode
+| link:Enumerations-BlendingMode[BlendingMode]
 | -
 | Defines the transition behavior at the end of the movement for blending into the next command
 | M
@@ -295,7 +295,7 @@ Error returned if time cannot be kept
 | M
 
 | ConfigMode
-| ArmConfigParameter
+| link:Structures-ArmConfigParameter[ArmConfigParameter]
 | -
 | Defines the use of the configuration byte in the position
 | M

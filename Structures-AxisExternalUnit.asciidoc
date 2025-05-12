@@ -2,11 +2,11 @@
 
 [cols="1,1,1,3", options="header"]
 |===
-| Parameter | Data Type | Default Value | Description
-| E1        | AxisUnit  | -             | External Axis 1 used
-| E2        | AxisUnit  | -             | External Axis 2 used
-| E3        | AxisUnit  | -             | External Axis 3 used
-| E4        | AxisUnit  | -             | External Axis 4 used
-| E5        | AxisUnit  | -             | External Axis 5 used
-| E6        | AxisUnit  | -             | External Axis 6 used
+| Parameter | Data Type                             | Default Value | Description
+| E1        | link:Enumerations-AxisUnit[AxisUnit]  | -             | External Axis 1 used
+| E2        | link:Enumerations-AxisUnit[AxisUnit]  | -             | External Axis 2 used
+| E3        | link:Enumerations-AxisUnit[AxisUnit]  | -             | External Axis 3 used
+| E4        | link:Enumerations-AxisUnit[AxisUnit]  | -             | External Axis 4 used
+| E5        | link:Enumerations-AxisUnit[AxisUnit]  | -             | External Axis 5 used
+| E6        | link:Enumerations-AxisUnit[AxisUnit]  | -             | External Axis 6 used
 |===

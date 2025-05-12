@@ -4,5 +4,5 @@
 |===
 | Parameter | Data Type                                   | Default Value | Description
 | Available | link:./BasicPrinciples-BasicDataTypes[BOOL] | FALSE         | Load is available
-| Data      | LoadData                                    | -             | Load data
+| Data      | link:Structures-LoadData[LoadData]          | -             | Load data
 |===

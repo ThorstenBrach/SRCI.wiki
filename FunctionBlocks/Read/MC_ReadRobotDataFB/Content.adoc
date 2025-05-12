@@ -231,31 +231,31 @@ The RobotTask functionblock automatically provides the extracted data in the Use
 | M
 
 | AxisJointUsed
-| AxisJointUsed
+| link:Structures-AxisJointUsed[AxisJointUsed]
 | -
 | Used joint axes of the robot
 | M
 
 | AxisExternalUsed
-| AxisExternalUsed
+| link:Structures-AxisExternalUsed[AxisExternalUsed]
 | -
 | Used external axes of the robot
 | M
 
 | AxisJointUnit
-| AxisJointUnit
+| link:Structures-AxisJointUnit[AxisJointUnit]
 | -
 | Unit of the joint axes of the robot
 | M
 
 | AxisExternalUnit
-| AxisExternalUnit
+| link:Structures-AxisExternalUnit[AxisExternalUnit]
 | -
 | Unit of the external axes of the robot
 | M
 
 | RCSupportedFunctions
-| RCSupportedFunctions
+| link:Structures-RCSupportedFunctions[RCSupportedFunctions]
 | -
 | Functions supported by the RC
 | M

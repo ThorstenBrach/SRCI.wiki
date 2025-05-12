@@ -88,7 +88,7 @@ The function also handles message logging, provides user data storage, and suppo
 | M
 
 | SystemTime
-| SystemTime
+| link:Structures-SystemTime[SystemTime]
 | -
 | Date and time of the PLC
 | M
@@ -132,49 +132,49 @@ The function also handles message logging, provides user data storage, and suppo
 | M
 
 | UserData
-| UserData
+| link:Structures-UserData[UserData]
 | -
 | User data stored on the PLC
 | M
 
 | ToolData
-| ARRAY[0..RobotLibraryParameter.TOOL_MAX -1      ] OF Tool
+| ARRAY[0..RobotLibraryParameter.TOOL_MAX -1      ] OF link:Structures-Tool[Tool]
 | -
 | ToolData stored on PLC
 | M
 
 | FrameData
-| ARRAY[0..RobotLibraryParameter.FRAME_MAX -1     ] OF Frame
+| ARRAY[0..RobotLibraryParameter.FRAME_MAX -1     ] OF link:Structures-Frame[Frame]
 | -
 | FrameData stored on PLC
 | M
 
 | LoadData
-| ARRAY[0..RobotLibraryParameter.LOAD_MAX -1      ] OF Load 
+| ARRAY[0..RobotLibraryParameter.LOAD_MAX -1      ] OF link:Structures-Load[Load] 
 | - 
 | LoadData stored on PLC 
 | M
 
 | WorkAreas 
-| ARRAY[0..RobotLibraryParameter.WORK_AREAS_MAX -1] OF RobotWorkArea 
+| ARRAY[0..RobotLibraryParameter.WORK_AREAS_MAX -1] OF link:Structures-RobotWorkArea[RobotWorkArea] 
 | - 
 | Work areas stored on PLC 
 | M
 
 | SWLimits 
-| SWLimits
+| link:Structures-SWLimits[SWLimits]
 | -
 | Software limits stored on PLC
 | M
 
 | DefaultDynamics
-| DefaultDynamics
+| link:Structures-DefaultDynamics[DefaultDynamics]
 | -
 | Default dynamics stored on PLC
 | M
 
 | ReferenceDynamics 
-| ReferenceDynamics
+| link:Structures-ReferenceDynamics[ReferenceDynamics]
 | -
 | Reference dynamics stored on PLC
 | M
@@ -186,7 +186,7 @@ The function also handles message logging, provides user data storage, and suppo
 | M
 
 | MessageLog
-| ARRAY[0..RobotLibraryParameter.MESSAGE_LOG_MAX] OF AlarmMessage
+| ARRAY[0..RobotLibraryParameter.MESSAGE_LOG_MAX] OF link:Structures-AlarmMessage[AlarmMessage]
 | -
 | Message buffer on the PLC
 | M
@@ -314,10 +314,25 @@ The function also handles message logging, provides user data storage, and suppo
 ====
 [cols="1,1,1,3,1", options="header"]
 |===
-| Parameter       | Data Type                           | Default Value | Description                                              | Required
-| CycleTime       | TIME                                | T#10MS        | PLC cycle time                                           | M
-| Parameter       | RobotTaskParCfgPlcParameter         | -             | Configuration of plc parameter                           | M
-| OptionalCyclic  | AxesGroupParameterPlcOptionalCyclic | -             | Configuration of optional cyclic data send to the Robot  | M
+| Parameter | Data Type | Default Value | Description | Required
+
+| CycleTime
+| TIME
+| T#10MS
+| PLC cycle time
+| M
+
+| Parameter
+| RobotTaskParCfgPlcParameter
+| -
+| Configuration of plc parameter
+| M
+
+| OptionalCyclic
+| link:Structures-AxesGroupParameterPlcOptionalCyclic[AxesGroupParameterPlcOptionalCyclic]
+| -
+| Configuration of optional cyclic data send to the Robot
+| M
 |===
 ====
 
@@ -327,9 +342,19 @@ The function also handles message logging, provides user data storage, and suppo
 ====
 [cols="1,1,1,3,1", options="header"]
 |===
-| Parameter       | Data Type                           | Default Value | Description                                                   | Required
-| Parameter       | RobotTaskParCfgRobParameter         | -             | Configuration of robot parameter                              | M
-| OptionalCyclic  | AxesGroupParameterRobOptionalCyclic | -             | Configuration of optional cyclic data received from the Robot | M
+| Parameter | Data Type | Default Value | Description | Required
+
+| Parameter
+| RobotTaskParCfgRobParameter
+| -
+| Configuration of robot parameter
+| M
+
+| OptionalCyclic
+| link:Structures-AxesGroupParameterRobOptionalCyclic[AxesGroupParameterRobOptionalCyclic]
+| -
+| Configuration of optional cyclic data received from the Robot
+| M
 |===
 ====
 
@@ -385,7 +410,7 @@ The function also handles message logging, provides user data storage, and suppo
 | M
 
 | MessageLevel
-| MessageLevel
+| link:Enumerations-MessageLevel[MessageLevel]
 | MessageLevelEnum.WARNING
 | Defines up to which level of severity messages will be transmitted to the PLC’s message buffer
 | M

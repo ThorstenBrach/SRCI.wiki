@@ -218,7 +218,7 @@ Change configuration of selected tool number.
 | M
 
 | ToolData
-| ToolData
+| link:Structures-ToolData[ToolData]
 | -
 | Tool data
 | M
