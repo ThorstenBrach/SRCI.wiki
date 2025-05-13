@@ -214,7 +214,7 @@ commands.
 | Parameter | Data Type | Default Value | Description | Required
 
 | DynamicValues
-| DefaultDynamics
+| link:Structures-DefaultDynamics[DefaultDynamics]
 | -
 | Default dynamics values according to Table 6-141
 | M
@@ -231,7 +231,7 @@ commands.
 | Parameter | Data Type | Default Value | Description | Required
 
 | DefaultDynamicValues
-| DefaultDynamics
+| link:Structures-DefaultDynamics[DefaultDynamics]
 | -
 | Commanded dynamics values according to Table 6-141
 | M

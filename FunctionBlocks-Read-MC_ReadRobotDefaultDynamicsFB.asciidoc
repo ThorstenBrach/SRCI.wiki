@@ -193,7 +193,7 @@ commands.
 | Parameter | Data Type | Default Value | Description | Required
 
 | DynamicValues
-| DefaultDynamics
+| link:Structures-DefaultDynamics[DefaultDynamics]
 | -
 | Default dynamics values according to Table 6-148
 | M

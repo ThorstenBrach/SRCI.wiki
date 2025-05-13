@@ -199,7 +199,7 @@ Read content of selected payload number.
 | Parameter | Data Type | Default Value | Description | Required
 
 | LoadNo
-| INT
+| ink:./BasicPrinciples-BasicDataTypes[INT]
 | -
 | Load index +
 • -1: Currently used load on RC +
@@ -225,7 +225,7 @@ Read content of selected payload number.
 | M
 
 | LoadData
-| LoadData
+| link:Structures-LoadData[LoadData]
 | -
 | Load data
 | M

@@ -195,37 +195,37 @@ The RobotTask functionblock automatically provides the extracted data in the Use
 | Parameter | Data Type | Default Value | Description | Required
 
 | RCManufacturer          
-| link:BasicPrinciples-BasicDataTypes[STRING](20)            
+| link:BasicPrinciples-BasicDataTypes[STRING(20)]            
 | -                
 | RC manufacturer name              
 | M
 
 | RCOrderID          
-| link:BasicPrinciples-BasicDataTypes[STRING](20)            
+| link:BasicPrinciples-BasicDataTypes[STRING(20)]            
 | -                
 | RC part number              
 | M
 
 | RCSerialNumber          
-| link:BasicPrinciples-BasicDataTypes[STRING](16)            
+| link:BasicPrinciples-BasicDataTypes[STRING(16)]            
 | -                
 | RC serial number             
 | M
 
 | RASerialNumber
-| link:BasicPrinciples-BasicDataTypes[STRING](16)
+| link:BasicPrinciples-BasicDataTypes[STRING(16)]
 | -
 | RA serial number
 | M
 
 | RCFirmwareVersion
-| link:BasicPrinciples-BasicDataTypes[STRING](12)
+| link:BasicPrinciples-BasicDataTypes[STRING(12)]
 | -
 | Robot firmware version in manufacturer-specific format
 | M
 
 | RCInterpreterVersion
-| link:BasicPrinciples-BasicDataTypes[STRING](3)
+| link:BasicPrinciples-BasicDataTypes[STRING(3)]
 | -
 | Interpreter version
 | M
@@ -261,7 +261,7 @@ The RobotTask functionblock automatically provides the extracted data in the Use
 | M
 
 | RobotID
-| link:BasicPrinciples-BasicDataTypes[STRING](16)
+| link:BasicPrinciples-BasicDataTypes[STRING(16)]
 | -
 | Unique and unmodifiable identification of the RA
 | M

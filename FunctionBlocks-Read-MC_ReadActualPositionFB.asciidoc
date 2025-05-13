@@ -198,7 +198,7 @@ Read the actual TCP and Joint position
 | Parameter | Data Type | Default Value | Description | Required
 
 | ToolNo
-| INT
+| link:./BasicPrinciples-BasicDataTypes[INT]
 | -
 | Index of tool of returned position +
 • -1: Currently used tool on RC +
@@ -207,7 +207,7 @@ Read the actual TCP and Joint position
 | M
 
 | FrameNo
-| INT
+| link:./BasicPrinciples-BasicDataTypes[INT]
 | -
 | Index of frame of returned position +
 • -1: Currently used frame on RC +
@@ -216,7 +216,7 @@ Read the actual TCP and Joint position
 | M
 
 | ListenerID
-| SINT
+| link:./BasicPrinciples-BasicDataTypes[SINT]
 | -
 | ID of associated trigger function +
 • 0: No Trigger (default) → No trigger-related behavior +
@@ -241,7 +241,7 @@ Number of successful trigger-based command invocations
 | M
 
 | OriginID
-| INT
+| link:./BasicPrinciples-BasicDataTypes[INT]
 | -
 | Unique system-generated ID of the "Action" when the function is triggered. +
 • >0: "Action" started by trigger function with identical FollowID +
@@ -249,7 +249,7 @@ Number of successful trigger-based command invocations
 | M
 
 | ToolNoReturn
-| INT
+| link:./BasicPrinciples-BasicDataTypes[INT]
 | -
 | Index of tool of returned position +
 • -1: Currently used tool on RC +
@@ -258,7 +258,7 @@ Number of successful trigger-based command invocations
 | M
 
 | FrameNoReturn
-| INT
+| link:./BasicPrinciples-BasicDataTypes[INT]
 | -
 | Index of frame of returned position +
 • -1: Currently used frame on RC +
