@@ -94,7 +94,11 @@ Read content of selected user frame number.
 |===
 | Parameter     | Data Type           | Default Value    | Description                                              | Required
 
-| AxesGroup     | AxesGroup           | -                | Robot group assigned to the function                     | M
+| AxesGroup
+| ink:Structures-AxesGroup[AxesGroup]
+| -
+| Robot group assigned to the function
+| M
 |===
 ====
 
@@ -202,7 +206,7 @@ Read content of selected user frame number.
 | Parameter | Data Type | Default Value | Description | Required
 
 | FrameNo
-| INT
+| link:BasicPrinciples-BasicDataTypes[INT]
 | 1
 | Frame index +
 • -1: Currently used frame on RC +
@@ -228,7 +232,7 @@ Read content of selected user frame number.
 | M
 
 | FrameData
-| FrameData
+| link:Structures-FrameData[FrameData]
 | -
 | Frame data
 | M

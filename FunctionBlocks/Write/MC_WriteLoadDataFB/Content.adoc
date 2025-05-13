@@ -218,7 +218,7 @@ Change configuration of selected payload number.
 | M
 
 | LoadData
-| LoadData
+| link:Structures-LoadData[LoadData]
 | -
 | Load data 
 | M
@@ -235,7 +235,7 @@ Change configuration of selected payload number.
 | Parameter | Data Type | Default Value | Description | Required
 
 | OriginID
-| INT
+| link:./BasicPrinciples-BasicDataTypes[INT]
 | -
 | Unique system-generated ID of the "Action" when the function is triggered +
 • >0: "Action" is started by trigger function with identical FollowID +

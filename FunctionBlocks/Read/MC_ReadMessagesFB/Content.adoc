@@ -258,7 +258,7 @@ The RobotTask functionblock automatically provides the extracted data in the Use
 | M
 
 | Severity
-| Severity
+| link:Enumerations-Severity[Severity]
 | -
 | Severity of returned message 
 | M
@@ -270,7 +270,7 @@ The RobotTask functionblock automatically provides the extracted data in the Use
 | M
 
 | Text
-| link:BasicPrinciples-BasicDataTypes[STRING](255)
+| link:BasicPrinciples-BasicDataTypes[STRING(255)]
 | -
 | Message text
 | M

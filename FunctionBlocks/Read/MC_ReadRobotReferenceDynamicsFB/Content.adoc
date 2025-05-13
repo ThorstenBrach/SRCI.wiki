@@ -189,7 +189,11 @@ Read reference values of robot dynamics for path movement.
 |===
 | Parameter     | Data Type           | Default Value    | Description                                              | Required
 
-| DynamicValues | ReferenceDynamics   | -                | Reference dynamics values according to Table 6-109.      | M
+| DynamicValues 
+| link:Structures-ReferenceDynamics[ReferenceDynamics]   
+| -                
+| Reference dynamics values according to Table 6-109.      
+| M
 |===
 ====
 

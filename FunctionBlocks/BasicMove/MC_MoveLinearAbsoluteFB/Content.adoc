@@ -75,7 +75,7 @@ interpolation).
 | M 
 
 | SequenceFlag
-| SequenceFlag
+| link:Enumerations-SequenceFlag[SequenceFlag]
 | SequenceFlag.PRIMARY_SEQUENCE
 |
 | M 
@@ -296,7 +296,7 @@ interpolation).
 | M
 
 | MoveTime
-| TIME
+| link:./BasicPrinciples-BasicDataTypes[TIME]
 | -
 | Used if >0 (default) +
 • Overrides velocity +
@@ -329,7 +329,7 @@ Error returned if duration cannot be held
 | M
 
 | EmitterID
-| ARRAY[0..3] OF SINT
+| ARRAY[0..3] OF link:./BasicPrinciples-BasicDataTypes[SINT]
 | -
 | ID of Action triggered during command execution +
 • >0: Start Action (ListenerID match) +
@@ -364,7 +364,7 @@ Error returned if duration cannot be held
 | M
 
 | FollowID
-| DINT
+| link:./BasicPrinciples-BasicDataTypes[DINT]
 | -
 | Unique system-generated ID of the trigger function when called by the user 
 | M

@@ -106,7 +106,7 @@ The function also handles message logging, provides user data storage, and suppo
 | M
 
 | ParCfg
-| RobotTaskParCfg
+| <<RobotTaskParCfg>>
 | -
 | Configuration parameter to configure the
 | M
@@ -120,13 +120,15 @@ The function also handles message logging, provides user data storage, and suppo
 |===
 | Parameter | Data Type | Default Value | Description | Required
 | RobotInData
-| ARRAY[0..RobotLibraryParameter.ROBOT_IN_DATA_MAX ] OF link:./BasicPrinciples-BasicDataTypes[BYTE]
+| ARRAY[0..link:Constants-Parameter[RobotLibraryParameter.ROBOT_IN_DATA_MAX]] + 
+OF link:./BasicPrinciples-BasicDataTypes[BYTE]
 | -
 | Inputs of PLC for communication from RC
 | M
 
 | RobotOutData
-| ARRAY[0..RobotLibraryParameter.ROBOT_OUT_DATA_MAX] OF link:./BasicPrinciples-BasicDataTypes[BYTE]
+| ARRAY[0..link:Constants-Parameter[RobotLibraryParameter.ROBOT_OUT_DATA_MAX]] + 
+OF link:./BasicPrinciples-BasicDataTypes[BYTE]
 | -
 | Outputs of PLC for communication to RC
 | M
@@ -138,25 +140,29 @@ The function also handles message logging, provides user data storage, and suppo
 | M
 
 | ToolData
-| ARRAY[0..RobotLibraryParameter.TOOL_MAX -1      ] OF link:Structures-Tool[Tool]
+| ARRAY[0..link:Constants-Parameter[RobotLibraryParameter.TOOL_MAX]-1] + 
+OF link:Structures-Tool[Tool]
 | -
 | ToolData stored on PLC
 | M
 
 | FrameData
-| ARRAY[0..RobotLibraryParameter.FRAME_MAX -1     ] OF link:Structures-Frame[Frame]
+| ARRAY[0..link:Constants-Parameter[RobotLibraryParameter.FRAME_MAX]-1] + 
+OF link:Structures-Frame[Frame]
 | -
 | FrameData stored on PLC
 | M
 
 | LoadData
-| ARRAY[0..RobotLibraryParameter.LOAD_MAX -1      ] OF link:Structures-Load[Load] 
+| ARRAY[0..link:Constants-Parameter[RobotLibraryParameter.LOAD_MAX]-1] + 
+OF link:Structures-Load[Load] 
 | - 
 | LoadData stored on PLC 
 | M
 
 | WorkAreas 
-| ARRAY[0..RobotLibraryParameter.WORK_AREAS_MAX -1] OF link:Structures-RobotWorkArea[RobotWorkArea] 
+| ARRAY[0..link:Constants-Parameter[RobotLibraryParameter.WORK_AREAS_MAX]-1] + 
+OF link:Structures-RobotWorkArea[RobotWorkArea] 
 | - 
 | Work areas stored on PLC 
 | M
@@ -180,13 +186,15 @@ The function also handles message logging, provides user data storage, and suppo
 | M
 
 | SystemLog
-| ARRAY[0..RobotLibraryParameter.SYSTEM_LOG_MAX ] OF STRING(RobotLibraryParameter.MESSAGE_TEXT_LEN) 
+| ARRAY[0..link:Constants-Parameter[RobotLibraryParameter.SYSTEM_LOG_MAX]] + 
+OF link:./BasicPrinciples-BasicDataTypes[STRING](link:Constants-Constants[RobotLibraryParameter.MESSAGE_TEXT_LEN]) 
 | -
 | System log on PLC
 | M
 
 | MessageLog
-| ARRAY[0..RobotLibraryParameter.MESSAGE_LOG_MAX] OF link:Structures-AlarmMessage[AlarmMessage]
+| ARRAY[0..link:Constants-Parameter[RobotLibraryParameter.MESSAGE_LOG_MAX]] + 
+OF link:Structures-AlarmMessage[AlarmMessage]
 | -
 | Message buffer on the PLC
 | M
@@ -274,7 +282,7 @@ The function also handles message logging, provides user data storage, and suppo
 | M
 
 | InvalidFrames
-| UDINT
+| link:./BasicPrinciples-BasicDataTypes[UDINT]
 | -
 | Amount of counted invalid frames
 | M 
@@ -284,32 +292,46 @@ The function also handles message logging, provides user data storage, and suppo
 == :gear: FB Structures: [[FB_Structures]]
 
 
-.RobotTaskParCfg
+.RobotTaskParCfg [[RobotTaskParCfg]]
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
 |===
-| Parameter | Data Type           | Default Value | Description              | Required
-| Com       | RobotTaskParCfgCom  | -             | Common parameter         | M
-| Plc       | RobotTaskParCfgPlc  | -             | PLC parameter            | M
-| Rob       | RobotTaskParCfgRob  | -             | Robot parameter          | M
+| Parameter | Data Type              | Default Value | Description              | Required
+| Com       | <<RobotTaskParCfgCom>> | -             | Common parameter         | M
+| Plc       | <<RobotTaskParCfgPlc>> | -             | PLC parameter            | M
+| Rob       | <<RobotTaskParCfgRob>> | -             | Robot parameter          | M
 |===
 ====
 
 
-.RobotTaskParCfgCom
+.RobotTaskParCfgCom [[RobotTaskParCfgCom]]
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
 |===
 | Parameter              | Data Type                                   | Default Value | Description  | Required
-| LifeSignTimeOut        | TIME                                        | T#50MS        | Maximum allowed time between LifeSign increments before communication error.  | M
-| TelegramLengthPlcToRob | link:./BasicPrinciples-BasicDataTypes[UINT] | 256           | Frame size (bytes) for telegram from client (PLC) to server (robot)           | M
-| TelegramLengthRobToPlc | link:./BasicPrinciples-BasicDataTypes[UINT] | 256           | Frame size (bytes) for telegram from server (robot) to client (PLC)           | M
+| LifeSignTimeOut
+| link:./BasicPrinciples-BasicDataTypes[TIME]
+| T#50MS
+| Maximum allowed time between LifeSign increments before communication error.
+| M
+
+| TelegramLengthPlcToRob
+| link:./BasicPrinciples-BasicDataTypes[UINT]
+| 256
+| Frame size (bytes) for telegram from client (PLC) to server (robot)
+| M
+
+| TelegramLengthRobToPlc
+| link:./BasicPrinciples-BasicDataTypes[UINT]
+| 256
+| Frame size (bytes) for telegram from server (robot) to client (PLC)
+| M
 |===
 ====
 
-.RobotTaskParCfgPlc
+.RobotTaskParCfgPlc [[RobotTaskParCfgPlc]]
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
@@ -317,13 +339,13 @@ The function also handles message logging, provides user data storage, and suppo
 | Parameter | Data Type | Default Value | Description | Required
 
 | CycleTime
-| TIME
+| link:./BasicPrinciples-BasicDataTypes[TIME]
 | T#10MS
 | PLC cycle time
 | M
 
 | Parameter
-| RobotTaskParCfgPlcParameter
+| <<RobotTaskParCfgPlcParameter>> 
 | -
 | Configuration of plc parameter
 | M
@@ -337,7 +359,58 @@ The function also handles message logging, provides user data storage, and suppo
 ====
 
 
-.RobotTaskParCfgRob
+.RobotTaskParCfgPlcParameter [[RobotTaskParCfgPlcParameter]]
+[%collapsible]
+====
+[cols="1,1,1,2,1", options="header"]
+|===
+| Parameter | Data Type | Default Value | Description | Required
+
+| ManufacturedID
+| link:./BasicPrinciples-BasicDataTypes[UINT]
+| -
+| Manufactured ID
+| M
+
+| OrderID
+| link:./BasicPrinciples-BasicDataTypes[STRING(20)]
+| -
+| Order ID
+| M
+
+| SerialNumber
+| link:./BasicPrinciples-BasicDataTypes[STRING(16)]
+| -
+| Serial Number
+| M
+
+| FirmwareVersion
+| link:./BasicPrinciples-BasicDataTypes[STRING(8)]
+| -
+| Firmware Version
+| M
+
+| InterfaceVersion
+| link:./BasicPrinciples-BasicDataTypes[STRING(8)]
+| -
+| Client Interface Version
+| M
+
+| SynchronizationModes
+| link:Structures-SynchronizationModes[SynchronizationModes]
+| -
+| Synchronization Modes
+| M
+
+| SyncUserInteraction
+| link:Structures-SyncUserInteraction[SyncUserInteraction]
+| -
+| Synchronization needs user interaction
+| M
+|===
+====
+
+.RobotTaskParCfgRob [[RobotTaskParCfgRob]]
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
@@ -345,7 +418,7 @@ The function also handles message logging, provides user data storage, and suppo
 | Parameter | Data Type | Default Value | Description | Required
 
 | Parameter
-| RobotTaskParCfgRobParameter
+| <<RobotTaskParCfgRobParameter>>  
 | -
 | Configuration of robot parameter
 | M
@@ -358,7 +431,7 @@ The function also handles message logging, provides user data storage, and suppo
 |===
 ====
 
-.RobotTaskParCfgRobParameter
+.RobotTaskParCfgRobParameter [[RobotTaskParCfgRobParameter]]
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
@@ -404,7 +477,7 @@ The function also handles message logging, provides user data storage, and suppo
 | M
 
 | SyncReaction 
-| SyncReaction 
+| link:Enumerations-SyncReaction[SyncReaction] 
 | -
 | Specifies system reaction in case inconsistency of synchronization data is detected according to Table 6-81.
 | M

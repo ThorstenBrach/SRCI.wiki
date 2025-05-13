@@ -216,7 +216,7 @@ Change configuration of selected user frame number.
 | M
 
 | FrameData
-| FrameData
+| link:Structures-FrameData[FrameData]
 | -
 | Frame data 
 | M
@@ -233,7 +233,7 @@ Change configuration of selected user frame number.
 | Parameter | Data Type | Default Value | Description | Required
 
 | OriginID
-| INT
+| link:./BasicPrinciples-BasicDataTypes[INT]
 | -
 | Unique system-generated ID of the "Action" when the function is triggered +
 • >0: "Action" is started by trigger function with identical FollowID +

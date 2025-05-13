@@ -209,7 +209,7 @@ Write reference values of robot dynamics for path movement.
 | Parameter | Data Type | Default Value | Description | Required
 
 | DynamicValues
-| ReferenceDynamics
+| link:Structures-ReferenceDynamics[ReferenceDynamics]
 | -
 | Reference dynamics values according to Table 6-134
 | M
@@ -226,7 +226,7 @@ Write reference values of robot dynamics for path movement.
 | Parameter | Data Type | Default Value | Description | Required
 
 | ReferenceDynamicValues
-| ReferenceDynamics
+| link:Structures-ReferenceDynamics[ReferenceDynamics]
 | -
 | Commanded reference dynamics values according to Table 6-134
 | M

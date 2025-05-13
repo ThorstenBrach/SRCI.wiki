@@ -193,7 +193,7 @@ Read reference values of robot dynamics for path movement.
 | Parameter | Data Type | Default Value | Description | Required
 
 | LimitValues
-| SWLimits
+| link:Structures-SWLimits[SWLimits]
 | -
 | Limits for joints and external axes +
 According to Table 6-173

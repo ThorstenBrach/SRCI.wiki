@@ -273,7 +273,7 @@ One of the optional modes must be supported
 | M
 
 | MoveTime
-| TIME
+| link:./BasicPrinciples-BasicDataTypes[TIME]
 | -
 | Used if >0 (default) +
 • Velocity input ignored +

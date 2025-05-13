@@ -75,7 +75,7 @@ PTP) (Joint interpolated movement).
 | M 
 
 | SequenceFlag
-| SequenceFlag
+| link:Enumerations-SequenceFlag[SequenceFlag]
 | SequenceFlag.PRIMARY_SEQUENCE
 |
 | M 
@@ -299,7 +299,7 @@ PTP) (Joint interpolated movement).
 | M
 
 | MoveTime
-| TIME
+| link:./BasicPrinciples-BasicDataTypes[TIME]
 | -
 | Used if >0 (default) +
 • Velocity input is ignored +
@@ -326,7 +326,7 @@ Error returned if time cannot be kept
 | M
 
 | EmitterID
-| ARRAY[0..3] OF SINT
+| ARRAY[0..3] OF link:./BasicPrinciples-BasicDataTypes[-sint]
 | -
 | ID of Action triggered during command execution +
 • >0: Start Action (ListenerID match) +
@@ -362,7 +362,7 @@ Error returned if time cannot be kept
 | M
 
 | FollowID
-| DINT
+| link:./BasicPrinciples-BasicDataTypes[DINT]
 | -
 | Unique system-generated ID of the trigger function when called by the user
 | M

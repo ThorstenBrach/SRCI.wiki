@@ -197,7 +197,7 @@ Read content of selected tool number.
 | Parameter | Data Type | Default Value | Description | Required
 
 | ToolNo
-| INT
+| link:./BasicPrinciples-BasicDataTypes[INT]
 | -
 | Tool index +
 • -1: Currently used tool on RC +
@@ -223,7 +223,7 @@ Read content of selected tool number.
 | M
 
 | ToolData
-| ToolData
+| link:Structures-ToolData[ToolData]
 | -
 | Tool data
 | M
