@@ -5,7 +5,7 @@
 | Parameter | Data Type | Default Value | Description
 
 | RobotName
-| STRING(20) 
+| link:BasicPrinciples-BasicDataTypes[STRING(20)]
 | -
 | User defined robot name
 

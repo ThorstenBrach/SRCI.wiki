@@ -32,13 +32,13 @@ Push robot: Robot calculates opposite vector and moves slowly in that direction.
 | Parameter | Data Type | Default Value | Description | Required
 
 | InternalLogger
-| IMessageLogger
+| link:Interfaces-IMessageLogger[IMessageLogger]
 | -
 | For internal usage only
 | -
 
 | ExternalLogger
-| IMessageLogger
+| link:Interfaces-IMessageLogger[IMessageLogger]
 | -
 | For internal usage only
 | -
@@ -50,7 +50,7 @@ Push robot: Robot calculates opposite vector and moves slowly in that direction.
 | -
 
 | Name
-| link:BasicPrinciples-BasicDataTypes[STRING](20)
+| link:BasicPrinciples-BasicDataTypes[STRING(20)]
 | '<cmd_name>'
 | User defined command name
 | O
@@ -141,7 +141,7 @@ Push robot: Robot calculates opposite vector and moves slowly in that direction.
 | M
 
 | ErrorAddTxt
-| link:BasicPrinciples-BasicDataTypes[STRING](MAX_ADD_TEXT_LENGTH)
+| link:BasicPrinciples-BasicDataTypes[STRING](link:Constants-Constants[MAX_ADD_TEXT_LENGTH])
 | -
 | Additional error text information
 | M

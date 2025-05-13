@@ -37,13 +37,13 @@ The RobotTask functionblock automatically provides the extracted data in the Use
 | Parameter | Data Type | Default Value | Description | Required
 
 | InternalLogger
-| IMessageLogger
+| link:Interfaces-IMessageLogger[IMessageLogger]
 | -
 | For internal usage only
 | -
 
 | ExternalLogger
-| IMessageLogger
+| link:Interfaces-IMessageLogger[IMessageLogger]
 | -
 | For internal usage only
 | -
@@ -55,7 +55,7 @@ The RobotTask functionblock automatically provides the extracted data in the Use
 | -
 
 | Name
-| link:BasicPrinciples-BasicDataTypes[STRING](20)
+| link:BasicPrinciples-BasicDataTypes[STRING(20)]
 | -
 | User defined command name
 | O
@@ -135,7 +135,7 @@ The RobotTask functionblock automatically provides the extracted data in the Use
 | M
 
 | ErrorAddTxt
-| link:BasicPrinciples-BasicDataTypes[STRING](MAX_ADD_TEXT_LENGTH)
+| link:BasicPrinciples-BasicDataTypes[STRING](link:Constants-Constants[MAX_ADD_TEXT_LENGTH])
 | -
 | Additional error text information
 | M

@@ -36,13 +36,13 @@ If an error occurs during execution or if the RC is unable to process the comman
 | Parameter | Data Type | Default Value | Description | Required
 
 | InternalLogger
-| IMessageLogger
+| link:Interfaces-IMessageLogger[IMessageLogger]
 | -
 | For internal usage only
 | -
 
 | ExternalLogger
-| IMessageLogger
+| link:Interfaces-IMessageLogger[IMessageLogger]
 | -
 | For internal usage only
 | -
@@ -54,7 +54,7 @@ If an error occurs during execution or if the RC is unable to process the comman
 | -
 
 | Name
-| link:BasicPrinciples-BasicDataTypes[STRING](20)
+| link:BasicPrinciples-BasicDataTypes[STRING(20)]
 | -
 | User defined command name
 | O
@@ -150,7 +150,7 @@ If an error occurs during execution or if the RC is unable to process the comman
 | M
 
 | ErrorAddTxt
-| link:BasicPrinciples-BasicDataTypes[STRING](MAX_ADD_TEXT_LENGTH)
+| link:BasicPrinciples-BasicDataTypes[STRING](link:Constants-Constants[MAX_ADD_TEXT_LENGTH])
 | -
 | Additional error text information
 | M

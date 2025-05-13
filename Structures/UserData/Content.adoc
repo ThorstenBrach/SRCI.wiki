@@ -81,27 +81,28 @@
 | Version of client implementation in format (X.X.X)
 
 | RCManufacturer
-| STRING(20)
+| link:BasicPrinciples-BasicDataTypes[STRING(20)]
+
 | -
 | RC manufacturer name
 
 | RCOrderID
-| STRING(20)
+| link:BasicPrinciples-BasicDataTypes[STRING(20)]
 | -
 | RC part number
 
 | RCSerialNumber
-| STRING(16)
+| link:BasicPrinciples-BasicDataTypes[STRING(16)]
 | -
 | RC serial number
 
 | RASerialNumber
-| STRING(16)
+| link:BasicPrinciples-BasicDataTypes[STRING(16)]
 | -
 | RA serial number
 
 | RCFirmwareVersion
-| STRING(12)
+| link:BasicPrinciples-BasicDataTypes[STRING(12)]
 | -
 | Robot firmware version in manufacturer-specific format
 

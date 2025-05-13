@@ -32,13 +32,13 @@ Change configuration of selected tool number.
 | Parameter | Data Type | Default Value | Description | Required
 
 | InternalLogger
-| IMessageLogger
+| link:Interfaces-IMessageLogger[IMessageLogger]
 | -
 | For internal usage only
 | -
 
 | ExternalLogger
-| IMessageLogger
+| link:Interfaces-IMessageLogger[IMessageLogger]
 | -
 | For internal usage only
 | -
@@ -50,7 +50,7 @@ Change configuration of selected tool number.
 | -
 
 | Name
-| link:BasicPrinciples-BasicDataTypes[STRING](20)
+| link:BasicPrinciples-BasicDataTypes[STRING(20)]
 | -
 | User defined command name
 | O
@@ -65,12 +65,6 @@ Change configuration of selected tool number.
 | link:Enumerations-PriorityLevel[PriorityLevel]
 | PriorityMode.NORMAL
 | Priority of the command
-| M
-
-| AxesGroup
-| link:Structures-AxesGroup[AxesGroup]
-| -
-| Robot group assigned to the function
 | M
 
 | Execute
@@ -95,7 +89,7 @@ Change configuration of selected tool number.
 |===
 | Parameter     | Data Type                           | Default Value    | Description                                              | Required
 
-| AxesGroup     | ink:Structures-AxesGroup[AxesGroup] | -                | Robot group assigned to the function                     | M
+| AxesGroup     | link:Structures-AxesGroup[AxesGroup] | -                | Robot group assigned to the function                     | M
 |===
 ====
 
@@ -139,7 +133,7 @@ Change configuration of selected tool number.
 | M
 
 | ErrorAddTxt
-| link:BasicPrinciples-BasicDataTypes[STRING](MAX_ADD_TEXT_LENGTH)
+| link:BasicPrinciples-BasicDataTypes[STRING](link:Constants-Constants[MAX_ADD_TEXT_LENGTH])
 | -
 | Additional error text information
 | M
