@@ -155,6 +155,8 @@
 - link:FunctionBlocks-General-MC_SetSequenceFB[MC_SetSequenceFB]
 - link:FunctionBlocks-General-MC_SwitchLanguageFB[MC_SwitchLanguageFB]
 - link:FunctionBlocks-General-MC_UserLoginFB[MC_UserLoginFB]
+- link:FunctionBlocks-Internal-RobotLibraryCommandDataFB[RobotLibraryCommandDataFB]
+- link:FunctionBlocks-Internal-RobotLibraryResponseDataFB[RobotLibraryResponseDataFB]
 - link:FunctionBlocks-Read-MC_ReadActualPositionCyclicFB[MC_ReadActualPositionCyclicFB]
 - link:FunctionBlocks-Read-MC_ReadActualPositionFB[MC_ReadActualPositionFB]
 - link:FunctionBlocks-Read-MC_ReadActualTCPVelocityFB[MC_ReadActualTCPVelocityFB]

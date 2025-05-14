@@ -9,8 +9,8 @@ Classification: link:./Introduction-ProfileExtended[Extended functions]
 Quick Links :
 
 -  <<Description>> 
--  <<Inputs>> 
--  <<Outputs>> 
+-  <<FB_Variables>> 
+-  <<FB_Structures>> 
 -  <<TimingDiagram>> 
 -  <<Examples>> 
 -  <<AdditionalInformation>> 
@@ -23,9 +23,9 @@ Move the TCP relative to the actual cartesian position (circular
 interpolation).
 
 
-== :gear: Inputs: [[Inputs]]
+== :gear: FB Variables: [[FB_Variables]]
 
-.Common 
+.VAR_INPUT 
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
@@ -52,59 +52,66 @@ interpolation).
 
 | Name
 | link:BasicPrinciples-BasicDataTypes[STRING(20)]
-| '<cmd_name>'
+| -
 | User defined command name
 | O
 
 | ExecMode
 | link:Enumerations-ExecutionMode[ExecutionMode]
-| SEQUENCE_PRIMARY
+| ExecutionMode.SEQUENCE_PRIMARY
 | Execution mode of the command
 | M
 
 | Priority
 | link:Enumerations-PriorityLevel[PriorityLevel]
-| NORMAL
+| PriorityLevel.NORMAL
 | Priority of the command
 | M
 
-| AxesGroup
-| link:Structures-AxesGroup[AxesGroup]
-| -
-| Robot group assigned to the function
+| AbortingMode
+| link:Enumerations-AbortingMode[AbortingMode]
+| AbortingMode.BUFFER
+| Parameter which determines the behavior towards the previously sent and still active or buffered commands
+| M 
+
+| SequenceFlag
+| link:Enumerations-SequenceFlag[SequenceFlag]
+| SequenceFlag.PRIMARY_SEQUENCE
+| Defines the target sequence in which the command will be executed
 | M
 
 | Execute
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Start of the command at the rising edge
 | M
 
 | ParCmd
-| ParCmd
-| FALSE
+| <<MoveCircularRelativeParCmd>>
+| -
 | Command specific parameter
 | M
 |===
 ====
 
 
-.Command Parameter (ParCmd)
+.VAR_IN_OUT 
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
 |===
-| Parameter     | Data Type           | Default Value    | Description                                              | Required
+| Parameter | Data Type | Default Value | Description | Required
 
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
+| AxesGroup
+| link:Structures-AxesGroup[AxesGroup]
+| -
+| Robot group assigned to the function
+| M
 |===
 ====
 
 
-== :gear: Outputs: [[Outputs]]
-
-.Common
+.VAR_OUTPUT
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
@@ -125,19 +132,19 @@ interpolation).
 
 | Error
 | link:./BasicPrinciples-BasicDataTypes[BOOL] 
-| FALSE
+| -
 | Error occurred during execution. See ErrorID for details
 | M
 
 | ErrorID
 | link:./BasicPrinciples-BasicDataTypes[WORD] 
-| 0
+| -
 | Error ID as raw value for error diagnosis
 | M
 
 | ErrorIDEnum
 | link:Enumerations-RobotLibraryErrorIdEnum[RobotLibraryErrorIdEnum]
-| NONE
+| -
 | Error ID as enumeration for error diagnosis
 | M
 
@@ -149,64 +156,244 @@ interpolation).
 
 | WarningID
 | link:./BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Warning ID as raw value for identifying warnings
 | M
 
 | WarningIDEnum
 | link:Enumerations-RobotLibraryWarningIdEnum[RobotLibraryWarningIdEnum]
-| 0
+| -
 | Warning ID as enumeration for identifying warning
 | M
 
 | InfoID
 | link:./BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Info ID for as raw value for identifying additional information
 | M
 
 | InfoIDEnum
 | link:Enumerations-RobotLibraryInfoIdEnum[RobotLibraryInfoIdEnum]
-| 0
+| -
 | Info ID for as enumeration for identifying additional information 
 | M
 
 | Done
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Command executed successfully
 | M
 
 | Busy
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Function block is being processed
 | M
 
 | CommmandBuffered
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Command was transferred to the robot-controller and confirmed
 | M
 
 | OutCmd
-| OutCmd
+| <<MoveCircularRelativeOutCmd>>
 | -
 | Command specific outputs
 | M
 |===
 ====
 
-.Command Outputs (OutCmd)
+
+== :gear: FB Structures: [[FB_Structures]]
+
+.MoveCircularRelativeParCmd [[MoveCircularRelativeParCmd]]
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
 |===
-| Parameter     | Data Type           | Default Value    | Description                                              | Required
+| Parameter | Data Type | Default Value | Description | Required
 
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
+| CircMode
+| link:Enumerations-CircMode[CircMode]
+| -
+| Specifies the meaning of the input parameter `AuxPoint`
+| M
+
+| AuxPoint
+| link:Structures-RobotCartesianPosition[RobotCartesianPosition]
+| -
+| Auxiliary position used for circular path calculation
+| M
+
+| CircPlane
+| link:Enumerations-CircPlane[CircPlane]
+| -
+| Specifies the circle’s plane (only relevant if `CircMode = 2`)
+| M
+
+| Tolerance
+| link:./BasicPrinciples-BasicDataTypes[REAL]
+| -
+| Deviation tolerance for center distances (used with `CircMode = 1`) +
+If exceeded, command returns an error
+| M
+
+| EndPoint
+| link:Structures-RobotCartesianPosition[RobotCartesianPosition]
+| -
+| Absolute end position (ignored if `CircMode = 2`)
+| M
+
+| Angle
+| link:./BasicPrinciples-BasicDataTypes[REAL]
+| -
+| Circular angle (used only if `CircMode = 2`) +
+Always positive
+| M
+
+| PathChoice
+| link:Enumerations-PathChoice[PathChoice]
+| -
+| Choice of the path (e.g., short/long arc)
+| M
+
+| ReferenceType
+| link:Enumerations-ReferenceType[ReferenceType]
+| -
+| Defines the coordinate system reference for relative calculation
+| M
+
+| VelocityRate
+| link:./BasicPrinciples-BasicDataTypes[REAL]
+| -
+| TCP velocity in % of nominal velocity +
+• <0% (default): Use default velocity +
+• 0%: Use internal minimal velocity +
+• 100%: Use maximal reference velocity
+| M
+
+| AccelerationRate
+| link:./BasicPrinciples-BasicDataTypes[REAL]
+| -
+| Acceleration in % of nominal acceleration
+| M
+
+| DecelerationRate
+| link:./BasicPrinciples-BasicDataTypes[REAL]
+| -
+| Deceleration in % of nominal deceleration
+| M
+
+| JerkRate
+| link:./BasicPrinciples-BasicDataTypes[REAL]
+| -
+| Jerk in % of nominal jerk
+| M
+
+| ToolNo
+| link:./BasicPrinciples-BasicDataTypes[USINT]
+| -
+| Index of tool +
+• 0: Flange (default) +
+• 1..254: Tool frames
+| M
+
+| FrameNo
+| link:./BasicPrinciples-BasicDataTypes[USINT]
+| -
+| Index of frame +
+• 0: WCS (default) +
+• 1..254: User frames
+| M
+
+| BlendingMode
+| link:Enumerations-BlendingMode[BlendingMode]
+| -
+| Defines the transition behavior to the next command
+| M
+
+| BlendingParameter
+| ARRAY [0..1] OF link:./BasicPrinciples-BasicDataTypes[REAL]
+| [10, 0]
+| Defines blending radius or velocity limit
+| M
+
+| MoveTime
+| link:./BasicPrinciples-BasicDataTypes[TIME]
+| -
+| Overrides velocity if > 0 +
+Defines total duration of the move +
+RC sends error if time cannot be kept
+| M
+
+| OriMode
+| link:Enumerations-OriMode[OriMode]
+| -
+| Defines interpolation of orientation axes (RX, RY, RZ)
+| M
+
+| ConfigMode
+| link:Structures-ArmConfigParameter[ArmConfigParameter]
+| -
+| Defines usage of the config byte inside the position 
+| M
+
+| TurnMode
+| link:Enumerations-TurnMode[TurnMode]
+| -
+| Defines usage of TurnNumber byte inside the position
+| M
+
+| Manipulation
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| TRUE = allows manipulation via superimposing
+| M
+
+| EmitterID
+| ARRAY [0..3] OF link:./BasicPrinciples-BasicDataTypes[SINT]
+| -
+| ID of Action triggered during this command +
+• >0: Start Action +
+• <0: Stop Action +
+• 0: No trigger (default) 
+| M
 |===
+
+====
+
+
+.MoveCircularRelativeOutCmd [[MoveCircularRelativeOutCmd]]
+[%collapsible]
+====
+[cols="1,1,1,3,1", options="header"]
+|===
+| Parameter | Data Type | Default Value | Description | Required
+
+| Progress
+| link:./BasicPrinciples-BasicDataTypes[REAL]
+| -
+| Percentage of already traversed distance of current job. +
+If not supported: • -1
+| M
+
+| RemainingDistance
+| link:./BasicPrinciples-BasicDataTypes[REAL]
+| -
+| Distance-to-go of the current job. +
+• -1: No valid value (not yet active or unsupported) +
+• >0: Distance between current and target +
+•  0: Target position reached
+| M
+
+| FollowID
+| link:./BasicPrinciples-BasicDataTypes[DINT]
+| -
+| Unique system-generated ID of the trigger function when the function is called by the user. 
+| M
+|===
+
 ====
 
 

@@ -9,8 +9,8 @@ Classification: link:./Introduction-ProfileExtended[Extended functions]
 Quick Links :
 
 -  <<Description>> 
--  <<Inputs>> 
--  <<Outputs>> 
+-  <<FB_Variables>> 
+-  <<FB_Structures>> 
 -  <<TimingDiagram>> 
 -  <<Examples>> 
 -  <<AdditionalInformation>> 
@@ -23,9 +23,9 @@ Move Joints relative to relative cartesian position (Relative
 cartesian PTP) (Joint interpolated movement).
 
 
-== :gear: Inputs: [[Inputs]]
+== :gear: FB Variables: [[FB_Variables]]
 
-.Common 
+.VAR_INPUT 
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
@@ -52,7 +52,7 @@ cartesian PTP) (Joint interpolated movement).
 
 | Name
 | link:BasicPrinciples-BasicDataTypes[STRING(20)]
-| '<cmd_name>'
+| -
 | User defined command name
 | O
 
@@ -64,9 +64,42 @@ cartesian PTP) (Joint interpolated movement).
 
 | Priority
 | link:Enumerations-PriorityLevel[PriorityLevel]
-| NORMAL
+| PriorityLevel.NORMAL
 | Priority of the command
 | M
+
+| AbortingMode
+| link:Enumerations-AbortingMode[AbortingMode]
+| AbortingMode.BUFFER
+| Parameter which determines the behavior towards the previously sent and still active or buffered commands
+| M 
+
+| SequenceFlag
+| link:Enumerations-SequenceFlag[SequenceFlag]
+| SequenceFlag.PRIMARY_SEQUENCE
+| Defines the target sequence in which the command will be executed
+| M
+
+| Execute
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| Start of the command at the rising edge
+| M
+
+| ParCmd
+| <<MoveDirectRelativeParCmd>>
+| -
+| Command specific parameter
+| M
+|===
+====
+
+.VAR_IN_OUT
+[%collapsible]
+====
+[cols="1,1,1,3,1", options="header"]
+|===
+| Parameter | Data Type | Default Value | Description | Required
 
 | AxesGroup
 | link:Structures-AxesGroup[AxesGroup]
@@ -74,37 +107,11 @@ cartesian PTP) (Joint interpolated movement).
 | Robot group assigned to the function
 | M
 
-| Execute
-| link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
-| Start of the command at the rising edge
-| M
-
-| ParCmd
-| ParCmd
-| FALSE
-| Command specific parameter
-| M
 |===
 ====
 
 
-.Command Parameter (ParCmd)
-[%collapsible]
-====
-[cols="1,1,1,3,1", options="header"]
-|===
-| Parameter     | Data Type           | Default Value    | Description                                              | Required
-
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-|===
-====
-
-
-== :gear: Outputs: [[Outputs]]
-
-.Common
+.VAR_OUTPUT
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
@@ -125,19 +132,19 @@ cartesian PTP) (Joint interpolated movement).
 
 | Error
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Error occurred during execution. See ErrorID for details
 | M
 
 | ErrorID
 | link:./BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Error ID as raw value for error diagnosis
 | M
 
 | ErrorIDEnum
 | link:Enumerations-RobotLibraryErrorIdEnum[RobotLibraryErrorIdEnum]
-| NONE
+| -
 | Error ID as enumeration for error diagnosis
 | M
 
@@ -149,64 +156,210 @@ cartesian PTP) (Joint interpolated movement).
 
 | WarningID
 | link:./BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Warning ID as raw value for identifying warnings
 | M
 
 | WarningIDEnum
 | link:Enumerations-RobotLibraryWarningIdEnum[RobotLibraryWarningIdEnum]
-| 0
+| -
 | Warning ID as enumeration for identifying warning
 | M
 
 | InfoID
 | link:./BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Info ID for as raw value for identifying additional information
 | M
 
 | InfoIDEnum
 | link:Enumerations-RobotLibraryInfoIdEnum[RobotLibraryInfoIdEnum]
-| 0
+| -
 | Info ID for as enumeration for identifying additional information
 | M
 
 | Done
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Command executed successfully
 | M
 
 | Busy
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Function block is being processed
 | M
 
 | CommmandBuffered
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Command was transferred to the robot-controller and confirmed
 | M
 
 | OutCmd
-| OutCmd
+| <<MoveDirectRelativeOutCmd>>
 | -
 | Command specific outputs
 | M
 |===
 ====
 
-.Command Outputs (OutCmd)
+== :gear: FB Structures: [[FB_Structures]]
+
+
+.MoveDirectRelativeParCmd [[MoveDirectRelativeParCmd]]
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
 |===
-| Parameter     | Data Type           | Default Value    | Description                                              | Required
+| Parameter | Data Type | Default Value | Description | Required
 
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
+| Distance
+| link:Structures-RobotCartesianPosition[RobotCartesianPosition]
+| -
+| Relative distance and rotation from the current or last target position to the end point.
+| M
+
+| ReferenceType
+| link:Enumerations-ReferenceType[ReferenceType]
+| -
+| Defines type of reference coordinate system of the offset position.
+| M
+
+| VelocityRate
+| link:./BasicPrinciples-BasicDataTypes[REAL]
+| -
+| TCP velocity in % of nominal velocity +
+• <0% (default): Use default velocity +
+• 0%: Use internal minimal velocity +
+• 100%: Use maximal reference velocity 
+| M
+
+| AccelerationRate
+| link:./BasicPrinciples-BasicDataTypes[REAL]
+| -
+| Acceleration for movement in % of nominal acceleration +
+• <0% (default): Use default acceleration +
+• 0%: Use internal minimal acceleration +
+• 100%: Use maximal reference acceleration 
+| M
+
+| DecelerationRate
+| link:./BasicPrinciples-BasicDataTypes[REAL]
+| -
+| Deceleration for movement in % of nominal deceleration +
+• <0% (default): Use default deceleration +
+• 0%: Use internal minimal deceleration +
+• 100%: Use maximal reference deceleration 
+| M
+
+| JerkRate
+| link:./BasicPrinciples-BasicDataTypes[REAL]
+| -
+| Jerk of the movement in % of nominal jerk +
+• <0% (default): Use default jerk +
+• 0%: Use internal minimal jerk +
+• 100%: Use maximal reference jerk 
+| M
+
+| ToolNo
+| link:./BasicPrinciples-BasicDataTypes[USINT]
+| -
+| Index of tool +
+• 0: Flange (default) +
+• 1..254: Tool frames
+| M
+
+| FrameNo
+| link:./BasicPrinciples-BasicDataTypes[USINT]
+| -
+| Index of frame +
+• 0: WCS (default) +
+• 1..254: User frames
+| M
+
+| BlendingMode
+| link:Enumerations-BlendingMode[BlendingMode]
+| -
+| Determines transition behavior to the next command +
+Options include exact stop or blend types
+| M
+
+| BlendingParameter
+| ARRAY [0..1] OF link:./BasicPrinciples-BasicDataTypes[REAL]
+
+| [10, 0]
+| Additional parameter for blending mode (e.g., velocity limit % or blending radius)
+| M
+
+| MoveTime
+| link:./BasicPrinciples-BasicDataTypes[TIME]
+| -
+| Overrides velocity if > 0 and defines movement duration +
+RC may send error if timing cannot be met
+| M
+
+| ConfigMode
+| link:Structures-ArmConfigParameter[ArmConfigParameter]
+| -
+| Usage of config byte inside position
+| M
+
+| TurnMode
+| link:Enumerations-TurnMode[TurnMode]
+| -
+| Usage of TurnNumber byte inside the position
+| M
+
+| Manipulation
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| TRUE = allows manipulation via superimposing functions
+| M
+
+| EmitterID
+| ARRAY [0..3] OF link:./BasicPrinciples-BasicDataTypes[SINT]
+| -
+| ID of Action to trigger during this command +
+• >0: Start Action +
+• <0: Stop Action +
+• 0: No trigger (default) 
+| M
 |===
+
+====
+
+
+.MoveDirectRelativeOutCmd [[MoveDirectRelativeOutCmd]]
+[%collapsible]
+====
+[cols="1,1,1,3,1", options="header"]
+|===
+| Parameter | Data Type | Default Value | Description | Required
+
+| Progress
+| link:./BasicPrinciples-BasicDataTypes[REAL]
+| -
+| Percentage of already traversed distance of current job. +
+If not supported: • -1
+| M
+
+| RemainingDistance
+| link:./BasicPrinciples-BasicDataTypes[REAL]
+| -
+| Distance-to-go of the current job. +
+• -1: Not active or unsupported +
+• >0: Distance between current and target +
+•  0: Target position reached
+| M
+
+| FollowID
+| link:./BasicPrinciples-BasicDataTypes[DINT]
+| -
+| Unique system-generated ID of the trigger function when called by the user. 
+| M
+|===
+
 ====
 
 

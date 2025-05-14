@@ -71,14 +71,14 @@ interpolation).
 | AbortingMode
 | link:Enumerations-AbortingMode[AbortingMode]
 | AbortingMode.BUFFER
-|
+| Parameter which determines the behavior towards the previously sent and still active or buffered commands
 | M 
 
 | SequenceFlag
 | link:Enumerations-SequenceFlag[SequenceFlag]
 | SequenceFlag.PRIMARY_SEQUENCE
-|
-| M 
+| Defines the target sequence in which the command will be executed
+| M
 
 | Execute
 | link:./BasicPrinciples-BasicDataTypes[BOOL]

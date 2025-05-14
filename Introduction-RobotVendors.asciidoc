@@ -1,33 +1,33 @@
 # Robot Vendors
 
-.SRCI Implementation state of the robot vendors
+.SRCI Implementation state
 [cols="3,2,3", options="header"]
 |===
-|Vendor                  | Release State   | Expected Release
-|ABB                     | in Progress     | ?
-|COMAU                   | Broad Release   | Done
-|DOBOT                   | -               | -
-|DOOSAN                  | -               | -
-|DUCO                    | In Progress     | ?
-|EPSON                   | In Progress     | Limited Release until end of 2025 
-|ESTUN Robotics          | -               | -
-|FANUC                   | In Progress     | Limited Release until end of 2025 
-|FAIRINO                 | Limited Release | Broad Release until end of 2025
-|HUAYAN Robotics (Han's) | In Progress     | ?
-|iNextBot                | In Progress     | ?
-|INOVANCE                | -               | - 
-|IntervalZero            | -               | - 
-|JAKA                    | Limited Release | Broad Release until end of 2025
-|Kawasaki Robotics       | Limited Release | Broad Release until end of 2025
-|KUKA                    | In Progress     | Broad Release until end of 2025
-|Mitsubishi Electric     | In Progress     | ?
-|Nachi                   | -               | -
-|SEW EURODRIVE           | -               | -
-|Stäubli                 | Broad Release   | Done
-|TM Robot                | In Progress     | Broad Release until end of 2025
-|Universal Robots        | Broad Release   | Done
-|Yamaha                  | -               | -
-|Yaskawa                 | Broad Release   | Done
+|Vendor                  | Release State       | Expected Release
+|ABB                     | in Progress         | ?
+|COMAU                   | **Broad Release**   | Done
+|DOBOT                   | -                   | -
+|DOOSAN                  | -                   | -
+|DUCO                    | In Progress         | ?
+|EPSON                   | In Progress         | Limited Release until end of 2025 
+|ESTUN Robotics          | -                   | -
+|FANUC                   | In Progress         | Limited Release until end of 2025 
+|FAIRINO                 | **Limited Release** | Broad Release until end of 2025
+|HUAYAN Robotics (Han's) | In Progress         | ?
+|iNextBot                | In Progress         | ?
+|INOVANCE                | -                   | - 
+|IntervalZero            | -                   | - 
+|JAKA                    | **Limited Release** | Broad Release until end of 2025
+|Kawasaki Robotics       | **Limited Release** | Broad Release until end of 2025
+|KUKA                    | **Limited Release** | Broad Release until end of 2025
+|Mitsubishi Electric     | In Progress         | ?
+|Nachi                   | -                   | -
+|SEW EURODRIVE           | -                   | -
+|Stäubli                 | **Broad Release**   | Done
+|TM Robot                | In Progress         | Broad Release until end of 2025
+|Universal Robots        | **Broad Release**   | Done
+|Yamaha                  | -                   | -
+|Yaskawa                 | **Broad Release**   | Done
 |===
 
 image::Introduction/RobotVendors/Images/Note.png[width=80]

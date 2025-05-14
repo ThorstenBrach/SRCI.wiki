@@ -9,8 +9,8 @@ Classification: link:./Introduction-ProfileOptional[Optional functions]
 Quick Links :
 
 -  <<Description>> 
--  <<Inputs>> 
--  <<Outputs>> 
+-  <<FB_Variables>> 
+-  <<FB_Structures>> 
 -  <<TimingDiagram>> 
 -  <<Examples>> 
 -  <<AdditionalInformation>> 
@@ -23,9 +23,9 @@ Command several interpolated movement of robot arm on linear
 paths from actual position.
 
 
-== :gear: Inputs: [[Inputs]]
+== :gear: FB Variables: [[FB_Variables]]
 
-.Common 
+.VAR_INPUT 
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
@@ -52,59 +52,65 @@ paths from actual position.
 
 | Name
 | link:BasicPrinciples-BasicDataTypes[STRING(20)]
-| '<cmd_name>'
+| -
 | User defined command name
 | O
 
 | ExecMode
 | link:Enumerations-ExecutionMode[ExecutionMode]
-| SEQUENCE_PRIMARY
+| ExecutionMode.SEQUENCE_PRIMARY
 | Execution mode of the command
 | M
 
 | Priority
 | link:Enumerations-PriorityLevel[PriorityLevel]
-| NORMAL
+| PriorityLevel.NORMAL
 | Priority of the command
 | M
+
+| AbortingMode
+| link:Enumerations-AbortingMode[AbortingMode]
+| AbortingMode.BUFFER
+| Parameter which determines the behavior towards the previously sent and still active or buffered commands
+| M 
+
+| SequenceFlag
+| link:Enumerations-SequenceFlag[SequenceFlag]
+| SequenceFlag.PRIMARY_SEQUENCE
+| Defines the target sequence in which the command will be executed
+| M
+
+| Execute
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| Start of the command at the rising edge
+| M
+
+| ParCmd
+| <<MovePickPlaceLinearParCmd>>
+| -
+| Command specific parameter
+| M
+|===
+====
+
+.VAR_INPUT 
+[%collapsible]
+====
+[cols="1,1,1,3,1", options="header"]
+|===
+| Parameter | Data Type | Default Value | Description | Required
 
 | AxesGroup
 | link:Structures-AxesGroup[AxesGroup]
 | -
 | Robot group assigned to the function
 | M
-
-| Execute
-| link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
-| Start of the command at the rising edge
-| M
-
-| ParCmd
-| ParCmd
-| FALSE
-| Command specific parameter
-| M
 |===
 ====
 
 
-.Command Parameter (ParCmd)
-[%collapsible]
-====
-[cols="1,1,1,3,1", options="header"]
-|===
-| Parameter     | Data Type           | Default Value    | Description                                              | Required
-
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-|===
-====
-
-
-== :gear: Outputs: [[Outputs]]
-
-.Common
+.VAR_OUTPUT
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
@@ -125,19 +131,19 @@ paths from actual position.
 
 | Error
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Error occurred during execution. See ErrorID for details
 | M
 
 | ErrorID
 | link:./BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Error ID as raw value for error diagnosis
 | M
 
 | ErrorIDEnum
 | link:Enumerations-RobotLibraryErrorIdEnum[RobotLibraryErrorIdEnum]
-| NONE
+| -
 | Error ID as enumeration for error diagnosis
 | M
 
@@ -149,64 +155,241 @@ paths from actual position.
 
 | WarningID
 | link:./BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Warning ID as raw value for identifying warnings
 | M
 
 | WarningIDEnum
 | link:Enumerations-RobotLibraryWarningIdEnum[RobotLibraryWarningIdEnum]
-| 0
+| -
 | Warning ID as enumeration for identifying warning
 | M
 
 | InfoID
 | link:./BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Info ID for as raw value for identifying additional information
 | M
 
 | InfoIDEnum
 | link:Enumerations-RobotLibraryInfoIdEnum[RobotLibraryInfoIdEnum]
-| 0
+| -
 | Info ID for as enumeration for identifying additional information 
 | M
 
 | Done
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Command executed successfully
 | M
 
 | Busy
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Function block is being processed
 | M
 
 | CommmandBuffered 
 | link:./BasicPrinciples-BasicDataTypes[BOOL] 
-| FALSE
+| -
 | Command was transferred to the robot-controller and confirmed
 | M
 
 | OutCmd
-| OutCmd
+| <<MovePickPlaceLinearOutCmd>>
 | -
 | Command specific outputs
 | M
 |===
 ====
 
-.Command Outputs (OutCmd)
+
+== :gear: FB Structures: [[FB_Structures]]
+
+
+
+.MovePickPlaceLinearParCmd [[MovePickPlaceLinearParCmd]]
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
 |===
-| Parameter     | Data Type           | Default Value    | Description                                              | Required
+| Parameter | Data Type | Default Value | Description | Required
 
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
+| TargetPosition
+| link:Structures-RobotCartesianPosition[RobotCartesianPosition]
+| -
+| Absolute target coordinates in the selected coordinate system (see ToolNo and FrameNo)
+| M
+
+| ApproachOffset
+| link:Structures-AuxOffset[AuxOffset]
+| -
+| Offset distance of auxiliary position from TargetPosition
+| M
+
+| DepartOffset
+| link:Structures-AuxOffset[AuxOffset]
+| -
+| Offset distance of auxiliary position from actual position
+| M
+
+| ReferenceType
+| link:Enumerations-ReferenceType[ReferenceType]
+| -
+| Defines type of reference coordinate system of the offset position
+| M
+
+| VelocityRate
+| link:./BasicPrinciples-BasicDataTypes[REAL]
+| -
+| TCP velocity in % of nominal velocity +
+• <0%: Use default velocity (default) +
+• 0%: Internal minimal velocity +
+• 100%: Maximal reference velocity 
+| M
+
+| AccelerationRate
+| link:./BasicPrinciples-BasicDataTypes[REAL]
+| -
+| Acceleration in % of nominal acceleration
+| M
+
+| DecelerationRate
+| link:./BasicPrinciples-BasicDataTypes[REAL]
+| -
+| Deceleration in % of nominal deceleration
+| M
+
+| JerkRate
+| link:./BasicPrinciples-BasicDataTypes[REAL]
+| .
+| Jerk in % of nominal jerk
+| M
+
+| ToolNo
+| link:./BasicPrinciples-BasicDataTypes[USINT]
+| -
+| Index of tool +
+• 0: Flange (default) +
+• 1..254: Tool frames
+| M
+
+| FrameNo
+| link:./BasicPrinciples-BasicDataTypes[USINT]
+| —
+| Index of frame +
+• 0: WCS (default) +
+• 1..254: User frames
+| M
+
+| AuxCornerDistance_1
+| link:./BasicPrinciples-BasicDataTypes[REAL]
+| -
+| Blending sphere radius at approach point +
+0 = exact stop
+| M
+
+| AuxCornerDistance_2
+| link:./BasicPrinciples-BasicDataTypes[REAL]
+| -
+| Blending sphere radius at depart point +
+0 = exact stop
+| M
+
+| VelocityCoefficient
+| link:./BasicPrinciples-BasicDataTypes[REAL]
+| -
+| Multiplier for `VelocityRate` +
+• 0: minimal velocity +
+• 1: same as `VelocityRate` +
+<1 = slower, >1 = faster
+| M
+
+| MoveTime
+| link:./BasicPrinciples-BasicDataTypes[TIME]
+| -
+| Overrides velocity if > 0; sets time to reach the target +
+Error if time cannot be held
+| M
+
+| OriMode
+| link:Enumerations-OriMode[OriMode]
+| -
+| Orientation axis interpolation (RX, RY, RZ)
+| M
+
+| ConfigMode
+| link:Structures-ArmConfigParameter[ArmConfigParameter]
+| -
+| Usage of config byte
+| M
+
+| BlendingMode
+| link:Enumerations-BlendingMode[BlendingMode]
+| -
+| Defines transition behavior to the next command
+| M
+
+| BlendingParameter
+| ARRAY [0..1] OF link:./BasicPrinciples-BasicDataTypes[REAL]
+| [10, 0]
+| Defines velocity limit (%) or blending radius
+| M
+
+| TurnMode
+| link:Enumerations-TurnMode[TurnMode]
+| -
+| Usage of TurnNumber byte inside the position
+| M
+
+| Manipulation
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| TRUE = allows manipulation via superimposing 
+| M
+
+| EmitterID
+| ARRAY [0..3] OF link:./BasicPrinciples-BasicDataTypes[SINT]
+| -
+| Action trigger +
+• >0: Start Action +
+• <0: Stop Action +
+• 0: No trigger (default) 
+| M
 |===
+====
+
+
+.MovePickPlaceLinearOutCmd [[MovePickPlaceLinearOutCmd]]
+[%collapsible]
+====
+[cols="1,1,1,3,1", options="header"]
+|===
+| Parameter | Data Type | Default Value | Description | Required
+
+| Progress
+| link:./BasicPrinciples-BasicDataTypes[REAL]
+| -
+| Percentage of already traversed distance of current job. +
+If not supported: • -1
+| No
+
+| RemainingDistance
+| link:./BasicPrinciples-BasicDataTypes[REAL]
+| -
+| Distance-to-go of the current job. +
+• -1: No valid value (not yet active or unsupported) +
+• >0: Distance between current and target +
+•  0: Target position reached
+| No
+
+| FollowID
+| link:./BasicPrinciples-BasicDataTypes[DINT]
+| -
+| Unique system-generated ID of the trigger function when the function is called by the user.
+| No
+|===
+
 ====
 
 

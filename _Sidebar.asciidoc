@@ -24,7 +24,6 @@
 - link:./Introduction-ProfileOptional[Optional]
 ====
 
-
 == Basic principles
 ====
 - link:./BasicPrinciples-BasicDataTypes[Basic Data-Types]
@@ -220,9 +219,8 @@
 .Internal FBs
 [%collapsible]
 ====
-- link:FunctionBlocks-Write-MC_WriteAnalogOutputFB[MC_WriteAnalogOutputFB]
-- link:FunctionBlocks-Write-MC_WriteDigitalOutputsFB[MC_WriteDigitalOutputsFB]
-- link:FunctionBlocks-Write-MC_WriteFrameDataFB[MC_WriteFrameDataFB]
+- link:FunctionBlocks-Internal-RobotLibraryCommandDataFB[RobotLibraryCommandDataFB]
+- link:FunctionBlocks-Internal-RobotLibraryResponseDataFB[RobotLibraryResponseDataFB]
 ====
 
 == Functions
@@ -566,6 +564,7 @@
 
 - link:https://github.com/ThorstenBrach/SRCI/blob/main/LICENSE[License]
 
+== How to
 
 == FAQ
 
