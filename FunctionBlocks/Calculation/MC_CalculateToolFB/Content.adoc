@@ -9,8 +9,8 @@ Classification: link:./Introduction-ProfileExtended[Extended functions]
 Quick Links :
 
 -  <<Description>> 
--  <<Inputs>> 
--  <<Outputs>> 
+-  <<FB_Variables>> 
+-  <<FB_Structures>> 
 -  <<TimingDiagram>> 
 -  <<Examples>> 
 -  <<AdditionalInformation>> 
@@ -22,14 +22,14 @@ Quick Links :
 Calculate tool (TCP) with four-point method.
 
 
-== :gear: Inputs: [[Inputs]]
+== :gear: FB Variables: [[FB_Variables]]
 
-.Common 
+.VAR_INPUT 
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
 |===
-| Parameter     | Data Type                                      | Default Value    | Description                                              | Required
+| Parameter | Data Type | Default Value    | Description | Required
 
 | InternalLogger
 | link:Interfaces-IMessageLogger[IMessageLogger]
@@ -51,37 +51,31 @@ Calculate tool (TCP) with four-point method.
 
 | Name
 | link:BasicPrinciples-BasicDataTypes[STRING(20)]
-| '<cmd_name>'
+| -
 | User defined command name
 | O
 
 | ExecMode
 | link:Enumerations-ExecutionMode[ExecutionMode]
-| SEQUENCE_PRIMARY
+| ExecutionMode.PARALLEL
 | Execution mode of the command
 | M
 
 | Priority
 | link:Enumerations-PriorityLevel[PriorityLevel]
-| NORMAL
+| PriorityLevel.NORMAL
 | Priority of the command
-| M
-
-| AxesGroup
-| link:Structures-AxesGroup[AxesGroup]
-| -
-| Robot group assigned to the function
 | M
 
 | Execute
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Start of the command at the rising edge
 | M
 
 | ParCmd
-| ParCmd
-| FALSE
+| <<CalculateToolParCmd>>
+| -
 | Command specific parameter
 | M
 
@@ -89,22 +83,24 @@ Calculate tool (TCP) with four-point method.
 ====
 
 
-.Command Parameter (ParCmd)
+.VAR_IN_OUT
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
 |===
-| Parameter     | Data Type           | Default Value    | Description                                              | Required
+| Parameter | Data Type | Default Value    | Description | Required
 
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
+| AxesGroup
+| link:Structures-AxesGroup[AxesGroup]
+| -
+| Robot group assigned to the function
+| M
+
 |===
 ====
 
 
-== :gear: Outputs: [[Outputs]]
-
-.Common
+.VAR_OUTPUT
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
@@ -125,19 +121,19 @@ Calculate tool (TCP) with four-point method.
 
 | Error
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Error occurred during execution. See ErrorID for details
 | M
 
 | ErrorID
 | link:./BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Error ID as raw value for error diagnosis
 | M
 
 | ErrorIDEnum
 | link:Enumerations-RobotLibraryErrorIdEnum[RobotLibraryErrorIdEnum]
-| NONE
+| -
 | Error ID as enumeration for error diagnosis
 | M
 
@@ -149,64 +145,131 @@ Calculate tool (TCP) with four-point method.
 
 | WarningID
 | link:./BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Warning ID as raw value for identifying warnings
 | M
 
 | WarningIDEnum
 | link:Enumerations-RobotLibraryWarningIdEnum[RobotLibraryWarningIdEnum]
-| 0
+| -
 | Warning ID as enumeration for identifying warning
 | M
 
 | InfoID
 | link:./BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Info ID for as raw value for identifying additional information
 | M
 
 | InfoIDEnum
 | link:Enumerations-RobotLibraryInfoIdEnum[RobotLibraryInfoIdEnum]
-| 0
+| -
 | Info ID for as enumeration for identifying additional information
 | M
 
 | Done
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Command executed successfully
 | M
 
 | Busy
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Function block is being processed
 | M
 
 | CommmandBuffered
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Command was transferred to the robot-controller and confirmed
 | M
 
 | OutCmd
-| OutCmd
+| <<CalculateToolOutCmd>>
 | -
 | Command specific outputs
 | M
 |===
 ====
 
-.Command Outputs (OutCmd)
+
+== :gear: FB Structures: [[FB_Structures]]
+
+.CalculateToolParCmd [[CalculateToolParCmd]]
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
 |===
-| Parameter     | Data Type           | Default Value    | Description                                              | Required
+| Parameter | Data Type | Default Value | Description | Required
 
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
+| Mode
+| link:Enumerations-ToolCalculationMode[ToolCalculationMode]
+| -
+| Method used for calculating the tool frame
+| 
+
+| ToolNo
+| link:./BasicPrinciples-BasicDataTypes[USINT]
+| -
+| Index of the tool to be calculated +
+• 0: Flange (default) +
+• 1..254: Tool frames
+| 
+
+| FrameNo
+| link:./BasicPrinciples-BasicDataTypes[USINT]
+| -
+| Index of the reference frame +
+• 0: WCS (default) +
+• 1..254: User frames
+| 
+
+| ExternalTCP
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| TRUE = Tool is fixed (external TCP) +
+FALSE = Tool mounted on flange (default)
+| 
+
+| PositionsArray
+| ARRAY[0..5] OF link:Structures-RobotCartesianPosition[RobotCartesianPosition]
+| -
+| Cartesian positions used for tool frame calculation +
+Up to 6 poses can be used
+| 
 |===
+
+====
+
+.CalculateToolOutCmd [[CalculateToolOutCmd]]
+[%collapsible]
+====
+[cols="1,1,1,3,1", options="header"]
+|===
+| Parameter | Data Type | Default Value | Description | Required
+
+| ToolData
+| link:Structures-ToolData[ToolData]
+| -
+| Calculated tool frame data (e.g., position and orientation of the TCP)
+| 
+
+| TCPMaxError
+| link:./BasicPrinciples-BasicDataTypes[REAL]
+| -
+| Maximum deviation of calculated TCP from the fixed reference point in WCS +
+• -1: Not supported
+| 
+
+| TCPMeanError
+| link:./BasicPrinciples-BasicDataTypes[REAL]
+| -
+| Average deviation of calculated TCP from the fixed reference point in WCS +
+• -1: Not supported
+| 
+|===
+
 ====
 
 
