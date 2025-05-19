@@ -1,0 +1,8 @@
+== CollisionReactionMode : USINT
+
+[cols="1,2,3", options="header"]
+|===
+| Enum-Item         | Value | Description
+| STANDING_STILL    | 0     | Standing still
+| REVERSED_MOVEMENT | 1     | Reversed movement
+|===

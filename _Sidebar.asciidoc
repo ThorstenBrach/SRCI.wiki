@@ -285,6 +285,7 @@
 - link:Enumerations-BlendingMode[BlendingMode]
 - link:Enumerations-CircMode[CircMode]
 - link:Enumerations-ConnectionMode[ConnectionMode]
+- link:Enumerations-CollisionReactionMode[CollisionReactionMode]
 - link:Enumerations-DefinitionMode[DefinitionMode]
 - link:Enumerations-DetectionMode[DetectionMode]
 - link:Enumerations-ExecutionMode[ExecutionMode]

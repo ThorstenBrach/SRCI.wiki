@@ -9,8 +9,8 @@ Classification: link:./Introduction-ProfileOptional[Optional functions]
 Quick Links :
 
 -  <<Description>> 
--  <<Inputs>> 
--  <<Outputs>> 
+-  <<FB_Variables>> 
+-  <<FB_Structures>> 
 -  <<TimingDiagram>> 
 -  <<Examples>> 
 -  <<AdditionalInformation>> 
@@ -26,9 +26,9 @@ The input parameter "MeasuringID" specifies which active measurement should be c
 If an error occurs during execution or if the RC is unable to process the command, it will also return an error message and the appropriate ErrorID.
 
 
-== :gear: Inputs: [[Inputs]]
+== :gear: FB Variables: [[FB_Variables]]
 
-.Common 
+.VAR_INPUT 
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
@@ -48,7 +48,7 @@ If an error occurs during execution or if the RC is unable to process the comman
 | -
 
 | LogLevel
-| LogLevelEnum
+| link:Enumerations-LogLevelEnum[LogLevelEnum]
 | -
 | For internal usage only
 | -
@@ -61,20 +61,14 @@ If an error occurs during execution or if the RC is unable to process the comman
 
 | ExecMode
 | link:Enumerations-ExecutionMode[ExecutionMode]
-| SEQUENCE_PRIMARY
+| ExecutionMode.SEQUENCE_PRIMARY
 | Execution mode of the command
 | M
 
 | Priority
 | link:Enumerations-PriorityLevel[PriorityLevel]
-| NORMAL
+| PriorityLevel.NORMAL
 | Priority of the command
-| M
-
-| AxesGroup
-| link:Structures-AxesGroup[AxesGroup]
-| -
-| Robot group assigned to the function
 | M
 
 | Execute
@@ -84,7 +78,7 @@ If an error occurs during execution or if the RC is unable to process the comman
 | M
 
 | ParCmd
-| ParCmd
+| <<AbortMeasuringInputParCmd>>
 | -
 | Command specific parameter
 | M
@@ -92,27 +86,25 @@ If an error occurs during execution or if the RC is unable to process the comman
 ====
 
 
-.Command Parameter (ParCmd)
+.VAR_IN_OUT
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
 |===
-| Parameter | Data Type | Default Value    | Description | Required
+| Parameter | Data Type | Default Value | Description | Required
 
-| MeasuringID   
-| link:BasicPrinciples-BasicDataTypes[UINT]
-| 0
-| Define an active measurement that is to be aborted.  +
-• `0`: Abort all existing measurements  +
-• `>0`: Abort the measurement with the specific `MeasuringID`
+| AxesGroup
+| link:Structures-AxesGroup[AxesGroup]
+| -
+| Robot group assigned to the function
 | M
+
 |===
 ====
 
 
-== :gear: Outputs: [[Outputs]]
 
-.Common
+.VAR_OUTPUT
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
@@ -133,19 +125,19 @@ If an error occurs during execution or if the RC is unable to process the comman
 
 | Error
 | link:BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Error occurred during execution. See ErrorID for details
 | M
 
 | ErrorID
 | link:BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Error ID as raw value for error diagnosis
 | M
 
 | ErrorIDEnum
 | link:Enumerations-RobotLibraryErrorIdEnum[RobotLibraryErrorIdEnum]
-| NONE
+| -
 | Error ID as enumeration for error diagnosis
 | M
 
@@ -157,63 +149,67 @@ If an error occurs during execution or if the RC is unable to process the comman
 
 | WarningID
 | link:BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Warning ID as raw value for identifying warnings
 | M
 
 | WarningIDEnum
 | link:Enumerations-RobotLibraryWarningIdEnum[RobotLibraryWarningIdEnum]
-| 0
+| -
 | Warning ID as enumeration for identifying warning
 | M
 
 | InfoID
 | link:BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Info ID for as raw value for identifying additional information
 | M
 
 | InfoIDEnum
 | link:Enumerations-RobotLibraryInfoIdEnum[RobotLibraryInfoIdEnum]
-| 0         
+| -         
 | Info ID for as enumeration for identifying additional information
 | M
 
 | Done
 | link:BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Command executed successfully
 | M
 
 | Busy
 | link:BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Function block is being processed
 | M
 
 | CommmandBuffered
 | link:BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
-| Command was transferred to the robot-controller and confirmed
-| M
-
-| OutCmd
-| OutCmd
 | -
-| Command specific outputs
+| Command was transferred to the robot-controller and confirmed
 | M
 
 |===
 ====
 
-.Command Outputs (OutCmd)
+== :gear: FB Structures: [[FB_Structures]]
+
+
+
+.AbortMeasuringInputParCmd [[AbortMeasuringInputParCmd]]
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
 |===
-| Parameter     | Data Type           | Default Value    | Description                                              | Required
+| Parameter | Data Type | Default Value    | Description | Required
 
-| -             | -                   | -                | -                                                        | -
+| MeasuringID   
+| link:BasicPrinciples-BasicDataTypes[UINT]
+| 0
+| Define an active measurement that is to be aborted.  +
+• `0`: Abort all existing measurements  +
+• `>0`: Abort the measurement with the specific `MeasuringID`
+| M
 |===
 ====
 

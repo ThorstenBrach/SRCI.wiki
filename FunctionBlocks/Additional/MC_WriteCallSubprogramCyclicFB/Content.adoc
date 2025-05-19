@@ -9,8 +9,8 @@ Classification: link:./Introduction-ProfileExtended[Extended functions]
 Quick Links :
 
 -  <<Description>> 
--  <<Inputs>> 
--  <<Outputs>> 
+-  <<FB_Variables>> 
+-  <<FB_Structures>> 
 -  <<TimingDiagram>> 
 -  <<Examples>> 
 -  <<AdditionalInformation>> 
@@ -22,9 +22,9 @@ Quick Links :
 Writes cyclic data of called subprogram.
 
 
-== :gear: Inputs: [[Inputs]]
+== :gear: FB Variables: [[FB_Variables]]
 
-.Common 
+.VAR_INPUT 
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
@@ -57,13 +57,13 @@ Writes cyclic data of called subprogram.
 
 | ExecMode
 | link:Enumerations-ExecutionMode[ExecutionMode]
-| SEQUENCE_PRIMARY
+| ExecutionMode.PARALLEL
 | Execution mode of the command
 | M
 
 | Priority
 | link:Enumerations-PriorityLevel[PriorityLevel]
-| NORMAL
+| PriorityLevel.NORMAL
 | Priority of the command
 | M
 
@@ -75,35 +75,38 @@ Writes cyclic data of called subprogram.
 
 | Enable
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Enable / Disable the command at rising / falling edge
 | M
 
 | ParCmd
-| ParCmd
-| FALSE
+| <<WriteCallSubprogramCyclicParCmd>>
+| -
 | Command specific parameter
 | M
 |===
 ====
 
 
-.Command Parameter (ParCmd)
+.VAR_IN_OUT
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
 |===
-| Parameter     | Data Type           | Default Value    | Description                                              | Required
+| Parameter | Data Type | Default Value | Description | Required
 
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
+| AxesGroup
+| link:Structures-AxesGroup[AxesGroup]
+| -
+| Robot group assigned to the function
+| M
+
 |===
 ====
 
 
-== :gear: Outputs: [[Outputs]]
 
-.Common
+.VAR_OUTPUT
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
@@ -124,19 +127,19 @@ Writes cyclic data of called subprogram.
 
 | Error
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Error occurred during execution. See ErrorID for details
 | M
 
 | ErrorID
 | link:./BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Error ID as raw value for error diagnosis
 | M
 
 | ErrorIDEnum
 | link:Enumerations-RobotLibraryErrorIdEnum[RobotLibraryErrorIdEnum]
-| NONE
+| -
 | Error ID as enumeration for error diagnosis
 | M
 
@@ -148,65 +151,69 @@ Writes cyclic data of called subprogram.
 
 | WarningID
 | link:./BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Warning ID as raw value for identifying warnings
 | M
 
 | WarningIDEnum
 | link:Enumerations-RobotLibraryWarningIdEnum[RobotLibraryWarningIdEnum]
-| 0
+| -
 | Warning ID as enumeration for identifying warning
 | M
 
 | InfoID
 | link:./BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Info ID for as raw value for identifying additional information
 | M
 
 | InfoIDEnum
 | link:Enumerations-RobotLibraryInfoIdEnum[RobotLibraryInfoIdEnum]
-| 0
+| -
 | Info ID for as enumeration for identifying additional information
 | M
 
 | Enabled
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Command enabled successfully
 | M
 
 | Busy
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Function block is being processed
 | M
 
 | CommmandBuffered
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Command was transferred to the robot-controller and confirmed
 | M
 
-| OutCmd
-| OutCmd
-| -
-| Command specific outputs
-| M
+
 |===
 ====
 
-.Command Outputs (OutCmd)
+== :gear: FB Structures: [[FB_Structures]]
+
+.WriteCallSubprogramCyclicParCmd [[WriteCallSubprogramCyclicParCmd]]
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
 |===
-| Parameter     | Data Type           | Default Value    | Description                                              | Required
+| Parameter | Data Type | Default Value | Description | Required
 
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
+| Data
+| ARRAY[0..25] OF link:./BasicPrinciples-BasicDataTypes[BYTE]
+| -
+| Cyclic input data for the subprogram +
+Used to transmit control or configuration bytes
+| 
 |===
+
 ====
+
 
 
 == :hourglass_flowing_sand: Timing Diagram: [[TimingDiagram]]

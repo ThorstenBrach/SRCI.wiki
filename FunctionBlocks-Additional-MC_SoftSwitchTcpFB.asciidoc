@@ -9,8 +9,8 @@ Classification: link:./Introduction-ProfileOptional[Optional functions]
 Quick Links :
 
 -  <<Description>> 
--  <<Inputs>> 
--  <<Outputs>> 
+-  <<FB_Variables>> 
+-  <<FB_Structures>> 
 -  <<TimingDiagram>> 
 -  <<Examples>> 
 -  <<AdditionalInformation>> 
@@ -22,9 +22,9 @@ Quick Links :
 Push robot: Robot calculates opposite vector and moves slowly in that direction.
 
 
-== :gear: Inputs: [[Inputs]]
+== :gear: FB Variables: [[FB_Variables]]
 
-.Common 
+.VAR_INPUT 
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
@@ -51,21 +51,54 @@ Push robot: Robot calculates opposite vector and moves slowly in that direction.
 
 | Name
 | link:BasicPrinciples-BasicDataTypes[STRING(20)]
-| '<cmd_name>'
+| -
 | User defined command name
 | O
 
 | ExecMode
 | link:Enumerations-ExecutionMode[ExecutionMode]
-| SEQUENCE_PRIMARY 
+| ExecutionMode.SEQUENCE_PRIMARY 
 | Execution mode of the command
 | M
 
 | Priority
 | link:Enumerations-PriorityLevel[PriorityLevel]
-| NORMAL
+| PriorityLevel.NORMAL
 | Priority of the command
 | M
+
+| AbortingMode
+| link:Enumerations-AbortingMode[AbortingMode]
+| -
+| Parameter which determines the behavior towards the previously sent and still active or buffered commands
+| M
+
+| SequenceFlag
+| link:Enumerations-SequenceFlag[SequenceFlag]
+| -
+| Defines the target sequence in which the command will be executed
+| M
+
+| Execute
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| Start of the command at the rising edge
+| M
+
+| ParCmd
+| <<SoftSwitchTcpParCmd>>
+| -
+| Command specific parameter
+| M
+|===
+====
+
+.VAR_INPUT 
+[%collapsible]
+====
+[cols="1,1,1,3,1", options="header"]
+|===
+| Parameter | Data Type | Default Value | Description | Required
 
 | AxesGroup
 | link:Structures-AxesGroup[AxesGroup]
@@ -73,37 +106,10 @@ Push robot: Robot calculates opposite vector and moves slowly in that direction.
 | Robot group assigned to the function
 | M
 
-| Execute
-| link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
-| Start of the command at the rising edge
-| M
-
-| ParCmd
-| ParCmd
-| FALSE
-| Command specific parameter
-| M
 |===
 ====
 
-
-.Command Parameter (ParCmd)
-[%collapsible]
-====
-[cols="1,1,1,3,1", options="header"]
-|===
-| Parameter     | Data Type           | Default Value    | Description                                              | Required
-
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-|===
-====
-
-
-== :gear: Outputs: [[Outputs]]
-
-.Common
+.VAR_OUTPUT
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
@@ -124,19 +130,19 @@ Push robot: Robot calculates opposite vector and moves slowly in that direction.
 
 | Error
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Error occurred during execution. See ErrorID for details
 | M
 
 | ErrorID
 | link:./BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Error ID as raw value for error diagnosis
 | M
 
 | ErrorIDEnum
 | link:Enumerations-RobotLibraryErrorIdEnum[RobotLibraryErrorIdEnum]
-| NONE
+| -
 | Error ID as enumeration for error diagnosis
 | M
 
@@ -148,63 +154,154 @@ Push robot: Robot calculates opposite vector and moves slowly in that direction.
 
 | WarningID
 | link:./BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Warning ID as raw value for identifying warnings
 | M
 
 | WarningIDEnum
 | link:Enumerations-RobotLibraryWarningIdEnum[RobotLibraryWarningIdEnum]
-| 0
+| -
 | Warning ID as enumeration for identifying warning
 | M
 
 | InfoID
 | link:./BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Info ID for as raw value for identifying additional information
 | M
 
 | InfoIDEnum
 | link:Enumerations-RobotLibraryInfoIdEnum[RobotLibraryInfoIdEnum]
-| 0
+| -
 | Info ID for as enumeration for identifying additional information
 | M
 
 | Done
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Command executed successfully
 | M
 
 | Busy
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Function block is being processed
 | M
 
 | CommmandBuffered
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Command was transferred to the robot-controller and confirmed
 | M
 
+| Active
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| The command "SoftSwitchTCP" takes control of the according axis group
+| M
+
+| CommandAborted
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| The command was aborted by another command
+| M
+
+| CommandInterrupted
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| TRUE, while command is interrupted during execution and can be continued
+| M
+
+
 | OutCmd
-| OutCmd
+| <<SoftSwitchTcpOutCmd>>
 | -
 | Command specific outputs
 | M
 |===
 ====
 
-.Command Outputs (OutCmd)
+== :gear: FB Structures: [[FB_Structures]]
+
+.SoftSwitchTcpParCmd [[SoftSwitchTcpParCmd]]
+[%collapsible]
+====
+[cols="1,1,1,3,1", options="header"]
+[cols="1,1,1,2,1", options="header"]
+|===
+| Parameter | Data Type | Default Value | Description | Required
+
+| ReferenceType
+| link:Enumerations-ReferenceType[ReferenceType]
+| -
+| Defines the reference coordinate system for compliant movement
+| 
+
+| ReferenceNo
+| link:./BasicPrinciples-BasicDataTypes[USINT]
+| -
+| Index of tool or frame according to ReferenceType +
+• 0: Flange/WCS (default) +
+• 1..254: Tool/User frame
+| 
+
+| CompliantAxes
+| link:./BasicPrinciples-BasicDataTypes[BYTE]
+| -
+| Enables compliant movement for selected Cartesian axes +
+See Table 6-744 for bit assignment
+| 
+
+| LimitMode
+| link:Enumerations-LimitMode[LimitMode]
+| -
+| Defines which parameters limit the compliant space +
+At least one mode must be supported
+| 
+
+| ResistanceForceMode
+| link:Enumerations-ResistanceForceMode[ResistanceForceMode]
+| -
+| Type of resistance force applied during compliant movement
+| 
+
+| ResistanceForceTCP
+| link:./BasicPrinciples-BasicDataTypes[REAL]
+| 100
+| Overall resistance level if `ResistanceForceMode = ResistanceForceTCP` +
+Range: 0–200
+| 
+
+| ResistanceForceAxis
+| ARRAY[0..5] OF link:./BasicPrinciples-BasicDataTypes[REAL]
+| 100 
+| Axis-specific resistance level if `ResistanceForceMode = ResistanceForceAxis` +
+Range per axis: 0–200
+|  
+
+| VectorData
+| ARRAY[0..5] OF link:./BasicPrinciples-BasicDataTypes[REAL]
+| -
+| Limit values (min/max) for Cartesian axes +
+Relevant if `LimitMode = Limit defined`
+|  
+|===
+
+====
+
+
+.SoftSwitchTcpOutCmd [[SoftSwitchTcpOutCmd]]
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
 |===
-| Parameter     | Data Type           | Default Value    | Description                                              | Required
+| Parameter | Data Type | Default Value | Description | Required
 
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
+| SoftMovement
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| TRUE if the robot arm is currently in compliant (soft) movement mode
+| 
 |===
 ====
 

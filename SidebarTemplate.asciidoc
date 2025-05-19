@@ -19,6 +19,7 @@
 - link:Enumerations-CircPlane[CircPlane]
 - link:Enumerations-CmdMessageState[CmdMessageState]
 - link:Enumerations-CmdType[CmdType]
+- link:Enumerations-CollisionReactionMode[CollisionReactionMode]
 - link:Enumerations-ComDirection[ComDirection]
 - link:Enumerations-ConnectionMode[ConnectionMode]
 - link:Enumerations-ControlHalfByte[ControlHalfByte]

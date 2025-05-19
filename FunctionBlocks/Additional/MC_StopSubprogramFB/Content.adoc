@@ -9,8 +9,8 @@ Classification: link:./Introduction-ProfileExtended[Extended functions]
 Quick Links :
 
 -  <<Description>> 
--  <<Inputs>> 
--  <<Outputs>> 
+-  <<FB_Variables>> 
+-  <<FB_Structures>> 
 -  <<TimingDiagram>> 
 -  <<Examples>> 
 -  <<AdditionalInformation>> 
@@ -22,9 +22,9 @@ Quick Links :
 Stops an active subprogram.
 
 
-== :gear: Inputs: [[Inputs]]
+== :gear: FB Variables: [[FB_Variables]]
 
-.Common 
+.VAR_INPUT 
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
@@ -51,21 +51,54 @@ Stops an active subprogram.
 
 | Name
 | link:BasicPrinciples-BasicDataTypes[STRING(20)]
-| '<cmd_name>'
+| -
 | User defined command name
 | O
 
 | ExecMode
 | link:Enumerations-ExecutionMode[ExecutionMode]
-| SEQUENCE_PRIMARY
+| ExecutionMode.PARALLEL
 | Execution mode of the command
 | M
 
 | Priority
 | link:Enumerations-PriorityLevel[PriorityLevel]
-| NORMAL
+| PriorityLevel.NORMAL
 | Priority of the command
 | M
+
+| ProcessingMode
+| link:Enumerations-ProcessingMode[ProcessingMode]
+| -
+| Processing mode
+| M
+
+| SequenceFlag
+| link:Enumerations-SequenceFlag[SequenceFlag]
+| -
+| Defines the target sequence in which the command will be executed
+| M
+
+| Execute
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| Start of the command at the rising edge
+| M
+
+| ParCmd
+| <<StopSubprogramParCmd>>
+| -
+| Command specific parameter
+| M
+|===
+====
+
+.VAR_IN_OUT
+[%collapsible]
+====
+[cols="1,1,1,3,1", options="header"]
+|===
+| Parameter | Data Type | Default Value | Description | Required
 
 | AxesGroup
 | link:Structures-AxesGroup[AxesGroup]
@@ -73,37 +106,12 @@ Stops an active subprogram.
 | Robot group assigned to the function
 | M
 
-| Execute
-| link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
-| Start of the command at the rising edge
-| M
-
-| ParCmd
-| ParCmd
-| FALSE
-| Command specific parameter
-| M
 |===
 ====
 
 
-.Command Parameter (ParCmd)
-[%collapsible]
-====
-[cols="1,1,1,3,1", options="header"]
-|===
-| Parameter     | Data Type           | Default Value    | Description                                              | Required
 
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-|===
-====
-
-
-== :gear: Outputs: [[Outputs]]
-
-.Common
+.VAR_OUTPUT
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
@@ -124,19 +132,19 @@ Stops an active subprogram.
 
 | Error
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Error occurred during execution. See ErrorID for details
 | M
 
 | ErrorID
 | link:./BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Error ID as raw value for error diagnosis
 | M
 
 | ErrorIDEnum
 | link:Enumerations-RobotLibraryErrorIdEnum[RobotLibraryErrorIdEnum]
-| NONE
+| -
 | Error ID as enumeration for error diagnosis
 | M
 
@@ -148,64 +156,135 @@ Stops an active subprogram.
 
 | WarningID
 | link:./BasicPrinciples-BasicDataTypes[WORD] 
-| 0
+| -
 | Warning ID as raw value for identifying warnings
 | M
 
 | WarningIDEnum
 | link:Enumerations-RobotLibraryWarningIdEnum[RobotLibraryWarningIdEnum]
-| 0
+| -
 | Warning ID as enumeration for identifying warning
 | M
 
 | InfoID
 | link:./BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Info ID for as raw value for identifying additional information
 | M
 
 | InfoIDEnum
 | link:Enumerations-RobotLibraryInfoIdEnum[RobotLibraryInfoIdEnum]
-| 0
+| -
 | Info ID for as enumeration for identifying additional information
 | M
 
 | Done
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Command executed successfully
 | M
 
 | Busy
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Function block is being processed
 | M
 
 | CommmandBuffered
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Command was transferred to the robot-controller and confirmed
 | M
 
+| CommandAborted
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| The command was aborted by another command
+| M
+
+| CommandInterrupted
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| TRUE, while command is interrupted during execution and can be continued.
+| M
+
 | OutCmd
-| OutCmd
+| <<StopSubprogramOutCmd>>
 | -
 | Command specific outputs
 | M
 |===
 ====
 
-.Command Outputs (OutCmd)
+== :gear: FB_Structures: [[FB_Structures]]
+
+.StopSubprogramParCmd [[StopSubprogramParCmd]]
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
 |===
-| Parameter     | Data Type           | Default Value    | Description                                              | Required
+| Parameter | Data Type | Default Value | Description | Required
 
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
+| StopMode
+| link:Enumerations-StopMode[StopMode]
+| -
+| Defines how the subprogram is identified for stopping (e.g. via JobID or InstanceID)
+| 
+
+| TargetID
+| link:./BasicPrinciples-BasicDataTypes[DINT]
+| -
+| Identifier of the subprogram to stop, depending on `StopMode` +
+• -1: Invalid (default)
+| 
+
+| SequenceFlag
+| link:Enumerations-SequenceFlag[SequenceFlag]
+| -
+| Defines the sequence behavior of the command execution
+| 
+
+| ListenerID
+| link:./BasicPrinciples-BasicDataTypes[SINT]
+| -
+| ID of trigger function: +
+• 0: No trigger (default) +
+• >0: Execute when matching `EmitterID` is triggered
+| 
+
+| EmitterID
+| ARRAY [0..3] OF link:./BasicPrinciples-BasicDataTypes[SINT]
+| -
+| ID of Action triggered when this command is active: +
+• >0: Start action +
+• <0: Stop action +
+• 0: No action (default)
+| 
 |===
+====
+
+.StopSubprogramOutCmd [[StopSubprogramOutCmd]]
+[%collapsible]
+====
+[cols="1,1,1,3,1", options="header"]
+|===
+| Parameter | Data Type | Default Value | Description | Required
+
+| OriginID
+| link:./BasicPrinciples-BasicDataTypes[INT]
+| -
+| Unique system-generated ID of the action that was stopped +
+Used to identify the instance of the subprogram
+| 
+
+| InvocationCounter
+| link:./BasicPrinciples-BasicDataTypes[USINT]
+| -
+| Number of successful trigger-based command invocations +
+Relevant when `ListenerID > 0`
+| 
+|===
+
 ====
 
 

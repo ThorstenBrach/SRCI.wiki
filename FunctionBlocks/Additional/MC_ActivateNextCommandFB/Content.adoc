@@ -9,8 +9,8 @@ Classification: link:./Introduction-ProfileExtended[Extended functions]
 Quick Links :
 
 -  <<Description>> 
--  <<Inputs>> 
--  <<Outputs>> 
+-  <<FB_Variables>> 
+-  <<FB_Structures>> 
 -  <<TimingDiagram>> 
 -  <<Examples>> 
 -  <<AdditionalInformation>> 
@@ -26,9 +26,9 @@ The input parameter ProcessingMode determines whether the function is executed o
 If an error occurs during execution or if the RC is unable to process the command, an error message along with a corresponding ErrorID is returned.
 
 
-== :gear: Inputs: [[Inputs]]
+== :gear: FB Variables: [[FB_Variables]]
 
-.Common 
+.VAR_INPUT 
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
@@ -55,21 +55,42 @@ If an error occurs during execution or if the RC is unable to process the comman
 
 | Name
 | link:BasicPrinciples-BasicDataTypes[STRING(20)]
-| '<cmd_name>'
+| -
 | User defined command name
 | O
 
 | ExecMode
 | link:Enumerations-ExecutionMode[ExecutionMode]
-| SEQUENCE_PRIMARY
+| ExecutionMode.SEQUENCE_PRIMARY
 | Execution mode of the command
 | M
 
 | Priority
 | link:Enumerations-PriorityLevel[PriorityLevel]
-| NORMAL
+| PriorityLevel.NORMAL
 | Priority of the command
 | M
+
+| Execute
+| link:BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| Start of the command at the rising edge
+| M
+
+| ParCmd
+| <<ActivateNextCommandParCmd>>
+| -
+| Command specific parameter
+| M
+|===
+====
+
+.VAR_IN_OUT 
+[%collapsible]
+====
+[cols="1,1,1,3,1", options="header"]
+|===
+| Parameter | Data Type | Default Value | Description | Required
 
 | AxesGroup
 | link:Structures-AxesGroup[AxesGroup]
@@ -77,40 +98,10 @@ If an error occurs during execution or if the RC is unable to process the comman
 | Robot group assigned to the function
 | M
 
-| Execute
-| link:BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
-| Start of the command at the rising edge
-| M
-
-| ParCmd
-| ParCmd
-| FALSE
-| Command specific parameter
-| M
 |===
 ====
 
-
-.Command Parameter (ParCmd)
-[%collapsible]
-====
-[cols="1,1,1,3,1", options="header"]
-|===
-| Parameter | Data Type | Default Value | Description | Required
-
-| ProcessingMode
-| link:Enumerations-ProcessingMode[ProcessingMode]
-| -
-| The processing mode
-| -
-|===
-====
-
-
-== :gear: Outputs: [[Outputs]]
-
-.Common
+.VAR_OUTPUT
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
@@ -131,19 +122,19 @@ If an error occurs during execution or if the RC is unable to process the comman
 
 | Error
 | link:BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Error occurred during execution. See ErrorID for details
 | M
 
 | ErrorID
 | link:BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Error ID as raw value for error diagnosis
 | M
 
 | ErrorIDEnum
 | link:Enumerations-RobotLibraryErrorIdEnum[RobotLibraryErrorIdEnum]
-| NONE
+| -
 | Error ID as enumeration for error diagnosis
 | M
 
@@ -155,64 +146,103 @@ If an error occurs during execution or if the RC is unable to process the comman
 
 | WarningID
 | link:BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Warning ID as raw value for identifying warnings
 | M
 
 | WarningIDEnum
 | link:Enumerations-RobotLibraryWarningIdEnum[RobotLibraryWarningIdEnum]
-| 0
+| -
 | Warning ID as enumeration for identifying warning
 | M
 
 | InfoID
 | link:BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Info ID for as raw value for identifying additional information
 | M
 
 | InfoIDEnum
 | link:Enumerations-RobotLibraryInfoIdEnum[RobotLibraryInfoIdEnum]
-| 0
+| -
 | Info ID for as enumeration for identifying additional information 
 | M
 
 | Done
 | link:BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Command executed successfully
 | M
 
 | Busy
 | link:BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Function block is being processed
 | M
 
 | CommmandBuffered
 | link:BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Command was transferred to the robot-controller and confirmed
 | M
 
 | OutCmd
-| OutCmd
+| <<ActivateNextCommandOutCmd>>
 | -
 | Command specific outputs
 | M
 |===
 ====
 
-.Command Outputs (OutCmd)
+== :gear: FB Structures: [[FB_Structures]]
+
+.ActivateNextCommandParCmd [[ActivateNextCommandParCmd]]
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
 |===
-| Parameter     | Data Type           | Default Value    | Description                                              | Required
+| Parameter | Data Type | Default Value | Description | Required
 
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
+| ProcessingMode
+| link:Enumerations-ProcessingMode[ProcessingMode]
+| -
+| Processing mode used to activate the next command
+| 
+
+| ListenerID
+| link:BasicPrinciples-BasicDataTypes[SINT]
+| -
+| ID of the trigger function that may be triggered: +
+• 0: Immediately (default) – execute this function immediately +
+• >0: Execute when the trigger function with the same EmitterID is called
+| 
 |===
+
+====
+
+.ActivateNextCommandOutCmd [[ActivateNextCommandOutCmd]]
+[%collapsible]
+====
+[cols="1,1,1,3,1", options="header"]
+|===
+| Parameter | Data Type | Default Value | Description | Required
+
+| OriginID
+| link:BasicPrinciples-BasicDataTypes[INT]
+| -
+| Unique system-generated ID of the "Action" when the function is triggered. +
+• >0: Action is started by trigger with same FollowID +
+• <0: Action is stopped by trigger with same FollowID 
+| 
+
+| InvocationCounter
+| link:BasicPrinciples-BasicDataTypes[USINT]
+| -
+| Number of successful trigger-based command invocations +
+Only relevant if `ListenerID > 0`
+| 
+|===
+
 ====
 
 

@@ -9,8 +9,8 @@ Classification: link:./Introduction-ProfileOptional[Optional functions]
 Quick Links :
 
 -  <<Description>> 
--  <<Inputs>> 
--  <<Outputs>> 
+-  <<FB_Variables>> 
+-  <<FB_Structures>> 
 -  <<TimingDiagram>> 
 -  <<Examples>> 
 -  <<AdditionalInformation>> 
@@ -22,9 +22,9 @@ Quick Links :
 Release robot arm’s brakes.
 
 
-== :gear: Inputs: [[Inputs]]
+== :gear: FB Variables: [[FB_Variables]]
 
-.Common 
+.VAR_INPUT 
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
@@ -51,21 +51,43 @@ Release robot arm’s brakes.
 
 | Name
 | link:BasicPrinciples-BasicDataTypes[STRING(20)]
-| '<cmd_name>'
+| -
 | User defined command name
 | O
 
 | ExecMode
 | link:Enumerations-ExecutionMode[ExecutionMode]
-| SEQUENCE_PRIMARY 
+| ExecutionMode.PARALLEL 
 | Execution mode of the command
 | M
 
 | Priority
 | link:Enumerations-PriorityLevel[PriorityLevel]
-| NORMAL
+| PriorityLevel.NORMAL
 | Priority of the command
 | M
+
+| Execute
+| link:BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| Start of the command at the rising edge
+| M
+
+| ParCmd
+| <<OpenBrakeParCmd>>
+| -
+| Command specific parameter
+| M
+|===
+====
+
+
+.VAR_IN_OUT
+[%collapsible]
+====
+[cols="1,1,1,3,1", options="header"]
+|===
+| Parameter | Data Type | Default Value | Description | Required
 
 | AxesGroup
 | link:Structures-AxesGroup[AxesGroup]
@@ -73,37 +95,12 @@ Release robot arm’s brakes.
 | Robot group assigned to the function
 | M
 
-| Execute
-| link:BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
-| Start of the command at the rising edge
-| M
-
-| ParCmd
-| ParCmd
-| FALSE
-| Command specific parameter
-| M
 |===
 ====
 
 
-.Command Parameter (ParCmd)
-[%collapsible]
-====
-[cols="1,1,1,3,1", options="header"]
-|===
-| Parameter     | Data Type           | Default Value    | Description                                              | Required
 
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-|===
-====
-
-
-== :gear: Outputs: [[Outputs]]
-
-.Common
+.VAR_OUTPUT
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
@@ -124,19 +121,19 @@ Release robot arm’s brakes.
 
 | Error
 | link:BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Error occurred during execution. See ErrorID for details
 | M
 
 | ErrorID
 | link:BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Error ID as raw value for error diagnosis
 | M
 
 | ErrorIDEnum
 | link:Enumerations-RobotLibraryErrorIdEnum[RobotLibraryErrorIdEnum]
-| NONE
+| -
 | Error ID as enumeration for error diagnosis
 | M
 
@@ -148,64 +145,119 @@ Release robot arm’s brakes.
 
 | WarningID
 | link:BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Warning ID as raw value for identifying warnings
 | M
 
 | WarningIDEnum
 | link:Enumerations-RobotLibraryWarningIdEnum[RobotLibraryWarningIdEnum]
-| 0
+| -
 | Warning ID as enumeration for identifying warning
 | M
 
 | InfoID
 | link:BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Info ID for as raw value for identifying additional information
 | M
 
 | InfoIDEnum
 | link:Enumerations-RobotLibraryInfoIdEnum[RobotLibraryInfoIdEnum]
-| 0
+| -
 | Info ID for as enumeration for identifying additional information
 | M
 
 | Done
 | link:BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Command executed successfully
 | M
 
 | Busy
 | link:BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Function block is being processed
 | M
 
 | CommmandBuffered
 | link:BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Command was transferred to the robot-controller and confirmed
 | M
 
+| ParameterAccepted
+| link:BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| Receiving of input parameter values has been acknowledged by RC
+| M
+
 | OutCmd
-| OutCmd
+| <<OpenBrakeOutCmd>>
 | -
 | Command specific outputs
 | M
 |===
 ====
 
-.Command Outputs (OutCmd)
+
+== :gear: FB Structures: [[FB_Structures]]
+
+.OpenBrakeParCmd [[OpenBrakeParCmd]]
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
 |===
-| Parameter     | Data Type           | Default Value    | Description                                              | Required
+| Parameter | Data Type | Default Value | Description | Required
 
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
+| RobotAxesBrakeRelease
+| link:Structures-RobotAxesFlags[RobotAxesFlags]
+| -
+| Specifies which robot axis brakes should be opened +
+• TRUE: Open the brake of the axis +
+• FALSE (default): Close the brake 
+| 
+
+| ExternalAxesBrakeRelease
+| link:Structures-ExternalAxesFlags[ExternalAxesFlags]
+| -
+| Specifies which external axis brakes should be opened +
+• TRUE: Open the brake of the axis +
+• FALSE (default): Close the brake 
+| 
 |===
+
+====
+
+.OpenBrakeOutCmd [[OpenBrakeOutCmd]]
+[%collapsible]
+====
+[cols="1,1,1,3,1", options="header"]
+|===
+| Parameter | Data Type | Default Value | Description | Required
+
+| Enabled
+| link:BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| TRUE when the `OpenBrake` command is active
+| 
+
+| RobotAxesBrakeReleased
+| link:Structures-RobotAxesFlags[RobotAxesFlags]
+| -
+| Brake release status of the main robot axes +
+• TRUE: Brake is opened +
+• FALSE: Brake is closed
+| 
+
+| ExternalAxesBrakeReleased
+| link:Structures-ExternalAxesFlags[ExternalAxesFlags]
+| -
+| Brake release status of the external robot axes +
+• TRUE: Brake is opened +
+• FALSE: Brake is closed or not supported 
+| 
+|===
+
 ====
 
 

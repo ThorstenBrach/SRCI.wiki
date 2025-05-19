@@ -8,8 +8,8 @@ Classification: link:./Introduction-ProfileOptional[Optional functions]
 Quick Links :
 
 -  <<Description>> 
--  <<Inputs>> 
--  <<Outputs>> 
+-  <<FB_Variables>> 
+-  <<FB_Structures>> 
 -  <<TimingDiagram>> 
 -  <<Examples>> 
 -  <<AdditionalInformation>> 
@@ -21,9 +21,9 @@ Quick Links :
 Turn on/off the collision detection.
 
 
-== :gear: Inputs: [[Inputs]]
+== :gear: FB Variables: [[FB_Variables]]
 
-.Common 
+.VAR_INPUT 
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
@@ -50,21 +50,54 @@ Turn on/off the collision detection.
 
 | Name
 | link:BasicPrinciples-BasicDataTypes[STRING(20)]
-| '<cmd_name>'
+| -
 | User defined command name
 | O
 
 | ExecMode
 | link:Enumerations-ExecutionMode[ExecutionMode]
-| SEQUENCE_PRIMARY 
+| ExecutionMode.SEQUENCE_PRIMARY 
 | Execution mode of the command
 | M
 
 | Priority
 | link:Enumerations-PriorityLevel[PriorityLevel]
-| NORMAL
+| PriorityLevel.NORMAL
 | Priority of the command
 | M
+
+| ProcessingMode
+| link:Enumerations-ProcessingMode[ProcessingMode]
+| ProcessingMode.BUFFERED
+| Parameter which determines the behavior towards the previously sent and still active or buffered commands
+| M 
+
+| SequenceFlag
+| link:Enumerations-SequenceFlag[SequenceFlag]
+| SequenceFlag.PRIMARY_SEQUENCE
+| Defines the target sequence in which the command will be executed
+| M
+
+| Execute
+| link:BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| Start of the command at the rising edge
+| M
+
+| ParCmd
+| <<CollisionDetectionParCmd>>
+| -
+| Command specific parameter
+| M
+|===
+====
+
+.VAR_IN_OUT 
+[%collapsible]
+====
+[cols="1,1,1,3,1", options="header"]
+|===
+| Parameter | Data Type | Default Value | Description | Required
 
 | AxesGroup
 | link:Structures-AxesGroup[AxesGroup]
@@ -72,37 +105,11 @@ Turn on/off the collision detection.
 | Robot group assigned to the function
 | M
 
-| Execute
-| link:BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
-| Start of the command at the rising edge
-| M
-
-| ParCmd
-| ParCmd
-| FALSE
-| Command specific parameter
-| M
 |===
 ====
 
 
-.Command Parameter (ParCmd)
-[%collapsible]
-====
-[cols="1,1,1,3,1", options="header"]
-|===
-| Parameter     | Data Type           | Default Value    | Description                                              | Required
-
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-|===
-====
-
-
-== :gear: Outputs: [[Outputs]]
-
-.Common
+.VAR_OUTPUT
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
@@ -123,19 +130,19 @@ Turn on/off the collision detection.
 
 | Error
 | link:BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Error occurred during execution. See ErrorID for details
 | M
 
 | ErrorID
 | link:BasicPrinciples-BasicDataTypes[WORD] 
-| 0
+| -
 | Error ID as raw value for error diagnosis
 | M
 
 | ErrorIDEnum
 | link:Enumerations-RobotLibraryErrorIdEnum[RobotLibraryErrorIdEnum]
-| NONE
+| -
 | Error ID as enumeration for error diagnosis
 | M
 
@@ -147,64 +154,137 @@ Turn on/off the collision detection.
 
 | WarningID
 | link:BasicPrinciples-BasicDataTypes[WORD] 
-| 0
+| -
 | Warning ID as raw value for identifying warnings
 | M
 
 | WarningIDEnum
 | link:Enumerations-RobotLibraryWarningIdEnum[RobotLibraryWarningIdEnum]
-| 0
+| -
 | Warning ID as enumeration for identifying warning
 | M
 
 | InfoID
 | link:BasicPrinciples-BasicDataTypes[WORD] 
-| 0
+| -
 | Info ID for as raw value for identifying additional information
 | M
 
 | InfoIDEnum
 | link:Enumerations-RobotLibraryInfoIdEnum[RobotLibraryInfoIdEnum]
-| 0
+| -
 | Info ID for as enumeration for identifying additional information 
 | M
 
 | Done
 | link:BasicPrinciples-BasicDataTypes[BOOL] 
-| FALSE
+| -
 | Command executed successfully
 | M
 
 | Busy
 | link:BasicPrinciples-BasicDataTypes[BOOL] 
-| FALSE
+| -
 | Function block is being processed
 | M
 
 | CommmandBuffered 
 | link:BasicPrinciples-BasicDataTypes[BOOL] 
-| FALSE
+| -
 | Command was transferred to the robot-controller and confirmed
 | M
 
-| OutCmd
-| OutCmd
+| CommandAborted 
+| link:BasicPrinciples-BasicDataTypes[BOOL] 
 | -
-| Command specific outputs
+| The command was aborted by another command
 | M
+
+| CommandInterrupted 
+| link:BasicPrinciples-BasicDataTypes[BOOL] 
+| -
+| TRUE, while command is interrupted during execution and can be continued
+| M
+
 |===
 ====
 
-.Command Outputs (OutCmd)
+== :gear: FB Structures: [[FB_Structures]]
+
+.CollisionDetectionParCmd [[CollisionDetectionParCmd]]
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
 |===
-| Parameter     | Data Type           | Default Value    | Description                                              | Required
+| Parameter | Data Type | Default Value | Description | Required
 
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
+| ProcessingMode
+| link:Enumerations-ProcessingMode[ProcessingMode]
+| -
+| Specifies the command execution behavior
+| 
+
+| ReactionMode
+| link:Enumerations-CollisionReactionMode[CollisionReactionMode]
+| -
+| Defines robot behavior after detecting a collision +
+At least one option must be supported
+| 
+
+| ActivateMonitoring
+| link:BasicPrinciples-BasicDataTypes[BOOL] 
+| -
+| TRUE = activate collision detection +
+FALSE = deactivate
+| 
+
+| ThresholdMode
+| link:Enumerations-ThresholdMode[ThresholdMode]
+| -
+| Defines threshold setting type +
+At least one option must be supported
+| 
+
+| Sensitivity
+| link:BasicPrinciples-BasicDataTypes[REAL] 
+| 100
+| Sensitivity level for all axes +
+• 0–99: below vendor default +
+• 100: vendor default +
+• 101–200: above vendor default
+| 
+
+| SensitivityAxis
+| ARRAY[0..6] OF link:BasicPrinciples-BasicDataTypes[REAL] 
+| 100
+| Sensitivity for each robot joint +
+Same scale as `Sensitivity` +
+J1 to J7 (if used)
+| 
+
+| LimitAxis
+| ARRAY[0..6] OF link:BasicPrinciples-BasicDataTypes[REAL] 
+| -
+| Manual torque thresholds per joint +
+Effective when `ThresholdMode = Manual`
+| 
+
+| UnitLimitAxis
+| link:BasicPrinciples-BasicDataTypes[USINT] 
+| -
+| Unit for `LimitAxis` values: +
+• 0: % (default) +
+• 1: Nm +
+• 2: mA
+| 
+
+| SequenceFlag
+| link:Enumerations-SequenceFlag[SequenceFlag]
+| —
+| Defines the target sequence in which the command will be executed
+| 
 |===
+
 ====
 
 

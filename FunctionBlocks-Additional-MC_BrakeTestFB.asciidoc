@@ -8,8 +8,8 @@ Classification: link:./Introduction-ProfileOptional[Optional functions]
 Quick Links :
 
 -  <<Description>> 
--  <<Inputs>> 
--  <<Outputs>> 
+-  <<FB_Variables>> 
+-  <<FB_Structures>> 
 -  <<TimingDiagram>> 
 -  <<Examples>> 
 -  <<AdditionalInformation>> 
@@ -21,9 +21,9 @@ Quick Links :
 Activate robot cycle brake test and give feedback to PLC.
 
 
-== :gear: Inputs: [[Inputs]]
+== :gear: FB Variables: [[FB_Variables]]
 
-.Common 
+.VAR_INPUT
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
@@ -50,21 +50,54 @@ Activate robot cycle brake test and give feedback to PLC.
 
 | Name
 | link:BasicPrinciples-BasicDataTypes[STRING(20)]
-| '<cmd_name>'
+| -
 | User defined command name
 | O
 
 | ExecMode
 | link:Enumerations-ExecutionMode[ExecutionMode]
-| SEQUENCE_PRIMARY
+| ExecutionMode.SEQUENCE_PRIMARY
 | Execution mode of the command
 | M
 
 | Priority
 | link:Enumerations-PriorityLevel[PriorityLevel]
-| NORMAL
+| PriorityLevel.NORMAL
 | Priority of the command
 | M
+
+| AbortingMode
+| link:Enumerations-AbortingMode[AbortingMode]
+| AbortingMode.BUFFER
+| Parameter which determines the behavior towards the previously sent and still active or buffered commands
+| M 
+
+| SequenceFlag
+| link:Enumerations-SequenceFlag[SequenceFlag]
+| SequenceFlag.PRIMARY_SEQUENCE
+| Defines the target sequence in which the command will be executed
+| M
+
+| Execute
+| link:BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| Start of the command at the rising edge
+| M
+
+| ParCmd
+| <<BrakeTestParCmd>>
+| -
+| Command specific parameter
+| M
+|===
+====
+
+.VAR_IN_OUT
+[%collapsible]
+====
+[cols="1,1,1,3,1", options="header"]
+|===
+| Parameter | Data Type | Default Value | Description | Required
 
 | AxesGroup
 | link:Structures-AxesGroup[AxesGroup]
@@ -72,37 +105,11 @@ Activate robot cycle brake test and give feedback to PLC.
 | Robot group assigned to the function
 | M
 
-| Execute
-| link:BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
-| Start of the command at the rising edge
-| M
-
-| ParCmd
-| ParCmd
-| FALSE
-| Command specific parameter
-| M
 |===
 ====
 
 
-.Command Parameter (ParCmd)
-[%collapsible]
-====
-[cols="1,1,1,3,1", options="header"]
-|===
-| Parameter     | Data Type           | Default Value    | Description                                              | Required
-
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-|===
-====
-
-
-== :gear: Outputs: [[Outputs]]
-
-.Common
+.VAR_OUTPUT
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
@@ -123,19 +130,19 @@ Activate robot cycle brake test and give feedback to PLC.
 
 | Error
 | link:BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Error occurred during execution. See ErrorID for details
 | M
 
 | ErrorID
 | link:BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Error ID as raw value for error diagnosis
 | M
 
 | ErrorIDEnum
 | link:Enumerations-RobotLibraryErrorIdEnum[RobotLibraryErrorIdEnum]
-| NONE
+| -
 | Error ID as enumeration for error diagnosis
 | M
 
@@ -147,63 +154,141 @@ Activate robot cycle brake test and give feedback to PLC.
 
 | WarningID
 | link:BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Warning ID as raw value for identifying warnings
 | M
 
 | WarningIDEnum
 | link:Enumerations-RobotLibraryWarningIdEnum[RobotLibraryWarningIdEnum]
-| 0
+| -
 | Warning ID as enumeration for identifying warning
 | M
 
 | InfoID
 | link:BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Info ID for as raw value for identifying additional information
 | M
 
 | InfoIDEnum
 | link:Enumerations-RobotLibraryInfoIdEnum[RobotLibraryInfoIdEnum]
-| 0
+| -
 | Info ID for as enumeration for identifying additional information 
 | M
 
 | Done
 | link:BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Command executed successfully
 | M
 
 | Busy
 | link:BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Function block is being processed
 | M
 
 | CommmandBuffered
 | link:BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Command was transferred to the robot-controller and confirmed
 | M 
 
+| Active
+| link:BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| During the realization of the brake test, the command controls the motion of the respective axis group. +
+TRUE: The brake test is being realized +
+FALSE: The brake test is not realized
+| M 
+
+| CommandAborted
+| link:BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| The command was aborted by another command
+| M 
+
+| CommandInterrupted
+| link:BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| TRUE, while command is interrupted during execution and can be continued
+| M 
+
+
 | OutCmd
-| OutCmd
+| <<BrakeTestOutCmd>>
 | -
 | Command specific outputs
 | M
 |===
 ====
 
-.Command Outputs (OutCmd)
+== :gear: FB Structures: [[FB_Structures]]
+
+.BrakeTestParCmd [[BrakeTestParCmd]]
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
 |===
-| Parameter     | Data Type           | Default Value    | Description                                              | Required
+| Parameter | Data Type | Default Value | Description | Required
 
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
+| RobotAxesActive
+| link:Structures-RobotAxesFlags[RobotAxesFlags]
+| TRUE
+| Defines which robot axes are activated for the brake test. +
+• TRUE (default): Axis activated +
+• FALSE: Axis deactivated 
+| 
+
+| ExternalAxesActive
+| link:Structures-ExternalAxesFlags[ExternalAxesFlags]
+| FALSE
+| Defines which external robot axes are activated for the brake test. +
+• TRUE: Axis activated +
+• FALSE (default): Axis deactivated +
+| 
+|===
+
+====
+
+.BrakeTestOutCmd [[BrakeTestOutCmd]]
+[%collapsible]
+====
+[cols="1,1,1,3,1", options="header"]
+|===
+| Parameter | Data Type | Default Value | Description | Required
+
+| RobotAxesStatus
+| link:Structures-RobotAxesFlags[RobotAxesFlags]
+| -
+| Result of the brake test for robot axes. +
+• TRUE: Test successful +
+• FALSE: Test failed 
+| 
+
+| ExternalAxesStatus
+| link:Structures-ExternalAxesFlags[ExternalAxesFlags]
+| -
+| Result of the brake test for external axes. +
+• TRUE: Test successful +
+• FALSE: Test failed
+| 
+
+| RobotAxesWarning
+| link:Structures-RobotAxesFlags[RobotAxesFlags]
+| -
+| Warning status for robot axes brakes. +
+• TRUE: One or more warnings available +
+• FALSE: No warning
+| 
+
+| ExternalAxesWarning
+| link:Structures-ExternalAxesFlags[ExternalAxesFlags]
+| -
+| Warning status for external axes brakes. +
+• TRUE: One or more warnings available +
+• FALSE: No warning
+| 
 |===
 ====
 

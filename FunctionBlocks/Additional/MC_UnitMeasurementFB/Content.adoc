@@ -9,8 +9,8 @@ Classification: link:./Introduction-ProfileOptional[Optional functions]
 Quick Links :
 
 -  <<Description>> 
--  <<Inputs>> 
--  <<Outputs>> 
+-  <<FB_Variables>> 
+-  <<FB_Structures>> 
 -  <<TimingDiagram>> 
 -  <<Examples>> 
 -  <<AdditionalInformation>> 
@@ -24,9 +24,9 @@ time for specified section of a job or signal output time of a
 specified signal.
 
 
-== :gear: Inputs: [[Inputs]]
+== :gear: FB_Variables: [[FB_Variables]]
 
-.Common 
+.VAR_INPUT
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
@@ -53,21 +53,43 @@ specified signal.
 
 | Name
 | link:BasicPrinciples-BasicDataTypes[STRING(20)]
-| '<cmd_name>'
+| -
 | User defined command name
 | O
 
 | ExecMode
 | link:Enumerations-ExecutionMode[ExecutionMode]
-| SEQUENCE_PRIMARY
+| ExecutionMode.SEQUENCE_PRIMARY
 | Execution mode of the command
 | M
 
 | Priority
 | link:Enumerations-PriorityLevel[PriorityLevel]
-| NORMAL
+| PriorityLevel.NORMAL
 | Priority of the command
 | M
+
+| Enable
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| Enable / Disable the command at rising / falling edge
+| M
+
+| ParCmd
+| <<UnitMeasurementParCmd>>
+| -
+| Command specific parameter
+| M
+|===
+====
+
+
+.VAR_IN_OUT 
+[%collapsible]
+====
+[cols="1,1,1,3,1", options="header"]
+|===
+| Parameter | Data Type | Default Value | Description | Required
 
 | AxesGroup
 | link:Structures-AxesGroup[AxesGroup]
@@ -75,37 +97,11 @@ specified signal.
 | Robot group assigned to the function
 | M
 
-| Enable
-| link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
-| Enable / Disable the command at rising / falling edge
-| M
-
-| ParCmd
-| ParCmd
-| FALSE
-| Command specific parameter
-| M
 |===
 ====
 
 
-.Command Parameter (ParCmd)
-[%collapsible]
-====
-[cols="1,1,1,3,1", options="header"]
-|===
-| Parameter     | Data Type           | Default Value    | Description                                              | Required
-
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-|===
-====
-
-
-== :gear: Outputs: [[Outputs]]
-
-.Common
+.VAR_OUTPUT
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
@@ -126,19 +122,19 @@ specified signal.
 
 | Error
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Error occurred during execution. See ErrorID for details
 |  
 
 | ErrorID
 | link:./BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Error ID as raw value for error diagnosis
 | M
 
 | ErrorIDEnum
 | link:Enumerations-RobotLibraryErrorIdEnum[RobotLibraryErrorIdEnum]
-| NONE
+| -
 | Error ID as enumeration for error diagnosis
 | M
 
@@ -150,63 +146,137 @@ specified signal.
 
 | WarningID
 | link:./BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Warning ID as raw value for identifying warnings
 | M
 
 | WarningIDEnum
 | link:Enumerations-RobotLibraryWarningIdEnum[RobotLibraryWarningIdEnum]
-| 0
+| -
 | Warning ID as enumeration for identifying warning
 | M
 
 | InfoID
 | link:./BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Info ID for as raw value for identifying additional information
 | M
 
 | InfoIDEnum
 | link:Enumerations-RobotLibraryInfoIdEnum[RobotLibraryInfoIdEnum]
-| 0
+| -
 | Info ID for as enumeration for identifying additional information
 | M
 
 | Enabled
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Command enabled successfully
 | M
 
 | Busy
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Function block is being processed
 | M
 
 | CommmandBuffered
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Command was transferred to the robot-controller and confirmed
 | M
 
+| ParameterAccepted
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| Receiving of input parameter values has been acknowledged by RC
+| M
+
 | OutCmd
-| OutCmd
+| <<UnitMeasurementOutCmd>>
 | -
 | Command specific outputs
 | M
 |===
 ====
 
-.Command Outputs (OutCmd)
+== :gear: FB_Structures: [[FB_Structures]]
+
+.UnitMeasurementParCmd [[UnitMeasurementParCmd]]
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
 |===
-| Parameter     | Data Type           | Default Value    | Description                                              | Required
+| Parameter | Data Type | Default Value | Description | Required
 
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
+| TriggerMode
+| link:Enumerations-TriggerModeMeasurement[TriggerModeMeasurement]
+| -
+| Defines how the measurement reacts to a trigger signal +
+At least one mode must be supported
+| 
+
+| NewMeasurement
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| Relevant when `TriggerMode = No trigger related behavior` +
+• TRUE: Start or update measurement +
+• FALSE: No new request
+| 
+
+| MeasuringMode
+| link:Enumerations-MeasuringUnitMode[MeasuringUnitMode]
+| -
+| Type of measurement to perform +
+Changing the mode during an active measurement returns an error +
+At least one mode must be supported
+| 
+
+| ListenerID
+| link:./BasicPrinciples-BasicDataTypes[SINT]
+| -
+| Trigger function ID: +
+• 0 (default): Execute immediately +
+• >0: Wait for corresponding `EmitterID` trigger
+| 
+|===
+
+====
+
+
+.UnitMeasurementOutCmd [[UnitMeasurementOutCmd]]
+[%collapsible]
+====
+[cols="1,1,1,3,1", options="header"]
+|===
+| Parameter | Data Type | Default Value | Description | Required
+
+| MeasurementActive
+| link:./BasicPrinciples-BasicDataTypes[SINT]
+| -
+| TRUE while the measurement is active
+| 
+
+| Result
+| link:./BasicPrinciples-BasicDataTypes[REAL]
+| -
+| Result of the measurement according to the `MeasuringMode`
+| 
+
+| OriginID
+| link:./BasicPrinciples-BasicDataTypes[INT]
+| -
+| Unique ID of the action triggered +
+• >0: Action started via FollowID +
+• <0: Action stopped via FollowID
+| 
+
+| InvocationCounter
+| link:./BasicPrinciples-BasicDataTypes[USINT]
+| —
+| Number of successful trigger-based command invocations +
+Relevant when `ListenerID > 0`
+| 
 |===
 ====
 
