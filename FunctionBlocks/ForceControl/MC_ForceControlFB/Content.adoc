@@ -9,8 +9,8 @@ Classification: link:./Introduction-ProfileOptional[Optional functions]
 Quick Links :
 
 -  <<Description>> 
--  <<Inputs>> 
--  <<Outputs>> 
+-  <<FB_Variables>> 
+-  <<FB_Structures>> 
 -  <<TimingDiagram>> 
 -  <<Examples>> 
 -  <<AdditionalInformation>> 
@@ -23,14 +23,14 @@ Enables the RC to apply user defined force/ torque through RA’s
 TCP movement.
 
 
-== :gear: Inputs: [[Inputs]]
+== :gear: FB Variables: [[FB_Variables]]
 
-.Common 
+.VAR_INPUT 
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
 |===
-| Parameter | Data Type | Default Value |                                                | Required
+| Parameter | Data Type | Default Value | | Required
 
 | InternalLogger
 | link:Interfaces-IMessageLogger[IMessageLogger]
@@ -52,21 +52,42 @@ TCP movement.
 
 | Name
 | link:BasicPrinciples-BasicDataTypes[STRING(20)]
-| '<cmd_name>'
+| -
 | User defined command name
 | O
 
 | ExecMode
 | link:Enumerations-ExecutionMode[ExecutionMode]
-| SEQUENCE_PRIMARY
+| ExecutionMode.CONTINUOUS
 | Execution mode of the command
 | M
 
 | Priority
 | link:Enumerations-PriorityLevel[PriorityLevel]
-| NORMAL
+| PriorityLevel.NORMAL
 | Priority of the command
 | M
+
+| Enable
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| Enable / Disable the command at rising / falling edge
+| M
+
+| ParCmd
+| <<ForceControlParCmd>>
+| -
+| Command specific parameter
+| M
+|===
+====
+
+.VAR_IN_OUT 
+[%collapsible]
+====
+[cols="1,1,1,3,1", options="header"]
+|===
+| Parameter | Data Type | Default Value | | Required
 
 | AxesGroup
 | link:Structures-AxesGroup[AxesGroup]
@@ -74,37 +95,10 @@ TCP movement.
 | Robot group assigned to the function
 | M
 
-| Enable
-| link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
-| Enable / Disable the command at rising / falling edge
-| M
-
-| ParCmd
-| ParCmd
-| FALSE
-| Command specific parameter
-| M
 |===
 ====
 
-
-.Command Parameter (ParCmd)
-[%collapsible]
-====
-[cols="1,1,1,3,1", options="header"]
-|===
-| Parameter     | Data Type           | Default Value    | Description                                              | Required
-
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-|===
-====
-
-
-== :gear: Outputs: [[Outputs]]
-
-.Common
+.VAR_OUTPUT
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
@@ -125,19 +119,19 @@ TCP movement.
 
 | Error
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Error occurred during execution. See ErrorID for details
 | M
 
 | ErrorID
 | link:./BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Error ID as raw value for error diagnosis
 | M
 
 | ErrorIDEnum
 | link:Enumerations-RobotLibraryErrorIdEnum[RobotLibraryErrorIdEnum]
-| NONE
+| -
 | Error ID as enumeration for error diagnosis
 | M
 
@@ -149,64 +143,149 @@ TCP movement.
 
 | WarningID
 | link:./BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Warning ID as raw value for identifying warnings
 | M
 
 | WarningIDEnum
 | link:Enumerations-RobotLibraryWarningIdEnum[RobotLibraryWarningIdEnum]
-| 0
+| -
 | Warning ID as enumeration for identifying warning
 | M
 
 | InfoID
 | link:./BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Info ID for as raw value for identifying additional information
 | M
 
 | InfoIDEnum
 | link:Enumerations-RobotLibraryInfoIdEnum[RobotLibraryInfoIdEnum]
-| 0
+| -
 | Info ID for as enumeration for identifying additional information
 | M
 
 | Valid
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | TRUE, while the following outputs return valid values: • ForceStatus
 | M
 
 | Busy
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Function block is being processed
 | M
 
 | CommmandBuffered
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Command was transferred to the robot-controller and confirmed
 | M
 
+| ParameterAccepted
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| Receiving of input parameter values has been acknowledged by RC
+| M
+
 | OutCmd
-| OutCmd
+| <<ForceControlOutCmd>>
 | -
 | Command specific outputs
 | M
 |===
 ====
 
-.Command Outputs (OutCmd)
+== :gear: FB Structures: [[FB_Structures]]
+
+.ForceControlParCmd  [[ForceControlParCmd]]
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
 |===
-| Parameter     | Data Type           | Default Value    | Description                                              | Required
+| Parameter | Data Type | Default Value | Description | Required
 
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
+| ReferenceType
+| link:Enumerations-ReferenceType[ReferenceType]
+| -
+| Type of coordinate system the force/torque values relate to
+| 
+
+| SensorValue
+| ARRAY[0..5] OF link:./BasicPrinciples-BasicDataTypes[REAL]
+| -
+| Current force/torque detected by the sensor +
+Used when sensor is connected to PLC
+| 
+
+| TargetValue
+| ARRAY[0..5] OF link:./BasicPrinciples-BasicDataTypes[REAL]
+| -
+| Desired force/torque setpoint values +
+Use `<> -99999.9999` to activate specific axis
+| 
+
+| ToolNo
+| link:./BasicPrinciples-BasicDataTypes[USINT]
+| -
+| Index of tool (e.g., flange or user-defined tool)
+| 
+
+| FrameNo
+| link:./BasicPrinciples-BasicDataTypes[USINT]
+| -
+| Frame index used for reference
+| 
+
+| ConnectionMode
+| link:Enumerations-SensorConnectionMode[SensorConnectionMode]
+| -
+| Sensor connection configuration
+| 
+
+| SensorFrame
+| ARRAY[0..5] OF link:./BasicPrinciples-BasicDataTypes[REAL]
+| -
+| Sensor position and orientation +
+Relative to flange or WCS depending on `FixedSensor`
+| 
+
+| CalibrationData
+| link:./BasicPrinciples-BasicDataTypes[USINT]
+| -
+| Index for payload calibration +
+Includes mass, CoG, orientation, inertia
+| 
+
+| TargetWindow
+| link:./BasicPrinciples-BasicDataTypes[REAL]
+| -
+| Allowed deviation from target force/torque to consider as reached
+| 
+
+| CompliantAxes
+| link:./BasicPrinciples-BasicDataTypes[BYTE]
+| -
+| Axes allowed for comp
+
+====
+
+
+.ForceControlOutCmd  [[ForceControlOutCmd]]
+[%collapsible]
+====
+[cols="1,1,1,3,1", options="header"]
 |===
+| Parameter | Data Type | Default Value | Description | Required
+
+| ForceStatus
+| link:Structures-ForceStatus[ForceStatus]
+| -
+| Current status of ForceControl and ForceLimit
+| 
+|===
+
 ====
 
 
