@@ -9,8 +9,8 @@ Classification: Core functions
 Quick Links :
 
 -  <<Description>> 
--  <<Inputs>> 
--  <<Outputs>> 
+-  <<FB_Variables>> 
+-  <<FB_Structures>> 
 -  <<TimingDiagram>> 
 -  <<Examples>> 
 -  <<AdditionalInformation>> 
@@ -22,9 +22,9 @@ Quick Links :
 Read the actual position cyclically.
 
 
-== :gear: Inputs: [[Inputs]]
+== :gear: FB Variables: [[FB_Variables]]
 
-.Common 
+.VAR_INPUT 
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
@@ -51,21 +51,42 @@ Read the actual position cyclically.
 
 | Name
 | link:BasicPrinciples-BasicDataTypes[STRING(20)]
-| '<cmd_name>'
+| -
 | User defined command name
 | O
 
 | ExecMode
 | link:Enumerations-ExecutionMode[ExecutionMode]
-| SEQUENCE_PRIMARY
+| ExecutionMode.PARALLEL
 | Execution mode of the command
 | M
 
 | Priority
 | link:Enumerations-PriorityLevel[PriorityLevel]
-| NORMAL
+| PriorityLevel.NORMAL
 | Priority of the command
 | M
+
+| Enable
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| Enable / Disable the command at rising / falling edge
+| M
+
+| ParCmd
+| <<ReadActualPositionCyclicParCmd>>
+| -
+| Command specific parameter
+| M
+|===
+====
+
+.VAR_IN_OUT
+[%collapsible]
+====
+[cols="1,1,1,3,1", options="header"]
+|===
+| Parameter | Data Type | Default Value | Description | Required
 
 | AxesGroup
 | link:Structures-AxesGroup[AxesGroup]
@@ -73,37 +94,10 @@ Read the actual position cyclically.
 | Robot group assigned to the function
 | M
 
-| Enable
-| link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
-| Enable / Disable the command at rising / falling edge
-| M
-
-| ParCmd
-| ParCmd
-| FALSE
-| Command specific parameter
-| M
 |===
 ====
 
-
-.Command Parameter (ParCmd)
-[%collapsible]
-====
-[cols="1,1,1,3,1", options="header"]
-|===
-| Parameter     | Data Type           | Default Value    | Description                                              | Required
-
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-|===
-====
-
-
-== :gear: Outputs: [[Outputs]]
-
-.Common
+.VAR_OUTPUT
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
@@ -124,19 +118,19 @@ Read the actual position cyclically.
 
 | Error
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Error occurred during execution. See ErrorID for details
 | M
 
 | ErrorID
 | link:./BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Error ID as raw value for error diagnosis
 | M
 
 | ErrorIDEnum
 | link:Enumerations-RobotLibraryErrorIdEnum[RobotLibraryErrorIdEnum]
-| NONE
+| -
 | Error ID as enumeration for error diagnosis
 | M
 
@@ -148,63 +142,186 @@ Read the actual position cyclically.
 
 | WarningID
 | link:./BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Warning ID as raw value for identifying warnings
 | M
 
 | WarningIDEnum
 | link:Enumerations-RobotLibraryWarningIdEnum[RobotLibraryWarningIdEnum]
-| 0
+| -
 | Warning ID as enumeration for identifying warning
 | M
 
 | InfoID
 | link:./BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Info ID for as raw value for identifying additional information
 | M
 
 | InfoIDEnum
 | link:Enumerations-RobotLibraryInfoIdEnum[RobotLibraryInfoIdEnum]
-| 0
+| -
 | Info ID for as enumeration for identifying additional information
 | M
 
 | Enabled
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Command enabled successfully
 | M
 
 | Busy
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Function block is being processed
 | M
 
 | CommmandBuffered
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Command was transferred to the robot-controller and confirmed
 | M
 
 | OutCmd
-| OutCmd
+| <<ReadActualPositionCyclicOutCmd>>
 | -
 | Command specific outputs
 | M
 |===
 ====
 
-.Command Outputs (OutCmd)
+== :gear: FB Structures: [[FB_Structures]]
+
+.ReadActualPositionCyclicParCmd [[ReadActualPositionCyclicParCmd]]
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
 |===
-| Parameter     | Data Type           | Default Value    | Description                                              | Required
+| Parameter | Data Type | Default Value | Description | Required
 
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
+| ReadCartesianPosition
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| Set TRUE to activate cyclic transmission of cartesian position without external axes.
+| 
+
+| ReadCartesianPositionExt
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| Set TRUE to activate cyclic transmission of external axes values of cartesian position.
+| 
+
+| ToolNo
+| link:./BasicPrinciples-BasicDataTypes[INT]
+| -
+| Index of tool of returned position.  
+• -1: Currently used tool on RC  
+•  0: Flange (default)  
+• 1..254: Tool frames
+| 
+
+| FrameNo
+| link:./BasicPrinciples-BasicDataTypes[INT]
+| -
+| Index of frame of returned position.  
+• -1: Currently used frame on RC  
+•  0: WCS (default)  
+• 1..254: User frames
+| 
+
+| ReadJointPosition
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| 
+| Set TRUE to activate cyclic transmission of joint position without external axes.
+| -
+
+| ReadJointPositionExt
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| Set TRUE to activate cyclic transmission of external axes values of joint position.
+| 
+|===
+====
+
+
+.ReadActualPositionCyclicOutCmd [[ReadActualPositionCyclicOutCmd]]
+[%collapsible]
+====
+[cols="1,1,1,3,1", options="header"]
+|===
+| Parameter | Data Type | Default Value | Description | Required
+
+| ReadingCartesianPosition
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| TRUE, while the output CartesianPosition returns valid values.
+| 
+
+| ReadingCartesianPositionExt
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| TRUE, while the output ExtCartesianPosition returns valid values.
+| 
+
+| ReadingJointPosition
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| TRUE, while the output JointPosition returns valid values.
+| 
+
+| ReadingJointPositionExt
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| TRUE, while the output ExtJointPosition returns valid values.
+| 
+
+| CurrentCoordinateSystem
+| link:Structures-CoordinateSystem[CoordinateSystem]
+| -
+| Tool and frame index of currently used tool and frame according to Table 6-40.
+| 
+
+| CartesianPosition
+| link:Structures-RobotCartesianPosition[RobotCartesianPosition]
+| -
+| Cyclically returned, absolute coordinates of current position in selected coordinate systems (see input parameters ToolNo and FrameNo).
+| 
+
+| CartesianPositionShort
+| link:Structures-RobotCartesianPositionShort[RobotCartesianPositionShort]
+| -
+| Cyclically returned, absolute coordinates of current position in selected coordinate systems (see input parameters ToolNo and FrameNo).
+| 
+
+| CartesianPositionExt
+| link:Structures-RobotCartesianPositionExt[RobotCartesianPositionExt]
+| -
+| Cyclically returned, absolute cartesian position of the external axes of the robot.
+| 
+
+| CoordinateSystem
+| link:Structures-CoordinateSystem[CoordinateSystem]
+| -
+| Tool and frame index of returned position according to Table 6-40.
+| 
+
+| JointPosition
+| link:Structures-RobotJointPosition[RobotJointPosition]
+| -
+| Cyclically returned, absolute joint position of the robot in Joint position.
+| 
+
+| JointPositionShort
+| link:Structures-RobotJointPositionShort[RobotJointPositionShort]
+| -
+| Cyclically returned, absolute short joint position of the robot in Joint position.
+| 
+
+| JointPositionExt
+| link:Structures-RobotJointPositionExt[RobotJointPositionExt]
+| -
+| Cyclically returned, absolute extended joint position of the external axes of the robot.
+| 
 |===
 ====
 

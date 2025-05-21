@@ -68,7 +68,7 @@ Redefine tracking position for conveyor tracking.
 | M
 
 | ProcessingMode
-| link:Enumerations-ProcessingMode[link:Enumerations-ProcessingMode[ProcessingMode]]
+| link:Enumerations-ProcessingMode[ProcessingMode]]
 | -
 | Processing Mode
 | M
