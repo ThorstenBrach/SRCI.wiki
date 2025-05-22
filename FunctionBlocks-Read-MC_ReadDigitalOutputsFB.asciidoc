@@ -9,8 +9,8 @@ Classification: link:./Introduction-ProfileExtended[Extended functions]
 Quick Links :
 
 -  <<Description>> 
--  <<Inputs>> 
--  <<Outputs>> 
+-  <<FB_Variables>> 
+-  <<FB_Structures>> 
 -  <<TimingDiagram>> 
 -  <<Examples>> 
 -  <<AdditionalInformation>> 
@@ -22,9 +22,9 @@ Quick Links :
 Read digital output group of RC.
 
 
-== :gear: Inputs: [[Inputs]]
+== :gear: FB Variables: [[FB_Variables]]
 
-.Common 
+.VAR_INPUT
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
@@ -51,21 +51,54 @@ Read digital output group of RC.
 
 | Name
 | link:BasicPrinciples-BasicDataTypes[STRING(20)]
-| '<cmd_name>'
+| -
 | User defined command name
 | O
 
 | ExecMode
 | link:Enumerations-ExecutionMode[ExecutionMode]
-| SEQUENCE_PRIMARY
+| ExecutionMode.PARALLEL
 | Execution mode of the command
 | M
 
 | Priority
 | link:Enumerations-PriorityLevel[PriorityLevel]
-| NORMAL
+| PriorityLevel.NORMAL
 | Priority of the command
 | M
+
+| ProcessingMode
+| link:Enumerations-ProcessingMode[ProcessingMode]
+| -
+| ProcessingMode
+| M
+
+| SequenceFlag
+| link:Enumerations-SequenceFlag[SequenceFlag]
+| -
+| Defines the target sequence in which the command will be executed For more information about the differentiation of sequences
+| M
+
+| Execute
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| Start of the command at the rising edge
+| M
+
+| ParCmd
+| <<ReadDigitalOutputsParCmd>>
+| -
+| Command specific parameter
+| M
+|===
+====
+
+.VAR_IN_OUT
+[%collapsible]
+====
+[cols="1,1,1,3,1", options="header"]
+|===
+| Parameter | Data Type | Default Value | Description | Required
 
 | AxesGroup
 | link:Structures-AxesGroup[AxesGroup]
@@ -73,37 +106,11 @@ Read digital output group of RC.
 | Robot group assigned to the function
 | M
 
-| Execute
-| link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
-| Start of the command at the rising edge
-| M
-
-| ParCmd
-| ParCmd
-| FALSE
-| Command specific parameter
-| M
 |===
 ====
 
 
-.Command Parameter (ParCmd)
-[%collapsible]
-====
-[cols="1,1,1,3,1", options="header"]
-|===
-| Parameter     | Data Type           | Default Value    | Description                                              | Required
-
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-|===
-====
-
-
-== :gear: Outputs: [[Outputs]]
-
-.Common
+.VAR_OUTPUT
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
@@ -124,19 +131,19 @@ Read digital output group of RC.
 
 | Error
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Error occurred during execution. See ErrorID for details
 | M
 
 | ErrorID
 | link:./BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Error ID as raw value for error diagnosis
 | M
 
 | ErrorIDEnum
 | link:Enumerations-RobotLibraryErrorIdEnum[RobotLibraryErrorIdEnum]
-| NONE
+| -
 | Error ID as enumeration for error diagnosis
 | M
 
@@ -148,63 +155,133 @@ Read digital output group of RC.
 
 | WarningID
 | link:./BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Warning ID as raw value for identifying warnings
 | M
 
 | WarningIDEnum
 | link:Enumerations-RobotLibraryWarningIdEnum[RobotLibraryWarningIdEnum]
-| 0
+| -
 | Warning ID as enumeration for identifying warning
 | M
 
 | InfoID
 | link:./BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Info ID for as raw value for identifying additional information
 | M
 
 | InfoIDEnum
 | link:Enumerations-RobotLibraryInfoIdEnum[RobotLibraryInfoIdEnum]
-| 0
+| -
 | Info ID for as enumeration for identifying additional information
 | M
 
 | Done
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Command executed successfully
 | M
 
 | Busy
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Function block is being processed
+| M
+
+| Valid
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| TRUE, while the following outputs return valid values: +
+  • Values
+| M
+
+| CommandAborted
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| The command was aborted by another command
 | M
 
 | CommmandBuffered
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Command was transferred to the robot-controller and confirmed
 | M
 
+| CommandInterrupted
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| TRUE, while command is interrupted during execution and can be continued
+| M
+
+| ParameterAccepted
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| Receiving of input parameter values has been acknowledged by RC
+| M
+
 | OutCmd
-| OutCmd
+| <<ReadDigitalOutputsOutCmd>>
 | -
 | Command specific outputs
 | M
 |===
 ====
 
-.Command Outputs (OutCmd)
+
+== :gear: FB Structures: [[FB_Structures]]
+
+.ReadDigitalOutputsParCmd [[ReadDigitalOutputsParCmd]]
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
 |===
-| Parameter     | Data Type           | Default Value    | Description                                              | Required
+| Parameter  | Data Type | Default Value | Description | Required
 
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
+| Index
+| ARRAY[0..4] OF link:./BasicPrinciples-BasicDataTypes[USINT]
+| -
+| Specifies the desired byte addresses that shall be read
+| 
+
+| ListenerID
+| link:./BasicPrinciples-BasicDataTypes[SINT]
+| -
+| ID of associated trigger function. +
+•  0: No Trigger (default) → No trigger related behavior +
+• >0: Trigger → Start executing when the trigger function with the identical EmitterID is triggered. +
+Always positive. 
+| 
+|===
+
+====
+
+.ReadDigitalOutputsOutCmd [[ReadDigitalOutputsOutCmd]]
+[%collapsible]
+====
+[cols="1,1,1,3,1", options="header"]
+|===
+| Parameter | Data Type | Default Value | Description | Required
+
+| InvocationCounter
+| link:./BasicPrinciples-BasicDataTypes[USINT]
+| -
+| Relates to ListenerID >0. Number of successful trigger-based command invocations. 
+| 
+
+| OriginID
+| link:./BasicPrinciples-BasicDataTypes[INT]
+| -
+| Unique system-generated ID of the "Action" when the function is triggered. +
+• >0: The "Action" is started by the trigger function with identical FollowID. +
+• <0: The "Action" is stopped by the trigger function with identical FollowID. 
+| 
+
+| Values
+| ARRAY[0..4] OF link:./BasicPrinciples-BasicDataTypes[BYTE]
+| -
+| Returned values of digital outputs
+| 
 |===
 ====
 

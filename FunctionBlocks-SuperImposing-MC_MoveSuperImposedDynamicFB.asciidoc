@@ -9,8 +9,8 @@ Classification: link:./Introduction-ProfileOptional[Optional functions]
 Quick Links :
 
 -  <<Description>> 
--  <<Inputs>> 
--  <<Outputs>> 
+-  <<FB_Variables>> 
+-  <<FB_Structures>> 
 -  <<TimingDiagram>> 
 -  <<Examples>> 
 -  <<AdditionalInformation>> 
@@ -22,9 +22,9 @@ Quick Links :
 Activate superimposed motion of TCP to defined motion.
 
 
-== :gear: Inputs: [[Inputs]]
+== :gear: FB Variables: [[FB_Variables]]
 
-.Common 
+.VAR_INPUT 
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
@@ -51,21 +51,48 @@ Activate superimposed motion of TCP to defined motion.
 
 | Name
 | link:BasicPrinciples-BasicDataTypes[STRING(20)]
-| '<cmd_name>'
+| -
 | User defined command name
 | O
 
 | ExecMode
 | link:Enumerations-ExecutionMode[ExecutionMode]
-| SEQUENCE_PRIMARY
+| ExecutionMode.SEQUENCE_PRIMARY
 | Execution mode of the command
 | M
 
 | Priority
 | link:Enumerations-PriorityLevel[PriorityLevel]
-| NORMAL
+| PriorityLevel.NORMAL
 | Priority of the command
 | M
+
+| ProcessingMode
+| link:Enumerations-ProcessingMode[ProcessingMode]
+| -
+| ProcessingMode
+| M
+
+| Enable
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| Enable / Disable the command at rising / falling edge
+| M
+
+| ParCmd
+| <<MoveSuperImposedParCmd>>
+| -
+| Command specific parameter
+| M
+|===
+====
+
+.VAR_IN_OUT
+[%collapsible]
+====
+[cols="1,1,1,3,1", options="header"]
+|===
+| Parameter | Data Type | Default Value | Description | Required
 
 | AxesGroup
 | link:Structures-AxesGroup[AxesGroup]
@@ -73,37 +100,11 @@ Activate superimposed motion of TCP to defined motion.
 | Robot group assigned to the function
 | M
 
-| Enable
-| link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
-| Enable / Disable the command at rising / falling edge
-| M
-
-| ParCmd
-| ParCmd
-| FALSE
-| Command specific parameter
-| M
 |===
 ====
 
 
-.Command Parameter (ParCmd)
-[%collapsible]
-====
-[cols="1,1,1,3,1", options="header"]
-|===
-| Parameter     | Data Type           | Default Value    | Description                                              | Required
-
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-|===
-====
-
-
-== :gear: Outputs: [[Outputs]]
-
-.Common
+.VAR_OUTPUT
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
@@ -124,19 +125,19 @@ Activate superimposed motion of TCP to defined motion.
 
 | Error
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Error occurred during execution. See ErrorID for details
 | M
 
 | ErrorID
 | link:./BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Error ID as raw value for error diagnosis
 | M
 
 | ErrorIDEnum
 | link:Enumerations-RobotLibraryErrorIdEnum[RobotLibraryErrorIdEnum]
-| NONE
+| -
 | Error ID as enumeration for error diagnosis
 | M
 
@@ -148,64 +149,199 @@ Activate superimposed motion of TCP to defined motion.
 
 | WarningID
 | link:./BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Warning ID as raw value for identifying warnings
 | M
 
 | WarningIDEnum
 | link:Enumerations-RobotLibraryWarningIdEnum[RobotLibraryWarningIdEnum]
-| 0
+| -
 | Warning ID as enumeration for identifying warning
 | M
 
 | InfoID
 | link:./BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Info ID for as raw value for identifying additional information
 | M
 
 | InfoIDEnum
 | link:Enumerations-RobotLibraryInfoIdEnum[RobotLibraryInfoIdEnum]
-| 0
+| -
 | Info ID for as enumeration for identifying additional information
-| M
-
-| Active
-| link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
-| The command takes control of the motion of the according axis group
 | M
 
 | Busy
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Function block is being processed
+| M
+
+| Done
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| Command executed successfully
+| M
+
+| Active
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| The command takes control of the motion of the according axis group
 | M
 
 | CommmandBuffered
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Command was transferred to the robot-controller and confirmed
 | M
 
+| ParameterAccepted
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| Receiving of input parameter values has been acknowledged by RC
+| M
+
 | OutCmd
-| OutCmd
+| <<MoveSuperImposedOutCmd>>
 | -
 | Command specific outputs
 | M
 |===
 ====
 
-.Command Outputs (OutCmd)
+== :gear: FB Structures: [[FB_Structures]]
+
+.MoveSuperImposedParCmd [[MoveSuperImposedParCmd]]
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
 |===
-| Parameter     | Data Type           | Default Value    | Description                                              | Required
+| Parameter | Data Type | Default Value | Description | Required
 
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
+| Offset
+| link:Structures-RobotCartesianPosition[RobotCartesianPosition]
+| -
+| Additional distance and orientation for superimposed positioning
+| 
+
+| ReferenceType
+| link:Enumerations-ReferenceType[ReferenceType]
+| -
+| Defines the type of reference coordinate system for the offset position
+| 
+
+| VelocityDiffRate
+| link:./BasicPrinciples-BasicDataTypes[REAL]
+| -
+| Maximum velocity difference of the additional motion (not necessarily reached). +
+• > 0%: Use specified value +
+• ≤ 0%: Use velocity defined by the move command that is superimposed. If no motion is active, use internal minimal velocity (default)
+| 
+
+| AccelerationDiffRate
+| link:./BasicPrinciples-BasicDataTypes[REAL]
+| -
+| Maximum acceleration difference of the additional motion (not necessarily reached). +
+• <0%: Use default acceleration (default) +
+•  0%: Use internal minimal acceleration +
+•100%: Use maximal reference acceleration 
+| 
+
+| DecelerationDiffRate
+| link:./BasicPrinciples-BasicDataTypes[REAL]
+| -
+| Maximum deceleration difference of the additional motion (not necessarily reached). +
+• <0%: Use default deceleration (default) +
+•  0%: Use internal minimal deceleration +
+•100%: Use maximal reference deceleration 
+| 
+
+| JerkDiffRate
+| link:./BasicPrinciples-BasicDataTypes[REAL]
+| -
+| Maximum jerk difference of the additional motion (not necessarily reached). +
+• <0%: Use default jerk (default) +
+•  0%: Use internal minimal jerk +
+•100%: Use maximal reference jerk 
+| 
+
+| ToolNo
+| link:./BasicPrinciples-BasicDataTypes[USINT]
+| -
+| Index of tool. +
+•      0: Flange (default) +
+• 1..254: Tool frames
+| 
+
+| FrameNo
+| link:./BasicPrinciples-BasicDataTypes[USINT]
+| -
+| Index of frame. +
+•      0: WCS (default) +
+• 1..254: User frames
+| 
+
+| ListenerID
+| link:./BasicPrinciples-BasicDataTypes[SINT]
+| -
+| ID of the trigger function that may be triggered. +
+•  0: Immediately (default) → Start executing this function immediately +
+• >0: Trigger → Start when trigger with identical positive EmitterID is called +
+   Stop when trigger with identical negative EmitterID is called
+| 
+
+| EmitterID
+| ARRAY[0..3] OF link:./BasicPrinciples-BasicDataTypes[SINT]
+| 0
+| ID of the Action to be executed when this command is active. +
+• >0: Start Action → Start Action with identical ListenerID +
+• <0: Stop Action → Stop Action with identical ListenerID +
+•  0: No trigger (default) → No Action triggered during execution
+| 
 |===
+
+====
+
+
+.MoveSuperImposedOutCmd [[MoveSuperImposedOutCmd]]
+[%collapsible]
+====
+[cols="1,1,1,3,1", options="header"]
+|===
+| Parameter | Data Type | Default Value | Description | Required
+
+| RemainingDistance
+| link:./BasicPrinciples-BasicDataTypes[REAL]
+| -
+| Distance-to-go of the current job. +
+• -1: No valid value because move command is not yet active (valid values are pending) or not supported by RC +
+• >0: Actual distance between current and target position +
+•  0: Target position reached
+| 
+
+| Progress
+| link:./BasicPrinciples-BasicDataTypes[REAL]
+| -
+| Percentage of already traversed distance of the current job. +
+If not supported: • -1
+| 
+
+| OriginID
+| link:./BasicPrinciples-BasicDataTypes[DINT]
+| -
+| Unique system-generated ID of the "Action" when the function is triggered. +
+• >0: The "Action" is started by the trigger function with identical FollowID. +
+• <0: The "Action" is stopped by the trigger function with identical FollowID.
+
+| 
+
+| InvocationCounter
+| link:./BasicPrinciples-BasicDataTypes[USINT]
+| -
+| Relates to ListenerID >0. Number of successful trigger-based command invocations. 
+| 
+|===
+
 ====
 
 
