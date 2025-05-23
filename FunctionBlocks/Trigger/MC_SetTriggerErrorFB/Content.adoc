@@ -9,8 +9,8 @@ Classification: link:./Introduction-ProfileExtended[Extended functions]
 Quick Links :
 
 -  <<Description>> 
--  <<Inputs>> 
--  <<Outputs>> 
+-  <<FB_Variables>> 
+-  <<FB_Structures>> 
 -  <<TimingDiagram>> 
 -  <<Examples>> 
 -  <<AdditionalInformation>> 
@@ -22,9 +22,9 @@ Quick Links :
 Trigger "Actions" based on incoming error event.
 
 
-== :gear: Inputs: [[Inputs]]
+== :gear: FB Variables: [[FB_Variables]]
 
-.Common 
+.VAR_INPUT 
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
@@ -51,21 +51,48 @@ Trigger "Actions" based on incoming error event.
 
 | Name
 | link:BasicPrinciples-BasicDataTypes[STRING(20)]
-| '<cmd_name>'
+| -
 | User defined command name
 | O
 
 | ExecMode
 | link:Enumerations-ExecutionMode[ExecutionMode]
-| SEQUENCE_PRIMARY
+| ExecutionMode.PARALLEL
 | Execution mode of the command
 | M
 
 | Priority
 | link:Enumerations-PriorityLevel[PriorityLevel]
-| NORMAL
+| PriorityLevel.NORMAL
 | Priority of the command
 | M
+
+| ProcessingMode
+| link:Enumerations-ProcessingMode[ProcessingMode]
+| -
+| ProcessingMode
+| M
+
+| Execute
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| Start of the command at the rising edge
+| M
+
+| ParCmd
+| <<SetTriggerErrorParCmd>>
+| -
+| Command specific parameter
+| M
+|===
+====
+
+.VAR_IN_OUT
+[%collapsible]
+====
+[cols="1,1,1,3,1", options="header"]
+|===
+| Parameter | Data Type | Default Value | Description | Required
 
 | AxesGroup
 | link:Structures-AxesGroup[AxesGroup]
@@ -73,37 +100,11 @@ Trigger "Actions" based on incoming error event.
 | Robot group assigned to the function
 | M
 
-| Execute
-| link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
-| Start of the command at the rising edge
-| M
-
-| ParCmd
-| ParCmd
-| FALSE
-| Command specific parameter
-| M
 |===
 ====
 
 
-.Command Parameter (ParCmd)
-[%collapsible]
-====
-[cols="1,1,1,3,1", options="header"]
-|===
-| Parameter     | Data Type           | Default Value    | Description                                              | Required
-
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-|===
-====
-
-
-== :gear: Outputs: [[Outputs]]
-
-.Common
+.VAR_OUTPUT
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
@@ -124,19 +125,19 @@ Trigger "Actions" based on incoming error event.
 
 | Error
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Error occurred during execution. See ErrorID for details
 | M
 
 | ErrorID
 | link:./BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Error ID as raw value for error diagnosis
 | M
 
 | ErrorIDEnum
 | link:Enumerations-RobotLibraryErrorIdEnum[RobotLibraryErrorIdEnum]
-| NONE
+| -
 | Error ID as enumeration for error diagnosis
 | M
 
@@ -148,64 +149,138 @@ Trigger "Actions" based on incoming error event.
 
 | WarningID
 | link:./BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Warning ID as raw value for identifying warnings
 | M
 
 | WarningIDEnum
 | link:Enumerations-RobotLibraryWarningIdEnum[RobotLibraryWarningIdEnum]
-| 0
+| -
 | Warning ID as enumeration for identifying warning
 | M
 
 | InfoID
 | link:./BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Info ID for as raw value for identifying additional information
 | M
 
 | InfoIDEnum
 | link:Enumerations-RobotLibraryInfoIdEnum[RobotLibraryInfoIdEnum]
-| 0
+| -
 | Info ID for as enumeration for identifying additional information
 | M
 
 | Done
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Command executed successfully
 | M
 
 | Busy
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Function block is being processed
 | M
 
 | CommmandBuffered
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Command was transferred to the robot-controller and confirmed
 | M
 
+| MonitoringActive
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| TRUE, when the monitoring of the input parameter values is active
+| M
+
 | OutCmd
-| OutCmd
+| <<SetTriggerErrorOutCmd>>
 | -
 | Command specific outputs
 | M
 |===
 ====
 
-.Command Outputs (OutCmd)
+== :gear: FB Structures: [[FB_Structures]]
+
+.SetTriggerErrorParCmd [[SetTriggerErrorParCmd]]
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
 |===
-| Parameter     | Data Type           | Default Value    | Description                                              | Required
+| Parameter | Data Type | Default Value | Description | Required
 
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
+| Mode
+| link:Enumerations-ErrorTriggerMode[ErrorTriggerMode]
+| -
+| Defines error origin through which the associated Action will be triggered
+| 
+
+| MessageCodes
+| ARRAY[0..link:Constants-Parameter[RobotLibraryParameter.MESSAGE_CODES_MAX]] OF link:./BasicPrinciples-BasicDataTypes[DWORD]
+| -
+| Defines message codes through which the associated Action will be triggered (relevant for Mode 6 and 7)
+| 
+
+| IncludeParameterValidation
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| Defines if parametrization messages are included (relates to Mode 0 to 5). +
+• FALSE (default): Do not include incorrect parametrization +
+• TRUE: Include incorrect parametrization
+| 
+
+| ListenerID
+| link:./BasicPrinciples-BasicDataTypes[SINT]
+| -
+| ID of associated trigger function. +
+•  0: Immediately (default) → Start executing this function immediately +
+• >0: Trigger → Start executing when the trigger function with the identical EmitterID is triggered +
+Always positive. 
+| 
+
+| EmitterID
+| link:./BasicPrinciples-BasicDataTypes[SINT]
+| -
+| ID of the Action function that will be executed when the trigger condition is met. +
+• >0: Start Action → Start executing the Action function with the identical ListenerID +
+• <0: Stop Action → Stop executing the Action function with the identical ListenerID +
+•  0: Undefined (default) → Function returns an error message if no EmitterID is defined 
+| 
 |===
+
+====
+
+.SetTriggerErrorOutCmd [[SetTriggerErrorOutCmd]]
+[%collapsible]
+====
+[cols="1,1,1,3,1", options="header"]
+|===
+| Parameter | Data Type | Default Value | Description | Required
+
+| OriginID
+| link:./BasicPrinciples-BasicDataTypes[INT]
+| -
+| Unique system-generated ID of the "Action" when the function is triggered. +
+• >0: The "Action" is started by the trigger function with identical FollowID. +
+• <0: The "Action" is stopped by the trigger function with identical FollowID. 
+| 
+
+| InvocationCounter
+| link:./BasicPrinciples-BasicDataTypes[USINT]
+| -
+| Relates to ListenerID >0. Number of successful trigger-based command invocations.
+| 
+
+| FollowID
+| link:./BasicPrinciples-BasicDataTypes[DINT]
+| -
+| Unique system-generated ID of the trigger function when the function is called by user.
+| 
+|===
+
 ====
 
 

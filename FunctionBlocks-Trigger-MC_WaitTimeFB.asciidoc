@@ -9,8 +9,8 @@ Classification: link:./Introduction-ProfileExtended[Extended functions]
 Quick Links :
 
 -  <<Description>> 
--  <<Inputs>> 
--  <<Outputs>> 
+-  <<FB_Variables>> 
+-  <<FB_Structures>> 
 -  <<TimingDiagram>> 
 -  <<Examples>> 
 -  <<AdditionalInformation>> 
@@ -22,9 +22,9 @@ Quick Links :
 Set wait command between motion commands.
 
 
-== :gear: Inputs: [[Inputs]]
+== :gear: FB Variables: [[FB_Variables]]
 
-.Common 
+.VAR_INPUT 
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
@@ -51,21 +51,54 @@ Set wait command between motion commands.
 
 | Name
 | link:BasicPrinciples-BasicDataTypes[STRING(20)]
-| '<cmd_name>'
+| -
 | User defined command name
 | O
 
 | ExecMode
 | link:Enumerations-ExecutionMode[ExecutionMode]
-| SEQUENCE_PRIMARY 
+| ExecutionMode.SEQUENCE_PRIMARY 
 | Execution mode of the command
 | M
 
 | Priority
 | link:Enumerations-PriorityLevel[PriorityLevel]
-| NORMAL
+| PriorityLevel.NORMAL
 | Priority of the command
 | M
+
+| AbortingMode
+| link:Enumerations-AbortingMode[AbortingMode]
+| -
+| Parameter which determines the behavior towards the previously sent and still active or buffered commands
+| M
+
+| SequenceFlag
+| link:Enumerations-SequenceFlag[SequenceFlag]
+| -
+| Defines the target sequence in which the command will be executed
+| M
+
+| Execute
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| Start of the command at the rising edge
+| M
+
+| ParCmd
+| <<WaitTimeParCmd>>
+| -
+| Command specific parameter
+| M
+|===
+====
+
+.VAR_IN_OUT
+[%collapsible]
+====
+[cols="1,1,1,3,1", options="header"]
+|===
+| Parameter | Data Type | Default Value | Description | Required
 
 | AxesGroup
 | link:Structures-AxesGroup[AxesGroup]
@@ -73,37 +106,11 @@ Set wait command between motion commands.
 | Robot group assigned to the function
 | M
 
-| Execute
-| link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
-| Start of the command at the rising edge
-| M
-
-| ParCmd
-| ParCmd
-| FALSE
-| Command specific parameter
-| M
 |===
 ====
 
 
-.Command Parameter (ParCmd)
-[%collapsible]
-====
-[cols="1,1,1,3,1", options="header"]
-|===
-| Parameter     | Data Type           | Default Value    | Description                                              | Required
-
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-|===
-====
-
-
-== :gear: Outputs: [[Outputs]]
-
-.Common
+.VAR_OUTPUT
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
@@ -124,19 +131,19 @@ Set wait command between motion commands.
 
 | Error
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Error occurred during execution. See ErrorID for details
 | M
 
 | ErrorID
 | link:./BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Error ID as raw value for error diagnosis
 | M
 
 | ErrorIDEnum
 | link:Enumerations-RobotLibraryErrorIdEnum[RobotLibraryErrorIdEnum]
-| NONE
+| -
 | Error ID as enumeration for error diagnosis
 | M
 
@@ -148,63 +155,84 @@ Set wait command between motion commands.
 
 | WarningID
 | link:./BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Warning ID as raw value for identifying warnings
 | M
 
 | WarningIDEnum
 | link:Enumerations-RobotLibraryWarningIdEnum[RobotLibraryWarningIdEnum]
-| 0
+| -
 | Warning ID as enumeration for identifying warning
 | M
 
 | InfoID
 | link:./BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Info ID for as raw value for identifying additional information
 | M
 
 | InfoIDEnum
 | link:Enumerations-RobotLibraryInfoIdEnum[RobotLibraryInfoIdEnum]
-| 0
+| -
 | Info ID for as enumeration for identifying additional information
 | M
 
 | Done
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Command executed successfully
 | M
 
 | Busy
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Function block is being processed
 | M
 
 | CommmandBuffered
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Command was transferred to the robot-controller and confirmed
 | M
 
 | OutCmd
-| OutCmd
+| <<WaitTimeOutCmd>>
 | -
 | Command specific outputs
 | M
 |===
 ====
 
-.Command Outputs (OutCmd)
+== :gear: FB Structures: [[FB_Structures]]
+
+.WaitTimeParCmd [[WaitTimeParCmd]]
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
 |===
-| Parameter     | Data Type           | Default Value    | Description                                              | Required
+| Parameter  | Data Type | Default Value | Description | Required
 
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
+| WaitTime
+| link:./BasicPrinciples-BasicDataTypes[UDINT]
+| -
+| Duration [ms] of the waiting time. The value must be positive.
+| 
+|===
+
+====
+
+.WaitTimeOutCmd [[WaitTimeOutCmd]]
+[%collapsible]
+====
+[cols="1,1,1,3,1", options="header"]
+|===
+| Parameter | Data Type | Default Value | Description | Required
+
+| ElapsedTime
+| link:./BasicPrinciples-BasicDataTypes[UDINT]
+| -
+| Current time value [ms] that has elapsed since the command started executing.
+| 
 |===
 ====
 

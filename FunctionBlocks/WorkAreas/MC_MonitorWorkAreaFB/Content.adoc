@@ -9,8 +9,8 @@ Classification: link:./Introduction-ProfileOptional[Optional functions]
 Quick Links :
 
 -  <<Description>> 
--  <<Inputs>> 
--  <<Outputs>> 
+-  <<FB_Variables>> 
+-  <<FB_Structures>> 
 -  <<TimingDiagram>> 
 -  <<Examples>> 
 -  <<AdditionalInformation>> 
@@ -22,9 +22,9 @@ Quick Links :
 Monitor enabled work areas.
 
 
-== :gear: Inputs: [[Inputs]]
+== :gear: FB Variables: [[FB_Variables]]
 
-.Common 
+.VAR_INPUT 
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
@@ -51,19 +51,19 @@ Monitor enabled work areas.
 
 | Name
 | link:BasicPrinciples-BasicDataTypes[STRING(20)]
-| '<cmd_name>'
+| -
 | User defined command name
 | O
 
 | ExecMode
 | link:Enumerations-ExecutionMode[ExecutionMode]
-| SEQUENCE_PRIMARY
+| ExecutionMode.PARALLEL
 | Execution mode of the command
 | M
 
 | Priority
 | link:Enumerations-PriorityLevel[PriorityLevel]
-| NORMAL
+| PriorityLevel.NORMAL
 | Priority of the command
 | M
 
@@ -75,35 +75,36 @@ Monitor enabled work areas.
 
 | Enable
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Enable / Disable the command at rising / falling edge
 | M
 
 | ParCmd
-| ParCmd
-| FALSE
+| <<MonitorWorkAreaParCmd>>
+| -
 | Command specific parameter
 | M
 |===
 ====
 
-
-.Command Parameter (ParCmd)
+.VAR_IN_OUT
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
 |===
-| Parameter     | Data Type           | Default Value    | Description                                              | Required
+| Parameter | Data Type | Default Value | Description | Required
 
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
+| AxesGroup
+| link:Structures-AxesGroup[AxesGroup]
+| -
+| Robot group assigned to the function
+| M
+
 |===
 ====
 
 
-== :gear: Outputs: [[Outputs]]
-
-.Common
+.VAR_OUTPUT
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
@@ -124,19 +125,19 @@ Monitor enabled work areas.
 
 | Error
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Error occurred during execution. See ErrorID for details
 | M
 
 | ErrorID
 | link:./BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Error ID as raw value for error diagnosis
 | M
 
 | ErrorIDEnum
 | link:Enumerations-RobotLibraryErrorIdEnum[RobotLibraryErrorIdEnum]
-| NONE
+| -
 | Error ID as enumeration for error diagnosis
 | M
 
@@ -148,63 +149,97 @@ Monitor enabled work areas.
 
 | WarningID
 | link:./BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Warning ID as raw value for identifying warnings
 | M
 
 | WarningIDEnum
 | link:Enumerations-RobotLibraryWarningIdEnum[RobotLibraryWarningIdEnum]
-| 0
+| -
 | Warning ID as enumeration for identifying warning
 | M
 
 | InfoID
 | link:./BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Info ID for as raw value for identifying additional information
 | M
 
 | InfoIDEnum
 | link:Enumerations-RobotLibraryInfoIdEnum[RobotLibraryInfoIdEnum]
-| 0
+| -
 | Info ID for as enumeration for identifying additional information
 | M
 
 | Valid
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | TRUE, while the following outputs return valid values • ActivationState • MonitoringState 
 | M
 
 | Busy
 | link:./BasicPrinciples-BasicDataTypes[BOOL]link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Function block is being processed
 | M
 
 | CommmandBuffered 
 | link:./BasicPrinciples-BasicDataTypes[BOOL] 
-| FALSE
+| -
 | Command was transferred to the robot-controller and confirmed
 | M
 
+| ParameterAccepted 
+| link:./BasicPrinciples-BasicDataTypes[BOOL] 
+| -
+| Receiving of input parameter values has been acknowledged by RC
+| M
+
 | OutCmd
-| OutCmd
+| <<MonitorWorkAreaOutCmd>>
 | -
 | Command specific outputs
 | M
 |===
 ====
 
-.Command Outputs (OutCmd)
+== :gear: FB_Structures: [[FB_Structures]]
+
+.MonitorWorkAreaParCmd [[MonitorWorkAreaParCmd]]
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
 |===
-| Parameter     | Data Type           | Default Value    | Description                                              | Required
+| Parameter | Data Type | Default Value | Description | Required
 
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
+| WorkAreaNo
+| link:./BasicPrinciples-BasicDataTypes[USINT]
+| -
+| Index of the robot work area to be monitored. +
+Valid range: 0 (default) .. 254
+| 
+|===
+
+====
+
+.MonitorWorkAreaOutCmd [[MonitorWorkAreaOutCmd]]
+[%collapsible]
+====
+[cols="1,1,1,3,1", options="header"]
+|===
+| Parameter | Data Type | Default Value | Description | Required
+
+| ActivationState
+| link:./BasicPrinciples-BasicDataTypes[WORD]
+| -
+| Bitfield: each bit returns `TRUE` if the corresponding work area (by index) is **active**.
+| 
+
+| MonitoringState
+| link:./BasicPrinciples-BasicDataTypes[WORD]
+| -
+| Bitfield: each bit returns `TRUE` if a **violation** is reported for the corresponding work area.
+| 
 |===
 ====
 

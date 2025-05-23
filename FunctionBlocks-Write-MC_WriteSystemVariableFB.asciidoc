@@ -9,8 +9,8 @@ Classification: link:./Introduction-ProfileExtended[Extended functions]
 Quick Links :
 
 -  <<Description>> 
--  <<Inputs>> 
--  <<Outputs>> 
+-  <<FB_Variables>> 
+-  <<FB_Structures>> 
 -  <<TimingDiagram>> 
 -  <<Examples>> 
 -  <<AdditionalInformation>> 
@@ -22,9 +22,9 @@ Quick Links :
 Change value of specific vendor parameter.
 
 
-== :gear: Inputs: [[Inputs]]
+== :gear: FB Variables: [[FB_Variables]]
 
-.Common 
+.VAR_INPUT 
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
@@ -51,21 +51,55 @@ Change value of specific vendor parameter.
 
 | Name
 | link:BasicPrinciples-BasicDataTypes[STRING(20)]
-| '<cmd_name>'
+| -
 | User defined command name
 | O
 
 | ExecMode
 | link:Enumerations-ExecutionMode[ExecutionMode]
-| SEQUENCE_PRIMARY 
+| ExecutionMode.SEQUENCE_PRIMARY 
 | Execution mode of the command
 | M
 
 | Priority
 | link:Enumerations-PriorityLevel[PriorityLevel]
-| NORMAL
+| PriorityLevel.NORMAL
 | Priority of the command
 | M
+
+| ProcessingMode
+| link:Enumerations-ProcessingMode[ProcessingMode]
+| -
+| ProcessingMode
+| M
+
+| SequenceFlag
+| link:Enumerations-SequenceFlag[SequenceFlag]
+| -
+| Defines the target sequence in which the command will be executed
+| M
+
+| Execute
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| Start of the command at the rising edge
+| M
+
+| ParCmd
+| <<WriteSystemVariableParCmd>>
+| -
+| Command specific parameter
+| M
+|===
+====
+
+
+.VAR_IN_OUT
+[%collapsible]
+====
+[cols="1,1,1,3,1", options="header"]
+|===
+| Parameter | Data Type | Default Value | Description | Required
 
 | AxesGroup
 | link:Structures-AxesGroup[AxesGroup]
@@ -73,37 +107,11 @@ Change value of specific vendor parameter.
 | Robot group assigned to the function
 | M
 
-| Execute
-| link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
-| Start of the command at the rising edge
-| M
-
-| ParCmd
-| ParCmd
-| FALSE
-| Command specific parameter
-| M
 |===
 ====
 
 
-.Command Parameter (ParCmd)
-[%collapsible]
-====
-[cols="1,1,1,3,1", options="header"]
-|===
-| Parameter     | Data Type           | Default Value    | Description                                              | Required
-
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-|===
-====
-
-
-== :gear: Outputs: [[Outputs]]
-
-.Common
+.VAR_OUTPUT
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
@@ -124,19 +132,19 @@ Change value of specific vendor parameter.
 
 | Error
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Error occurred during execution. See ErrorID for details
 | M
 
 | ErrorID
 | link:./BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Error ID as raw value for error diagnosis
 | M
 
 | ErrorIDEnum
 | link:Enumerations-RobotLibraryErrorIdEnum[RobotLibraryErrorIdEnum]
-| NONE
+| -
 | Error ID as enumeration for error diagnosis
 | M
 
@@ -148,64 +156,201 @@ Change value of specific vendor parameter.
 
 | WarningID
 | link:./BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Warning ID as raw value for identifying warnings
 | M
 
 | WarningIDEnum
 | link:Enumerations-RobotLibraryWarningIdEnum[RobotLibraryWarningIdEnum]
-| 0
+| -
 | Warning ID as enumeration for identifying warning
 | M
 
 | InfoID
 | link:./BasicPrinciples-BasicDataTypes[WORD]
-| 0
+| -
 | Info ID for as raw value for identifying additional information
 | M
 
 | InfoIDEnum
 | link:Enumerations-RobotLibraryInfoIdEnum[RobotLibraryInfoIdEnum]
-| 0
+| -
 | Info ID for as enumeration for identifying additional information
 | M
 
 | Done
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Command executed successfully
 | M
 
 | Busy
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Function block is being processed
 | M
 
 | CommmandBuffered
 | link:./BasicPrinciples-BasicDataTypes[BOOL]
-| FALSE
+| -
 | Command was transferred to the robot-controller and confirmed
 | M
 
+| CommandAborted
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| The command was aborted by another command
+| M
+
+| CommandInterrupted
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| TRUE, while command is interrupted during execution and can be continued
+| M
+
+| RestartRequested
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| TRUE, when parameters were overwritten but not activated on RC until a restart of the RC
+| M
+
 | OutCmd
-| OutCmd
+| <<WriteSystemVariableOutCmd>>
 | -
 | Command specific outputs
 | M
 |===
 ====
 
-.Command Outputs (OutCmd)
+
+== :gear: FB Structures: [[FB_Structures]]
+
+.WriteSystemVariableParCmd [[WriteSystemVariableParCmd]]
 [%collapsible]
 ====
 [cols="1,1,1,3,1", options="header"]
 |===
-| Parameter     | Data Type           | Default Value    | Description                                              | Required
+| Parameter | Data Type | Default Value | Description | Required
 
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
+| RCParameter
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| Defines the parameter list to be used: +
+• FALSE: Standardized parameter list (default) – Parameters read from RC standard list +
+• TRUE: Manufacturer-specific parameter list – Parameters read from vendor-specific list
+| 
+
+| ParameterID
+| ARRAY[0..7] OF link:./BasicPrinciples-BasicDataTypes[UINT]
+| -
+| Requested parameter ID in the selected parameter list. +
+• 0: Undefined (default) +
+• 1..65 535: Valid parameter IDs
+| 
+
+| SubParameterID
+| ARRAY[0..7] OF link:./BasicPrinciples-BasicDataTypes[USINT]
+| -
+| ID of the subparameter in the selected parameter list. +
+• 0: Default – for parameters without subparameters +
+• 1..255: Index for parameters with subparameters
+| 
+
+| DataType
+| ARRAY[0..7] OF link:Enumerations-DataType[DataType]
+| -
+| Parameter data type as specified in Table 6-621
+| 
+
+| Data_0
+| ARRAY[0..3] OF link:./BasicPrinciples-BasicDataTypes[BYTE]
+| -
+| Parameter data for `ParameterID[0]` and `SubParameterID[0]`
+| 
+
+| Data_1
+| ARRAY[0..3] OF link:./BasicPrinciples-BasicDataTypes[BYTE]
+| -
+| Parameter data for `ParameterID[1]` and `SubParameterID[1]`
+| 
+
+| Data_2
+| ARRAY[0..3] OF link:./BasicPrinciples-BasicDataTypes[BYTE]
+| -
+| Parameter data for `ParameterID[2]` and `SubParameterID[2]`
+| 
+
+| Data_3
+| ARRAY[0..3] OF link:./BasicPrinciples-BasicDataTypes[BYTE]
+| -
+| Parameter data for `ParameterID[3]` and `SubParameterID[3]`
+| 
+
+| Data_4
+| ARRAY[0..3] OF link:./BasicPrinciples-BasicDataTypes[BYTE]
+| -
+| Parameter data for `ParameterID[4]` and `SubParameterID[4]`
+| 
+
+| Data_5
+| ARRAY[0..3] OF link:./BasicPrinciples-BasicDataTypes[BYTE]
+| -
+| Parameter data for `ParameterID[5]` and `SubParameterID[5]`
+| 
+
+| Data_6
+| ARRAY[0..3] OF link:./BasicPrinciples-BasicDataTypes[BYTE]
+| -
+| Parameter data for `ParameterID[6]` and `SubParameterID[6]`
+| 
+
+| Data_7
+| ARRAY[0..3] OF link:./BasicPrinciples-BasicDataTypes[BYTE]
+| -
+| Parameter data for `ParameterID[7]` and `SubParameterID[7]`
+| 
+
+| ListenerID
+| link:./BasicPrinciples-BasicDataTypes[SINT]
+| -
+| ID of the associated trigger function. +
+•  0: No Trigger (default) – No trigger behavior +
+• >0: Trigger – Start when the trigger function with the identical EmitterID is triggered +
+Always positive. 
+| 
 |===
+
+====
+
+.WriteSystemVariableOutCmd [[WriteSystemVariableOutCmd]]
+[%collapsible]
+====
+[cols="1,1,1,3,1", options="header"]
+|===
+| Parameter | Data Type | Default Value | Description | Required
+
+| OriginID
+| link:./BasicPrinciples-BasicDataTypes[INT]
+| -
+| Unique system-generated ID of the "Action" when the function is triggered. +
+• >0: The Action is started by the trigger function with identical FollowID. +
+• <0: The Action is stopped by the trigger function with identical FollowID. 
+| 
+
+| InvocationCounter
+| link:./BasicPrinciples-BasicDataTypes[USINT]
+| -
+| Applies to ListenerID >0. Number of successful trigger-based command invocations. 
+| 
+
+| RestartRequested
+| link:./BasicPrinciples-BasicDataTypes[BOOL]
+| -
+| `TRUE` if software limits were overwritten, but not yet activated on the RC. +
+Changes take effect only after a restart of the RC.
+| 
+|===
+
 ====
 
 
