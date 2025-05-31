@@ -401,7 +401,152 @@ If not supported: • -1
 Work in progress – more content coming soon.
 
 == :clipboard: Examples: [[Examples]]
-Work in progress – more content coming soon.
+
+.Declaration 
+[%collapsible]
+====
+[source, ST]
+----
+VAR_GLOBAL
+  /// Robot assignment of function
+  AxesGroup           : AxesGroup;
+  /// Robot Task
+  RobotTask           : MC_RobotTaskFB;
+  /// Move pick place direct
+  MovePickPlaceDirect : MC_MovePickPlaceDirectFB;
+END_VAR
+----
+====
+
+.Call 
+[%collapsible]
+====
+[source, ST]
+----
+// Call functionblock
+MovePickPlaceDirect
+( 
+  Name         := 'SRCI_Robot',
+  ExecMode     := ExecutionMode.SEQUENCE_PRIMARY,
+  Priority     := PriorityLevel.NORMAL,
+  AbortingMode := AbortingModeEnum.BUFFER,  
+  SequenceFlag := SequenceFlagEnum.PRIMARY_SEQUENCE,  
+  AxesGroup    := AxesGroup
+);
+====
+
+.Usage 
+[%collapsible]
+====
+
+[source, ST]
+----
+VAR_INPUT
+  /// Start command execution
+  Execute : BOOL;
+  /// Command parameter 
+  ParCmd  : MovePickPlaceDirectParCmd;
+END_VAR 
+
+VAR_OUTPUT
+  /// Error ID
+  ErrorID     : DINT;
+  /// Error addition text
+  ErrorAddTxt : STRING;
+  /// Command outputs
+  OutCmd      : MovePickPlaceDirectOutCmd;
+END_VAR
+
+VAR
+  /// internal step counter
+ _stepCmd    : DINT;
+  /// internal timer for command 
+ _timerCmd   : TON;
+  /// internal timeout for command
+ _timeoutCmd : TIME := T#5S; 
+END_VAR
+----
+
+
+[source, ST]
+----
+// forwarding command parameter(s)
+MovePickPlaceDirect.ParCmd := ParCmd;
+// forwarding command output(s)
+OutCmd := MovePickPlaceDirect.OutCmd;
+
+CASE _stepCmd OF
+
+  0: // start execution ?  
+     IF ( Execute ) 
+     THEN 
+       // Reset request
+       Execute := FALSE;
+       // set timeout
+       SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
+       // inc step counter
+      _stepCmd := _stepCmd + 1;
+     END_IF
+     
+  1: // Start Execution
+     IF (( NOT MovePickPlaceDirect.Busy  ) AND
+         ( NOT MovePickPlaceDirect.Error ))
+     THEN 
+       // start execution
+       MovePickPlaceDirect.Execute := TRUE;
+       // set timeout
+       SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
+       // inc step counter
+      _stepCmd := _stepCmd + 1;
+     ELSE
+       // timeout exceeded ? 
+       IF (CheckTimeout(_timerCmd) = RobotLibraryConstants.OK)
+       THEN
+         ErrorID     := RobotLibraryErrorIdEnum.ERR_TIMEOUT_CMD;
+         ErrorAddTxt := CONCAT('_stepCmd = ' , DINT_TO_STRING(_stepCmd));
+       END_IF
+
+       // Error occurred ? 
+       IF (MovePickPlaceDirect.Error)
+       THEN
+         ErrorID     := MovePickPlaceDirect.ErrorID;
+         ErrorAddTxt := CONCAT('_stepCmd = ' , DINT_TO_STRING(_stepCmd));
+       END_IF
+     END_IF
+
+  2: // Wait Execution done ? 
+     IF (( NOT MovePickPlaceDirect.Busy ) AND
+         (     MovePickPlaceDirect.Done ))
+     THEN
+       // stop execution
+       MovePickPlaceDirect.Execute := FALSE;
+       // set timeout
+       SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
+       // set step counter
+      _stepCmd := 0;
+     ELSE
+       // timeout exceeded ? 
+       IF (CheckTimeout(_timerCmd) = RobotLibraryConstants.OK)
+       THEN
+         ErrorID     := RobotLibraryErrorIdEnum.ERR_TIMEOUT_CMD;
+         ErrorAddTxt := CONCAT('_stepCmd = ' , DINT_TO_STRING(_stepCmd));
+       END_IF
+
+       // Error occurred ? 
+       IF (MovePickPlaceDirect.Error)
+       THEN
+         ErrorID     := MovePickPlaceDirect.ErrorID;
+         ErrorAddTxt := CONCAT('_stepCmd = ' , DINT_TO_STRING(_stepCmd));
+       END_IF
+     END_IF     
+     
+ELSE
+  // invalid step
+  ErrorID     := RobotLibraryErrorIdEnum.ERR_INVALID_STEP;
+  ErrorAddTxt := CONCAT('_stepCmd = ' , DINT_TO_STRING(_stepCmd));
+END_CASE
+----
+====
 
 == :bulb: Additional Information: [[AdditionalInformation]]
 Work in progress – more content coming soon.

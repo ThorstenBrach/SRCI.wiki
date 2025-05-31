@@ -455,7 +455,6 @@ ExchangeConfiguration
 ( 
   Name           := 'SRCI_Robot',
   ExecutionMode  := ExecutionMode.PARALLEL,
-  SequenceFlag   := SequenceFlag.PRIMARY_SEQUENCE,
   Priority       := PriorityLevel.NORMAL,
   AxesGroup      := AxesGroup
 );

@@ -22,6 +22,7 @@
 |Flexiv                  | No                 | -                   | -
 |Franke Emika            | No                 | -                   | -
 |Fruitecore Robotics     | No                 | -                   | -
+|Hanwha                  | No                 | -                   | -
 |Huayan Robotics (Han's) | **Yes**            | In Progress         | ?
 |Hyundai Robotics        | No                 | -                   | -
 |Igus                    | No                 | -                   | -
