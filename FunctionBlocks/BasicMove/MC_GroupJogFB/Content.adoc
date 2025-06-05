@@ -326,9 +326,9 @@ GroupJog
 ----
 VAR_INPUT
   /// Request enable jog
-  EnableRequest : BOOL;
-  /// Jog parameter
-  ParaJog       : GroupJogParCmd;
+  Enable : BOOL;
+  /// Command parameter 
+  ParCmd : GroupJogParCmd;
 END_VAR 
 
 VAR_OUTPUT
@@ -337,7 +337,7 @@ VAR_OUTPUT
   /// Error addition text
   ErrorAddTxt : STRING;
   /// Results
-  Results     : GroupJogOutCmd;
+  OutCmd      : GroupJogOutCmd;
 END_VAR
 
 VAR
@@ -353,13 +353,13 @@ END_VAR
 
 [source, ST]
 ----
-GroupJog.ParCmd := ParaJog;
-Results         := GroupJog.OutCmd;
+GroupJog.ParCmd := ParCmd;
+OutCmd         := GroupJog.OutCmd;
 
 CASE _stepCmd OF
 
-  0: // Enable or disable the Robot ? 
-     IF (( EnableRequest    ) XOR
+  0: // Enable or disable function ? 
+     IF (( Enable           ) XOR
          ( GroupJog.Enabled )) 
      THEN 
        // set timeout
@@ -373,7 +373,7 @@ CASE _stepCmd OF
          ( NOT GroupJog.Error ))
      THEN 
        // enable/disable jogging
-       GroupJog.Enable := EnableRequest;
+       GroupJog.Enable := Enable;
        // set timeout
        SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
        // inc step counter
@@ -397,7 +397,7 @@ CASE _stepCmd OF
 
   2: // Wait Execution done ? 
      IF (( NOT GroupJog.Busy                    ) AND
-         (     GroupJog.Enabled = EnableRequest ))
+         (     GroupJog.Enabled = Enable ))
      THEN 
        // set timeout
        SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);

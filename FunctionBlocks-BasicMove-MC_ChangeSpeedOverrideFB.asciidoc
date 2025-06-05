@@ -253,10 +253,10 @@ ChangeSpeedOverride
 [source, ST]
 ----
 VAR_INPUT
-  /// Request to change the speed
-  ChangeSpeed : link:./BasicPrinciples-BasicDataTypes[BOOL] ;
-  /// new Override value 
-  Override    : REAL;
+  /// Start command execution
+  Execute : BOOL;
+  /// Command parameter 
+  ParCmd  : ChangeSpeedOverrideParCmd;
 END_VAR 
 
 VAR_OUTPUT
@@ -264,6 +264,8 @@ VAR_OUTPUT
   ErrorID     : DINT;
   /// Error addition text
   ErrorAddTxt : STRING;
+  /// Command outputs
+  OutCmd      : ChangeSpeedOverrideOutCmd;
 END_VAR
 
 VAR
@@ -279,13 +281,18 @@ END_VAR
 
 [source, ST]
 ----
+// forwarding command parameter(s) 
+ChangeSpeedOverride.ParCmd := ParCmd;
+// forwarding command output(s)
+OutCmd := ChangeSpeedOverride.OutCmd;
+
 CASE _stepCmd OF
 
-  0: // Change speed ?  
-     IF ( ChangeSpeed ) 
+  0: // start execution ?  
+     IF ( Execute ) 
      THEN 
        // Reset request
-       ChangeSpeed := FALSE;
+       Execute := FALSE;
        // set timeout
        SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
        // inc step counter
@@ -296,8 +303,6 @@ CASE _stepCmd OF
      IF (( NOT ChangeSpeedOverride.Busy  ) AND
          ( NOT ChangeSpeedOverride.Error ))
      THEN
-       // set parameter 
-       ChangeSpeedOverride.ParCmd.Override := Override;
        // start execution
        SetSequence.Execute := TRUE;
        // set timeout

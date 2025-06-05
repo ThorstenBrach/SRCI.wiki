@@ -381,10 +381,10 @@ ReturnToPrimary
 [source, ST]
 ----
 VAR_INPUT
-  /// Request to return to primary
-  StartReturn : BOOL;
-  /// Return parameter
-  ParamReturn : ReturnToPrimaryParCmd;
+  /// Start command execution
+  Execute : BOOL;
+  /// Command parameter
+  ParCmd  : ReturnToPrimaryParCmd;
 END_VAR 
 
 VAR_OUTPUT
@@ -392,8 +392,8 @@ VAR_OUTPUT
   ErrorID     : DINT;
   /// Error addition text
   ErrorAddTxt : STRING;
-  /// Results
-  Results     : ReturnToPrimaryOutCmd;
+  /// Command output
+  OutCmd      : ReturnToPrimaryOutCmd;
 END_VAR
 
 VAR
@@ -409,13 +409,18 @@ END_VAR
 
 [source, ST]
 ----
+// forwarding command parameter(s)
+ReturnToPrimary.ParCmd := ParCmd;
+// forwarding command outputs(s)
+OutCmd := ReturnToPrimary.OutCmd; 
+
 CASE _stepCmd OF
 
-  0: // Request to return to primary ?  
-     IF ( StartReturn ) 
+  0: // start execution ?   
+     IF ( Execute ) 
      THEN 
        // Reset request
-       StartReturn := FALSE;
+       Execute := FALSE;
        // set timeout
        SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
        // inc step counter
@@ -426,8 +431,6 @@ CASE _stepCmd OF
      IF (( NOT ReturnToPrimary.Busy  ) AND
          ( NOT ReturnToPrimary.Error ))
      THEN 
-       // set parameter
-       ReturnToPrimary.ParCmd := ParamReturn;
        // start execution
        ReturnToPrimary.Enable := TRUE;
        // set timeout
@@ -454,11 +457,8 @@ CASE _stepCmd OF
      IF (( NOT ReturnToPrimary.Busy ) AND
          (     ReturnToPrimary.Done ))
      THEN
-       // copy results
-       Results := ReturnToPrimary.OutCmd; 
        // stop execution
        ReturnToPrimary.Enable := FALSE;
-       
        // set timeout
        SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
        // set step counter

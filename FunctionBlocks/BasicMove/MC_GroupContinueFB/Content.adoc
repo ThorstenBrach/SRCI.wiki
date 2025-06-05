@@ -220,8 +220,8 @@ GroupContinue
 [source, ST]
 ----
 VAR_INPUT
-  /// Request to continue movement
-  StartContinue : BOOL;
+  /// Start command execution
+  Execute : BOOL;
 END_VAR 
 
 VAR_OUTPUT
@@ -246,11 +246,11 @@ END_VAR
 ----
 CASE _stepCmd OF
 
-  0: // Continue movement ?  
-     IF ( StartContinue )
+  0: // start execution ?    
+     IF ( Execute )
      THEN 
        // reset request
-       StartContinue := FALSE;
+       Execute := FALSE;
        // set timeout
        SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
        // inc step counter

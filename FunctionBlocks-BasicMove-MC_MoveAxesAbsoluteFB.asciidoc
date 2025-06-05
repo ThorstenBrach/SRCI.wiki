@@ -376,8 +376,9 @@ MoveAxesAbsolute
 ( 
   Name         := 'SRCI_Robot',
   ExecMode     := ExecutionMode.SEQUENCE_PRIMARY,
-  SequenceFlag := SequenceFlag.PRIMARY_SEQUENCE,
   Priority     := PriorityLevel.NORMAL,
+  AbortingMode := AbortingModeEnum.BUFFER,  
+  SequenceFlag := SequenceFlag.PRIMARY_SEQUENCE,
   AxesGroup    := AxesGroup
 );
 ----
@@ -390,10 +391,10 @@ MoveAxesAbsolute
 [source, ST]
 ----
 VAR_INPUT
-  /// Request to start movement
-  StartMove : BOOL;
-  /// Move parameter
-  ParamMove  : MoveAxesAbsoluteParCmd;
+  /// Start command execution
+  Execute : BOOL;
+  /// Command parameter 
+  ParCmd  : MoveAxesAbsoluteParCmd;
 END_VAR 
 
 VAR_OUTPUT
@@ -401,6 +402,8 @@ VAR_OUTPUT
   ErrorID     : DINT;
   /// Error addition text
   ErrorAddTxt : STRING;
+  /// Command outputs
+  OutCmd      : MoveAxesAbsoluteOutCmd;
 END_VAR
 
 VAR
@@ -416,13 +419,18 @@ END_VAR
 
 [source, ST]
 ----
-CCASE _stepCmd OF
+// forwarding command parameter(s)
+MoveAxesAbsolute.ParCmd := ParCmd;
+// forwarding command output(s)
+OutCmd := MoveAxesAbsolute.OutCmd;
 
-  0: // Request to start movement ?  
-     IF ( StartMove ) 
+CASE _stepCmd OF
+
+  0: // start execution ?   
+     IF ( Execute ) 
      THEN 
        // Reset request
-       StartMove := FALSE;
+       Execute := FALSE;
        // set timeout
        SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
        // inc step counter
@@ -433,8 +441,6 @@ CCASE _stepCmd OF
      IF (( NOT MoveAxesAbsolute.Busy  ) AND
          ( NOT MoveAxesAbsolute.Error ))
      THEN 
-       // set parameter
-       MoveAxesAbsolute.ParCmd := ParamMove;
        // start execution
        MoveAxesAbsolute.Execute := TRUE;
        // set timeout

@@ -224,8 +224,8 @@ GroupInterrupt
 [source, ST]
 ----
 VAR_INPUT
-  /// Request to Interrupt movement
-  Interrupt : BOOL;
+  /// Start command execution
+  Execute : BOOL;
 END_VAR 
 
 VAR_OUTPUT
@@ -250,11 +250,11 @@ END_VAR
 ----
 CASE _stepCmd OF
 
-  0: // Interrupt movement ?  
-     IF ( Interrupt )
+  0: // start execution ?   
+     IF ( Execute )
      THEN 
        // reset request
-       Interrupt := FALSE;
+       Execute := FALSE;
        // set timeout
        SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
        // inc step counter

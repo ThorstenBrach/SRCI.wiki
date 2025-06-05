@@ -219,8 +219,8 @@ GroupStop
 [source, ST]
 ----
 VAR_INPUT
-  /// Request to stop robot
-  Stop : BOOL;
+  /// Start command execution
+  Execute : BOOL;
 END_VAR 
 
 VAR_OUTPUT
@@ -245,8 +245,8 @@ END_VAR
 ----
 CASE _stepCmd OF
 
-  0: // Stop robot ?  
-     IF ( Stop )
+  0: // start execution ?    
+     IF ( Execute )
      THEN 
        // set timeout
        SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);

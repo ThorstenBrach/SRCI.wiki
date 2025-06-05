@@ -402,8 +402,9 @@ MoveDirectAbsolute
 ( 
   Name         := 'SRCI_Robot',
   ExecMode     := ExecutionMode.SEQUENCE_PRIMARY,
-  SequenceFlag := SequenceFlag.PRIMARY_SEQUENCE,
   Priority     := PriorityLevel.NORMAL,
+  AbortingMode := AbortingModeEnum.BUFFER,  
+  SequenceFlag := SequenceFlag.PRIMARY_SEQUENCE,
   AxesGroup    := AxesGroup
 );
 ----
@@ -416,10 +417,10 @@ MoveDirectAbsolute
 [source, ST]
 ----
 VAR_INPUT
-  /// Request to start movement
-  StartMove : BOOL;
-  /// Move parameter
-  ParamMove  : MoveDirectAbsoluteParCmd;
+  /// Start command execution
+  Execute : BOOL;
+  /// Command parameter 
+  ParCmd  : MoveDirectAbsoluteParCmd;
 END_VAR 
 
 VAR_OUTPUT
@@ -427,6 +428,8 @@ VAR_OUTPUT
   ErrorID     : DINT;
   /// Error addition text
   ErrorAddTxt : STRING;
+  /// Command outputs 
+  OutCmd      : MoveDirectAbsoluteOutCmd;
 END_VAR
 
 VAR
@@ -442,13 +445,14 @@ END_VAR
 
 [source, ST]
 ----
+
 CASE _stepCmd OF
 
-  0: // Request to start movement ?  
-     IF ( StartMove ) 
+  0: // start execution ?   
+     IF ( Execute ) 
      THEN 
        // Reset request
-       StartMove := FALSE;
+       Execute := FALSE;
        // set timeout
        SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
        // inc step counter
@@ -459,8 +463,6 @@ CASE _stepCmd OF
      IF (( NOT MoveDirectAbsolute.Busy  ) AND
          ( NOT MoveDirectAbsolute.Error ))
      THEN 
-       // set parameter
-       MoveDirectAbsolute.ParCmd := ParamMove;
        // start execution
        MoveDirectAbsolute.Execute := TRUE;
        // set timeout
