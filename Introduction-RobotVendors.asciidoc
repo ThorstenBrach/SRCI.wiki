@@ -28,7 +28,6 @@
 |Igus                    | No                 | -                   | -
 |iNextBot                | **Yes**            | In Progress         | ?
 |Inovance                | **Yes**            | -                   | - 
-|IntervalZero            | **Yes**            | -                   | - 
 |Jaka Robotics           | **Yes**            | **Limited Release** | Broad Release until end of 2025
 |Kassow Robotics         | No                 | -                   | -
 |Kawasaki Robotics       | **Yes**            | **Limited Release** | Broad Release until end of 2025
