@@ -242,17 +242,19 @@ ReadRobotReferenceDynamics
 [source, ST]
 ----
 VAR_INPUT
-  /// Request to read reference dynamics
-  ReadReferenceDynamics : BOOL;
+  /// Start command execution
+  Execute : BOOL;
+  /// Command parameter
+  ParCmd  : ReadRobotReferenceDynamicsParCmd;
 END_VAR 
 
 VAR_OUTPUT
   /// Error ID
-  ErrorID           : DINT;
+  ErrorID     : DINT;
   /// Error addition text
-  ErrorAddTxt       : STRING;
-  /// Reference Dynamics
-  ReferenceDynamics : ReadRobotReferenceDynamicsOutCmd;
+  ErrorAddTxt : STRING;
+  /// Command output
+  OutCmd      : ReadRobotReferenceDynamicsOutCmd;
 END_VAR
 
 VAR
@@ -268,13 +270,19 @@ END_VAR
 
 [source, ST]
 ----
+// forwarding command parameter(s)
+ReadRobotReferenceDynamics.ParCmd := ParCmd; 
+// forwarding command output(s)
+OutCmd := ReadRobotReferenceDynamics.OutCmd; 
+
+
 CASE _stepCmd OF
 
-  0: // Request to read reference dynamics ?   
-     IF ( ReferenceDynamics ) 
+  0: // start execution ?   
+     IF ( Execute ) 
      THEN 
        // Reset request
-       ReferenceDynamics := FALSE;
+       Execute := FALSE;
        // set timeout
        SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
        // inc step counter
@@ -311,8 +319,6 @@ CASE _stepCmd OF
      IF (( NOT ReadRobotReferenceDynamics.Busy ) AND
          (     ReadRobotReferenceDynamics.Done ))
      THEN
-       // copy results
-       ReferenceDynamics := ReadRobotReferenceDynamics.OutCmd; 
        // stop execution
        ReadRobotReferenceDynamics.Execute := FALSE;       
        // set timeout

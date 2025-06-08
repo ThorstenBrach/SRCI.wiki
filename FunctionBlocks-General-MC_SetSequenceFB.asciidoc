@@ -226,6 +226,7 @@ END_VAR
 SetSequence
 ( 
   Name      := 'SRCI_Robot',
+  ExecMode  := ExecutionMode.PARALLEL,
   Priority  := PriorityLevel.NORMAL,
   AxesGroup := AxesGroup
 );

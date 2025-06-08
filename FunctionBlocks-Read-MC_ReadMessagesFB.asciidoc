@@ -295,7 +295,7 @@ VAR_GLOBAL
   AxesGroup    : AxesGroup;
   /// Robot Task
   RobotTask    : MC_RobotTaskFB;
-  /// Read messages
+  /// Read Messages
   ReadMessages : MC_ReadMessagesFB;
 END_VAR
 ----
@@ -306,13 +306,13 @@ END_VAR
 ====
 [source, ST]
 ----
-// Call functionblock
-ExchangeConfiguration
+// call function block
+ReadMessages
 ( 
-  Name           := 'SRCI_Robot',
-  ExecMode       := ExecutionMode.PARALLEL,  
-  Priority       := PriorityLevel.NORMAL,
-  AxesGroup      := AxesGroup
+  Name      := 'SRCI_Robot',
+  ExecMode  := ExecutionMode.PARALLEL,
+  Priority  := PriorityLevel.NORMAL,
+  AxesGroup := AxesGroup
 );
 ----
 ====
@@ -325,16 +325,18 @@ ExchangeConfiguration
 ----
 VAR_INPUT
   /// Request enable read messages
-  EnableRequest : BOOL;
+  Enable : BOOL;
+  /// Command parameter
+  ParCmd : ReadMessagesParCmd;
 END_VAR 
 
 VAR_OUTPUT
   /// Error ID
-  ErrorID      : DINT;
+  ErrorID     : DINT;
   /// Error addition text
-  ErrorAddTxt  : STRING;
-  /// Message
-  Message      : ReadMessagesOutCmd;
+  ErrorAddTxt : STRING;
+  /// Command outputs
+  OutCmd      : ReadMessagesOutCmd;
 END_VAR
 
 VAR
@@ -350,11 +352,17 @@ END_VAR
 
 [source, ST]
 ----
+// forwarding command parameter(s)
+ReadMessages.ParCmd := ParCmd;
+// forwarding command output(s)
+OutCmd := ReadMessages.OutCmd;
+
+
 CASE _stepCmd OF
 
-  0: // Enable or disable the Robot ? 
-     IF (( EnableRequest        ) XOR
-         ( ReadMessages.Enabled )) 
+  0: // Enable or disable function ?  
+     IF ((     Enable               ) XOR
+         ( NOT ReadMessages.Enabled )) 
      THEN 
        // Set parameter
        ReadMessages.ParCmd.MsgID        := 1;
@@ -370,7 +378,7 @@ CASE _stepCmd OF
          ( NOT ReadMessages.Error ))
      THEN 
        // enable/disable read messages
-       ReadMessages.Enable := EnableRequest;
+       ReadMessages.Enable := Enable;
        // set timeout
        SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
        // inc step counter
@@ -394,10 +402,8 @@ CASE _stepCmd OF
 
   2: // Wait Execution done ? 
      IF (( NOT ReadMessages.Busy                    ) AND
-         (     ReadMessages.Enabled = EnableRequest ))
+         (     ReadMessages.Enabled = Enable ))
      THEN
-       // copy result
-       Message := ReadMessages.OutCmd;
        // set timeout
        SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
        // set step counter

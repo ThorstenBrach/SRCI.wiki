@@ -286,10 +286,10 @@ ReadFrameData
 [source, ST]
 ----
 VAR_INPUT
-  /// Request to read frame data
-  ReadData : BOOL;
-  /// Frame number
-  FrameNo  : INT;
+  /// Start command execution
+  Execute : BOOL;
+  /// Command parameter
+  ParCmd  : ReadFrameDataParCmd;
 END_VAR 
 
 VAR_OUTPUT
@@ -297,8 +297,8 @@ VAR_OUTPUT
   ErrorID     : DINT;
   /// Error addition text
   ErrorAddTxt : STRING;
-  /// Frame Data
-  FrameData   : ReadFrameDataOutCmd;
+  /// Command outputs
+  OutCmd      : ReadFrameDataOutCmd;
 END_VAR
 
 VAR
@@ -314,13 +314,19 @@ END_VAR
 
 [source, ST]
 ----
+// forwarding command parameter(s)
+ReadFrameData.ParCmd := ParCmd;
+// forwarding command output(s)
+OutCmd := ReadFrameData.OutCmd;
+
+
 CASE _stepCmd OF
 
-  0: // Request to read robot data ?  
-     IF ( ReadData ) 
+  0: // start execution ?  
+     IF ( Execute ) 
      THEN 
        // Reset request
-       ReadData := FALSE;
+       Execute := FALSE;
        // set timeout
        SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
        // inc step counter
@@ -331,8 +337,6 @@ CASE _stepCmd OF
      IF (( NOT ReadFrameData.Busy  ) AND
          ( NOT ReadFrameData.Error ))
      THEN 
-       // set parameter
-       ReadFrameData.ParCmd.FrameNo := FrameNo;
        // start execution
        ReadFrameData.Execute := TRUE;
        // set timeout
@@ -359,11 +363,8 @@ CASE _stepCmd OF
      IF (( NOT ReadFrameData.Busy ) AND
          (     ReadFrameData.Done ))
      THEN
-       // copy results
-       FrameData := ReadFrameData.OutCmd; 
        // stop execution
-       ReadFrameData.Execute := FALSE;
-       
+       ReadFrameData.Execute := FALSE;       
        // set timeout
        SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
        // set step counter

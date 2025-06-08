@@ -245,17 +245,19 @@ ReadRobotDefaultDynamics
 [source, ST]
 ----
 VAR_INPUT
-  /// Request to read default dynamics
-  ReadDefaultDynamics : BOOL;
+  /// Start command execution
+  Execute : BOOL;
+  /// Command parameter
+  ParCmd  : ReadRobotDefaultDynamicsParCmd;
 END_VAR 
 
 VAR_OUTPUT
   /// Error ID
-  ErrorID         : DINT;
+  ErrorID     : DINT;
   /// Error addition text
-  ErrorAddTxt     : STRING;
-  /// Default dynamics 
-  DefaultDynamics : ReadRobotDefaultDynamicsOutCmd;
+  ErrorAddTxt : STRING;
+  /// Command output
+  OutCmd      : ReadRobotDefaultDynamicsOutCmd;
 END_VAR
 
 VAR
@@ -271,13 +273,18 @@ END_VAR
 
 [source, ST]
 ----
+// forwarding command parameter(s)
+ReadRobotDefaultDynamics.ParCmd := ParCmd;
+// forwarding command output(s)
+OutCmd := ReadRobotDefaultDynamics.OutCmd;
+
 CASE _stepCmd OF
 
-  0: // Request to read default dynamics?  
-     IF ( ReadDefaultDynamics ) 
+  0: // start execution ?   
+     IF ( Execute ) 
      THEN 
        // Reset request
-       ReadDefaultDynamics := FALSE;
+       Execute := FALSE;
        // set timeout
        SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
        // inc step counter
@@ -314,8 +321,6 @@ CASE _stepCmd OF
      IF (( NOT ReadRobotDefaultDynamics.Busy ) AND
          (     ReadRobotDefaultDynamics.Done ))
      THEN
-       // copy result
-       DefaultDynamics := ReadRobotDefaultDynamics.OutCmd;
        // stop execution
        ReadRobotDefaultDynamics.Execute := FALSE;       
        // set timeout

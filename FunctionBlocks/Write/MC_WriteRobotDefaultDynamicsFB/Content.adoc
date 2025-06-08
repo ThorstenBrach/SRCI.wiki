@@ -253,9 +253,9 @@ Work in progress – more content coming soon.
 ----
 VAR_GLOBAL
   /// Robot assignment of function
-  AxesGroup     : AxesGroup;
+  AxesGroup                 : AxesGroup;
   /// Robot Task
-  RobotTask     : MC_RobotTaskFB;
+  RobotTask                 : MC_RobotTaskFB;
   /// Write default dynamics
   WriteRobotDefaultDynamics : MC_WriteRobotDefaultDynamicsFB;
 END_VAR
@@ -272,7 +272,7 @@ WriteRobotDefaultDynamics
 ( 
   Name      := 'SRCI_Robot',
   ExecMode  := ExecutionMode.PARALLEL,
-  Priority  := PriorityLevel.VERY_HIGH,
+  Priority  := PriorityLevel.NORMAL,
   AxesGroup := AxesGroup
 );
 ----
@@ -285,17 +285,19 @@ WriteRobotDefaultDynamics
 [source, ST]
 ----
 VAR_INPUT
-  /// Request to write default dynamics
-  WriteDefaultDynamics  : BOOL;
-  /// Default dynamics 
-  DefaultDynamics      : WriteRobotDefaultDynamicsParCmd;
+  /// Start command execution
+  Execute : BOOL;
+  /// Command parameter 
+  ParCmd  : WriteRobotDefaultDynamicsParCmd;
 END_VAR 
 
 VAR_OUTPUT
   /// Error ID
-  ErrorID        : DINT;
+  ErrorID     : DINT;
   /// Error addition text
-  ErrorAddTxt    : STRING;
+  ErrorAddTxt : STRING;
+  /// Command output 
+  OutCmd      : WriteRobotDefaultDynamicsOutCmd;
 END_VAR
 
 VAR
@@ -311,13 +313,19 @@ END_VAR
 
 [source, ST]
 ----
+// forwarding command parameter(s)
+WriteRobotDefaultDynamics.ParCmd := ParCmd;
+// forwarding command output(s)
+OutCmd := WriteRobotDefaultDynamics.OutCmd;
+
+
 CASE _stepCmd OF
 
-  0: // Request to write default dynamics?  
-     IF ( WriteDefaultDynamics ) 
+  0: // start execution ?   
+     IF ( Execute ) 
      THEN 
        // Reset request
-       WriteDefaultDynamics := FALSE;
+       Execute := FALSE;
        // set timeout
        SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
        // inc step counter
@@ -328,8 +336,6 @@ CASE _stepCmd OF
      IF (( NOT WriteRobotDefaultDynamics.Busy  ) AND
          ( NOT WriteRobotDefaultDynamics.Error ))
      THEN 
-       // set parameter
-       WriteRobotDefaultDynamics.ParCmd := DefaultDynamics;
        // start execution
        WriteRobotDefaultDynamics.Execute := TRUE;
        // set timeout

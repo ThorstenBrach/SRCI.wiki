@@ -246,10 +246,10 @@ WriteRobotSwLimits
 [source, ST]
 ----
 VAR_INPUT
-  /// Request to write SW limits
-  WriteSWLimits : BOOL;
-  /// Software limits
-  SWLimits    : WriteRobotSWLimitsParCmd;
+  /// Start command execution
+  Execute : BOOL;
+  /// Command parameter
+  ParCmd  : WriteRobotSWLimitsParCmd;
 END_VAR 
 
 VAR_OUTPUT
@@ -257,6 +257,8 @@ VAR_OUTPUT
   ErrorID     : DINT;
   /// Error addition text
   ErrorAddTxt : STRING;
+  /// Command output
+  OutCmd      : WriteRobotSWLimitsOutCmd;
 END_VAR
 
 VAR
@@ -272,13 +274,19 @@ END_VAR
 
 [source, ST]
 ----
+// forwarding command parameter(s)
+WriteRobotSWLimits.ParCmd := ParCmd;
+// forwarding command output(s)
+OutCmd := WriteRobotSWLimits.OutCmd;
+
+
 CASE _stepCmd OF
 
-  0: // Request to write software limits ?  
-     IF ( WriteSWLimits ) 
+  0: // start execution ?  
+     IF ( Execute ) 
      THEN 
        // Reset request
-       WriteSWLimits := FALSE;
+       Execute := FALSE;
        // set timeout
        SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
        // inc step counter
@@ -289,8 +297,6 @@ CASE _stepCmd OF
      IF (( NOT WriteRobotSWLimits.Busy  ) AND
          ( NOT WriteRobotSWLimits.Error ))
      THEN 
-       // set parameter
-       WriteRobotSWLimits.ParCmd := SWLimits;
        // start execution
        WriteRobotSWLimits.Execute := TRUE;
        // set timeout

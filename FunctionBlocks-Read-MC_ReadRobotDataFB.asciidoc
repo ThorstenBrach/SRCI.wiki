@@ -308,6 +308,7 @@ END_VAR
 ReadRobotData
 ( 
   Name      := 'SRCI_Robot',
+  ExecMode  := ExecutionMode.PARALLEL,
   Priority  := PriorityLevel.NORMAL,
   AxesGroup := AxesGroup,
 ); 
@@ -321,17 +322,19 @@ ReadRobotData
 [source, ST]
 ----
 VAR_INPUT
-  /// Request to read robot data
-  ReadData : BOOL;
-END_VAR
+  /// Start command execution
+  Execute : BOOL;
+  /// Command parameter
+  ParCmd  : ReadRobotDataParCmd;
+END_VAR 
 
 VAR_OUTPUT
   /// Error ID
   ErrorID     : DINT;
   /// Error addition text
   ErrorAddTxt : STRING;
-  /// Robot Data
-  RobotData   : ReadRobotDataOutCmd;
+  /// Command outputs
+  OutCmd      : ReadRobotDataOutCmd;
 END_VAR
 
 VAR
@@ -347,13 +350,18 @@ END_VAR
 
 [source, ST]
 ----
+// forwarding command parameter(s)
+ReadRobotData.ParCmd := ParCmd; 
+// forwarding command output(s)
+OutCmd := ReadRobotData.OutCmd; 
+
 CASE _stepCmd OF
 
-  0: // Request to read robot data ?  
-     IF ( ReadData ) 
+  0: // start execution ?   
+     IF ( Execute ) 
      THEN 
        // Reset request
-       ReadData := FALSE;
+       Execute := FALSE;
        // set timeout
        SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
        // inc step counter
@@ -389,9 +397,7 @@ CASE _stepCmd OF
   2: // Wait Execution done ? 
      IF (( NOT ReadRobotData.Busy ) AND
          (     ReadRobotData.Done ))
-     THEN 
-       // copy results
-       RobotData := ReadRobotData.OutCmd; 
+     THEN
        // stop execution
        ReadRobotData.Execute := FALSE;
        // set timeout
@@ -421,7 +427,6 @@ ELSE
 END_CASE
 ----
 ====
-
 
 == :bulb: Additional Information: [[AdditionalInformation]]
 Work in progress – more content coming soon.

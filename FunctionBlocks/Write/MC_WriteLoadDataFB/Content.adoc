@@ -299,17 +299,19 @@ WriteLoadData
 [source, ST]
 ----
 VAR_INPUT
-  /// Request to write load data
-  WriteLoad  : BOOL;
-  /// Tool data 
-  LoadData  : WriteLoadDataParCmd;
+  /// Start command execution
+  Execute : BOOL;
+  /// Command parameter
+  ParCmd  : WriteLoadDataParCmd;
 END_VAR 
 
 VAR_OUTPUT
   /// Error ID
-  ErrorID        : DINT;
+  ErrorID     : DINT;
   /// Error addition text
-  ErrorAddTxt    : STRING;
+  ErrorAddTxt : STRING;
+  /// Command output
+  OutCmd      : WriteLoadDataOutCmd;
 END_VAR
 
 VAR
@@ -325,13 +327,19 @@ END_VAR
 
 [source, ST]
 ----
+// forwarding command parameter(s)
+WriteLoadData.ParCmd := ParCmd;
+// forwarding command output(s)
+OutCmd := WriteLoadData.OutCmd;
+
+
 CASE _stepCmd OF
 
-  0: // Request to write load data?  
-     IF ( WriteLoad ) 
+  0: // start execution ?   
+     IF ( Execute ) 
      THEN 
        // Reset request
-       WriteLoad := FALSE;
+       Execute := FALSE;
        // set timeout
        SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
        // inc step counter
@@ -342,8 +350,6 @@ CASE _stepCmd OF
      IF (( NOT WriteLoadData.Busy  ) AND
          ( NOT WriteLoadData.Error ))
      THEN 
-       // set parameter
-       WriteLoadData.ParCmd := LoadData;
        // start execution
        WriteLoadData.Execute := TRUE;
        // set timeout

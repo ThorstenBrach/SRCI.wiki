@@ -266,17 +266,19 @@ WriteToolData
 [source, ST]
 ----
 VAR_INPUT
-  /// Request to write tool data
-  WriteTool  : BOOL;
-  /// Tool data 
-  ToolData   : WriteToolDataParCmd;
+  /// Start command execution
+  Execute : BOOL;
+  /// Command parameter 
+  ParCmd  : WriteToolDataParCmd;
 END_VAR 
 
 VAR_OUTPUT
   /// Error ID
-  ErrorID        : DINT;
+  ErrorID     : DINT;
   /// Error addition text
-  ErrorAddTxt    : STRING;
+  ErrorAddTxt : STRING;
+  /// Command output 
+  OutCmd      : WriteToolDataOutCmd;  
 END_VAR
 
 VAR
@@ -292,13 +294,19 @@ END_VAR
 
 [source, ST]
 ----
+// forwarding command parameter(s)
+WriteToolData.ParCmd := ParCmd;
+// forwarding command output(s)
+OutCmd := WriteToolData.OutCmd;
+
+
 CASE _stepCmd OF
 
-  0: // Request to write tool data?  
-     IF ( WriteTool ) 
+  0: // start execution ? 
+     IF ( Execute ) 
      THEN 
        // Reset request
-       WriteTool := FALSE;
+       Execute := FALSE;
        // set timeout
        SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
        // inc step counter
@@ -309,8 +317,6 @@ CASE _stepCmd OF
      IF (( NOT WriteToolData.Busy  ) AND
          ( NOT WriteToolData.Error ))
      THEN 
-       // set parameter
-       WriteToolData.ParCmd := ToolData;
        // start execution
        WriteToolData.Execute := TRUE;
        // set timeout

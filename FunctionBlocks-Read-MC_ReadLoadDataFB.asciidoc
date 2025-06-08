@@ -278,10 +278,10 @@ ReadLoadData
 [source, ST]
 ----
 VAR_INPUT
-  /// Request to read load data
-  ReadData : BOOL;
-  /// Load number
-  LoadNo   : INT;
+  /// Start command execution
+  Execute : BOOL;
+  /// Command parameter
+  ParCmd  : ReadLoadDataParCmd;
 END_VAR 
 
 VAR_OUTPUT
@@ -289,8 +289,8 @@ VAR_OUTPUT
   ErrorID     : DINT;
   /// Error addition text
   ErrorAddTxt : STRING;
-  /// Load Data
-  LoadData    : ReadLoadDataOutCmd;
+  /// Command outputs
+  OutCmd      : ReadLoadDataOutCmd;
 END_VAR
 
 VAR
@@ -306,13 +306,19 @@ END_VAR
 
 [source, ST]
 ----
+// forwarding command parameter(s)
+ReadLoadData.ParCmd := ParCmd;
+// forwarding command outputs(s)
+OutCmd := ReadLoadData.OutCmd;
+
+
 CASE _stepCmd OF
 
-  0: // Request to read robot data ?  
-     IF ( ReadData ) 
+  0: // start execution ?    
+     IF ( Execute ) 
      THEN 
        // Reset request
-       ReadData := FALSE;
+       Execute := FALSE;
        // set timeout
        SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
        // inc step counter
@@ -323,8 +329,6 @@ CASE _stepCmd OF
      IF (( NOT ReadLoadData.Busy  ) AND
          ( NOT ReadLoadData.Error ))
      THEN 
-       // set parameter
-       ReadLoadData.ParCmd.LoadNo := LoadNo;
        // start execution
        ReadLoadData.Execute := TRUE;
        // set timeout
@@ -351,11 +355,8 @@ CASE _stepCmd OF
      IF (( NOT ReadLoadData.Busy ) AND
          (     ReadLoadData.Done ))
      THEN
-       // copy results
-       LoadData := ReadLoadData.OutCmd; 
        // stop execution
        ReadLoadData.Execute := FALSE;
-       
        // set timeout
        SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
        // set step counter

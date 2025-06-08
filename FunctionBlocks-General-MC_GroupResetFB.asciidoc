@@ -204,6 +204,7 @@ END_VAR
 GroupReset
 ( 
   Name      := 'SRCI_Robot',
+  ExecMode  := ExecutionMode.PARALLEL,
   Priority  := PriorityLevel.NORMAL,
   AxesGroup := AxesGroup
 );
@@ -217,8 +218,8 @@ GroupReset
 [source, ST]
 ----
 VAR_INPUT
-  /// Request to clear error
-  ClearError : link:./BasicPrinciples-BasicDataTypes[BOOL] ;
+  /// Start command execution
+  Execute : BOOL;
 END_VAR 
 
 VAR_OUTPUT
@@ -243,8 +244,8 @@ END_VAR
 ----
 CASE _stepCmd OF
 
-  0: // Clear pending error ?  
-     IF (( ClearError            ) AND       
+  0: // start execution ?  
+     IF (( Execute            ) AND       
          ( UserData.ErrorPending )) 
      THEN 
        // set timeout
@@ -312,8 +313,6 @@ ELSE
 END_CASE
 ----
 ====
-
-
 
 == :bulb: Additional Information: [[AdditionalInformation]]
 Work in progress – more content coming soon.

@@ -305,7 +305,148 @@ Set to ≠ 0 to enable monitoring
 Work in progress – more content coming soon.
 
 == :clipboard: Examples: [[Examples]]
-Work in progress – more content coming soon.
+
+.Declaration 
+[%collapsible]
+====
+[source, ST]
+----
+VAR_GLOBAL
+  /// Robot assignment of function
+  AxesGroup    : AxesGroup;
+  /// Robot Task
+  RobotTask    : MC_RobotTaskFB;
+  /// Force limit
+  ForceLimit   : MC_ForceLimitFB;
+END_VAR
+----
+====
+
+.Call 
+[%collapsible]
+====
+[source, ST]
+----
+// call function block
+ForceLimit
+( 
+  Name           := 'SRCI_Robot',
+  ExecMode       := ExecutionMode.CONTINUOUS,
+  Priority       := PriorityLevel.NORMAL,
+  AxesGroup      := AxesGroup
+);
+====
+
+.Usage 
+[%collapsible]
+====
+
+[source, ST]
+----
+VAR_INPUT
+  /// Enable command
+  Enable  : BOOL;
+  /// Command parameter 
+  ParCmd  : ForceLimitParCmd;
+END_VAR 
+
+VAR_OUTPUT
+  /// Error ID
+  ErrorID     : DINT;
+  /// Error addition text
+  ErrorAddTxt : STRING;
+  /// Command outputs
+  OutCmd      : ForceLimitOutCmd;
+END_VAR
+
+VAR
+  /// internal step counter
+ _stepCmd    : DINT;
+  /// internal timer for command 
+ _timerCmd   : TON;
+  /// internal timeout for command
+ _timeoutCmd : TIME := T#5S; 
+END_VAR
+----
+
+
+[source, ST]
+----
+// forwarding command parameter(s)
+ForceLimit.ParCmd := ParCmd;
+// forwarding command output(s)
+OutCmd := ForceLimit.OutCmd;
+
+CASE _stepCmd OF
+
+  0: // Enable or disable function ? 
+     IF (( Enable             ) XOR 
+         ( ForceLimit.Enabled )) 
+     THEN 
+       // set timeout
+       SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
+       // inc step counter
+      _stepCmd := _stepCmd + 1;
+     END_IF
+     
+  1: // Start Execution
+     IF (( NOT ForceLimit.Busy  ) AND
+         ( NOT ForceLimit.Error ))
+     THEN 
+       // enable/disable exchange configuration
+       ForceLimit.Enable := Enable;
+       // set timeout
+       SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
+       // inc step counter
+      _stepCmd := _stepCmd + 1;
+     ELSE
+       // timeout exceeded ? 
+       IF (CheckTimeout(_timerCmd) = RobotLibraryConstants.OK)
+       THEN
+         ErrorID     := RobotLibraryErrorIdEnum.ERR_TIMEOUT_CMD;
+         ErrorAddTxt := CONCAT('_stepCmd = ' , DINT_TO_STRING(_stepCmd));
+       END_IF
+
+       // Error occurred ? 
+       IF (ForceLimit.Error)
+       THEN
+         ErrorID     := ForceLimit.ErrorID;
+         ErrorAddTxt := CONCAT('_stepCmd = ' , DINT_TO_STRING(_stepCmd));
+       END_IF
+     END_IF
+
+
+  2: // Wait Execution done ? 
+     IF (( NOT ForceLimit.Busy             ) AND
+         (     ForceLimit.Enabled = Enable ))
+     THEN 
+       // set timeout
+       SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
+       // set step counter
+      _stepCmd := 0;
+     ELSE
+       // timeout exceeded ? 
+       IF (CheckTimeout(_timerCmd) = RobotLibraryConstants.OK)
+       THEN
+         ErrorID     := RobotLibraryErrorIdEnum.ERR_TIMEOUT_CMD;
+         ErrorAddTxt := CONCAT('_stepCmd = ' , DINT_TO_STRING(_stepCmd));
+       END_IF
+
+       // Error occurred ? 
+       IF (ForceLimit.Error)
+       THEN
+         ErrorID     := ForceLimit.ErrorID;
+         ErrorAddTxt := CONCAT('_stepCmd = ' , DINT_TO_STRING(_stepCmd));
+       END_IF
+     END_IF     
+     
+ELSE
+  // invalid step
+  ErrorID     := RobotLibraryErrorIdEnum.ERR_INVALID_STEP;
+  ErrorAddTxt := CONCAT('_stepCmd = ' , DINT_TO_STRING(_stepCmd));
+END_CASE
+----
+====
 
 == :bulb: Additional Information: [[AdditionalInformation]]
 Work in progress – more content coming soon.

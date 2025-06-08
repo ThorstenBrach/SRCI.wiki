@@ -247,8 +247,10 @@ ReadRobotSwLimits
 [source, ST]
 ----
 VAR_INPUT
-  /// Request to read SW limits
-  ReadSWLimits : BOOL;
+  /// Start command execution
+  Execute : BOOL;
+  /// Command parameter
+  ParCmd  : ReadRobotSWLimitsParCmd;
 END_VAR 
 
 VAR_OUTPUT
@@ -256,8 +258,8 @@ VAR_OUTPUT
   ErrorID     : DINT;
   /// Error addition text
   ErrorAddTxt : STRING;
-  /// Software limits
-  SWLimits    : ReadRobotSWLimitsOutCmd;
+  /// Command output
+  OutCmd      : ReadRobotSWLimitsOutCmd;
 END_VAR
 
 VAR
@@ -273,13 +275,19 @@ END_VAR
 
 [source, ST]
 ----
+// forwarding command parameter(s)
+ReadRobotSWLimits.ParCmd := ParCmd; 
+// forwarding command output(s)
+OutCmd := ReadRobotSWLimits.OutCmd; 
+
+
 CASE _stepCmd OF
 
-  0: // Request to read software limits ?  
-     IF ( ReadSWLimits ) 
+  0: // start execution ?    
+     IF ( Execute ) 
      THEN 
        // Reset request
-       ReadSWLimits := FALSE;
+       Execute := FALSE;
        // set timeout
        SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
        // inc step counter
@@ -316,11 +324,8 @@ CASE _stepCmd OF
      IF (( NOT ReadRobotSWLimits.Busy ) AND
          (     ReadRobotSWLimits.Done ))
      THEN
-       // copy results
-       SWLimits := ReadRobotSWLimits.OutCmd; 
        // stop execution
        ReadFrameData.Execute := FALSE;
-       
        // set timeout
        SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
        // set step counter

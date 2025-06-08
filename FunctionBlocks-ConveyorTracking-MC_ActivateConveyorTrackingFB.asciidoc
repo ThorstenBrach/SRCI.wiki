@@ -255,7 +255,148 @@ Only valid if `ConnectionMode = 1` ("RC connected")
 Work in progress – more content coming soon.
 
 == :clipboard: Examples: [[Examples]]
-Work in progress – more content coming soon.
+
+.Declaration 
+[%collapsible]
+====
+[source, ST]
+----
+VAR_GLOBAL
+  /// Robot assignment of function
+  AxesGroup                : AxesGroup;
+  /// Robot Task
+  RobotTask                : MC_RobotTaskFB;
+  /// Activate conveyor tracking
+  ActivateConveyorTracking : MC_ActivateConveyorTrackingFB;
+END_VAR
+----
+====
+
+.Call 
+[%collapsible]
+====
+[source, ST]
+----
+// call function block
+ActivateConveyorTracking
+( 
+  Name         := 'SRCI_Robot',
+  ExecMode     := ExecutionMode.CONTINUOUS,
+  Priority     := PriorityLevel.NORMAL,
+  AxesGroup    := AxesGroup
+);
+====
+
+.Usage 
+[%collapsible]
+====
+
+[source, ST]
+----
+VAR_INPUT
+  /// Enable command
+  Enable : BOOL;
+  /// Command parameter 
+  ParCmd : ActivateConveyorTrackingParCmd;
+END_VAR 
+
+VAR_OUTPUT
+  /// Error ID
+  ErrorID     : DINT;
+  /// Error addition text
+  ErrorAddTxt : STRING;
+  /// Configuration
+  OutCmd      : ActivateConveyorTrackingOutCmd;
+END_VAR
+
+VAR
+  /// internal step counter
+ _stepCmd    : DINT;
+  /// internal timer for command 
+ _timerCmd   : TON;
+  /// internal timeout for command
+ _timeoutCmd : TIME := T#5S; 
+END_VAR
+----
+
+
+[source, ST]
+----
+// forwarding command parameter(s)
+ActivateConveyorTracking.ParCmd := ParCmd;
+// forwarding command output(s)
+OutCmd := ActivateConveyorTracking.OutCmd;
+
+CASE _stepCmd OF
+
+  0: // Enable or disable function ? 
+     IF (( Enable                           ) XOR 
+         ( ActivateConveyorTracking.Enabled )) 
+     THEN 
+       // set timeout
+       SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
+       // inc step counter
+      _stepCmd := _stepCmd + 1;
+     END_IF
+     
+  1: // Start Execution
+     IF (( NOT ActivateConveyorTracking.Busy  ) AND
+         ( NOT ActivateConveyorTracking.Error ))
+     THEN 
+       // enable/disable exchange configuration
+       ActivateConveyorTracking.Enable := Enable;
+       // set timeout
+       SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
+       // inc step counter
+      _stepCmd := _stepCmd + 1;
+     ELSE
+       // timeout exceeded ? 
+       IF (CheckTimeout(_timerCmd) = RobotLibraryConstants.OK)
+       THEN
+         ErrorID     := RobotLibraryErrorIdEnum.ERR_TIMEOUT_CMD;
+         ErrorAddTxt := CONCAT('_stepCmd = ' , DINT_TO_STRING(_stepCmd));
+       END_IF
+
+       // Error occurred ? 
+       IF (ActivateConveyorTracking.Error)
+       THEN
+         ErrorID     := ActivateConveyorTracking.ErrorID;
+         ErrorAddTxt := CONCAT('_stepCmd = ' , DINT_TO_STRING(_stepCmd));
+       END_IF
+     END_IF
+
+
+  2: // Wait Execution done ? 
+     IF (( NOT ActivateConveyorTracking.Busy                    ) AND
+         (     ActivateConveyorTracking.Enabled = Enable ))
+     THEN 
+       // set timeout
+       SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
+       // set step counter
+      _stepCmd := 0;
+     ELSE
+       // timeout exceeded ? 
+       IF (CheckTimeout(_timerCmd) = RobotLibraryConstants.OK)
+       THEN
+         ErrorID     := RobotLibraryErrorIdEnum.ERR_TIMEOUT_CMD;
+         ErrorAddTxt := CONCAT('_stepCmd = ' , DINT_TO_STRING(_stepCmd));
+       END_IF
+
+       // Error occurred ? 
+       IF (ActivateConveyorTracking.Error)
+       THEN
+         ErrorID     := ActivateConveyorTracking.ErrorID;
+         ErrorAddTxt := CONCAT('_stepCmd = ' , DINT_TO_STRING(_stepCmd));
+       END_IF
+     END_IF     
+     
+ELSE
+  // invalid step
+  ErrorID     := RobotLibraryErrorIdEnum.ERR_INVALID_STEP;
+  ErrorAddTxt := CONCAT('_stepCmd = ' , DINT_TO_STRING(_stepCmd));
+END_CASE
+----
+====
 
 == :bulb: Additional Information: [[AdditionalInformation]]
 Work in progress – more content coming soon.

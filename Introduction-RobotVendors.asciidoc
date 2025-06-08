@@ -20,7 +20,7 @@
 |Fairino                 | **Yes**            | **Limited Release** | Broad Release until end of 2025
 |Fanuc                   | **Yes**            | In Progress         | Limited Release until end of 2025 
 |Flexiv                  | No                 | -                   | -
-|Franke Emika            | No                 | -                   | -
+|Franka Emika            | No                 | -                   | -
 |Fruitecore Robotics     | No                 | -                   | -
 |Hanwha                  | No                 | -                   | -
 |Huayan Robotics (Han's) | **Yes**            | In Progress         | ?

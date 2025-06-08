@@ -276,10 +276,10 @@ ReadToolData
 [source, ST]
 ----
 VAR_INPUT
-  /// Request to read tool data
-  ReadData : BOOL;
-  /// Tool number
-  ToolNo  : INT;
+  /// Start command execution
+  Execute : BOOL;
+  /// Command parameter
+  ParCmd  : ReadToolDataParCmd;
 END_VAR 
 
 VAR_OUTPUT
@@ -287,8 +287,8 @@ VAR_OUTPUT
   ErrorID     : DINT;
   /// Error addition text
   ErrorAddTxt : STRING;
-  /// Tool Data
-  ToolData   : ReadToolDataOutCmd;
+  /// Command output
+  OutCmd      : ReadToolDataOutCmd;
 END_VAR
 
 VAR
@@ -304,13 +304,18 @@ END_VAR
 
 [source, ST]
 ----
+// forwarding command parameter(s)
+ReadToolData.ParCmd := ParCmd;
+// forwarding command output(s)
+OutCmd := ReadToolData.OutCmd; 
+
 CASE _stepCmd OF
 
-  0: // Request to read robot data ?  
-     IF ( ReadData ) 
+  0: // start execution ?  
+     IF ( Execute ) 
      THEN 
        // Reset request
-       ReadData := FALSE;
+       Execute := FALSE;
        // set timeout
        SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
        // inc step counter
@@ -321,8 +326,6 @@ CASE _stepCmd OF
      IF (( NOT ReadToolData.Busy  ) AND
          ( NOT ReadToolData.Error ))
      THEN 
-       // set parameter
-       ReadToolData.ParCmd.ToolNo := ToolNo;
        // start execution
        ReadToolData.Execute := TRUE;
        // set timeout
@@ -349,11 +352,8 @@ CASE _stepCmd OF
      IF (( NOT ReadToolData.Busy ) AND
          (     ReadToolData.Done ))
      THEN
-       // copy results
-       ToolData := ReadToolData.OutCmd; 
        // stop execution
        ReadToolData.Execute := FALSE;
-       
        // set timeout
        SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
        // set step counter

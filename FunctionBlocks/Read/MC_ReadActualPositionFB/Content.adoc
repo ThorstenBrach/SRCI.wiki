@@ -313,8 +313,9 @@ END_VAR
 ReadActualPosition
 ( 
   Name           := 'SRCI_Robot',
-  ProcessingMode := ExecutionMode.PARALLEL,
-  SequenceFlag   := SequenceFlag.PRIMARY_SEQUENCE,
+  ExecMode       := ExecutionMode.PARALLEL,
+  ProcessingMode := ProcessingMode.PARALLEL,
+  SequenceFlag   := SequenceFlag.NO_SEQUENCE,
   Priority       := PriorityLevel.NORMAL,
   AxesGroup      := AxesGroup
 );
@@ -328,17 +329,19 @@ ReadActualPosition
 [source, ST]
 ----
 VAR_INPUT
-  /// Request to read actual position
-  ReadPosition : BOOL;
+  /// Start command execution
+  Execute : BOOL;
+  /// Command parameter 
+  ParCmd  : ReadActualPositionParCmd;
 END_VAR 
 
 VAR_OUTPUT
   /// Error ID
-  ErrorID        : DINT;
+  ErrorID     : DINT;
   /// Error addition text
-  ErrorAddTxt    : STRING;
-  /// Actual Position
-  ActualPosition : ReadActualPositionOutCmd;
+  ErrorAddTxt : STRING;
+  /// Command outputs 
+  OutCmd      : ReadActualPositionOutCmd;
 END_VAR
 
 VAR
@@ -354,13 +357,19 @@ END_VAR
 
 [source, ST]
 ----
+// forwarding command parameter(s)
+ReadActualPosition.ParCmd := ParCmd;
+// forwarding command output(s)
+OutCmd := ReadActualPosition.OutCmd;
+
+
 CASE _stepCmd OF
 
-  0: // Request to read actual position ?  
-     IF ( ReadPosition ) 
+  0: // start execution ?  
+     IF ( Execute ) 
      THEN 
        // Reset request
-       ReadPosition := FALSE;
+       Execute := FALSE;
        // set timeout
        SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
        // inc step counter
@@ -371,10 +380,6 @@ CASE _stepCmd OF
      IF (( NOT ReadActualPosition.Busy  ) AND
          ( NOT ReadActualPosition.Error ))
      THEN 
-       // set parameter
-       ReadActualPosition.ParCmd.FrameNo    := -1;
-       ReadActualPosition.ParCmd.ToolNo     := -1;
-       ReadActualPosition.ParCmd.ListenerID :=  0;     
        // start execution
        ReadActualPosition.Execute := TRUE;
        // set timeout
@@ -401,8 +406,6 @@ CASE _stepCmd OF
      IF (( NOT ReadActualPosition.Busy ) AND
          (     ReadActualPosition.Done ))
      THEN
-       // copy results
-       ActualPosition := ReadActualPosition.OutCmd; 
        // stop execution
        ReadActualPosition.Execute := FALSE;       
        // set timeout

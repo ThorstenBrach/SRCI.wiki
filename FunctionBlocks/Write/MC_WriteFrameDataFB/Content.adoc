@@ -297,17 +297,19 @@ WriteFrameData
 [source, ST]
 ----
 VAR_INPUT
-  /// Request to write frame data
-  WriteFrame : BOOL;
-  /// Frame data 
-  FrameData  : WriteFrameDataParCmd;
+  /// Start command execution
+  Execute : BOOL;
+  /// Command parameter
+  ParCmd  : WriteFrameDataParCmd;
 END_VAR 
 
 VAR_OUTPUT
   /// Error ID
-  ErrorID        : DINT;
+  ErrorID     : DINT;
   /// Error addition text
-  ErrorAddTxt    : STRING;
+  ErrorAddTxt : STRING;
+  /// Command output
+  OutCmd      : WriteFrameDataOutCmd;
 END_VAR
 
 VAR
@@ -318,19 +320,23 @@ VAR
   /// internal timeout for command
  _timeoutCmd : TIME := T#5S; 
 END_VAR
-
 ----
 
 
 [source, ST]
 ----
+// forwarding command parameter(s)
+WriteFrameData.ParCmd := ParCmd;
+// forwarding command output(s)
+OutCmd := WriteFrameData.OutCmd;
+
 CASE _stepCmd OF
 
-  0: // Request to write frame data?  
-     IF ( WriteFrame ) 
+  0: // start execution ?   
+     IF ( Execute ) 
      THEN 
        // Reset request
-       WriteFrame := FALSE;
+       Execute := FALSE;
        // set timeout
        SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
        // inc step counter
@@ -341,8 +347,6 @@ CASE _stepCmd OF
      IF (( NOT WriteFrameData.Busy  ) AND
          ( NOT WriteFrameData.Error ))
      THEN 
-       // set parameter
-       WriteFrameData.ParCmd := FrameData;
        // start execution
        WriteFrameData.Execute := TRUE;
        // set timeout

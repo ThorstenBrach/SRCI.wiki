@@ -258,7 +258,8 @@ EnableRobot.ParCmd.StepMode   := StepMode.DEACTIVATE;
 EnableRobot
 ( 
   Name      := 'SRCI_Robot',
-  Priority  := PriorityLevel.NORMAL,
+  ExecMode  := ExecutionMode.PARALLEL,
+  Priority  := PriorityLevel.NORMAL,  
   AxesGroup := AxesGroup,
 ); 
 ----
@@ -271,8 +272,10 @@ EnableRobot
 [source, ST]
 ----
 VAR_INPUT
-  /// Request enable robot
-  EnableRequest : BOOL;
+  /// Enable command
+  Enable : BOOL;
+  /// Command parameter 
+  ParCmd : EnableRobotParCmd;
 END_VAR 
 
 VAR_OUTPUT
@@ -280,6 +283,8 @@ VAR_OUTPUT
   ErrorID     : DINT;
   /// Error addition text
   ErrorAddTxt : STRING;
+  /// Command outputs
+  OutCmd      : EnableRobotOutCmd;
 END_VAR
 
 VAR
@@ -295,10 +300,15 @@ END_VAR
 
 [source, ST]
 ----
+// forwarding command parameter(s) / command outputs
+EnableRobot.ParCmd := ParCmd;
+// forwarding command output(s)
+OutCmd := EnableRobot.OutCmd;
+
 CASE _stepCmd OF
 
-  0: // Enable or disable the Robot ? 
-     IF (( EnableRequest    ) XOR
+  0: // Enable or disable function ? 
+     IF (( Enable           ) XOR
          ( UserData.Enabled )) 
      THEN 
        // set timeout
@@ -307,13 +317,12 @@ CASE _stepCmd OF
       _stepCmd := _stepCmd + 1;
      END_IF
      
-
   1: // Start Execution
      IF (( NOT EnableRobot.Busy  ) AND
          ( NOT EnableRobot.Error ))
      THEN 
        // enable/disable robot
-       EnableRobot.Enable := EnableRequest;
+       EnableRobot.Enable := Enable;
        // set timeout
        SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
        // inc step counter
@@ -337,7 +346,7 @@ CASE _stepCmd OF
 
   2: // Wait Execution done ? 
      IF (( NOT EnableRobot.Busy                    ) AND
-         (     EnableRobot.Enabled = EnableRequest ))
+         (     EnableRobot.Enabled = Enable ))
      THEN 
        // set timeout
        SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
@@ -351,7 +360,7 @@ CASE _stepCmd OF
          ErrorAddTxt := CONCAT('_stepCmd = ' , DINT_TO_STRING(_stepCmd));
        END_IF
 
-       // Error occurred ?
+       // Error occurred ? 
        IF (EnableRobot.Error)
        THEN
          ErrorID     := EnableRobot.ErrorID;

@@ -267,7 +267,7 @@ WriteRobotReferenceDynamics
 ( 
   Name      := 'SRCI_Robot',
   ExecMode  := ExecutionMode.PARALLEL,
-  Priority  := PriorityLevel.VERY_HIGH,
+  Priority  := PriorityLevel.NORMAL,
   AxesGroup := AxesGroup
 );
 ----
@@ -280,17 +280,19 @@ WriteRobotReferenceDynamics
 [source, ST]
 ----
 VAR_INPUT
-  /// Request to write reference dynamics
-  WriteReferenceDynamics  : BOOL;
-  /// Reference dynamics 
-  ReferenceDynamics       : WriteRobotReferenceDynamicsParCmd;
+  /// Start command execution
+  Execute : BOOL;
+  /// Command parameter 
+  ParCmd  : WriteRobotReferenceDynamicsParCmd;
 END_VAR 
 
 VAR_OUTPUT
   /// Error ID
-  ErrorID        : DINT;
+  ErrorID     : DINT;
   /// Error addition text
-  ErrorAddTxt    : STRING;
+  ErrorAddTxt : STRING;
+  /// Command output 
+  OutCmd      : WriteRobotReferenceDynamicsOutCmd;
 END_VAR
 
 VAR
@@ -306,13 +308,18 @@ END_VAR
 
 [source, ST]
 ----
+// forwarding command parameter(s)
+WriteRobotReferenceDynamics.ParCmd := ParCmd;
+// forwarding command output(s)
+OutCmd := WriteRobotReferenceDynamics.OutCmd;
+
 CASE _stepCmd OF
 
-  0: // Request to write reference dynamics ?    
-     IF ( WriteReferenceDynamics ) 
+  0: // start execution ?  
+     IF ( Execute ) 
      THEN 
        // Reset request
-       WriteReferenceDynamics := FALSE;
+       Execute := FALSE;
        // set timeout
        SetTimeout(PT := _timeoutCmd, rTimer := _timerCmd);
        // inc step counter
@@ -323,8 +330,6 @@ CASE _stepCmd OF
      IF (( NOT WriteRobotReferenceDynamics.Busy  ) AND
          ( NOT WriteRobotReferenceDynamics.Error ))
      THEN 
-       // set parameter
-       WriteRobotReferenceDynamics.ParCmd := ReferenceDynamics;
        // start execution
        WriteRobotReferenceDynamics.Execute := TRUE;
        // set timeout
