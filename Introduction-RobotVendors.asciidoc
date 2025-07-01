@@ -36,7 +36,7 @@
 |Mecademic               | No                 | -                   | -
 |Mitsubishi Electric     | **Yes**            | In Progress         | ?
 |Nachi                   | **Yes**            | -                   | -
-|Neura Robotics          | No                 | -                   | -
+|Neura Robotics          | **Yes**            | -                   | -
 |Omron                   | No                 | -                   | -
 |Panasonic               | No                 | -                   | -
 |Rainbow Robotics        | No                 | -                   | -
