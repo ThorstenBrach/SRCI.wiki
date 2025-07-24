@@ -24,7 +24,7 @@
 |Fruitecore Robotics     | No                 | -                   | -
 |Hanwha                  | No                 | -                   | -
 |Huayan Robotics (Han's) | **Yes**            | In Progress         | ?
-|Hyundai Robotics        | No                 | -                   | -
+|Hyundai Robotics        | **Yes**            | -                   | -
 |Igus                    | No                 | -                   | -
 |iNextBot                | **Yes**            | In Progress         | ?
 |Inovance                | **Yes**            | -                   | - 
