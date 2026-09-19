@@ -4,7 +4,7 @@
 [cols="2,2,2,3", options="header"]
 |===
 |Vendor                  | SRCI Working Group | Release State       | Expected Release
-|ABB                     | **Yes**            | in Progress         | ?
+|ABB                     | **Yes**            | 🟡 **In Progress**  | ?
 |Agile Robotics SE       | No                 | -                   | -
 |Aubo Robotics           | No                 | -                   | -
 |Codian Robotics         | No                 | -                   | -
@@ -13,20 +13,20 @@
 |Denso                   | No                 | -                   | -
 |Dobot                   | **Yes**            | 🔵 **Limited Release** | -
 |Doosan Robotics         | **Yes**            | -                   | -
-|Duco                    | **Yes**            | In Progress         | ?
+|Duco                    | **Yes**            | 🟡 **In Progress**  | ?
 |Elite Robotics          | No                 | -                   | -
-|Epson                   | **Yes**            | In Progress         | Limited Release until end of 2026 
+|Epson                   | **Yes**            | 🟡 **In Progress**  | Limited Release until end of 2026 
 |Estun Robotics          | **Yes**            | -                   | -
 |Fairino                 | **Yes**            | 🔵 **Limited Release** | Broad Release until end of 2026
-|Fanuc                   | **Yes**            | In Progress         | Limited Release until end of 2026 
+|Fanuc                   | **Yes**            | 🟡 **In Progress**  | Limited Release until end of 2026 
 |Flexiv                  | No                 | -                   | -
 |Franka Emika            | No                 | -                   | -
 |Fruitecore Robotics     | No                 | -                   | -
 |Hanwha                  | No                 | -                   | -
-|Huayan Robotics (Han's) | **Yes**            | In Progress         | ?
+|Huayan Robotics (Han's) | **Yes**            | 🟡 **In Progress**  | ?
 |Hyundai Robotics        | **Yes**            | -                   | -
 |Igus                    | No                 | -                   | -
-|iNextBot                | **Yes**            | In Progress         | ?
+|iNextBot                | **Yes**            | 🟡 **In Progress**  | ?
 |Inovance                | **Yes**            | -                   | - 
 |Jaka Robotics           | **Yes**            | 🟢 **Broad Release**   | Done
 |Kassow Robotics         | No                 | -                   | -
@@ -34,7 +34,7 @@
 |Kinova                  | No                 | -                   | -
 |KUKA                    | **Yes**            | 🟢 **Broad Release**   | Done
 |Mecademic               | No                 | -                   | -
-|Mitsubishi Electric     | **Yes**            | In Progress         | ?
+|Mitsubishi Electric     | **Yes**            | 🟡 **In Progress**  | ?
 |Nachi                   | **Yes**            | -                   | -
 |Neura Robotics          | **Yes**            | -                   | -
 |Omron                   | No                 | -                   | -
@@ -47,7 +47,7 @@
 |SEW Eurodrive           | **Yes**            | -                   | -
 |Spinbotics              | No                 | -                   | -
 |Stäubli                 | **Yes**            | 🟢 **Broad Release**   | Done
-|TM Robot                | **Yes**            | In Progress         | Broad Release until end of 2026
+|TM Robot                | **Yes**            | 🟡 **In Progress**  | Broad Release until end of 2026
 |Ufactory                | No                 | -                   | -
 |Universal Robots        | **Yes**            | 🟢 **Broad Release**   | Done
 |Yamaha                  | **Yes**            | -                   | -
