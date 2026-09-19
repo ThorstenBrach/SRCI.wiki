@@ -11,13 +11,13 @@
 |Comau                   | not anymore        | not released anymore| unclear situation
 |Delta Electronics       | No                 | -                   | -
 |Denso                   | No                 | -                   | -
-|Dobot                   | **Yes**            | **Limited Release** | -
+|Dobot                   | **Yes**            | pass:[<span style="color: #0F6CBD"><strong>Limited Release</strong></span>] | -
 |Doosan Robotics         | **Yes**            | -                   | -
 |Duco                    | **Yes**            | In Progress         | ?
 |Elite Robotics          | No                 | -                   | -
 |Epson                   | **Yes**            | In Progress         | Limited Release until end of 2026 
 |Estun Robotics          | **Yes**            | -                   | -
-|Fairino                 | **Yes**            | **Limited Release** | Broad Release until end of 2026
+|Fairino                 | **Yes**            | pass:[<span style="color: #0F6CBD"><strong>Limited Release</strong></span>] | Broad Release until end of 2026
 |Fanuc                   | **Yes**            | In Progress         | Limited Release until end of 2026 
 |Flexiv                  | No                 | -                   | -
 |Franka Emika            | No                 | -                   | -
@@ -28,11 +28,11 @@
 |Igus                    | No                 | -                   | -
 |iNextBot                | **Yes**            | In Progress         | ?
 |Inovance                | **Yes**            | -                   | - 
-|Jaka Robotics           | **Yes**            | **Broad Release**   | Done
+|Jaka Robotics           | **Yes**            | pass:[<span style="color: darkgreen"><strong>Broad Release</strong></span>]   | Done
 |Kassow Robotics         | No                 | -                   | -
-|Kawasaki Robotics       | **Yes**            | **Broad Release**   | Done
+|Kawasaki Robotics       | **Yes**            | pass:[<span style="color: darkgreen"><strong>Broad Release</strong></span>]   | Done
 |Kinova                  | No                 | -                   | -
-|KUKA                    | **Yes**            | **Broad Release**   | Done
+|KUKA                    | **Yes**            | pass:[<span style="color: darkgreen"><strong>Broad Release</strong></span>]   | Done
 |Mecademic               | No                 | -                   | -
 |Mitsubishi Electric     | **Yes**            | In Progress         | ?
 |Nachi                   | **Yes**            | -                   | -
@@ -46,12 +46,12 @@
 |Saisun                  | No                 | -                   | -
 |SEW Eurodrive           | **Yes**            | -                   | -
 |Spinbotics              | No                 | -                   | -
-|Stäubli                 | **Yes**            | **Broad Release**   | Done
+|Stäubli                 | **Yes**            | pass:[<span style="color: darkgreen"><strong>Broad Release</strong></span>]   | Done
 |TM Robot                | **Yes**            | In Progress         | Broad Release until end of 2026
 |Ufactory                | No                 | -                   | -
-|Universal Robots        | **Yes**            | **Broad Release**   | Done
+|Universal Robots        | **Yes**            | pass:[<span style="color: darkgreen"><strong>Broad Release</strong></span>]   | Done
 |Yamaha                  | **Yes**            | -                   | -
-|Yaskawa                 | **Yes**            | **Broad Release**   | Done
+|Yaskawa                 | **Yes**            | pass:[<span style="color: darkgreen"><strong>Broad Release</strong></span>]   | Done
 |===    
 
 image::Images/Note.png[width=80]
