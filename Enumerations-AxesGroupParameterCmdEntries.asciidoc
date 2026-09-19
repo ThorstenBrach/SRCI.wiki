@@ -1,0 +1,121 @@
+== AxesGroupParameterCmdEntries : UINT
+
+[cols="1,2,3", options="header"]
+|===
+| Enum-Item | Value | Description
+| RobotTask | 0 | Handles multiple mechanisms required for operation of the interface.
+| ReadRobotData | 9002 | Read robot-specific data from the RC.
+| EnableRobot | 1 | Enable or disable the robot.
+| GroupReset | 2 | Acknowledge all pending errors.
+| ReadActualPosition | 3 | Read the actual robot position.
+| ReadActualPositionCyclic | 4 | Read the actual position cyclically.
+| ReadDHParameter | 5 | Read D-H parameters of the robot.
+| RestartController | 6 | Restart or reboot the controller.
+| ReadActualTCPVelocity | 7 | Read the actual TCP velocity.
+| UserLogin | 8 | Log in to the controller from the PLC.
+| SwitchLanguage | 9 | Switch the language of the teach pendant.
+| ExchangeConfiguration | 10 | Read and write configuration parameters required by the interface.
+| SetSequence | 11 | Set the active sequence.
+| ChangeSpeedOverride | 12 | Change the actual speed override.
+| ReadMessages | 13 | Read pending error messages.
+| ReadRobotReferenceDynamics | 14 | Read reference dynamics for path movement.
+| WriteFrameData | 15 | Write user-frame data.
+| WriteToolData | 16 | Write tool data.
+| WriteLoadData | 17 | Write payload data.
+| WriteRobotReferenceDynamics | 18 | Write reference dynamics for path movement.
+| WriteRobotDefaultDynamics | 19 | Write default dynamics used by move commands.
+| ReadRobotDefaultDynamics | 20 | Read default dynamics used by move commands.
+| ReadFrameData | 21 | Read user-frame data.
+| ReadToolData | 22 | Read tool data.
+| ReadLoadData | 23 | Read payload data.
+| ReadRobotSWLimits | 24 | Read the actual software limits.
+| WriteRobotSWLimits | 25 | Write the software limits of robot axes.
+| SetOperationMode | 26 | Switch the controller operation mode.
+| ReadWorkArea | 27 | Read configured work areas.
+| WriteWorkArea | 28 | Define a work area.
+| ActivateWorkArea | 29 | Activate or deactivate work areas.
+| MonitorWorkArea | 30 | Monitor enabled work areas.
+| GroupJog | 31 | Jog the robot manually.
+| MoveLinearAbsolute | 32 | Move the TCP to an absolute Cartesian position.
+| MoveDirectAbsolute | 33 | Move directly to an absolute Cartesian position.
+| MoveAxesAbsolute | 34 | Move all axes to an absolute joint position.
+| GroupStop | 35 | Abort the actual movement and delete the buffer.
+| GroupInterrupt | 36 | Interrupt the active movement.
+| GroupContinue | 37 | Continue an interrupted path.
+| MoveLinearRelative | 38 | Move the TCP relative to its actual Cartesian position.
+| MoveDirectRelative | 39 | Move directly relative to the actual Cartesian position.
+| MoveAxesRelative | 40 | Move all axes relative to their actual positions.
+| ReturnToPrimary | 41 | Return to the path left during an interrupt.
+| MoveCircularAbsolute | 42 | Move to an absolute position with circular interpolation.
+| MoveCircularRelative | 43 | Move relative to the actual position with circular interpolation.
+| MoveLinearOffset | 44 | Move relative to a reference Cartesian position.
+| MoveDirectOffset | 45 | Move directly relative to a reference Cartesian position.
+| WaitTime | 46 | Set a wait command between movement commands.
+| MoveApproachLinear | 47 | Linear approach movement through an auxiliary position.
+| MoveDepartLinear | 48 | Linear depart movement through an auxiliary position.
+| MoveApproachDirect | 49 | Direct approach movement through an auxiliary position.
+| MoveDepartDirect | 50 | Direct depart movement through an auxiliary position.
+| SearchHardstop | 51 | Move into contact with a mechanical limit.
+| SearchHardstopJ | 52 | Move into contact with a mechanical limit using joint movement.
+| MovePickPlaceLinear | 53 | Execute interpolated linear pick-and-place movement.
+| MovePickPlaceDirect | 54 | Execute direct pick-and-place movement.
+| ActivateConveyorTracking | 55 | Activate conveyor tracking.
+| RedefineTrackingPos | 56 | Redefine the conveyor tracking position.
+| SyncToConveyor | 57 | Synchronize the robot with a conveyor.
+| ConfigureConveyor | 58 | Configure conveyor parameters.
+| MoveSuperImposed | 59 | Activate superimposed TCP motion.
+| MoveSuperImposedDynamic | 60 | Activate dynamic superimposed TCP motion.
+| ReadDigitalInputs | 61 | Read digital inputs.
+| ReadDigitalOutputs | 62 | Read digital outputs.
+| WriteDigitalOutputs | 63 | Write digital outputs.
+| ReadIntegers | 64 | Read integer values.
+| ReadReals | 65 | Read real values.
+| WriteIntegers | 66 | Write integer values.
+| WriteReals | 67 | Write real values.
+| MoveLinearCam | 68 | Set a trigger on a linear path.
+| MoveDirectCam | 69 | Set a trigger on a direct path.
+| MoveCircularCam | 70 | Set a trigger on a circular path.
+| ReadAnalogInput | 71 | Read an analog input.
+| ReadAnalogOutput | 72 | Read an analog output.
+| WriteAnalogOutput | 73 | Write an analog output.
+| MeasuringInput | 74 | Capture a trigger position using a measuring input.
+| AbortMeasuringInput | 75 | Abort measuring-input triggering.
+| SetTriggerRegister | 76 | Trigger actions based on I/O events.
+| SetTriggerLimit | 77 | Trigger actions based on physical limits.
+| SetTriggerUser | 78 | Trigger user-defined actions.
+| SetTriggerError | 79 | Trigger actions based on error events.
+| ReactAtTrigger | 80 | Initiate specified actions when triggered.
+| WaitForTrigger | 81 | Wait for a trigger before processing the next command.
+| ReadSystemVariable | 82 | Read a robot-specific parameter.
+| WriteSystemVariable | 83 | Write a vendor-specific parameter.
+| CalculateForwardKinematic | 84 | Calculate forward kinematics.
+| CalculateInverseKinematic | 85 | Calculate inverse kinematics.
+| CalculateCartesianPosition | 86 | Calculate a Cartesian position.
+| CalculateTool | 87 | Calculate a tool using the four-point method.
+| CalculateFrame | 88 | Calculate a frame using the three-point method.
+| ActivateNextCommand | 89 | Cancel the active move and continue with the next buffered command.
+| ShiftPosition | 90 | Transform a position in space.
+| SetTriggerMotion | 91 | Trigger an action based on a motion parameter.
+| OpenBrake | 92 | Release the robot arm brakes.
+| CallSubprogram | 93 | Call a subprogram stored in the controller.
+| WriteCallSubprogramCyclic | 94 | Write cyclic data of a called subprogram.
+| ReadCallSubprogramCyclic | 95 | Read cyclic data of a called subprogram.
+| StopSubprogram | 96 | Stop an active subprogram.
+| PathAccuracyMode | 97 | Switch the path accuracy mode.
+| AvoidSingularity | 98 | Activate or deactivate singularity avoidance.
+| ForceControl | 99 | Apply user-defined force or torque through TCP movement.
+| ForceLimit | 100 | Define the reaction to detected force or torque.
+| ReadActualForce | 101 | Read the actual force or torque at the TCP.
+| BrakeTest | 102 | Activate a robot brake test.
+| SoftSwitchTCP | 103 | Push the robot using a calculated opposite vector.
+| CreateSpline | 104 | Create a spline on the controller.
+| DeleteSpline | 105 | Delete a previously created spline.
+| MoveSpline | 106 | Move a previously created spline.
+| DynamicSpline | 107 | Create and move a spline simultaneously.
+| LoadMeasurementAutomatic | 108 | Detect load data automatically.
+| LoadMeasurementSequential | 109 | Detect load data sequentially.
+| CollisionDetection | 110 | Enable or disable collision detection.
+| FreeDrive | 111 | Move the robot axes by hand.
+| UnitMeasurement | 112 | Measure a unit-specific robot quantity.
+| MAX_ENTRY | 113 | Maximum entry.
+|===

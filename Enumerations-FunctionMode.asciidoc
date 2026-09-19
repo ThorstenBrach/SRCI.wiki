@@ -1,0 +1,7 @@
+== FunctionMode : SINT
+
+[cols="1,2,3", options="header"]
+|===
+| Enum-Item | Value | Description
+| enum_member | 0 | Placeholder value used by the current implementation.
+|===

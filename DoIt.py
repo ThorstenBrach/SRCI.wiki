@@ -16,6 +16,7 @@ for file in os.listdir(WORKING_DIR):
 # === SCHRITT 2: Alle .adoc-Dateien in Unterordnern finden
 adoc_files = []
 for root, dirs, files in os.walk(WORKING_DIR):
+    dirs[:] = [directory for directory in dirs if directory not in {".git", "SRCI.wiki"}]
     for file in files:
         if file.endswith(".adoc"):
             full_path = os.path.join(root, file)

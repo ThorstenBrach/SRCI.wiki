@@ -1,0 +1,5 @@
+# Generated from the nested wiki repository by older generator runs
+SRCI.wiki-*.asciidoc
+
+# The source wiki is maintained as a separate nested repository
+SRCI.wiki/

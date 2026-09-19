@@ -19,7 +19,7 @@ Quick Links :
 
 == :memo: Description: [[Description]]
 
-Work in progress – more content coming soon.
+The current implementation is a placeholder. It initializes the function block with the type name `MC_ReadServerLogFB`, parallel execution mode, and normal priority. No command-specific parameters or outputs are implemented yet.
 
 Thanks for visiting - I really appreciate your interest in my SRCI project!
 
@@ -97,8 +97,7 @@ Thanks for visiting - I really appreciate your interest in my SRCI project!
 |===
 | Parameter     | Data Type           | Default Value    | Description                                              | Required
 
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
+| -             | -                   | -                | No command-specific parameters are implemented.           | -
 |===
 ====
 
@@ -205,8 +204,7 @@ Thanks for visiting - I really appreciate your interest in my SRCI project!
 |===
 | Parameter     | Data Type           | Default Value    | Description                                              | Required
 
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
-| ToDo          | Specific            | -                | Work in progress – more content coming soon              | M/O
+| -             | -                   | -                | No command-specific outputs are implemented.              | -
 |===
 ====
 
