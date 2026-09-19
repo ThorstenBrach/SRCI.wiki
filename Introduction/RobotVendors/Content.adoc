@@ -8,17 +8,17 @@
 |Agile Robotics SE       | No                 | -                   | -
 |Aubo Robotics           | No                 | -                   | -
 |Codian Robotics         | No                 | -                   | -
-|Comau                   | **Yes**            | **Broad Release**   | Done
+|Comau                   | not anymore        | not released anymore| unclear situation
 |Delta Electronics       | No                 | -                   | -
 |Denso                   | No                 | -                   | -
-|Dobot                   | **Yes**            | -                   | -
+|Dobot                   | **Yes**            | **Limited Release** | -
 |Doosan Robotics         | **Yes**            | -                   | -
 |Duco                    | **Yes**            | In Progress         | ?
 |Elite Robotics          | No                 | -                   | -
-|Epson                   | **Yes**            | In Progress         | Limited Release until end of 2025 
+|Epson                   | **Yes**            | In Progress         | Limited Release until end of 2026 
 |Estun Robotics          | **Yes**            | -                   | -
-|Fairino                 | **Yes**            | **Limited Release** | Broad Release until end of 2025
-|Fanuc                   | **Yes**            | In Progress         | Limited Release until end of 2025 
+|Fairino                 | **Yes**            | **Limited Release** | Broad Release until end of 2026
+|Fanuc                   | **Yes**            | In Progress         | Limited Release until end of 2026 
 |Flexiv                  | No                 | -                   | -
 |Franka Emika            | No                 | -                   | -
 |Fruitecore Robotics     | No                 | -                   | -
@@ -28,11 +28,11 @@
 |Igus                    | No                 | -                   | -
 |iNextBot                | **Yes**            | In Progress         | ?
 |Inovance                | **Yes**            | -                   | - 
-|Jaka Robotics           | **Yes**            | **Limited Release** | Broad Release until end of 2025
+|Jaka Robotics           | **Yes**            | **Broad Release**   | Done
 |Kassow Robotics         | No                 | -                   | -
-|Kawasaki Robotics       | **Yes**            | **Limited Release** | Broad Release until end of 2025
+|Kawasaki Robotics       | **Yes**            | **Broad Release**   | Done
 |Kinova                  | No                 | -                   | -
-|KUKA                    | **Yes**            | **Limited Release** | Broad Release until end of 2025
+|KUKA                    | **Yes**            | **Broad Release**   | Done
 |Mecademic               | No                 | -                   | -
 |Mitsubishi Electric     | **Yes**            | In Progress         | ?
 |Nachi                   | **Yes**            | -                   | -
@@ -47,7 +47,7 @@
 |SEW Eurodrive           | **Yes**            | -                   | -
 |Spinbotics              | No                 | -                   | -
 |Stäubli                 | **Yes**            | **Broad Release**   | Done
-|TM Robot                | **Yes**            | In Progress         | Broad Release until end of 2025
+|TM Robot                | **Yes**            | In Progress         | Broad Release until end of 2026
 |Ufactory                | No                 | -                   | -
 |Universal Robots        | **Yes**            | **Broad Release**   | Done
 |Yamaha                  | **Yes**            | -                   | -
