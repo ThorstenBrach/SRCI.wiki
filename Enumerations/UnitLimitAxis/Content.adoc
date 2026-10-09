@@ -1,9 +1,0 @@
-== UnitLimitAxis : USINT
-
-[cols="1,2,3", options="header"]
-|===
-| Enum-Item     | Value | Description
-| PERCENTAGE    | 0     | Percentage (%) (default)
-| NEWTONMETER   | 1     | Newton meter (Nm)
-| MILLIAMPERE   | 2     | Milliampere (mA)
-|===

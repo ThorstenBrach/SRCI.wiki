@@ -1,9 +1,0 @@
-== RiState : USINT
-
-[cols="1,2,3", options="header"]
-|===
-| Enum-Item     | Value | Description
-| NOT_INITIALIZED | 0   | RI is not initialized
-| INITIALIZED     | 1   | Initialization finished successfully
-| SYNCHRONIZED    | 2   | Data between RC and PLC has been synchronized
-|===

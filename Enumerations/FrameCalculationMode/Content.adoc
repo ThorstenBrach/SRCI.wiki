@@ -1,9 +1,0 @@
-== FrameCalculationMode : SINT
-
-[cols="1,2,3", options="header"]
-|===
-| Enum-Item           | Value | Description
-| THREE_POINT_METHOD  | 0     | Three-Point-method (default)
-| FOUR_POINT_METHOD   | 1     | Four-Point-method
-| ONE_POINT_METHOD    | 2     | One-Point-method
-|===

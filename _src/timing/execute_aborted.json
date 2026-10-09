@@ -1,0 +1,50 @@
+{
+ "title": "Execute behavior: the motion is aborted by a new command (AbortingMode ABORT)",
+ "cycles": 20,
+ "animate": true,
+ "signals": [
+  {
+   "name": "Execute (1)",
+   "dir": "in",
+   "wave": "01..............0..."
+  },
+  {
+   "name": "Busy (1)",
+   "wave": "01.......0.........."
+  },
+  {
+   "name": "Active (1)",
+   "wave": "0..1.....0.........."
+  },
+  {
+   "name": "CommandAborted (1)",
+   "wave": "0........1......0..."
+  },
+  {
+   "section": "second block"
+  },
+  {
+   "name": "Execute (2)",
+   "dir": "in",
+   "wave": "0.......1.........0."
+  },
+  {
+   "name": "Busy (2)",
+   "wave": "0.......1.....0....."
+  },
+  {
+   "name": "Active (2)",
+   "wave": "0........1....0....."
+  },
+  {
+   "name": "Done (2)",
+   "wave": "0.............1...0."
+  }
+ ],
+ "marks": [
+  {
+   "at": 9,
+   "label": "RC aborts motion 1"
+  }
+ ]
+}

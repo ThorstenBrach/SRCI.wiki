@@ -1,0 +1,41 @@
+{
+ "title": "Enable behavior",
+ "cycles": 22,
+ "animate": true,
+ "signals": [
+  {
+   "name": "Enable",
+   "dir": "in",
+   "wave": "01.............0......"
+  },
+  {
+   "section": "outputs"
+  },
+  {
+   "name": "Busy",
+   "wave": "01..............0....."
+  },
+  {
+   "name": "Enabled",
+   "wave": "0.1.............0....."
+  },
+  {
+   "name": "Valid",
+   "wave": "0..1.........0........"
+  },
+  {
+   "name": "Error",
+   "wave": "0....................."
+  }
+ ],
+ "marks": [
+  {
+   "at": 3,
+   "label": "first valid values"
+  },
+  {
+   "at": 15,
+   "label": "falling edge: the RC ends the function"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "title": "Execute behavior: invalid parameter, detected in the PLC",
+ "cycles": 14,
+ "animate": true,
+ "signals": [
+  {
+   "name": "Execute",
+   "dir": "in",
+   "wave": "01.......0...."
+  },
+  {
+   "section": "outputs"
+  },
+  {
+   "name": "Busy",
+   "wave": "0............."
+  },
+  {
+   "name": "CommandBuffered",
+   "wave": "0............."
+  },
+  {
+   "name": "Error",
+   "wave": "01.......0...."
+  },
+  {
+   "name": "ErrorID",
+   "wave": "==.......=....",
+   "data": [
+    "0",
+    "error ID of the library",
+    "0"
+   ]
+  }
+ ],
+ "marks": [
+  {
+   "at": 1,
+   "label": "nothing is sent"
+  }
+ ]
+}

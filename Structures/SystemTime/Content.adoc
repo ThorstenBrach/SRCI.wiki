@@ -1,8 +1,0 @@
-== SystemTime
-
-[cols="1,1,1,3", options="header"]
-|===
-| Parameter | Data Type | Default Value | Description
-| SystemDate  | DATE    | -             | Date of the system
-| SystemTime  | TOD     | -             | Time of the system
-|===

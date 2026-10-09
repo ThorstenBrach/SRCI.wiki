@@ -1,8 +1,0 @@
-== RobotCoordinateSystemParameters
-
-[cols="1,1,1,3", options="header"]
-|===
-| Parameter | Data Type                                    | Default Value | Description
-| ToolNo    | link:./BasicPrinciples-BasicDataTypes[USINT] | -             | Index of target tool<br>• 0: Flange (default)<br>• 1..254: Tool frames
-| FrameNo   | link:./BasicPrinciples-BasicDataTypes[USINT] | -             | Index of target frame<br>• 0: WCS (default)<br>• 1..254: User frames
-|===

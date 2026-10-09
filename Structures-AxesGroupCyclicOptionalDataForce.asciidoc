@@ -1,9 +1,0 @@
-== AxesGroupCyclicOptionalDataForce EXTENDS  RobotCartesianForceShort
-
-[cols="1,1,1,3", options="header"]
-|===
-| Parameter | Data Type                                   | Default Value | Description
-
-| Active    | link:./BasicPrinciples-BasicDataTypes[BOOL] | FALSE         | Indicates that this optional parameter will be used
-
-|===

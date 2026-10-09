@@ -1,8 +1,0 @@
-== ReferenceType : USINT
-
-[cols="1,1,3"]
-|===
-| Enum-Item | Value | Description
-| TOOL | 0 | Distance is applied in the Tool coordinate system. The setting of the parameter FrameNo will be ignored.
-| FRAME | 1 | Distance is applied in the Frame coordinate system. The settings of the ToolNo are also effective and must be considered.
-|===

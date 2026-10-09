@@ -1,0 +1,51 @@
+{
+ "title": "GroupInterrupt and GroupContinue during a motion",
+ "cycles": 22,
+ "animate": true,
+ "signals": [
+  {
+   "name": "Execute",
+   "dir": "in",
+   "wave": "01...................."
+  },
+  {
+   "name": "Busy",
+   "wave": "01.................0.."
+  },
+  {
+   "name": "Active",
+   "wave": "0.1...0.....1.....0..."
+  },
+  {
+   "name": "CommandInterrupted",
+   "wave": "0.....1.....0........."
+  },
+  {
+   "name": "Done",
+   "wave": "0.................1..."
+  },
+  {
+   "section": "other blocks"
+  },
+  {
+   "name": "GroupInterrupt.Execute",
+   "dir": "in",
+   "wave": "0....1..0............."
+  },
+  {
+   "name": "GroupContinue.Execute",
+   "dir": "in",
+   "wave": "0..........1..0......."
+  }
+ ],
+ "marks": [
+  {
+   "at": 6,
+   "label": "robot stops on the path"
+  },
+  {
+   "at": 12,
+   "label": "motion continues"
+  }
+ ]
+}

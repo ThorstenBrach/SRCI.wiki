@@ -1,0 +1,46 @@
+{
+ "title": "Execute behavior: the robot controller rejects the command",
+ "cycles": 16,
+ "animate": true,
+ "signals": [
+  {
+   "name": "Execute",
+   "dir": "in",
+   "wave": "01.........0...."
+  },
+  {
+   "section": "outputs"
+  },
+  {
+   "name": "Busy",
+   "wave": "01..0..........."
+  },
+  {
+   "name": "CommandBuffered",
+   "wave": "0..............."
+  },
+  {
+   "name": "Active",
+   "wave": "0..............."
+  },
+  {
+   "name": "Error",
+   "wave": "0...1......0...."
+  },
+  {
+   "name": "ErrorID",
+   "wave": "=...=......=....",
+   "data": [
+    "0",
+    "error code of the RC",
+    "0"
+   ]
+  }
+ ],
+ "marks": [
+  {
+   "at": 4,
+   "label": "RC answers with an error"
+  }
+ ]
+}

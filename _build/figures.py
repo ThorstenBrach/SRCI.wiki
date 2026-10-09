@@ -1,0 +1,265 @@
+"""Drawings and animations of the wiki (one function per figure, used as {{figure NAME}}).
+
+The animations use SVG/SMIL (``<animate>``); they run when the SVG is shown as an image, also in
+the GitHub wiki. Robot motions are computed, not sketched: a planar two-link arm, joint or
+Cartesian interpolation, trapezoidal velocity profile.
+"""
+
+from __future__ import annotations
+
+import math
+from html import escape
+
+from svg import ACCENT, ACCENT2, FILL, INK, LINE, MUTED, WARN, card
+
+DUR = 6.0  # seconds per animation loop
+STEPS = 60
+
+
+def _profile(tau: float, ramp: float = 0.25) -> float:
+    """Normalized distance s(t) of a trapezoidal velocity profile (t, s in 0..1)."""
+    vmax = 1.0 / (1.0 - ramp)
+    if tau < ramp:
+        return 0.5 * vmax / ramp * tau * tau
+    if tau < 1.0 - ramp:
+        return 0.5 * vmax * ramp + vmax * (tau - ramp)
+    r = 1.0 - tau
+    return 1.0 - 0.5 * vmax / ramp * r * r
+
+
+def _velocity(tau: float, ramp: float = 0.25) -> float:
+    vmax = 1.0 / (1.0 - ramp)
+    if tau < ramp:
+        return vmax * tau / ramp
+    if tau < 1.0 - ramp:
+        return vmax
+    return vmax * (1.0 - tau) / ramp
+
+
+L1, L2 = 1.0, 0.8
+
+
+def _ik(x: float, y: float) -> tuple[float, float]:
+    """Joint angles of the planar arm for the TCP (x, y), elbow up."""
+    c2 = (x * x + y * y - L1 * L1 - L2 * L2) / (2 * L1 * L2)
+    q2 = -math.acos(max(-1.0, min(1.0, c2)))
+    q1 = math.atan2(y, x) - math.atan2(L2 * math.sin(q2), L1 + L2 * math.cos(q2))
+    return q1, q2
+
+
+def _fk(q1: float, q2: float) -> tuple[tuple[float, float], tuple[float, float]]:
+    ex, ey = L1 * math.cos(q1), L1 * math.sin(q1)
+    return (ex, ey), (ex + L2 * math.cos(q1 + q2), ey + L2 * math.sin(q1 + q2))
+
+
+def _arm_panel(ox: float, oy: float, scale: float, title: str, poses: list[tuple[float, float]], color: str) -> str:
+    """Arm animated through ``poses`` (joint angles), with the path of the TCP."""
+
+    def pt(x: float, y: float) -> str:
+        return f"{ox + x * scale:.1f},{oy - y * scale:.1f}"
+
+    frames = []
+    trail = []
+    for q in poses:
+        e, t = _fk(*q)
+        frames.append(f"{pt(0, 0)} {pt(*e)} {pt(*t)}")
+        trail.append(pt(*t))
+    s = [
+        f'<text x="{ox - 0.2 * scale:.0f}" y="{oy - 1.95 * scale:.0f}" font-size="13" font-weight="600" fill="{INK}">{escape(title)}</text>',
+        f'<rect x="{ox - 14:.0f}" y="{oy:.0f}" width="28" height="10" fill="{MUTED}"/>',
+        f'<polyline points="{" ".join(trail)}" fill="none" stroke="{color}" stroke-width="2" stroke-dasharray="5 4" opacity="0.55"/>',
+    ]
+    # TCP path drawn while moving
+    total = len(trail)
+    s.append(
+        f'<polyline points="{" ".join(trail)}" fill="none" stroke="{color}" stroke-width="3" '
+        f'stroke-dasharray="2000" stroke-dashoffset="2000">'
+        f'<animate attributeName="stroke-dashoffset" values="2000;0;0" keyTimes="0;0.75;1" dur="{DUR}s" repeatCount="indefinite"/></polyline>'
+    )
+    hold = [frames[-1]] * (total // 3)
+    values = ";".join(frames + hold)
+    s.append(
+        f'<polyline points="{frames[0]}" fill="none" stroke="{INK}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity="0.85">'
+        f'<animate attributeName="points" values="{values}" dur="{DUR}s" repeatCount="indefinite"/></polyline>'
+    )
+    p1 = trail[0].split(",")
+    p2 = trail[-1].split(",")
+    for label, p in (("start", p1), ("target", p2)):
+        s.append(f'<circle cx="{p[0]}" cy="{p[1]}" r="5" fill="{CARD_BG}" stroke="{INK}" stroke-width="2"/>')
+        s.append(f'<text x="{float(p[0]) + 8:.0f}" y="{float(p[1]) - 8:.0f}" font-size="12" fill="{INK}">{label}</text>')
+    return "".join(s)
+
+
+CARD_BG = "#ffffff"
+
+
+def linear_vs_joint() -> str:
+    """The same start and target: linear (Cartesian) and joint-interpolated motion."""
+    start, target = (1.45, 0.45), (0.35, 1.45)
+    q_start, q_target = _ik(*start), _ik(*target)
+    lin, joint = [], []
+    for i in range(STEPS + 1):
+        s = _profile(i / STEPS)
+        lin.append(_ik(start[0] + (target[0] - start[0]) * s, start[1] + (target[1] - start[1]) * s))
+        joint.append((q_start[0] + (q_target[0] - q_start[0]) * s, q_start[1] + (q_target[1] - q_start[1]) * s))
+    scale = 120
+    w, h = 760, 440
+    body = [
+        _arm_panel(90, 270, scale, "Linear: MoveLinearAbsolute", lin, ACCENT),
+        _arm_panel(460, 270, scale, "Joint interpolated: MoveDirectAbsolute", joint, ACCENT2),
+    ]
+    # velocity profile with a cursor
+    gx, gy, gw, gh = 90, 320, 600, 80
+    pts = " ".join(f"{gx + gw * i / 100:.1f},{gy + gh - gh * 0.75 * _velocity(i / 100):.1f}" for i in range(101))
+    body += [
+        f'<line x1="{gx}" y1="{gy + gh}" x2="{gx + gw}" y2="{gy + gh}" stroke="{MUTED}"/>',
+        f'<line x1="{gx}" y1="{gy}" x2="{gx}" y2="{gy + gh}" stroke="{MUTED}"/>',
+        f'<polyline points="{pts}" fill="{FILL}" stroke="{INK}" stroke-width="1.6"/>',
+        f'<text x="{gx - 8}" y="{gy + 12}" text-anchor="end" font-size="11" fill="{MUTED}">v</text>',
+        f'<text x="{gx + gw}" y="{gy + gh + 16}" text-anchor="end" font-size="11" fill="{MUTED}">t</text>',
+        f'<text x="{gx + 8}" y="{gy + 12}" font-size="11" fill="{MUTED}">velocity of the motion: accelerate, constant, decelerate</text>',
+        f'<line x1="{gx}" y1="{gy - 4}" x2="{gx}" y2="{gy + gh}" stroke="{WARN}" stroke-width="2">'
+        f'<animate attributeName="x1" values="{gx};{gx + gw};{gx + gw}" keyTimes="0;0.75;1" dur="{DUR}s" repeatCount="indefinite"/>'
+        f'<animate attributeName="x2" values="{gx};{gx + gw};{gx + gw}" keyTimes="0;0.75;1" dur="{DUR}s" repeatCount="indefinite"/></line>',
+    ]
+    return card(w, h, "".join(body), "Linear and joint-interpolated motion")
+
+
+def _keyed(n: int) -> str:
+    return ";".join(f"{0.75 * i / n:.4f}" for i in range(n + 1)) + ";1"
+
+
+def command_flow() -> str:
+    """PLC and RC: command telegram, acknowledgement, execution, done."""
+    w, h = 720, 300
+    xp, xr = 150, 570
+    s = [
+        f'<rect x="{xp - 90}" y="20" width="180" height="40" rx="6" fill="{FILL}" stroke="{ACCENT}"/>',
+        f'<text x="{xp}" y="45" text-anchor="middle" font-size="13" font-weight="600" fill="{INK}">PLC / Python (client)</text>',
+        f'<rect x="{xr - 90}" y="20" width="180" height="40" rx="6" fill="{FILL}" stroke="{ACCENT2}"/>',
+        f'<text x="{xr}" y="45" text-anchor="middle" font-size="13" font-weight="600" fill="{INK}">Robot controller (server)</text>',
+        f'<line x1="{xp}" y1="60" x2="{xp}" y2="{h - 16}" stroke="{LINE}" stroke-width="2"/>',
+        f'<line x1="{xr}" y1="60" x2="{xr}" y2="{h - 16}" stroke="{LINE}" stroke-width="2"/>',
+    ]
+    msgs = [
+        (90, "→", "command: type, parameters, sequence number", ACCENT),
+        (140, "←", "response: command buffered (CommandBuffered)", ACCENT2),
+        (190, "←", "response: active / progress (Active)", ACCENT2),
+        (240, "←", "response: done or error (Done / Error, ErrorID)", ACCENT2),
+    ]
+    for i, (y, d, text, color) in enumerate(msgs):
+        x1, x2 = (xp, xr) if d == "→" else (xr, xp)
+        s.append(f'<line x1="{x1}" y1="{y}" x2="{x2}" y2="{y}" stroke="{color}" stroke-width="2" marker-end="url(#arrow{i})"/>')
+        s.append(
+            f'<defs><marker id="arrow{i}" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">'
+            f'<path d="M0,0 L10,4 L0,8 Z" fill="{color}"/></marker></defs>'
+        )
+        s.append(f'<text x="{(xp + xr) / 2}" y="{y - 7}" text-anchor="middle" font-size="12" fill="{INK}">{escape(text)}</text>')
+        begin = i * 1.2
+        s.append(
+            f'<circle r="6" fill="{color}" opacity="0"><animate attributeName="cx" values="{x1};{x2}" dur="1s" begin="{begin}s;anim{i}.end+3.8s" id="anim{i}"/>'
+            f'<animate attributeName="opacity" values="1;1;0" keyTimes="0;0.9;1" dur="1s" begin="{begin}s;anim{i}.end+3.8s"/>'
+            f'<set attributeName="cy" to="{y}"/></circle>'
+        )
+    return card(w, h, "".join(s), "Command and responses")
+
+
+def _bezier(p0: tuple[float, float], c: tuple[float, float], p1: tuple[float, float], n: int = 24) -> list[tuple[float, float]]:
+    return [
+        (
+            (1 - t) ** 2 * p0[0] + 2 * (1 - t) * t * c[0] + t * t * p1[0],
+            (1 - t) ** 2 * p0[1] + 2 * (1 - t) * t * c[1] + t * t * p1[1],
+        )
+        for t in (i / n for i in range(n + 1))
+    ]
+
+
+def _resample(path: list[tuple[float, float]], s: float) -> tuple[float, float]:
+    """Point at the normalized arc length s (0..1) of a polyline."""
+    seg = [math.dist(a, b) for a, b in zip(path, path[1:])]
+    d = s * sum(seg)
+    for (a, b), L in zip(zip(path, path[1:]), seg):
+        if d <= L:
+            t = d / L if L else 0.0
+            return (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
+        d -= L
+    return path[-1]
+
+
+def blending() -> str:
+    """Two buffered linear motions P1 -> P2 -> P3: exact stop and blended corner, with the speed."""
+    w, h = 760, 430
+    p1, p2, p3 = (70.0, 270.0), (310.0, 100.0), (570.0, 270.0)
+    radius = 80.0
+
+    def toward(a: tuple[float, float], b: tuple[float, float], d: float) -> tuple[float, float]:
+        L = math.dist(a, b)
+        return (b[0] + (a[0] - b[0]) * d / L, b[1] + (a[1] - b[1]) * d / L)
+
+    s_in, s_out = toward(p1, p2, radius), toward(p3, p2, radius)
+    blended = [p1, s_in, *_bezier(s_in, p2, s_out)[1:-1], s_out, p3]
+
+    # time behavior: exact stop = two complete motions (each accelerates and stops),
+    # blended = one continuous motion over the whole path (the robot does not stop at P2)
+    n = 120
+    t_exact, t_blend = 0.80, 0.62  # share of the animation loop
+    ex_frames, bl_frames, v_ex, v_bl = [], [], [], []
+    for i in range(n + 1):
+        t = i / n
+        if t <= t_exact:
+            u = t / t_exact
+            seg, tau = (0, u * 2) if u < 0.5 else (1, u * 2 - 1)
+            a, b = (p1, p2) if seg == 0 else (p2, p3)
+            k = _profile(tau)
+            ex_frames.append((a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k))
+            v_ex.append(_velocity(tau))
+        else:
+            ex_frames.append(p3)
+            v_ex.append(0.0)
+        if t <= t_blend:
+            tau = t / t_blend
+            bl_frames.append(_resample(blended, _profile(tau, 0.18)))
+            v_bl.append(_velocity(tau, 0.18) * 2 * t_exact / (2 * t_blend) * 0.78)
+        else:
+            bl_frames.append(p3)
+            v_bl.append(0.0)
+
+    def pts(path: list[tuple[float, float]]) -> str:
+        return " ".join(f"{x:.1f},{y:.1f}" for x, y in path)
+
+    body = [
+        f'<text x="20" y="28" font-size="14" font-weight="600" fill="{INK}">Two buffered motions P1 → P2 → P3</text>',
+        f'<circle cx="{p2[0]}" cy="{p2[1]}" r="{radius}" fill="none" stroke="{MUTED}" stroke-dasharray="3 4"/>',
+        f'<text x="{p2[0] + radius + 6:.0f}" y="{p2[1] - 30:.0f}" font-size="11" fill="{MUTED}">blending zone</text>',
+        f'<text x="{p2[0] + radius + 6:.0f}" y="{p2[1] - 16:.0f}" font-size="11" fill="{MUTED}">(radius = BlendingParameter)</text>',
+        f'<polyline points="{pts([p1, p2, p3])}" fill="none" stroke="{ACCENT}" stroke-width="2.5"/>',
+        f'<polyline points="{pts(blended)}" fill="none" stroke="{ACCENT2}" stroke-width="2.5"/>',
+    ]
+    for label, p in (("P1", p1), ("P2", p2), ("P3", p3)):
+        body.append(f'<circle cx="{p[0]}" cy="{p[1]}" r="5" fill="#ffffff" stroke="{INK}" stroke-width="2"/>')
+        ly = p[1] - 12 if label == "P2" else p[1] + 22
+        body.append(f'<text x="{p[0] - 8}" y="{ly}" font-size="12" fill="{INK}">{label}</text>')
+    for frames, color in ((ex_frames, ACCENT), (bl_frames, ACCENT2)):
+        xs = ";".join(f"{x:.1f}" for x, _ in frames)
+        ys = ";".join(f"{y:.1f}" for _, y in frames)
+        body.append(
+            f'<circle r="8" fill="{color}" opacity="0.9"><animate attributeName="cx" values="{xs}" dur="{DUR}s" repeatCount="indefinite"/>'
+            f'<animate attributeName="cy" values="{ys}" dur="{DUR}s" repeatCount="indefinite"/></circle>'
+        )
+    gx, gy, gw, gh = 70, 330, 620, 70
+    vmax = max(v_ex + v_bl)
+    for v, color in ((v_ex, ACCENT), (v_bl, ACCENT2)):
+        line = " ".join(f"{gx + gw * i / n:.1f},{gy + gh - gh * 0.9 * vi / vmax:.1f}" for i, vi in enumerate(v))
+        body.append(f'<polyline points="{line}" fill="none" stroke="{color}" stroke-width="2"/>')
+    body += [
+        f'<line x1="{gx}" y1="{gy + gh}" x2="{gx + gw}" y2="{gy + gh}" stroke="{MUTED}"/>',
+        f'<line x1="{gx}" y1="{gy}" x2="{gx}" y2="{gy + gh}" stroke="{MUTED}"/>',
+        f'<text x="{gx - 8}" y="{gy + 10}" text-anchor="end" font-size="11" fill="{MUTED}">v</text>',
+        f'<text x="{gx + gw}" y="{gy + gh + 16}" text-anchor="end" font-size="11" fill="{MUTED}">t</text>',
+        f'<rect x="{gx}" y="{gy - 24}" width="14" height="4" fill="{ACCENT}"/><text x="{gx + 20}" y="{gy - 18}" font-size="11" fill="{INK}">EXACT_STOP: stops at P2</text>',
+        f'<rect x="{gx + 200}" y="{gy - 24}" width="14" height="4" fill="{ACCENT2}"/><text x="{gx + 220}" y="{gy - 18}" font-size="11" fill="{INK}">blended (e.g. CORNER_DISTANCE): no stop, shorter cycle time</text>',
+        f'<line x1="{gx}" y1="{gy}" x2="{gx}" y2="{gy + gh}" stroke="{WARN}" stroke-width="2">'
+        f'<animate attributeName="x1" from="{gx}" to="{gx + gw}" dur="{DUR}s" repeatCount="indefinite"/>'
+        f'<animate attributeName="x2" from="{gx}" to="{gx + gw}" dur="{DUR}s" repeatCount="indefinite"/></line>',
+    ]
+    return card(w, h, "".join(body), "Exact stop and blending")

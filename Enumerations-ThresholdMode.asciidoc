@@ -1,8 +1,0 @@
-== ThresholdMode : USINT
-
-[cols="1,2,3", options="header"]
-|===
-| Enum-Item   | Value | Description
-| AUTOMATIC   | 0     | Automatic.
-| MANUAL      | 1     | Manual (according to LimitAxis).
-|===

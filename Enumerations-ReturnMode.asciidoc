@@ -1,8 +1,0 @@
-== ReturnMode : BYTE
-
-[cols="1,2,3", options="header"]
-|===
-| Enum-Item             | Value | Description
-| INTERRUPT_POSITION     | 0     | Interrupt position
-| END_POSITION           | 1     | End position
-|===

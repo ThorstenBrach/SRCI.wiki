@@ -1,8 +1,0 @@
-== Load
-
-[cols="1,1,1,3", options="header"]
-|===
-| Parameter | Data Type                                   | Default Value | Description
-| Available | link:./BasicPrinciples-BasicDataTypes[BOOL] | FALSE         | Load is available
-| Data      | link:Structures-LoadData[LoadData]          | -             | Load data
-|===

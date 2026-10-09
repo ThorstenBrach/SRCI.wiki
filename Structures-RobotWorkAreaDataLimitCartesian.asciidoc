@@ -1,8 +1,0 @@
-== RobotWorkAreaDataLimitCartesian
-
-[cols="1,1,1,3", options="header"]
-|===
-| Parameter  | Data Type                                   | Default Value | Description
-| LowerLimit | link:./BasicPrinciples-BasicDataTypes[REAL] | -             | Distance in negative direction (relates to AreaType Box, Cylinder and Sphere)
-| UpperLimit | link:./BasicPrinciples-BasicDataTypes[REAL] | -             | Distance in positive direction (relates to AreaType Box, Cylinder and Sphere)
-|===

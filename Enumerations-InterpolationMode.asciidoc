@@ -1,8 +1,0 @@
-== InterpolationMode : USINT
-
-[cols="1,2,3", options="header"]
-|===
-| Enum-Item            | Value | Description
-| LINEAR_INTERPOLATION | 0     | Linear interpolation
-| DIRECT_INTERPOLATION | 1     | Direct interpolation (PTP)
-|===

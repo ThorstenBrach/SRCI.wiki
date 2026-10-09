@@ -1,8 +1,0 @@
-== AxisUnit : USINT 
-
-[cols="1,2,3", options="header"]
-|===
-| Enum-Item | Value | Description
-| DEG | 0 | Axis unit is in degree [°]
-| MM  | 1 | Axis unit is in milli meter [mm]
-|===

@@ -1,0 +1,44 @@
+{
+ "title": "GroupReset after an error",
+ "cycles": 18,
+ "animate": true,
+ "signals": [
+  {
+   "name": "AxesGroup error",
+   "wave": "01.......0........"
+  },
+  {
+   "section": "MC_GroupResetFB"
+  },
+  {
+   "name": "Execute",
+   "dir": "in",
+   "wave": "0...1.........0..."
+  },
+  {
+   "name": "Busy",
+   "wave": "0...1....0........"
+  },
+  {
+   "name": "CommandBuffered",
+   "wave": "0....1........0..."
+  },
+  {
+   "name": "Done",
+   "wave": "0........1....0..."
+  },
+  {
+   "section": "motion block with the error"
+  },
+  {
+   "name": "Error",
+   "wave": "01.............0.."
+  }
+ ],
+ "marks": [
+  {
+   "at": 9,
+   "label": "messages deleted"
+  }
+ ]
+}

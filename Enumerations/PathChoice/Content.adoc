@@ -1,8 +1,0 @@
-== PathChoice : BYTE
-
-[cols="1,2,3", options="header"]
-|===
-| Enum-Item | Value | Description
-| CLOCKWISE | 0 | Clockwise movement of the circular path
-| COUNTERCLOCKWISE | 1 | Counterclockwise movement of the circular path
-|===

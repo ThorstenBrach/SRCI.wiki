@@ -1,9 +1,0 @@
-== RaSequenceState : USINT
-
-[cols="1,2,3", options="header"]
-|===
-| Enum-Item   | Value | Description
-| IDLE        | 0     | Robot can be moved by incoming command
-| EXECUTING   | 1     | RC is processing command in active sequence
-| INTERRUPTED | 2     | Interrupt is active. Robot is waiting for Continue
-|===

@@ -1,3 +1,0 @@
-== IEC_DATE
-
-Alias for link:./BasicPrinciples-BasicDataTypes[UINT]

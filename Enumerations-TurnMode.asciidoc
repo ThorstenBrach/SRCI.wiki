@@ -1,9 +1,0 @@
-== TurnMode : USINT
-
-[cols="1,2,3", options="header"]
-|===
-| Enum-Item                | Value | Description
-| USE_TURN_NUMBER          | 0     | Use TurnNumber in position
-| SAME                     | 1     | Do not change TurnNumber with this movement
-| FREE                     | 2     | TurnNumber in position is not used but the Robot is free to change TurnNumber
-|===

@@ -1,8 +1,0 @@
-== ComDirection : INT
-
-[cols="1,2,3", options="header"]
-|===
-| Enum-Item | Value | Description
-| PLC_TO_ROB | 0 | Communication direction PLC to Robot
-| ROB_TO_PLC | 1 | Communication direction Robot to PLC
-|===
