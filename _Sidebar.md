@@ -12,11 +12,14 @@
 - [Diagnostics](Concepts-Diagnostics)
 - [Function block behavior](Concepts-FunctionBlockBehavior)
 - [Motion parameters](Concepts-MotionParameters)
+- [Operation modes](Concepts-OperationModes)
 - [Positions and coordinate systems](Concepts-PositionsAndFrames)
 - [Profiles](Concepts-Profiles)
 - [RobotTask and initialization](Concepts-RobotTask)
 - [Sequences](Concepts-Sequences)
 - [States](Concepts-States)
+- [Triggers](Concepts-Triggers)
+- [User data](Concepts-UserData)
 
 **Function blocks**
 

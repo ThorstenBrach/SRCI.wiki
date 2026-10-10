@@ -9,6 +9,8 @@ physical tool `ID` and whether the tool is mounted on the flange or stands fixed
 (`ExternalTCP`).
 
 - Tool 0 is the flange itself and cannot be changed; tools 1 … 254 can be defined.
+- With `UpdateSystemData = TRUE` (default) the values are also stored in the PLC copy
+  (`ToolData` array of the {{fb MC_RobotTaskFB}}, in Python `client.program.tools[n]`).
 - The {{fb MC_RobotTaskFB}} reads all tools by itself during the synchronization (if configured);
   call this block when you need one value now.
 
