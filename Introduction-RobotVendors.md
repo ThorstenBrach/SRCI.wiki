@@ -41,7 +41,7 @@ SRCI implementation state of the robot vendors.
 | Panasonic | No | - | - |
 | Rainbow Robotics | No | - | - |
 | Rethink Robotics | No | - | - |
-| RobCo | No | - | - |
+| RobCo | **Yes** | - | - |
 | Rokae Robotics | No | - | - |
 | Saisun | No | - | - |
 | SEW Eurodrive | **Yes** | - | - |
