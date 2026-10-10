@@ -43,6 +43,9 @@ stops exactly at the target or blends into the next buffered motion; `AbortingMo
 motion is appended to the buffer or replaces the running motion. See
 [Function block behavior](Concepts-FunctionBlockBehavior#several-motions-in-a-row-the-buffer).
 
+**How far is it?** While the motion is active, `OutCmd.Progress` and `OutCmd.RemainingDistance`
+show how far the robot has come (if the robot controller supports these optional values).
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_MoveLinearAbsoluteFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -123,15 +126,14 @@ Used by the library itself (logging, telegram data); leave unconnected: `Interna
 
 </details>
 
-## Timing
+## Signal-time diagrams
 
-Standard behavior of a motion block - see [Function block behavior](Concepts-FunctionBlockBehavior)
-for buffering, abort, interruption and errors.
+How the outputs of MC_MoveLinearAbsoluteFB follow `Execute`. Each column is one cycle; the general rules, buffering, abort and interruption are explained in [Function block behavior](Concepts-FunctionBlockBehavior#execute-behavior).
 
-![Execute behavior: the motion completes](images/timing/execute_done.svg)
+![MC_MoveLinearAbsoluteFB: normal case](images/timing/fb/MC_MoveLinearAbsoluteFB.svg)
 
-While the motion is active, `OutCmd.Progress` and `OutCmd.RemainingDistance` show how far the
-robot has come (if the robot controller supports these optional values).
+![MC_MoveLinearAbsoluteFB: error](images/timing/fb/MC_MoveLinearAbsoluteFB_error.svg)
+
 
 ## Examples
 

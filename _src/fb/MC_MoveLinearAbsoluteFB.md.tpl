@@ -33,17 +33,10 @@ stops exactly at the target or blends into the next buffered motion; `AbortingMo
 motion is appended to the buffer or replaces the running motion. See
 [Function block behavior](Concepts-FunctionBlockBehavior#several-motions-in-a-row-the-buffer).
 
+**How far is it?** While the motion is active, `OutCmd.Progress` and `OutCmd.RemainingDistance`
+show how far the robot has come (if the robot controller supports these optional values).
+
 <!-- parameters -->
-
-## Timing
-
-Standard behavior of a motion block - see [Function block behavior](Concepts-FunctionBlockBehavior)
-for buffering, abort, interruption and errors.
-
-{{timing execute_done}}
-
-While the motion is active, `OutCmd.Progress` and `OutCmd.RemainingDistance` show how far the
-robot has come (if the robot controller supports these optional values).
 
 ## Examples
 

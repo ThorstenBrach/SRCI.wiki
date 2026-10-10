@@ -64,5 +64,14 @@ Used by the library itself (logging, telegram data); leave unconnected: `Interna
 
 </details>
 
+## Signal-time diagrams
+
+How the outputs of MC_ReadCallSubprogramCyclicFB follow `Enable`. Each column is one cycle; the general rules, buffering, abort and interruption are explained in [Function block behavior](Concepts-FunctionBlockBehavior#enable-behavior).
+
+![MC_ReadCallSubprogramCyclicFB: normal case](images/timing/fb/MC_ReadCallSubprogramCyclicFB.svg)
+
+![MC_ReadCallSubprogramCyclicFB: error](images/timing/fb/MC_ReadCallSubprogramCyclicFB_error.svg)
+
+
 ---
 <sub>Generated for library V0.0.49, specification V1.5.9.</sub>

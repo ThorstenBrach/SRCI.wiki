@@ -82,5 +82,14 @@ Used by the library itself (logging, telegram data); leave unconnected: `Interna
 
 </details>
 
+## Signal-time diagrams
+
+How the outputs of MC_ReadActualPositionCyclicFB follow `Enable`. Each column is one cycle; the general rules, buffering, abort and interruption are explained in [Function block behavior](Concepts-FunctionBlockBehavior#enable-behavior).
+
+![MC_ReadActualPositionCyclicFB: normal case](images/timing/fb/MC_ReadActualPositionCyclicFB.svg)
+
+![MC_ReadActualPositionCyclicFB: error](images/timing/fb/MC_ReadActualPositionCyclicFB_error.svg)
+
+
 ---
 <sub>Generated for library V0.0.49, specification V1.5.9.</sub>

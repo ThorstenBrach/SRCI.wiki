@@ -89,6 +89,15 @@ Used by the library itself (logging, telegram data); leave unconnected: `Interna
 
 </details>
 
+## Signal-time diagrams
+
+How the outputs of MC_GroupResetFB follow `Execute`. Each column is one cycle; the general rules, buffering, abort and interruption are explained in [Function block behavior](Concepts-FunctionBlockBehavior#execute-behavior).
+
+![MC_GroupResetFB: normal case](images/timing/fb/MC_GroupResetFB.svg)
+
+![MC_GroupResetFB: error](images/timing/fb/MC_GroupResetFB_error.svg)
+
+
 ## Examples
 
 ### Structured Text

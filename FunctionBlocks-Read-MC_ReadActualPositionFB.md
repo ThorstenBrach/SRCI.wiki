@@ -80,5 +80,16 @@ Used by the library itself (logging, telegram data); leave unconnected: `Interna
 
 </details>
 
+## Signal-time diagrams
+
+How the outputs of MC_ReadActualPositionFB follow `Execute`. Each column is one cycle; the general rules, buffering, abort and interruption are explained in [Function block behavior](Concepts-FunctionBlockBehavior#execute-behavior).
+
+![MC_ReadActualPositionFB: normal case](images/timing/fb/MC_ReadActualPositionFB.svg)
+
+![MC_ReadActualPositionFB: error](images/timing/fb/MC_ReadActualPositionFB_error.svg)
+
+With `ProcessingMode` *continuous* the block behaves like an Enable block while `Execute` stays TRUE: changed parameters are sent again (`ParameterAccepted`).
+
+
 ---
 <sub>Generated for library V0.0.49, specification V1.5.9.</sub>

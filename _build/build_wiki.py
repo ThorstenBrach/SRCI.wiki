@@ -329,6 +329,114 @@ class Wiki:
         self.see_rows(cols, rows)
         return self.table(rows, cols.widths(self.PARAM_COLS))
 
+    # ------------------------------------------------------------ signal-time diagrams per block
+
+    STATUS = ["Busy", "Enabled", "CommandBuffered", "ParameterAccepted", "Active", "Initialized",
+              "Synchronized", "Valid", "Done"]  # fmt: skip
+
+    @staticmethod
+    def _wave(n: int, on: int, off: int | None) -> str:
+        """0 before ``on``, 1 from ``on`` to ``off`` (exclusive), 0 after."""
+        off = n if off is None else off
+        return "".join("1" if on <= i < off else "0" for i in range(n))
+
+    def fb_timing(self, fb: Pou) -> str:
+        """Standard case and error case of one block, drawn with its own outputs."""
+        name = fb.name
+        vs = {v.name for v in self.lib.interface(name) if not v.internal}
+        enable = "Enable" in vs
+        start = "Enable" if enable else "Execute"
+        status = [n for n in self.STATUS if n in vs]
+        n = 20
+        if enable:
+            fall = 15  # falling edge of Enable
+            done_at = 11 if "Done" in vs else None
+            end = (done_at if done_at else fall + 1)  # outputs of the function end here
+            times = {
+                "Busy": (1, done_at or fall + 1),
+                "Enabled": (2, fall + 1),
+                "CommandBuffered": (2, fall + 1),
+                "ParameterAccepted": (2, fall + 1),
+                "Initialized": (5, fall + 1),
+                "Synchronized": (8, fall + 1),
+                "Active": (3, end),
+                "Valid": (4, end),
+                "Done": (done_at or n, fall + 1),
+            }
+            first = "rising edge: connection to the RC starts" if "Initialized" in vs else "rising edge: command is sent"
+            marks = [{"at": 1, "label": first}, {"at": fall, "label": "falling edge: function ends"}]
+        else:
+            fall = 15  # falling edge of Execute (held until after Done)
+            done_at = 11
+            times = {
+                "Busy": (1, done_at),
+                "CommandBuffered": (2, fall + 1),
+                "ParameterAccepted": (2, fall + 1),
+                "Active": (3, done_at),
+                "Valid": (done_at, fall + 1),
+                "Done": (done_at, fall + 1),
+            }
+            marks = [{"at": 1, "label": "rising edge: command is sent"}, {"at": done_at, "label": "command completed"}]
+        signals: list[dict[str, object]] = [
+            {"name": start, "dir": "in", "wave": self._wave(n, 1, fall)},
+            {"section": "outputs"},
+        ]
+        for s_name in status:
+            on, off = times.get(s_name, (n, n))
+            signals.append({"name": s_name, "wave": self._wave(n, on, off)})
+        signals.append({"name": "Error", "wave": "0" * n})
+        kind = "Enable" if enable else "Execute"
+        normal = {"title": f"{name}: normal case", "cycles": n, "animate": True, "signals": signals, "marks": marks}
+
+        # error case: the robot controller rejects the command
+        err_at, efall = 4, 12
+        esignals: list[dict[str, object]] = [
+            {"name": start, "dir": "in", "wave": self._wave(n, 1, efall)},
+            {"section": "outputs"},
+        ]
+        for s_name in status:
+            if s_name == "Busy":
+                wave = self._wave(n, 1, err_at)
+            elif s_name in ("Initialized", "Synchronized", "Active", "Valid", "Done", "Enabled"):
+                wave = "0" * n
+            else:  # CommandBuffered / ParameterAccepted: the command may have been received
+                wave = "0" * n
+            esignals.append({"name": s_name, "wave": wave})
+        esignals.append({"name": "Error", "wave": self._wave(n, err_at, efall)})
+        esignals.append({"name": "ErrorID", "wave": "=" + "." * (err_at - 1) + "=" + "." * (efall - err_at - 1) + "=" + "." * (n - efall - 1),
+                         "data": ["0", "error code", "0"]})  # fmt: skip
+        error = {
+            "title": f"{name}: the robot controller rejects the command",
+            "cycles": n,
+            "animate": True,
+            "signals": esignals,
+            "marks": [{"at": err_at, "label": "RC answers with an error"}, {"at": efall, "label": f"falling edge of {start} resets Error"}],
+        }
+        self.write(f"images/timing/fb/{name}.svg", svg.timing(normal))
+        self.write(f"images/timing/fb/{name}_error.svg", svg.timing(error))
+        if "ProcessingMode" in vs:
+            note = (
+                "With `ProcessingMode` *continuous* the block behaves like an Enable block while `Execute` "
+                "stays TRUE: changed parameters are sent again (`ParameterAccepted`)."
+            )
+        else:
+            note = ""
+        lines = [
+            "## Signal-time diagrams",
+            "",
+            f"How the outputs of {name} follow `{start}`. Each column is one cycle; the general rules, "
+            "buffering, abort and interruption are explained in "
+            f"[Function block behavior](Concepts-FunctionBlockBehavior#{kind.lower()}-behavior).",
+            "",
+            f"![{name}: normal case](images/timing/fb/{name}.svg)",
+            "",
+            f"![{name}: error](images/timing/fb/{name}_error.svg)",
+            "",
+        ]
+        if note:
+            lines += [note, ""]
+        return "\n".join(lines)
+
     # ------------------------------------------------------------ pages
 
     def fb_page_text(self, fb: Pou) -> str:
@@ -419,6 +527,7 @@ class Wiki:
                 "</details>",
                 "",
             ]
+        lines += [self.fb_timing(fb), ""]
         if below:
             lines += [below, ""]
         lines += ["---", f"<sub>Generated for {self.expand('{{version}}')}.</sub>", ""]

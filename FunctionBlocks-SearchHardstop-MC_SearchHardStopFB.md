@@ -86,5 +86,14 @@ Used by the library itself (logging, telegram data); leave unconnected: `Interna
 
 </details>
 
+## Signal-time diagrams
+
+How the outputs of MC_SearchHardStopFB follow `Execute`. Each column is one cycle; the general rules, buffering, abort and interruption are explained in [Function block behavior](Concepts-FunctionBlockBehavior#execute-behavior).
+
+![MC_SearchHardStopFB: normal case](images/timing/fb/MC_SearchHardStopFB.svg)
+
+![MC_SearchHardStopFB: error](images/timing/fb/MC_SearchHardStopFB_error.svg)
+
+
 ---
 <sub>Generated for library V0.0.49, specification V1.5.9.</sub>

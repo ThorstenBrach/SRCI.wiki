@@ -95,5 +95,14 @@ Used by the library itself (logging, telegram data); leave unconnected: `Interna
 
 </details>
 
+## Signal-time diagrams
+
+How the outputs of MC_MoveCircularRelativeFB follow `Execute`. Each column is one cycle; the general rules, buffering, abort and interruption are explained in [Function block behavior](Concepts-FunctionBlockBehavior#execute-behavior).
+
+![MC_MoveCircularRelativeFB: normal case](images/timing/fb/MC_MoveCircularRelativeFB.svg)
+
+![MC_MoveCircularRelativeFB: error](images/timing/fb/MC_MoveCircularRelativeFB_error.svg)
+
+
 ---
 <sub>Generated for library V0.0.49, specification V1.5.9.</sub>
