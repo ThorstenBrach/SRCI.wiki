@@ -8,6 +8,16 @@
 
 ![MC_WriteRobotDefaultDynamicsFB](images/fb/MC_WriteRobotDefaultDynamicsFB.svg)
 
+## How it works
+
+Writes the **default dynamics**: the rates [%] the robot uses for a motion whose `VelocityRate`,
+`AccelerationRate`, … are `-1`.
+
+This is a quick way to make all motions that use the defaults slower or faster. A value you do
+not want to change is passed as a negative number.
+
+- A running motion keeps its dynamics; the new values apply from the next motion on.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_WriteRobotDefaultDynamicsFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -77,3 +87,23 @@ How the outputs of MC_WriteRobotDefaultDynamicsFB follow `Execute`. Each column 
 
 ![MC_WriteRobotDefaultDynamicsFB: error](images/timing/fb/MC_WriteRobotDefaultDynamicsFB_error.svg)
 
+
+## Examples
+
+### Python
+
+```python
+from srci.fb import MC_WriteRobotDefaultDynamicsFB
+
+block = MC_WriteRobotDefaultDynamicsFB()
+d = block.ParCmd.DynamicValues
+d.VelocityRate = 30.0       # % – all motions with VelocityRate = -1
+d.AccelerationRate = -1.0   # unchanged
+d.DecelerationRate = -1.0
+d.JerkRate = -1.0
+client.execute(block)
+```
+
+## See also
+
+[MC_ReadRobotDefaultDynamicsFB](FunctionBlocks-Read-MC_ReadRobotDefaultDynamicsFB) · [Motion parameters](Concepts-MotionParameters#dynamics-rates-in-percent)

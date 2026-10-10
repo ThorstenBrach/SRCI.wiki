@@ -8,6 +8,21 @@
 
 ![MC_WriteToolDataFB](images/fb/MC_WriteToolDataFB.svg)
 
+## How it works
+
+Writes the tool data (TCP) number `ParCmd.ToolNo` to the robot controller. The robot stores it permanently
+and uses it from the next motion on that refers to this number; a running motion keeps the
+values it started with.
+
+- Tool 0 (flange) cannot be written; use 1 … 254.
+- `LoadNo` should point to load data that matches the tool, so that the robot knows the mass it
+  carries (see [MC_WriteLoadDataFB](FunctionBlocks-Write-MC_WriteLoadDataFB)).
+- If the robot does not have this number, or does not allow writing it, it answers with an error.
+- If synchronization is configured in the [MC_RobotTaskFB](FunctionBlocks-General-MC_RobotTaskFB), the PLC copy
+  (`ToolData` array, in Python `client.program.tools[n]`) and the robot are kept in step; see
+  [RobotTask and initialization](Concepts-RobotTask#synchronization-of-data). Write either with this
+  block or through the synchronization, not both for the same number.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_WriteToolDataFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -80,3 +95,31 @@ How the outputs of MC_WriteToolDataFB follow `Execute`. Each column is one cycle
 
 With `ProcessingMode` *continuous* the block behaves like an Enable block while `Execute` stays TRUE: changed parameters are sent again (`ParameterAccepted`).
 
+
+## Examples
+
+### Structured Text
+
+```iecst
+WriteTool.ParCmd.ToolNo       := 1;
+WriteTool.ParCmd.ToolData := GripperTool;
+WriteTool(Execute := Save, AxesGroup := AxesGroup);
+```
+
+### Python
+
+```python
+from srci.fb import MC_WriteToolDataFB
+
+block = MC_WriteToolDataFB()
+block.ParCmd.ToolNo = 1
+d = block.ParCmd.ToolData
+d.X, d.Y, d.Z = 0.0, 0.0, 150.0        # TCP 150 mm in front of the flange
+d.Rx, d.Ry, d.Rz = 0.0, 0.0, 0.0
+d.LoadNo = 1                            # load data of the gripper
+client.execute(block)
+```
+
+## See also
+
+[MC_ReadToolDataFB](FunctionBlocks-Read-MC_ReadToolDataFB) · [Positions and coordinate systems](Concepts-PositionsAndFrames)

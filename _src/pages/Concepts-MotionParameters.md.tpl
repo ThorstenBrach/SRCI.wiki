@@ -1,10 +1,104 @@
 # Motion parameters
 
-> [!NOTE]
-> This chapter is being written. It will cover:
+Every motion block has the same group of parameters for speed and path. This chapter explains
+them once; the block pages only mention what is special.
 
-- Reference and default dynamics, VelocityRate and friends
-- Speed override
-- AbortingMode and BlendingMode with animated examples
-- Orientation modes
-- Cycle time and blending
+## Dynamics: rates in percent
+
+The speed of a motion is not given in mm/s but as a **rate in % of a reference**:
+
+| Parameter | Meaning |
+|---|---|
+| `VelocityRate` | velocity in % of the reference velocity |
+| `AccelerationRate` | acceleration in % of the reference acceleration |
+| `DecelerationRate` | deceleration in % of the reference deceleration (optional for the robot) |
+| `JerkRate` | jerk in % of the reference jerk (optional for the robot) |
+
+- **`-1` = use the default rate** of the robot. This is the start value of all rates.
+- `0` = the smallest value the robot allows; `100` = the reference. Values above 100 % are allowed;
+  the robot moves as fast as it can, without an error.
+- For Cartesian motions the reference is a path velocity (mm/s, mm/s², …), for joint motions the
+  maximum of each axis.
+
+Two sets of values stand behind the rates:
+
+| | Read | Write | Meaning |
+|---|---|---|---|
+| **Reference dynamics** | {{fb MC_ReadRobotReferenceDynamicsFB}} | {{fb MC_WriteRobotReferenceDynamicsFB}} | what 100 % means, in mm/s, mm/s², mm/s³; `-1` = no limit known |
+| **Default dynamics** | {{fb MC_ReadRobotDefaultDynamicsFB}} | {{fb MC_WriteRobotDefaultDynamicsFB}} | the rates the robot uses when a block passes `-1` |
+
+Instead of a velocity, a fixed duration can be given with `MoveTime` (> 0, e.g. `T#2S`): the robot
+then ignores `VelocityRate` and plans the motion so that it takes this time. If that is not
+possible, it answers with an error.
+
+## Speed override
+
+On top of all rates acts the **override** (0 … 100 %), set with
+{{fb MC_ChangeSpeedOverrideFB}}. It scales the running motion at once and is the right tool for a
+slow test run or a "reduce speed" button. After the connection is set up the robot starts with
+5 %. Jogging has its own override.
+
+## AbortingMode: append or replace
+
+{{figure aborting_modes}}
+
+| `AbortingMode` | Behavior |
+|---|---|
+| `BUFFER` (default) | the motion is appended. Without blending it starts when the previous one is finished (`Done`); the robot stops in between. |
+| `ABORT` | the motion takes over at once. The running motion and all buffered ones end with `CommandAborted`. Use it for corrections, not for normal sequences. |
+
+## BlendingMode: corners without a stop
+
+With `BUFFER` and a blending mode other than `EXACT_STOP` the robot does not stop at the end
+point but rounds off the corner and goes directly into the next motion. `BlendingParameter`
+gives the size of the rounding; its meaning depends on the mode:
+
+| `BlendingMode` | `BlendingParameter[0]` | Path |
+|---|---|---|
+| `EXACT_STOP` (default) | – | stops exactly at the end point |
+| `CORNER_DISTANCE` | radius of a sphere around the end point [mm] | leaves the path when entering the sphere |
+| `MAX_CORNER_DEVIATION` | largest distance from the end point [mm] | rounds off as much as this distance allows |
+| `DEFINED_VELOCITY` | velocity [% of the next motion] | starts blending when braking has come down to this velocity |
+| `RAMP_OVERLAP` | overlap of braking and acceleration [% of the shorter ramp] | the next motion accelerates while this one brakes |
+
+{{figure blending}}
+
+Blending only works if the next motion is already in the buffer when the robot reaches the
+blending zone. Send motions early (several at a time) and use `Execute` edges without waiting for
+`Done`. Robots support different sets of modes; see the page of your robot
+(e.g. [JAKA](RobotSpecificInformation-Jaka): only `MAX_CORNER_DEVIATION`). Details:
+[BlendingMode](Enumerations-BlendingMode).
+
+## Tool and frame
+
+`ToolNo` (0 = flange, 1 … 254) chooses the tool whose tip (TCP) follows the path, `FrameNo`
+(0 = world, 1 … 254) the coordinate system in which the target is given. See
+[Positions and coordinate systems](Concepts-PositionsAndFrames).
+
+## Arm configuration and turn numbers
+
+A Cartesian target can often be reached with several arm poses (elbow up or down, wrist flipped,
+a joint turned by ±360°). `ConfigMode` and `TurnMode` choose how the robot picks one:
+
+| Value | Meaning |
+|---|---|
+| *same* | keep the current configuration / turn numbers |
+| *free* | the robot chooses (usually the shortest way) |
+| *use config / use turn number* | exactly the one stored in the target position |
+
+For a robust program: teach positions with the robot, store them with their configuration and use
+*use config* for critical moves; use *free* when any pose is fine. Joint motions
+({{fb MC_MoveAxesAbsoluteFB}}) are always unambiguous.
+
+> [!NOTE]
+> Set `ConfigMode` and `TurnMode` explicitly. In the library they start with *use config* / *use turn
+> number*, which needs a complete taught position; the specification suggests *same* / *free*.
+
+## Cartesian or joint motion
+
+{{figure linear_vs_joint}}
+
+- **Linear** ({{fb MC_MoveLinearAbsoluteFB}}): the TCP moves on a straight line – needed for
+  approaching, joining, gluing. Can fail near singularities or at the edge of the workspace.
+- **Direct / PTP** ({{fb MC_MoveDirectAbsoluteFB}}, {{fb MC_MoveAxesAbsoluteFB}}): all joints move
+  together; fastest and always possible, but the path in space is a curve. Use it for free moves.

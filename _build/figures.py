@@ -348,3 +348,23 @@ def telegram_layout() -> str:
         s.append(f'<text x="{fx + i * 80 + 37:.0f}" y="{fy + 17}" text-anchor="middle" font-size="11" fill="{INK}">fragment {i + 1}</text>')
     s.append(f'<text x="{fx}" y="{fy + 46}" font-size="11" fill="{MUTED}">sent in consecutive cycles, put together again by the receiver</text>')
     return card(w, h, "".join(s), "Telegram layout")
+
+
+def aborting_modes() -> str:
+    """Velocity of two motion commands: buffered, aborting, buffered with blending."""
+    w, h = 760, 480
+    buffered = _ramp_profile([(0.0, 0.08, 0.8), (0.08, 0.30, 0.8), (0.30, 0.38, 0.0), (0.38, 0.40, 0.0),
+                              (0.40, 0.48, 1.0), (0.48, 0.80, 1.0), (0.80, 0.88, 0.0), (0.88, 1.0, 0.0)])
+    abort = _ramp_profile([(0.0, 0.08, 0.8), (0.08, 0.22, 0.8), (0.22, 0.28, 1.0), (0.28, 0.60, 1.0),
+                           (0.60, 0.68, 0.0), (0.68, 1.0, 0.0)])
+    blended = _ramp_profile([(0.0, 0.08, 0.8), (0.08, 0.30, 0.8), (0.30, 0.34, 0.55), (0.34, 0.40, 1.0),
+                             (0.40, 0.70, 1.0), (0.70, 0.78, 0.0), (0.78, 1.0, 0.0)])
+    body = [
+        _lane(60, 40, 660, 90, buffered, ACCENT, "AbortingMode BUFFER, EXACT_STOP: motion 2 starts when motion 1 stands",
+              [(0.30, "motion 1 brakes"), (0.40, "motion 2 starts")]),
+        _lane(60, 190, 660, 90, abort, WARN, "AbortingMode ABORT: motion 2 takes over at once, motion 1 is aborted",
+              [(0.22, "motion 2 started: motion 1 CommandAborted")]),
+        _lane(60, 340, 660, 90, blended, ACCENT, "AbortingMode BUFFER with blending: no stop between the motions",
+              [(0.30, "blending zone: motion 2 takes over")]),
+    ]
+    return card(w, h, "".join(body), "BUFFER and ABORT")

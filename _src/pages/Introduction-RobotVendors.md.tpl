@@ -15,7 +15,7 @@ SRCI implementation state of the robot vendors.
 | Doosan Robotics | **Yes** | - | - |
 | [Duco](RobotSpecificInformation-Duco) | **Yes** | 🟡 **In Progress** | ? |
 | Elite Robotics | No | - | - |
-| [Epson](RobotSpecificInformation-Epson) | **Yes** | 🟡 **In Progress** | Limited Release until end of 2026 |
+| [Epson](RobotSpecificInformation-Epson) | **Yes** | 🟢 **Broad Release** | Done |
 | Estun Robotics | **Yes** | - | - |
 | [Fairino](RobotSpecificInformation-Fairino) | **Yes** | 🔵 **Limited Release** | Broad Release until end of 2026 |
 | [Fanuc](RobotSpecificInformation-Fanuc) | **Yes** | 🟡 **In Progress** | Limited Release until end of 2026 |

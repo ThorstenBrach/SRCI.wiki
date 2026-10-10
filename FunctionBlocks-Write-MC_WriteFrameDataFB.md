@@ -8,6 +8,21 @@
 
 ![MC_WriteFrameDataFB](images/fb/MC_WriteFrameDataFB.svg)
 
+## How it works
+
+Writes the frame (user coordinate system) number `ParCmd.FrameNo` to the robot controller. The robot stores it permanently
+and uses it from the next motion on that refers to this number; a running motion keeps the
+values it started with.
+
+- Frame 0 describes the world coordinate system relative to the robot base; changing it moves
+  everything. Usually only frames 1 … 254 are written.
+- To calculate a frame from taught points use `MC_CalculateFrameFB` (Extended profile).
+- If the robot does not have this number, or does not allow writing it, it answers with an error.
+- If synchronization is configured in the [MC_RobotTaskFB](FunctionBlocks-General-MC_RobotTaskFB), the PLC copy
+  (`FrameData` array, in Python `client.program.frames[n]`) and the robot are kept in step; see
+  [RobotTask and initialization](Concepts-RobotTask#synchronization-of-data). Write either with this
+  block or through the synchronization, not both for the same number.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_WriteFrameDataFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -80,3 +95,31 @@ How the outputs of MC_WriteFrameDataFB follow `Execute`. Each column is one cycl
 
 With `ProcessingMode` *continuous* the block behaves like an Enable block while `Execute` stays TRUE: changed parameters are sent again (`ParameterAccepted`).
 
+
+## Examples
+
+### Structured Text
+
+```iecst
+WriteFrame.ParCmd.FrameNo       := 1;
+WriteFrame.ParCmd.FrameData := GripperFrame;
+WriteFrame(Execute := Save, AxesGroup := AxesGroup);
+```
+
+### Python
+
+```python
+from srci.fb import MC_WriteFrameDataFB
+
+block = MC_WriteFrameDataFB()
+block.ParCmd.FrameNo = 1
+d = block.ParCmd.FrameData
+d.ReferenceFrame = 0                    # relative to the world
+d.X, d.Y, d.Z = 400.0, -200.0, 50.0     # corner of the table
+d.Rx, d.Ry, d.Rz = 0.0, 0.0, 90.0
+client.execute(block)
+```
+
+## See also
+
+[MC_ReadFrameDataFB](FunctionBlocks-Read-MC_ReadFrameDataFB) · [Positions and coordinate systems](Concepts-PositionsAndFrames)

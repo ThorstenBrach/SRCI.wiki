@@ -8,6 +8,15 @@
 
 ![MC_ReadRobotDefaultDynamicsFB](images/fb/MC_ReadRobotDefaultDynamicsFB.svg)
 
+## How it works
+
+Reads the **default dynamics**: the rates [%] the robot uses for a motion whose `VelocityRate`,
+`AccelerationRate`, … are `-1`.
+
+The result is in `OutCmd.DynamicValues`. With `UpdateSystemData = TRUE` (default) it is also
+stored in the PLC copy (`DefaultDynamics` of the [MC_RobotTaskFB](FunctionBlocks-General-MC_RobotTaskFB), in Python
+`client.program.default_dynamics`).
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_ReadRobotDefaultDynamicsFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -74,3 +83,18 @@ How the outputs of MC_ReadRobotDefaultDynamicsFB follow `Execute`. Each column i
 
 ![MC_ReadRobotDefaultDynamicsFB: error](images/timing/fb/MC_ReadRobotDefaultDynamicsFB_error.svg)
 
+
+## Examples
+
+### Python
+
+```python
+from srci.fb import MC_ReadRobotDefaultDynamicsFB
+
+d = client.execute(MC_ReadRobotDefaultDynamicsFB()).OutCmd.DynamicValues
+print(f"default velocity {d.VelocityRate} %")
+```
+
+## See also
+
+[MC_WriteRobotDefaultDynamicsFB](FunctionBlocks-Write-MC_WriteRobotDefaultDynamicsFB) · [Motion parameters](Concepts-MotionParameters#dynamics-rates-in-percent)

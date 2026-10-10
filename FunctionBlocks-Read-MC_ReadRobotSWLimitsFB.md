@@ -8,6 +8,20 @@
 
 ![MC_ReadRobotSWLimitsFB](images/fb/MC_ReadRobotSWLimitsFB.svg)
 
+## How it works
+
+Reads the software limits of the joints: for J1 … J6 and the external axes E1 … E6 the lowest and
+highest position [° or mm] the robot controller allows. Motions beyond them are refused by the
+robot.
+
+- The result is in `OutCmd.LimitValues`; `OutCmd.DataChanged` tells whether the limits were changed
+  on the robot since they were last read.
+- With `UpdateSystemData = TRUE` (default) they are also stored in the PLC copy (`SWLimits` of the
+  [MC_RobotTaskFB](FunctionBlocks-General-MC_RobotTaskFB), in Python `client.program.sw_limits`).
+- Use them e.g. to check a target before sending it, or to scale a jog slider in an HMI.
+
+Writing the limits (`MC_WriteRobotSWLimitsFB`) belongs to the Optional profile.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_ReadRobotSWLimitsFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -75,3 +89,18 @@ How the outputs of MC_ReadRobotSWLimitsFB follow `Execute`. Each column is one c
 
 ![MC_ReadRobotSWLimitsFB: error](images/timing/fb/MC_ReadRobotSWLimitsFB_error.svg)
 
+
+## Examples
+
+### Python
+
+```python
+from srci.fb import MC_ReadRobotSWLimitsFB
+
+lim = client.execute(MC_ReadRobotSWLimitsFB()).OutCmd.LimitValues
+print(f"J1: {lim.J1LowerLimit} … {lim.J1UpperLimit} °")
+```
+
+## See also
+
+[MC_MoveAxesAbsoluteFB](FunctionBlocks-BasicMove-MC_MoveAxesAbsoluteFB) · [Profiles](Concepts-Profiles)
