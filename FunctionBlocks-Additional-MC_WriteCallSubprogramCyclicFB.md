@@ -8,6 +8,19 @@
 
 ![MC_WriteCallSubprogramCyclicFB](images/fb/MC_WriteCallSubprogramCyclicFB.svg)
 
+## How it works
+
+Sends **26 bytes to a running subprogram in every cycle** (`ParCmd.Data`), without commands – e.g.
+a correction value or a speed from the PLC.
+
+- While `Enable` is TRUE and `Enabled` is reported, every change of `Data` goes out with the next
+  telegram.
+- The data travel in the optional cyclic part of the telegram. The robot only sends / accepts them
+  if `UseCallSubprogram` is set in `ParCfg.Plc.OptionalCyclic` / `ParCfg.Rob.OptionalCyclic` of the
+  [MC_RobotTaskFB](FunctionBlocks-General-MC_RobotTaskFB) **before the connection is set up**; switching it later needs a new
+  initialization.
+- The meaning of the 26 bytes is defined by you and the subprogram ([MC_CallSubprogramFB](FunctionBlocks-Additional-MC_CallSubprogramFB)).
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_WriteCallSubprogramCyclicFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -72,3 +85,67 @@ How the outputs of MC_WriteCallSubprogramCyclicFB follow `Enable`. Each column i
 
 ![MC_WriteCallSubprogramCyclicFB: error](images/timing/fb/MC_WriteCallSubprogramCyclicFB_error.svg)
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Enable` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  SubOut    : MC_WriteCallSubprogramCyclicFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+SubOut(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT SubOut.Busy  ) AND
+          ( NOT SubOut.Error ))
+      THEN
+        SubOut.Enable := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // working: SubOut.Enabled
+      IF ( SubOut.Error )
+      THEN
+        SubOut.Enable := FALSE;
+        Step := 900;                // error handling, see SubOut.ErrorID
+      ELSIF ( SubOut.Enabled )
+      THEN
+        SubOut.ParCmd.Data[0] := Correction;
+        IF ( StopRequest )        // your condition to end
+        THEN
+          SubOut.Enable := FALSE;
+          Step := 30;
+        END_IF
+      END_IF
+
+  30: // wait until the block has finished
+      IF ( NOT SubOut.Busy )
+      THEN
+        Step := 40;
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_WriteCallSubprogramCyclicFB
+
+client.program.ParCfg.Plc.OptionalCyclic.UseCallSubprogram = True   # before connecting
+w = MC_WriteCallSubprogramCyclicFB()
+client.enable(w)
+client.set(w.ParCmd, Data=[5] + [0] * 25)
+```
+
+## See also
+
+[MC_ReadCallSubprogramCyclicFB](FunctionBlocks-Additional-MC_ReadCallSubprogramCyclicFB) · [MC_CallSubprogramFB](FunctionBlocks-Additional-MC_CallSubprogramFB)

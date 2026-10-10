@@ -8,6 +8,15 @@
 
 ![MC_CalculateCartesianPositionFB](images/fb/MC_CalculateCartesianPositionFB.svg)
 
+## How it works
+
+Converts a Cartesian position from one frame into another: `ParCmd.CartesianPosition` is given in
+`FrameNo`, the result `OutCmd.CartesianPositionReturn` in `TargetFrameNo`.
+
+- Useful e.g. to store a position taught in the world as position in a user frame.
+- A pure calculation on the robot controller; the robot does not move. It runs in parallel to the
+  motions.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_CalculateCartesianPositionFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -79,3 +88,61 @@ How the outputs of MC_CalculateCartesianPositionFB follow `Execute`. Each column
 
 ![MC_CalculateCartesianPositionFB: error](images/timing/fb/MC_CalculateCartesianPositionFB_error.svg)
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Conv      : MC_CalculateCartesianPositionFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Conv(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Conv.Busy  ) AND
+          ( NOT Conv.Error ))
+      THEN
+        Conv.ParCmd.CartesianPosition := Taught;
+        Conv.ParCmd.FrameNo           := 0;
+        Conv.ParCmd.TargetFrameNo     := 1;
+        Conv.Execute                  := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( Conv.Done )
+      THEN
+        InTable := Conv.OutCmd.CartesianPositionReturn;
+        Conv.Execute := FALSE;
+        Step := 30;
+      ELSIF ( Conv.Error )
+      THEN
+        Conv.Execute := FALSE;
+        Step := 900;                // error handling, see Conv.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_CalculateCartesianPositionFB
+
+conv = MC_CalculateCartesianPositionFB()
+conv.ParCmd.CartesianPosition = taught
+conv.ParCmd.FrameNo, conv.ParCmd.TargetFrameNo = 0, 1
+in_table = client.execute(conv).OutCmd.CartesianPositionReturn
+```
+
+## See also
+
+[MC_CalculateFrameFB](FunctionBlocks-Calculation-MC_CalculateFrameFB) · [Positions and coordinate systems](Concepts-PositionsAndFrames)

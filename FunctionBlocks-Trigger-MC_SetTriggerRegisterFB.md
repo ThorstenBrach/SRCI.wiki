@@ -8,6 +8,27 @@
 
 ![MC_SetTriggerRegisterFB](images/fb/MC_SetTriggerRegisterFB.svg)
 
+## How it works
+
+A **trigger function** that watches an input, output or register on the robot controller and
+fires its `EmitterID` when a condition is met – e.g. "start the action when input 3 gets TRUE" or
+"when register 5 exceeds 100".
+
+- `TriggerMode` chooses what is watched and how (the default `INVALID` must be changed):
+  digital inputs / outputs (`Index` = byte, `BitIndex` = bit; rising, falling or both edges),
+  analog inputs / outputs, integer and real registers (`Index` = channel or register; above, below,
+  entering or leaving a range).
+- Thresholds: `IntValue[1]` / `RealValue[1]` = threshold, `[2]` = second threshold or upper limit of the
+  range (`[1]` < `[2]`).
+- `EmitterID` (1 … 127) names the actions it starts; a negative value stops them instead. The
+  default 0 is not valid – set it.
+- `ListenerID` > 0: the watching itself only starts when another trigger fires this ID.
+- `ProcessingMode`: `TRIGGER_ONCE` (default) – fires once, then `Done`; `TRIGGER_MULTIPLE` – fires
+  every time until the block is executed again with `DEACTIVATE`.
+- `MonitoringActive` is TRUE while the condition is watched. `EvaluateStartCondition` = TRUE also
+  fires if the condition is already met when watching starts.
+- Concept, IDs and outputs of the actions: [Triggers](Concepts-Triggers).
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_SetTriggerRegisterFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -88,3 +109,63 @@ How the outputs of MC_SetTriggerRegisterFB follow `Execute`. Each column is one 
 
 With `ProcessingMode` *continuous* the block behaves like an Enable block while `Execute` stays TRUE: changed parameters are sent again (`ParameterAccepted`).
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  TrigIn    : MC_SetTriggerRegisterFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+TrigIn(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT TrigIn.Busy  ) AND
+          ( NOT TrigIn.Error ))
+      THEN
+        TrigIn.ParCmd.TriggerMode := TriggerModeIo.DIGITAL_INPUT_RISING_EDGE;
+        TrigIn.ParCmd.Index       := 1;
+        TrigIn.ParCmd.BitIndex    := 2;
+        TrigIn.ParCmd.EmitterID   := 7;
+        TrigIn.Execute            := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( TrigIn.Done )
+      THEN
+        TrigIn.Execute := FALSE;
+        Step := 30;
+      ELSIF ( TrigIn.Error )
+      THEN
+        TrigIn.Execute := FALSE;
+        Step := 900;                // error handling, see TrigIn.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_SetTriggerRegisterFB
+from srci.types import TriggerModeIo
+
+trig = MC_SetTriggerRegisterFB()
+trig.ParCmd.TriggerMode = TriggerModeIo.DIGITAL_INPUT_RISING_EDGE
+trig.ParCmd.Index, trig.ParCmd.BitIndex = 1, 2
+trig.ParCmd.EmitterID = 7          # starts all actions with ListenerID 7
+client.start(trig)
+```
+
+## See also
+
+[MC_ReactAtTriggerFB](FunctionBlocks-Trigger-MC_ReactAtTriggerFB) · [MC_WaitForTriggerFB](FunctionBlocks-Trigger-MC_WaitForTriggerFB) · [Triggers](Concepts-Triggers)

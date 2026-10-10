@@ -8,6 +8,22 @@
 
 ![MC_MoveCircularCamFB](images/fb/MC_MoveCircularCamFB.svg)
 
+## How it works
+
+A circular motion like [MC_MoveCircularAbsoluteFB](FunctionBlocks-AdvancedMove-MC_MoveCircularAbsoluteFB) (same `CircMode`, `AuxPoint`,
+`EndPoint`, …) that **switches a digital output byte at a point of the arc**.
+
+- The output: `Index` (byte address), `OutputBitmask` (only these bits are changed), `Value` (new
+  value of the byte).
+- Where it switches: `TriggerDistance` from the start of the motion, or from its end with
+  `RelativePosition` = TRUE; `TriggerDelay` [ms] adds a time after that point (a delay alone counts
+  from the start). With blending, start and end are those of the blended path.
+- If the switching point lies outside the motion, the output is not switched and the block reports
+  a warning (`CommandInterrupted`). How exactly the robot hits the point depends on the vendor.
+- `TriggerDistance` is given in % of the arc.
+- Speed, buffering, blending, `ConfigMode` / `TurnMode`: as for every motion block, see
+  [Motion parameters](Concepts-MotionParameters).
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_MoveCircularCamFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -106,3 +122,66 @@ How the outputs of MC_MoveCircularCamFB follow `Execute`. Each column is one cyc
 
 ![MC_MoveCircularCamFB: error](images/timing/fb/MC_MoveCircularCamFB_error.svg)
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  ArcCam    : MC_MoveCircularCamFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+ArcCam(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT ArcCam.Busy  ) AND
+          ( NOT ArcCam.Error ))
+      THEN
+        ArcCam.ParCmd.CircMode        := CircMode.BORDER;
+        ArcCam.ParCmd.AuxPoint        := ArcMiddle;
+        ArcCam.ParCmd.EndPoint        := ArcEnd;
+        ArcCam.ParCmd.Index           := 1;
+        ArcCam.ParCmd.OutputBitmask   := 2#0000_0001;
+        ArcCam.ParCmd.Value           := 2#0000_0000;          // valve off ...
+        ArcCam.ParCmd.TriggerDistance := 90.0;      // ... at 90 % of the arc
+        ArcCam.Execute                := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( ArcCam.Done )
+      THEN
+        ArcCam.Execute := FALSE;
+        Step := 30;
+      ELSIF (( ArcCam.Error          ) OR
+             ( ArcCam.CommandAborted ))
+      THEN
+        ArcCam.Execute := FALSE;
+        Step := 900;                // error handling, see ArcCam.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_MoveCircularCamFB
+
+arc = MC_MoveCircularCamFB()
+arc.ParCmd.AuxPoint, arc.ParCmd.EndPoint = middle, end
+arc.ParCmd.Index, arc.ParCmd.OutputBitmask, arc.ParCmd.Value = 1, 0b1, 0b0
+arc.ParCmd.TriggerDistance = 90.0
+client.execute(arc, timeout=60.0)
+```
+
+## See also
+
+[MC_MoveLinearCamFB](FunctionBlocks-AdvancedMove-MC_MoveLinearCamFB) · [MC_MoveCircularAbsoluteFB](FunctionBlocks-AdvancedMove-MC_MoveCircularAbsoluteFB)

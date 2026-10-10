@@ -8,6 +8,16 @@
 
 ![MC_ActivateNextCommandFB](images/fb/MC_ActivateNextCommandFB.svg)
 
+## How it works
+
+Ends the command that is running in the sequence and goes on with the next one in the buffer –
+e.g. to cut a search motion short.
+
+- `ProcessingMode` `PARALLEL` (default, `ListenerID` = 0): acts at once.
+- As a trigger action (`TRIGGER_ONCE` / `TRIGGER_MULTIPLE`, `ListenerID` > 0) it acts when the trigger
+  fires, e.g. "go on with the next motion as soon as the sensor input switches"
+  ([MC_SetTriggerRegisterFB](FunctionBlocks-Trigger-MC_SetTriggerRegisterFB)).
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_ActivateNextCommandFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -79,3 +89,54 @@ How the outputs of MC_ActivateNextCommandFB follow `Execute`. Each column is one
 
 With `ProcessingMode` *continuous* the block behaves like an Enable block while `Execute` stays TRUE: changed parameters are sent again (`ParameterAccepted`).
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Next      : MC_ActivateNextCommandFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Next(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Next.Busy  ) AND
+          ( NOT Next.Error ))
+      THEN
+        Next.Execute := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( Next.Done )
+      THEN
+        Next.Execute := FALSE;
+        Step := 30;
+      ELSIF ( Next.Error )
+      THEN
+        Next.Execute := FALSE;
+        Step := 900;                // error handling, see Next.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_ActivateNextCommandFB
+
+client.execute(MC_ActivateNextCommandFB())   # the running motion ends, the next one starts
+```
+
+## See also
+
+[MC_ReactAtTriggerFB](FunctionBlocks-Trigger-MC_ReactAtTriggerFB) · [Sequences](Concepts-Sequences)

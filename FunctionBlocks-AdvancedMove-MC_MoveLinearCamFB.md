@@ -8,6 +8,23 @@
 
 ![MC_MoveLinearCamFB](images/fb/MC_MoveLinearCamFB.svg)
 
+## How it works
+
+A linear motion like [MC_MoveLinearAbsoluteFB](FunctionBlocks-BasicMove-MC_MoveLinearAbsoluteFB) that **switches a digital output byte at a
+point of the path** – for gluing, dispensing or triggering a camera exactly where the TCP is,
+without the delay of the PLC.
+
+- The output: `Index` (byte address), `OutputBitmask` (only these bits are changed), `Value` (new
+  value of the byte).
+- Where it switches: `TriggerDistance` from the start of the motion, or from its end with
+  `RelativePosition` = TRUE; `TriggerDelay` [ms] adds a time after that point (a delay alone counts
+  from the start). With blending, start and end are those of the blended path.
+- If the switching point lies outside the motion, the output is not switched and the block reports
+  a warning (`CommandInterrupted`). How exactly the robot hits the point depends on the vendor.
+- `TriggerDistance` is given in mm.
+- Speed, buffering, blending, `ConfigMode` / `TurnMode`: as for every motion block, see
+  [Motion parameters](Concepts-MotionParameters).
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_MoveLinearCamFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -100,3 +117,64 @@ How the outputs of MC_MoveLinearCamFB follow `Execute`. Each column is one cycle
 
 ![MC_MoveLinearCamFB: error](images/timing/fb/MC_MoveLinearCamFB_error.svg)
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  MoveCam   : MC_MoveLinearCamFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+MoveCam(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT MoveCam.Busy  ) AND
+          ( NOT MoveCam.Error ))
+      THEN
+        MoveCam.ParCmd.Position        := GlueEnd;
+        MoveCam.ParCmd.Index           := 1;
+        MoveCam.ParCmd.OutputBitmask   := 2#0000_0001;
+        MoveCam.ParCmd.Value           := 2#0000_0001;          // glue valve on
+        MoveCam.ParCmd.TriggerDistance := 20.0;      // 20 mm after the start
+        MoveCam.Execute                := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( MoveCam.Done )
+      THEN
+        MoveCam.Execute := FALSE;
+        Step := 30;
+      ELSIF (( MoveCam.Error          ) OR
+             ( MoveCam.CommandAborted ))
+      THEN
+        MoveCam.Execute := FALSE;
+        Step := 900;                // error handling, see MoveCam.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_MoveLinearCamFB
+
+move = MC_MoveLinearCamFB()
+move.ParCmd.Position = glue_end
+move.ParCmd.Index, move.ParCmd.OutputBitmask, move.ParCmd.Value = 1, 0b1, 0b1
+move.ParCmd.TriggerDistance = 20.0
+client.execute(move, timeout=60.0)
+```
+
+## See also
+
+[MC_MoveCircularCamFB](FunctionBlocks-AdvancedMove-MC_MoveCircularCamFB) · [MC_WriteDigitalOutputsFB](FunctionBlocks-Write-MC_WriteDigitalOutputsFB) · [Triggers](Concepts-Triggers)

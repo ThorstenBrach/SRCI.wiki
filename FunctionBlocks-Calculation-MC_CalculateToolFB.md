@@ -8,6 +8,26 @@
 
 ![MC_CalculateToolFB](images/fb/MC_CalculateToolFB.svg)
 
+## How it works
+
+Calculates **tool data (TCP)** from taught positions – the usual way to measure a new gripper or
+torch: move the tool tip to a fixed point several times in different orientations and teach each
+pose.
+
+| `Mode` | Points in `PositionsArray` | Result |
+|---|---|---|
+| `THREE_POINT_METHOD`, `FOUR_POINT_METHOD` | 3 / 4 poses at the same fixed point | TCP position, orientation 0 |
+| `FIVE_POINT_METHOD`, `SIX_POINT_METHOD` | like 4 points, plus points along tool +X and +Z | TCP position and orientation |
+| `TWO_POINT_Z_METHOD` (default) | for SCARA robots | position and Z |
+| `ABC_WORLD_METHOD`, `ABC_TWO_POINT_METHOD` | 1 / 3 points | orientation only |
+
+- All poses are given for `ToolNo` in `FrameNo`. `ExternalTCP` = TRUE for a stationary tool.
+- Result in `OutCmd.ToolData`, with `TCPMaxError` / `TCPMeanError` as quality of the measurement.
+  Store it with [MC_WriteToolDataFB](FunctionBlocks-Write-MC_WriteToolDataFB).
+- The robot supports only some of the methods.
+- A pure calculation on the robot controller; the robot does not move. It runs in parallel to the
+  motions.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_CalculateToolFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -81,3 +101,64 @@ How the outputs of MC_CalculateToolFB follow `Execute`. Each column is one cycle
 
 ![MC_CalculateToolFB: error](images/timing/fb/MC_CalculateToolFB_error.svg)
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  CalcTool  : MC_CalculateToolFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+CalcTool(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT CalcTool.Busy  ) AND
+          ( NOT CalcTool.Error ))
+      THEN
+        CalcTool.ParCmd.Mode           := ToolCalculationMode.FOUR_POINT_METHOD;
+        CalcTool.ParCmd.PositionsArray := Taught;   // poses 0 ... 3
+        CalcTool.ParCmd.ToolNo         := 0;
+        CalcTool.Execute               := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( CalcTool.Done )
+      THEN
+        NewTool := CalcTool.OutCmd.ToolData;
+        CalcTool.Execute := FALSE;
+        Step := 30;
+      ELSIF ( CalcTool.Error )
+      THEN
+        CalcTool.Execute := FALSE;
+        Step := 900;                // error handling, see CalcTool.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_CalculateToolFB
+from srci.types import ToolCalculationMode
+
+calc = MC_CalculateToolFB()
+calc.ParCmd.Mode = ToolCalculationMode.FOUR_POINT_METHOD
+for i, pose in enumerate(taught[:4]):
+    calc.ParCmd.PositionsArray[i] = pose
+out = client.execute(calc).OutCmd
+print(out.ToolData.Z, "mm, mean error", out.TCPMeanError)
+```
+
+## See also
+
+[MC_WriteToolDataFB](FunctionBlocks-Write-MC_WriteToolDataFB) · [MC_CalculateFrameFB](FunctionBlocks-Calculation-MC_CalculateFrameFB)

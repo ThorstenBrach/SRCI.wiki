@@ -8,6 +8,21 @@
 
 ![MC_SetTriggerUserFB](images/fb/MC_SetTriggerUserFB.svg)
 
+## How it works
+
+A **trigger function** fired by the program: the rising edge of `Execute` fires `EmitterID` and
+starts (positive ID) or stops (negative ID) all actions with this `ListenerID`.
+
+- `ProcessingMode`:
+  - `TRIGGER_ONCE` (default): fires at once, next to the motions (`SequenceFlag` must be
+    `NO_SEQUENCE`).
+  - `TRIGGER_BUFFERED`: fires when the sequence reaches it, i.e. after the motions before it
+    (`SequenceFlag` primary or secondary).
+  - `TRIGGER_ABORTING`: like buffered, but empties the sequence first.
+- With `TRIGGER_BUFFERED` this is the simplest way to switch something exactly between two
+  motions without stopping the program in the PLC.
+- The default `EmitterID` 0 is not valid – set it.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_SetTriggerUserFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -83,3 +98,58 @@ How the outputs of MC_SetTriggerUserFB follow `Execute`. Each column is one cycl
 
 With `ProcessingMode` *continuous* the block behaves like an Enable block while `Execute` stays TRUE: changed parameters are sent again (`ParameterAccepted`).
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  UserTrig  : MC_SetTriggerUserFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+UserTrig(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT UserTrig.Busy  ) AND
+          ( NOT UserTrig.Error ))
+      THEN
+        UserTrig.ParCmd.EmitterID := 7;
+        UserTrig.Execute          := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( UserTrig.Done )
+      THEN
+        UserTrig.Execute := FALSE;
+        Step := 30;
+      ELSIF (( UserTrig.Error          ) OR
+             ( UserTrig.CommandAborted ))
+      THEN
+        UserTrig.Execute := FALSE;
+        Step := 900;                // error handling, see UserTrig.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_SetTriggerUserFB
+
+fire = MC_SetTriggerUserFB()
+fire.ParCmd.EmitterID = 7
+client.execute(fire)
+```
+
+## See also
+
+[MC_ReactAtTriggerFB](FunctionBlocks-Trigger-MC_ReactAtTriggerFB) · [Triggers](Concepts-Triggers)

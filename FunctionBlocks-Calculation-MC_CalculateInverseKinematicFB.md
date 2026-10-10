@@ -8,6 +8,17 @@
 
 ![MC_CalculateInverseKinematicFB](images/fb/MC_CalculateInverseKinematicFB.svg)
 
+## How it works
+
+Lets the robot controller calculate the **joint position** for a Cartesian position
+(`ParCmd.CartesianPosition` of tool `ToolNo` in frame `FrameNo`). The configuration and turn numbers
+in the position choose the solution.
+
+- Result: `OutCmd.JointPosition`. If the position cannot be reached, the robot answers with an error
+  – a simple reachability check before a motion.
+- A pure calculation on the robot controller; the robot does not move. It runs in parallel to the
+  motions.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_CalculateInverseKinematicFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -77,3 +88,62 @@ How the outputs of MC_CalculateInverseKinematicFB follow `Execute`. Each column 
 
 ![MC_CalculateInverseKinematicFB: error](images/timing/fb/MC_CalculateInverseKinematicFB_error.svg)
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Ik        : MC_CalculateInverseKinematicFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Ik(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Ik.Busy  ) AND
+          ( NOT Ik.Error ))
+      THEN
+        Ik.ParCmd.CartesianPosition := Target;
+        Ik.ParCmd.ToolNo            := 1;
+        Ik.ParCmd.FrameNo           := 1;
+        Ik.Execute                  := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( Ik.Done )
+      THEN
+        Joints := Ik.OutCmd.JointPosition;
+        Ik.Execute := FALSE;
+        Step := 30;
+      ELSIF ( Ik.Error )
+      THEN
+        Ik.Execute := FALSE;
+        Step := 900;                // error handling, see Ik.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_CalculateInverseKinematicFB
+
+ik = MC_CalculateInverseKinematicFB()
+ik.ParCmd.CartesianPosition = target
+ik.ParCmd.ToolNo, ik.ParCmd.FrameNo = 1, 1
+result = client.execute(ik, check=False)
+reachable = not result.Error
+```
+
+## See also
+
+[MC_CalculateForwardKinematicFB](FunctionBlocks-Calculation-MC_CalculateForwardKinematicFB) · [MC_MoveAxesAbsoluteFB](FunctionBlocks-BasicMove-MC_MoveAxesAbsoluteFB)

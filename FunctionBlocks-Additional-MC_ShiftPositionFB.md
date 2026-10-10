@@ -8,6 +8,22 @@
 
 ![MC_ShiftPositionFB](images/fb/MC_ShiftPositionFB.svg)
 
+## How it works
+
+Lets the robot controller **transform a position** and returns the result; the robot does not move.
+
+| `Mode` | `TransformationParameter_1` / `_2` |
+|---|---|
+| `MIRROR_AT_POINT` (default) | the point |
+| `MIRROR_AT_STRAIGHT_LINE`, `ROTATE_AROUND_STRAIGHT_LINE` | frame of the line / `X_AXIS`, `Y_AXIS` or `Z_AXIS`; `RotationAngle` [°] |
+| `MIRROR_AT_PLANE` | frame of the plane / `XY_PLANE`, `XZ_PLANE` or `YZ_PLANE` |
+| `SHIFT_BY_VECTOR` | the vector / `NOT_USED`, or an axis or plane to shift onto |
+
+- `Position` is given in `FrameNo`, `OutCmd.TransformedPosition` in `TargetFrameNo`.
+- Mirroring and rotating also change the orientation; shifting does not.
+- Typical uses: mirrored programs for left and right parts, a grid of positions from one taught
+  point.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_ShiftPositionFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -81,3 +97,63 @@ How the outputs of MC_ShiftPositionFB follow `Execute`. Each column is one cycle
 
 ![MC_ShiftPositionFB: error](images/timing/fb/MC_ShiftPositionFB_error.svg)
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Shift     : MC_ShiftPositionFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Shift(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Shift.Busy  ) AND
+          ( NOT Shift.Error ))
+      THEN
+        Shift.ParCmd.Mode                        := TransformMode.SHIFT_BY_VECTOR;
+        Shift.ParCmd.Position                    := PickPos;
+        Shift.ParCmd.TransformationParameter_1.Y := 50.0;   // next slot, 50 mm in Y
+        Shift.Execute                            := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( Shift.Done )
+      THEN
+        NextPick := Shift.OutCmd.TransformedPosition;
+        Shift.Execute := FALSE;
+        Step := 30;
+      ELSIF ( Shift.Error )
+      THEN
+        Shift.Execute := FALSE;
+        Step := 900;                // error handling, see Shift.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_ShiftPositionFB
+from srci.types import TransformMode
+
+shift = MC_ShiftPositionFB()
+shift.ParCmd.Mode = TransformMode.SHIFT_BY_VECTOR
+shift.ParCmd.Position = pick
+shift.ParCmd.TransformationParameter_1.Y = 50.0
+next_pick = client.execute(shift).OutCmd.TransformedPosition
+```
+
+## See also
+
+[MC_MoveLinearOffsetFB](FunctionBlocks-AdvancedMove-MC_MoveLinearOffsetFB) · [Positions and coordinate systems](Concepts-PositionsAndFrames)

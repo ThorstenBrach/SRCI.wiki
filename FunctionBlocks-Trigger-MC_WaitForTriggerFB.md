@@ -8,6 +8,20 @@
 
 ![MC_WaitForTriggerFB](images/fb/MC_WaitForTriggerFB.svg)
 
+## How it works
+
+A command **in the sequence** that holds the robot until a trigger with the same ID fires – e.g.
+"wait until the part is present" between two motions, decided on the robot controller instead of
+in the PLC.
+
+- `ListenerID` (> 0) = `EmitterID` of the trigger that releases it.
+- `ProcessingMode`: `TRIGGER_BUFFERED` (default) – appended to the sequence; `TRIGGER_ABORTING` –
+  empties the sequence first. `SequenceFlag` primary or secondary.
+- `ConditionalWait` decides whether a trigger that fires while the command is still waiting in the
+  buffer already counts, or only one that fires when the robot has reached the command. Check the
+  behavior of your robot.
+- `Active` is TRUE while the robot waits. While the sequence is interrupted, triggers are ignored.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_WaitForTriggerFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -84,3 +98,60 @@ How the outputs of MC_WaitForTriggerFB follow `Execute`. Each column is one cycl
 
 With `ProcessingMode` *continuous* the block behaves like an Enable block while `Execute` stays TRUE: changed parameters are sent again (`ParameterAccepted`).
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Wait      : MC_WaitForTriggerFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Wait(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Wait.Busy  ) AND
+          ( NOT Wait.Error ))
+      THEN
+        Wait.ParCmd.ListenerID := 7;     // released by EmitterID 7
+        Wait.Execute           := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( Wait.Done )
+      THEN
+        Wait.Execute := FALSE;
+        Step := 30;
+      ELSIF (( Wait.Error          ) OR
+             ( Wait.CommandAborted ))
+      THEN
+        Wait.Execute := FALSE;
+        Step := 900;                // error handling, see Wait.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_WaitForTriggerFB
+
+client.start(move_to_station)      # motion blocks prepared before
+wait = MC_WaitForTriggerFB()
+wait.ParCmd.ListenerID = 7
+client.start(wait)                 # the robot waits here ...
+client.start(move_on)              # ... until a trigger with EmitterID 7 fires
+```
+
+## See also
+
+[MC_SetTriggerRegisterFB](FunctionBlocks-Trigger-MC_SetTriggerRegisterFB) · [MC_WaitTimeFB](FunctionBlocks-Trigger-MC_WaitTimeFB) · [Triggers](Concepts-Triggers)

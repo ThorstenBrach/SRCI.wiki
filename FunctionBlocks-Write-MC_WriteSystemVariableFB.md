@@ -8,6 +8,17 @@
 
 ![MC_WriteSystemVariableFB](images/fb/MC_WriteSystemVariableFB.svg)
 
+## How it works
+
+Writes up to 8 **system parameters** of the robot controller (standardized list, or vendor list with
+`RCParameter` = TRUE).
+
+- For each entry: `ParameterID[i]`, `SubParameterID[i]`, **`DataType[i]`** (the start value
+  `TYPE_BOOL` is rarely right – set it) and the 4 raw bytes in `Data_i`.
+- `Done` means the robot accepted the values. `RestartRequested` TRUE: the change only takes effect
+  after a restart of the robot controller (the status word shows it as well).
+- Read-only parameters and invalid values are refused by the robot.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_WriteSystemVariableFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -96,3 +107,64 @@ How the outputs of MC_WriteSystemVariableFB follow `Execute`. Each column is one
 
 With `ProcessingMode` *continuous* the block behaves like an Enable block while `Execute` stays TRUE: changed parameters are sent again (`ParameterAccepted`).
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  SysWr     : MC_WriteSystemVariableFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+SysWr(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT SysWr.Busy  ) AND
+          ( NOT SysWr.Error ))
+      THEN
+        SysWr.ParCmd.ParameterID[0] := MyParameter;
+        SysWr.ParCmd.DataType[0]    := DataType.TYPE_UINT;
+        SysWr.ParCmd.Data_0         := NewValueBytes;
+        SysWr.Execute               := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( SysWr.Done )
+      THEN
+        SysWr.Execute := FALSE;
+        Step := 30;
+      ELSIF (( SysWr.Error          ) OR
+             ( SysWr.CommandAborted ))
+      THEN
+        SysWr.Execute := FALSE;
+        Step := 900;                // error handling, see SysWr.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_WriteSystemVariableFB
+from srci.types import DataType
+
+wr = MC_WriteSystemVariableFB()
+wr.ParCmd.ParameterID[0] = my_parameter
+wr.ParCmd.DataType[0] = DataType.TYPE_UINT
+wr.ParCmd.Data_0 = list((1234).to_bytes(4, "little"))   # byte order: see the vendor documentation
+if client.execute(wr).OutCmd.RestartRequested:
+    print("restart the robot controller to apply")
+```
+
+## See also
+
+[MC_ReadSystemVariableFB](FunctionBlocks-Read-MC_ReadSystemVariableFB)

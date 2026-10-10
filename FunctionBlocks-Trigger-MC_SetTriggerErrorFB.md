@@ -8,6 +8,26 @@
 
 ![MC_SetTriggerErrorFB](images/fb/MC_SetTriggerErrorFB.svg)
 
+## How it works
+
+A **trigger function** that fires its `EmitterID` when the robot reports an error or a message –
+for an automatic reaction (e.g. switch an output, stop) without waiting for the PLC.
+
+- `Mode` chooses which events count: errors of all commands (`ANY_COMMAND`, default), of a command
+  class (general, administrative, motion, periphery, extended commands), specific message codes
+  (`SPECIFIC_…`, codes in `MessageCodes`, up to 16) or any message of the robot interpreter or
+  robot controller.
+- `IncludeParameterValidation` = TRUE also counts errors of the parameter checks of the robot.
+- Only events of the robot controller count, not errors the library finds before sending.
+- `EmitterID` (1 … 127) names the actions it starts; a negative value stops them instead. The
+  default 0 is not valid – set it.
+- `ListenerID` > 0: the watching itself only starts when another trigger fires this ID.
+- `ProcessingMode`: `TRIGGER_ONCE` (default) – fires once, then `Done`; `TRIGGER_MULTIPLE` – fires
+  every time until the block is executed again with `DEACTIVATE`.
+- `MonitoringActive` is TRUE while the condition is watched. `EvaluateStartCondition` = TRUE also
+  fires if the condition is already met when watching starts.
+- Concept, IDs and outputs of the actions: [Triggers](Concepts-Triggers).
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_SetTriggerErrorFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -85,3 +105,61 @@ How the outputs of MC_SetTriggerErrorFB follow `Execute`. Each column is one cyc
 
 With `ProcessingMode` *continuous* the block behaves like an Enable block while `Execute` stays TRUE: changed parameters are sent again (`ParameterAccepted`).
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  ErrTrig   : MC_SetTriggerErrorFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+ErrTrig(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT ErrTrig.Busy  ) AND
+          ( NOT ErrTrig.Error ))
+      THEN
+        ErrTrig.ParCmd.Mode      := ErrorTriggerMode.MOVE_COMMANDS;
+        ErrTrig.ParCmd.EmitterID := 9;
+        ErrTrig.Execute          := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( ErrTrig.Done )
+      THEN
+        ErrTrig.Execute := FALSE;
+        Step := 30;
+      ELSIF ( ErrTrig.Error )
+      THEN
+        ErrTrig.Execute := FALSE;
+        Step := 900;                // error handling, see ErrTrig.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_SetTriggerErrorFB
+from srci.types import ErrorTriggerMode, ProcessingMode
+
+trig = MC_SetTriggerErrorFB()
+trig.ParCmd.Mode = ErrorTriggerMode.MOVE_COMMANDS
+trig.ParCmd.EmitterID = 9
+trig.ProcessingMode = ProcessingMode.TRIGGER_MULTIPLE
+client.start(trig)
+```
+
+## See also
+
+[MC_ReactAtTriggerFB](FunctionBlocks-Trigger-MC_ReactAtTriggerFB) · [Diagnostics](Concepts-Diagnostics)

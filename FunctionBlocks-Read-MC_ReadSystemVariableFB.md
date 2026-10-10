@@ -8,6 +8,18 @@
 
 ![MC_ReadSystemVariableFB](images/fb/MC_ReadSystemVariableFB.svg)
 
+## How it works
+
+Reads up to 8 **system parameters** of the robot controller at once – from the standardized list of
+the specification (e.g. serial number, vendor, firmware, IP address) or, with `RCParameter` = TRUE,
+from the vendor's own list.
+
+- `ParameterID[i]` (0 = unused) and `SubParameterID[i]` (0 for parameters without sub-parameters, e.g.
+  the 4 bytes of an IP address are sub-parameters).
+- Result: `OutCmd.DataType[i]` tells the type (BOOL, BYTE, … REAL, CHAR, 4 CHAR) and `Data_i` holds
+  the 4 raw bytes – decode them according to the type.
+- `ProcessingMode` `CONTINUOUS` delivers new values when they change, until `DEACTIVATE`.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_ReadSystemVariableFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -96,3 +108,61 @@ How the outputs of MC_ReadSystemVariableFB follow `Execute`. Each column is one 
 
 With `ProcessingMode` *continuous* the block behaves like an Enable block while `Execute` stays TRUE: changed parameters are sent again (`ParameterAccepted`).
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  SysVar    : MC_ReadSystemVariableFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+SysVar(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT SysVar.Busy  ) AND
+          ( NOT SysVar.Error ))
+      THEN
+        SysVar.ParCmd.ParameterID[0]    := MyParameterID;      // from the list of the specification
+        SysVar.ParCmd.SubParameterID[0] := 0;
+        SysVar.Execute                  := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( SysVar.Done )
+      THEN
+        RawValue := SysVar.OutCmd.Data_0;    // decode with SysVar.OutCmd.DataType[0]
+        SysVar.Execute := FALSE;
+        Step := 30;
+      ELSIF (( SysVar.Error          ) OR
+             ( SysVar.CommandAborted ))
+      THEN
+        SysVar.Execute := FALSE;
+        Step := 900;                // error handling, see SysVar.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_ReadSystemVariableFB
+
+rd = MC_ReadSystemVariableFB()
+rd.ParCmd.ParameterID[0] = my_parameter_id    # from the list of the specification
+out = client.execute(rd).OutCmd
+print(out.DataType[0], bytes(out.Data_0))
+```
+
+## See also
+
+[MC_WriteSystemVariableFB](FunctionBlocks-Write-MC_WriteSystemVariableFB) · [MC_ReadRobotDataFB](FunctionBlocks-Read-MC_ReadRobotDataFB)

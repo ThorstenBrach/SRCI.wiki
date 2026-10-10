@@ -8,6 +8,26 @@
 
 ![MC_CallSubprogramFB](images/fb/MC_CallSubprogramFB.svg)
 
+## How it works
+
+Starts a **program of the robot vendor** on the robot controller by its number (`JobID`) and
+exchanges up to 190 bytes of data with it in each direction (`Data`, `OutCmd.ReturnData`). This
+connects existing robot programs (e.g. a vendor's welding or palletizing routine) to SRCI.
+
+- `ProcessingMode`:
+  - `BUFFERED` / `ABORTING`: in the sequence (`SequenceFlag` primary or secondary); the subprogram may
+    move the robot, and GroupStop / GroupInterrupt / GroupContinue apply to it.
+  - `PARALLEL` (default): next to the motions; the subprogram must not move.
+  - `CONTINUOUS`: started again after each run until `DEACTIVATE`; `Data` may change meanwhile
+    (`ParameterAccepted`).
+  - trigger modes with `ListenerID` > 0.
+- `OutCmd.InProgress`, `Progress` (if the subprogram reports it) and `InstanceID` (to stop exactly
+  this run with `MC_StopSubprogramFB`).
+- The meaning of the bytes is defined by you on both sides. For 26 bytes in every cycle use
+  [MC_WriteCallSubprogramCyclicFB](FunctionBlocks-Additional-MC_WriteCallSubprogramCyclicFB) / [MC_ReadCallSubprogramCyclicFB](FunctionBlocks-Additional-MC_ReadCallSubprogramCyclicFB).
+- While a subprogram runs in the primary sequence, jogging and ReturnToPrimary are only possible if
+  allowed by `AllowSecSeqWhileSubprogram` (RobotTask configuration).
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_CallSubprogramFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -91,3 +111,64 @@ How the outputs of MC_CallSubprogramFB follow `Execute`. Each column is one cycl
 
 With `ProcessingMode` *continuous* the block behaves like an Enable block while `Execute` stays TRUE: changed parameters are sent again (`ParameterAccepted`).
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Sub       : MC_CallSubprogramFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Sub(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Sub.Busy  ) AND
+          ( NOT Sub.Error ))
+      THEN
+        Sub.ParCmd.JobID   := 12;
+        Sub.ParCmd.Data[0] := PartType;
+        Sub.Execute        := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( Sub.Done )
+      THEN
+        Result := Sub.OutCmd.ReturnData[0];
+        Sub.Execute := FALSE;
+        Step := 30;
+      ELSIF (( Sub.Error          ) OR
+             ( Sub.CommandAborted ))
+      THEN
+        Sub.Execute := FALSE;
+        Step := 900;                // error handling, see Sub.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_CallSubprogramFB
+from srci.types import ProcessingMode, SequenceFlag
+
+sub = MC_CallSubprogramFB()
+sub.ProcessingMode, sub.SequenceFlag = ProcessingMode.BUFFERED, SequenceFlag.PRIMARY_SEQUENCE
+sub.ParCmd.JobID = 12
+sub.ParCmd.Data[0] = 3              # e.g. part type
+out = client.execute(sub, timeout=120.0).OutCmd
+print(out.ReturnData[0])
+```
+
+## See also
+
+[MC_WriteCallSubprogramCyclicFB](FunctionBlocks-Additional-MC_WriteCallSubprogramCyclicFB) · [MC_ReadCallSubprogramCyclicFB](FunctionBlocks-Additional-MC_ReadCallSubprogramCyclicFB) · [Sequences](Concepts-Sequences)

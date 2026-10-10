@@ -8,6 +8,16 @@
 
 ![MC_CalculateForwardKinematicFB](images/fb/MC_CalculateForwardKinematicFB.svg)
 
+## How it works
+
+Lets the robot controller calculate the **Cartesian position** that belongs to a joint position
+(`ParCmd.JointPosition`), for the tool `ToolNo` in the frame `FrameNo`.
+
+- Result: `OutCmd.CartesianPosition` including configuration and turn numbers;
+  `TargetToolNoReturn` / `TargetFrameNoReturn` repeat tool and frame.
+- A pure calculation on the robot controller; the robot does not move. It runs in parallel to the
+  motions.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_CalculateForwardKinematicFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -79,3 +89,61 @@ How the outputs of MC_CalculateForwardKinematicFB follow `Execute`. Each column 
 
 ![MC_CalculateForwardKinematicFB: error](images/timing/fb/MC_CalculateForwardKinematicFB_error.svg)
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Fk        : MC_CalculateForwardKinematicFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Fk(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Fk.Busy  ) AND
+          ( NOT Fk.Error ))
+      THEN
+        Fk.ParCmd.JointPosition := Joints;
+        Fk.ParCmd.ToolNo        := 1;
+        Fk.ParCmd.FrameNo       := 0;
+        Fk.Execute              := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( Fk.Done )
+      THEN
+        Tcp := Fk.OutCmd.CartesianPosition;
+        Fk.Execute := FALSE;
+        Step := 30;
+      ELSIF ( Fk.Error )
+      THEN
+        Fk.Execute := FALSE;
+        Step := 900;                // error handling, see Fk.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_CalculateForwardKinematicFB
+
+fk = MC_CalculateForwardKinematicFB()
+fk.ParCmd.JointPosition = joints
+fk.ParCmd.ToolNo = 1
+tcp = client.execute(fk).OutCmd.CartesianPosition
+```
+
+## See also
+
+[MC_CalculateInverseKinematicFB](FunctionBlocks-Calculation-MC_CalculateInverseKinematicFB) · [Positions and coordinate systems](Concepts-PositionsAndFrames)

@@ -8,6 +8,25 @@
 
 ![MC_ReactAtTriggerFB](images/fb/MC_ReactAtTriggerFB.svg)
 
+## How it works
+
+An **action** that lets the robot react by itself when a trigger with the same ID fires
+(`ListenerID` = `EmitterID` of the trigger):
+
+| `ReactionMode` | Reaction |
+|---|---|
+| `INTERRUPT` | pauses the sequence; continue with [MC_GroupContinueFB](FunctionBlocks-BasicMove-MC_GroupContinueFB) |
+| `GROUP_STOP` | stops and discards all motions, like [MC_GroupStopFB](FunctionBlocks-BasicMove-MC_GroupStopFB) |
+| `DISABLE_ROBOT` | switches the drives off |
+| `STOP_ACTUAL_MOTION_COMMAND` | ends the running motion and goes on with the next one in the buffer |
+| `NO_REACTION` (default) | nothing – set a reaction |
+
+- `ListenerID` must be > 0.
+- `ProcessingMode`: `TRIGGER_ONCE` (default) reacts once; `TRIGGER_MULTIPLE` every time until
+  `DEACTIVATE`.
+- The reaction happens on the robot controller, without the delay of the PLC – e.g. stop when a
+  force limit ([MC_SetTriggerLimitFB](FunctionBlocks-Trigger-MC_SetTriggerLimitFB)) or an input ([MC_SetTriggerRegisterFB](FunctionBlocks-Trigger-MC_SetTriggerRegisterFB)) fires.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_ReactAtTriggerFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -80,3 +99,60 @@ How the outputs of MC_ReactAtTriggerFB follow `Execute`. Each column is one cycl
 
 With `ProcessingMode` *continuous* the block behaves like an Enable block while `Execute` stays TRUE: changed parameters are sent again (`ParameterAccepted`).
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  React     : MC_ReactAtTriggerFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+React(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT React.Busy  ) AND
+          ( NOT React.Error ))
+      THEN
+        React.ParCmd.ReactionMode := TriggerReactionMode.GROUP_STOP;
+        React.ParCmd.ListenerID   := 3;
+        React.Execute             := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( React.Done )
+      THEN
+        React.Execute := FALSE;
+        Step := 30;
+      ELSIF ( React.Error )
+      THEN
+        React.Execute := FALSE;
+        Step := 900;                // error handling, see React.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_ReactAtTriggerFB
+from srci.types import TriggerReactionMode
+
+react = MC_ReactAtTriggerFB()
+react.ParCmd.ReactionMode = TriggerReactionMode.GROUP_STOP
+react.ParCmd.ListenerID = 3       # e.g. the EmitterID of a SetTriggerLimit
+client.start(react)
+```
+
+## See also
+
+[MC_SetTriggerLimitFB](FunctionBlocks-Trigger-MC_SetTriggerLimitFB) · [Triggers](Concepts-Triggers)
