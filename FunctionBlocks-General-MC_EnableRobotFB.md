@@ -105,13 +105,59 @@ How the outputs of MC_EnableRobotFB follow `Enable`. Each column is one cycle; t
 
 ### Structured Text
 
+The blocks are called at one central place in every cycle (see
+[RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets
+`Execute` / `Enable` and evaluates the outputs.
+
 ```iecst
-GroupReset(Execute := StartUp AND NOT GroupReset.Done, AxesGroup := AxesGroup);
+VAR_GLOBAL
+  AxesGroup   : AxesGroup;
+  GroupReset  : MC_GroupResetFB;
+  EnableRobot : MC_EnableRobotFB;
+END_VAR
 
-EnableRobot(Enable    := StartUp AND GroupReset.Done,
-            AxesGroup := AxesGroup);
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+GroupReset (AxesGroup := AxesGroup);
+EnableRobot(AxesGroup := AxesGroup);
+```
 
-RobotReady := EnableRobot.Enabled;
+```iecst
+CASE Step OF
+  10: // acknowledge pending errors first
+      IF (( NOT GroupReset.Busy  ) AND
+          ( NOT GroupReset.Error ))
+      THEN
+        GroupReset.Execute := TRUE;
+        Step := 20;
+      END_IF
+
+  20: IF ( GroupReset.Done )
+      THEN
+        GroupReset.Execute := FALSE;
+        Step := 30;
+      ELSIF ( GroupReset.Error )
+      THEN
+        GroupReset.Execute := FALSE;
+        Step := 900;                  // error handling, see GroupReset.ErrorID
+      END_IF
+
+  30: // switch the drives on
+      IF (( NOT EnableRobot.Busy  ) AND
+          ( NOT EnableRobot.Error ))
+      THEN
+        EnableRobot.Enable := TRUE;
+        Step := 40;
+      END_IF
+
+  40: IF ( EnableRobot.Enabled )
+      THEN
+        Step := 100;                  // robot ready: start the program
+      ELSIF ( EnableRobot.Error )
+      THEN
+        EnableRobot.Enable := FALSE;
+        Step := 900;                  // error handling, see EnableRobot.ErrorID
+      END_IF
+END_CASE
 ```
 
 ### Python

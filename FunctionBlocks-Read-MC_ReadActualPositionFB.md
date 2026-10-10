@@ -110,15 +110,43 @@ With `ProcessingMode` *continuous* the block behaves like an Enable block while 
 
 ### Structured Text
 
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
 ```iecst
-ReadPos.ParCmd.ToolNo  := -1;          // current tool
-ReadPos.ParCmd.FrameNo := 0;           // world coordinates
-ReadPos(Execute := ReadNow, AxesGroup := AxesGroup);
-IF ( ReadPos.Done )
-THEN
-  Current := ReadPos.OutCmd.ActualCartesianPosition;
-  ReadNow := FALSE;
-END_IF
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  ReadPos   : MC_ReadActualPositionFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+ReadPos(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT ReadPos.Busy  ) AND
+          ( NOT ReadPos.Error ))
+      THEN
+        ReadPos.ParCmd.ToolNo  := -1;          // current tool
+        ReadPos.ParCmd.FrameNo := 0;           // world coordinates
+        ReadPos.Execute        := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( ReadPos.Done )
+      THEN
+        Current := ReadPos.OutCmd.ActualCartesianPosition;
+        ReadPos.Execute := FALSE;
+        Step := 30;
+      ELSIF (( ReadPos.Error          ) OR
+             ( ReadPos.CommandAborted ))
+      THEN
+        ReadPos.Execute := FALSE;
+        Step := 900;                // error handling, see ReadPos.ErrorID
+      END_IF
+END_CASE
 ```
 
 ### Python

@@ -98,14 +98,41 @@ How the outputs of MC_ReadToolDataFB follow `Execute`. Each column is one cycle;
 
 ### Structured Text
 
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
 ```iecst
-ReadTool.ParCmd.ToolNo := 1;
-ReadTool(Execute := ReadNow, AxesGroup := AxesGroup);
-IF ( ReadTool.Done )
-THEN
-  MyTool := ReadTool.OutCmd.ToolData;
-  ReadNow := FALSE;
-END_IF
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  ReadTool  : MC_ReadToolDataFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+ReadTool(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT ReadTool.Busy  ) AND
+          ( NOT ReadTool.Error ))
+      THEN
+        ReadTool.ParCmd.ToolNo := 1;
+        ReadTool.Execute       := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( ReadTool.Done )
+      THEN
+        MyTool := ReadTool.OutCmd.ToolData;
+        ReadTool.Execute := FALSE;
+        Step := 30;
+      ELSIF ( ReadTool.Error )
+      THEN
+        ReadTool.Execute := FALSE;
+        Step := 900;                // error handling, see ReadTool.ErrorID
+      END_IF
+END_CASE
 ```
 
 ### Python

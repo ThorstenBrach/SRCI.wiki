@@ -28,21 +28,8 @@ blocks.
 
 ## Examples
 
-### Structured Text
-
-```iecst
-VAR
-  GroupReset : MC_GroupResetFB;
-  ResetCmd   : BOOL;   // e.g. acknowledge button of the HMI
-END_VAR
-
-GroupReset(Execute := ResetCmd, AxesGroup := AxesGroup);
-
-IF ( GroupReset.Done OR GroupReset.Error )
-THEN
-  ResetCmd := FALSE;
-END_IF
-```
+<!-- st GroupReset -->
+<!-- /st -->
 
 ### Python
 

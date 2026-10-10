@@ -17,18 +17,12 @@ For a position in **every cycle** without sending commands use
 
 ## Examples
 
-### Structured Text
-
-```iecst
+<!-- st ReadPos -->
 ReadPos.ParCmd.ToolNo  := -1;          // current tool
 ReadPos.ParCmd.FrameNo := 0;           // world coordinates
-ReadPos(Execute := ReadNow, AxesGroup := AxesGroup);
-IF ( ReadPos.Done )
-THEN
-  Current := ReadPos.OutCmd.ActualCartesianPosition;
-  ReadNow := FALSE;
-END_IF
-```
+<!-- done -->
+Current := ReadPos.OutCmd.ActualCartesianPosition;
+<!-- /st -->
 
 ### Python
 

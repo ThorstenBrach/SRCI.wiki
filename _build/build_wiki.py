@@ -17,6 +17,11 @@ Placeholders in hand-written text
   {{fb NAME}}           link to a function block page
   {{type NAME}}         link to the page of a data type
   {{version}}           "specification V1.5.9" (the version of the SRCI specification)
+  <!-- st INSTANCE -->   ST example of the block of the page (only in _src/fb): declaration,
+  ...                   central call and a step chain that starts the block correctly; the lines
+  <!-- done -->         before <!-- done --> set the parameters, the lines after it run on Done
+  ...                   (Execute blocks) or while the block works (Enable blocks)
+  <!-- /st -->
 
 Everything in the wiki root except _build/, _src/ and .git is generated; hand-written text only
 lives in _src/. The sources end with .md.tpl, so that the GitHub wiki does not show them as pages.
@@ -439,6 +444,98 @@ class Wiki:
 
     # ------------------------------------------------------------ pages
 
+    def st_example(self, fb: str, inst: str, body: str) -> str:
+        """Structured Text example: the block is called centrally in every cycle, the program only
+        sets the inputs (Execute / Enable) in a step chain and waits for the result."""
+        names = {v.name for v in self.lib.interface(fb) if not v.internal}
+        enable = self.lib.behavior(fb) == "Enable"
+        start = "Enable" if enable else "Execute"
+        par, _, done = body.strip("\n").partition("<!-- done -->")
+        par_lines = [ln.strip() for ln in par.strip().splitlines() if ln.strip()]
+        done_lines = [ln.strip() for ln in done.strip().splitlines() if ln.strip()]
+        w = max(len(inst), len("AxesGroup"), len("Step"))
+        ind = lambda lines, n: "".join(" " * n + ln + "\n" for ln in lines)  # noqa: E731
+
+        def aligned(lines: list[str]) -> list[str]:
+            rows = [ln.split(":=", 1) for ln in lines]
+            w = max((len(a.rstrip()) for a, *_ in rows if _), default=0)
+            return [f"{a.rstrip().ljust(w)} := {r[0].strip()}" if (r := rest) else a for a, *rest in rows]
+
+        decl = (
+            "VAR_GLOBAL\n"
+            f"  {'AxesGroup'.ljust(w)} : AxesGroup;\n"
+            f"  {inst.ljust(w)} : {fb};\n"
+            "END_VAR\n\n"
+            "// central call of all blocks of this robot, in every cycle, before the RobotTask\n"
+            f"{inst}(AxesGroup := AxesGroup);\n"
+        )
+        end = "CommandAborted" if "CommandAborted" in names else ""
+        if enable:
+            ok = next((o for o in ("Enabled", "Valid", "Active") if o in names), "Busy")
+            chain = (
+                "CASE Step OF\n"
+                "  10: // start: only when the block is free\n"
+                f"      IF (( NOT {inst}.Busy  ) AND\n"
+                f"          ( NOT {inst}.Error ))\n"
+                "      THEN\n"
+                + ind(aligned(par_lines + [f"{inst}.Enable := TRUE;"]), 8)
+                + "        Step := 20;\n"
+                "      END_IF\n\n"
+                f"  20: // working: {inst}.{ok}\n"
+                f"      IF ( {inst}.Error )\n"
+                "      THEN\n"
+                f"        {inst}.Enable := FALSE;\n"
+                f"        Step := 900;                // error handling, see {inst}.ErrorID\n"
+                f"      ELSIF ( {inst}.{ok} )\n"
+                "      THEN\n"
+                + ind(done_lines, 8)
+                + "        IF ( StopRequest )        // your condition to end\n"
+                "        THEN\n"
+                f"          {inst}.Enable := FALSE;\n"
+                "          Step := 30;\n"
+                "        END_IF\n"
+                "      END_IF\n\n"
+                "  30: // wait until the block has finished\n"
+                f"      IF ( NOT {inst}.Busy )\n"
+                "      THEN\n"
+                "        Step := 40;\n"
+                "      END_IF\n"
+                "END_CASE\n"
+            )
+        else:
+            fail = (
+                f"(( {inst}.Error{' ' * (len(end) - 5)} ) OR\n             ( {inst}.{end} ))" if end else f"( {inst}.Error )"
+            )
+            chain = (
+                "CASE Step OF\n"
+                "  10: // start: only when the block is free\n"
+                f"      IF (( NOT {inst}.Busy  ) AND\n"
+                f"          ( NOT {inst}.Error ))\n"
+                "      THEN\n"
+                + ind(aligned(par_lines + [f"{inst}.Execute := TRUE;"]), 8)
+                + "        Step := 20;\n"
+                "      END_IF\n\n"
+                "  20: // wait for the result, then reset Execute\n"
+                f"      IF ( {inst}.Done )\n"
+                "      THEN\n"
+                + ind(done_lines, 8)
+                + f"        {inst}.Execute := FALSE;\n"
+                "        Step := 30;\n"
+                f"      ELSIF {fail}\n"
+                "      THEN\n"
+                f"        {inst}.Execute := FALSE;\n"
+                f"        Step := 900;                // error handling, see {inst}.ErrorID\n"
+                "      END_IF\n"
+                "END_CASE\n"
+            )
+        return (
+            "### Structured Text\n\n"
+            f"The block is called at one central place in every cycle (see "
+            f"[RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only "
+            f"sets its inputs and `{start}` and evaluates the outputs.\n\n"
+            f"```iecst\n{decl}```\n\n```iecst\n{chain}```"
+        )
+
     def fb_page_text(self, fb: Pou) -> str:
         name = fb.name
         group = fb.folder[2]
@@ -456,7 +553,13 @@ class Wiki:
         hand = ROOT / "_src" / "fb" / f"{name}.md.tpl"
         above, below = "", ""
         if hand.exists():
-            parts = self.expand(hand.read_text(encoding="utf-8")).split("<!-- parameters -->", 1)
+            src = re.sub(
+                r"<!-- st (\w+) -->\n(.*?)<!-- /st -->",
+                lambda m: self.st_example(name, m.group(1), m.group(2)),
+                hand.read_text(encoding="utf-8"),
+                flags=re.S,
+            )
+            parts = self.expand(src).split("<!-- parameters -->", 1)
             above, below = parts[0].strip(), (parts[1].strip() if len(parts) > 1 else "")
 
         facts = [f"**Group:** {GROUP_TITLES.get(group, group)}"]

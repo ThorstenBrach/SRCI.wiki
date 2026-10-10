@@ -98,14 +98,41 @@ How the outputs of MC_ReadFrameDataFB follow `Execute`. Each column is one cycle
 
 ### Structured Text
 
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
 ```iecst
-ReadFrame.ParCmd.FrameNo := 1;
-ReadFrame(Execute := ReadNow, AxesGroup := AxesGroup);
-IF ( ReadFrame.Done )
-THEN
-  MyFrame := ReadFrame.OutCmd.FrameData;
-  ReadNow := FALSE;
-END_IF
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  ReadFrame : MC_ReadFrameDataFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+ReadFrame(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT ReadFrame.Busy  ) AND
+          ( NOT ReadFrame.Error ))
+      THEN
+        ReadFrame.ParCmd.FrameNo := 1;
+        ReadFrame.Execute        := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( ReadFrame.Done )
+      THEN
+        MyFrame := ReadFrame.OutCmd.FrameData;
+        ReadFrame.Execute := FALSE;
+        Step := 30;
+      ELSIF ( ReadFrame.Error )
+      THEN
+        ReadFrame.Execute := FALSE;
+        Step := 900;                // error handling, see ReadFrame.ErrorID
+      END_IF
+END_CASE
 ```
 
 ### Python

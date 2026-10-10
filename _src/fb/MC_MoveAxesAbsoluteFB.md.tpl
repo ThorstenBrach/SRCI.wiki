@@ -19,16 +19,10 @@ motion.
 
 ## Examples
 
-### Structured Text
-
-```iecst
-Home.J1 := 0.0;  Home.J2 := 30.0;  Home.J3 := 60.0;
-Home.J4 := 0.0;  Home.J5 := 90.0;  Home.J6 := 0.0;
-
-MoveHome.ParCmd.JointPosition := Home;
+<!-- st MoveHome -->
+MoveHome.ParCmd.JointPosition := Home;    // e.g. J2 = 30, J3 = 60, J5 = 90
 MoveHome.ParCmd.VelocityRate  := 20.0;
-MoveHome(Execute := GoHome, AxesGroup := AxesGroup);
-```
+<!-- /st -->
 
 ### Python
 

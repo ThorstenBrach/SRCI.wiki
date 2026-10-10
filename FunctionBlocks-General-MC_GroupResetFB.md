@@ -102,18 +102,39 @@ How the outputs of MC_GroupResetFB follow `Execute`. Each column is one cycle; t
 
 ### Structured Text
 
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
 ```iecst
-VAR
+VAR_GLOBAL
+  AxesGroup  : AxesGroup;
   GroupReset : MC_GroupResetFB;
-  ResetCmd   : BOOL;   // e.g. acknowledge button of the HMI
 END_VAR
 
-GroupReset(Execute := ResetCmd, AxesGroup := AxesGroup);
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+GroupReset(AxesGroup := AxesGroup);
+```
 
-IF ( GroupReset.Done OR GroupReset.Error )
-THEN
-  ResetCmd := FALSE;
-END_IF
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT GroupReset.Busy  ) AND
+          ( NOT GroupReset.Error ))
+      THEN
+        GroupReset.Execute := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( GroupReset.Done )
+      THEN
+        GroupReset.Execute := FALSE;
+        Step := 30;
+      ELSIF ( GroupReset.Error )
+      THEN
+        GroupReset.Execute := FALSE;
+        Step := 900;                // error handling, see GroupReset.ErrorID
+      END_IF
+END_CASE
 ```
 
 ### Python

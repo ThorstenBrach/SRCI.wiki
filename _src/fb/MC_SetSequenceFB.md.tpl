@@ -13,12 +13,9 @@ Switches between the two sequences of the robot. Normally you do not need it: jo
 
 ## Examples
 
-### Structured Text
-
-```iecst
+<!-- st SetSeq -->
 SetSeq.ParCmd.TargetSequence := SequenceFlag.SECONDARY_SEQUENCE;
-SetSeq(Execute := ToSecondary, AxesGroup := AxesGroup);
-```
+<!-- /st -->
 
 ### Python
 

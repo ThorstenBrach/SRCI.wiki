@@ -114,13 +114,42 @@ How the outputs of MC_MoveAxesAbsoluteFB follow `Execute`. Each column is one cy
 
 ### Structured Text
 
-```iecst
-Home.J1 := 0.0;  Home.J2 := 30.0;  Home.J3 := 60.0;
-Home.J4 := 0.0;  Home.J5 := 90.0;  Home.J6 := 0.0;
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
 
-MoveHome.ParCmd.JointPosition := Home;
-MoveHome.ParCmd.VelocityRate  := 20.0;
-MoveHome(Execute := GoHome, AxesGroup := AxesGroup);
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  MoveHome  : MC_MoveAxesAbsoluteFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+MoveHome(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT MoveHome.Busy  ) AND
+          ( NOT MoveHome.Error ))
+      THEN
+        MoveHome.ParCmd.JointPosition := Home;    // e.g. J2 = 30, J3 = 60, J5 = 90
+        MoveHome.ParCmd.VelocityRate  := 20.0;
+        MoveHome.Execute              := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( MoveHome.Done )
+      THEN
+        MoveHome.Execute := FALSE;
+        Step := 30;
+      ELSIF (( MoveHome.Error          ) OR
+             ( MoveHome.CommandAborted ))
+      THEN
+        MoveHome.Execute := FALSE;
+        Step := 900;                // error handling, see MoveHome.ErrorID
+      END_IF
+END_CASE
 ```
 
 ### Python

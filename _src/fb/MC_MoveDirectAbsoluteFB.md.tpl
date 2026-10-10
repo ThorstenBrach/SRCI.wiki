@@ -18,15 +18,12 @@ a straight line – use {{fb MC_MoveLinearAbsoluteFB}} for that.
 
 ## Examples
 
-### Structured Text
-
-```iecst
+<!-- st MoveDirect -->
 MoveDirect.ParCmd.Position     := PickPos;
 MoveDirect.ParCmd.FrameNo      := 1;
 MoveDirect.ParCmd.ToolNo       := 1;
 MoveDirect.ParCmd.VelocityRate := 50.0;
-MoveDirect(Execute := GoPick, AxesGroup := AxesGroup);
-```
+<!-- /st -->
 
 ### Python
 

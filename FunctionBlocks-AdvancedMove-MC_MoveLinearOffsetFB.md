@@ -117,13 +117,44 @@ How the outputs of MC_MoveLinearOffsetFB follow `Execute`. Each column is one cy
 
 ### Structured Text
 
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
 ```iecst
-// 100 mm above the pick position, along the gripper axis
-Above.ParCmd.ReferencePosition := PickPos;
-Above.ParCmd.Offset.Z          := -100.0;
-Above.ParCmd.ReferenceType     := ReferenceType.TOOL;
-Above.ParCmd.ToolNo            := 1;
-Above(Execute := GoAbove, AxesGroup := AxesGroup);
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Above     : MC_MoveLinearOffsetFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Above(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Above.Busy  ) AND
+          ( NOT Above.Error ))
+      THEN
+        Above.ParCmd.ReferencePosition := PickPos;
+        Above.ParCmd.Offset.Z          := -100.0;          // 100 mm above, along the gripper axis
+        Above.ParCmd.ReferenceType     := ReferenceType.TOOL;
+        Above.ParCmd.ToolNo            := 1;
+        Above.Execute                  := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( Above.Done )
+      THEN
+        Above.Execute := FALSE;
+        Step := 30;
+      ELSIF (( Above.Error          ) OR
+             ( Above.CommandAborted ))
+      THEN
+        Above.Execute := FALSE;
+        Step := 900;                // error handling, see Above.ErrorID
+      END_IF
+END_CASE
 ```
 
 ### Python

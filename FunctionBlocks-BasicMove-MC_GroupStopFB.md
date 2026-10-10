@@ -97,8 +97,39 @@ How the outputs of MC_GroupStopFB follow `Execute`. Each column is one cycle; th
 
 ### Structured Text
 
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
 ```iecst
-GroupStop(Execute := StopButton, AxesGroup := AxesGroup);
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  GroupStop : MC_GroupStopFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+GroupStop(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT GroupStop.Busy  ) AND
+          ( NOT GroupStop.Error ))
+      THEN
+        GroupStop.Execute := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( GroupStop.Done )
+      THEN
+        GroupStop.Execute := FALSE;
+        Step := 30;
+      ELSIF ( GroupStop.Error )
+      THEN
+        GroupStop.Execute := FALSE;
+        Step := 900;                // error handling, see GroupStop.ErrorID
+      END_IF
+END_CASE
 ```
 
 ### Python

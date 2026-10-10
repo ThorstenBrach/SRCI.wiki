@@ -94,13 +94,40 @@ How the outputs of MC_ChangeSpeedOverrideFB follow `Execute`. Each column is one
 
 ### Structured Text
 
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
 ```iecst
-Override.ParCmd.Override := 50.0;      // 50 %
-Override(Execute := SetOverride, AxesGroup := AxesGroup);
-IF ( Override.Done OR Override.Error )
-THEN
-  SetOverride := FALSE;
-END_IF
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Override  : MC_ChangeSpeedOverrideFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Override(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Override.Busy  ) AND
+          ( NOT Override.Error ))
+      THEN
+        Override.ParCmd.Override := 50.0;      // 50 %
+        Override.Execute         := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( Override.Done )
+      THEN
+        Override.Execute := FALSE;
+        Step := 30;
+      ELSIF ( Override.Error )
+      THEN
+        Override.Execute := FALSE;
+        Step := 900;                // error handling, see Override.ErrorID
+      END_IF
+END_CASE
 ```
 
 ### Python

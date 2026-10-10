@@ -25,15 +25,12 @@ auxiliary point are absolute positions in the frame `FrameNo`.
 
 ## Examples
 
-### Structured Text
-
-```iecst
+<!-- st Arc -->
 Arc.ParCmd.CircMode := CircMode.BORDER;
 Arc.ParCmd.AuxPoint := ArcMiddle;      // taught point on the arc
 Arc.ParCmd.EndPoint := ArcEnd;
 Arc.ParCmd.FrameNo  := 1;
-Arc(Execute := DoArc, AxesGroup := AxesGroup);
-```
+<!-- /st -->
 
 ### Python
 

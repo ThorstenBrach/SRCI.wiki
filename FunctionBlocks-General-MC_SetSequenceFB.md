@@ -90,9 +90,40 @@ How the outputs of MC_SetSequenceFB follow `Execute`. Each column is one cycle; 
 
 ### Structured Text
 
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
 ```iecst
-SetSeq.ParCmd.TargetSequence := SequenceFlag.SECONDARY_SEQUENCE;
-SetSeq(Execute := ToSecondary, AxesGroup := AxesGroup);
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  SetSeq    : MC_SetSequenceFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+SetSeq(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT SetSeq.Busy  ) AND
+          ( NOT SetSeq.Error ))
+      THEN
+        SetSeq.ParCmd.TargetSequence := SequenceFlag.SECONDARY_SEQUENCE;
+        SetSeq.Execute               := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( SetSeq.Done )
+      THEN
+        SetSeq.Execute := FALSE;
+        Step := 30;
+      ELSIF ( SetSeq.Error )
+      THEN
+        SetSeq.Execute := FALSE;
+        Step := 900;                // error handling, see SetSeq.ErrorID
+      END_IF
+END_CASE
 ```
 
 ### Python

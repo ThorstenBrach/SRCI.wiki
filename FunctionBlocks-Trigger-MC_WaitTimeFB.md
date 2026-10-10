@@ -96,9 +96,41 @@ How the outputs of MC_WaitTimeFB follow `Execute`. Each column is one cycle; the
 
 ### Structured Text
 
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
 ```iecst
-Wait.ParCmd.WaitTime := 500;        // ms, e.g. let the gripper close
-Wait(Execute := Step = 20, AxesGroup := AxesGroup);
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Wait      : MC_WaitTimeFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Wait(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Wait.Busy  ) AND
+          ( NOT Wait.Error ))
+      THEN
+        Wait.ParCmd.WaitTime := 500;        // ms, e.g. let the gripper close
+        Wait.Execute         := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( Wait.Done )
+      THEN
+        Wait.Execute := FALSE;
+        Step := 30;
+      ELSIF (( Wait.Error          ) OR
+             ( Wait.CommandAborted ))
+      THEN
+        Wait.Execute := FALSE;
+        Step := 900;                // error handling, see Wait.ErrorID
+      END_IF
+END_CASE
 ```
 
 ### Python

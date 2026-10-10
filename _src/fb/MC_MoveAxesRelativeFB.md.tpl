@@ -13,12 +13,9 @@ stop together.
 
 ## Examples
 
-### Structured Text
-
-```iecst
+<!-- st Turn -->
 Turn.ParCmd.JointDistance.J6 := 90.0;
-Turn(Execute := TurnPart, AxesGroup := AxesGroup);
-```
+<!-- /st -->
 
 ### Python
 

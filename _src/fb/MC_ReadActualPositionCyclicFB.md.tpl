@@ -23,18 +23,13 @@ For a single, exact reading with any tool and frame use {{fb MC_ReadActualPositi
 
 ## Examples
 
-### Structured Text
-
-```iecst
-// before the RobotTask is enabled:
-RobotTask.ParCfg.Rob.OptionalCyclic.UseCartesianPosition := TRUE;
-
+<!-- st PosCyclic -->
 PosCyclic.ParCmd.ReadCartesianPosition := TRUE;
-PosCyclic.ParCmd.ToolNo  := -1;
-PosCyclic.ParCmd.FrameNo := -1;
-PosCyclic(Enable := RobotTask.Initialized, AxesGroup := AxesGroup);
-Tcp := PosCyclic.OutCmd.CartesianPosition;
-```
+PosCyclic.ParCmd.ToolNo                := -1;
+PosCyclic.ParCmd.FrameNo               := -1;
+<!-- done -->
+Tcp := PosCyclic.OutCmd.CartesianPosition;   // new value in every cycle
+<!-- /st -->
 
 ### Python
 

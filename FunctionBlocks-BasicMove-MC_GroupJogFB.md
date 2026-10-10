@@ -108,12 +108,52 @@ How the outputs of MC_GroupJogFB follow `Enable`. Each column is one cycle; the 
 
 ### Structured Text
 
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Enable` and evaluates the outputs.
+
 ```iecst
-Jog.ParCmd.Mode               := JogMode.JOG_FRAME;
-Jog.ParCmd.Override           := 10;
-Jog.ParCmd.Control.X_J1_Pos   := JogXPlusButton;
-Jog.ParCmd.Control.X_J1_Neg   := JogXMinusButton;
-Jog(Enable := JogMode, AxesGroup := AxesGroup);
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Jog       : MC_GroupJogFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Jog(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Jog.Busy  ) AND
+          ( NOT Jog.Error ))
+      THEN
+        Jog.ParCmd.Mode     := JogMode.JOG_FRAME;
+        Jog.ParCmd.Override := 10;
+        Jog.Enable          := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // working: Jog.Enabled
+      IF ( Jog.Error )
+      THEN
+        Jog.Enable := FALSE;
+        Step := 900;                // error handling, see Jog.ErrorID
+      ELSIF ( Jog.Enabled )
+      THEN
+        Jog.ParCmd.Control.X_J1_Pos := JogXPlusButton;    // moves while the button is pressed
+        Jog.ParCmd.Control.X_J1_Neg := JogXMinusButton;
+        IF ( StopRequest )        // your condition to end
+        THEN
+          Jog.Enable := FALSE;
+          Step := 30;
+        END_IF
+      END_IF
+
+  30: // wait until the block has finished
+      IF ( NOT Jog.Busy )
+      THEN
+        Step := 40;
+      END_IF
+END_CASE
 ```
 
 ### Python

@@ -117,11 +117,43 @@ How the outputs of MC_MoveLinearRelativeFB follow `Execute`. Each column is one 
 
 ### Structured Text
 
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
 ```iecst
-Approach.ParCmd.Distance.Z    := -50.0;               // 50 mm along the tool axis
-Approach.ParCmd.ReferenceType := ReferenceType.TOOL;
-Approach.ParCmd.ToolNo        := 1;
-Approach(Execute := GoDown, AxesGroup := AxesGroup);
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Approach  : MC_MoveLinearRelativeFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Approach(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Approach.Busy  ) AND
+          ( NOT Approach.Error ))
+      THEN
+        Approach.ParCmd.Distance.Z    := -50.0;      // 50 mm along the tool axis
+        Approach.ParCmd.ReferenceType := ReferenceType.TOOL;
+        Approach.ParCmd.ToolNo        := 1;
+        Approach.Execute              := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( Approach.Done )
+      THEN
+        Approach.Execute := FALSE;
+        Step := 30;
+      ELSIF (( Approach.Error          ) OR
+             ( Approach.CommandAborted ))
+      THEN
+        Approach.Execute := FALSE;
+        Step := 900;                // error handling, see Approach.ErrorID
+      END_IF
+END_CASE
 ```
 
 ### Python

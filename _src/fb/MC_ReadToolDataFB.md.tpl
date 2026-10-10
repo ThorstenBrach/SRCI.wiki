@@ -18,17 +18,11 @@ physical tool `ID` and whether the tool is mounted on the flange or stands fixed
 
 ## Examples
 
-### Structured Text
-
-```iecst
+<!-- st ReadTool -->
 ReadTool.ParCmd.ToolNo := 1;
-ReadTool(Execute := ReadNow, AxesGroup := AxesGroup);
-IF ( ReadTool.Done )
-THEN
-  MyTool := ReadTool.OutCmd.ToolData;
-  ReadNow := FALSE;
-END_IF
-```
+<!-- done -->
+MyTool := ReadTool.OutCmd.ToolData;
+<!-- /st -->
 
 ### Python
 

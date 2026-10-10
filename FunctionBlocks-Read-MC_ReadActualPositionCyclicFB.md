@@ -116,15 +116,52 @@ How the outputs of MC_ReadActualPositionCyclicFB follow `Enable`. Each column is
 
 ### Structured Text
 
-```iecst
-// before the RobotTask is enabled:
-RobotTask.ParCfg.Rob.OptionalCyclic.UseCartesianPosition := TRUE;
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Enable` and evaluates the outputs.
 
-PosCyclic.ParCmd.ReadCartesianPosition := TRUE;
-PosCyclic.ParCmd.ToolNo  := -1;
-PosCyclic.ParCmd.FrameNo := -1;
-PosCyclic(Enable := RobotTask.Initialized, AxesGroup := AxesGroup);
-Tcp := PosCyclic.OutCmd.CartesianPosition;
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  PosCyclic : MC_ReadActualPositionCyclicFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+PosCyclic(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT PosCyclic.Busy  ) AND
+          ( NOT PosCyclic.Error ))
+      THEN
+        PosCyclic.ParCmd.ReadCartesianPosition := TRUE;
+        PosCyclic.ParCmd.ToolNo                := -1;
+        PosCyclic.ParCmd.FrameNo               := -1;
+        PosCyclic.Enable                       := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // working: PosCyclic.Enabled
+      IF ( PosCyclic.Error )
+      THEN
+        PosCyclic.Enable := FALSE;
+        Step := 900;                // error handling, see PosCyclic.ErrorID
+      ELSIF ( PosCyclic.Enabled )
+      THEN
+        Tcp := PosCyclic.OutCmd.CartesianPosition;   // new value in every cycle
+        IF ( StopRequest )        // your condition to end
+        THEN
+          PosCyclic.Enable := FALSE;
+          Step := 30;
+        END_IF
+      END_IF
+
+  30: // wait until the block has finished
+      IF ( NOT PosCyclic.Busy )
+      THEN
+        Step := 40;
+      END_IF
+END_CASE
 ```
 
 ### Python

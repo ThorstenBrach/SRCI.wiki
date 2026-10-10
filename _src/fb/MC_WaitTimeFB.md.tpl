@@ -13,12 +13,9 @@ time the pause itself, and the motions behind it stay buffered.
 
 ## Examples
 
-### Structured Text
-
-```iecst
+<!-- st Wait -->
 Wait.ParCmd.WaitTime := 500;        // ms, e.g. let the gripper close
-Wait(Execute := Step = 20, AxesGroup := AxesGroup);
-```
+<!-- /st -->
 
 ### Python
 

@@ -40,34 +40,15 @@ show how far the robot has come (if the robot controller supports these optional
 
 ## Examples
 
-### Structured Text
-
-```iecst
-VAR
-  RobotTask : MC_RobotTaskFB;
-  AxesGroup : AxesGroup;
-  MoveLin   : MC_MoveLinearAbsoluteFB;
-  Target    : RobotCartesianPosition;
-  Start     : BOOL;
-END_VAR
-
-// target 100 mm above the current position (read before with MC_ReadActualPositionFB)
-Target.Z := Target.Z + 100.0;
-
-MoveLin.ParCmd.Position         := Target;
-MoveLin.ParCmd.VelocityRate     := 30.0;                     // 30 % of the reference velocity
-MoveLin.ParCmd.ConfigMode.Shoulder := ArmConfigShoulder.SAME; // keep the current configuration
+<!-- st MoveLin -->
+MoveLin.ParCmd.Position            := Target;
+MoveLin.ParCmd.VelocityRate        := 30.0;                       // 30 % of the reference velocity
+MoveLin.ParCmd.ConfigMode.Shoulder := ArmConfigShoulder.SAME;   // keep the current configuration
 MoveLin.ParCmd.ConfigMode.Elbow    := ArmConfigElbow.SAME;
 MoveLin.ParCmd.ConfigMode.Wrist    := ArmConfigWrist.SAME;
-MoveLin.ParCmd.TurnMode         := TurnMode.FREE;
-MoveLin.ParCmd.BlendingMode     := BlendingMode.EXACT_STOP;
-MoveLin(Execute := Start, AxesGroup := AxesGroup);
-
-IF ( MoveLin.Done OR MoveLin.Error )
-THEN
-  Start := FALSE;
-END_IF
-```
+MoveLin.ParCmd.TurnMode            := TurnMode.FREE;
+MoveLin.ParCmd.BlendingMode        := BlendingMode.EXACT_STOP;
+<!-- /st -->
 
 ### Python
 

@@ -21,14 +21,11 @@ the secondary sequence (e.g. with {{fb MC_GroupJogFB}}). Then {{fb MC_GroupConti
 
 ## Examples
 
-### Structured Text
-
-```iecst
+<!-- st Return -->
 Return.ParCmd.ReturnMode     := ReturnMode.INTERRUPT_POSITION;
 Return.ParCmd.TrajectoryMode := TrajectoryMode.LINEAR_MOVEMENT;
 Return.ParCmd.DistanceLimit  := 200.0;
-Return(Enable := ReturnButton, AxesGroup := AxesGroup);
-```
+<!-- /st -->
 
 ### Python
 

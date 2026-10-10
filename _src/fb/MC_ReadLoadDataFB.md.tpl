@@ -16,17 +16,11 @@ detection; tools refer to it with `LoadNo`.
 
 ## Examples
 
-### Structured Text
-
-```iecst
+<!-- st ReadLoad -->
 ReadLoad.ParCmd.LoadNo := 1;
-ReadLoad(Execute := ReadNow, AxesGroup := AxesGroup);
-IF ( ReadLoad.Done )
-THEN
-  MyLoad := ReadLoad.OutCmd.LoadData;
-  ReadNow := FALSE;
-END_IF
-```
+<!-- done -->
+MyLoad := ReadLoad.OutCmd.LoadData;
+<!-- /st -->
 
 ### Python
 

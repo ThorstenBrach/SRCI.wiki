@@ -17,13 +17,10 @@ values it started with.
 
 ## Examples
 
-### Structured Text
-
-```iecst
-WriteFrame.ParCmd.FrameNo       := 1;
-WriteFrame.ParCmd.FrameData := GripperFrame;
-WriteFrame(Execute := Save, AxesGroup := AxesGroup);
-```
+<!-- st WriteFrame -->
+WriteFrame.ParCmd.FrameNo   := 1;
+WriteFrame.ParCmd.FrameData := TableFrame;
+<!-- /st -->
 
 ### Python
 

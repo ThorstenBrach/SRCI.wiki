@@ -18,17 +18,11 @@ one frame.
 
 ## Examples
 
-### Structured Text
-
-```iecst
+<!-- st ReadFrame -->
 ReadFrame.ParCmd.FrameNo := 1;
-ReadFrame(Execute := ReadNow, AxesGroup := AxesGroup);
-IF ( ReadFrame.Done )
-THEN
-  MyFrame := ReadFrame.OutCmd.FrameData;
-  ReadNow := FALSE;
-END_IF
-```
+<!-- done -->
+MyFrame := ReadFrame.OutCmd.FrameData;
+<!-- /st -->
 
 ### Python
 

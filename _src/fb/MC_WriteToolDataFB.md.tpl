@@ -17,13 +17,10 @@ values it started with.
 
 ## Examples
 
-### Structured Text
-
-```iecst
-WriteTool.ParCmd.ToolNo       := 1;
+<!-- st WriteTool -->
+WriteTool.ParCmd.ToolNo   := 1;
 WriteTool.ParCmd.ToolData := GripperTool;
-WriteTool(Execute := Save, AxesGroup := AxesGroup);
-```
+<!-- /st -->
 
 ### Python
 

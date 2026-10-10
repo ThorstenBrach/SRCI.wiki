@@ -116,12 +116,44 @@ How the outputs of MC_MoveDirectAbsoluteFB follow `Execute`. Each column is one 
 
 ### Structured Text
 
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
 ```iecst
-MoveDirect.ParCmd.Position     := PickPos;
-MoveDirect.ParCmd.FrameNo      := 1;
-MoveDirect.ParCmd.ToolNo       := 1;
-MoveDirect.ParCmd.VelocityRate := 50.0;
-MoveDirect(Execute := GoPick, AxesGroup := AxesGroup);
+VAR_GLOBAL
+  AxesGroup  : AxesGroup;
+  MoveDirect : MC_MoveDirectAbsoluteFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+MoveDirect(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT MoveDirect.Busy  ) AND
+          ( NOT MoveDirect.Error ))
+      THEN
+        MoveDirect.ParCmd.Position     := PickPos;
+        MoveDirect.ParCmd.FrameNo      := 1;
+        MoveDirect.ParCmd.ToolNo       := 1;
+        MoveDirect.ParCmd.VelocityRate := 50.0;
+        MoveDirect.Execute             := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( MoveDirect.Done )
+      THEN
+        MoveDirect.Execute := FALSE;
+        Step := 30;
+      ELSIF (( MoveDirect.Error          ) OR
+             ( MoveDirect.CommandAborted ))
+      THEN
+        MoveDirect.Execute := FALSE;
+        Step := 900;                // error handling, see MoveDirect.ErrorID
+      END_IF
+END_CASE
 ```
 
 ### Python

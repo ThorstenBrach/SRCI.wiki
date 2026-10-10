@@ -16,16 +16,12 @@ reference position and an offset. The PLC does not need to calculate the target.
 
 ## Examples
 
-### Structured Text
-
-```iecst
-// 100 mm above the pick position, along the gripper axis
+<!-- st Above -->
 Above.ParCmd.ReferencePosition := PickPos;
-Above.ParCmd.Offset.Z          := -100.0;
+Above.ParCmd.Offset.Z          := -100.0;          // 100 mm above, along the gripper axis
 Above.ParCmd.ReferenceType     := ReferenceType.TOOL;
 Above.ParCmd.ToolNo            := 1;
-Above(Execute := GoAbove, AxesGroup := AxesGroup);
-```
+<!-- /st -->
 
 ### Python
 

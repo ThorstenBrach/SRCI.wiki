@@ -115,11 +115,43 @@ How the outputs of MC_ReturnToPrimaryFB follow `Enable`. Each column is one cycl
 
 ### Structured Text
 
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
 ```iecst
-Return.ParCmd.ReturnMode     := ReturnMode.INTERRUPT_POSITION;
-Return.ParCmd.TrajectoryMode := TrajectoryMode.LINEAR_MOVEMENT;
-Return.ParCmd.DistanceLimit  := 200.0;
-Return(Enable := ReturnButton, AxesGroup := AxesGroup);
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Return    : MC_ReturnToPrimaryFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Return(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Return.Busy  ) AND
+          ( NOT Return.Error ))
+      THEN
+        Return.ParCmd.ReturnMode     := ReturnMode.INTERRUPT_POSITION;
+        Return.ParCmd.TrajectoryMode := TrajectoryMode.LINEAR_MOVEMENT;
+        Return.ParCmd.DistanceLimit  := 200.0;
+        Return.Execute               := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( Return.Done )
+      THEN
+        Return.Execute := FALSE;
+        Step := 30;
+      ELSIF (( Return.Error          ) OR
+             ( Return.CommandAborted ))
+      THEN
+        Return.Execute := FALSE;
+        Step := 900;                // error handling, see Return.ErrorID
+      END_IF
+END_CASE
 ```
 
 ### Python

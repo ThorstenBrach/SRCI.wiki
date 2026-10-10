@@ -15,12 +15,8 @@ where it stopped, then the buffered motions follow.
 
 ## Examples
 
-### Structured Text
-
-```iecst
-GroupContinue(Execute := ContinueButton AND AxesGroup.State.StatusRobotArm.PrimarySequencePaused,
-              AxesGroup := AxesGroup);
-```
+<!-- st Continue -->
+<!-- /st -->
 
 ### Python
 

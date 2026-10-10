@@ -139,31 +139,47 @@ How the outputs of MC_MoveLinearAbsoluteFB follow `Execute`. Each column is one 
 
 ### Structured Text
 
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
 ```iecst
-VAR
-  RobotTask : MC_RobotTaskFB;
+VAR_GLOBAL
   AxesGroup : AxesGroup;
   MoveLin   : MC_MoveLinearAbsoluteFB;
-  Target    : RobotCartesianPosition;
-  Start     : BOOL;
 END_VAR
 
-// target 100 mm above the current position (read before with MC_ReadActualPositionFB)
-Target.Z := Target.Z + 100.0;
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+MoveLin(AxesGroup := AxesGroup);
+```
 
-MoveLin.ParCmd.Position         := Target;
-MoveLin.ParCmd.VelocityRate     := 30.0;                     // 30 % of the reference velocity
-MoveLin.ParCmd.ConfigMode.Shoulder := ArmConfigShoulder.SAME; // keep the current configuration
-MoveLin.ParCmd.ConfigMode.Elbow    := ArmConfigElbow.SAME;
-MoveLin.ParCmd.ConfigMode.Wrist    := ArmConfigWrist.SAME;
-MoveLin.ParCmd.TurnMode         := TurnMode.FREE;
-MoveLin.ParCmd.BlendingMode     := BlendingMode.EXACT_STOP;
-MoveLin(Execute := Start, AxesGroup := AxesGroup);
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT MoveLin.Busy  ) AND
+          ( NOT MoveLin.Error ))
+      THEN
+        MoveLin.ParCmd.Position            := Target;
+        MoveLin.ParCmd.VelocityRate        := 30.0;                       // 30 % of the reference velocity
+        MoveLin.ParCmd.ConfigMode.Shoulder := ArmConfigShoulder.SAME;   // keep the current configuration
+        MoveLin.ParCmd.ConfigMode.Elbow    := ArmConfigElbow.SAME;
+        MoveLin.ParCmd.ConfigMode.Wrist    := ArmConfigWrist.SAME;
+        MoveLin.ParCmd.TurnMode            := TurnMode.FREE;
+        MoveLin.ParCmd.BlendingMode        := BlendingMode.EXACT_STOP;
+        MoveLin.Execute                    := TRUE;
+        Step := 20;
+      END_IF
 
-IF ( MoveLin.Done OR MoveLin.Error )
-THEN
-  Start := FALSE;
-END_IF
+  20: // wait for the result, then reset Execute
+      IF ( MoveLin.Done )
+      THEN
+        MoveLin.Execute := FALSE;
+        Step := 30;
+      ELSIF (( MoveLin.Error          ) OR
+             ( MoveLin.CommandAborted ))
+      THEN
+        MoveLin.Execute := FALSE;
+        Step := 900;                // error handling, see MoveLin.ErrorID
+      END_IF
+END_CASE
 ```
 
 ### Python

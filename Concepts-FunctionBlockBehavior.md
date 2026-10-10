@@ -130,6 +130,51 @@ robot must then be reset with [GroupReset](FunctionBlocks-General-MC_GroupResetF
 
 Motion blocks additionally have `AbortingMode` (buffer or abort, see above) and `SequenceFlag`.
 
+## Using the blocks in Structured Text
+
+All blocks of a robot are called at **one central place in every cycle**, before the
+[MC_RobotTaskFB](FunctionBlocks-General-MC_RobotTaskFB) (see
+[RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)). The program logic does
+not call the blocks again; it only sets the parameters and `Execute` / `Enable` and reads the
+outputs. A second call of the same instance elsewhere would mix up the order of the commands.
+
+```iecst
+// central call, every cycle
+MoveLin  (AxesGroup := AxesGroup);
+ReadPos  (AxesGroup := AxesGroup);
+RobotTask(Enable := TRUE, RobotInData := RobotIn, RobotOutData := RobotOut, AxesGroup := AxesGroup);
+```
+
+In the program: start a command only when the block is free, then wait for the result and reset
+`Execute` again:
+
+```iecst
+CASE Step OF
+  10: IF (( NOT MoveLin.Busy  ) AND
+          ( NOT MoveLin.Error ))
+      THEN
+        MoveLin.ParCmd.Position := Target;
+        MoveLin.Execute         := TRUE;
+        Step := 20;
+      END_IF
+
+  20: IF ( MoveLin.Done )
+      THEN
+        MoveLin.Execute := FALSE;
+        Step := 30;
+      ELSIF (( MoveLin.Error          ) OR
+             ( MoveLin.CommandAborted ))
+      THEN
+        MoveLin.Execute := FALSE;
+        Step := 900;            // error handling with MoveLin.ErrorID
+      END_IF
+END_CASE
+```
+
+To queue several motions (buffer, blending), start the next block as soon as the previous one
+reports `CommandBuffered` or `Active`, without waiting for `Done`. Every block page shows this
+pattern with its own parameters.
+
 ## The same in Python
 
 The Python client uses the same blocks. You can call them like in a PLC, once per cycle of a

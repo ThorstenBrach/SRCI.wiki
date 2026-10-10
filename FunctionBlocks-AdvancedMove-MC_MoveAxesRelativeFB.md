@@ -107,9 +107,41 @@ How the outputs of MC_MoveAxesRelativeFB follow `Execute`. Each column is one cy
 
 ### Structured Text
 
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
 ```iecst
-Turn.ParCmd.JointDistance.J6 := 90.0;
-Turn(Execute := TurnPart, AxesGroup := AxesGroup);
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Turn      : MC_MoveAxesRelativeFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Turn(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Turn.Busy  ) AND
+          ( NOT Turn.Error ))
+      THEN
+        Turn.ParCmd.JointDistance.J6 := 90.0;
+        Turn.Execute                 := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( Turn.Done )
+      THEN
+        Turn.Execute := FALSE;
+        Step := 30;
+      ELSIF (( Turn.Error          ) OR
+             ( Turn.CommandAborted ))
+      THEN
+        Turn.Execute := FALSE;
+        Step := 900;                // error handling, see Turn.ErrorID
+      END_IF
+END_CASE
 ```
 
 ### Python

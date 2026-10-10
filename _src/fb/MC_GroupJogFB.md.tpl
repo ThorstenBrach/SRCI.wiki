@@ -20,15 +20,13 @@ GroupJog answers with an error. The typical pattern:
 
 ## Examples
 
-### Structured Text
-
-```iecst
-Jog.ParCmd.Mode               := JogMode.JOG_FRAME;
-Jog.ParCmd.Override           := 10;
-Jog.ParCmd.Control.X_J1_Pos   := JogXPlusButton;
-Jog.ParCmd.Control.X_J1_Neg   := JogXMinusButton;
-Jog(Enable := JogMode, AxesGroup := AxesGroup);
-```
+<!-- st Jog -->
+Jog.ParCmd.Mode     := JogMode.JOG_FRAME;
+Jog.ParCmd.Override := 10;
+<!-- done -->
+Jog.ParCmd.Control.X_J1_Pos := JogXPlusButton;    // moves while the button is pressed
+Jog.ParCmd.Control.X_J1_Neg := JogXMinusButton;
+<!-- /st -->
 
 ### Python
 

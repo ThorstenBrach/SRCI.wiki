@@ -17,14 +17,11 @@ instead of to an absolute target.
 
 ## Examples
 
-### Structured Text
-
-```iecst
-Approach.ParCmd.Distance.Z    := -50.0;               // 50 mm along the tool axis
+<!-- st Approach -->
+Approach.ParCmd.Distance.Z    := -50.0;      // 50 mm along the tool axis
 Approach.ParCmd.ReferenceType := ReferenceType.TOOL;
 Approach.ParCmd.ToolNo        := 1;
-Approach(Execute := GoDown, AxesGroup := AxesGroup);
-```
+<!-- /st -->
 
 ### Python
 

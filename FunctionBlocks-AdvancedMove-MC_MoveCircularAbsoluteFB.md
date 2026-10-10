@@ -130,12 +130,44 @@ How the outputs of MC_MoveCircularAbsoluteFB follow `Execute`. Each column is on
 
 ### Structured Text
 
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
 ```iecst
-Arc.ParCmd.CircMode := CircMode.BORDER;
-Arc.ParCmd.AuxPoint := ArcMiddle;      // taught point on the arc
-Arc.ParCmd.EndPoint := ArcEnd;
-Arc.ParCmd.FrameNo  := 1;
-Arc(Execute := DoArc, AxesGroup := AxesGroup);
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Arc       : MC_MoveCircularAbsoluteFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Arc(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Arc.Busy  ) AND
+          ( NOT Arc.Error ))
+      THEN
+        Arc.ParCmd.CircMode := CircMode.BORDER;
+        Arc.ParCmd.AuxPoint := ArcMiddle;      // taught point on the arc
+        Arc.ParCmd.EndPoint := ArcEnd;
+        Arc.ParCmd.FrameNo  := 1;
+        Arc.Execute         := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( Arc.Done )
+      THEN
+        Arc.Execute := FALSE;
+        Step := 30;
+      ELSIF (( Arc.Error          ) OR
+             ( Arc.CommandAborted ))
+      THEN
+        Arc.Execute := FALSE;
+        Step := 900;                // error handling, see Arc.ErrorID
+      END_IF
+END_CASE
 ```
 
 ### Python

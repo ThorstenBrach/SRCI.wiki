@@ -21,11 +21,8 @@ GroupStop is not a safety function. For a safe stop use the safety system of the
 
 ## Examples
 
-### Structured Text
-
-```iecst
-GroupStop(Execute := StopButton, AxesGroup := AxesGroup);
-```
+<!-- st GroupStop -->
+<!-- /st -->
 
 ### Python
 

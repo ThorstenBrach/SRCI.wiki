@@ -18,16 +18,9 @@ override by itself; it reports this as information, not as an error.
 
 ## Examples
 
-### Structured Text
-
-```iecst
+<!-- st Override -->
 Override.ParCmd.Override := 50.0;      // 50 %
-Override(Execute := SetOverride, AxesGroup := AxesGroup);
-IF ( Override.Done OR Override.Error )
-THEN
-  SetOverride := FALSE;
-END_IF
-```
+<!-- /st -->
 
 ### Python
 

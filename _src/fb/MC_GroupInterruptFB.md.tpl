@@ -17,12 +17,8 @@ deleted – the interrupted motion and all buffered motions are kept, and
 
 ## Examples
 
-### Structured Text
-
-```iecst
-GroupInterrupt(Execute := PauseButton,    AxesGroup := AxesGroup);
-GroupContinue (Execute := ContinueButton, AxesGroup := AxesGroup);
-```
+<!-- st Interrupt -->
+<!-- /st -->
 
 ### Python
 

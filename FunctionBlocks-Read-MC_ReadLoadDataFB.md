@@ -96,14 +96,41 @@ How the outputs of MC_ReadLoadDataFB follow `Execute`. Each column is one cycle;
 
 ### Structured Text
 
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
 ```iecst
-ReadLoad.ParCmd.LoadNo := 1;
-ReadLoad(Execute := ReadNow, AxesGroup := AxesGroup);
-IF ( ReadLoad.Done )
-THEN
-  MyLoad := ReadLoad.OutCmd.LoadData;
-  ReadNow := FALSE;
-END_IF
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  ReadLoad  : MC_ReadLoadDataFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+ReadLoad(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT ReadLoad.Busy  ) AND
+          ( NOT ReadLoad.Error ))
+      THEN
+        ReadLoad.ParCmd.LoadNo := 1;
+        ReadLoad.Execute       := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( ReadLoad.Done )
+      THEN
+        MyLoad := ReadLoad.OutCmd.LoadData;
+        ReadLoad.Execute := FALSE;
+        Step := 30;
+      ELSIF ( ReadLoad.Error )
+      THEN
+        ReadLoad.Execute := FALSE;
+        Step := 900;                // error handling, see ReadLoad.ErrorID
+      END_IF
+END_CASE
 ```
 
 ### Python

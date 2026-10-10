@@ -17,13 +17,10 @@ values it started with.
 
 ## Examples
 
-### Structured Text
-
-```iecst
-WriteLoad.ParCmd.LoadNo       := 1;
+<!-- st WriteLoad -->
+WriteLoad.ParCmd.LoadNo   := 1;
 WriteLoad.ParCmd.LoadData := GripperLoad;
-WriteLoad(Execute := Save, AxesGroup := AxesGroup);
-```
+<!-- /st -->
 
 ### Python
 
