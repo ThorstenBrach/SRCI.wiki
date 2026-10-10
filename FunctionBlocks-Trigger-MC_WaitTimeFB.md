@@ -8,6 +8,17 @@
 
 ![MC_WaitTimeFB](images/fb/MC_WaitTimeFB.svg)
 
+## How it works
+
+Inserts a **pause** of `ParCmd.WaitTime` [ms] into the sequence: the robot finishes the motions
+before it, waits, and then goes on with the next command in the buffer. The PLC does not need to
+time the pause itself, and the motions behind it stay buffered.
+
+- `OutCmd.ElapsedTime` counts up while waiting.
+- While the sequence is interrupted ([MC_GroupInterruptFB](FunctionBlocks-BasicMove-MC_GroupInterruptFB), HoldToRun released) the time stops
+  and continues with the sequence.
+- With `AbortingMode = ABORT` the pause replaces everything in the buffer.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_WaitTimeFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -80,3 +91,29 @@ How the outputs of MC_WaitTimeFB follow `Execute`. Each column is one cycle; the
 
 ![MC_WaitTimeFB: error](images/timing/fb/MC_WaitTimeFB_error.svg)
 
+
+## Examples
+
+### Structured Text
+
+```iecst
+Wait.ParCmd.WaitTime := 500;        // ms, e.g. let the gripper close
+Wait(Execute := Step = 20, AxesGroup := AxesGroup);
+```
+
+### Python
+
+```python
+from srci.fb import MC_MoveLinearAbsoluteFB, MC_WaitTimeFB
+
+client.start(move_to_pick)     # motion blocks prepared before
+wait = MC_WaitTimeFB()
+wait.ParCmd.WaitTime = 500
+client.start(wait)              # buffered behind the motion
+client.start(move_away)
+client.wait_done(move_away, timeout=60.0)
+```
+
+## See also
+
+[Sequences](Concepts-Sequences) · [MC_WaitForTriggerFB](FunctionBlocks-Trigger-MC_WaitForTriggerFB)

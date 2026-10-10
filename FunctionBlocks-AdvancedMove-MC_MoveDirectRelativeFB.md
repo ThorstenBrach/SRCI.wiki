@@ -8,6 +8,23 @@
 
 ![MC_MoveDirectRelativeFB](images/fb/MC_MoveDirectRelativeFB.svg)
 
+## How it works
+
+Moves the TCP **by a distance** (`ParCmd.Distance`) like [MC_MoveLinearRelativeFB](FunctionBlocks-AdvancedMove-MC_MoveLinearRelativeFB), but
+point-to-point: the joints move together and the path in space is a curve. Faster and always
+possible, but not straight.
+
+- The distance is counted from the current position, or from the target of the motion before it in
+  the buffer.
+- `ReferenceType` decides in which coordinate system the values apply:
+  - `TOOL` (default): in the tool coordinate system of `ToolNo` – "move 50 mm along the tool axis".
+    `FrameNo` is ignored.
+  - `FRAME`: in the frame `FrameNo` – "move 50 mm up in the table frame".
+- Speed, buffering, blending, `ConfigMode` / `TurnMode`: as for every motion block, see
+  [Motion parameters](Concepts-MotionParameters).
+
+![linear_vs_joint](images/figures/linear_vs_joint.svg)
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_MoveDirectRelativeFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -96,3 +113,19 @@ How the outputs of MC_MoveDirectRelativeFB follow `Execute`. Each column is one 
 
 ![MC_MoveDirectRelativeFB: error](images/timing/fb/MC_MoveDirectRelativeFB_error.svg)
 
+
+## Examples
+
+### Python
+
+```python
+from srci.fb import MC_MoveDirectRelativeFB
+
+away = MC_MoveDirectRelativeFB()
+away.ParCmd.Distance.X = -200.0
+client.execute(away, timeout=30.0)
+```
+
+## See also
+
+[MC_MoveLinearRelativeFB](FunctionBlocks-AdvancedMove-MC_MoveLinearRelativeFB) · [MC_MoveDirectAbsoluteFB](FunctionBlocks-BasicMove-MC_MoveDirectAbsoluteFB)

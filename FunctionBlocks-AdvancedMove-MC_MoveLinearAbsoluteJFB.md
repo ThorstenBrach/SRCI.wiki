@@ -8,6 +8,18 @@
 
 ![MC_MoveLinearAbsoluteJFB](images/fb/MC_MoveLinearAbsoluteJFB.svg)
 
+## How it works
+
+Moves the TCP on a **straight line** to a target that is given as **joint position**
+(`ParCmd.JointPosition`). The robot calculates the Cartesian target from the joint angles and the
+tool `ToolNo` and then moves linearly.
+
+- Advantage over [MC_MoveLinearAbsoluteFB](FunctionBlocks-BasicMove-MC_MoveLinearAbsoluteFB): the target pose is unambiguous (no configuration
+  or turn numbers needed), e.g. for positions taught as joint angles.
+- `OriMode` chooses how the orientation changes on the way (linear, joint interpolated, fixed,
+  along the path).
+- Speed and blending as for every motion block, see [Motion parameters](Concepts-MotionParameters).
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_MoveLinearAbsoluteJFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -93,3 +105,23 @@ How the outputs of MC_MoveLinearAbsoluteJFB follow `Execute`. Each column is one
 
 ![MC_MoveLinearAbsoluteJFB: error](images/timing/fb/MC_MoveLinearAbsoluteJFB_error.svg)
 
+
+## Examples
+
+### Python
+
+```python
+from srci.fb import MC_MoveLinearAbsoluteJFB, MC_ReadActualPositionFB
+import copy
+
+target = copy.deepcopy(client.execute(MC_ReadActualPositionFB()).OutCmd.ActualJointPosition)
+target.J1 += 10.0
+
+move = MC_MoveLinearAbsoluteJFB()
+move.ParCmd.JointPosition = target
+client.execute(move, timeout=30.0)
+```
+
+## See also
+
+[MC_MoveLinearAbsoluteFB](FunctionBlocks-BasicMove-MC_MoveLinearAbsoluteFB) · [MC_MoveAxesAbsoluteFB](FunctionBlocks-BasicMove-MC_MoveAxesAbsoluteFB)

@@ -8,6 +8,21 @@
 
 ![MC_MoveLinearRelativeFB](images/fb/MC_MoveLinearRelativeFB.svg)
 
+## How it works
+
+Moves the TCP on a **straight line by a distance** (`ParCmd.Distance`: X, Y, Z [mm], Rx, Ry, Rz [°])
+instead of to an absolute target.
+
+- If it is the first motion in the buffer, the distance is counted from the current position;
+  otherwise from the target of the motion before it. Several relative motions in a row therefore add
+  up, independent of where the robot is when they are sent.
+- `ReferenceType` decides in which coordinate system the values apply:
+  - `TOOL` (default): in the tool coordinate system of `ToolNo` – "move 50 mm along the tool axis".
+    `FrameNo` is ignored.
+  - `FRAME`: in the frame `FrameNo` – "move 50 mm up in the table frame".
+- Speed, buffering, blending, `ConfigMode` / `TurnMode`: as for every motion block, see
+  [Motion parameters](Concepts-MotionParameters).
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_MoveLinearRelativeFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -97,3 +112,30 @@ How the outputs of MC_MoveLinearRelativeFB follow `Execute`. Each column is one 
 
 ![MC_MoveLinearRelativeFB: error](images/timing/fb/MC_MoveLinearRelativeFB_error.svg)
 
+
+## Examples
+
+### Structured Text
+
+```iecst
+Approach.ParCmd.Distance.Z    := -50.0;               // 50 mm along the tool axis
+Approach.ParCmd.ReferenceType := ReferenceType.TOOL;
+Approach.ParCmd.ToolNo        := 1;
+Approach(Execute := GoDown, AxesGroup := AxesGroup);
+```
+
+### Python
+
+```python
+from srci.fb import MC_MoveLinearRelativeFB
+from srci.types import ReferenceType
+
+up = MC_MoveLinearRelativeFB()
+up.ParCmd.Distance.Z = 100.0
+up.ParCmd.ReferenceType = ReferenceType.FRAME      # 100 mm up in frame FrameNo
+client.execute(up, timeout=30.0)
+```
+
+## See also
+
+[MC_MoveDirectRelativeFB](FunctionBlocks-AdvancedMove-MC_MoveDirectRelativeFB) · [MC_MoveLinearOffsetFB](FunctionBlocks-AdvancedMove-MC_MoveLinearOffsetFB) · [MC_MoveLinearAbsoluteFB](FunctionBlocks-BasicMove-MC_MoveLinearAbsoluteFB)

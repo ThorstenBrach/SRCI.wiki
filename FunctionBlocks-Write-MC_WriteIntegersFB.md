@@ -8,6 +8,21 @@
 
 ![MC_WriteIntegersFB](images/fb/MC_WriteIntegersFB.svg)
 
+## How it works
+
+Writes values into the integer register of the robot controller. Up to 7 values entries at once: `ParCmd.Index[i]` selects
+a register number, `ParCmd.Values[i]` is the new value. Unused entries have `Index` 0.
+
+- Registers are a simple way to exchange numbers with a program on the robot controller, e.g. a part
+  type or a counter.
+- `ProcessingMode`: once (*buffered* in the sequence, i.e. after the motions before it, or
+  *parallel*, at once) or *continuous* – then the values are updated whenever they change and `Valid`
+  stays TRUE until the block is set to *deactivate*.
+- As a trigger action (`ListenerID` > 0) the command is executed when the trigger fires, see
+  [Triggers](Concepts-Triggers).
+- `HighPriority` puts the command at the front of its buffer (only for parallel or continuous
+  processing).
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_WriteIntegersFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -86,3 +101,20 @@ How the outputs of MC_WriteIntegersFB follow `Execute`. Each column is one cycle
 
 With `ProcessingMode` *continuous* the block behaves like an Enable block while `Execute` stays TRUE: changed parameters are sent again (`ParameterAccepted`).
 
+
+## Examples
+
+### Python
+
+```python
+from srci.fb import MC_WriteIntegersFB
+
+block = MC_WriteIntegersFB()
+block.ParCmd.Index[0] = 1
+block.ParCmd.Values[0] = 42
+client.execute(block)
+```
+
+## See also
+
+[MC_ReadIntegersFB](FunctionBlocks-Read-MC_ReadIntegersFB) · [MC_WriteRealsFB](FunctionBlocks-Write-MC_WriteRealsFB)
