@@ -6,12 +6,12 @@
 
 ## Members
 
-| Member | Type | Default | M/O | Description |
-|---|---|---|:-:|---|
-| **Tool** | [USINT](Reference-ElementaryDataTypes) |  |  | Ammount of unsynchronized tool data |
-| **Frame** | [USINT](Reference-ElementaryDataTypes) |  |  | Ammount of unsynchronized frame data |
-| **Load** | [USINT](Reference-ElementaryDataTypes) |  |  | Ammount of unsynchronized load data |
-| **WorkArea** | [USINT](Reference-ElementaryDataTypes) |  |  | Ammount of unsynchronized word areas |
+| Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
+|---|---|:-:|---|
+| **Tool** | [USINT](Reference-ElementaryDataTypes) |  | Ammount of unsynchronized tool data |
+| **Frame** | [USINT](Reference-ElementaryDataTypes) |  | Ammount of unsynchronized frame data |
+| **Load** | [USINT](Reference-ElementaryDataTypes) |  | Ammount of unsynchronized load data |
+| **WorkArea** | [USINT](Reference-ElementaryDataTypes) |  | Ammount of unsynchronized word areas |
 
 ---
 <sub>Generated for library V0.0.49, specification V1.5.9.</sub>

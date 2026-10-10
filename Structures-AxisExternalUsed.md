@@ -6,14 +6,14 @@
 
 ## Members
 
-| Member | Type | Default | M/O | Description |
-|---|---|---|:-:|---|
-| **E1** | [BOOL](Reference-ElementaryDataTypes) |  |  | External Axis 1 used |
-| **E2** | [BOOL](Reference-ElementaryDataTypes) |  |  | External Axis 2 used |
-| **E3** | [BOOL](Reference-ElementaryDataTypes) |  |  | External Axis 3 used |
-| **E4** | [BOOL](Reference-ElementaryDataTypes) |  |  | External Axis 4 used |
-| **E5** | [BOOL](Reference-ElementaryDataTypes) |  |  | External Axis 5 used |
-| **E6** | [BOOL](Reference-ElementaryDataTypes) |  |  | External Axis 6 used |
+| Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
+|---|---|:-:|---|
+| **E1** | [BOOL](Reference-ElementaryDataTypes) |  | External Axis 1 used |
+| **E2** | [BOOL](Reference-ElementaryDataTypes) |  | External Axis 2 used |
+| **E3** | [BOOL](Reference-ElementaryDataTypes) |  | External Axis 3 used |
+| **E4** | [BOOL](Reference-ElementaryDataTypes) |  | External Axis 4 used |
+| **E5** | [BOOL](Reference-ElementaryDataTypes) |  | External Axis 5 used |
+| **E6** | [BOOL](Reference-ElementaryDataTypes) |  | External Axis 6 used |
 
 ---
 <sub>Generated for library V0.0.49, specification V1.5.9.</sub>

@@ -6,15 +6,15 @@
 
 ## Members
 
-| Member | Type | Default | M/O | Description |
-|---|---|---|:-:|---|
-| **E1** | [REAL](Reference-ElementaryDataTypes) |  |  | Force on the first external axis |
-| **E2** | [REAL](Reference-ElementaryDataTypes) |  |  | Force of second external axis |
-| **E3** | [REAL](Reference-ElementaryDataTypes) |  |  | Force of third external axis |
-| **E4** | [REAL](Reference-ElementaryDataTypes) |  |  | Force of fourth external axis |
-| **E5** | [REAL](Reference-ElementaryDataTypes) |  |  | Force of fifth external axis |
-| **E6** | [REAL](Reference-ElementaryDataTypes) |  |  | Force of sixth external axis |
-| **Active** | [BOOL](Reference-ElementaryDataTypes) |  |  | indicates that this optional parameter will be used |
+| Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
+|---|---|:-:|---|
+| **E1** | [REAL](Reference-ElementaryDataTypes) |  | Force on the first external axis |
+| **E2** | [REAL](Reference-ElementaryDataTypes) |  | Force of second external axis |
+| **E3** | [REAL](Reference-ElementaryDataTypes) |  | Force of third external axis |
+| **E4** | [REAL](Reference-ElementaryDataTypes) |  | Force of fourth external axis |
+| **E5** | [REAL](Reference-ElementaryDataTypes) |  | Force of fifth external axis |
+| **E6** | [REAL](Reference-ElementaryDataTypes) |  | Force of sixth external axis |
+| **Active** | [BOOL](Reference-ElementaryDataTypes) |  | indicates that this optional parameter will be used |
 
 ---
 <sub>Generated for library V0.0.49, specification V1.5.9.</sub>

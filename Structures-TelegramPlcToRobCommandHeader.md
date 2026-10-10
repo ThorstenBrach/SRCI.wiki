@@ -6,12 +6,12 @@
 
 ## Members
 
-| Member | Type | Default | M/O | Description |
-|---|---|---|:-:|---|
-| **CmdType** | [CmdType](Enumerations-CmdType) | `RobotTask` *(implicit)* |  | Command type |
-| **Prio** | [PriorityLevel](Enumerations-PriorityLevel) | `VERY_HIGH` *(implicit)* |  | CMD priority level |
-| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode) | `SEQUENCE_PRIMARY` *(implicit)* |  | Execution Mode |
-| **ParSequence** | [BYTE](Reference-ElementaryDataTypes) |  |  | Parameter Sequence |
+| Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
+|---|---|:-:|---|
+| **CmdType** | [CmdType](Enumerations-CmdType)<br>= `RobotTask`&nbsp;¹ |  | Command type |
+| **Prio** | [PriorityLevel](Enumerations-PriorityLevel)<br>= `VERY_HIGH`&nbsp;¹ |  | CMD priority level |
+| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode)<br>= `SEQUENCE_PRIMARY`&nbsp;¹ |  | Execution Mode |
+| **ParSequence** | [BYTE](Reference-ElementaryDataTypes) |  | Parameter Sequence |
 
 ---
 <sub>Generated for library V0.0.49, specification V1.5.9.</sub>

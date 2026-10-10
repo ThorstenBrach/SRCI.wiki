@@ -6,22 +6,22 @@
 
 ## Members
 
-| Member | Type | Default | M/O | Description |
-|---|---|---|:-:|---|
-| **SRCIVersion** | [VersionStruct](Structures-VersionStruct) |  |  | Version of SRCI specification Bit 0-4 : Minor version = Features        (0..31) Bit 5-7 : Major version = Breaking change (0..07) |
-| **FastStop** | [BYTE](Reference-ElementaryDataTypes) |  |  | Fast stop trigger |
-| **LifeSign** | [BYTE](Reference-ElementaryDataTypes) |  |  | Connection alive signal |
-| **TelegramLengthPlcToRob** | [UINT](Reference-ElementaryDataTypes) |  |  | Number of Bytes of the frame to be used for the telegram of the given Axisgroup. Direction client to server |
-| **TelegramLengthRobToPlc** | [UINT](Reference-ElementaryDataTypes) |  |  | Number of Bytes of the frame to be used for the telegram of the given Axisgroup. Direction server to client |
-| **AxesGroupID** | [BYTE](Reference-ElementaryDataTypes) |  |  | Control AxesGroupID Telegtam state control |
-| **Control** | [ControlHalfByte](Enumerations-ControlHalfByte) | `NONE` *(implicit)* |  | Telegram state control |
-| **Reserved** | [BYTE](Reference-ElementaryDataTypes) |  |  | Reserved for later versions |
-| **TelegramNumberPlcToRob** | [UINT](Reference-ElementaryDataTypes) |  |  | Configuration of the optional cyclic data. Direction client to server |
-| **TelegramNumberRobToPlc** | [UINT](Reference-ElementaryDataTypes) |  |  | Configuration of the optional cyclic data. Direction server to client |
-| **ClientDate** | [IEC_DATE](Structures-IEC_DATE) |  |  | Date of the client in the format days since 1990.01.01 |
-| **ClientTime** | [IEC_TIME](Structures-IEC_TIME) |  |  | Time in the clients time zone in the format milliseconds since start of day |
-| **ToolNo** | [INT](Reference-ElementaryDataTypes) |  |  | Index of tool of returned position<br>• -1: Currently used tool on RC<br>• 0: Flange (default)<br>• 1..254: Tool frames |
-| **FrameNo** | [INT](Reference-ElementaryDataTypes) |  |  | Index of frame of returned position<br>• -1: Currently used frame on RC<br>• 0: WCS (default)<br>• 1..254: User frames |
+| Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
+|---|---|:-:|---|
+| **SRCIVersion** | [VersionStruct](Structures-VersionStruct) |  | Version of SRCI specification Bit 0-4 : Minor version = Features        (0..31) Bit 5-7 : Major version = Breaking change (0..07) |
+| **FastStop** | [BYTE](Reference-ElementaryDataTypes) |  | Fast stop trigger |
+| **LifeSign** | [BYTE](Reference-ElementaryDataTypes) |  | Connection alive signal |
+| **TelegramLengthPlcToRob** | [UINT](Reference-ElementaryDataTypes) |  | Number of Bytes of the frame to be used for the telegram of the given Axisgroup. Direction client to server |
+| **TelegramLengthRobToPlc** | [UINT](Reference-ElementaryDataTypes) |  | Number of Bytes of the frame to be used for the telegram of the given Axisgroup. Direction server to client |
+| **AxesGroupID** | [BYTE](Reference-ElementaryDataTypes) |  | Control AxesGroupID Telegtam state control |
+| **Control** | [ControlHalfByte](Enumerations-ControlHalfByte)<br>= `NONE`&nbsp;¹ |  | Telegram state control |
+| **Reserved** | [BYTE](Reference-ElementaryDataTypes) |  | Reserved for later versions |
+| **TelegramNumberPlcToRob** | [UINT](Reference-ElementaryDataTypes) |  | Configuration of the optional cyclic data. Direction client to server |
+| **TelegramNumberRobToPlc** | [UINT](Reference-ElementaryDataTypes) |  | Configuration of the optional cyclic data. Direction server to client |
+| **ClientDate** | [IEC_DATE](Structures-IEC_DATE) |  | Date of the client in the format days since 1990.01.01 |
+| **ClientTime** | [IEC_TIME](Structures-IEC_TIME) |  | Time in the clients time zone in the format milliseconds since start of day |
+| **ToolNo** | [INT](Reference-ElementaryDataTypes) |  | Index of tool of returned position<br>• -1: Currently used tool on RC<br>• 0: Flange (default)<br>• 1..254: Tool frames |
+| **FrameNo** | [INT](Reference-ElementaryDataTypes) |  | Index of frame of returned position<br>• -1: Currently used frame on RC<br>• 0: WCS (default)<br>• 1..254: User frames |
 
 ---
 <sub>Generated for library V0.0.49, specification V1.5.9.</sub>

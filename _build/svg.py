@@ -65,7 +65,7 @@ def order_outputs(vs: list[Var]) -> list[Var]:
 
 
 def short_type(t: str) -> str:
-    return t.replace("RobotLibraryConstants.", "")
+    return t.replace("RobotLibraryConstants.", "").replace("RobotLibraryParameter.", "")
 
 
 def fb_symbol(lib: Library, name: str) -> str:

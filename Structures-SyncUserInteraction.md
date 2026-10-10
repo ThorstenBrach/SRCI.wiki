@@ -6,15 +6,15 @@
 
 ## Members
 
-| Member | Type | Default | M/O | Description |
-|---|---|---|:-:|---|
-| **Tool** | [BOOL](Reference-ElementaryDataTypes) |  |  | synchronization of tool needs user interaction |
-| **Frame** | [BOOL](Reference-ElementaryDataTypes) |  |  | synchronization of frame needs user interaction |
-| **Load** | [BOOL](Reference-ElementaryDataTypes) |  |  | synchronization of load needs user interaction |
-| **WorkAreas** | [BOOL](Reference-ElementaryDataTypes) |  |  | synchronization of work areas needs user interaction |
-| **SWLimits** | [BOOL](Reference-ElementaryDataTypes) |  |  | synchronization of SW limits needs user interaction |
-| **DefaultDynamics** | [BOOL](Reference-ElementaryDataTypes) |  |  | synchronization of defaul dynamics needs user interaction |
-| **ReferenceDynamics** | [BOOL](Reference-ElementaryDataTypes) |  |  | synchronization of reference dynamics needs user interaction |
+| Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
+|---|---|:-:|---|
+| **Tool** | [BOOL](Reference-ElementaryDataTypes) |  | synchronization of tool needs user interaction |
+| **Frame** | [BOOL](Reference-ElementaryDataTypes) |  | synchronization of frame needs user interaction |
+| **Load** | [BOOL](Reference-ElementaryDataTypes) |  | synchronization of load needs user interaction |
+| **WorkAreas** | [BOOL](Reference-ElementaryDataTypes) |  | synchronization of work areas needs user interaction |
+| **SWLimits** | [BOOL](Reference-ElementaryDataTypes) |  | synchronization of SW limits needs user interaction |
+| **DefaultDynamics** | [BOOL](Reference-ElementaryDataTypes) |  | synchronization of defaul dynamics needs user interaction |
+| **ReferenceDynamics** | [BOOL](Reference-ElementaryDataTypes) |  | synchronization of reference dynamics needs user interaction |
 
 ---
 <sub>Generated for library V0.0.49, specification V1.5.9.</sub>

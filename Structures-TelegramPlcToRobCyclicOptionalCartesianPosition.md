@@ -6,20 +6,20 @@
 
 ## Members
 
-| Member | Type | Default | M/O | Description |
-|---|---|---|:-:|---|
-| **X** | [REAL](Reference-ElementaryDataTypes) |  |  | TCP Position on the X-Axis |
-| **Y** | [REAL](Reference-ElementaryDataTypes) |  |  | TCP Position on the Y-Axis |
-| **Z** | [REAL](Reference-ElementaryDataTypes) |  |  | TCP Position on the Z-Axis |
-| **Rx** | [REAL](Reference-ElementaryDataTypes) |  |  | Rotation around the X-Axis (RX) |
-| **Ry** | [REAL](Reference-ElementaryDataTypes) |  |  | Rotation around the Y-Axis (RY) |
-| **Rz** | [REAL](Reference-ElementaryDataTypes) |  |  | Rotation around the Z-Axis (RZ) |
-| **Config** | [WORD](Reference-ElementaryDataTypes) |  |  | Configuration |
-| **Turns_J2_J1** | [BYTE](Reference-ElementaryDataTypes) |  |  | Turns of J1 and J2 |
-| **Turns_J4_J3** | [BYTE](Reference-ElementaryDataTypes) |  |  | Turns of J3 and J4 |
-| **Turns_J6_J5** | [BYTE](Reference-ElementaryDataTypes) |  |  | Turns of J6 and J5 |
-| **Turns_E1** | [BYTE](Reference-ElementaryDataTypes) |  |  | Turns of E1 |
-| **E1** | [REAL](Reference-ElementaryDataTypes) |  |  | Position of first external axis |
+| Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
+|---|---|:-:|---|
+| **X** | [REAL](Reference-ElementaryDataTypes) |  | TCP Position on the X-Axis |
+| **Y** | [REAL](Reference-ElementaryDataTypes) |  | TCP Position on the Y-Axis |
+| **Z** | [REAL](Reference-ElementaryDataTypes) |  | TCP Position on the Z-Axis |
+| **Rx** | [REAL](Reference-ElementaryDataTypes) |  | Rotation around the X-Axis (RX) |
+| **Ry** | [REAL](Reference-ElementaryDataTypes) |  | Rotation around the Y-Axis (RY) |
+| **Rz** | [REAL](Reference-ElementaryDataTypes) |  | Rotation around the Z-Axis (RZ) |
+| **Config** | [WORD](Reference-ElementaryDataTypes) |  | Configuration |
+| **Turns_J2_J1** | [BYTE](Reference-ElementaryDataTypes) |  | Turns of J1 and J2 |
+| **Turns_J4_J3** | [BYTE](Reference-ElementaryDataTypes) |  | Turns of J3 and J4 |
+| **Turns_J6_J5** | [BYTE](Reference-ElementaryDataTypes) |  | Turns of J6 and J5 |
+| **Turns_E1** | [BYTE](Reference-ElementaryDataTypes) |  | Turns of E1 |
+| **E1** | [REAL](Reference-ElementaryDataTypes) |  | Position of first external axis |
 
 ---
 <sub>Generated for library V0.0.49, specification V1.5.9.</sub>

@@ -6,160 +6,160 @@
 
 ## Members
 
-| Member | Type | Default | M/O | Description |
-|---|---|---|:-:|---|
-| **Reserved** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 00 - Bit 0 |
-| **ReadRobotData** | [BOOL](Reference-ElementaryDataTypes) | `TRUE` |  | Byte 00 - Bit 1 -&gt; must be initialized with true, because this command is part of the interface initialization |
-| **EnableRobot** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 00 - Bit 2 |
-| **GroupReset** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 00 - Bit 3 |
-| **ReadActualPosition** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 00 - Bit 4 |
-| **ReadActualPositionCyclic** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 00 - Bit 5 |
-| **ExchangeConfiguration** | [BOOL](Reference-ElementaryDataTypes) | `TRUE` |  | Byte 00 - Bit 6  -&gt; must be initialized with true, because this command is part of the interface initialization |
-| **SetSequence** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 00 - Bit 7 |
-| **ChangeSpeedOverride** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 01 - Bit 0 |
-| **ReadMessages** | [BOOL](Reference-ElementaryDataTypes) | `TRUE` |  | Byte 01 - Bit 1  -&gt;  must be initialized with true, because this command is part of the interface initialization |
-| **ReadRobotReferenceDynamics** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 01 - Bit 2 |
-| **WriteFrameData** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 01 - Bit 3 |
-| **WriteToolData** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 01 - Bit 4 |
-| **WriteLoadData** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 01 - Bit 5 |
-| **WriteRobotReferenceDynamics** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 01 - Bit 6 |
-| **WriteRobotDefaultDynamics** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 01 - Bit 7 |
-| **ReadRobotDefaultDynamics** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 02 - Bit 0 |
-| **ReadFrameData** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 02 - Bit 1 |
-| **ReadToolData** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 02 - Bit 2 |
-| **ReadLoadData** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 02 - Bit 3 |
-| **ReadRobotSWLimits** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 02 - Bit 4 |
-| **GroupJog** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 02 - Bit 5 |
-| **MoveLinearAbsolute** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 02 - Bit 6 |
-| **MoveDirectAbsolute** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 02 - Bit 7 |
-| **MoveAxesAbsolute** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 03 - Bit 0 |
-| **GroupStop** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 03 - Bit 1 |
-| **GroupContinue** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 03 - Bit 2 |
-| **GroupInterrupt** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 03 - Bit 3 |
-| **ReturnToPrimary** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 03 - Bit 4 |
-| **MoveLinearAbsoluteJ** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 03 - Bit 5 |
-| **MoveDirectRelative** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 03 - Bit 6 |
-| **MoveAxesRelative** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 03 - Bit 7 |
-| **MoveCircularAbsolute** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 04 - Bit 0 |
-| **MoveCircularRelative** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 04 - Bit 1 |
-| **MoveLinearOffset** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 04 - Bit 2 |
-| **MoveDirectOffset** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 04 - Bit 3 |
-| **WaitTime** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 04 - Bit 4 |
-| **ReadDigitalInputs** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 04 - Bit 5 |
-| **ReadDigitalOutputs** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 04 - Bit 6 |
-| **WriteDigitalOutputs** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 04 - Bit 7 |
-| **ReadIntegers** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 05 - Bit 0 |
-| **ReadReals** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 05 - Bit 1 |
-| **WriteIntegers** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 05 - Bit 2 |
-| **WriteReals** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 05 - Bit 3 |
-| **MoveLinearCam** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 05 - Bit 4 |
-| **MoveDirectCam** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 05 - Bit 5 |
-| **MoveCircularCam** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 05 - Bit 6 |
-| **SetTriggerRegister** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 05 - Bit 7 |
-| **SetTriggerLimit** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 06 - Bit 0 |
-| **SetTriggerUser** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 06 - Bit 1 |
-| **SetTriggerError** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 06 - Bit 2 |
-| **ReactAtTrigger** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 06 - Bit 3 |
-| **WaitForTrigger** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 06 - Bit 4 |
-| **ReadSystemVariable** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 06 - Bit 5 |
-| **WriteSystemVariable** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 06 - Bit 6 |
-| **CalculateForwardKinematic** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 06 - Bit 7 |
-| **CalculateInverseKinematic** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 07 - Bit 0 |
-| **CalculateCartesianPosition** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 07 - Bit 1 |
-| **CalculateTool** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 07 - Bit 2 |
-| **CalculateFrame** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 07 - Bit 3 |
-| **ActivateNextCommand** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 07 - Bit 4 |
-| **ShiftPosition** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 07 - Bit 5 |
-| **CallSubprogram** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 07 - Bit 6 |
-| **MoveLinearRelative** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 07 - Bit 7 |
-| **WriteCallSubprogramCyclic** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 08 - Bit 0 |
-| **ReadCallSubprogramCyclic** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 08 - Bit 1 |
-| **StopSubprogram** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 08 - Bit 2 |
-| **ReadDHParameter** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 08 - Bit 3 |
-| **RestartController** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 08 - Bit 4 |
-| **ReadActualTCPVelocity** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 08 - Bit 5 |
-| **UserLogin** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 08 - Bit 6 |
-| **SwitchLanguage** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 08 - Bit 7 |
-| **WriteRobotSWLimits** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 09 - Bit 0 |
-| **SetOperationMode** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 09 - Bit 1 |
-| **ReadWorkArea** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 09 - Bit 2 |
-| **WriteWorkArea** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 09 - Bit 3 |
-| **ActivateWorkArea** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 09 - Bit 4 |
-| **MonitorWorkArea** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 09 - Bit 5 |
-| **MoveApproachLinear** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 09 - Bit 6 |
-| **MoveDepartLinear** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 09 - Bit 7 |
-| **MoveApproachDirect** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 10 - Bit 0 |
-| **MoveDepartDirect** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 10 - Bit 1 |
-| **SearchHardstop** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 10 - Bit 2 |
-| **SearchHardstopJ** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 10 - Bit 3 |
-| **MovePickPlaceLinear** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 10 - Bit 4 |
-| **MovePickPlaceDirect** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 10 - Bit 5 |
-| **ActivateConveyorTracking** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 10 - Bit 6 |
-| **RedefineTrackingPosition** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 10 - Bit 7 |
-| **SyncToConveyor** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 11 - Bit 0 |
-| **ConfigureConveyor** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 11 - Bit 1 |
-| **MoveSuperImposed** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 11 - Bit 2 |
-| **MoveSuperImposedDynamic** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 11 - Bit 3 |
-| **ReadAnalogInput** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 11 - Bit 4 |
-| **ReadAnalogOutput** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 11 - Bit 5 |
-| **WriteAnalogOutput** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 11 - Bit 6 |
-| **MeasuringInput** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 11 - Bit 7 |
-| **AbortMeasuringInput** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 12 - Bit 0 |
-| **SetTriggerMotion** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 12 - Bit 1 |
-| **OpenBrake** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 12 - Bit 2 |
-| **PathAccuracyMode** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 12 - Bit 3 |
-| **AvoidSingularity** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 12 - Bit 4 |
-| **ForceControl** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 12 - Bit 5 |
-| **ForceLimit** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 12 - Bit 6 |
-| **ReadActualForce** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 12 - Bit 7 |
-| **BrakeTest** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 13 - Bit 0 |
-| **SoftSwitchTCP** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 13 - Bit 1 |
-| **CreateSpline** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 13 - Bit 2 |
-| **DeleteSpline** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 13 - Bit 3 |
-| **MoveSpline** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 13 - Bit 4 |
-| **DynamicSpline** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 13 - Bit 5 |
-| **LoadMeasurementAutomatic** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 13 - Bit 6 |
-| **LoadMeasurementSequential** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 13 - Bit 7 |
-| **CollisionDetection** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 14 - Bit 0 |
-| **FreeDrive** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 14 - Bit 1 |
-| **UnitMeasurement** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 14 - Bit 2 |
-| **Byte14Bit03** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 14 - Bit 3 |
-| **Byte14Bit04** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 14 - Bit 4 |
-| **Byte14Bit05** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 14 - Bit 5 |
-| **Byte14Bit06** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 14 - Bit 6 |
-| **Byte14Bit07** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 14 - Bit 7 |
-| **Byte15Bit00** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 15 - Bit 0 |
-| **Byte15Bit01** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 15 - Bit 1 |
-| **Byte15Bit02** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 15 - Bit 2 |
-| **Byte15Bit03** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 15 - Bit 3 |
-| **Byte15Bit04** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 15 - Bit 4 |
-| **Byte15Bit05** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 15 - Bit 5 |
-| **Byte15Bit06** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 15 - Bit 6 |
-| **Byte15Bit07** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 15 - Bit 7 |
-| **Byte16Bit00** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 16 - Bit 0 |
-| **Byte16Bit01** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 15 - Bit 1 |
-| **Byte16Bit02** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 15 - Bit 2 |
-| **Byte16Bit03** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 15 - Bit 3 |
-| **Byte16Bit04** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 15 - Bit 4 |
-| **Byte16Bit05** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 15 - Bit 5 |
-| **Byte16Bit06** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 15 - Bit 6 |
-| **Byte16Bit07** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 15 - Bit 7 |
-| **Byte17Bit00** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 17 - Bit 0 |
-| **Byte17Bit01** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 17 - Bit 1 |
-| **Byte17Bit02** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 17 - Bit 2 |
-| **Byte17Bit03** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 17 - Bit 3 |
-| **Byte17Bit04** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 17 - Bit 4 |
-| **Byte17Bit05** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 17 - Bit 5 |
-| **Byte17Bit06** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 17 - Bit 6 |
-| **Byte17Bit07** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 17 - Bit 7 |
-| **Byte18Bit00** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 18 - Bit 0 |
-| **Byte18Bit01** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 18 - Bit 1 |
-| **Byte18Bit02** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 18 - Bit 2 |
-| **Byte18Bit03** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 18 - Bit 3 |
-| **Byte18Bit04** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 18 - Bit 4 |
-| **Byte18Bit05** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 18 - Bit 5 |
-| **Byte18Bit06** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 18 - Bit 6 |
-| **Byte18Bit07** | [BOOL](Reference-ElementaryDataTypes) |  |  | Byte 18 - Bit 7 |
+| Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
+|---|---|:-:|---|
+| **Reserved** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 00 - Bit 0 |
+| **ReadRobotData** | [BOOL](Reference-ElementaryDataTypes)<br>= `TRUE` |  | Byte 00 - Bit 1 -&gt; must be initialized with true, because this command is part of the interface initialization |
+| **EnableRobot** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 00 - Bit 2 |
+| **GroupReset** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 00 - Bit 3 |
+| **ReadActualPosition** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 00 - Bit 4 |
+| **ReadActualPositionCyclic** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 00 - Bit 5 |
+| **ExchangeConfiguration** | [BOOL](Reference-ElementaryDataTypes)<br>= `TRUE` |  | Byte 00 - Bit 6  -&gt; must be initialized with true, because this command is part of the interface initialization |
+| **SetSequence** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 00 - Bit 7 |
+| **ChangeSpeedOverride** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 01 - Bit 0 |
+| **ReadMessages** | [BOOL](Reference-ElementaryDataTypes)<br>= `TRUE` |  | Byte 01 - Bit 1  -&gt;  must be initialized with true, because this command is part of the interface initialization |
+| **ReadRobotReferenceDynamics** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 01 - Bit 2 |
+| **WriteFrameData** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 01 - Bit 3 |
+| **WriteToolData** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 01 - Bit 4 |
+| **WriteLoadData** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 01 - Bit 5 |
+| **WriteRobotReferenceDynamics** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 01 - Bit 6 |
+| **WriteRobotDefaultDynamics** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 01 - Bit 7 |
+| **ReadRobotDefaultDynamics** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 02 - Bit 0 |
+| **ReadFrameData** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 02 - Bit 1 |
+| **ReadToolData** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 02 - Bit 2 |
+| **ReadLoadData** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 02 - Bit 3 |
+| **ReadRobotSWLimits** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 02 - Bit 4 |
+| **GroupJog** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 02 - Bit 5 |
+| **MoveLinearAbsolute** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 02 - Bit 6 |
+| **MoveDirectAbsolute** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 02 - Bit 7 |
+| **MoveAxesAbsolute** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 03 - Bit 0 |
+| **GroupStop** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 03 - Bit 1 |
+| **GroupContinue** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 03 - Bit 2 |
+| **GroupInterrupt** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 03 - Bit 3 |
+| **ReturnToPrimary** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 03 - Bit 4 |
+| **MoveLinearAbsoluteJ** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 03 - Bit 5 |
+| **MoveDirectRelative** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 03 - Bit 6 |
+| **MoveAxesRelative** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 03 - Bit 7 |
+| **MoveCircularAbsolute** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 04 - Bit 0 |
+| **MoveCircularRelative** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 04 - Bit 1 |
+| **MoveLinearOffset** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 04 - Bit 2 |
+| **MoveDirectOffset** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 04 - Bit 3 |
+| **WaitTime** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 04 - Bit 4 |
+| **ReadDigitalInputs** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 04 - Bit 5 |
+| **ReadDigitalOutputs** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 04 - Bit 6 |
+| **WriteDigitalOutputs** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 04 - Bit 7 |
+| **ReadIntegers** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 05 - Bit 0 |
+| **ReadReals** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 05 - Bit 1 |
+| **WriteIntegers** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 05 - Bit 2 |
+| **WriteReals** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 05 - Bit 3 |
+| **MoveLinearCam** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 05 - Bit 4 |
+| **MoveDirectCam** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 05 - Bit 5 |
+| **MoveCircularCam** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 05 - Bit 6 |
+| **SetTriggerRegister** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 05 - Bit 7 |
+| **SetTriggerLimit** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 06 - Bit 0 |
+| **SetTriggerUser** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 06 - Bit 1 |
+| **SetTriggerError** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 06 - Bit 2 |
+| **ReactAtTrigger** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 06 - Bit 3 |
+| **WaitForTrigger** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 06 - Bit 4 |
+| **ReadSystemVariable** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 06 - Bit 5 |
+| **WriteSystemVariable** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 06 - Bit 6 |
+| **CalculateForwardKinematic** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 06 - Bit 7 |
+| **CalculateInverseKinematic** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 07 - Bit 0 |
+| **CalculateCartesianPosition** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 07 - Bit 1 |
+| **CalculateTool** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 07 - Bit 2 |
+| **CalculateFrame** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 07 - Bit 3 |
+| **ActivateNextCommand** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 07 - Bit 4 |
+| **ShiftPosition** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 07 - Bit 5 |
+| **CallSubprogram** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 07 - Bit 6 |
+| **MoveLinearRelative** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 07 - Bit 7 |
+| **WriteCallSubprogramCyclic** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 08 - Bit 0 |
+| **ReadCallSubprogramCyclic** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 08 - Bit 1 |
+| **StopSubprogram** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 08 - Bit 2 |
+| **ReadDHParameter** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 08 - Bit 3 |
+| **RestartController** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 08 - Bit 4 |
+| **ReadActualTCPVelocity** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 08 - Bit 5 |
+| **UserLogin** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 08 - Bit 6 |
+| **SwitchLanguage** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 08 - Bit 7 |
+| **WriteRobotSWLimits** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 09 - Bit 0 |
+| **SetOperationMode** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 09 - Bit 1 |
+| **ReadWorkArea** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 09 - Bit 2 |
+| **WriteWorkArea** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 09 - Bit 3 |
+| **ActivateWorkArea** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 09 - Bit 4 |
+| **MonitorWorkArea** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 09 - Bit 5 |
+| **MoveApproachLinear** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 09 - Bit 6 |
+| **MoveDepartLinear** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 09 - Bit 7 |
+| **MoveApproachDirect** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 10 - Bit 0 |
+| **MoveDepartDirect** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 10 - Bit 1 |
+| **SearchHardstop** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 10 - Bit 2 |
+| **SearchHardstopJ** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 10 - Bit 3 |
+| **MovePickPlaceLinear** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 10 - Bit 4 |
+| **MovePickPlaceDirect** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 10 - Bit 5 |
+| **ActivateConveyorTracking** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 10 - Bit 6 |
+| **RedefineTrackingPosition** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 10 - Bit 7 |
+| **SyncToConveyor** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 11 - Bit 0 |
+| **ConfigureConveyor** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 11 - Bit 1 |
+| **MoveSuperImposed** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 11 - Bit 2 |
+| **MoveSuperImposedDynamic** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 11 - Bit 3 |
+| **ReadAnalogInput** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 11 - Bit 4 |
+| **ReadAnalogOutput** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 11 - Bit 5 |
+| **WriteAnalogOutput** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 11 - Bit 6 |
+| **MeasuringInput** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 11 - Bit 7 |
+| **AbortMeasuringInput** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 12 - Bit 0 |
+| **SetTriggerMotion** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 12 - Bit 1 |
+| **OpenBrake** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 12 - Bit 2 |
+| **PathAccuracyMode** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 12 - Bit 3 |
+| **AvoidSingularity** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 12 - Bit 4 |
+| **ForceControl** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 12 - Bit 5 |
+| **ForceLimit** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 12 - Bit 6 |
+| **ReadActualForce** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 12 - Bit 7 |
+| **BrakeTest** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 13 - Bit 0 |
+| **SoftSwitchTCP** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 13 - Bit 1 |
+| **CreateSpline** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 13 - Bit 2 |
+| **DeleteSpline** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 13 - Bit 3 |
+| **MoveSpline** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 13 - Bit 4 |
+| **DynamicSpline** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 13 - Bit 5 |
+| **LoadMeasurementAutomatic** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 13 - Bit 6 |
+| **LoadMeasurementSequential** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 13 - Bit 7 |
+| **CollisionDetection** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 14 - Bit 0 |
+| **FreeDrive** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 14 - Bit 1 |
+| **UnitMeasurement** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 14 - Bit 2 |
+| **Byte14Bit03** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 14 - Bit 3 |
+| **Byte14Bit04** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 14 - Bit 4 |
+| **Byte14Bit05** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 14 - Bit 5 |
+| **Byte14Bit06** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 14 - Bit 6 |
+| **Byte14Bit07** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 14 - Bit 7 |
+| **Byte15Bit00** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 15 - Bit 0 |
+| **Byte15Bit01** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 15 - Bit 1 |
+| **Byte15Bit02** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 15 - Bit 2 |
+| **Byte15Bit03** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 15 - Bit 3 |
+| **Byte15Bit04** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 15 - Bit 4 |
+| **Byte15Bit05** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 15 - Bit 5 |
+| **Byte15Bit06** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 15 - Bit 6 |
+| **Byte15Bit07** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 15 - Bit 7 |
+| **Byte16Bit00** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 16 - Bit 0 |
+| **Byte16Bit01** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 15 - Bit 1 |
+| **Byte16Bit02** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 15 - Bit 2 |
+| **Byte16Bit03** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 15 - Bit 3 |
+| **Byte16Bit04** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 15 - Bit 4 |
+| **Byte16Bit05** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 15 - Bit 5 |
+| **Byte16Bit06** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 15 - Bit 6 |
+| **Byte16Bit07** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 15 - Bit 7 |
+| **Byte17Bit00** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 17 - Bit 0 |
+| **Byte17Bit01** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 17 - Bit 1 |
+| **Byte17Bit02** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 17 - Bit 2 |
+| **Byte17Bit03** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 17 - Bit 3 |
+| **Byte17Bit04** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 17 - Bit 4 |
+| **Byte17Bit05** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 17 - Bit 5 |
+| **Byte17Bit06** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 17 - Bit 6 |
+| **Byte17Bit07** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 17 - Bit 7 |
+| **Byte18Bit00** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 18 - Bit 0 |
+| **Byte18Bit01** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 18 - Bit 1 |
+| **Byte18Bit02** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 18 - Bit 2 |
+| **Byte18Bit03** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 18 - Bit 3 |
+| **Byte18Bit04** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 18 - Bit 4 |
+| **Byte18Bit05** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 18 - Bit 5 |
+| **Byte18Bit06** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 18 - Bit 6 |
+| **Byte18Bit07** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 18 - Bit 7 |
 
 ---
 <sub>Generated for library V0.0.49, specification V1.5.9.</sub>

@@ -10,27 +10,27 @@
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_ExchangeConfigurationFB().ParCmd.…`). M/O: mandatory or optional for the robot controller according to the specification; *(implicit)*: start value of an enumeration without initial value.
+The names are the same in Structured Text and in Python (`MC_ExchangeConfigurationFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
-| Name | Type | Default | M/O | Description |
-|---|---|---|:-:|---|
-| **Enable** | [BOOL](Reference-ElementaryDataTypes) |  |  | Set TRUE to activate / Set False to deactivate |
-| **Name** | [STRING(80)](Reference-ElementaryDataTypes) |  |  | User defined command name |
-| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode) | `SEQUENCE_PRIMARY` *(implicit)* |  | Execution Mode |
-| **Priority** | [PriorityLevel](Enumerations-PriorityLevel) | `VERY_HIGH` *(implicit)* |  | Priority |
-| **ParCmd** | [ExchangeConfigurationParCmd](FunctionBlocks-Additional-MC_ExchangeConfigurationFB#exchangeconfigurationparcmd) |  |  | Parameters of the command, see [ParCmd](#exchangeconfigurationparcmd) |
+| Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
+|---|---|:-:|---|
+| **Enable** | [BOOL](Reference-ElementaryDataTypes) |  | Set TRUE to activate / Set False to deactivate |
+| **Name** | [STRING(80)](Reference-ElementaryDataTypes) |  | User defined command name |
+| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode)<br>= `SEQUENCE_PRIMARY`&nbsp;¹ |  | Execution Mode |
+| **Priority** | [PriorityLevel](Enumerations-PriorityLevel)<br>= `VERY_HIGH`&nbsp;¹ |  | Priority |
+| **ParCmd** | [ExchangeConfigurationParCmd](FunctionBlocks-Additional-MC_ExchangeConfigurationFB#exchangeconfigurationparcmd) |  | Parameters of the command, see [ParCmd](#exchangeconfigurationparcmd) |
 
 ### In-outs
 
-| Name | Type | M/O | Description |
+| Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |---|---|:-:|---|
 | **AxesGroup** | [AxesGroup](Structures-AxesGroup) |  | Robot assignment of function |
 
 ### Outputs
 
-| Name | Type | M/O | Description |
+| Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |---|---|:-:|---|
 | **Enabled** | [BOOL](Reference-ElementaryDataTypes) |  | TRUE while function is active |
 | **Busy** | [BOOL](Reference-ElementaryDataTypes) |  | FB is being processed |
@@ -40,7 +40,7 @@ The names are the same in Structured Text and in Python (`MC_ExchangeConfigurati
 | **Error** | [BOOL](Reference-ElementaryDataTypes) |  | An error occurred during the execution of the command |
 | **ErrorID** | [WORD](Reference-ElementaryDataTypes) |  | ErrorID reported by RC for error identification according to Table 7-1 |
 | **ErrorIdEnum** | [RobotLibraryErrorIdEnum](Enumerations-RobotLibraryErrorIdEnum) |  |  |
-| **ErrorAddTxt** | [STRING(MAX_ADD_TEXT_LENGTH)](Reference-ElementaryDataTypes) |  |  |
+| **ErrorAddTxt** | [STRING(40)](Reference-ElementaryDataTypes) |  |  |
 | **WarningID** | [WORD](Reference-ElementaryDataTypes) |  | WarningID for warning identification reported during execution of command according to Table 7-3 |
 | **WarningIdEnum** | [RobotLibraryWarningIdEnum](Enumerations-RobotLibraryWarningIdEnum) |  |  |
 | **InfoID** | [WORD](Reference-ElementaryDataTypes) |  | InfoID for info identification reported during execution of command according to Table 7-5 |
@@ -50,25 +50,25 @@ The names are the same in Structured Text and in Python (`MC_ExchangeConfigurati
 
 ### ParCmd: ExchangeConfigurationParCmd
 
-| Member | Type | Default | M/O | Description |
-|---|---|---|:-:|---|
-| **LogLevel** | [LogLevel](Enumerations-LogLevel) |  |  | Defines up to which level of severity messages will be logged in the RC's server log |
-| **WaitAtBlendingZone** | [BOOL](Reference-ElementaryDataTypes) |  |  | Defines blending behavior for single move commands. One of the optional modes must be supported.<br>• 0 (default): Move to end position Robot moves exactly the target position independently of the selected "BlendingMode"<br>• 1: Wait at blending parameter Robot stops its movement when the specified blending parameter is reached |
-| **AllowSecSeqWhileSubprogram** | [BOOL](Reference-ElementaryDataTypes) |  |  | Allow a sequence switch from primary to secondary while a subprogram called via CallSubprogram (6.5.18) in the sequence is in progress |
-| **AllowDynamicBlending** | [BOOL](Reference-ElementaryDataTypes) |  |  | Allows blending when CallSubprogram is called in sequence and removed afterwards. For more information see chapter 6.5.21.<br>• 0 (default): Dynamic blending is prevented<br>• 1: Dynamic blending is allowed |
-| **DelayTime** | [UINT](Reference-ElementaryDataTypes) |  |  | Defines waiting time of RC between receiving a first move command when motion queue is empty and starting the first movement. See also chapter 5.6.8. |
-| **WaitForNrOfCmd** | [UINT](Reference-ElementaryDataTypes) |  |  | Define number of points required to calculate the blending. See also chapter 5.6.8. |
-| **LifeSignTimeOut** | [UINT](Reference-ElementaryDataTypes) | `50` |  | Maximum allowed time between incrementation of LifeSign before communication error.<br>• &lt;10 ms: Invalid<br>• 50 ms: default See also chapter 5.6.6.2. |
-| **SyncDelay** | [UINT](Reference-ElementaryDataTypes) |  |  | Defines a delay time between detecting an inconsistency of configuration data between server and client and executing the defined SyncReaction. Always positive. Default: 0 ms |
-| **SyncReaction** | [SyncReaction](Enumerations-SyncReaction) | `NO_REACTION` *(implicit)* |  | Specifies system reaction in case inconsistency of synchronization data is detected according to Table 6-81. For more information refer to chapter 5.6.7.2 |
-| **DataInSync** | [DataInSync](Structures-DataInSync) |  |  | Datas which are synchronized |
-| **DataEnableSync** | [DataEnableSync](Structures-DataEnableSync) |  |  | Enable datas to synchronize |
+| Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
+|---|---|:-:|---|
+| **LogLevel** | [LogLevel](Enumerations-LogLevel) |  | Defines up to which level of severity messages will be logged in the RC's server log |
+| **WaitAtBlendingZone** | [BOOL](Reference-ElementaryDataTypes) |  | Defines blending behavior for single move commands. One of the optional modes must be supported.<br>• 0 (default): Move to end position Robot moves exactly the target position independently of the selected "BlendingMode"<br>• 1: Wait at blending parameter Robot stops its movement when the specified blending parameter is reached |
+| **AllowSecSeqWhileSubprogram** | [BOOL](Reference-ElementaryDataTypes) |  | Allow a sequence switch from primary to secondary while a subprogram called via CallSubprogram (6.5.18) in the sequence is in progress |
+| **AllowDynamicBlending** | [BOOL](Reference-ElementaryDataTypes) |  | Allows blending when CallSubprogram is called in sequence and removed afterwards. For more information see chapter 6.5.21.<br>• 0 (default): Dynamic blending is prevented<br>• 1: Dynamic blending is allowed |
+| **DelayTime** | [UINT](Reference-ElementaryDataTypes) |  | Defines waiting time of RC between receiving a first move command when motion queue is empty and starting the first movement. See also chapter 5.6.8. |
+| **WaitForNrOfCmd** | [UINT](Reference-ElementaryDataTypes) |  | Define number of points required to calculate the blending. See also chapter 5.6.8. |
+| **LifeSignTimeOut** | [UINT](Reference-ElementaryDataTypes)<br>= `50` |  | Maximum allowed time between incrementation of LifeSign before communication error.<br>• &lt;10 ms: Invalid<br>• 50 ms: default See also chapter 5.6.6.2. |
+| **SyncDelay** | [UINT](Reference-ElementaryDataTypes) |  | Defines a delay time between detecting an inconsistency of configuration data between server and client and executing the defined SyncReaction. Always positive. Default: 0 ms |
+| **SyncReaction** | [SyncReaction](Enumerations-SyncReaction)<br>= `NO_REACTION`&nbsp;¹ |  | Specifies system reaction in case inconsistency of synchronization data is detected according to Table 6-81. For more information refer to chapter 5.6.7.2 |
+| **DataInSync** | [DataInSync](Structures-DataInSync) |  | Datas which are synchronized |
+| **DataEnableSync** | [DataEnableSync](Structures-DataEnableSync) |  | Enable datas to synchronize |
 
 <a id="exchangeconfigurationoutcmd"></a>
 
 ### OutCmd: ExchangeConfigurationOutCmd
 
-| Member | Type | M/O | Description |
+| Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |---|---|:-:|---|
 | **LengthACR** | [UINT](Reference-ElementaryDataTypes) |  | Returns a metric of how many CMDs it can receive and manage at the same time |
 | **HighestToolIndex** | [USINT](Reference-ElementaryDataTypes) |  | Highest index of available tools on the RC. |

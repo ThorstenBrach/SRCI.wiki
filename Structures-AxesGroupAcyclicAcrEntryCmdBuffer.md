@@ -6,13 +6,13 @@
 
 ## Members
 
-| Member | Type | Default | M/O | Description |
-|---|---|---|:-:|---|
-| **Timestamp** | [SystemTime](Structures-SystemTime) |  |  | Timestamp |
-| **State** | [BufferStateCmd](Enumerations-BufferStateCmd) | `EMPTY` *(implicit)* |  | Buffer state |
-| **Payload** | ARRAY[0..RobotLibraryParameter.PARAMETER_PAYLOAD_MAX] OF [BYTE](Reference-ElementaryDataTypes) |  |  | Payload defined by type per CMD definition. Processed by Appl. Layer Task. |
-| **PayloadLen** | [UDINT](Reference-ElementaryDataTypes) |  |  | Payload length |
-| **PayLoadPtr** | [UINT](Reference-ElementaryDataTypes) |  |  | Payload poiner position |
+| Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
+|---|---|:-:|---|
+| **Timestamp** | [SystemTime](Structures-SystemTime) |  | Timestamp |
+| **State** | [BufferStateCmd](Enumerations-BufferStateCmd)<br>= `EMPTY`&nbsp;¹ |  | Buffer state |
+| **Payload** | ARRAY[0..PARAMETER_PAYLOAD_MAX] OF<br>[BYTE](Reference-ElementaryDataTypes) |  | Payload defined by type per CMD definition. Processed by Appl. Layer Task. |
+| **PayloadLen** | [UDINT](Reference-ElementaryDataTypes) |  | Payload length |
+| **PayLoadPtr** | [UINT](Reference-ElementaryDataTypes) |  | Payload poiner position |
 
 ---
 <sub>Generated for library V0.0.49, specification V1.5.9.</sub>

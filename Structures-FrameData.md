@@ -6,16 +6,16 @@
 
 ## Members
 
-| Member | Type | Default | M/O | Description |
-|---|---|---|:-:|---|
-| **Timestamp** | [IEC_TIMESTAMP](Structures-IEC_TIMESTAMP) |  |  | Timestamp |
-| **ReferenceFrame** | [USINT](Reference-ElementaryDataTypes) |  |  | Frame to which the shifting and rotation is relative M |
-| **X** | [REAL](Reference-ElementaryDataTypes) | `0` |  | Origin of the coordinate system relative to the BCS/WCS/UCS X value \[mm] |
-| **Y** | [REAL](Reference-ElementaryDataTypes) | `0` |  | Origin of the coordinate system relative to the BCS/WCS/UCS Y value \[mm] |
-| **Z** | [REAL](Reference-ElementaryDataTypes) | `0` |  | Origin of the coordinate system relative to the BCS/WCS/UCS Z value \[mm] |
-| **Rx** | [REAL](Reference-ElementaryDataTypes) | `0` |  | Orientation of the coordinate system relative to the BCS/WCS/UCS Rx value \[°] |
-| **Ry** | [REAL](Reference-ElementaryDataTypes) | `0` |  | Rx value \[°] |
-| **Rz** | [REAL](Reference-ElementaryDataTypes) | `0` |  | Rx value \[°] |
+| Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
+|---|---|:-:|---|
+| **Timestamp** | [IEC_TIMESTAMP](Structures-IEC_TIMESTAMP) |  | Timestamp |
+| **ReferenceFrame** | [USINT](Reference-ElementaryDataTypes) |  | Frame to which the shifting and rotation is relative M |
+| **X** | [REAL](Reference-ElementaryDataTypes)<br>= `0` |  | Origin of the coordinate system relative to the BCS/WCS/UCS X value \[mm] |
+| **Y** | [REAL](Reference-ElementaryDataTypes)<br>= `0` |  | Origin of the coordinate system relative to the BCS/WCS/UCS Y value \[mm] |
+| **Z** | [REAL](Reference-ElementaryDataTypes)<br>= `0` |  | Origin of the coordinate system relative to the BCS/WCS/UCS Z value \[mm] |
+| **Rx** | [REAL](Reference-ElementaryDataTypes)<br>= `0` |  | Orientation of the coordinate system relative to the BCS/WCS/UCS Rx value \[°] |
+| **Ry** | [REAL](Reference-ElementaryDataTypes)<br>= `0` |  | Rx value \[°] |
+| **Rz** | [REAL](Reference-ElementaryDataTypes)<br>= `0` |  | Rx value \[°] |
 
 ---
 <sub>Generated for library V0.0.49, specification V1.5.9.</sub>

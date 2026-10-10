@@ -10,28 +10,28 @@
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_RedefineTrackingPosFB().ParCmd.…`). M/O: mandatory or optional for the robot controller according to the specification; *(implicit)*: start value of an enumeration without initial value.
+The names are the same in Structured Text and in Python (`MC_RedefineTrackingPosFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
-| Name | Type | Default | M/O | Description |
-|---|---|---|:-:|---|
-| **Execute** | [BOOL](Reference-ElementaryDataTypes) |  | M | Start of the command at the rising edge |
-| **Name** | [STRING(80)](Reference-ElementaryDataTypes) |  | M | User defined command name |
-| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode) | `SEQUENCE_PRIMARY` *(implicit)* |  | Execution Mode |
-| **Priority** | [PriorityLevel](Enumerations-PriorityLevel) | `VERY_HIGH` *(implicit)* |  | Priority |
-| **ProcessingMode** | [ProcessingMode](Enumerations-ProcessingMode) | `BUFFERED` *(implicit)* | M | Relates to ListenerID &gt;0: |
-| **ParCmd** | [RedefineTrackingPosParCmd](FunctionBlocks-ConveyorTracking-MC_RedefineTrackingPosFB#redefinetrackingposparcmd) |  |  | Parameters of the command, see [ParCmd](#redefinetrackingposparcmd) |
+| Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
+|---|---|:-:|---|
+| **Execute** | [BOOL](Reference-ElementaryDataTypes) | M | Start of the command at the rising edge |
+| **Name** | [STRING(80)](Reference-ElementaryDataTypes) | M | User defined command name |
+| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode)<br>= `SEQUENCE_PRIMARY`&nbsp;¹ |  | Execution Mode |
+| **Priority** | [PriorityLevel](Enumerations-PriorityLevel)<br>= `VERY_HIGH`&nbsp;¹ |  | Priority |
+| **ProcessingMode** | [ProcessingMode](Enumerations-ProcessingMode)<br>= `BUFFERED`&nbsp;¹ | M | Relates to ListenerID &gt;0: |
+| **ParCmd** | [RedefineTrackingPosParCmd](FunctionBlocks-ConveyorTracking-MC_RedefineTrackingPosFB#redefinetrackingposparcmd) |  | Parameters of the command, see [ParCmd](#redefinetrackingposparcmd) |
 
 ### In-outs
 
-| Name | Type | M/O | Description |
+| Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |---|---|:-:|---|
 | **AxesGroup** | [AxesGroup](Structures-AxesGroup) | M | Robot assignment of function |
 
 ### Outputs
 
-| Name | Type | M/O | Description |
+| Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |---|---|:-:|---|
 | **Done** | [BOOL](Reference-ElementaryDataTypes) | M | The command has been completed successfully |
 | **Busy** | [BOOL](Reference-ElementaryDataTypes) | M | FB is being processed |
@@ -41,7 +41,7 @@ The names are the same in Structured Text and in Python (`MC_RedefineTrackingPos
 | **Error** | [BOOL](Reference-ElementaryDataTypes) | M | An error occurred during the execution of the command |
 | **ErrorID** | [WORD](Reference-ElementaryDataTypes) | M | ErrorID reported by RC for error identification according to Table 7-1 |
 | **ErrorIdEnum** | [RobotLibraryErrorIdEnum](Enumerations-RobotLibraryErrorIdEnum) |  |  |
-| **ErrorAddTxt** | [STRING(MAX_ADD_TEXT_LENGTH)](Reference-ElementaryDataTypes) |  |  |
+| **ErrorAddTxt** | [STRING(40)](Reference-ElementaryDataTypes) |  |  |
 | **WarningID** | [WORD](Reference-ElementaryDataTypes) |  | WarningID for warning identification reported during execution of command according to Table 7-3 |
 | **WarningIdEnum** | [RobotLibraryWarningIdEnum](Enumerations-RobotLibraryWarningIdEnum) |  |  |
 | **InfoID** | [WORD](Reference-ElementaryDataTypes) |  | InfoID for info identification reported during execution of command according to Table 7-5 |
@@ -51,21 +51,21 @@ The names are the same in Structured Text and in Python (`MC_RedefineTrackingPos
 
 ### ParCmd: RedefineTrackingPosParCmd
 
-| Member | Type | Default | M/O | Description |
-|---|---|---|:-:|---|
-| **ConveyorNo** | [USINT](Reference-ElementaryDataTypes) |  | M | Index of assigned conveyor |
-| **InitObjectPosition** | ARRAY[0..5] OF [REAL](Reference-ElementaryDataTypes) |  | M | Relates to ListenerID = 0: Define initial work piece position relative to the conveyor belt origin:<br>• Origin (X, Y, Z in mm)<br>• Orientation (RX, RY, RZ in degree) For more information refer to chapter 5.5.14. |
-| **TrackingOffset** | [REAL](Reference-ElementaryDataTypes) |  | M | Relates to ListenerID = 0: Travel distance of assigned UCS between work piece detection (InitObjectPosition) and execution of this command. |
-| **StartIndexInitPosition** | [USINT](Reference-ElementaryDataTypes) |  |  | Relates to ListenerID &gt;0 Start index of real registers containing InitObjectPosition for trigger-based execution. |
-| **FrameNo** | [USINT](Reference-ElementaryDataTypes) |  | M | Define the index number of the UCS that is assigned to the conveyor by the function "ConveyorTracking". For more information refer to chapter 5.5.14. |
-| **IndexTrackingOffset** | [USINT](Reference-ElementaryDataTypes) |  | O | Relates to ListenerID &gt;0 Index of real register containing TrackingOffset for trigger-based execution |
-| **ListenerID** | [SINT](Reference-ElementaryDataTypes) |  | M | ID of associated trigger function:<br>• 0: No Trigger (default): No trigger related behavior<br>• &gt;0: Trigger: o Start executing, when the trigger function with the identical EmitterID is triggered. Always positive. For more information, see chapter 5.5.12 Triggers |
+| Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
+|---|---|:-:|---|
+| **ConveyorNo** | [USINT](Reference-ElementaryDataTypes) | M | Index of assigned conveyor |
+| **InitObjectPosition** | ARRAY[0..5] OF<br>[REAL](Reference-ElementaryDataTypes) | M | Relates to ListenerID = 0: Define initial work piece position relative to the conveyor belt origin:<br>• Origin (X, Y, Z in mm)<br>• Orientation (RX, RY, RZ in degree) For more information refer to chapter 5.5.14. |
+| **TrackingOffset** | [REAL](Reference-ElementaryDataTypes) | M | Relates to ListenerID = 0: Travel distance of assigned UCS between work piece detection (InitObjectPosition) and execution of this command. |
+| **StartIndexInitPosition** | [USINT](Reference-ElementaryDataTypes) |  | Relates to ListenerID &gt;0 Start index of real registers containing InitObjectPosition for trigger-based execution. |
+| **FrameNo** | [USINT](Reference-ElementaryDataTypes) | M | Define the index number of the UCS that is assigned to the conveyor by the function "ConveyorTracking". For more information refer to chapter 5.5.14. |
+| **IndexTrackingOffset** | [USINT](Reference-ElementaryDataTypes) | O | Relates to ListenerID &gt;0 Index of real register containing TrackingOffset for trigger-based execution |
+| **ListenerID** | [SINT](Reference-ElementaryDataTypes) | M | ID of associated trigger function:<br>• 0: No Trigger (default): No trigger related behavior<br>• &gt;0: Trigger: o Start executing, when the trigger function with the identical EmitterID is triggered. Always positive. For more information, see chapter 5.5.12 Triggers |
 
 <a id="redefinetrackingposoutcmd"></a>
 
 ### OutCmd: RedefineTrackingPosOutCmd
 
-| Member | Type | M/O | Description |
+| Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |---|---|:-:|---|
 | **OriginID** | [INT](Reference-ElementaryDataTypes) | M | Unique system-generated ID of the "Action" when the function is triggered.<br>• &gt;0: The "Action" is started by the trigger funcrion with identical FollowID.<br>• &lt;0: The "Action" is stopped by the trigger function with identical FollowID. For more information see chapter 5.5.12.4 EmitterID, ListenerID, FollowID and OriginID |
 | **InvocationCounter** | [USINT](Reference-ElementaryDataTypes) | M | Relates to ListenerID &gt;0 Number of successful trigger-based command invocations - For more information refer TO chapter 5.5.12.4 |

@@ -10,27 +10,27 @@
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_ReturnToPrimaryFB().ParCmd.…`). M/O: mandatory or optional for the robot controller according to the specification; *(implicit)*: start value of an enumeration without initial value.
+The names are the same in Structured Text and in Python (`MC_ReturnToPrimaryFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
-| Name | Type | Default | M/O | Description |
-|---|---|---|:-:|---|
-| **Enable** | [BOOL](Reference-ElementaryDataTypes) |  | M | Activate ReturnToPrimary |
-| **Name** | [STRING(80)](Reference-ElementaryDataTypes) |  | M | User defined command name |
-| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode) | `SEQUENCE_PRIMARY` *(implicit)* |  | Execution Mode |
-| **Priority** | [PriorityLevel](Enumerations-PriorityLevel) | `VERY_HIGH` *(implicit)* |  | Priority |
-| **ParCmd** | [ReturnToPrimaryParCmd](FunctionBlocks-BasicMove-MC_ReturnToPrimaryFB#returntoprimaryparcmd) |  |  | Parameters of the command, see [ParCmd](#returntoprimaryparcmd) |
+| Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
+|---|---|:-:|---|
+| **Enable** | [BOOL](Reference-ElementaryDataTypes) | M | Activate ReturnToPrimary |
+| **Name** | [STRING(80)](Reference-ElementaryDataTypes) | M | User defined command name |
+| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode)<br>= `SEQUENCE_PRIMARY`&nbsp;¹ |  | Execution Mode |
+| **Priority** | [PriorityLevel](Enumerations-PriorityLevel)<br>= `VERY_HIGH`&nbsp;¹ |  | Priority |
+| **ParCmd** | [ReturnToPrimaryParCmd](FunctionBlocks-BasicMove-MC_ReturnToPrimaryFB#returntoprimaryparcmd) |  | Parameters of the command, see [ParCmd](#returntoprimaryparcmd) |
 
 ### In-outs
 
-| Name | Type | M/O | Description |
+| Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |---|---|:-:|---|
 | **AxesGroup** | [AxesGroup](Structures-AxesGroup) | M | Robot assignment of function |
 
 ### Outputs
 
-| Name | Type | M/O | Description |
+| Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |---|---|:-:|---|
 | **Done** | [BOOL](Reference-ElementaryDataTypes) | M | The command has been completed successfully |
 | **Busy** | [BOOL](Reference-ElementaryDataTypes) | M | FB is being processed |
@@ -42,7 +42,7 @@ The names are the same in Structured Text and in Python (`MC_ReturnToPrimaryFB()
 | **Error** | [BOOL](Reference-ElementaryDataTypes) | M | An error occurred during the execution of the command |
 | **ErrorID** | [WORD](Reference-ElementaryDataTypes) | M | ErrorID reported by RC for error identification according to Table 7-1 |
 | **ErrorIdEnum** | [RobotLibraryErrorIdEnum](Enumerations-RobotLibraryErrorIdEnum) |  |  |
-| **ErrorAddTxt** | [STRING(MAX_ADD_TEXT_LENGTH)](Reference-ElementaryDataTypes) |  |  |
+| **ErrorAddTxt** | [STRING(40)](Reference-ElementaryDataTypes) |  |  |
 | **WarningID** | [WORD](Reference-ElementaryDataTypes) | M | WarningID for warning identification reported during execution of command according to Table 7-3 |
 | **WarningIdEnum** | [RobotLibraryWarningIdEnum](Enumerations-RobotLibraryWarningIdEnum) |  |  |
 | **InfoID** | [WORD](Reference-ElementaryDataTypes) |  | InfoID for info identification reported during execution of command according to Table 7-5 |
@@ -52,25 +52,25 @@ The names are the same in Structured Text and in Python (`MC_ReturnToPrimaryFB()
 
 ### ParCmd: ReturnToPrimaryParCmd
 
-| Member | Type | Default | M/O | Description |
-|---|---|---|:-:|---|
-| **ReturnMode** | [ReturnMode](Enumerations-ReturnMode) | `INTERRUPT_POSITION` *(implicit)* | M | Defines target position when function is executed:<br>• 0: Interrupt position (default) - Returns to position active,  when interrupt was executed<br>• 1: End position                 - Returns to target position of interrupted segment |
-| **VelocityRate** | [REAL](Reference-ElementaryDataTypes) | `-1.0` | M | TCP velocity in % of nominal velocity<br>• &lt;0%: (default) - Use default velocity<br>• 0%:           - Use internal minimal velocity<br>• 100%:           - Use maximal reference velocity See chapter 5.5.7 Robot dynamics |
-| **AccelerationRate** | [REAL](Reference-ElementaryDataTypes) | `-1.0` | M | Acceleration for movement in % of nominal acceleration<br>• &lt;0%: (default) - Use default acceleration<br>• 0%:           - Use internal minimal acceleration<br>• 100%:           - Use maximal reference acceleration See chapter 5.5.7 Robot dynamics |
-| **DecelerationRate** | [REAL](Reference-ElementaryDataTypes) | `-1.0` | O | Deceleration for movement in % of nominal deceleration<br>• &lt;0%: (default) - Use default deceleration<br>• 0%:           - Use internal minimal deceleration<br>• 100%:           - Use maximal reference deceleration See chapter 5.5.7 Robot dynamics |
-| **JerkRate** | [REAL](Reference-ElementaryDataTypes) | `-1.0` | O | Jerk of the movement in % of nominal jerk<br>• &lt;0%: (default) - Use default jerk<br>• 0%:           - Use internal minimal jerk<br>• 100%:           - Use maximal reference jerk See chapter 5.5.7 Robot dynamics |
-| **ToolNo** | [USINT](Reference-ElementaryDataTypes) |  | M | Index of tool<br>• 0: Flange (default)<br>• 1..254: Tool frames |
-| **FrameNo** | [USINT](Reference-ElementaryDataTypes) |  | M | Index of frame<br>• 0: WCS (default)<br>• 1..254: User frames |
-| **DistanceLimit** | [REAL](Reference-ElementaryDataTypes) |  |  | Parameter is used if it is greater than 0 (default): Maximum allowed distance between current position and target position according to ReturnMode. If calculated distance is beyond specified Limit, RC returns an error |
-| **TrajectoryMode** | [TrajectoryMode](Enumerations-TrajectoryMode) | `INVALID` *(implicit)* | M | Defines type of command movement. One of the optional modes must be supported |
-| **MoveTime** | [TIME](Reference-ElementaryDataTypes) |  |  | Parameter is used if it is greater than 0 (default)<br>• Velocity input is ignored<br>• Parameter defines the time for the movement to reach the target position Error is sent by the RC if the time cannot be kept |
-| **AllowDifferences** | [BOOL](Reference-ElementaryDataTypes) |  | M | Set TRUE to deactivate comparison of<br>• ToolData and FrameData<br>• ToolNo and PrimaryPosToolNo<br>• FrameNo and PrimaryPosFrameNo |
+| Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
+|---|---|:-:|---|
+| **ReturnMode** | [ReturnMode](Enumerations-ReturnMode)<br>= `INTERRUPT_POSITION`&nbsp;¹ | M | Defines target position when function is executed:<br>• 0: Interrupt position (default) - Returns to position active,  when interrupt was executed<br>• 1: End position                 - Returns to target position of interrupted segment |
+| **VelocityRate** | [REAL](Reference-ElementaryDataTypes)<br>= `-1.0` | M | TCP velocity in % of nominal velocity<br>• &lt;0%: (default) - Use default velocity<br>• 0%:           - Use internal minimal velocity<br>• 100%:           - Use maximal reference velocity See chapter 5.5.7 Robot dynamics |
+| **AccelerationRate** | [REAL](Reference-ElementaryDataTypes)<br>= `-1.0` | M | Acceleration for movement in % of nominal acceleration<br>• &lt;0%: (default) - Use default acceleration<br>• 0%:           - Use internal minimal acceleration<br>• 100%:           - Use maximal reference acceleration See chapter 5.5.7 Robot dynamics |
+| **DecelerationRate** | [REAL](Reference-ElementaryDataTypes)<br>= `-1.0` | O | Deceleration for movement in % of nominal deceleration<br>• &lt;0%: (default) - Use default deceleration<br>• 0%:           - Use internal minimal deceleration<br>• 100%:           - Use maximal reference deceleration See chapter 5.5.7 Robot dynamics |
+| **JerkRate** | [REAL](Reference-ElementaryDataTypes)<br>= `-1.0` | O | Jerk of the movement in % of nominal jerk<br>• &lt;0%: (default) - Use default jerk<br>• 0%:           - Use internal minimal jerk<br>• 100%:           - Use maximal reference jerk See chapter 5.5.7 Robot dynamics |
+| **ToolNo** | [USINT](Reference-ElementaryDataTypes) | M | Index of tool<br>• 0: Flange (default)<br>• 1..254: Tool frames |
+| **FrameNo** | [USINT](Reference-ElementaryDataTypes) | M | Index of frame<br>• 0: WCS (default)<br>• 1..254: User frames |
+| **DistanceLimit** | [REAL](Reference-ElementaryDataTypes) |  | Parameter is used if it is greater than 0 (default): Maximum allowed distance between current position and target position according to ReturnMode. If calculated distance is beyond specified Limit, RC returns an error |
+| **TrajectoryMode** | [TrajectoryMode](Enumerations-TrajectoryMode)<br>= `INVALID`&nbsp;¹ | M | Defines type of command movement. One of the optional modes must be supported |
+| **MoveTime** | [TIME](Reference-ElementaryDataTypes) |  | Parameter is used if it is greater than 0 (default)<br>• Velocity input is ignored<br>• Parameter defines the time for the movement to reach the target position Error is sent by the RC if the time cannot be kept |
+| **AllowDifferences** | [BOOL](Reference-ElementaryDataTypes) | M | Set TRUE to deactivate comparison of<br>• ToolData and FrameData<br>• ToolNo and PrimaryPosToolNo<br>• FrameNo and PrimaryPosFrameNo |
 
 <a id="returntoprimaryoutcmd"></a>
 
 ### OutCmd: ReturnToPrimaryOutCmd
 
-| Member | Type | M/O | Description |
+| Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |---|---|:-:|---|
 | **RemainingDistance** | [REAL](Reference-ElementaryDataTypes) | O | Distance-to-go of the current job.<br>• -1: No valid value because move command is not yet active (valid values are pending) or not supported by RC<br>• &gt;0: Actual distance between current and target position<br>• 0: Target position reached |
 | **Progress** | [REAL](Reference-ElementaryDataTypes) | O | Percentage of already traversed distance of current job. If not supported : • -1 |

@@ -6,15 +6,15 @@
 
 ## Members
 
-| Member | Type | Default | M/O | Description |
-|---|---|---|:-:|---|
-| **ToolsInSync** | [BOOL](Reference-ElementaryDataTypes) |  |  | TRUE, if no tool has been modified |
-| **FramesInSync** | [BOOL](Reference-ElementaryDataTypes) |  |  | TRUE, if no frame has been modified |
-| **LoadsInSync** | [BOOL](Reference-ElementaryDataTypes) |  |  | TRUE, if no load has been modified |
-| **WorkAreasInSync** | [BOOL](Reference-ElementaryDataTypes) |  |  | TRUE, if no work area has been modified |
-| **SoftwareLimitsInSync** | [BOOL](Reference-ElementaryDataTypes) |  |  | TRUE, if no software limit has been modified |
-| **DefaultDynamicsInSync** | [BOOL](Reference-ElementaryDataTypes) |  |  | TRUE, if no default dynamic parameter has been modified |
-| **ReferenceDynamicsInSync** | [BOOL](Reference-ElementaryDataTypes) |  |  | TRUE, if no reference dynamic parameter has been modified |
+| Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
+|---|---|:-:|---|
+| **ToolsInSync** | [BOOL](Reference-ElementaryDataTypes) |  | TRUE, if no tool has been modified |
+| **FramesInSync** | [BOOL](Reference-ElementaryDataTypes) |  | TRUE, if no frame has been modified |
+| **LoadsInSync** | [BOOL](Reference-ElementaryDataTypes) |  | TRUE, if no load has been modified |
+| **WorkAreasInSync** | [BOOL](Reference-ElementaryDataTypes) |  | TRUE, if no work area has been modified |
+| **SoftwareLimitsInSync** | [BOOL](Reference-ElementaryDataTypes) |  | TRUE, if no software limit has been modified |
+| **DefaultDynamicsInSync** | [BOOL](Reference-ElementaryDataTypes) |  | TRUE, if no default dynamic parameter has been modified |
+| **ReferenceDynamicsInSync** | [BOOL](Reference-ElementaryDataTypes) |  | TRUE, if no reference dynamic parameter has been modified |
 
 ---
 <sub>Generated for library V0.0.49, specification V1.5.9.</sub>

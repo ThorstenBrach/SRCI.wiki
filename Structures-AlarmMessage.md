@@ -6,15 +6,15 @@
 
 ## Members
 
-| Member | Type | Default | M/O | Description |
-|---|---|---|:-:|---|
-| **Timestamp** | [SystemTime](Structures-SystemTime) |  |  | Timestamp |
-| **MessageType** | [MessageType](Enumerations-MessageType) | `RI` *(implicit)* |  | Type of message according to Table 5-46: |
-| **Severity** | [Severity](Enumerations-Severity) | `DEACTIVATE` *(implicit)* |  | Severity of message according to Table 5-47: Debug, Info, Warning, Error, Fatal error |
-| **MessageCode** | [DWORD](Reference-ElementaryDataTypes) |  |  | Code of messages |
-| **AcrID** | [UINT](Reference-ElementaryDataTypes) |  |  | Entry in the ACR of the command from which the message originated (0: no command) (ST-FIX F74: spec 5.5.11 Fig. 5-137) |
-| **CmdType** | [UINT](Reference-ElementaryDataTypes) |  |  | Type of the command from which the message originated (0: no command) (ST-FIX F74: spec 5.5.11 Fig. 5-137) |
-| **MessageText** | [STRING(RobotLibraryParameter.MESSAGE_TEXT_LEN)](Reference-ElementaryDataTypes) |  |  | Static text of message |
+| Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
+|---|---|:-:|---|
+| **Timestamp** | [SystemTime](Structures-SystemTime) |  | Timestamp |
+| **MessageType** | [MessageType](Enumerations-MessageType)<br>= `RI`&nbsp;¹ |  | Type of message according to Table 5-46: |
+| **Severity** | [Severity](Enumerations-Severity)<br>= `DEACTIVATE`&nbsp;¹ |  | Severity of message according to Table 5-47: Debug, Info, Warning, Error, Fatal error |
+| **MessageCode** | [DWORD](Reference-ElementaryDataTypes) |  | Code of messages |
+| **AcrID** | [UINT](Reference-ElementaryDataTypes) |  | Entry in the ACR of the command from which the message originated (0: no command) (ST-FIX F74: spec 5.5.11 Fig. 5-137) |
+| **CmdType** | [UINT](Reference-ElementaryDataTypes) |  | Type of the command from which the message originated (0: no command) (ST-FIX F74: spec 5.5.11 Fig. 5-137) |
+| **MessageText** | [STRING(MESSAGE_TEXT_LEN)](Reference-ElementaryDataTypes) |  | Static text of message |
 
 ---
 <sub>Generated for library V0.0.49, specification V1.5.9.</sub>

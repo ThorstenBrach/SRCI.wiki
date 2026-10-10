@@ -6,15 +6,15 @@
 
 ## Members
 
-| Member | Type | Default | M/O | Description |
-|---|---|---|:-:|---|
-| **Tool** | ARRAY[0..(RobotLibraryParameter.TOOL_MAX - 1)] OF [BOOL](Reference-ElementaryDataTypes) |  |  | indicates that tool data has changed |
-| **Frame** | ARRAY[0..(RobotLibraryParameter.FRAME_MAX - 1)] OF [BOOL](Reference-ElementaryDataTypes) |  |  | indicates that frame data has changed |
-| **Load** | ARRAY[0..(RobotLibraryParameter.LOAD_MAX - 1)] OF [BOOL](Reference-ElementaryDataTypes) |  |  | indicates that load data has changed |
-| **WorkArea** | ARRAY[0..(RobotLibraryParameter.WORK_AREAS_MAX - 1)] OF [BOOL](Reference-ElementaryDataTypes) |  |  | indicates that work area has changed |
-| **DefaultDynamics** | [BOOL](Reference-ElementaryDataTypes) |  |  | indicates that default dynamic has changed |
-| **ReferenceDynamics** | [BOOL](Reference-ElementaryDataTypes) |  |  | indicates that reference dynamic has changed |
-| **SwLimits** | [BOOL](Reference-ElementaryDataTypes) |  |  | indicates that software limits has changed |
+| Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
+|---|---|:-:|---|
+| **Tool** | ARRAY[0..(TOOL_MAX - 1)] OF<br>[BOOL](Reference-ElementaryDataTypes) |  | indicates that tool data has changed |
+| **Frame** | ARRAY[0..(FRAME_MAX - 1)] OF<br>[BOOL](Reference-ElementaryDataTypes) |  | indicates that frame data has changed |
+| **Load** | ARRAY[0..(LOAD_MAX - 1)] OF<br>[BOOL](Reference-ElementaryDataTypes) |  | indicates that load data has changed |
+| **WorkArea** | ARRAY[0..(WORK_AREAS_MAX - 1)] OF<br>[BOOL](Reference-ElementaryDataTypes) |  | indicates that work area has changed |
+| **DefaultDynamics** | [BOOL](Reference-ElementaryDataTypes) |  | indicates that default dynamic has changed |
+| **ReferenceDynamics** | [BOOL](Reference-ElementaryDataTypes) |  | indicates that reference dynamic has changed |
+| **SwLimits** | [BOOL](Reference-ElementaryDataTypes) |  | indicates that software limits has changed |
 
 ---
 <sub>Generated for library V0.0.49, specification V1.5.9.</sub>

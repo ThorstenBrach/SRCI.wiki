@@ -10,27 +10,27 @@
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_ForceControlFB().ParCmd.…`). M/O: mandatory or optional for the robot controller according to the specification; *(implicit)*: start value of an enumeration without initial value.
+The names are the same in Structured Text and in Python (`MC_ForceControlFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
-| Name | Type | Default | M/O | Description |
-|---|---|---|:-:|---|
-| **Enable** | [BOOL](Reference-ElementaryDataTypes) |  | M | Set TRUE to activate / Set False to deactivate |
-| **Name** | [STRING(80)](Reference-ElementaryDataTypes) |  | M | User defined command name |
-| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode) | `SEQUENCE_PRIMARY` *(implicit)* |  | Execution Mode |
-| **Priority** | [PriorityLevel](Enumerations-PriorityLevel) | `VERY_HIGH` *(implicit)* |  | Priority |
-| **ParCmd** | [ForceControlParCmd](FunctionBlocks-ForceControl-MC_ForceControlFB#forcecontrolparcmd) |  |  | Parameters of the command, see [ParCmd](#forcecontrolparcmd) |
+| Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
+|---|---|:-:|---|
+| **Enable** | [BOOL](Reference-ElementaryDataTypes) | M | Set TRUE to activate / Set False to deactivate |
+| **Name** | [STRING(80)](Reference-ElementaryDataTypes) | M | User defined command name |
+| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode)<br>= `SEQUENCE_PRIMARY`&nbsp;¹ |  | Execution Mode |
+| **Priority** | [PriorityLevel](Enumerations-PriorityLevel)<br>= `VERY_HIGH`&nbsp;¹ |  | Priority |
+| **ParCmd** | [ForceControlParCmd](FunctionBlocks-ForceControl-MC_ForceControlFB#forcecontrolparcmd) |  | Parameters of the command, see [ParCmd](#forcecontrolparcmd) |
 
 ### In-outs
 
-| Name | Type | M/O | Description |
+| Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |---|---|:-:|---|
 | **AxesGroup** | [AxesGroup](Structures-AxesGroup) | M | Robot assignment of function |
 
 ### Outputs
 
-| Name | Type | M/O | Description |
+| Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |---|---|:-:|---|
 | **Enabled** | [BOOL](Reference-ElementaryDataTypes) |  | TRUE while function is active |
 | **Valid** | [BOOL](Reference-ElementaryDataTypes) |  | TRUE, while the following outputs return valid values:<br>• ForceStatus |
@@ -41,7 +41,7 @@ The names are the same in Structured Text and in Python (`MC_ForceControlFB().Pa
 | **Error** | [BOOL](Reference-ElementaryDataTypes) | M | An error occurred during the execution of the command |
 | **ErrorID** | [WORD](Reference-ElementaryDataTypes) |  | ErrorID reported by RC for error identification according to Table 7-1 |
 | **ErrorIdEnum** | [RobotLibraryErrorIdEnum](Enumerations-RobotLibraryErrorIdEnum) |  |  |
-| **ErrorAddTxt** | [STRING(MAX_ADD_TEXT_LENGTH)](Reference-ElementaryDataTypes) |  |  |
+| **ErrorAddTxt** | [STRING(40)](Reference-ElementaryDataTypes) |  |  |
 | **WarningID** | [WORD](Reference-ElementaryDataTypes) |  | WarningID for warning identification reported during execution of command according to Table 7-3 |
 | **WarningIdEnum** | [RobotLibraryWarningIdEnum](Enumerations-RobotLibraryWarningIdEnum) |  |  |
 | **InfoID** | [WORD](Reference-ElementaryDataTypes) |  | InfoID for info identification reported during execution of command according to Table 7-5 |
@@ -51,32 +51,32 @@ The names are the same in Structured Text and in Python (`MC_ForceControlFB().Pa
 
 ### ParCmd: ForceControlParCmd
 
-| Member | Type | Default | M/O | Description |
-|---|---|---|:-:|---|
-| **ReferenceType** | [ReferenceType](Enumerations-ReferenceType) | `TOOL` *(implicit)* | M | Defines type of reference of Force and Torque (at least one option must be supported) |
-| **SensorValue** | ARRAY[0..5] OF [REAL](Reference-ElementaryDataTypes) |  | M | Relates to ConnectionMode 1 and 2 (Sensor connected to PLC). Currently applied force and torque detected by sensor according to ReferenceType, ToolNo and FrameNo.<br>• \[0]: X-Axis<br>• \[1]: Y-Axis<br>• \[2]: Z- Axis<br>• \[3]: Rotation around X-Axis (RX)<br>• \[4]: Rotation around Y-Axis (RY)<br>• \[5]: Rotation around Z- Axis (RZ) |
-| **TargetValue** | ARRAY[0..5] OF [REAL](Reference-ElementaryDataTypes) |  | M | Relates to ReferenceType 0 (Tool) and 1 (Frame): Force and torque to be applied by robot arm according to ReferenceType, ToolNo and FrameNo:<br>• \[0]: X-Axis<br>• \[1]: Y-Axis<br>• \[2]: Z- Axis<br>• \[3]: Rotation around X-Axis (RX)<br>• \[4]: Rotation around Y-Axis (RY)<br>• \[5]: Rotation around Z- Axis (RZ) Set TargetValue &lt;&gt;-99999.9999 (default) to define setpoint |
-| **ToolNo** | [USINT](Reference-ElementaryDataTypes) |  |  | Index of tool<br>• 0: Flange (default)<br>• 1..254: Tool frames |
-| **FrameNo** | [USINT](Reference-ElementaryDataTypes) |  |  | Define the index number of the UCS that will be assigned to the conveyor. For more information refer to chapter 5.5.14 |
-| **ConnectionMode** | [SensorConnectionMode](Enumerations-SensorConnectionMode) | `RC_SENSOR_ALGORITHM` *(implicit)* | M | Specifies encoder connection setup according to Table 6-713 (at least one option must be supported) |
-| **SensorFrame** | ARRAY[0..5] OF [REAL](Reference-ElementaryDataTypes) |  | M | Position of sensor relative to flange (FixedSensor FALSE) or relative to WCS (FixedSensor TRUE)<br>• \[0]: X-Axis<br>• \[1]: Y-Axis<br>• \[2]: Z- Axis<br>• \[3]: Rotation around X-Axis (RX)<br>• \[4]: Rotation around Y-Axis (RY)<br>• \[5]: Rotation around Z- Axis (RZ) |
-| **CalibrationData** | [USINT](Reference-ElementaryDataTypes) |  | M | Index of payload data containing mass, center of gravity, orientation and inertia relative to SensorFrame. Required to calibrate system for setting up gravity compensation and sensor offset. |
-| **TargetWindow** | [REAL](Reference-ElementaryDataTypes) |  | M | Tolerance of TargetValue within which currently applied force/torque will return ForceStatus "Specified force/torque reached" TRUE. |
-| **CompliantAxes** | [BYTE](Reference-ElementaryDataTypes) |  | M | Define axes whose position may be adjusted by the robot to apply specified force according to Table 6-711. |
-| **MaxVelocity** | [UINT](Reference-ElementaryDataTypes) |  | M | Maximum allowed TCP velocity for compliant axes in % of nominal velocity.<br>• 0% (default): no limit - RC internal limit applies<br>• &gt;0% use limit -  Specified limit applies<br>• 100% use maximal reference velocity For more information on nominal dynamics see chapter 5.5.7 Robot dynamics |
-| **MaxDeviation** | ARRAY[0..5] OF [REAL](Reference-ElementaryDataTypes) |  | M | Maximum allowed cartesian deviation according to ReferenceType, ToolNo and FrameNo. Set 0 (default) to not specify a limit in this axis direction.<br>• \[0]: Deviation in X-Direction in mm<br>• \[1]: Deviation in Y- direction in mm<br>• \[2]: Deviation in Z- direction in mm<br>• \[3]: Deviation in RX- direction in °<br>• \[4]: Deviation in RY- direction in °<br>• \[5]: Deviation in RZ- direction in ° |
-| **ErrorReaction** | [ErrorReaction](Enumerations-ErrorReaction) | `ABORT_AND_MOVE` *(implicit)* | O | Defines reaction in case ForceControl reports error during its execution Processing of active move command is continued without active ForceControl |
-| **ErrorReferenceType** | [ReferenceType](Enumerations-ReferenceType) | `TOOL` *(implicit)* | O | Relates to ErrorReaction 0 (Abort and move). Defines type of reference coordinate system of ErrorVector |
-| **ErrorVector** | ARRAY[0..5] OF [REAL](Reference-ElementaryDataTypes) |  | O | Relates to ErrorReaction 0 (Abort and move). Vector defining robot’s movement in case of incoming error according to ErrorReferenceType, ErrorToolNo and ErrorFrameNo.<br>• \[0]: X-Axis<br>• \[1]: Y-Axis<br>• \[2]: Z- Axis<br>• \[3]: Rotation around X-Axis (RX)<br>• \[4]: Rotation around Y-Axis (RY)<br>• \[5]: Rotation around Z-Axis (RZ) |
-| **ErrorToolNo** | [USINT](Reference-ElementaryDataTypes) |  | O | Relates to ErrorReaction 0 (Abort and move). Index of tool.<br>• 0 (default): Flange<br>• 1..254: Tool frames |
-| **ErrorFrameNo** | [USINT](Reference-ElementaryDataTypes) |  | O | Relates to ErrorReferenceType 1 (Frame)<br>• 0: WCS (default)<br>• 1..254: User frames |
-| **FixedSensor** | [BOOL](Reference-ElementaryDataTypes) |  | O | Defines sensor positioning:<br>• FALSE (default): Sensor mounted on flange<br>• TRUE: Sensor fixed |
+| Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
+|---|---|:-:|---|
+| **ReferenceType** | [ReferenceType](Enumerations-ReferenceType)<br>= `TOOL`&nbsp;¹ | M | Defines type of reference of Force and Torque (at least one option must be supported) |
+| **SensorValue** | ARRAY[0..5] OF<br>[REAL](Reference-ElementaryDataTypes) | M | Relates to ConnectionMode 1 and 2 (Sensor connected to PLC). Currently applied force and torque detected by sensor according to ReferenceType, ToolNo and FrameNo.<br>• \[0]: X-Axis<br>• \[1]: Y-Axis<br>• \[2]: Z- Axis<br>• \[3]: Rotation around X-Axis (RX)<br>• \[4]: Rotation around Y-Axis (RY)<br>• \[5]: Rotation around Z- Axis (RZ) |
+| **TargetValue** | ARRAY[0..5] OF<br>[REAL](Reference-ElementaryDataTypes) | M | Relates to ReferenceType 0 (Tool) and 1 (Frame): Force and torque to be applied by robot arm according to ReferenceType, ToolNo and FrameNo:<br>• \[0]: X-Axis<br>• \[1]: Y-Axis<br>• \[2]: Z- Axis<br>• \[3]: Rotation around X-Axis (RX)<br>• \[4]: Rotation around Y-Axis (RY)<br>• \[5]: Rotation around Z- Axis (RZ) Set TargetValue &lt;&gt;-99999.9999 (default) to define setpoint |
+| **ToolNo** | [USINT](Reference-ElementaryDataTypes) |  | Index of tool<br>• 0: Flange (default)<br>• 1..254: Tool frames |
+| **FrameNo** | [USINT](Reference-ElementaryDataTypes) |  | Define the index number of the UCS that will be assigned to the conveyor. For more information refer to chapter 5.5.14 |
+| **ConnectionMode** | [SensorConnectionMode](Enumerations-SensorConnectionMode)<br>= `RC_SENSOR_ALGORITHM`&nbsp;¹ | M | Specifies encoder connection setup according to Table 6-713 (at least one option must be supported) |
+| **SensorFrame** | ARRAY[0..5] OF<br>[REAL](Reference-ElementaryDataTypes) | M | Position of sensor relative to flange (FixedSensor FALSE) or relative to WCS (FixedSensor TRUE)<br>• \[0]: X-Axis<br>• \[1]: Y-Axis<br>• \[2]: Z- Axis<br>• \[3]: Rotation around X-Axis (RX)<br>• \[4]: Rotation around Y-Axis (RY)<br>• \[5]: Rotation around Z- Axis (RZ) |
+| **CalibrationData** | [USINT](Reference-ElementaryDataTypes) | M | Index of payload data containing mass, center of gravity, orientation and inertia relative to SensorFrame. Required to calibrate system for setting up gravity compensation and sensor offset. |
+| **TargetWindow** | [REAL](Reference-ElementaryDataTypes) | M | Tolerance of TargetValue within which currently applied force/torque will return ForceStatus "Specified force/torque reached" TRUE. |
+| **CompliantAxes** | [BYTE](Reference-ElementaryDataTypes) | M | Define axes whose position may be adjusted by the robot to apply specified force according to Table 6-711. |
+| **MaxVelocity** | [UINT](Reference-ElementaryDataTypes) | M | Maximum allowed TCP velocity for compliant axes in % of nominal velocity.<br>• 0% (default): no limit - RC internal limit applies<br>• &gt;0% use limit -  Specified limit applies<br>• 100% use maximal reference velocity For more information on nominal dynamics see chapter 5.5.7 Robot dynamics |
+| **MaxDeviation** | ARRAY[0..5] OF<br>[REAL](Reference-ElementaryDataTypes) | M | Maximum allowed cartesian deviation according to ReferenceType, ToolNo and FrameNo. Set 0 (default) to not specify a limit in this axis direction.<br>• \[0]: Deviation in X-Direction in mm<br>• \[1]: Deviation in Y- direction in mm<br>• \[2]: Deviation in Z- direction in mm<br>• \[3]: Deviation in RX- direction in °<br>• \[4]: Deviation in RY- direction in °<br>• \[5]: Deviation in RZ- direction in ° |
+| **ErrorReaction** | [ErrorReaction](Enumerations-ErrorReaction)<br>= `ABORT_AND_MOVE`&nbsp;¹ | O | Defines reaction in case ForceControl reports error during its execution Processing of active move command is continued without active ForceControl |
+| **ErrorReferenceType** | [ReferenceType](Enumerations-ReferenceType)<br>= `TOOL`&nbsp;¹ | O | Relates to ErrorReaction 0 (Abort and move). Defines type of reference coordinate system of ErrorVector |
+| **ErrorVector** | ARRAY[0..5] OF<br>[REAL](Reference-ElementaryDataTypes) | O | Relates to ErrorReaction 0 (Abort and move). Vector defining robot’s movement in case of incoming error according to ErrorReferenceType, ErrorToolNo and ErrorFrameNo.<br>• \[0]: X-Axis<br>• \[1]: Y-Axis<br>• \[2]: Z- Axis<br>• \[3]: Rotation around X-Axis (RX)<br>• \[4]: Rotation around Y-Axis (RY)<br>• \[5]: Rotation around Z-Axis (RZ) |
+| **ErrorToolNo** | [USINT](Reference-ElementaryDataTypes) | O | Relates to ErrorReaction 0 (Abort and move). Index of tool.<br>• 0 (default): Flange<br>• 1..254: Tool frames |
+| **ErrorFrameNo** | [USINT](Reference-ElementaryDataTypes) | O | Relates to ErrorReferenceType 1 (Frame)<br>• 0: WCS (default)<br>• 1..254: User frames |
+| **FixedSensor** | [BOOL](Reference-ElementaryDataTypes) | O | Defines sensor positioning:<br>• FALSE (default): Sensor mounted on flange<br>• TRUE: Sensor fixed |
 
 <a id="forcecontroloutcmd"></a>
 
 ### OutCmd: ForceControlOutCmd
 
-| Member | Type | M/O | Description |
+| Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |---|---|:-:|---|
 | **ForceStatus** | [ForceStatus](Structures-ForceStatus) |  | Current status of ForceControl and ForceLimit (chapter 6.5.25) according to Table 6-712 |
 

@@ -6,15 +6,15 @@
 
 ## Members
 
-| Member | Type | Default | M/O | Description |
-|---|---|---|:-:|---|
-| **ManufacturedID** | [UINT](Reference-ElementaryDataTypes) |  |  | Manufactured ID |
-| **OrderID** | [STRING(20)](Reference-ElementaryDataTypes) |  |  | Order ID |
-| **SerialNumber** | [STRING(16)](Reference-ElementaryDataTypes) |  |  | Serial Number |
-| **FirmwareVersion** | [STRING(8)](Reference-ElementaryDataTypes) |  |  | Firmware Version |
-| **InterfaceVersion** | [STRING(8)](Reference-ElementaryDataTypes) |  |  | Client Interface Version |
-| **SynchronizationModes** | [SynchronizationModes](Structures-SynchronizationModes) |  |  | Synchronization Modes |
-| **SyncUserInteraction** | [SyncUserInteraction](Structures-SyncUserInteraction) |  |  | Synchronization needs user interaction |
+| Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
+|---|---|:-:|---|
+| **ManufacturedID** | [UINT](Reference-ElementaryDataTypes) |  | Manufactured ID |
+| **OrderID** | [STRING(20)](Reference-ElementaryDataTypes) |  | Order ID |
+| **SerialNumber** | [STRING(16)](Reference-ElementaryDataTypes) |  | Serial Number |
+| **FirmwareVersion** | [STRING(8)](Reference-ElementaryDataTypes) |  | Firmware Version |
+| **InterfaceVersion** | [STRING(8)](Reference-ElementaryDataTypes) |  | Client Interface Version |
+| **SynchronizationModes** | [SynchronizationModes](Structures-SynchronizationModes) |  | Synchronization Modes |
+| **SyncUserInteraction** | [SyncUserInteraction](Structures-SyncUserInteraction) |  | Synchronization needs user interaction |
 
 ---
 <sub>Generated for library V0.0.49, specification V1.5.9.</sub>

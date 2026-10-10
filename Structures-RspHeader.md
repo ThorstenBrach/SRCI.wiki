@@ -6,12 +6,12 @@
 
 ## Members
 
-| Member | Type | Default | M/O | Description |
-|---|---|---|:-:|---|
-| **ParSeq** | [USINT](Reference-ElementaryDataTypes) |  |  | Parameter Sequence, used to identify sets of CMD parameter - For more information see chapter 5.6.4 |
-| **State** | [CmdMessageState](Enumerations-CmdMessageState) | `EMPTY` *(implicit)* |  | Actual state of the command - For more information and examples, see chapter 5.6.3.2 |
-| **AlarmMessageSeverity** | [Severity](Enumerations-Severity) | `DEACTIVATE` *(implicit)* |  | Severity of returned message according to .Table 5-47. |
-| **AlarmMessageCode** | [UINT](Reference-ElementaryDataTypes) |  |  | Message code for error/warning/info identification reported during execution of command according to<br>• Error: Table 7-1<br>• Warning: Table 7-3<br>• Info: Table 7-5 |
+| Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
+|---|---|:-:|---|
+| **ParSeq** | [USINT](Reference-ElementaryDataTypes) |  | Parameter Sequence, used to identify sets of CMD parameter - For more information see chapter 5.6.4 |
+| **State** | [CmdMessageState](Enumerations-CmdMessageState)<br>= `EMPTY`&nbsp;¹ |  | Actual state of the command - For more information and examples, see chapter 5.6.3.2 |
+| **AlarmMessageSeverity** | [Severity](Enumerations-Severity)<br>= `DEACTIVATE`&nbsp;¹ |  | Severity of returned message according to .Table 5-47. |
+| **AlarmMessageCode** | [UINT](Reference-ElementaryDataTypes) |  | Message code for error/warning/info identification reported during execution of command according to<br>• Error: Table 7-1<br>• Warning: Table 7-3<br>• Info: Table 7-5 |
 
 ---
 <sub>Generated for library V0.0.49, specification V1.5.9.</sub>

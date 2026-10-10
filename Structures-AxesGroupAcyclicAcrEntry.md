@@ -6,13 +6,13 @@
 
 ## Members
 
-| Member | Type | Default | M/O | Description |
-|---|---|---|:-:|---|
-| **UniqueID** | [UINT](Reference-ElementaryDataTypes) |  |  | Unique indentifier |
-| **State** | [ActiveCommandRegisterState](Enumerations-ActiveCommandRegisterState) | `IS_FREE` *(implicit)* |  | State of the command entry |
-| **Command** | ARRAY[1..2] OF [AxesGroupAcyclicAcrEntryCmdBuffer](Structures-AxesGroupAcyclicAcrEntryCmdBuffer) |  |  | Command data ( 1 = DataToSend 2 = DataInBuffer ) |
-| **Response** | ARRAY[1..2] OF [AxesGroupAcyclicAcrEntryRspBuffer](Structures-AxesGroupAcyclicAcrEntryRspBuffer) |  |  | response data ( 1 = DataRecv 2 = DataInRecvBuffer ) |
-| **pCommandFB** | `POINTER TO RobotLibraryBaseFB` |  |  | Pointer to the corresponding command-FB to enable a callback mechanism |
+| Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
+|---|---|:-:|---|
+| **UniqueID** | [UINT](Reference-ElementaryDataTypes) |  | Unique indentifier |
+| **State** | [ActiveCommandRegisterState](Enumerations-ActiveCommandRegisterState)<br>= `IS_FREE`&nbsp;¹ |  | State of the command entry |
+| **Command** | ARRAY[1..2] OF<br>[AxesGroupAcyclicAcrEntryCmdBuffer](Structures-AxesGroupAcyclicAcrEntryCmdBuffer) |  | Command data ( 1 = DataToSend 2 = DataInBuffer ) |
+| **Response** | ARRAY[1..2] OF<br>[AxesGroupAcyclicAcrEntryRspBuffer](Structures-AxesGroupAcyclicAcrEntryRspBuffer) |  | response data ( 1 = DataRecv 2 = DataInRecvBuffer ) |
+| **pCommandFB** | `POINTER TO RobotLibraryBaseFB` |  | Pointer to the corresponding command-FB to enable a callback mechanism |
 
 ---
 <sub>Generated for library V0.0.49, specification V1.5.9.</sub>

@@ -6,14 +6,14 @@
 
 ## Members
 
-| Member | Type | Default | M/O | Description |
-|---|---|---|:-:|---|
-| **J1** | [BOOL](Reference-ElementaryDataTypes) |  |  | Joint Axis 1 used |
-| **J2** | [BOOL](Reference-ElementaryDataTypes) |  |  | Joint Axis 2 used |
-| **J3** | [BOOL](Reference-ElementaryDataTypes) |  |  | Joint Axis 3 used |
-| **J4** | [BOOL](Reference-ElementaryDataTypes) |  |  | Joint Axis 4 used |
-| **J5** | [BOOL](Reference-ElementaryDataTypes) |  |  | Joint Axis 5 used |
-| **J6** | [BOOL](Reference-ElementaryDataTypes) |  |  | Joint Axis 6 used |
+| Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
+|---|---|:-:|---|
+| **J1** | [BOOL](Reference-ElementaryDataTypes) |  | Joint Axis 1 used |
+| **J2** | [BOOL](Reference-ElementaryDataTypes) |  | Joint Axis 2 used |
+| **J3** | [BOOL](Reference-ElementaryDataTypes) |  | Joint Axis 3 used |
+| **J4** | [BOOL](Reference-ElementaryDataTypes) |  | Joint Axis 4 used |
+| **J5** | [BOOL](Reference-ElementaryDataTypes) |  | Joint Axis 5 used |
+| **J6** | [BOOL](Reference-ElementaryDataTypes) |  | Joint Axis 6 used |
 
 ---
 <sub>Generated for library V0.0.49, specification V1.5.9.</sub>

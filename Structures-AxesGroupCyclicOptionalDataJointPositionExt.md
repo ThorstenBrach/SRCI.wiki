@@ -6,14 +6,14 @@
 
 ## Members
 
-| Member | Type | Default | M/O | Description |
-|---|---|---|:-:|---|
-| **E2** | [REAL](Reference-ElementaryDataTypes) |  |  | Position of second external axis |
-| **E3** | [REAL](Reference-ElementaryDataTypes) |  |  | Position of third external axis |
-| **E4** | [REAL](Reference-ElementaryDataTypes) |  |  | Position of fourth external axis |
-| **E5** | [REAL](Reference-ElementaryDataTypes) |  |  | Position of fifth external axis |
-| **E6** | [REAL](Reference-ElementaryDataTypes) |  |  | Position of sixth external axis |
-| **Active** | [BOOL](Reference-ElementaryDataTypes) |  |  | indicates that this optional parameter will be used |
+| Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
+|---|---|:-:|---|
+| **E2** | [REAL](Reference-ElementaryDataTypes) |  | Position of second external axis |
+| **E3** | [REAL](Reference-ElementaryDataTypes) |  | Position of third external axis |
+| **E4** | [REAL](Reference-ElementaryDataTypes) |  | Position of fourth external axis |
+| **E5** | [REAL](Reference-ElementaryDataTypes) |  | Position of fifth external axis |
+| **E6** | [REAL](Reference-ElementaryDataTypes) |  | Position of sixth external axis |
+| **Active** | [BOOL](Reference-ElementaryDataTypes) |  | indicates that this optional parameter will be used |
 
 ---
 <sub>Generated for library V0.0.49, specification V1.5.9.</sub>

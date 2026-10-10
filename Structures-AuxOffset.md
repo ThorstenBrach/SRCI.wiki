@@ -6,14 +6,14 @@
 
 ## Members
 
-| Member | Type | Default | M/O | Description |
-|---|---|---|:-:|---|
-| **X** | [REAL](Reference-ElementaryDataTypes) |  |  | Offset in X-Direction |
-| **Y** | [REAL](Reference-ElementaryDataTypes) |  |  | Offset in Y-direction |
-| **Z** | [REAL](Reference-ElementaryDataTypes) |  |  | Offset in Z-direction |
-| **Rx** | [REAL](Reference-ElementaryDataTypes) |  |  | Offset in Rx-Direction |
-| **Ry** | [REAL](Reference-ElementaryDataTypes) |  |  | Offset in Ry-direction |
-| **Rz** | [REAL](Reference-ElementaryDataTypes) |  |  | Offset in Rz-direction |
+| Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
+|---|---|:-:|---|
+| **X** | [REAL](Reference-ElementaryDataTypes) |  | Offset in X-Direction |
+| **Y** | [REAL](Reference-ElementaryDataTypes) |  | Offset in Y-direction |
+| **Z** | [REAL](Reference-ElementaryDataTypes) |  | Offset in Z-direction |
+| **Rx** | [REAL](Reference-ElementaryDataTypes) |  | Offset in Rx-Direction |
+| **Ry** | [REAL](Reference-ElementaryDataTypes) |  | Offset in Ry-direction |
+| **Rz** | [REAL](Reference-ElementaryDataTypes) |  | Offset in Rz-direction |
 
 ---
 <sub>Generated for library V0.0.49, specification V1.5.9.</sub>

@@ -6,15 +6,15 @@
 
 ## Members
 
-| Member | Type | Default | M/O | Description |
-|---|---|---|:-:|---|
-| **EnableSyncTool** | [BOOL](Reference-ElementaryDataTypes) | `TRUE` |  | Set TRUE (default), to activate the synchronizationrelated comparison mechanism for tool data |
-| **EnableSyncFrame** | [BOOL](Reference-ElementaryDataTypes) | `TRUE` |  | Set TRUE (default), to activate the synchronizationrelated comparison mechanism for frame data |
-| **EnableSyncLoad** | [BOOL](Reference-ElementaryDataTypes) | `TRUE` |  | Set TRUE (default), to activate the synchronizationrelated comparison mechanism for load data |
-| **EnableSyncWorkArea** | [BOOL](Reference-ElementaryDataTypes) | `TRUE` |  | Set TRUE (default), to activate the synchronizationrelated comparison mechanism for work area data |
-| **EnableSyncSWLimits** | [BOOL](Reference-ElementaryDataTypes) | `TRUE` |  | Set TRUE (default), to activate the synchronizationrelated comparison mechanism for software limits |
-| **EnableSyncDefaultDynamics** | [BOOL](Reference-ElementaryDataTypes) | `TRUE` |  | Set TRUE (default), to activate the synchronizationrelated comparison mechanism for default dynamics |
-| **EnableSyncReferenceDynamics** | [BOOL](Reference-ElementaryDataTypes) | `TRUE` |  | Set TRUE (default), to activate the synchronizationrelated comparison mechanism for reference dynamics |
+| Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
+|---|---|:-:|---|
+| **EnableSyncTool** | [BOOL](Reference-ElementaryDataTypes)<br>= `TRUE` |  | Set TRUE (default), to activate the synchronizationrelated comparison mechanism for tool data |
+| **EnableSyncFrame** | [BOOL](Reference-ElementaryDataTypes)<br>= `TRUE` |  | Set TRUE (default), to activate the synchronizationrelated comparison mechanism for frame data |
+| **EnableSyncLoad** | [BOOL](Reference-ElementaryDataTypes)<br>= `TRUE` |  | Set TRUE (default), to activate the synchronizationrelated comparison mechanism for load data |
+| **EnableSyncWorkArea** | [BOOL](Reference-ElementaryDataTypes)<br>= `TRUE` |  | Set TRUE (default), to activate the synchronizationrelated comparison mechanism for work area data |
+| **EnableSyncSWLimits** | [BOOL](Reference-ElementaryDataTypes)<br>= `TRUE` |  | Set TRUE (default), to activate the synchronizationrelated comparison mechanism for software limits |
+| **EnableSyncDefaultDynamics** | [BOOL](Reference-ElementaryDataTypes)<br>= `TRUE` |  | Set TRUE (default), to activate the synchronizationrelated comparison mechanism for default dynamics |
+| **EnableSyncReferenceDynamics** | [BOOL](Reference-ElementaryDataTypes)<br>= `TRUE` |  | Set TRUE (default), to activate the synchronizationrelated comparison mechanism for reference dynamics |
 
 ---
 <sub>Generated for library V0.0.49, specification V1.5.9.</sub>

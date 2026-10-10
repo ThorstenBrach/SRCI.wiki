@@ -6,15 +6,15 @@
 
 ## Members
 
-| Member | Type | Default | M/O | Description |
-|---|---|---|:-:|---|
-| **J1Turns** | [SINT](Reference-ElementaryDataTypes) |  |  | Turn number of J1 |
-| **J2Turns** | [SINT](Reference-ElementaryDataTypes) |  |  | Turn number of J2 |
-| **J3Turns** | [SINT](Reference-ElementaryDataTypes) |  |  | Turn number of J3 |
-| **J4Turns** | [SINT](Reference-ElementaryDataTypes) |  |  | Turn number of J4 |
-| **J5Turns** | [SINT](Reference-ElementaryDataTypes) |  |  | Turn number of J5 |
-| **J6Turns** | [SINT](Reference-ElementaryDataTypes) |  |  | Turn number of J6 |
-| **E1Turns** | [SINT](Reference-ElementaryDataTypes) |  |  | Turn number of E1 |
+| Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
+|---|---|:-:|---|
+| **J1Turns** | [SINT](Reference-ElementaryDataTypes) |  | Turn number of J1 |
+| **J2Turns** | [SINT](Reference-ElementaryDataTypes) |  | Turn number of J2 |
+| **J3Turns** | [SINT](Reference-ElementaryDataTypes) |  | Turn number of J3 |
+| **J4Turns** | [SINT](Reference-ElementaryDataTypes) |  | Turn number of J4 |
+| **J5Turns** | [SINT](Reference-ElementaryDataTypes) |  | Turn number of J5 |
+| **J6Turns** | [SINT](Reference-ElementaryDataTypes) |  | Turn number of J6 |
+| **E1Turns** | [SINT](Reference-ElementaryDataTypes) |  | Turn number of E1 |
 
 ---
 <sub>Generated for library V0.0.49, specification V1.5.9.</sub>

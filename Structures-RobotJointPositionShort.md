@@ -6,15 +6,15 @@
 
 ## Members
 
-| Member | Type | Default | M/O | Description |
-|---|---|---|:-:|---|
-| **J1** | [REAL](Reference-ElementaryDataTypes) |  |  | Position of first joint of the robot |
-| **J2** | [REAL](Reference-ElementaryDataTypes) |  |  | Position of second joint of the robot |
-| **J3** | [REAL](Reference-ElementaryDataTypes) |  |  | Position of third joint of the robot |
-| **J4** | [REAL](Reference-ElementaryDataTypes) |  |  | Position of fourth joint of the robot |
-| **J5** | [REAL](Reference-ElementaryDataTypes) |  |  | Position of fifth joint of the robot |
-| **J6** | [REAL](Reference-ElementaryDataTypes) |  |  | Position of sixth joint of the robot |
-| **E1** | [REAL](Reference-ElementaryDataTypes) |  |  | Position of first external axis |
+| Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
+|---|---|:-:|---|
+| **J1** | [REAL](Reference-ElementaryDataTypes) |  | Position of first joint of the robot |
+| **J2** | [REAL](Reference-ElementaryDataTypes) |  | Position of second joint of the robot |
+| **J3** | [REAL](Reference-ElementaryDataTypes) |  | Position of third joint of the robot |
+| **J4** | [REAL](Reference-ElementaryDataTypes) |  | Position of fourth joint of the robot |
+| **J5** | [REAL](Reference-ElementaryDataTypes) |  | Position of fifth joint of the robot |
+| **J6** | [REAL](Reference-ElementaryDataTypes) |  | Position of sixth joint of the robot |
+| **E1** | [REAL](Reference-ElementaryDataTypes) |  | Position of first external axis |
 
 ---
 <sub>Generated for library V0.0.49, specification V1.5.9.</sub>

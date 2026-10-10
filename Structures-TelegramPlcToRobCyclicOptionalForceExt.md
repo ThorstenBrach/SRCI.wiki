@@ -6,14 +6,14 @@
 
 ## Members
 
-| Member | Type | Default | M/O | Description |
-|---|---|---|:-:|---|
-| **E1** | [REAL](Reference-ElementaryDataTypes) |  |  | Force on the external axis 1 |
-| **E2** | [REAL](Reference-ElementaryDataTypes) |  |  | Force on the external axis 2 |
-| **E3** | [REAL](Reference-ElementaryDataTypes) |  |  | Force on the external axis 3 |
-| **E4** | [REAL](Reference-ElementaryDataTypes) |  |  | Force om the external axis 4 |
-| **E5** | [REAL](Reference-ElementaryDataTypes) |  |  | Force on the external axis 5 |
-| **E6** | [REAL](Reference-ElementaryDataTypes) |  |  | Force on the external axis 6 |
+| Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
+|---|---|:-:|---|
+| **E1** | [REAL](Reference-ElementaryDataTypes) |  | Force on the external axis 1 |
+| **E2** | [REAL](Reference-ElementaryDataTypes) |  | Force on the external axis 2 |
+| **E3** | [REAL](Reference-ElementaryDataTypes) |  | Force on the external axis 3 |
+| **E4** | [REAL](Reference-ElementaryDataTypes) |  | Force om the external axis 4 |
+| **E5** | [REAL](Reference-ElementaryDataTypes) |  | Force on the external axis 5 |
+| **E6** | [REAL](Reference-ElementaryDataTypes) |  | Force on the external axis 6 |
 
 ---
 <sub>Generated for library V0.0.49, specification V1.5.9.</sub>

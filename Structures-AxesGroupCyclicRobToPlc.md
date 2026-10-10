@@ -6,14 +6,14 @@
 
 ## Members
 
-| Member | Type | Default | M/O | Description |
-|---|---|---|:-:|---|
-| **SRCIVersion** | [VersionStruct](Structures-VersionStruct) |  |  | Version of SRCI specification Bit 0-4 : Minor version = Features        (0..31) Bit 5-7 : Major version = Breaking change (0..07) |
-| **LifeSign** | [BYTE](Reference-ElementaryDataTypes) |  |  | Connection alive signal |
-| **Reserved** | [BYTE](Reference-ElementaryDataTypes) |  |  | Reserved byte |
-| **TelegramState** | [TelegramState](Enumerations-TelegramState) | `UNDEFINED` *(implicit)* |  | Initialization and Telegram control state |
-| **StatusRobotArm** | [RaStatusWord](Structures-RaStatusWord) |  |  | Combination of various RA related states. |
-| **Override** | [UINT](Reference-ElementaryDataTypes) |  |  | Actual override in percentage encoding |
+| Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
+|---|---|:-:|---|
+| **SRCIVersion** | [VersionStruct](Structures-VersionStruct) |  | Version of SRCI specification Bit 0-4 : Minor version = Features        (0..31) Bit 5-7 : Major version = Breaking change (0..07) |
+| **LifeSign** | [BYTE](Reference-ElementaryDataTypes) |  | Connection alive signal |
+| **Reserved** | [BYTE](Reference-ElementaryDataTypes) |  | Reserved byte |
+| **TelegramState** | [TelegramState](Enumerations-TelegramState)<br>= `UNDEFINED`&nbsp;¹ |  | Initialization and Telegram control state |
+| **StatusRobotArm** | [RaStatusWord](Structures-RaStatusWord) |  | Combination of various RA related states. |
+| **Override** | [UINT](Reference-ElementaryDataTypes) |  | Actual override in percentage encoding |
 
 ---
 <sub>Generated for library V0.0.49, specification V1.5.9.</sub>

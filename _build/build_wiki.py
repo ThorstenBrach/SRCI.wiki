@@ -76,6 +76,85 @@ def cell(text: str) -> str:
     return t
 
 
+# Column widths: GitHub ignores CSS in wiki pages (and shrinks images in narrow cells), so every
+# column header carries a row of non-breaking spaces that sets the minimum width of the column.
+# All tables of one page use the same count per column title, so columns with the same title
+# line up from table to table; the description takes the rest of the page width.
+NBSP_PX = 4.4  # width of a non-breaking space in the wiki font (16 px)
+PAGE_WIDTH = 740  # px of cell content (page width minus cell padding) for a four-column table
+
+
+def _font(name: str, size: float) -> "ImageFont.FreeTypeFont | None":
+    for folder in ("/usr/share/fonts/truetype/liberation", "/usr/share/fonts/truetype/dejavu", "C:/Windows/Fonts"):
+        try:
+            return ImageFont.truetype(f"{folder}/{name}", size)  # type: ignore[no-any-return]
+        except (OSError, NameError):
+            continue
+    return None
+
+
+try:
+    from PIL import ImageFont
+
+    FONTS = {
+        "text": _font("LiberationSans-Regular.ttf", 16) or _font("arial.ttf", 16),
+        "bold": _font("LiberationSans-Bold.ttf", 16) or _font("arialbd.ttf", 16),
+        "code": _font("DejaVuSansMono.ttf", 13.6) or _font("consola.ttf", 13.6),
+    }
+except ImportError:  # without Pillow: average character widths
+    FONTS = {}
+
+
+def text_px(md: str) -> float:
+    """Width of one line of a table cell in the wiki font (Arial metrics, a little generous)."""
+    width = 0.0
+    for part in re.split(r"(`[^`]*`|\*\*[^*]*\*\*)", md):
+        if not part:
+            continue
+        if part.startswith("`"):
+            kind, text, extra = "code", part.strip("`"), 11.0
+        elif part.startswith("**"):
+            kind, text, extra = "bold", plain(part), 0.0
+        else:
+            kind, text, extra = "text", plain(part), 0.0
+        font = FONTS.get(kind)
+        size = font.getlength(text) if font else len(text) * {"code": 8.2, "bold": 9.4, "text": 8.6}[kind]
+        width += size * 1.10 + extra
+    return width
+
+
+def plain(md: str) -> str:
+    """Visible text of a Markdown cell (for width estimates)."""
+    t = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", md)
+    t = re.sub(r"<[^>]+>|[*`]|\\", "", t).replace("&nbsp;", " ")
+    return t
+
+
+def header(title: str, width: float) -> str:
+    return f"{title}<br>{'&nbsp;' * round(width / NBSP_PX)}"
+
+
+class Columns:
+    """Widths of the columns of all tables of one page."""
+
+    def __init__(self) -> None:
+        self.max: dict[str, float] = {}
+
+    def see(self, col: str, md: str, cap: float = 1e9) -> None:
+        # the longest line as the browser would show it without wrapping: then only the
+        # description column has room to grow, and the other columns keep the same width
+        w = min(cap, max((text_px(line) for line in md.split("<br>")), default=0.0))
+        self.max[col] = max(self.max.get(col, 0.0), w)
+
+    def widths(self, cols: list[str]) -> dict[str, float]:
+        out = {c: max(self.max.get(c, 0.0), 40.0) for c in cols if c != "description"}
+        if "mo" in out:
+            out["mo"] = 36.0
+        if "description" in cols:
+            out["description"] = max(180.0, PAGE_WIDTH - sum(out.values()))
+        return out
+
+
 class Wiki:
     def __init__(self, library: Library, out: Path) -> None:
         self.lib = library
@@ -119,14 +198,20 @@ class Wiki:
     def type_link(self, t: str) -> str:
         base = re.sub(r"^(ARRAY\[.*?\] OF |POINTER TO |REFERENCE TO )", "", t)
         base_name = re.sub(r"\(.*\)$", "", base)
-        prefix = t[: len(t) - len(base)]
+        prefix = svg.short_type(t[: len(t) - len(base)])
+        if prefix.startswith("ARRAY"):
+            prefix = prefix.rstrip() + "<br>"  # element type on its own line: narrower column
         shown = svg.short_type(t)
         if base_name in self.type_page:
             return f"{prefix}[{svg.short_type(base)}]({self.type_page[base_name]})"
         if base_name in self.local_types:
             return f"{prefix}[{base}]({self.local_types[base_name]}#{base.lower()})"
         if base_name.upper() in ELEMENTARY:
-            return f"{prefix}[{svg.short_type(base)}](Reference-ElementaryDataTypes)"
+            # STRING(RobotLibraryConstants.X): the constant is fixed, show its value
+            m = re.fullmatch(r"(\w+)\(RobotLibraryConstants\.(\w+)\)", base)
+            value = self.lib.constant("RobotLibraryConstants", m.group(2)) if m else ""
+            shown_base = f"{m.group(1)}({value})" if m and value else svg.short_type(base)
+            return f"{prefix}[{shown_base}](Reference-ElementaryDataTypes)"
         return f"`{shown}`"
 
     def default(self, v: Var) -> str:
@@ -135,7 +220,7 @@ class Wiki:
         t = self.lib.types.get(v.type)
         if t is not None and t.kind == "enum" and t.values:
             zero = next((e for e in t.values if e.value.strip() == "0"), t.values[0])
-            return f"`{zero.name}` *(implicit)*"
+            return f"`{zero.name}`&nbsp;¹"
         return ""
 
     def mo_map(self, fb: str) -> dict[str, str]:
@@ -171,16 +256,30 @@ class Wiki:
     def profile_tables(self) -> str:
         by_spec = {self.spec_name(fb.name).lower(): fb for fb in self.fbs}
         by_spec.setdefault("softswitchtcp", next((f for f in self.fbs if f.name == "MC_SoftSwitchTcpFB"), None))
-        out: list[str] = []
+        tables: list[tuple[str, list[tuple[str, str, str]]]] = []
+        cols = Columns()
         for profile, names in self.spec["profiles"].items():
-            out += [f'<a id="{profile.lower()}"></a>', "", f"## {profile}", "", "| Function | Block | Description |", "|---|---|---|"]
+            rows = []
             for n in names:
                 fb = by_spec.get(n.lower())
-                if fb is None:
-                    out.append(f"| {n} | *not in the library yet* | |")
-                else:
-                    out.append(f"| {n} | [{fb.name}]({self.fb_page[fb.name]}) | {cell(fb.doc)} |")
-            out.append("")
+                block = f"[{fb.name}]({self.fb_page[fb.name]})" if fb else "*not in the library yet*"
+                rows.append((n, block, cell(fb.doc) if fb else ""))
+                cols.see("function", n)
+                cols.see("block", block)
+            tables.append((profile, rows))
+        w = cols.widths(["function", "block", "description"])
+        out: list[str] = []
+        for profile, rows in tables:
+            out += [
+                f'<a id="{profile.lower()}"></a>',
+                "",
+                f"## {profile}",
+                "",
+                f"| {header('Function', w['function'])} | {header('Block', w['block'])} | {header('Description', w['description'])} |",
+                "|---|---|---|",
+                *[f"| {n} | {b} | {d} |" for n, b, d in rows],
+                "",
+            ]
         return "\n".join(out)
 
     # ------------------------------------------------------------ tables
@@ -193,26 +292,42 @@ class Wiki:
             return f"Results of the command, see [OutCmd](#{t.name.lower()})"
         return cell(v.doc)
 
-    def var_table(self, vs: list[Var], mo: dict[str, str], defaults: bool = True) -> list[str]:
-        if defaults:
-            out = ["| Name | Type | Default | M/O | Description |", "|---|---|---|:-:|---|"]
-        else:
-            out = ["| Name | Type | M/O | Description |", "|---|---|:-:|---|"]
+    PARAM_COLS = ["name", "type", "mo", "description"]
+    PARAM_TITLES = {"name": "Name", "type": "Type<br>= default", "mo": "M/O", "description": "Description"}
+
+    def param_rows(self, vs: list[Var], mo: dict[str, str], defaults: bool = True, member: bool = False) -> list[dict[str, str]]:
+        rows = []
         for v in vs:
-            default = f" {self.default(v)} |" if defaults else ""
-            out.append(f"| **{v.name}** | {self.type_link(v.type)} |{default} {mo.get(v.name, '')} | {self.var_doc(v)} |")
+            rows.append(
+                {
+                    "name": f"**{v.name}**",
+                    "type": self.type_link(v.type) + (f"<br>= {d}" if defaults and (d := self.default(v)) else ""),
+                    "mo": mo.get(v.name, ""),
+                    "description": cell(v.doc) if member else self.var_doc(v),
+                }
+            )
+        return rows
+
+    def see_rows(self, cols: Columns, rows: list[dict[str, str]]) -> None:
+        for r in rows:
+            cols.see("name", r["name"])
+            cols.see("type", r["type"])
+
+    def table(self, rows: list[dict[str, str]], widths: dict[str, float]) -> list[str]:
+        cols = self.PARAM_COLS
+        align = {"mo": ":-:"}
+        out = [
+            "| " + " | ".join(header(self.PARAM_TITLES[c], widths[c]) for c in cols) + " |",
+            "|" + "|".join(align.get(c, "---") for c in cols) + "|",
+        ]
+        out += ["| " + " | ".join(r[c] for c in cols) + " |" for r in rows]
         return out
 
-    def member_table(self, t: DataType, mo: dict[str, str] | None = None, defaults: bool = True) -> list[str]:
-        mo = mo or {}
-        if defaults:
-            out = ["| Member | Type | Default | M/O | Description |", "|---|---|---|:-:|---|"]
-        else:
-            out = ["| Member | Type | M/O | Description |", "|---|---|:-:|---|"]
-        for v in self.lib.members(t.name):
-            default = f" {self.default(v)} |" if defaults else ""
-            out.append(f"| **{v.name}** | {self.type_link(v.type)} |{default} {mo.get(v.name, '')} | {cell(v.doc)} |")
-        return out
+    def member_table(self, t: DataType, mo: dict[str, str] | None = None) -> list[str]:
+        rows = self.param_rows(self.lib.members(t.name), mo or {}, member=True)
+        cols = Columns()
+        self.see_rows(cols, rows)
+        return self.table(rows, cols.widths(self.PARAM_COLS))
 
     # ------------------------------------------------------------ pages
 
@@ -263,25 +378,35 @@ class Wiki:
             "## Parameters",
             "",
             "The names are the same in Structured Text and in Python "
-            f"(`{name}().ParCmd.…`). M/O: mandatory or optional for the robot controller according to the "
-            "specification; *(implicit)*: start value of an enumeration without initial value.",
+            f"(`{name}().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration "
+            "without initial value). M/O: mandatory or optional for the robot controller according to the "
+            "specification.",
             "",
         ]
+        tables: list[tuple[str, list[dict[str, str]], str]] = []  # title, rows, anchor
         if ins:
-            lines += ["### Inputs", "", *self.var_table(ins, mo), ""]
+            tables.append(("Inputs", self.param_rows(ins, mo), ""))
         if inouts:
-            lines += ["### In-outs", "", *self.var_table(inouts, mo, defaults=False), ""]
+            tables.append(("In-outs", self.param_rows(inouts, mo, defaults=False), ""))
         if outs:
-            lines += ["### Outputs", "", *self.var_table(outs, mo, defaults=False), ""]
+            tables.append(("Outputs", self.param_rows(outs, mo, defaults=False), ""))
         for v in visible:
             t = self.lib.types.get(v.type)
             if v.name in ("ParCmd", "OutCmd") and t is not None and t.kind == "struct":
-                members = self.lib.members(t.name)
-                lines += [f'<a id="{t.name.lower()}"></a>', "", f"### {v.name}: {t.name}", ""]
-                if members:
-                    lines += [*self.member_table(t, mo, defaults=v.name == "ParCmd"), ""]
-                else:
-                    lines += ["*No members: the command has no parameters / results.*", ""]
+                rows = self.param_rows(self.lib.members(t.name), mo, defaults=v.name == "ParCmd", member=True)
+                tables.append((f"{v.name}: {t.name}", rows, t.name.lower()))
+        cols = Columns()
+        for _, rows, _ in tables:
+            self.see_rows(cols, rows)
+        widths = cols.widths(self.PARAM_COLS)
+        for title, rows, anchor in tables:
+            if anchor:
+                lines += [f'<a id="{anchor}"></a>', ""]
+            lines += [f"### {title}", ""]
+            if rows:
+                lines += [*self.table(rows, widths), ""]
+            else:
+                lines += ["*No members: the command has no parameters / results.*", ""]
         internal = [v.name for v in iface if v.internal]
         if internal:
             lines += [

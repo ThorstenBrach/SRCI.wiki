@@ -6,14 +6,14 @@
 
 ## Members
 
-| Member | Type | Default | M/O | Description |
-|---|---|---|:-:|---|
-| **Alpha** | ARRAY[0..6] OF [REAL](Reference-ElementaryDataTypes) |  |  | DH parameter α for each joint - 0 If not supported |
-| **A** | ARRAY[0..6] OF [REAL](Reference-ElementaryDataTypes) |  |  | DH parameters A for each joint - 0 If not supported |
-| **D** | ARRAY[0..6] OF [REAL](Reference-ElementaryDataTypes) |  |  | DH parameters D for each joint - 0 If not supported |
-| **Theta** | ARRAY[0..6] OF [REAL](Reference-ElementaryDataTypes) |  |  | DH parameters Theta for each joint - 0 If not supported |
-| **PositiveJointDirection** | ARRAY[0..6] OF [BOOL](Reference-ElementaryDataTypes) |  |  | Positive joint direction of each joint. TRUE when positive joint direction points to the right. See also Figure 6-16. |
-| **JointZeroPosition** | ARRAY[0..6] OF [REAL](Reference-ElementaryDataTypes) |  |  | Offset of zero position of joint to zero position suggested by Figure 6-17. |
+| Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
+|---|---|:-:|---|
+| **Alpha** | ARRAY[0..6] OF<br>[REAL](Reference-ElementaryDataTypes) |  | DH parameter α for each joint - 0 If not supported |
+| **A** | ARRAY[0..6] OF<br>[REAL](Reference-ElementaryDataTypes) |  | DH parameters A for each joint - 0 If not supported |
+| **D** | ARRAY[0..6] OF<br>[REAL](Reference-ElementaryDataTypes) |  | DH parameters D for each joint - 0 If not supported |
+| **Theta** | ARRAY[0..6] OF<br>[REAL](Reference-ElementaryDataTypes) |  | DH parameters Theta for each joint - 0 If not supported |
+| **PositiveJointDirection** | ARRAY[0..6] OF<br>[BOOL](Reference-ElementaryDataTypes) |  | Positive joint direction of each joint. TRUE when positive joint direction points to the right. See also Figure 6-16. |
+| **JointZeroPosition** | ARRAY[0..6] OF<br>[REAL](Reference-ElementaryDataTypes) |  | Offset of zero position of joint to zero position suggested by Figure 6-17. |
 
 ---
 <sub>Generated for library V0.0.49, specification V1.5.9.</sub>

@@ -6,20 +6,20 @@
 
 ## Members
 
-| Member | Type | Default | M/O | Description |
-|---|---|---|:-:|---|
-| **X** | [REAL](Reference-ElementaryDataTypes) |  |  | TCP Position on the X-Axis |
-| **Y** | [REAL](Reference-ElementaryDataTypes) |  |  | TCP Position on the Y-Axis |
-| **Z** | [REAL](Reference-ElementaryDataTypes) |  |  | TCP Position on the Z-Axis |
-| **Rx** | [REAL](Reference-ElementaryDataTypes) |  |  | Rotation around the X-Axis (RX) |
-| **Ry** | [REAL](Reference-ElementaryDataTypes) |  |  | Rotation around the Y-Axis (RY) |
-| **Rz** | [REAL](Reference-ElementaryDataTypes) |  |  | Rotation around the Z-Axis (RZ) |
-| **Config** | [ArmConfigParameter](Structures-ArmConfigParameter) |  |  | Configuration data of the robot (Config) |
-| **TurnNumber** | [TurnNumber](Structures-TurnNumber) |  |  | Turn number of the axes (TurnNumber) |
-| **E1** | [REAL](Reference-ElementaryDataTypes) |  |  | Position of first external axis |
-| **Active** | [BOOL](Reference-ElementaryDataTypes) |  |  | indicates that this optional parameter will be used |
-| **CoordinateSystem** | [RobotCoordinateSystemParameters](Structures-RobotCoordinateSystemParameters) |  |  | corresponding coordinate systems |
-| **CurrentCoordinateSystem** | [RobotCoordinateSystemParameters](Structures-RobotCoordinateSystemParameters) |  |  | Tool and frame currently used by the RC (bytes 36..37 of the optional cyclic Cartesian position) (ST-FIX F59: CoordinateSystem is the tool/frame of the returned position (bytes 34..35), the currently used tool/frame needs an own field (spec table 5-89, 6.1.6)) |
+| Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
+|---|---|:-:|---|
+| **X** | [REAL](Reference-ElementaryDataTypes) |  | TCP Position on the X-Axis |
+| **Y** | [REAL](Reference-ElementaryDataTypes) |  | TCP Position on the Y-Axis |
+| **Z** | [REAL](Reference-ElementaryDataTypes) |  | TCP Position on the Z-Axis |
+| **Rx** | [REAL](Reference-ElementaryDataTypes) |  | Rotation around the X-Axis (RX) |
+| **Ry** | [REAL](Reference-ElementaryDataTypes) |  | Rotation around the Y-Axis (RY) |
+| **Rz** | [REAL](Reference-ElementaryDataTypes) |  | Rotation around the Z-Axis (RZ) |
+| **Config** | [ArmConfigParameter](Structures-ArmConfigParameter) |  | Configuration data of the robot (Config) |
+| **TurnNumber** | [TurnNumber](Structures-TurnNumber) |  | Turn number of the axes (TurnNumber) |
+| **E1** | [REAL](Reference-ElementaryDataTypes) |  | Position of first external axis |
+| **Active** | [BOOL](Reference-ElementaryDataTypes) |  | indicates that this optional parameter will be used |
+| **CoordinateSystem** | [RobotCoordinateSystemParameters](Structures-RobotCoordinateSystemParameters) |  | corresponding coordinate systems |
+| **CurrentCoordinateSystem** | [RobotCoordinateSystemParameters](Structures-RobotCoordinateSystemParameters) |  | Tool and frame currently used by the RC (bytes 36..37 of the optional cyclic Cartesian position) (ST-FIX F59: CoordinateSystem is the tool/frame of the returned position (bytes 34..35), the currently used tool/frame needs an own field (spec table 5-89, 6.1.6)) |
 
 ---
 <sub>Generated for library V0.0.49, specification V1.5.9.</sub>

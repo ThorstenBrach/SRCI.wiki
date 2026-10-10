@@ -10,29 +10,29 @@
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_MoveCircularCamFB().ParCmd.…`). M/O: mandatory or optional for the robot controller according to the specification; *(implicit)*: start value of an enumeration without initial value.
+The names are the same in Structured Text and in Python (`MC_MoveCircularCamFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
-| Name | Type | Default | M/O | Description |
-|---|---|---|:-:|---|
-| **Execute** | [BOOL](Reference-ElementaryDataTypes) |  | M | Start of the command at the rising edge |
-| **Name** | [STRING(80)](Reference-ElementaryDataTypes) |  | M | User defined command name |
-| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode) | `SEQUENCE_PRIMARY` *(implicit)* |  | Execution Mode |
-| **Priority** | [PriorityLevel](Enumerations-PriorityLevel) | `VERY_HIGH` *(implicit)* |  | Priority |
-| **AbortingMode** | [AbortingMode](Enumerations-AbortingMode) | `BUFFER` *(implicit)* | M | Parameter which determines the behavior towards the previously sent and still active or buffered commands |
-| **SequenceFlag** | [SequenceFlag](Enumerations-SequenceFlag) | `NO_SEQUENCE` *(implicit)* | M | Defines the target sequence in which the command will be executed |
-| **ParCmd** | [MoveCircularCamParCmd](FunctionBlocks-AdvancedMove-MC_MoveCircularCamFB#movecircularcamparcmd) |  |  | Parameters of the command, see [ParCmd](#movecircularcamparcmd) |
+| Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
+|---|---|:-:|---|
+| **Execute** | [BOOL](Reference-ElementaryDataTypes) | M | Start of the command at the rising edge |
+| **Name** | [STRING(80)](Reference-ElementaryDataTypes) | M | User defined command name |
+| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode)<br>= `SEQUENCE_PRIMARY`&nbsp;¹ |  | Execution Mode |
+| **Priority** | [PriorityLevel](Enumerations-PriorityLevel)<br>= `VERY_HIGH`&nbsp;¹ |  | Priority |
+| **AbortingMode** | [AbortingMode](Enumerations-AbortingMode)<br>= `BUFFER`&nbsp;¹ | M | Parameter which determines the behavior towards the previously sent and still active or buffered commands |
+| **SequenceFlag** | [SequenceFlag](Enumerations-SequenceFlag)<br>= `NO_SEQUENCE`&nbsp;¹ | M | Defines the target sequence in which the command will be executed |
+| **ParCmd** | [MoveCircularCamParCmd](FunctionBlocks-AdvancedMove-MC_MoveCircularCamFB#movecircularcamparcmd) |  | Parameters of the command, see [ParCmd](#movecircularcamparcmd) |
 
 ### In-outs
 
-| Name | Type | M/O | Description |
+| Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |---|---|:-:|---|
 | **AxesGroup** | [AxesGroup](Structures-AxesGroup) | M | Robot assignment of function |
 
 ### Outputs
 
-| Name | Type | M/O | Description |
+| Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |---|---|:-:|---|
 | **Done** | [BOOL](Reference-ElementaryDataTypes) | M | The command has been completed successfully |
 | **Busy** | [BOOL](Reference-ElementaryDataTypes) | M | FB is being processed |
@@ -44,7 +44,7 @@ The names are the same in Structured Text and in Python (`MC_MoveCircularCamFB()
 | **Error** | [BOOL](Reference-ElementaryDataTypes) | M | An error occurred during the execution of the command |
 | **ErrorID** | [WORD](Reference-ElementaryDataTypes) | M | ErrorID reported by RC for error identification according to Table 7-1 |
 | **ErrorIdEnum** | [RobotLibraryErrorIdEnum](Enumerations-RobotLibraryErrorIdEnum) |  |  |
-| **ErrorAddTxt** | [STRING(MAX_ADD_TEXT_LENGTH)](Reference-ElementaryDataTypes) |  |  |
+| **ErrorAddTxt** | [STRING(40)](Reference-ElementaryDataTypes) |  |  |
 | **WarningID** | [WORD](Reference-ElementaryDataTypes) | M | WarningID for warning identification reported during execution of command according to Table 7-3 |
 | **WarningIdEnum** | [RobotLibraryWarningIdEnum](Enumerations-RobotLibraryWarningIdEnum) |  |  |
 | **InfoID** | [WORD](Reference-ElementaryDataTypes) |  | InfoID for info identification reported during execution of command according to Table 7-5 |
@@ -54,40 +54,40 @@ The names are the same in Structured Text and in Python (`MC_MoveCircularCamFB()
 
 ### ParCmd: MoveCircularCamParCmd
 
-| Member | Type | Default | M/O | Description |
-|---|---|---|:-:|---|
-| **CircMode** | [CircMode](Enumerations-CircMode) | `BORDER` *(implicit)* | M | Specifies the meaning of the input parameter "AuxPoint". |
-| **AuxPoint** | [RobotCartesianPosition](Structures-RobotCartesianPosition) |  | M | Auxiliary position of the robot in the specified coordinate system, used in for the circle path calculation. |
-| **CircPlane** | [CircPlane](Enumerations-CircPlane) | `XZ_PLANE` *(implicit)* | M | Specifies the circle’s plane when CircMode = 2 is selected |
-| **Tolerance** | [REAL](Reference-ElementaryDataTypes) |  | O | Relates to CircMode =1: Permissible deviation of the distances from starting point to center point, from auxiliary point to center point and from end point to center point. These distances must be identical to travel a circular path. When the distance from a point to the center point is within the allowed deviation, the position of the center point is adjusted to the mean internally. If the deviation is greater than the specified Tolerance, the command returns an error. See also Figure 6-106. |
-| **EndPoint** | [RobotCartesianPosition](Structures-RobotCartesianPosition) |  | M | Absolute end position of the robot in the specified coordinate system. If "CircMode" = 2 this position is ignored |
-| **Angle** | [REAL](Reference-ElementaryDataTypes) |  | O | Angle is only used when "CircMode" = 2. The circular angle defines the end position of the circular motion. The circular path is defined by the angle, the center point ("AuxPoint") and the actual position. Always positive |
-| **PathChoice** | [PathChoice](Enumerations-PathChoice) | `CLOCKWISE` *(implicit)* | O | Choice of the path |
-| **VelocityRate** | [REAL](Reference-ElementaryDataTypes) | `-1.0` | M | TCP velocity in % of nominal velocity<br>• &lt;0%: (default) - Use default velocity<br>• 0%:           - Use internal minimal velocity<br>• 100%:           - Use maximal reference velocity See chapter 5.5.7 Robot dynamics |
-| **AccelerationRate** | [REAL](Reference-ElementaryDataTypes) | `-1.0` | M | Acceleration for movement in % of nominal acceleration<br>• &lt;0%: (default) - Use default acceleration<br>• 0%:           - Use internal minimal acceleration<br>• 100%:           - Use maximal reference acceleration See chapter 5.5.7 Robot dynamics |
-| **DecelerationRate** | [REAL](Reference-ElementaryDataTypes) | `-1.0` | O | Deceleration for movement in % of nominal deceleration<br>• &lt;0%: (default) - Use default deceleration<br>• 0%:           - Use internal minimal deceleration<br>• 100%:           - Use maximal reference deceleration See chapter 5.5.7 Robot dynamics |
-| **JerkRate** | [REAL](Reference-ElementaryDataTypes) | `-1.0` | O | Jerk of the movement in % of nominal jerk<br>• &lt;0%: (default) - Use default jerk<br>• 0%:           - Use internal minimal jerk<br>• 100%:           - Use maximal reference jerk See chapter 5.5.7 Robot dynamics |
-| **ToolNo** | [USINT](Reference-ElementaryDataTypes) |  |  | Index of tool<br>• 0: Flange (default)<br>• 1..254: Tool frames |
-| **FrameNo** | [USINT](Reference-ElementaryDataTypes) |  |  | Index of frame<br>• 0: WCS (default)<br>• 1..254: User frames |
-| **BlendingMode** | [BlendingMode](Enumerations-BlendingMode) | `EXACT_STOP` *(implicit)* | M | Parameter which determines the transition behavior at the end of the movement to be sent to the next command. The user can choose a transition type between exact stop and different blend possibilities |
-| **BlendingParameter** | ARRAY[0..1] OF [REAL](Reference-ElementaryDataTypes) | `[10, 0]` | M | Additional parameter for the blending mode, to define i.e. velocity limit (%) or blending radius |
-| **MoveTime** | [TIME](Reference-ElementaryDataTypes) |  |  | Parameter is used if it is greater than 0 (default)<br>• Velocity input is ignored<br>• Parameter defines the time for the movement to reach the target position Error is sent by the RC if the time cannot be kept |
-| **OriMode** | [OriMode](Enumerations-OriMode) | `LINEAR_INTERPOLATED` *(implicit)* | M | Parameter to describe how the orientation axes (RX, RY, RZ) will be interpolated during the movement |
-| **ConfigMode** | [ArmConfigParameter](Structures-ArmConfigParameter) |  | M | Defines the usage of the config byte inside the position according to Table 6-238 |
-| **TurnMode** | [TurnMode](Enumerations-TurnMode) | `USE_TURN_NUMBER` *(implicit)* | M | Defines the usage of the TurnNumber byte inside the position. |
-| **Index** | [USINT](Reference-ElementaryDataTypes) |  | M | Specifies the desired byte address that shall be written |
-| **OutputBitmask** | [BYTE](Reference-ElementaryDataTypes) |  | M | Specifies which output may be written |
-| **Value** | [BYTE](Reference-ElementaryDataTypes) |  | M | Value of Digital Output |
-| **RelativePosition** | [BOOL](Reference-ElementaryDataTypes) |  | M | Reference position for the trigger point (at least one option must be supported):<br>• 0: Start position (default) O<br>• 1: End position |
-| **TriggerDelay** | [UINT](Reference-ElementaryDataTypes) |  | M | Time delay \[ms] for the trigger point |
-| **TriggerDistance** | [REAL](Reference-ElementaryDataTypes) |  | M | Offset in percentage of the movement towards the trigger point in relation to the reference position |
-| **Manipulation** | [BOOL](Reference-ElementaryDataTypes) |  | M | Set TRUE to allow manipulation of this move command through superimposing functions. For more information see chapter 5.5.9.5 |
+| Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
+|---|---|:-:|---|
+| **CircMode** | [CircMode](Enumerations-CircMode)<br>= `BORDER`&nbsp;¹ | M | Specifies the meaning of the input parameter "AuxPoint". |
+| **AuxPoint** | [RobotCartesianPosition](Structures-RobotCartesianPosition) | M | Auxiliary position of the robot in the specified coordinate system, used in for the circle path calculation. |
+| **CircPlane** | [CircPlane](Enumerations-CircPlane)<br>= `XZ_PLANE`&nbsp;¹ | M | Specifies the circle’s plane when CircMode = 2 is selected |
+| **Tolerance** | [REAL](Reference-ElementaryDataTypes) | O | Relates to CircMode =1: Permissible deviation of the distances from starting point to center point, from auxiliary point to center point and from end point to center point. These distances must be identical to travel a circular path. When the distance from a point to the center point is within the allowed deviation, the position of the center point is adjusted to the mean internally. If the deviation is greater than the specified Tolerance, the command returns an error. See also Figure 6-106. |
+| **EndPoint** | [RobotCartesianPosition](Structures-RobotCartesianPosition) | M | Absolute end position of the robot in the specified coordinate system. If "CircMode" = 2 this position is ignored |
+| **Angle** | [REAL](Reference-ElementaryDataTypes) | O | Angle is only used when "CircMode" = 2. The circular angle defines the end position of the circular motion. The circular path is defined by the angle, the center point ("AuxPoint") and the actual position. Always positive |
+| **PathChoice** | [PathChoice](Enumerations-PathChoice)<br>= `CLOCKWISE`&nbsp;¹ | O | Choice of the path |
+| **VelocityRate** | [REAL](Reference-ElementaryDataTypes)<br>= `-1.0` | M | TCP velocity in % of nominal velocity<br>• &lt;0%: (default) - Use default velocity<br>• 0%:           - Use internal minimal velocity<br>• 100%:           - Use maximal reference velocity See chapter 5.5.7 Robot dynamics |
+| **AccelerationRate** | [REAL](Reference-ElementaryDataTypes)<br>= `-1.0` | M | Acceleration for movement in % of nominal acceleration<br>• &lt;0%: (default) - Use default acceleration<br>• 0%:           - Use internal minimal acceleration<br>• 100%:           - Use maximal reference acceleration See chapter 5.5.7 Robot dynamics |
+| **DecelerationRate** | [REAL](Reference-ElementaryDataTypes)<br>= `-1.0` | O | Deceleration for movement in % of nominal deceleration<br>• &lt;0%: (default) - Use default deceleration<br>• 0%:           - Use internal minimal deceleration<br>• 100%:           - Use maximal reference deceleration See chapter 5.5.7 Robot dynamics |
+| **JerkRate** | [REAL](Reference-ElementaryDataTypes)<br>= `-1.0` | O | Jerk of the movement in % of nominal jerk<br>• &lt;0%: (default) - Use default jerk<br>• 0%:           - Use internal minimal jerk<br>• 100%:           - Use maximal reference jerk See chapter 5.5.7 Robot dynamics |
+| **ToolNo** | [USINT](Reference-ElementaryDataTypes) |  | Index of tool<br>• 0: Flange (default)<br>• 1..254: Tool frames |
+| **FrameNo** | [USINT](Reference-ElementaryDataTypes) |  | Index of frame<br>• 0: WCS (default)<br>• 1..254: User frames |
+| **BlendingMode** | [BlendingMode](Enumerations-BlendingMode)<br>= `EXACT_STOP`&nbsp;¹ | M | Parameter which determines the transition behavior at the end of the movement to be sent to the next command. The user can choose a transition type between exact stop and different blend possibilities |
+| **BlendingParameter** | ARRAY[0..1] OF<br>[REAL](Reference-ElementaryDataTypes)<br>= `[10, 0]` | M | Additional parameter for the blending mode, to define i.e. velocity limit (%) or blending radius |
+| **MoveTime** | [TIME](Reference-ElementaryDataTypes) |  | Parameter is used if it is greater than 0 (default)<br>• Velocity input is ignored<br>• Parameter defines the time for the movement to reach the target position Error is sent by the RC if the time cannot be kept |
+| **OriMode** | [OriMode](Enumerations-OriMode)<br>= `LINEAR_INTERPOLATED`&nbsp;¹ | M | Parameter to describe how the orientation axes (RX, RY, RZ) will be interpolated during the movement |
+| **ConfigMode** | [ArmConfigParameter](Structures-ArmConfigParameter) | M | Defines the usage of the config byte inside the position according to Table 6-238 |
+| **TurnMode** | [TurnMode](Enumerations-TurnMode)<br>= `USE_TURN_NUMBER`&nbsp;¹ | M | Defines the usage of the TurnNumber byte inside the position. |
+| **Index** | [USINT](Reference-ElementaryDataTypes) | M | Specifies the desired byte address that shall be written |
+| **OutputBitmask** | [BYTE](Reference-ElementaryDataTypes) | M | Specifies which output may be written |
+| **Value** | [BYTE](Reference-ElementaryDataTypes) | M | Value of Digital Output |
+| **RelativePosition** | [BOOL](Reference-ElementaryDataTypes) | M | Reference position for the trigger point (at least one option must be supported):<br>• 0: Start position (default) O<br>• 1: End position |
+| **TriggerDelay** | [UINT](Reference-ElementaryDataTypes) | M | Time delay \[ms] for the trigger point |
+| **TriggerDistance** | [REAL](Reference-ElementaryDataTypes) | M | Offset in percentage of the movement towards the trigger point in relation to the reference position |
+| **Manipulation** | [BOOL](Reference-ElementaryDataTypes) | M | Set TRUE to allow manipulation of this move command through superimposing functions. For more information see chapter 5.5.9.5 |
 
 <a id="movecircularcamoutcmd"></a>
 
 ### OutCmd: MoveCircularCamOutCmd
 
-| Member | Type | M/O | Description |
+| Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |---|---|:-:|---|
 | **Progress** | [REAL](Reference-ElementaryDataTypes) | O | Percentage of already traversed distance of current job. If not supported : • -1 |
 | **RemainingDistance** | [REAL](Reference-ElementaryDataTypes) | O | Distance-to-go of the current job.<br>• -1: No valid value because move command is not yet active (valid values are pending) or not supported by RC<br>• &gt;0: Actual distance between current and target position<br>• 0: Target position reached |

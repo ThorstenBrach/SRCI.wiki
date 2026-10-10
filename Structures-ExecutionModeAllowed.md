@@ -6,16 +6,16 @@
 
 ## Members
 
-| Member | Type | Default | M/O | Description |
-|---|---|---|:-:|---|
-| **PRIMARY_SEQ** | [BOOL](Reference-ElementaryDataTypes) |  |  |  |
-| **PRIMARY_SEQ_ABORT** | [BOOL](Reference-ElementaryDataTypes) |  |  |  |
-| **SECONDARY_SEQ** | [BOOL](Reference-ElementaryDataTypes) |  |  |  |
-| **SECONDARY_SEQ_ABORT** | [BOOL](Reference-ElementaryDataTypes) |  |  |  |
-| **PAR** | [BOOL](Reference-ElementaryDataTypes) | `TRUE` |  |  |
-| **PAR_TASK** | [BOOL](Reference-ElementaryDataTypes) |  |  |  |
-| **PAR_TRIGGER** | [BOOL](Reference-ElementaryDataTypes) |  |  |  |
-| **PAR_TRIGGER_TASK** | [BOOL](Reference-ElementaryDataTypes) |  |  |  |
+| Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
+|---|---|:-:|---|
+| **PRIMARY_SEQ** | [BOOL](Reference-ElementaryDataTypes) |  |  |
+| **PRIMARY_SEQ_ABORT** | [BOOL](Reference-ElementaryDataTypes) |  |  |
+| **SECONDARY_SEQ** | [BOOL](Reference-ElementaryDataTypes) |  |  |
+| **SECONDARY_SEQ_ABORT** | [BOOL](Reference-ElementaryDataTypes) |  |  |
+| **PAR** | [BOOL](Reference-ElementaryDataTypes)<br>= `TRUE` |  |  |
+| **PAR_TASK** | [BOOL](Reference-ElementaryDataTypes) |  |  |
+| **PAR_TRIGGER** | [BOOL](Reference-ElementaryDataTypes) |  |  |
+| **PAR_TRIGGER_TASK** | [BOOL](Reference-ElementaryDataTypes) |  |  |
 
 ---
 <sub>Generated for library V0.0.49, specification V1.5.9.</sub>
