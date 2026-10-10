@@ -13,6 +13,3 @@
 | 2 | **PLC_SENSOR_ALGORITHM** | PLC sensor and algorithm Force-Torque-Sensor connected to PLC Control algorithm in PLC |
 
 In Python: `from srci.types import SensorConnectionMode`, e.g. `SensorConnectionMode.RC_SENSOR_ALGORITHM`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

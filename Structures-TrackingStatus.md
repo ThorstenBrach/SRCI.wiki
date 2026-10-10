@@ -16,6 +16,3 @@
 | **SyncOutZoneEntered** | [BOOL](Reference-ElementaryDataTypes) |  | TRUE, while assigned UCS is within "SyncOutZone" |
 | **SyncOutZoneLeft** | [BOOL](Reference-ElementaryDataTypes) |  | TRUE, when assigned UCS leaves "SyncOutZone" Reset, when robot’s synchronous movement has been stopped |
 | **NotUsed** | [BOOL](Reference-ElementaryDataTypes) |  | Not used |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

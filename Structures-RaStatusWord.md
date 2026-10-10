@@ -37,6 +37,3 @@
 | **Bit29** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 29 |
 | **Bit30** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 30 |
 | **Bit31** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 31 |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

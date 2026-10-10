@@ -73,6 +73,3 @@ How the outputs of MC_RobotTaskFB follow `Enable`. Each column is one cycle; the
 
 ![MC_RobotTaskFB: error](images/timing/fb/MC_RobotTaskFB_error.svg)
 
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

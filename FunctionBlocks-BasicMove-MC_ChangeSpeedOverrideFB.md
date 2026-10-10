@@ -73,6 +73,3 @@ How the outputs of MC_ChangeSpeedOverrideFB follow `Execute`. Each column is one
 
 ![MC_ChangeSpeedOverrideFB: error](images/timing/fb/MC_ChangeSpeedOverrideFB_error.svg)
 
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

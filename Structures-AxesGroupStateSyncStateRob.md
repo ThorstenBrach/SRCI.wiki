@@ -10,6 +10,3 @@
 |---|---|:-:|---|
 | **InSync** | [AxesGroupStateSyncState](Structures-AxesGroupStateSyncState) |  | Synchronisation state of the datasets |
 | **UnSyncNo** | [AxesGroupStateSyncStateNo](Structures-AxesGroupStateSyncStateNo) |  | Number of the dataset which has been changed locally |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

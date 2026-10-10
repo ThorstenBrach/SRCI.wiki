@@ -13,6 +13,3 @@
 | 2 | **INTERRUPTED** | Interrupt is active. Robot is waiting for Continue |
 
 In Python: `from srci.types import RaSequenceState`, e.g. `RaSequenceState.IDLE`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

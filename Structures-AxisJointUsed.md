@@ -14,6 +14,3 @@
 | **J4** | [BOOL](Reference-ElementaryDataTypes) |  | Joint Axis 4 used |
 | **J5** | [BOOL](Reference-ElementaryDataTypes) |  | Joint Axis 5 used |
 | **J6** | [BOOL](Reference-ElementaryDataTypes) |  | Joint Axis 6 used |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

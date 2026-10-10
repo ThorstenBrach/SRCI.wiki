@@ -10,6 +10,3 @@
 |---|---|:-:|---|
 | **Command** | ARRAY[1..ACTIVE_CMD_REGISTER_ENTRIES_MAX] OF<br>[UINT](Reference-ElementaryDataTypes) |  | Command |
 | **Response** | ARRAY[1..ACTIVE_CMD_REGISTER_ENTRIES_MAX] OF<br>[UINT](Reference-ElementaryDataTypes) |  | Response |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

@@ -125,6 +125,3 @@
 | 2109 | **MoveLinearAbsoluteJ** | ST-FIX F35: spec 6.3.12 Type 2109 (missing in the library) |
 
 In Python: `from srci.types import CmdType`, e.g. `CmdType.RobotTask`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

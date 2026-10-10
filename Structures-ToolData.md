@@ -18,6 +18,3 @@
 | **Ry** | [REAL](Reference-ElementaryDataTypes) |  | Orientation of the tool coordinate system relative to the flange coordinate system RX value\[°] |
 | **Rz** | [REAL](Reference-ElementaryDataTypes) |  | Orientation of the tool coordinate system relative to the flange coordinate system RX value\[°] |
 | **LoadNo** | [USINT](Reference-ElementaryDataTypes) |  | Index of the payload Information of tool and workpiece weight, center of gravity and inertia |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

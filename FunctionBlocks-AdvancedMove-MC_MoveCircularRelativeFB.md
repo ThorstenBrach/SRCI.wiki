@@ -103,6 +103,3 @@ How the outputs of MC_MoveCircularRelativeFB follow `Execute`. Each column is on
 
 ![MC_MoveCircularRelativeFB: error](images/timing/fb/MC_MoveCircularRelativeFB_error.svg)
 
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

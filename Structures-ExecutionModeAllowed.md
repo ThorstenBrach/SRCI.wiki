@@ -16,6 +16,3 @@
 | **PAR_TASK** | [BOOL](Reference-ElementaryDataTypes) |  |  |
 | **PAR_TRIGGER** | [BOOL](Reference-ElementaryDataTypes) |  |  |
 | **PAR_TRIGGER_TASK** | [BOOL](Reference-ElementaryDataTypes) |  |  |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

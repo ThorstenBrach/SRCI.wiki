@@ -87,6 +87,3 @@ How the outputs of MC_ForceLimitFB follow `Enable`. Each column is one cycle; th
 
 ![MC_ForceLimitFB: error](images/timing/fb/MC_ForceLimitFB_error.svg)
 
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

@@ -17,6 +17,3 @@
 | **Config** | [ArmConfigParameter](Structures-ArmConfigParameter) |  | Configuration data of the robot (Config) |
 | **TurnNumber** | [TurnNumber](Structures-TurnNumber) |  | Turn number of the axes (TurnNumber) |
 | **E1** | [REAL](Reference-ElementaryDataTypes) |  | Position of first external axis |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

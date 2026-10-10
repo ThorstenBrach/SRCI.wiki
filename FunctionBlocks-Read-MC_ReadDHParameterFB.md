@@ -75,6 +75,3 @@ How the outputs of MC_ReadDHParameterFB follow `Execute`. Each column is one cyc
 
 ![MC_ReadDHParameterFB: error](images/timing/fb/MC_ReadDHParameterFB_error.svg)
 
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

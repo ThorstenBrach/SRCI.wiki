@@ -91,6 +91,3 @@ How the outputs of MC_MoveAxesRelativeFB follow `Execute`. Each column is one cy
 
 ![MC_MoveAxesRelativeFB: error](images/timing/fb/MC_MoveAxesRelativeFB_error.svg)
 
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

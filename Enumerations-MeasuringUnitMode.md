@@ -13,6 +13,3 @@
 | 2 | **TIME_DURATION** | 2: Time Defines the duration in milliseconds between the start and end point. |
 
 In Python: `from srci.types import MeasuringUnitMode`, e.g. `MeasuringUnitMode.VECTOR_LENGTH`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

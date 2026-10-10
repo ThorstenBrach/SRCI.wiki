@@ -12,6 +12,3 @@
 | 1 | **LIMIT_DEFINED** | 1: Limit defined The robot can be moved along the defined vector in a compliant manner by applying an external force on it. By reaching the vector limit defined by the input parameter "VectorData", the robot stops. |
 
 In Python: `from srci.types import LimitMode`, e.g. `LimitMode.NO_LIMIT_DEFINED`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

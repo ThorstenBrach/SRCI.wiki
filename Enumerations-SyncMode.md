@@ -14,6 +14,3 @@
 | 3 | **AUTOMATIC** | Server or client data will be overwritten immediately by changed data |
 
 In Python: `from srci.types import SyncMode`, e.g. `SyncMode.NO_SYNCHRONIZATION`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

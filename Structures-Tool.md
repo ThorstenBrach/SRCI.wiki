@@ -10,6 +10,3 @@
 |---|---|:-:|---|
 | **Available** | [BOOL](Reference-ElementaryDataTypes) |  | Tool is available |
 | **Data** | [ToolData](Structures-ToolData) |  | Tool data |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

@@ -16,6 +16,3 @@
 | 29 | **FATAL_ERROR** | Fatal error message<br>• User action required immediately<br>• Reinitialization OF RI required |
 
 In Python: `from srci.types import Severity`, e.g. `Severity.DEACTIVATE`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

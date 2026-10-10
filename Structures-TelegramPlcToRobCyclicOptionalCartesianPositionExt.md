@@ -13,6 +13,3 @@
 | **E4** | [REAL](Reference-ElementaryDataTypes) |  | Position of fourth external axis |
 | **E5** | [REAL](Reference-ElementaryDataTypes) |  | Position of fifth external axis |
 | **E6** | [REAL](Reference-ElementaryDataTypes) |  | Position of sixth external axis |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

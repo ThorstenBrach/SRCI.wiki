@@ -79,6 +79,3 @@ How the outputs of MC_MeasuringInputFB follow `Execute`. Each column is one cycl
 
 ![MC_MeasuringInputFB: error](images/timing/fb/MC_MeasuringInputFB_error.svg)
 
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

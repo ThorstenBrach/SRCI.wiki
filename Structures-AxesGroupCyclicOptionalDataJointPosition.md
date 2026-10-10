@@ -16,6 +16,3 @@
 | **J6** | [REAL](Reference-ElementaryDataTypes) |  | Position of sixth joint of the robot |
 | **E1** | [REAL](Reference-ElementaryDataTypes) |  | Position of first external axis |
 | **Active** | [BOOL](Reference-ElementaryDataTypes) |  | indicates that this optional parameter will be used |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

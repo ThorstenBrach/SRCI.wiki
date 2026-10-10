@@ -11,6 +11,3 @@
 | 0 | **enum_member** |  |
 
 In Python: `from srci.types import FunctionMode`, e.g. `FunctionMode.enum_member`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

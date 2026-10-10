@@ -26,6 +26,3 @@
 | **CurrentlyUsedFrameNo** | [USINT](Reference-ElementaryDataTypes) |  | Currently used frame number |
 | **Reserve_1** | [BYTE](Reference-ElementaryDataTypes) |  | Reserve |
 | **Reserve_2** | [BYTE](Reference-ElementaryDataTypes) |  | Reserve |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

@@ -13,6 +13,3 @@
 | 2 | **XY_PLANE** | x-y-plane |
 
 In Python: `from srci.types import CircPlane`, e.g. `CircPlane.XZ_PLANE`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

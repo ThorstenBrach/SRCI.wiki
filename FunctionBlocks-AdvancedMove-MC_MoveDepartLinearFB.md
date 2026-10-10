@@ -101,6 +101,3 @@ How the outputs of MC_MoveDepartLinearFB follow `Execute`. Each column is one cy
 
 ![MC_MoveDepartLinearFB: error](images/timing/fb/MC_MoveDepartLinearFB_error.svg)
 
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

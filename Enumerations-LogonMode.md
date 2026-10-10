@@ -13,6 +13,3 @@
 | 2 | **LEVEL_ID_AND_PASSWORD** | Level ID and Password |
 
 In Python: `from srci.types import LogonMode`, e.g. `LogonMode.PASSWORD_ONLY`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

@@ -14,6 +14,3 @@
 | **Rx** | [REAL](Reference-ElementaryDataTypes) |  | Offset in Rx-Direction |
 | **Ry** | [REAL](Reference-ElementaryDataTypes) |  | Offset in Ry-direction |
 | **Rz** | [REAL](Reference-ElementaryDataTypes) |  | Offset in Rz-direction |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

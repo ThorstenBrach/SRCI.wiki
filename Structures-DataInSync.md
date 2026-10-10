@@ -15,6 +15,3 @@
 | **SoftwareLimitsInSync** | [BOOL](Reference-ElementaryDataTypes) |  | TRUE, if no software limit has been modified |
 | **DefaultDynamicsInSync** | [BOOL](Reference-ElementaryDataTypes) |  | TRUE, if no default dynamic parameter has been modified |
 | **ReferenceDynamicsInSync** | [BOOL](Reference-ElementaryDataTypes) |  | TRUE, if no reference dynamic parameter has been modified |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

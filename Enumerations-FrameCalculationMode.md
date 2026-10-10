@@ -13,6 +13,3 @@
 | 2 | **ONE_POINT_METHOD** | 2: One-Point-method |
 
 In Python: `from srci.types import FrameCalculationMode`, e.g. `FrameCalculationMode.THREE_POINT_METHOD`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

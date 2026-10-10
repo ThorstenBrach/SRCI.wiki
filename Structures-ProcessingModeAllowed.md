@@ -18,6 +18,3 @@
 | **TRIGGER_ONCE** | [BOOL](Reference-ElementaryDataTypes) |  | Command is buffered in parallel buffer and executed once (Trigger based) |
 | **TRIGGER_CONTINUOUS** | [BOOL](Reference-ElementaryDataTypes) |  | Command is buffered in parallel buffer and executed repeatedly until deliberate deactivation by user (Trigger based) |
 | **TRIGGER_MULTIPLE** | [BOOL](Reference-ElementaryDataTypes) |  | Command is buffered and executed multiple times when triggered. The CMD remains in the buffer until removed by the user. |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

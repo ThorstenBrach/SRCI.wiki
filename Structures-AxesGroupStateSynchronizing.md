@@ -15,6 +15,3 @@
 | **ReferenceDynamics** | [BOOL](Reference-ElementaryDataTypes) |  | indicates that the reference-dynamics are synchronized |
 | **DefaultDynamics** | [BOOL](Reference-ElementaryDataTypes) |  | indicates that the default-dynamics are synchronized |
 | **SwLimits** | [BOOL](Reference-ElementaryDataTypes) |  | indicates that the software limits are synchronized |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

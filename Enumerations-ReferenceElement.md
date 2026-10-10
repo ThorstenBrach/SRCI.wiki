@@ -17,6 +17,3 @@
 | 6 | **YZ_PLANE** | 6: YZ-Plane |
 
 In Python: `from srci.types import ReferenceElement`, e.g. `ReferenceElement.NOT_USED`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

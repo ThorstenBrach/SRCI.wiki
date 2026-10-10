@@ -89,6 +89,3 @@ How the outputs of MC_SearchHardStopJFB follow `Execute`. Each column is one cyc
 
 ![MC_SearchHardStopJFB: error](images/timing/fb/MC_SearchHardStopJFB_error.svg)
 
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

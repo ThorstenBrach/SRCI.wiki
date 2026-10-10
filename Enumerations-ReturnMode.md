@@ -12,6 +12,3 @@
 | 1 | **END_POSITION** | End position |
 
 In Python: `from srci.types import ReturnMode`, e.g. `ReturnMode.INTERRUPT_POSITION`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

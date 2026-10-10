@@ -15,6 +15,3 @@
 | 4 | **PROCESSED** |  |
 
 In Python: `from srci.types import BufferStateCmd`, e.g. `BufferStateCmd.EMPTY`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

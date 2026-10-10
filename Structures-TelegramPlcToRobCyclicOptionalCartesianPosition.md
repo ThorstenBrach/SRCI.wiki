@@ -20,6 +20,3 @@
 | **Turns_J6_J5** | [BYTE](Reference-ElementaryDataTypes) |  | Turns of J6 and J5 |
 | **Turns_E1** | [BYTE](Reference-ElementaryDataTypes) |  | Turns of E1 |
 | **E1** | [REAL](Reference-ElementaryDataTypes) |  | Position of first external axis |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

@@ -12,6 +12,3 @@
 | 1 | **MM** | Axis unit is in milli meter \[mm] |
 
 In Python: `from srci.types import AxisUnit`, e.g. `AxisUnit.DEG`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

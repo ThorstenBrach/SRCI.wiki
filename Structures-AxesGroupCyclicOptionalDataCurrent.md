@@ -15,6 +15,3 @@
 | **J5** | [REAL](Reference-ElementaryDataTypes) |  | Current of fifth joint of the robot |
 | **J6** | [REAL](Reference-ElementaryDataTypes) |  | Current of sixth joint of the robot |
 | **Active** | [BOOL](Reference-ElementaryDataTypes) |  | indicates that this optional parameter will be used |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

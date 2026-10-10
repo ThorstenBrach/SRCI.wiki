@@ -15,6 +15,3 @@
 | 4 | **SHIFT_BY_VECTOR** | 4: Shift by Vector Requires for the shifting Vector defined by the Point the "TransformationParameter_1" and the "TransformationParameter_2" set to "Not used" Requires for the shifting shortest Vector to the Straight Line the "TransformationParameter_1" and the "TransformationParameter_2" set to "X-Axis", "Y-Axis" or "Z-Axis" Requires for the shifting shortest Vector to the Plane the "TransformationParameter_1" and the "TransformationParameter_2" set to "XY-Axis", "XZ-Axis" or "YZ-Axis" |
 
 In Python: `from srci.types import TransformMode`, e.g. `TransformMode.MIRROR_AT_POINT`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

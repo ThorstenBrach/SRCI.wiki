@@ -14,6 +14,3 @@
 | **Rx** | [REAL](Reference-ElementaryDataTypes) |  | Force around the X-Axis (RX) |
 | **Ry** | [REAL](Reference-ElementaryDataTypes) |  | Force around the Y-Axis (RY) |
 | **Rz** | [REAL](Reference-ElementaryDataTypes) |  | Force around the Z-Axis (RZ) |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

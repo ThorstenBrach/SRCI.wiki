@@ -73,6 +73,3 @@ How the outputs of MC_RestartControllerFB follow `Execute`. Each column is one c
 
 ![MC_RestartControllerFB: error](images/timing/fb/MC_RestartControllerFB_error.svg)
 
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

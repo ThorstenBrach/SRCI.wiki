@@ -84,6 +84,3 @@ How the outputs of MC_CalculateFrameFB follow `Execute`. Each column is one cycl
 
 ![MC_CalculateFrameFB: error](images/timing/fb/MC_CalculateFrameFB_error.svg)
 
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

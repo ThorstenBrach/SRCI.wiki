@@ -15,6 +15,3 @@
 | 4 | **MEASUREMENT_AT_TWO_EDGES_BEGIN_WITH_FALLING** | Measurement at two edges, beginning with the falling edge:<br>• Falling edge = " MeasuredPosition_1 "<br>• Rising edge = "MeasuredPosition_2 " |
 
 In Python: `from srci.types import MeasuringIoMode`, e.g. `MeasuringIoMode.MEASUREMENT_AT_NEXT_RISING_EDGE`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

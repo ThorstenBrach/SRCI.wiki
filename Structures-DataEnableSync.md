@@ -15,6 +15,3 @@
 | **EnableSyncSWLimits** | [BOOL](Reference-ElementaryDataTypes)<br>= `TRUE` |  | Set TRUE (default), to activate the synchronizationrelated comparison mechanism for software limits |
 | **EnableSyncDefaultDynamics** | [BOOL](Reference-ElementaryDataTypes)<br>= `TRUE` |  | Set TRUE (default), to activate the synchronizationrelated comparison mechanism for default dynamics |
 | **EnableSyncReferenceDynamics** | [BOOL](Reference-ElementaryDataTypes)<br>= `TRUE` |  | Set TRUE (default), to activate the synchronizationrelated comparison mechanism for reference dynamics |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

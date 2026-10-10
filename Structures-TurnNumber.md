@@ -15,6 +15,3 @@
 | **J5Turns** | [SINT](Reference-ElementaryDataTypes) |  | Turn number of J5 |
 | **J6Turns** | [SINT](Reference-ElementaryDataTypes) |  | Turn number of J6 |
 | **E1Turns** | [SINT](Reference-ElementaryDataTypes) |  | Turn number of E1 |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

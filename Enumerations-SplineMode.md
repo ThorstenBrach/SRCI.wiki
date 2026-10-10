@@ -15,6 +15,3 @@
 | 4 | **C_SPLINES** | 4: C-Splines |
 
 In Python: `from srci.types import SplineMode`, e.g. `SplineMode.DISCRETE_POINTS`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

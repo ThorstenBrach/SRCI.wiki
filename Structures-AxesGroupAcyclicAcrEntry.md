@@ -13,6 +13,3 @@
 | **Command** | ARRAY[1..2] OF<br>[AxesGroupAcyclicAcrEntryCmdBuffer](Structures-AxesGroupAcyclicAcrEntryCmdBuffer) |  | Command data ( 1 = DataToSend 2 = DataInBuffer ) |
 | **Response** | ARRAY[1..2] OF<br>[AxesGroupAcyclicAcrEntryRspBuffer](Structures-AxesGroupAcyclicAcrEntryRspBuffer) |  | response data ( 1 = DataRecv 2 = DataInRecvBuffer ) |
 | **pCommandFB** | `POINTER TO RobotLibraryBaseFB` |  | Pointer to the corresponding command-FB to enable a callback mechanism |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

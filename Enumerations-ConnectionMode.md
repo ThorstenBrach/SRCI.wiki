@@ -12,6 +12,3 @@
 | 1 | **PLC_CONNECTED** | Encoder is connected to PLC |
 
 In Python: `from srci.types import ConnectionMode`, e.g. `ConnectionMode.RC_CONNECTED`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

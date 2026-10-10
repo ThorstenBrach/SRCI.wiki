@@ -15,6 +15,3 @@
 | **DefaultDynamics** | [BOOL](Reference-ElementaryDataTypes) |  | indicates that default dynamic has changed |
 | **ReferenceDynamics** | [BOOL](Reference-ElementaryDataTypes) |  | indicates that reference dynamic has changed |
 | **SwLimits** | [BOOL](Reference-ElementaryDataTypes) |  | indicates that software limits has changed |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

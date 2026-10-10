@@ -72,6 +72,3 @@ How the outputs of MC_GroupInterruptFB follow `Execute`. Each column is one cycl
 
 ![MC_GroupInterruptFB: error](images/timing/fb/MC_GroupInterruptFB_error.svg)
 
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

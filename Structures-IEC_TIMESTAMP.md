@@ -10,6 +10,3 @@
 |---|---|:-:|---|
 | **IEC_DATE** | [IEC_DATE](Structures-IEC_DATE) |  | Date |
 | **IEC_TIME** | [IEC_TIME](Structures-IEC_TIME) |  | Time |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

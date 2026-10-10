@@ -26,6 +26,3 @@
 | 255 | **INITIALIZED** | Initialized: The RC state is Initialized |
 
 In Python: `from srci.types import InitializationState`, e.g. `InitializationState.DEFAULT`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

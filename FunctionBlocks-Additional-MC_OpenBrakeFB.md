@@ -79,6 +79,3 @@ How the outputs of MC_OpenBrakeFB follow `Enable`. Each column is one cycle; the
 
 ![MC_OpenBrakeFB: error](images/timing/fb/MC_OpenBrakeFB_error.svg)
 
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

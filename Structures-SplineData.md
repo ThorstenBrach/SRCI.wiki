@@ -16,6 +16,3 @@
 | **ToolNo** | [USINT](Reference-ElementaryDataTypes) |  | Index of tool 0: Flange (default) 1..254: Tool frames |
 | **FrameNo** | [USINT](Reference-ElementaryDataTypes) |  | Index of frame 0: WCS (default) 1..254: User frames |
 | **MoveTime** | [TIME](Reference-ElementaryDataTypes) |  | \[ms] Parameter is used if it is greater than 0 (default): Parameter defines the time for the movement to reach the target position Velocity input can be ignored Acceleration, Deceleration and jerk will be ignored Define two consecutive points with identical positions and specified Time to realize waiting time on spline. Error is sent by the RC, if the time cannot be kept. |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

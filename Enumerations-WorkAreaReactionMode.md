@@ -13,6 +13,3 @@
 | 2 | **INTERRUPT** | 2: Interrupt<br>• RC reports violation<br>• Robot movement is paused<br>• Movement can be continued by function GroupContinue |
 
 In Python: `from srci.types import WorkAreaReactionMode`, e.g. `WorkAreaReactionMode.NO_REACTION`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

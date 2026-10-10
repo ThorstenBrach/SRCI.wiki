@@ -13,6 +13,3 @@
 | 2 | **SYNCHRONIZED** | Data between RC and PLC has been synchronized |
 
 In Python: `from srci.types import RiState`, e.g. `RiState.NOT_INITIALIZED`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

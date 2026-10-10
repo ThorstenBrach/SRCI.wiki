@@ -10,6 +10,3 @@
 |---|---|:-:|---|
 | **Header** | [TelegramPlcToRobFragmentHeader](Structures-TelegramPlcToRobFragmentHeader) |  | Header |
 | **Command** | [TelegramPlcToRobCommand](Structures-TelegramPlcToRobCommand) |  | Command |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

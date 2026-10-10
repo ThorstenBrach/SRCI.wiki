@@ -84,6 +84,3 @@ How the outputs of MC_BrakeTestFB follow `Execute`. Each column is one cycle; th
 
 ![MC_BrakeTestFB: error](images/timing/fb/MC_BrakeTestFB_error.svg)
 
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

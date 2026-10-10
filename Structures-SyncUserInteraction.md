@@ -15,6 +15,3 @@
 | **SWLimits** | [BOOL](Reference-ElementaryDataTypes) |  | synchronization of SW limits needs user interaction |
 | **DefaultDynamics** | [BOOL](Reference-ElementaryDataTypes) |  | synchronization of defaul dynamics needs user interaction |
 | **ReferenceDynamics** | [BOOL](Reference-ElementaryDataTypes) |  | synchronization of reference dynamics needs user interaction |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

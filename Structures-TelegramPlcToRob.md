@@ -13,6 +13,3 @@
 | **CyclicOptional** | [TelegramPlcToRobCyclicOptionalData](Structures-TelegramPlcToRobCyclicOptionalData) |  | Cyclic optional data |
 | **Sequence** | ARRAY[0..1] OF<br>[TelegramPlcToRobSequence](Structures-TelegramPlcToRobSequence) |  | Sequence Data |
 | **Footer** | [TelegramPlcToRobFooter](Structures-TelegramPlcToRobFooter) |  | Footer |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

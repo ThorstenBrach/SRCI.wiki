@@ -16,6 +16,3 @@
 | **J6** | [REAL](Reference-ElementaryDataTypes) |  | Position of sixth joint of the robot |
 | **E1** | [REAL](Reference-ElementaryDataTypes) |  | Position of first external axis |
 | **E1_Reserve** | [WORD](Reference-ElementaryDataTypes) |  | Reserve |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

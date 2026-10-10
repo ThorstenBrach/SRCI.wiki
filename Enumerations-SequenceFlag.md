@@ -13,6 +13,3 @@
 | 2 | **SECONDARY_SEQUENCE** | • Command will be handled by secondary sequence |
 
 In Python: `from srci.types import SequenceFlag`, e.g. `SequenceFlag.NO_SEQUENCE`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

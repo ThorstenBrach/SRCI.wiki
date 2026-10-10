@@ -61,6 +61,3 @@
 | 16#6D54 | **INFO_TRIGGER_PARAMETERS_NOT_USED** | ST-FIX F75: table 7-4 |
 
 In Python: `from srci.types import RobotLibraryInfoIdEnum`, e.g. `RobotLibraryInfoIdEnum.NO_INFO`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

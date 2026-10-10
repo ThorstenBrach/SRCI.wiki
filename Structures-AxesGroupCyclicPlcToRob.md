@@ -22,6 +22,3 @@
 | **ClientTime** | [IEC_TIME](Structures-IEC_TIME) |  | Time in the clients time zone in the format milliseconds since start of day |
 | **ToolNo** | [INT](Reference-ElementaryDataTypes) |  | Index of tool of returned position<br>• -1: Currently used tool on RC<br>• 0: Flange (default)<br>• 1..254: Tool frames |
 | **FrameNo** | [INT](Reference-ElementaryDataTypes) |  | Index of frame of returned position<br>• -1: Currently used frame on RC<br>• 0: WCS (default)<br>• 1..254: User frames |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

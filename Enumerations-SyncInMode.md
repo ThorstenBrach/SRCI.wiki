@@ -14,6 +14,3 @@
 | 3 | **IMMEDIATELY** | • As soon as possible within defined acceleration and velocity limits<br>• "SynInZone" ignored |
 
 In Python: `from srci.types import SyncInMode`, e.g. `SyncInMode.IN_SYNC_IN_ZONE`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

@@ -12,6 +12,3 @@
 | 1 | **FRAME** | Distance is applied in the Frame coordinate system. The settings of the ToolNo are also effective and must be considered. |
 
 In Python: `from srci.types import ReferenceType`, e.g. `ReferenceType.TOOL`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

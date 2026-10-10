@@ -209,6 +209,3 @@ A rectangle with blended corners: start four instances one after the other with
 
 [MC_MoveDirectAbsoluteFB](FunctionBlocks-BasicMove-MC_MoveDirectAbsoluteFB) · [MC_MoveLinearRelativeFB](FunctionBlocks-AdvancedMove-MC_MoveLinearRelativeFB) · [MC_MoveAxesAbsoluteFB](FunctionBlocks-BasicMove-MC_MoveAxesAbsoluteFB) ·
 [MC_GroupStopFB](FunctionBlocks-BasicMove-MC_GroupStopFB) · [Motion parameters](Concepts-MotionParameters)
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

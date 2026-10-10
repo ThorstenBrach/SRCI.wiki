@@ -20,7 +20,7 @@ This wiki is the **user manual of the SRCI Robot Library**. It covers both imple
 Both use the **same function blocks with the same names, parameters and data types**, so every
 page of this wiki applies to both. Where they differ, the page shows both variants.
 
-This manual describes library V0.0.49, specification V1.5.9.
+This manual is valid for the SRCI specification V1.5.9.
 
 ## Where to start
 

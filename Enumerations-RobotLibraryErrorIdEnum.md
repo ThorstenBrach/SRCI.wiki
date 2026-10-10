@@ -325,6 +325,3 @@
 | 16#80A8 | **ERR_TELEGRAM_SEQ_TIMEOUT_0x80A8** | ST-FIX F75: name with the correct value (alias) |
 
 In Python: `from srci.types import RobotLibraryErrorIdEnum`, e.g. `RobotLibraryErrorIdEnum.NO_ERROR`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

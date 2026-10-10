@@ -10,6 +10,3 @@
 |---|---|:-:|---|
 | **PlcToRob** | [AxesGroupParameterOptionalCyclicPlcToRob](Structures-AxesGroupParameterOptionalCyclicPlcToRob) |  | Configuration of optional cyclic data send to the Robot |
 | **RobToPlc** | [AxesGroupParameterOptionalCyclicRobToPlc](Structures-AxesGroupParameterOptionalCyclicRobToPlc) |  | Configuration of optional cyclic data received from the Robot |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

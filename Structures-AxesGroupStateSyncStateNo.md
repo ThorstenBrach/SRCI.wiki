@@ -12,6 +12,3 @@
 | **Frame** | [USINT](Reference-ElementaryDataTypes) |  | Ammount of unsynchronized frame data |
 | **Load** | [USINT](Reference-ElementaryDataTypes) |  | Ammount of unsynchronized load data |
 | **WorkArea** | [USINT](Reference-ElementaryDataTypes) |  | Ammount of unsynchronized word areas |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

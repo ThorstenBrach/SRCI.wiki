@@ -13,6 +13,3 @@
 | **FragmentAction** | [BYTE](Reference-ElementaryDataTypes) |  | Fragment Action Byte |
 | **PayloadPointer** | [UINT](Reference-ElementaryDataTypes) |  | Append received payload in the receive buffer at this position |
 | **PayloadLength** | [UINT](Reference-ElementaryDataTypes) |  | Length of the CMD payload |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

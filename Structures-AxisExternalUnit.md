@@ -14,6 +14,3 @@
 | **E4** | [AxisUnit](Enumerations-AxisUnit)<br>= `DEG`&nbsp;¹ |  | External Axis 4 used |
 | **E5** | [AxisUnit](Enumerations-AxisUnit)<br>= `DEG`&nbsp;¹ |  | External Axis 5 used |
 | **E6** | [AxisUnit](Enumerations-AxisUnit)<br>= `DEG`&nbsp;¹ |  | External Axis 6 used |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

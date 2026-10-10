@@ -90,6 +90,3 @@ How the outputs of MC_ReadActualPositionCyclicFB follow `Enable`. Each column is
 
 ![MC_ReadActualPositionCyclicFB: error](images/timing/fb/MC_ReadActualPositionCyclicFB_error.svg)
 
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

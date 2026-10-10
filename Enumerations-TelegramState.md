@@ -27,6 +27,3 @@
 | 255 | **INITIALIZED** | The RC state is Initialized |
 
 In Python: `from srci.types import TelegramState`, e.g. `TelegramState.UNDEFINED`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

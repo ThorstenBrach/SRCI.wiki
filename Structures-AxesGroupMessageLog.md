@@ -14,6 +14,3 @@
 | **SystemLog** | ARRAY[0..SYSTEM_LOG_MAX] OF<br>[STRING(MESSAGE_TEXT_LEN)](Reference-ElementaryDataTypes) |  | System log |
 | **Messages** | ARRAY[0..MESSAGE_LOG_MAX] OF<br>[AlarmMessage](Structures-AlarmMessage) |  | Message Log |
 | **ExternalLogger** | `IMessageLogger` |  | Interface to an external logger |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

@@ -10,6 +10,3 @@
 |---|---|:-:|---|
 | **Available** | [BOOL](Reference-ElementaryDataTypes) |  | Workarea is available |
 | **Data** | [RobotWorkAreaData](Structures-RobotWorkAreaData) |  | Workarea data |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

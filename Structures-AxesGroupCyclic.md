@@ -10,6 +10,3 @@
 |---|---|:-:|---|
 | **PlcToRob** | [AxesGroupCyclicPlcToRob](Structures-AxesGroupCyclicPlcToRob) |  | Cyclic data from PLC to Robot |
 | **RobToPlc** | [AxesGroupCyclicRobToPlc](Structures-AxesGroupCyclicRobToPlc) |  | Cyclic data from Robot to PLC |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

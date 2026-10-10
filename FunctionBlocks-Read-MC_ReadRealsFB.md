@@ -86,6 +86,3 @@ How the outputs of MC_ReadRealsFB follow `Execute`. Each column is one cycle; th
 
 With `ProcessingMode` *continuous* the block behaves like an Enable block while `Execute` stays TRUE: changed parameters are sent again (`ParameterAccepted`).
 
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

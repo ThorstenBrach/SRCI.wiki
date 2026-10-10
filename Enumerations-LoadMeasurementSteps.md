@@ -16,6 +16,3 @@
 | 99 | **LOAD_CALCULATION** | • 99: Load calculation Start the load calculation with the data saved in the four positions |
 
 In Python: `from srci.types import LoadMeasurementSteps`, e.g. `LoadMeasurementSteps.RESET`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

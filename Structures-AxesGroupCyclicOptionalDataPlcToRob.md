@@ -15,6 +15,3 @@
 | **JointPositionExt** | [AxesGroupCyclicOptionalDataJointPositionExt](Structures-AxesGroupCyclicOptionalDataJointPositionExt) |  | the external axis values for an extended joint position (E2, E3, E4, E5, E6) |
 | **Force** | [AxesGroupCyclicOptionalDataForce](Structures-AxesGroupCyclicOptionalDataForce) |  | force with the divided forces in the individual directions (X, Y, Z, RX, RY, RZ) |
 | **ForceExt** | [AxesGroupCyclicOptionalDataForceExt](Structures-AxesGroupCyclicOptionalDataForceExt) |  | current force for the external axis (E1, E2, E3, E4, E5, E6) |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

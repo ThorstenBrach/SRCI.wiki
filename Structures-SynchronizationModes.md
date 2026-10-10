@@ -15,6 +15,3 @@
 | **SWLimits** | ARRAY[0..SyncTime.AFTER_START_UP] OF<br>[SyncMode](Enumerations-SyncMode) |  | synchronization direction for SW limits |
 | **DefaultDynamics** | ARRAY[0..SyncTime.AFTER_START_UP] OF<br>[SyncMode](Enumerations-SyncMode) |  | synchronization direction for defaul dynamics |
 | **ReferenceDynamics** | ARRAY[0..SyncTime.AFTER_START_UP] OF<br>[SyncMode](Enumerations-SyncMode) |  | synchronization direction for reference dynamics |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

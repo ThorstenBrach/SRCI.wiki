@@ -95,6 +95,3 @@ How the outputs of MC_MoveDirectAbsoluteFB follow `Execute`. Each column is one 
 
 ![MC_MoveDirectAbsoluteFB: error](images/timing/fb/MC_MoveDirectAbsoluteFB_error.svg)
 
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

@@ -14,6 +14,3 @@
 | 3 | **TWO_POSITIONS** | 3: Two Positions Use defined positions for the measurement |
 
 In Python: `from srci.types import LoadMeasurementMode`, e.g. `LoadMeasurementMode.ONE_POSITION`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

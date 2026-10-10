@@ -20,6 +20,3 @@
 | 9 | **ANY_RC_OR_RA_MESSAGE_CODE** | Any RC or RA message code |
 
 In Python: `from srci.types import ErrorTriggerMode`, e.g. `ErrorTriggerMode.ANY_COMMAND`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

@@ -13,6 +13,3 @@
 | 2 | **STOP_ALL_SUBPROGRAMS** | 2: Stop all subprograms All subprograms independent of the input parameter value of TargetID are stopped |
 
 In Python: `from srci.types import StopMode`, e.g. `StopMode.STOP_JOB_ID`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

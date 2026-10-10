@@ -17,6 +17,3 @@
 | 4 | **UP** | Set elbow configuration in position to up |
 
 In Python: `from srci.types import ArmConfigElbow`, e.g. `ArmConfigElbow.USE_CONFIG`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

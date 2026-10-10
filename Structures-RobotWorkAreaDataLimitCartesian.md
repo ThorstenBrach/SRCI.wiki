@@ -10,6 +10,3 @@
 |---|---|:-:|---|
 | **LowerLimit** | [REAL](Reference-ElementaryDataTypes)<br>= `0` |  | Relates to AreaType Box, Cylinder and Sphere. Distance in negative Direction - Default 0 |
 | **UpperLimit** | [REAL](Reference-ElementaryDataTypes)<br>= `0` |  | Relates to AreaType Box, Cylinder and Sphere. Distance in positive Direction - Default 0 |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

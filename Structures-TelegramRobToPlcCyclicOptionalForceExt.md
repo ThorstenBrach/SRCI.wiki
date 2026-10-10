@@ -14,6 +14,3 @@
 | **E4** | [REAL](Reference-ElementaryDataTypes) |  | Force om the external axis 4 |
 | **E5** | [REAL](Reference-ElementaryDataTypes) |  | Force on the external axis 5 |
 | **E6** | [REAL](Reference-ElementaryDataTypes) |  | Force on the external axis 6 |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

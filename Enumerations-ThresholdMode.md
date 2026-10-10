@@ -12,6 +12,3 @@
 | 1 | **MANUAL** | Manual (according to LimitAxis) |
 
 In Python: `from srci.types import ThresholdMode`, e.g. `ThresholdMode.AUTOMATIC`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

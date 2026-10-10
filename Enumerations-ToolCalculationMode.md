@@ -17,6 +17,3 @@
 | 6 | **ABC_TWO_POINT_METHOD** | 6: ABC-Two-Point-Method |
 
 In Python: `from srci.types import ToolCalculationMode`, e.g. `ToolCalculationMode.TWO_POINT_Z_METHOD`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

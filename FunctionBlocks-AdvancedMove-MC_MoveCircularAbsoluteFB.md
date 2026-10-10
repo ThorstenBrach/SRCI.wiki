@@ -102,6 +102,3 @@ How the outputs of MC_MoveCircularAbsoluteFB follow `Execute`. Each column is on
 
 ![MC_MoveCircularAbsoluteFB: error](images/timing/fb/MC_MoveCircularAbsoluteFB_error.svg)
 
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

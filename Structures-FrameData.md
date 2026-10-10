@@ -16,6 +16,3 @@
 | **Rx** | [REAL](Reference-ElementaryDataTypes)<br>= `0` |  | Orientation of the coordinate system relative to the BCS/WCS/UCS Rx value \[°] |
 | **Ry** | [REAL](Reference-ElementaryDataTypes)<br>= `0` |  | Rx value \[°] |
 | **Rz** | [REAL](Reference-ElementaryDataTypes)<br>= `0` |  | Rx value \[°] |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

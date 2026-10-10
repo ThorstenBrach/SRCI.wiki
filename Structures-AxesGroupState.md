@@ -46,6 +46,3 @@
 | **CurrentACK** | ARRAY[0..1] OF<br>[UINT](Reference-ElementaryDataTypes) |  | Current acknowledge ID |
 | **NewSEQ** | ARRAY[0..1] OF<br>[BOOL](Reference-ElementaryDataTypes) |  | Current Sequence ID has changed -&gt; send new data |
 | **LastACK** | ARRAY[0..1] OF<br>[UINT](Reference-ElementaryDataTypes) |  | Last received acknowledge ID |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

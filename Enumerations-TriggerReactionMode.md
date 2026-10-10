@@ -15,6 +15,3 @@
 | 4 | **STOP_ACTUAL_MOTION_COMMAND** | Stop actual motion command: Robot movement is paused. Movement can be continued by the next motion command. |
 
 In Python: `from srci.types import TriggerReactionMode`, e.g. `TriggerReactionMode.NO_REACTION`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

@@ -12,6 +12,3 @@
 | 1 | **AMPERE** | Ampere |
 
 In Python: `from srci.types import UnitType`, e.g. `UnitType.VOLT`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

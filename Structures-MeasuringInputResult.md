@@ -12,6 +12,3 @@
 | **ToolNo** | [USINT](Reference-ElementaryDataTypes) |  | Index of tool of returned position<br>• 0: Flange<br>• 1..254: Tool frames |
 | **FrameNo** | [USINT](Reference-ElementaryDataTypes) |  | Index of frame of returned position<br>• 0: WCS<br>• 1..254: User frames |
 | **MeasuredJointPosition** | [RobotJointPosition](Structures-RobotJointPosition) |  | Measured robot position value at the rising edge of the digital input in Joint position. |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

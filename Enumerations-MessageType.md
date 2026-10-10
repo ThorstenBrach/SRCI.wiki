@@ -14,6 +14,3 @@
 | 4 | **CMD** | Command related messages |
 
 In Python: `from srci.types import MessageType`, e.g. `MessageType.RI`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

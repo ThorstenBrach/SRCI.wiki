@@ -13,6 +13,3 @@
 | 2 | **FREE** | TurnNumber in position is not used but the Robot is free to change TurnNumber |
 
 In Python: `from srci.types import TurnMode`, e.g. `TurnMode.USE_TURN_NUMBER`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

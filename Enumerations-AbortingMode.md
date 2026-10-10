@@ -12,6 +12,3 @@
 | 1 | **ABORT** | The current movement command is aborted. All buffered motion movements are discarded. The new target position is approached, depending on the motion command. |
 
 In Python: `from srci.types import AbortingMode`, e.g. `AbortingMode.BUFFER`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

@@ -17,6 +17,3 @@
 | 4 | **NON_FLIP** | Set wrist configuration in position to Non-Flip |
 
 In Python: `from srci.types import ArmConfigWrist`, e.g. `ArmConfigWrist.USE_CONFIG`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

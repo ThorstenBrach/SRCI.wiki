@@ -16,6 +16,3 @@
 | **AxisE5** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 05 : External axis E5 - property depends of usage |
 | **AxisE6** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 06 : External axis E6 - property depends of usage |
 | **Bit07** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 00 : Not used |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

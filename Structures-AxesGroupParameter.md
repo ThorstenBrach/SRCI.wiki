@@ -10,6 +10,3 @@
 |---|---|:-:|---|
 | **Plc** | [AxesGroupParameterPlc](Structures-AxesGroupParameterPlc) |  | PLC specific data |
 | **Rob** | [AxesGroupParameterRob](Structures-AxesGroupParameterRob) |  | RC data read by the function "ReadRobotData" (see chapter 6.1.2) |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

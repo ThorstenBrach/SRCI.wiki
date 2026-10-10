@@ -32,6 +32,3 @@
 | **E5_Neg** | [BOOL](Reference-ElementaryDataTypes) |  | Mode Frame : not supported Mode Tool  : not supported Mode Axes  : Movement in negative direction fifth external axis |
 | **E6_Pos** | [BOOL](Reference-ElementaryDataTypes) |  | Mode Frame : not supported Mode Tool  : not supported Mode Axes  : Movement in positive direction sixth external axis |
 | **E6_Neg** | [BOOL](Reference-ElementaryDataTypes) |  | Mode Frame : not supported Mode Tool  : not supported Mode Axes  : Movement in negative direction sixts external axis |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

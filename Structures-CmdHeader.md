@@ -12,6 +12,3 @@
 | **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode)<br>= `SEQUENCE_PRIMARY`&nbsp;¹ |  | Specifies target buffer and processing behavior - For more information see chapter 5.6.4.5 |
 | **ParSeq** | [BYTE](Reference-ElementaryDataTypes) |  | Parameter Sequence, used to identify sets of CMD parameter |
 | **Priority** | [PriorityLevel](Enumerations-PriorityLevel)<br>= `VERY_HIGH`&nbsp;¹ |  | Priority of this command |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

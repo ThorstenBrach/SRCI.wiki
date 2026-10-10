@@ -1,1 +1,3 @@
-SRCI Robot Library · library V0.0.49, specification V1.5.9 · [Home](Home) · [Issues](https://github.com/ThorstenBrach/SRCI/issues)
+SRCI Robot Library · valid for SRCI specification V1.5.9
+
+This project is made with :heart: for automation :gear: and robotics :robot:

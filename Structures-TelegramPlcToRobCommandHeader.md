@@ -12,6 +12,3 @@
 | **Prio** | [PriorityLevel](Enumerations-PriorityLevel)<br>= `VERY_HIGH`&nbsp;¹ |  | CMD priority level |
 | **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode)<br>= `SEQUENCE_PRIMARY`&nbsp;¹ |  | Execution Mode |
 | **ParSequence** | [BYTE](Reference-ElementaryDataTypes) |  | Parameter Sequence |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

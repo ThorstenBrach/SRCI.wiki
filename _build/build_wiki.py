@@ -16,7 +16,7 @@ Placeholders in hand-written text
   {{figure NAME}}       drawing figures.NAME() -> images/figures/NAME.svg
   {{fb NAME}}           link to a function block page
   {{type NAME}}         link to the page of a data type
-  {{version}}           "library X.Y.Z, specification 1.5.9"
+  {{version}}           "specification V1.5.9" (the version of the SRCI specification)
 
 Everything in the wiki root except _build/, _src/ and .git is generated; hand-written text only
 lives in _src/. The sources end with .md.tpl, so that the GitHub wiki does not show them as pages.
@@ -248,7 +248,7 @@ class Wiki:
             if kind == "profiles":
                 return self.profile_tables()
             if kind == "version":
-                return f"library V{self.version}, specification V{SPEC_VERSION}"
+                return f"specification V{SPEC_VERSION}"
             raise ValueError(f"unknown placeholder {m.group(0)}")
 
         return re.sub(r"\{\{(timing|figure|fb|type|version|profiles)\s*([^}]*)\}\}", repl, text)
@@ -530,7 +530,6 @@ class Wiki:
         lines += [self.fb_timing(fb), ""]
         if below:
             lines += [below, ""]
-        lines += ["---", f"<sub>Generated for {self.expand('{{version}}')}.</sub>", ""]
         return "\n".join(lines)
 
     def struct_page(self, t: DataType) -> str:
@@ -558,7 +557,6 @@ class Wiki:
         lines += ["## Members", "", *self.member_table(t), ""] if self.lib.members(t.name) else ["*No members.*", ""]
         if users:
             lines += ["## Used by", "", ", ".join(f"[{u.split('-')[-1]}]({u})" for u in users), ""]
-        lines += ["---", f"<sub>Generated for {self.expand('{{version}}')}.</sub>", ""]
         return "\n".join(lines)
 
     def enum_page(self, t: DataType) -> str:
@@ -585,9 +583,6 @@ class Wiki:
             f"In Python: `from srci.types import {t.name}`, e.g. `{t.name}.{t.values[0].name}`."
             if t.values
             else "",
-            "",
-            "---",
-            f"<sub>Generated for {self.expand('{{version}}')}.</sub>",
             "",
         ]
         return "\n".join(lines)
@@ -670,8 +665,8 @@ class Wiki:
         self.write("_Sidebar.md", self.sidebar())
         self.write(
             "_Footer.md",
-            f"SRCI Robot Library · {self.expand('{{version}}')} · [Home](Home) · "
-            "[Issues](https://github.com/ThorstenBrach/SRCI/issues)\n",
+            f"SRCI Robot Library · valid for SRCI {self.expand('{{version}}')}\n\n"
+            "This project is made with :heart: for automation :gear: and robotics :robot:\n",
         )
 
 

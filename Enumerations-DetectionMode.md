@@ -14,6 +14,3 @@
 | 3 | **FOLLOWING_ERROR** | Following Error |
 
 In Python: `from srci.types import DetectionMode`, e.g. `DetectionMode.TORQUE`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

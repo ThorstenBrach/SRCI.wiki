@@ -12,6 +12,3 @@
 | 1 | **COUNTERCLOCKWISE** | Counterclockwise movement of the circular path |
 
 In Python: `from srci.types import PathChoice`, e.g. `PathChoice.CLOCKWISE`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

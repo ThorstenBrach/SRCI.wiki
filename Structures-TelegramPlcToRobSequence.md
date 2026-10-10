@@ -10,6 +10,3 @@
 |---|---|:-:|---|
 | **Header** | `TelegramPlcTorobSequenceHeader` |  | Header |
 | **Fragment** | ARRAY[0..FRAGMENT_MAX] OF<br>[TelegramPlcToRobFragment](Structures-TelegramPlcToRobFragment) |  | Fragment |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

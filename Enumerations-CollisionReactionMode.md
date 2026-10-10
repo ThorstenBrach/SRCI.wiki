@@ -12,6 +12,3 @@
 | 1 | **REVERSED_MOVEMENT** | Reversed movement |
 
 In Python: `from srci.types import CollisionReactionMode`, e.g. `CollisionReactionMode.STANDING_STILL`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

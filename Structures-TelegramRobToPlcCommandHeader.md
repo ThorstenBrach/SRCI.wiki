@@ -12,6 +12,3 @@
 | **State** | [CmdMessageState](Enumerations-CmdMessageState)<br>= `EMPTY`&nbsp;¹ |  | message Staet |
 | **AlarmMessageSeverity** | [SINT](Reference-ElementaryDataTypes) |  | Alarm Message Severity |
 | **AlarmMessageCode** | [UINT](Reference-ElementaryDataTypes) |  | Alarm Message Code |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

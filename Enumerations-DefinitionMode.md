@@ -12,6 +12,3 @@
 | 2 | **Face** | ZeroPoint describes point on face of body. Parameter values for X2, Y2, Z2 will be ignored |
 
 In Python: `from srci.types import DefinitionMode`, e.g. `DefinitionMode.Center`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

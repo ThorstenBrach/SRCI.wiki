@@ -71,6 +71,3 @@ How the outputs of MC_GroupContinueFB follow `Execute`. Each column is one cycle
 
 ![MC_GroupContinueFB: error](images/timing/fb/MC_GroupContinueFB_error.svg)
 
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

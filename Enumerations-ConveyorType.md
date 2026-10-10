@@ -12,6 +12,3 @@
 | 1 | **CIRCULAR_CONVEYOR_TRACKING** | Circular Conveyor Tracking |
 
 In Python: `from srci.types import ConveyorType`, e.g. `ConveyorType.LINEAR_CONVEYOR_TRACKING`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

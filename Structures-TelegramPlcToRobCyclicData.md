@@ -10,6 +10,3 @@
 |---|---|:-:|---|
 | **ToolNo** | [BYTE](Reference-ElementaryDataTypes) |  | Current Tool |
 | **FrameNo** | [BYTE](Reference-ElementaryDataTypes) |  | Current Frame |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

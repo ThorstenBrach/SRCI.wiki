@@ -12,6 +12,3 @@
 | 1 | **AFTER_START_UP** | Synchronization after startup |
 
 In Python: `from srci.types import SyncTime`, e.g. `SyncTime.DURING_START_UP`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

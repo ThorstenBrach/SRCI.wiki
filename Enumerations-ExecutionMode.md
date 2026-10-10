@@ -18,6 +18,3 @@
 | 9 | **STOP_PARALLEL_CONTINUOUS_TRIGGER** | CMD execution is stopped and/or CMD is removed from the buffer. |
 
 In Python: `from srci.types import ExecutionMode`, e.g. `ExecutionMode.SEQUENCE_PRIMARY`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

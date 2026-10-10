@@ -14,6 +14,3 @@
 | 3 | **RADIUS** | "AuxPoint" defines a vector which length is the radius of the circle. The plane of the circle is defined by the rule of right thumb while the "AuxPoint" defines the spearhead point of the perpendicular. |
 
 In Python: `from srci.types import CircMode`, e.g. `CircMode.BORDER`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

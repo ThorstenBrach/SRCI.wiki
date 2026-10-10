@@ -21,6 +21,3 @@
 | 5 | **START_POSITION_TIME_MS** | 5: Time in ms - point reference is start position |
 
 In Python: `from srci.types import TriggerCondition`, e.g. `TriggerCondition.TARGET_POSITION_TIME_MS`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

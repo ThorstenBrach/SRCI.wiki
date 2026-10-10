@@ -13,6 +13,3 @@
 | 2 | **TOOL_ORIENTATION** | 2: ToolOrientation Allow a small movement of the tool orientation to avoid singularities |
 
 In Python: `from srci.types import SingularityAvoidanceMode`, e.g. `SingularityAvoidanceMode.NO_CHANGE`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

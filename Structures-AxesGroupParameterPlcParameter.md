@@ -15,6 +15,3 @@
 | **InterfaceVersion** | [STRING(8)](Reference-ElementaryDataTypes) |  | Client Interface Version |
 | **SynchronizationModes** | [SynchronizationModes](Structures-SynchronizationModes) |  | Synchronization Modes |
 | **SyncUserInteraction** | [SyncUserInteraction](Structures-SyncUserInteraction) |  | Synchronization needs user interaction |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

@@ -13,6 +13,3 @@
 | 2 | **IS_FINAL** | IS_FINAL states are reached on CMD termination. Execution of this Task has been finished and its results can be examined. |
 
 In Python: `from srci.types import ActiveCommandRegisterState`, e.g. `ActiveCommandRegisterState.IS_FREE`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

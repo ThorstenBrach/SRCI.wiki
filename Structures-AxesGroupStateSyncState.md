@@ -24,6 +24,3 @@
 | **Bit13** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 13: |
 | **Bit14** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 14: |
 | **Bit15** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 15: |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

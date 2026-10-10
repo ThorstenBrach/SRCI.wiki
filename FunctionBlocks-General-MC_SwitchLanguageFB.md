@@ -75,6 +75,3 @@ How the outputs of MC_SwitchLanguageFB follow `Execute`. Each column is one cycl
 
 ![MC_SwitchLanguageFB: error](images/timing/fb/MC_SwitchLanguageFB_error.svg)
 
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

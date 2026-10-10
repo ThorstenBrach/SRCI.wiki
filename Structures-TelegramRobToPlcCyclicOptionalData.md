@@ -18,6 +18,3 @@
 | **JointPositionExt** | [TelegramRobToPlcCyclicOptionalJointPositionExt](Structures-TelegramRobToPlcCyclicOptionalJointPositionExt) |  | Transmit the external axis values for an extended joint position (E2, E3, E4, E5, E6) |
 | **ForceExt** | [TelegramRobToPlcCyclicOptionalCurrentExt](Structures-TelegramRobToPlcCyclicOptionalCurrentExt) |  | Transmit actual axes force of individual axes (E1, E2, E3, E4, E5, E6) |
 | **CurrentExt** | [TelegramRobToPlcCyclicOptionalCurrentExt](Structures-TelegramRobToPlcCyclicOptionalCurrentExt) |  | Transmit actual axes current of individual axes (E1, E2, E3, E4, E5, E6) |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

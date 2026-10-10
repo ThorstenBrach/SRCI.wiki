@@ -14,6 +14,3 @@
 | 28 | **ERROR** | Error messages, Fatal error messages |
 
 In Python: `from srci.types import MessageLevel`, e.g. `MessageLevel.DEBUG`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

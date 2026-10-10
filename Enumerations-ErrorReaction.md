@@ -13,6 +13,3 @@
 | 2 | **NO_REACTION** | 2: No reaction Error event is ignored by active move command |
 
 In Python: `from srci.types import ErrorReaction`, e.g. `ErrorReaction.ABORT_AND_MOVE`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

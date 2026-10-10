@@ -16,6 +16,3 @@
 | 5 | **CLIENT_ERROR** | Signaling that a client error occurred. The Server must respond by setting its RI state to NOT_INITIALIZED |
 
 In Python: `from srci.types import ControlHalfByte`, e.g. `ControlHalfByte.NONE`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

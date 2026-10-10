@@ -138,6 +138,3 @@ client.enable(MC_EnableRobotFB())       # then switch the robot on
 ## See also
 
 [MC_EnableRobotFB](FunctionBlocks-General-MC_EnableRobotFB) · [MC_GroupStopFB](FunctionBlocks-BasicMove-MC_GroupStopFB) · [MC_ReadMessagesFB](FunctionBlocks-Read-MC_ReadMessagesFB) · [Diagnostics](Concepts-Diagnostics)
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

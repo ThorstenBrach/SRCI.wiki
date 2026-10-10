@@ -14,6 +14,3 @@
 | 3 | **IMMEDIATE_INTERRUPT** | • No automatic disable<br>• RA can only be enabled if client and server are synchronized<br>• RA sequence state will change to interrupted<br>• Continuation is only possible if client and server are synchronized |
 
 In Python: `from srci.types import SyncReaction`, e.g. `SyncReaction.NO_REACTION`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

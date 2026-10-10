@@ -14,6 +14,3 @@
 | 3 | **SPHERE** | 3: Sphere (only DefinitionMode 1) |
 
 In Python: `from srci.types import AreaType`, e.g. `AreaType.AXES`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

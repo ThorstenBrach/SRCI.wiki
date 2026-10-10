@@ -12,6 +12,3 @@
 | 1 | **ENABLED** | Robot drives powered on. Robot can be moved according to sequence state |
 
 In Python: `from srci.types import RaPowerState`, e.g. `RaPowerState.NOT_ENABLED`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

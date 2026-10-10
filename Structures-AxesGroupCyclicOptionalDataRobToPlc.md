@@ -17,6 +17,3 @@
 | **ForceExt** | [AxesGroupCyclicOptionalDataForceExt](Structures-AxesGroupCyclicOptionalDataForceExt) |  | current force for the external axis (E1, E2, E3, E4, E5, E6) |
 | **Current** | [AxesGroupCyclicOptionalDataCurrent](Structures-AxesGroupCyclicOptionalDataCurrent) |  | ctual axes current of individual axes (J1, J2, J3, J4, J5, J6) |
 | **CurrentExt** | [AxesGroupCyclicOptionalDataCurrentExt](Structures-AxesGroupCyclicOptionalDataCurrentExt) |  | actual current for the external axis (E1, E2,E3, E4, E5, E6) |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

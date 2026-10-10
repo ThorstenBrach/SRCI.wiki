@@ -14,6 +14,3 @@
 | **J4** | [AxisUnit](Enumerations-AxisUnit)<br>= `DEG`&nbsp;¹ |  | Joint Axis 4 unit |
 | **J5** | [AxisUnit](Enumerations-AxisUnit)<br>= `DEG`&nbsp;¹ |  | Joint Axis 5 unit |
 | **J6** | [AxisUnit](Enumerations-AxisUnit)<br>= `DEG`&nbsp;¹ |  | Joint Axis 6 unit |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

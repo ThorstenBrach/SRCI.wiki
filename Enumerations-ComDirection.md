@@ -12,6 +12,3 @@
 | 1 | **ROB_TO_PLC** | communication direction Robot to PLC |
 
 In Python: `from srci.types import ComDirection`, e.g. `ComDirection.PLC_TO_ROB`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

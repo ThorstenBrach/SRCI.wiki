@@ -102,6 +102,3 @@ How the outputs of MC_MovePickPlaceLinearFB follow `Execute`. Each column is one
 
 ![MC_MovePickPlaceLinearFB: error](images/timing/fb/MC_MovePickPlaceLinearFB_error.svg)
 
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

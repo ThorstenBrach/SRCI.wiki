@@ -77,6 +77,3 @@ How the outputs of MC_WriteRobotReferenceDynamicsFB follow `Execute`. Each colum
 
 ![MC_WriteRobotReferenceDynamicsFB: error](images/timing/fb/MC_WriteRobotReferenceDynamicsFB_error.svg)
 
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

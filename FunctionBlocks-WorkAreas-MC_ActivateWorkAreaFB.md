@@ -74,6 +74,3 @@ How the outputs of MC_ActivateWorkAreaFB follow `Execute`. Each column is one cy
 
 ![MC_ActivateWorkAreaFB: error](images/timing/fb/MC_ActivateWorkAreaFB_error.svg)
 
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

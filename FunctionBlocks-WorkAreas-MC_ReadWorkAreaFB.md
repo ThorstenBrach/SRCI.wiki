@@ -77,6 +77,3 @@ How the outputs of MC_ReadWorkAreaFB follow `Execute`. Each column is one cycle;
 
 ![MC_ReadWorkAreaFB: error](images/timing/fb/MC_ReadWorkAreaFB_error.svg)
 
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

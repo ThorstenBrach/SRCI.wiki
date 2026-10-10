@@ -73,6 +73,3 @@ How the outputs of MC_AbortMeasuringInputFB follow `Execute`. Each column is one
 
 ![MC_AbortMeasuringInputFB: error](images/timing/fb/MC_AbortMeasuringInputFB_error.svg)
 
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

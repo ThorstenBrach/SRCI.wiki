@@ -77,6 +77,3 @@ How the outputs of MC_CalculateInverseKinematicFB follow `Execute`. Each column 
 
 ![MC_CalculateInverseKinematicFB: error](images/timing/fb/MC_CalculateInverseKinematicFB_error.svg)
 
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

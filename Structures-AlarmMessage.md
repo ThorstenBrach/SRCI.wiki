@@ -15,6 +15,3 @@
 | **AcrID** | [UINT](Reference-ElementaryDataTypes) |  | Entry in the ACR of the command from which the message originated (0: no command) (ST-FIX F74: spec 5.5.11 Fig. 5-137) |
 | **CmdType** | [UINT](Reference-ElementaryDataTypes) |  | Type of the command from which the message originated (0: no command) (ST-FIX F74: spec 5.5.11 Fig. 5-137) |
 | **MessageText** | [STRING(MESSAGE_TEXT_LEN)](Reference-ElementaryDataTypes) |  | Static text of message |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

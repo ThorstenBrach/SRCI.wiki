@@ -14,6 +14,3 @@
 | 4 | **LOW** | priority level is low |
 
 In Python: `from srci.types import PriorityLevel`, e.g. `PriorityLevel.VERY_HIGH`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

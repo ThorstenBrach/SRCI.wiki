@@ -34,6 +34,3 @@
 | **E4Limit** | [RobotWorkAreaDataLimitJoint](Structures-RobotWorkAreaDataLimitJoint) |  | Limits for Joint E4 |
 | **E5Limit** | [RobotWorkAreaDataLimitJoint](Structures-RobotWorkAreaDataLimitJoint) |  | Limits for Joint E5 |
 | **E6Limit** | [RobotWorkAreaDataLimitJoint](Structures-RobotWorkAreaDataLimitJoint) |  | Limits for Joint E6 |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

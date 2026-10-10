@@ -15,6 +15,3 @@
 | **Ry** | [REAL](Reference-ElementaryDataTypes) |  | Force around the Y-Axis (RY) |
 | **Rz** | [REAL](Reference-ElementaryDataTypes) |  | Force around the Z-Axis (RZ) |
 | **Active** | [BOOL](Reference-ElementaryDataTypes) |  | indicates that this optional parameter will be used |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

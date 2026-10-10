@@ -10,6 +10,3 @@
 |---|---|:-:|---|
 | **ToolNo** | [USINT](Reference-ElementaryDataTypes) |  | Tool index<br>• 0: Flange<br>• 1..254: Tool frames |
 | **FrameNo** | [USINT](Reference-ElementaryDataTypes) |  | Frame index<br>• 0: WCS<br>• 1..254: User frames |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

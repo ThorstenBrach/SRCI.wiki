@@ -14,6 +14,3 @@
 | **J4** | [REAL](Reference-ElementaryDataTypes) |  | Current of fourth joint of the robot |
 | **J5** | [REAL](Reference-ElementaryDataTypes) |  | Current of fifth joint of the robot |
 | **J6** | [REAL](Reference-ElementaryDataTypes) |  | Current of sixth joint of the robot |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

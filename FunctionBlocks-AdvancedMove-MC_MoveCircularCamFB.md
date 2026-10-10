@@ -106,6 +106,3 @@ How the outputs of MC_MoveCircularCamFB follow `Execute`. Each column is one cyc
 
 ![MC_MoveCircularCamFB: error](images/timing/fb/MC_MoveCircularCamFB_error.svg)
 
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

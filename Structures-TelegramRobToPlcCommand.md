@@ -10,6 +10,3 @@
 |---|---|:-:|---|
 | **Header** | [TelegramRobToPlcCommandHeader](Structures-TelegramRobToPlcCommandHeader) |  | Header |
 | **Payload** | ARRAY[0..RESPONSE_PAYLOAD_MAX] OF<br>[BYTE](Reference-ElementaryDataTypes) |  | Payload |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

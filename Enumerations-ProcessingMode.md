@@ -20,6 +20,3 @@
 | 14 | **TRIGGER_MULTIPLE** | Command is buffered and executed multiple times when triggered. The CMD remains in the buffer until removed by the user. |
 
 In Python: `from srci.types import ProcessingMode`, e.g. `ProcessingMode.BUFFERED`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

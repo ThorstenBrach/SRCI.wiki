@@ -14,6 +14,3 @@
 | 4 | **PATH** | No change of orientation in relation to trajectory |
 
 In Python: `from srci.types import OriMode`, e.g. `OriMode.LINEAR_INTERPOLATED`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

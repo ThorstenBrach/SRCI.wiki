@@ -10,6 +10,3 @@
 |---|---|:-:|---|
 | **PlcToRob** | [TelegramPlcToRob](Structures-TelegramPlcToRob) |  | PLC to Robot |
 | **RobToPlc** | [TelegramRobToPlc](Structures-TelegramRobToPlc) |  | Robot to PLC |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

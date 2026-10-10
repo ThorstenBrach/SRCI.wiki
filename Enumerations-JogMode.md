@@ -13,6 +13,3 @@
 | 2 | **JOG_AXES** | • Jog joints manually without referring to a given frame or tool<br>• Movement of several axes simultaneously possible. |
 
 In Python: `from srci.types import JogMode`, e.g. `JogMode.JOG_FRAME`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

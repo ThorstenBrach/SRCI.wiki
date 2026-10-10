@@ -14,6 +14,3 @@
 | **Rx** | [REAL](Reference-ElementaryDataTypes) |  | Rotation around the X-Axis (RX) |
 | **Ry** | [REAL](Reference-ElementaryDataTypes) |  | Rotation around the Y-Axis (RY) |
 | **Rz** | [REAL](Reference-ElementaryDataTypes) |  | Rotation around the Z-Axis (RZ) |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

@@ -160,6 +160,3 @@
 | **Byte18Bit05** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 18 - Bit 5 |
 | **Byte18Bit06** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 18 - Bit 6 |
 | **Byte18Bit07** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 18 - Bit 7 |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

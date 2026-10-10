@@ -51,6 +51,3 @@
 | 67 | **REAL_REGISTER_ENTERING_OR_LEAVING_DEFINED_RANGE_INVERTED** | Real Register Entering or Leaving Defined Range (Inverted) |
 
 In Python: `from srci.types import TriggerModeIo`, e.g. `TriggerModeIo.INVALID`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

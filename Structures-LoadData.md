@@ -19,6 +19,3 @@
 | **Ix** | [REAL](Reference-ElementaryDataTypes)<br>= `0` |  | The moment of inertia of the load around the resulting inertia X-Axis \[kg/m²] |
 | **Iy** | [REAL](Reference-ElementaryDataTypes)<br>= `0` |  | The moment of inertia of the load around the resulting inertia y-axis \[kg/m²] |
 | **Iz** | [REAL](Reference-ElementaryDataTypes)<br>= `0` |  | The moment of inertia of the load around the resulting inertia z-axis \[kg/m²] |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

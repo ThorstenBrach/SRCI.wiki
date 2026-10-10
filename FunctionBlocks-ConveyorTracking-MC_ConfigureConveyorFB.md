@@ -80,6 +80,3 @@ How the outputs of MC_ConfigureConveyorFB follow `Execute`. Each column is one c
 
 ![MC_ConfigureConveyorFB: error](images/timing/fb/MC_ConfigureConveyorFB_error.svg)
 
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

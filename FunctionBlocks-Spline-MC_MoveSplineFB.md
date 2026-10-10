@@ -85,6 +85,3 @@ How the outputs of MC_MoveSplineFB follow `Execute`. Each column is one cycle; t
 
 ![MC_MoveSplineFB: error](images/timing/fb/MC_MoveSplineFB_error.svg)
 
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

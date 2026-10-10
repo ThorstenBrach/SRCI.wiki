@@ -16,6 +16,3 @@
 | **BIT05** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 05 |
 | **BIT06** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 06 |
 | **BIT07** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 07 |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

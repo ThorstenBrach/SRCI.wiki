@@ -30,6 +30,3 @@
 | **DecceleratingSupported** | [BOOL](Reference-ElementaryDataTypes) |  | Cyclic dynamics status bit Decelerating is supported by RC (see chapter 5.5.3.2) |
 | **ConstantVelocitySupported** | [BOOL](Reference-ElementaryDataTypes) |  | Cyclic dynamics status bit ConstantVelocity is supported by RC (see chapter 5.5.3.2) |
 | **RCWorkingHours** | [UDINT](Reference-ElementaryDataTypes) |  | Total system hours of an RA connected to the RC. Must not be modifiable by the user.<br>• 0: Invalid<br>• &gt;1: Total system hours |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

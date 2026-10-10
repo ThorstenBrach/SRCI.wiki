@@ -17,6 +17,3 @@
 | 4 | **FRONT** | Set shoulder configuration in position to Front |
 
 In Python: `from srci.types import ArmConfigShoulder`, e.g. `ArmConfigShoulder.USE_CONFIG`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

@@ -47,6 +47,3 @@ depends on the mode:
 | 12 | **CORNER_DISTANCE_1R** | Define blending sphere with starting radius |
 
 In Python: `from srci.types import BlendingMode`, e.g. `BlendingMode.EXACT_STOP`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

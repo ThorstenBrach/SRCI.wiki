@@ -94,6 +94,3 @@ How the outputs of MC_SearchHardStopFB follow `Execute`. Each column is one cycl
 
 ![MC_SearchHardStopFB: error](images/timing/fb/MC_SearchHardStopFB_error.svg)
 
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

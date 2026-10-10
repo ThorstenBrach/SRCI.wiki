@@ -10,6 +10,3 @@
 |---|---|:-:|---|
 | **Parameter** | [AxesGroupParameterPlcParameter](Structures-AxesGroupParameterPlcParameter) |  | Parameter |
 | **OptionalCyclic** | [AxesGroupParameterPlcOptionalCyclic](Structures-AxesGroupParameterPlcOptionalCyclic) |  | Optional cyclic |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

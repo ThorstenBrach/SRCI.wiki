@@ -16,6 +16,3 @@
 | **AxisJ5** | [BOOL](Reference-ElementaryDataTypes) |  | Bit05 : Robot axis J5 - property depends of usage |
 | **AxisJ6** | [BOOL](Reference-ElementaryDataTypes) |  | Bit06 : Robot axis J6 - property depends of usage |
 | **Bit07** | [BOOL](Reference-ElementaryDataTypes) |  | Bit07 : Not used |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

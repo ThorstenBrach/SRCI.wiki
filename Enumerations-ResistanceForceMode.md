@@ -12,6 +12,3 @@
 | 1 | **RESISTANCE_FORCE_AXIS** | 1: ResistanceForceAxis. Set "1" to set the resistance of the RA against the external force for each axis independently. |
 
 In Python: `from srci.types import ResistanceForceMode`, e.g. `ResistanceForceMode.RESISTANCE_FORCE_TCP`.
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

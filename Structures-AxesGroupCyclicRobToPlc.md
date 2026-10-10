@@ -14,6 +14,3 @@
 | **TelegramState** | [TelegramState](Enumerations-TelegramState)<br>= `UNDEFINED`&nbsp;¹ |  | Initialization and Telegram control state |
 | **StatusRobotArm** | [RaStatusWord](Structures-RaStatusWord) |  | Combination of various RA related states. |
 | **Override** | [UINT](Reference-ElementaryDataTypes) |  | Actual override in percentage encoding |
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>

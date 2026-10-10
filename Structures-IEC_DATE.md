@@ -7,6 +7,3 @@
 Date in the format days since 1990.01.01
 
 *No members.*
-
----
-<sub>Generated for library V0.0.49, specification V1.5.9.</sub>
