@@ -8,6 +8,20 @@
 
 ![MC_ReadMessagesFB](images/fb/MC_ReadMessagesFB.svg)
 
+## How it works
+
+Receives the messages of the robot: errors, warnings and information from the robot interpreter
+(RI), the robot controller (RC), the robot arm (RA) and single commands (CMD).
+
+You normally **do not call this block yourself**: [MC_RobotTaskFB](FunctionBlocks-General-MC_RobotTaskFB) starts it during the
+initialization and keeps it active. All messages end up in `AxesGroup.MessageLog.Messages` (newest first, severe messages are kept longest), where your
+program, the HMI or a log file can read them.
+
+- Each message has a type, a severity, an error code, a time stamp and a text.
+- `ParCfg.Rob.Parameter.MessageLevel` of the RobotTask chooses the lowest severity the robot sends.
+- Each message is acknowledged with its `MsgID`, so none is lost even if many arrive at once.
+- `NumberOfActiveErrors` / `NumberOfActiveWarnings` count the messages that are still pending.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_ReadMessagesFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -84,3 +98,17 @@ How the outputs of MC_ReadMessagesFB follow `Enable`. Each column is one cycle; 
 
 ![MC_ReadMessagesFB: error](images/timing/fb/MC_ReadMessagesFB_error.svg)
 
+
+## Examples
+
+### Python
+
+```python
+log = client.program.axes_group.MessageLog
+for msg in log.Messages[:log.MessagesEntries]:              # newest first
+    print(msg.Severity.name, hex(msg.MessageCode), msg.MessageText)
+```
+
+## See also
+
+[MC_RobotTaskFB](FunctionBlocks-General-MC_RobotTaskFB) · [Diagnostics](Concepts-Diagnostics)

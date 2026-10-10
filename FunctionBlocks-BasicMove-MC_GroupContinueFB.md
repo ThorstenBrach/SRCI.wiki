@@ -8,6 +8,19 @@
 
 ![MC_GroupContinueFB](images/fb/MC_GroupContinueFB.svg)
 
+## How it works
+
+GroupContinue resumes a sequence that was interrupted – by [MC_GroupInterruptFB](FunctionBlocks-BasicMove-MC_GroupInterruptFB), by an
+error that switched the drives off, or by the robot itself. The interrupted motion goes on from
+where it stopped, then the buffered motions follow.
+
+- If nothing is interrupted, GroupContinue ends with `Done` at once.
+- The robot must be on its path again (`InPrimaryPos` in the status word). If it was jogged away,
+  bring it back with [MC_ReturnToPrimaryFB](FunctionBlocks-BasicMove-MC_ReturnToPrimaryFB) first; otherwise the robot answers with an error.
+- The robot must be enabled and, depending on `SyncReaction`, synchronized.
+- In the manual operation modes (T1/T2 External) GroupContinue is not allowed; there motions are
+  released with `HoldToRun` / `ManualStep` of [MC_EnableRobotFB](FunctionBlocks-General-MC_EnableRobotFB).
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_GroupContinueFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -71,3 +84,28 @@ How the outputs of MC_GroupContinueFB follow `Execute`. Each column is one cycle
 
 ![MC_GroupContinueFB: error](images/timing/fb/MC_GroupContinueFB_error.svg)
 
+
+## Examples
+
+### Structured Text
+
+```iecst
+GroupContinue(Execute := ContinueButton AND AxesGroup.State.StatusRobotArm.PrimarySequencePaused,
+              AxesGroup := AxesGroup);
+```
+
+### Python
+
+```python
+from srci.fb import MC_GroupContinueFB
+
+client.execute(MC_GroupContinueFB())
+```
+
+## Notes
+
+- After an error: [MC_GroupResetFB](FunctionBlocks-General-MC_GroupResetFB) → [MC_EnableRobotFB](FunctionBlocks-General-MC_EnableRobotFB) → GroupContinue.
+
+## See also
+
+[MC_GroupInterruptFB](FunctionBlocks-BasicMove-MC_GroupInterruptFB) · [MC_ReturnToPrimaryFB](FunctionBlocks-BasicMove-MC_ReturnToPrimaryFB) · [States](Concepts-States)

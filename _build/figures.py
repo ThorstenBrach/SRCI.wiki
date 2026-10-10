@@ -263,3 +263,88 @@ def blending() -> str:
         f'<animate attributeName="x2" from="{gx}" to="{gx + gw}" dur="{DUR}s" repeatCount="indefinite"/></line>',
     ]
     return card(w, h, "".join(body), "Exact stop and blending")
+
+
+def _lane(x0: float, y0: float, w: float, h: float, profile: list[float], color: str, label: str, events: list[tuple[float, str]]) -> str:
+    """Velocity over time (profile values 0..1, equidistant) with an animated cursor and events."""
+    n = len(profile) - 1
+    pts = " ".join(f"{x0 + w * i / n:.1f},{y0 + h - h * 0.85 * v:.1f}" for i, v in enumerate(profile))
+    s = [
+        f'<text x="{x0}" y="{y0 - 8}" font-size="13" font-weight="600" fill="{INK}">{escape(label)}</text>',
+        f'<line x1="{x0}" y1="{y0 + h}" x2="{x0 + w}" y2="{y0 + h}" stroke="{MUTED}"/>',
+        f'<line x1="{x0}" y1="{y0}" x2="{x0}" y2="{y0 + h}" stroke="{MUTED}"/>',
+        f'<text x="{x0 - 6}" y="{y0 + 10}" text-anchor="end" font-size="11" fill="{MUTED}">v</text>',
+        f'<text x="{x0 + w}" y="{y0 + h + 14}" text-anchor="end" font-size="11" fill="{MUTED}">t</text>',
+        f'<polyline points="{pts}" fill="{FILL}" stroke="{color}" stroke-width="2"/>',
+    ]
+    for k, (at, text) in enumerate(events):
+        x = x0 + w * at
+        s.append(f'<line x1="{x:.1f}" y1="{y0}" x2="{x:.1f}" y2="{y0 + h + 4 + (k % 2) * 13}" stroke="{WARN}" stroke-dasharray="4 3"/>')
+        s.append(f'<text x="{x + 3:.1f}" y="{y0 + h + 14 + (k % 2) * 13}" font-size="11" fill="{WARN}">{escape(text)}</text>')
+    s.append(
+        f'<line x1="{x0}" y1="{y0}" x2="{x0}" y2="{y0 + h}" stroke="{WARN}" stroke-width="2">'
+        f'<animate attributeName="x1" from="{x0}" to="{x0 + w}" dur="{DUR}s" repeatCount="indefinite"/>'
+        f'<animate attributeName="x2" from="{x0}" to="{x0 + w}" dur="{DUR}s" repeatCount="indefinite"/></line>'
+    )
+    return "".join(s)
+
+
+def _ramp_profile(segments: list[tuple[float, float, float]], n: int = 200) -> list[float]:
+    """Piecewise linear velocity: (t_start, t_end, v_end) with v starting at the previous end."""
+    out = []
+    for i in range(n + 1):
+        t = i / n
+        v = 0.0
+        prev_t, prev_v = 0.0, 0.0
+        for t0, t1, v1 in segments:
+            if t0 <= t <= t1:
+                v = prev_v + (v1 - prev_v) * ((t - t0) / (t1 - t0) if t1 > t0 else 1)
+                break
+            prev_t, prev_v = t1, v1
+            v = v1 if t > t1 else v
+        out.append(max(0.0, v))
+    return out
+
+
+def interrupt_and_stop() -> str:
+    """Velocity of a motion with GroupInterrupt + GroupContinue, and with GroupStop."""
+    w, h = 760, 330
+    interrupt = _ramp_profile([(0.0, 0.08, 1.0), (0.08, 0.30, 1.0), (0.30, 0.38, 0.0), (0.38, 0.55, 0.0), (0.55, 0.63, 1.0), (0.63, 0.82, 1.0), (0.82, 0.90, 0.0), (0.90, 1.0, 0.0)])
+    stop = _ramp_profile([(0.0, 0.08, 1.0), (0.08, 0.30, 1.0), (0.30, 0.38, 0.0), (0.38, 1.0, 0.0)])
+    body = [
+        _lane(60, 40, 660, 90, interrupt, ACCENT, "GroupInterrupt, then GroupContinue: the motion is completed",
+              [(0.30, "GroupInterrupt"), (0.55, "GroupContinue"), (0.90, "Done")]),
+        _lane(60, 200, 660, 90, stop, WARN, "GroupStop: the motion and all buffered motions are discarded",
+              [(0.30, "GroupStop"), (0.38, "CommandAborted, buffer empty")]),
+    ]
+    return card(w, h, "".join(body), "GroupInterrupt and GroupStop")
+
+
+def telegram_layout() -> str:
+    """Parts of one SRCI telegram (frame) in both directions."""
+    w, h = 760, 290
+    parts = [
+        ("Header", 0.22, ACCENT, "every cycle: version,\nLifeSign, FastStop,\ntelegram numbers,\nstate, status word"),
+        ("Optional cyclic data", 0.22, "#8250df", "chosen at start-up:\npositions, forces,\nsubprogram data"),
+        ("Acyclic part", 0.46, ACCENT2, "sequence header and fragments of\ncommands and responses\n(acknowledged by the other side)"),
+        ("Footer", 0.10, ACCENT, "LifeSign\n(copy)"),
+    ]
+    x0, y0, bw = 30, 70, 700
+    s = [f'<text x="30" y="34" font-size="14" font-weight="600" fill="{INK}">One telegram (= one frame, e.g. 256 bytes), sent in every cycle in both directions</text>']
+    x = x0
+    for name, frac, color, note in parts:
+        ww = bw * frac
+        s.append(f'<rect x="{x:.0f}" y="{y0}" width="{ww - 4:.0f}" height="44" rx="5" fill="{FILL}" stroke="{color}" stroke-width="2"/>')
+        s.append(f'<text x="{x + ww / 2 - 2:.0f}" y="{y0 + 27}" text-anchor="middle" font-size="13" font-weight="600" fill="{INK}">{escape(name)}</text>')
+        for i, line in enumerate(note.split("\n")):
+            s.append(f'<text x="{x + 4:.0f}" y="{y0 + 66 + i * 15}" font-size="11" fill="{MUTED}">{escape(line)}</text>')
+        x += ww
+    # fragments
+    fy = y0 + 150
+    fx = x0 + bw * 0.44
+    s.append(f'<text x="{x0}" y="{fy + 18}" font-size="12" fill="{INK}">A long command does not fit into one telegram:</text>')
+    for i in range(4):
+        s.append(f'<rect x="{fx + i * 80:.0f}" y="{fy}" width="74" height="26" rx="4" fill="#ffffff" stroke="{ACCENT2}"/>')
+        s.append(f'<text x="{fx + i * 80 + 37:.0f}" y="{fy + 17}" text-anchor="middle" font-size="11" fill="{INK}">fragment {i + 1}</text>')
+    s.append(f'<text x="{fx}" y="{fy + 46}" font-size="11" fill="{MUTED}">sent in consecutive cycles, put together again by the receiver</text>')
+    return card(w, h, "".join(s), "Telegram layout")

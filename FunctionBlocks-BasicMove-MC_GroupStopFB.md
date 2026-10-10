@@ -8,6 +8,25 @@
 
 ![MC_GroupStopFB](images/fb/MC_GroupStopFB.svg)
 
+## How it works
+
+GroupStop **aborts** everything in the active sequence: the robot brakes on its path, the running
+motion and all buffered motions are discarded. They report `CommandAborted` and cannot be
+continued.
+
+- `Active` is TRUE while the robot brakes, `Done` when it stands still.
+- `AbortedSequence` tells which sequence was stopped (primary or secondary). The other sequence is
+  not touched.
+- To make the robot react at once, the library raises the FastStop counter in the cyclic part of
+  the telegram in the same cycle; the stop command itself follows in the acyclic part.
+- GroupStop has priority over [MC_GroupInterruptFB](FunctionBlocks-BasicMove-MC_GroupInterruptFB): a stop during an interruption discards
+  the interrupted motion. No [MC_GroupContinueFB](FunctionBlocks-BasicMove-MC_GroupContinueFB) is needed afterwards – the next motion can
+  be started directly.
+
+![interrupt_and_stop](images/figures/interrupt_and_stop.svg)
+
+GroupStop is not a safety function. For a safe stop use the safety system of the robot cell.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_GroupStopFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -73,3 +92,28 @@ How the outputs of MC_GroupStopFB follow `Execute`. Each column is one cycle; th
 
 ![MC_GroupStopFB: error](images/timing/fb/MC_GroupStopFB_error.svg)
 
+
+## Examples
+
+### Structured Text
+
+```iecst
+GroupStop(Execute := StopButton, AxesGroup := AxesGroup);
+```
+
+### Python
+
+```python
+from srci.fb import MC_GroupStopFB
+
+client.execute(MC_GroupStopFB())
+```
+
+## Notes
+
+- Some robot controllers (e.g. JAKA) accept the next motion after GroupStop only after a
+  [MC_GroupResetFB](FunctionBlocks-General-MC_GroupResetFB).
+
+## See also
+
+[MC_GroupInterruptFB](FunctionBlocks-BasicMove-MC_GroupInterruptFB) · [MC_GroupContinueFB](FunctionBlocks-BasicMove-MC_GroupContinueFB) · [States](Concepts-States)

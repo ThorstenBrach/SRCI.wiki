@@ -14,7 +14,9 @@
 - [Motion parameters](Concepts-MotionParameters)
 - [Positions and coordinate systems](Concepts-PositionsAndFrames)
 - [Profiles](Concepts-Profiles)
+- [RobotTask and initialization](Concepts-RobotTask)
 - [Sequences](Concepts-Sequences)
+- [States](Concepts-States)
 
 **Function blocks**
 

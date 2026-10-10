@@ -8,6 +8,17 @@
 
 ![MC_SetSequenceFB](images/fb/MC_SetSequenceFB.svg)
 
+## How it works
+
+Switches between the two sequences of the robot. Normally you do not need it: jogging and
+[MC_ReturnToPrimaryFB](FunctionBlocks-BasicMove-MC_ReturnToPrimaryFB) use the secondary sequence on their own.
+
+- `TargetSequence` must be set; the default *NO_SEQUENCE* is rejected.
+- **Primary → secondary:** the primary sequence is interrupted (as with
+  [MC_GroupInterruptFB](FunctionBlocks-BasicMove-MC_GroupInterruptFB)); `Active` while the robot brakes, `Done` when it stands.
+- **Secondary → primary:** all commands of the secondary sequence are deleted; the primary
+  sequence stays interrupted until [MC_GroupContinueFB](FunctionBlocks-BasicMove-MC_GroupContinueFB).
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_SetSequenceFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -74,3 +85,27 @@ How the outputs of MC_SetSequenceFB follow `Execute`. Each column is one cycle; 
 
 ![MC_SetSequenceFB: error](images/timing/fb/MC_SetSequenceFB_error.svg)
 
+
+## Examples
+
+### Structured Text
+
+```iecst
+SetSeq.ParCmd.TargetSequence := SequenceFlag.SECONDARY_SEQUENCE;
+SetSeq(Execute := ToSecondary, AxesGroup := AxesGroup);
+```
+
+### Python
+
+```python
+from srci.fb import MC_SetSequenceFB
+from srci.types import SequenceFlag
+
+seq = MC_SetSequenceFB()
+seq.ParCmd.TargetSequence = SequenceFlag.SECONDARY_SEQUENCE
+client.execute(seq)
+```
+
+## See also
+
+[Sequences](Concepts-Sequences) · [MC_GroupInterruptFB](FunctionBlocks-BasicMove-MC_GroupInterruptFB)

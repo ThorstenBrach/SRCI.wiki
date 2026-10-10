@@ -8,6 +8,17 @@
 
 ![MC_ReadRobotDataFB](images/fb/MC_ReadRobotDataFB.svg)
 
+## How it works
+
+Reads the fixed data of the robot: manufacturer, controller and firmware, robot ID, the used axes
+and their units, the cycle time of the interpreter and the list of functions the robot supports.
+
+[MC_RobotTaskFB](FunctionBlocks-General-MC_RobotTaskFB) runs it once during the initialization; the result is in
+`AxesGroup.State.RobotData`. You only call it yourself if you want to read it again.
+
+`RCSupportedFunctions` is checked by every block before it sends its command: if the robot does
+not support a function, the block ends with an error at once, without asking the robot.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_ReadRobotDataFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -85,3 +96,16 @@ How the outputs of MC_ReadRobotDataFB follow `Execute`. Each column is one cycle
 
 ![MC_ReadRobotDataFB: error](images/timing/fb/MC_ReadRobotDataFB_error.svg)
 
+
+## Examples
+
+### Python
+
+```python
+rd = client.program.axes_group.State.RobotData
+print(rd.RCManufacturer, rd.RobotID, rd.InterpreterCycleTime)
+```
+
+## See also
+
+[MC_RobotTaskFB](FunctionBlocks-General-MC_RobotTaskFB) · [Profiles](Concepts-Profiles)

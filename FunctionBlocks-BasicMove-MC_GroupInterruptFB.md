@@ -8,6 +8,21 @@
 
 ![MC_GroupInterruptFB](images/fb/MC_GroupInterruptFB.svg)
 
+## How it works
+
+GroupInterrupt **pauses** the active sequence: the robot brakes on its path and waits. Nothing is
+deleted – the interrupted motion and all buffered motions are kept, and
+[MC_GroupContinueFB](FunctionBlocks-BasicMove-MC_GroupContinueFB) resumes them.
+
+- `Active` is TRUE while the robot brakes, `Done` when it stands.
+- The interrupted motion block shows `CommandInterrupted` instead of `Active`; `Busy` stays TRUE.
+- Motions started during the interruption are buffered; they run after GroupContinue.
+- While the primary sequence is interrupted, the robot can be jogged ([MC_GroupJogFB](FunctionBlocks-BasicMove-MC_GroupJogFB)) and
+  brought back to its path ([MC_ReturnToPrimaryFB](FunctionBlocks-BasicMove-MC_ReturnToPrimaryFB)) before it continues.
+- [MC_GroupStopFB](FunctionBlocks-BasicMove-MC_GroupStopFB) during an interruption discards the paused motions.
+
+![interrupt_and_stop](images/figures/interrupt_and_stop.svg)
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_GroupInterruptFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -72,3 +87,26 @@ How the outputs of MC_GroupInterruptFB follow `Execute`. Each column is one cycl
 
 ![MC_GroupInterruptFB: error](images/timing/fb/MC_GroupInterruptFB_error.svg)
 
+
+## Examples
+
+### Structured Text
+
+```iecst
+GroupInterrupt(Execute := PauseButton,    AxesGroup := AxesGroup);
+GroupContinue (Execute := ContinueButton, AxesGroup := AxesGroup);
+```
+
+### Python
+
+```python
+from srci.fb import MC_GroupContinueFB, MC_GroupInterruptFB
+
+client.execute(MC_GroupInterruptFB())    # robot pauses on its path
+# ... e.g. jog away and back with GroupJog / ReturnToPrimary ...
+client.execute(MC_GroupContinueFB())     # the motion is completed
+```
+
+## See also
+
+[MC_GroupContinueFB](FunctionBlocks-BasicMove-MC_GroupContinueFB) · [MC_GroupStopFB](FunctionBlocks-BasicMove-MC_GroupStopFB) · [Sequences](Concepts-Sequences) · [States](Concepts-States)
