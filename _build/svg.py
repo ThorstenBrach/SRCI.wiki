@@ -30,6 +30,11 @@ def text_width(s: str, size: float = 12) -> float:
     return len(s) * CHAR * size / 12
 
 
+def mono_width(s: str, size: float = 11) -> float:
+    """Width of text in the monospace font (about 0.62 em per character)."""
+    return len(s) * 0.62 * size
+
+
 def card(width: float, height: float, body: str, title: str = "") -> str:
     t = f"<title>{escape(title)}</title>" if title else ""
     return (
@@ -78,8 +83,8 @@ def fb_symbol(lib: Library, name: str) -> str:
     row = 20
     in_w = max([text_width(v.name) for v in ins + inouts] + [40])
     out_w = max([text_width(v.name) for v in outs + inouts] + [40])
-    in_t = max([text_width(short_type(v.type), 11) for v in ins + inouts] + [30])
-    out_t = max([text_width(short_type(v.type), 11) for v in outs + inouts] + [30])
+    in_t = max([mono_width(short_type(v.type)) for v in ins + inouts] + [30])
+    out_t = max([mono_width(short_type(v.type)) for v in outs] + [30])
     box_w = max(in_w + out_w + 50, text_width(name, 14) + 40)
     pin = 22
     pad = 14

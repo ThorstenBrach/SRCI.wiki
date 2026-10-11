@@ -45,18 +45,18 @@ The names are the same in Structured Text and in Python (`MC_RobotTaskFB().ParCm
 | **OnlineChange** | [BOOL](Reference-ElementaryDataTypes) |  | Online Change detected |
 | **AxesGroupID** | [BYTE](Reference-ElementaryDataTypes)<br>= `0` |  | Axes Group ID -&gt; is used to uniquely identify each RA on a per RC basis. For convenience, an RC with only one RA must assign ID 1 to this RA. An RC with multiple RAs must assign numeric values 1-15 to those RAs. |
 | **ParCfg** | `RobotTaskParCfg` |  | Configuration parameter |
-| **RobotInData** | POINTER TO [BYTE](Reference-ElementaryDataTypes) | M | Inputs of PLC for communication from RC |
-| **RobotOutData** | POINTER TO [BYTE](Reference-ElementaryDataTypes) | M | Outputs of PLC for communication to RC |
-| **ToolData** | POINTER TO [Tool](Structures-Tool) | M | ToolData stored on PLC. For more information refer to 5.5.6.3 |
-| **FrameData** | POINTER TO [Frame](Structures-Frame) | M | LoadData stored on PLC.For more information refer to 5.5.6.4 |
-| **LoadData** | POINTER TO [Load](Structures-Load) | M | LoadData stored on PLC.For more information refer to 5.5.6.4 |
-| **WorkAreas** | POINTER TO [RobotWorkArea](Structures-RobotWorkArea) | M | Work areas stored on PLC. For more information refer to 5.5.8 |
 
 ### In-outs
 
 | Name<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>= default<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |---|---|:-:|---|
+| **RobotInData** | ARRAY[*] OF<br>[BYTE](Reference-ElementaryDataTypes) | M | Inputs of PLC for communication from RC |
+| **RobotOutData** | ARRAY[*] OF<br>[BYTE](Reference-ElementaryDataTypes) | M | Outputs of PLC for communication to RC |
 | **UserData** | [UserData](Structures-UserData) | M | User data stored on the PLC according to Table 6-10 |
+| **ToolData** | ARRAY[*] OF<br>[Tool](Structures-Tool) | M | ToolData stored on PLC. For more information refer to 5.5.6.3 |
+| **FrameData** | ARRAY[*] OF<br>[Frame](Structures-Frame) | M | LoadData stored on PLC.For more information refer to 5.5.6.4 |
+| **LoadData** | ARRAY[*] OF<br>[Load](Structures-Load) | M | LoadData stored on PLC.For more information refer to 5.5.6.4 |
+| **WorkAreas** | ARRAY[*] OF<br>[RobotWorkArea](Structures-RobotWorkArea) | M | Work areas stored on PLC. For more information refer to 5.5.8 |
 | **SWLimits** | [SWLimits](Structures-SWLimits) |  | Software limits stored on PLC |
 | **DefaultDynamics** | [DefaultDynamics](Structures-DefaultDynamics) | M | Default dynamics stored on PLC. For more information refer to 5.5.7 |
 | **ReferenceDynamics** | [ReferenceDynamics](Structures-ReferenceDynamics) | M | Reference dynamics stored on PLC. For more information refer to 5.5.7 |
@@ -99,29 +99,34 @@ How the outputs of MC_RobotTaskFB follow `Enable`. Each column is one cycle; the
 
 ### Structured Text
 
+The complete declaration of the data the RobotTask needs is in
+[Getting started: TwinCAT](GettingStarted-TwinCAT#3-declare-the-robot). The in-out parameters
+(`UserData` … `AxesGroup`) must all be connected.
+
 ```iecst
-VAR_GLOBAL
-  AxesGroup : AxesGroup;
-  RobotIn   AT %I* : ARRAY[0..255] OF BYTE;   // linked to the robot module of the fieldbus
-  RobotOut  AT %Q* : ARRAY[0..255] OF BYTE;
-END_VAR
-
-VAR
-  RobotTask : MC_RobotTaskFB;
-  ParCfg    : RobotTaskParCfg;
-END_VAR
-
-ParCfg.Plc.CycleTime          := T#4MS;      // = cycle time of this task
-ParCfg.Com.LifeSignTimeOut    := T#200MS;
-ParCfg.Rob.Parameter.MessageLevel := MessageLevel.WARNING;
+// configuration, once before Enable
+RobotTask.ParCfg.Plc.CycleTime              := T#4MS;      // = cycle time of this task
+RobotTask.ParCfg.Com.LifeSignTimeOut        := T#500MS;
+RobotTask.ParCfg.Rob.Parameter.MessageLevel := MessageLevel.WARNING;
 
 // ... call all command blocks of this robot first ...
 
-RobotTask(Enable       := TRUE,
-          ParCfg       := ParCfg,
-          RobotInData  := RobotIn,
-          RobotOutData := RobotOut,
-          AxesGroup    := AxesGroup);
+RobotTask(Enable            := TRUE,
+          RobotName         := 'Robot1',
+          SystemTime        := SysTime,              // current date and time
+          RobotInData       := RobotIn,              // linked to the robot module of the fieldbus
+          RobotOutData      := RobotOut,
+          UserData          := UserData,
+          ToolData          := ToolData,
+          FrameData         := FrameData,
+          LoadData          := LoadData,
+          WorkAreas         := WorkAreas,
+          SWLimits          := SWLimits,
+          DefaultDynamics   := DefaultDynamics,
+          ReferenceDynamics := ReferenceDynamics,
+          SystemLog         := SystemLog,
+          MessageLog        := MessageLog,
+          AxesGroup         := AxesGroup);
 ```
 
 ### Python

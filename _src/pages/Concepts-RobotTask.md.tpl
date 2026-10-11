@@ -17,20 +17,29 @@ with the robot controller. Without a running RobotTask no other block works; the
 - Set `ParCfg.Plc.CycleTime` to the cycle time of the task; it is used to supervise the LifeSign.
 
 ```iecst
-PROGRAM MAIN
-VAR
-  AxesGroup : AxesGroup;
-  RobotTask : MC_RobotTaskFB;
-  MoveLin   : MC_MoveLinearAbsoluteFB;   // command blocks ...
-END_VAR
+// 1. all command blocks of this robot
+MoveLin(AxesGroup := AxesGroup);
 
-MoveLin(AxesGroup := AxesGroup);         // 1. all command blocks
-
-RobotTask(Enable       := TRUE,          // 2. the RobotTask, last
-          RobotInData  := GVL_IO.RobotIn,
-          RobotOutData := GVL_IO.RobotOut,
-          AxesGroup    := AxesGroup);
+// 2. the RobotTask, last
+RobotTask(Enable            := TRUE,
+          SystemTime        := SysTime,
+          RobotInData       := RobotIn,          // I/O area of the robot on the fieldbus
+          RobotOutData      := RobotOut,
+          UserData          := UserData,          // the data kept in step with the robot
+          ToolData          := ToolData,
+          FrameData         := FrameData,
+          LoadData          := LoadData,
+          WorkAreas         := WorkAreas,
+          SWLimits          := SWLimits,
+          DefaultDynamics   := DefaultDynamics,
+          ReferenceDynamics := ReferenceDynamics,
+          SystemLog         := SystemLog,
+          MessageLog        := MessageLog,
+          AxesGroup         := AxesGroup);
 ```
+
+The declarations of these variables are shown in
+[Getting started: TwinCAT](GettingStarted-TwinCAT#3-declare-the-robot).
 
 In Python the [`SrciClient`](GettingStarted-Python) or a `RobotProgram` does this for you: it
 calls all added blocks and then the RobotTask in a fixed cycle (default 10 ms).

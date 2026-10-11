@@ -216,6 +216,15 @@
 - [Functions](Reference-Functions)
 - [Error IDs](Reference-ErrorIDs)
 
+**Python**
+
+- [Python API](Python-API)
+
+**Help**
+
+- [FAQ](FAQ)
+- [Glossary](Glossary)
+
 **Robot vendors**
 
 - [Overview](Introduction-RobotVendors)

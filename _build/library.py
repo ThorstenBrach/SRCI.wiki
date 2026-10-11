@@ -133,10 +133,22 @@ def value_text(v: ET.Element | None) -> str:
     return ""
 
 
+ATTRIBUTES = "http://www.3s-software.com/plcopenxml/attributes"
+
+
 def _var(v: ET.Element, section: str) -> Var:
+    t = type_name(v.find(NS + "type"))
+    attrs = {a.get("Name"): a.get("Value") for a in v.iter(NS + "Attribute")}
+    if "variable_length_array" in attrs and t.startswith("POINTER TO "):
+        # ARRAY[*] OF X: the PLCopen export writes a pointer with this attribute; such arrays are
+        # only allowed in VAR_IN_OUT, the export lists them with the inputs
+        dims = ", ".join(["*"] * int(attrs.get("Dimensions") or 1))
+        t = f"ARRAY[{dims}] OF {t.removeprefix('POINTER TO ')}"
+        if section == "input":
+            section = "inout"
     return Var(
         name=v.get("name", ""),
-        type=type_name(v.find(NS + "type")),
+        type=t,
         init=value_text(v.find(NS + "initialValue")),
         doc=_text(v.find(NS + "documentation")),
         section=section,

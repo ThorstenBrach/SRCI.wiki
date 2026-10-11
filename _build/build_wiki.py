@@ -874,6 +874,9 @@ class Wiki:
             lines.append(f"- [{first.lstrip('# ').strip()}]({p})")
         lines.append("")
         section("Python", "Python-")
+        helps = [p for p in ("FAQ", "Glossary") if p in pages]
+        if helps:
+            lines += ["**Help**", "", *[f"- [{p}]({p})" for p in helps], ""]
         vendors = [p for p in pages if p.startswith("RobotSpecificInformation-")]
         lines += ["**Robot vendors**", "", "- [Overview](Introduction-RobotVendors)", "", "<details><summary>Vendor pages</summary>\n"]
         lines += [f"- [{(ROOT / '_src' / 'pages' / f'{p}.md.tpl').read_text(encoding='utf-8').splitlines()[0].lstrip('# ')}]({p})" for p in vendors]
