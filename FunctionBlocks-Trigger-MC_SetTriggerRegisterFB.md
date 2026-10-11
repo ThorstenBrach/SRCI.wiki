@@ -4,7 +4,7 @@
 
 **Group:** Trigger · **Profile:** [Extended](Concepts-Profiles#extended) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 3004
 
-*Trigger "Actions" based on I/O related events (e.g. change of DI’s state).*
+*Fires a trigger when an input, output or register of the robot controller meets a condition.*
 
 ![MC_SetTriggerRegisterFB](images/fb/MC_SetTriggerRegisterFB.svg)
 

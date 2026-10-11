@@ -4,7 +4,7 @@
 
 **Group:** Basic move · **Profile:** [Core](Concepts-Profiles#core) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 2001
 
-*Continue interrupted path.*
+*Resumes motions that were interrupted with MC_GroupInterruptFB.*
 
 ![MC_GroupContinueFB](images/fb/MC_GroupContinueFB.svg)
 

@@ -4,7 +4,7 @@
 
 **Group:** Read · **Profile:** [Core](Concepts-Profiles#core) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 5107
 
-*Read content of selected tool number.*
+*Reads a tool stored on the robot controller.*
 
 ![MC_ReadToolDataFB](images/fb/MC_ReadToolDataFB.svg)
 

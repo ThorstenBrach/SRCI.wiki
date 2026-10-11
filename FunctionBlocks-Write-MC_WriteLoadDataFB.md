@@ -4,7 +4,7 @@
 
 **Group:** Write · **Profile:** [Core](Concepts-Profiles#core) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 5201
 
-*Change configuration of selected payload number.*
+*Writes a load (payload) to the robot controller.*
 
 ![MC_WriteLoadDataFB](images/fb/MC_WriteLoadDataFB.svg)
 

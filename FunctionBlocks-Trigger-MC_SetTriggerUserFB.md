@@ -4,7 +4,7 @@
 
 **Group:** Trigger · **Profile:** [Extended](Concepts-Profiles#extended) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 3005
 
-*Trigger "Actions" based on physical events (e.g. force limit reached).*
+*Fires a trigger on request of the PLC program.*
 
 ![MC_SetTriggerUserFB](images/fb/MC_SetTriggerUserFB.svg)
 

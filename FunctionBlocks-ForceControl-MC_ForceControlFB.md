@@ -4,7 +4,7 @@
 
 **Group:** Force control · **Profile:** [Optional](Concepts-Profiles#optional) · **Behavior:** [Enable](Concepts-FunctionBlockBehavior#enable-behavior) · **Command type:** 7301
 
-*Enables the RC to apply user defined force/ torque through RA’s TCP movement.*
+*Controls a force or torque at the tool while the robot moves or stands, e.g. for pressing or grinding.*
 
 ![MC_ForceControlFB](images/fb/MC_ForceControlFB.svg)
 

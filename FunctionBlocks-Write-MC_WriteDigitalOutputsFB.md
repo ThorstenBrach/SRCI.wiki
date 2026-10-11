@@ -4,7 +4,7 @@
 
 **Group:** Write · **Profile:** [Extended](Concepts-Profiles#extended) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 6104
 
-*Write digital output group of RC.*
+*Writes a group of digital outputs of the robot controller.*
 
 ![MC_WriteDigitalOutputsFB](images/fb/MC_WriteDigitalOutputsFB.svg)
 

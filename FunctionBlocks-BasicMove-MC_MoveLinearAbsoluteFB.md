@@ -4,7 +4,7 @@
 
 **Group:** Basic move · **Profile:** [Core](Concepts-Profiles#core) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 2103
 
-*Move the TCP to an absolute cartesian position (linear interpolation).*
+*Moves the tool on a straight line to an absolute Cartesian position.*
 
 ![MC_MoveLinearAbsoluteFB](images/fb/MC_MoveLinearAbsoluteFB.svg)
 

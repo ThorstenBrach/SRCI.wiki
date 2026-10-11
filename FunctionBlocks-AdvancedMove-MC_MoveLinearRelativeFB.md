@@ -4,7 +4,7 @@
 
 **Group:** Advanced move · **Profile:** [Extended](Concepts-Profiles#extended) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 2110
 
-*Move the TCP relative to the actual cartesian position (linear interpolation).*
+*Moves the tool on a straight line by a distance relative to the current position.*
 
 ![MC_MoveLinearRelativeFB](images/fb/MC_MoveLinearRelativeFB.svg)
 

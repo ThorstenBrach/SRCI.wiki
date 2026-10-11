@@ -4,8 +4,7 @@
 
 **Group:** Advanced move · **Profile:** [Optional](Concepts-Profiles#optional) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 2200
 
-*Direct Move to target position through auxiliary position defined
-by offset in all dimensions (movement to target posi tion PTP).*
+*Moves point-to-point to an auxiliary point next to the target (target plus offset) and then straight to the target, e.g. to approach a part.*
 
 ![MC_MoveApproachDirectFB](images/fb/MC_MoveApproachDirectFB.svg)
 

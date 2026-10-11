@@ -4,7 +4,7 @@
 
 **Group:** General · **Profile:** [Core](Concepts-Profiles#core) · **Behavior:** [Enable](Concepts-FunctionBlockBehavior#enable-behavior) · **Command type:** 1000
 
-*Enable/Disable robot into RA power state "Enabled".*
+*Switches the drives of the robot on and keeps them on while the block is enabled.*
 
 ![MC_EnableRobotFB](images/fb/MC_EnableRobotFB.svg)
 

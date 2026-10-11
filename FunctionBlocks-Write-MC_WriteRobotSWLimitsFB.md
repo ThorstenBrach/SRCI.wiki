@@ -4,7 +4,7 @@
 
 **Group:** Write · **Profile:** [Optional](Concepts-Profiles#optional) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 5204
 
-*Change robot limits of robot axes (degree).*
+*Changes the software limits of the joints.*
 
 ![MC_WriteRobotSWLimitsFB](images/fb/MC_WriteRobotSWLimitsFB.svg)
 

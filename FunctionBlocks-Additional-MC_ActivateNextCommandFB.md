@@ -4,7 +4,7 @@
 
 **Group:** Additional · **Profile:** [Extended](Concepts-Profiles#extended) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 7000
 
-*Cancel currently active move command and continue with the next buffered command.*
+*Ends the active motion at once and lets the robot continue with the next command in the buffer.*
 
 ![MC_ActivateNextCommandFB](images/fb/MC_ActivateNextCommandFB.svg)
 

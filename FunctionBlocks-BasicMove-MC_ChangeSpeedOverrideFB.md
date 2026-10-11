@@ -4,7 +4,7 @@
 
 **Group:** Basic move · **Profile:** [Core](Concepts-Profiles#core) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 2000
 
-*Change actual speed override.*
+*Changes the speed override of the robot while it is moving.*
 
 ![MC_ChangeSpeedOverrideFB](images/fb/MC_ChangeSpeedOverrideFB.svg)
 

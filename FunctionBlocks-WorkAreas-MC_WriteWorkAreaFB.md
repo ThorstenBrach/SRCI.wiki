@@ -4,7 +4,7 @@
 
 **Group:** Work areas · **Profile:** [Optional](Concepts-Profiles#optional) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 7503
 
-*Define work area.*
+*Defines a work area (box, cylinder, sphere or joint ranges) and the reaction of the robot to it.*
 
 ![MC_WriteWorkAreaFB](images/fb/MC_WriteWorkAreaFB.svg)
 

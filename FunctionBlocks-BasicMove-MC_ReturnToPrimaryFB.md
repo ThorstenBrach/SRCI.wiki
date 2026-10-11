@@ -4,7 +4,7 @@
 
 **Group:** Basic move · **Profile:** [Core](Concepts-Profiles#core) · **Command type:** 2104
 
-*Return to path left during active interrupt.*
+*Brings the robot back to the path it left during an interruption, so that the motions can continue.*
 
 ![MC_ReturnToPrimaryFB](images/fb/MC_ReturnToPrimaryFB.svg)
 

@@ -4,7 +4,7 @@
 
 **Group:** Spline · **Profile:** [Optional](Concepts-Profiles#optional) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 2600
 
-*Create spline on RC from positions stored in PLC.*
+*Creates a spline on the robot controller from points stored in the PLC.*
 
 ![MC_CreateSplineFB](images/fb/MC_CreateSplineFB.svg)
 

@@ -4,7 +4,7 @@
 
 **Group:** Read · **Profile:** [Core](Concepts-Profiles#core) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 9002
 
-*Read robot-specific data from the RC.*
+*Reads the fixed data of the robot: vendor, controller, axes, cycle time and the supported functions; used by the RobotTask.*
 
 ![MC_ReadRobotDataFB](images/fb/MC_ReadRobotDataFB.svg)
 

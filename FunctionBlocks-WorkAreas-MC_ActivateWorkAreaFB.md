@@ -4,7 +4,7 @@
 
 **Group:** Work areas · **Profile:** [Optional](Concepts-Profiles#optional) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 7500
 
-*Enable/Disable work areas of RC and check if TCP is inside/outside of active work area.*
+*Activates or deactivates a work area and chooses how the robot reacts to it.*
 
 ![MC_ActivateWorkAreaFB](images/fb/MC_ActivateWorkAreaFB.svg)
 

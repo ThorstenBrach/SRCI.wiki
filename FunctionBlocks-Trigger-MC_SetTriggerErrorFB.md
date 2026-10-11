@@ -4,7 +4,7 @@
 
 **Group:** Trigger · **Profile:** [Extended](Concepts-Profiles#extended) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 3001
 
-*Trigger "Actions" based on incoming error event.*
+*Fires a trigger when the robot reports an error or a message.*
 
 ![MC_SetTriggerErrorFB](images/fb/MC_SetTriggerErrorFB.svg)
 

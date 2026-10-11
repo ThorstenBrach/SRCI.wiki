@@ -4,7 +4,7 @@
 
 **Group:** Force control · **Profile:** [Optional](Concepts-Profiles#optional) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 5110
 
-*Read actual force/torque at TCP.*
+*Reads the current force and torque at the tool.*
 
 ![MC_ReadActualForceFB](images/fb/MC_ReadActualForceFB.svg)
 

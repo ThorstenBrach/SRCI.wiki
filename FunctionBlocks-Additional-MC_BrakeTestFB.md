@@ -4,7 +4,7 @@
 
 **Group:** Additional · **Profile:** [Optional](Concepts-Profiles#optional) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 7101
 
-*Activate robot cycle brake test and give feedback to PLC.*
+*Runs the brake test of the robot and reports the result of every tested axis.*
 
 ![MC_BrakeTestFB](images/fb/MC_BrakeTestFB.svg)
 

@@ -4,7 +4,7 @@
 
 **Group:** Advanced move · **Profile:** [Extended](Concepts-Profiles#extended) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 2111
 
-*Move the TCP relative to a reference cartesian position (PTPT interpolation).*
+*Moves joint-interpolated to a reference position plus an offset.*
 
 ![MC_MoveDirectOffsetFB](images/fb/MC_MoveDirectOffsetFB.svg)
 

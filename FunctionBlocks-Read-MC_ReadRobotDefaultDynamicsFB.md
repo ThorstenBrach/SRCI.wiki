@@ -4,7 +4,7 @@
 
 **Group:** Read · **Profile:** [Core](Concepts-Profiles#core) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 5104
 
-*Read default values of dynamic parameters used by move commands.*
+*Reads the default speed, acceleration and jerk that motions use when no value is given.*
 
 ![MC_ReadRobotDefaultDynamicsFB](images/fb/MC_ReadRobotDefaultDynamicsFB.svg)
 

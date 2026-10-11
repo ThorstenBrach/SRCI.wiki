@@ -4,7 +4,7 @@
 
 **Group:** General · **Profile:** [Core](Concepts-Profiles#core) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 1001
 
-*Acknowledgement all pending errors.*
+*Acknowledges the pending errors of the robot controller and of the library.*
 
 ![MC_GroupResetFB](images/fb/MC_GroupResetFB.svg)
 

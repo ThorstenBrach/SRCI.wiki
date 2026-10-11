@@ -4,7 +4,7 @@
 
 **Group:** Trigger · **Profile:** [Extended](Concepts-Profiles#extended) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 3002
 
-*Trigger "Actions" based on physical events (e.g. force limit reached).*
+*Fires a trigger when a physical value exceeds a limit: joint current, force, following error or temperature.*
 
 ![MC_SetTriggerLimitFB](images/fb/MC_SetTriggerLimitFB.svg)
 

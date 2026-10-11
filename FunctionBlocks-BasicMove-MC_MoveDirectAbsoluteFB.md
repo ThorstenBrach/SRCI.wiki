@@ -4,7 +4,7 @@
 
 **Group:** Basic move · **Profile:** [Core](Concepts-Profiles#core) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 2102
 
-*Move Joints to an absolute cartesian position (Absolute cartesian PTP) (Joint interpolated movement).*
+*Moves joint-interpolated to an absolute Cartesian position (point-to-point).*
 
 ![MC_MoveDirectAbsoluteFB](images/fb/MC_MoveDirectAbsoluteFB.svg)
 

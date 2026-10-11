@@ -4,7 +4,7 @@
 
 **Group:** Superimposing · **Profile:** [Optional](Concepts-Profiles#optional) · **Command type:** 2503
 
-*Activate superimposed motion of TCP to defined motion.*
+*Superimposes an offset on the running motion that follows every change while the block is enabled, e.g. for seam tracking.*
 
 ![MC_MoveSuperImposedDynamicFB](images/fb/MC_MoveSuperImposedDynamicFB.svg)
 

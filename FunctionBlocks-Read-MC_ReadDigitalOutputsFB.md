@@ -4,7 +4,7 @@
 
 **Group:** Read · **Profile:** [Extended](Concepts-Profiles#extended) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 6101
 
-*Read digital output group of RC.*
+*Reads up to 40 digital outputs (5 bytes) of the robot controller, once or continuously.*
 
 ![MC_ReadDigitalOutputsFB](images/fb/MC_ReadDigitalOutputsFB.svg)
 

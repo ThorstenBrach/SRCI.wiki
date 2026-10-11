@@ -4,7 +4,7 @@
 
 **Group:** Read · **Profile:** [Core](Concepts-Profiles#core) · **Behavior:** [Enable](Concepts-FunctionBlockBehavior#enable-behavior) · **Command type:** 9001
 
-*Read error codes of pending errors and move them into user data block "RobotData".*
+*Fetches the pending messages of the robot controller into the message buffer of the library; used by the RobotTask.*
 
 ![MC_ReadMessagesFB](images/fb/MC_ReadMessagesFB.svg)
 

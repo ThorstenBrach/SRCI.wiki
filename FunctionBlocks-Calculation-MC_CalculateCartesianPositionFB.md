@@ -4,7 +4,7 @@
 
 **Group:** Calculation · **Profile:** [Extended](Concepts-Profiles#extended) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 7200
 
-*Calculate cartesian position from existing cartesian position.*
+*Converts a Cartesian position from one frame into another without moving the robot.*
 
 ![MC_CalculateCartesianPositionFB](images/fb/MC_CalculateCartesianPositionFB.svg)
 

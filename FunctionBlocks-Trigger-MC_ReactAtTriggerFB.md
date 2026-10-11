@@ -4,7 +4,7 @@
 
 **Group:** Trigger · **Profile:** [Extended](Concepts-Profiles#extended) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 3000
 
-*"Action" that initiates specified events when triggered.*
+*Lets the robot react by itself when a trigger fires: interrupt, stop, disable or abort.*
 
 ![MC_ReactAtTriggerFB](images/fb/MC_ReactAtTriggerFB.svg)
 

@@ -4,7 +4,7 @@
 
 **Group:** Superimposing · **Profile:** [Optional](Concepts-Profiles#optional) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 2502
 
-*Activate superimposed motion of TCP to defined motion.*
+*Adds an offset to a running motion without interrupting it, e.g. a correction measured by a sensor.*
 
 ![MC_MoveSuperImposedFB](images/fb/MC_MoveSuperImposedFB.svg)
 

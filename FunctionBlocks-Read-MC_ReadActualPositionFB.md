@@ -4,7 +4,7 @@
 
 **Group:** Read · **Profile:** [Core](Concepts-Profiles#core) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 5100
 
-*Read the actual position – TCP: X…RZ + config/Turn, … Joint: (J1…E6).*
+*Reads the current position once: Cartesian with configuration and turns, and the joint values.*
 
 ![MC_ReadActualPositionFB](images/fb/MC_ReadActualPositionFB.svg)
 

@@ -4,7 +4,7 @@
 
 **Group:** Read · **Profile:** [Core](Concepts-Profiles#core) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 5103
 
-*Read content of selected payload number.*
+*Reads a load (payload) stored on the robot controller.*
 
 ![MC_ReadLoadDataFB](images/fb/MC_ReadLoadDataFB.svg)
 

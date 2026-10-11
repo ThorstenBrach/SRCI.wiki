@@ -4,7 +4,7 @@
 
 **Group:** Calculation · **Profile:** [Extended](Concepts-Profiles#extended) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 7203
 
-*Calculate Forward Kinematic.*
+*Calculates the Cartesian position that belongs to a joint position.*
 
 ![MC_CalculateForwardKinematicFB](images/fb/MC_CalculateForwardKinematicFB.svg)
 

@@ -4,7 +4,7 @@
 
 **Group:** Calculation · **Profile:** [Extended](Concepts-Profiles#extended) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 7202
 
-*Calculate tool (TCP) with four-point method.*
+*Calculates the tool data (TCP) from poses taught at a fixed point.*
 
 ![MC_CalculateToolFB](images/fb/MC_CalculateToolFB.svg)
 

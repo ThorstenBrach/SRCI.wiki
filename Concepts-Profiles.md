@@ -21,39 +21,39 @@ anything is sent. Within a supported function, single parameter values can still
 
 | Function<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Block<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |---|---|---|
-| RobotTask | [MC_RobotTaskFB](FunctionBlocks-General-MC_RobotTaskFB) | Handles multiple mechanisms required for operation of the interface. For maximal performance, this FB must be called after the function FB's, so that the data can be written to the fieldbus in the same cycle as the start of FB occours |
-| ReadRobotData | [MC_ReadRobotDataFB](FunctionBlocks-Read-MC_ReadRobotDataFB) | Read robot-specific data from the RC |
-| EnableRobot | [MC_EnableRobotFB](FunctionBlocks-General-MC_EnableRobotFB) | Enable/Disable robot into RA power state "Enabled" |
-| GroupReset | [MC_GroupResetFB](FunctionBlocks-General-MC_GroupResetFB) | Acknowledgement all pending errors |
-| ReadActualPosition | [MC_ReadActualPositionFB](FunctionBlocks-Read-MC_ReadActualPositionFB) | Read the actual position – TCP: X…RZ + config/Turn, … Joint: (J1…E6) |
-| ReadActualPositionCyclic | [MC_ReadActualPositionCyclicFB](FunctionBlocks-Read-MC_ReadActualPositionCyclicFB) | Read the actual position cyclically |
-| ExchangeConfiguration | [MC_ExchangeConfigurationFB](FunctionBlocks-Additional-MC_ExchangeConfigurationFB) | Reads and writes specific configuration parameters on RC that are required for the RI to work |
-| SetSequence | [MC_SetSequenceFB](FunctionBlocks-General-MC_SetSequenceFB) | Set active sequence |
-| ChangeSpeedOverride | [MC_ChangeSpeedOverrideFB](FunctionBlocks-BasicMove-MC_ChangeSpeedOverrideFB) | Change actual speed override |
-| ReadMessages | [MC_ReadMessagesFB](FunctionBlocks-Read-MC_ReadMessagesFB) | Read error codes of pending errors and move them into user data block "RobotData" |
+| RobotTask | [MC_RobotTaskFB](FunctionBlocks-General-MC_RobotTaskFB) | Runs the interface: exchanges the telegrams with the robot controller, initializes and synchronizes the connection; called once per cycle. |
+| ReadRobotData | [MC_ReadRobotDataFB](FunctionBlocks-Read-MC_ReadRobotDataFB) | Reads the fixed data of the robot: vendor, controller, axes, cycle time and the supported functions; used by the RobotTask. |
+| EnableRobot | [MC_EnableRobotFB](FunctionBlocks-General-MC_EnableRobotFB) | Switches the drives of the robot on and keeps them on while the block is enabled. |
+| GroupReset | [MC_GroupResetFB](FunctionBlocks-General-MC_GroupResetFB) | Acknowledges the pending errors of the robot controller and of the library. |
+| ReadActualPosition | [MC_ReadActualPositionFB](FunctionBlocks-Read-MC_ReadActualPositionFB) | Reads the current position once: Cartesian with configuration and turns, and the joint values. |
+| ReadActualPositionCyclic | [MC_ReadActualPositionCyclicFB](FunctionBlocks-Read-MC_ReadActualPositionCyclicFB) | Provides the current position of the robot in every cycle from the cyclic data of the telegram. |
+| ExchangeConfiguration | [MC_ExchangeConfigurationFB](FunctionBlocks-Additional-MC_ExchangeConfigurationFB) | Exchanges the basic configuration between PLC and robot controller during the start of the interface; used by the RobotTask. |
+| SetSequence | [MC_SetSequenceFB](FunctionBlocks-General-MC_SetSequenceFB) | Selects the sequence (primary or secondary) to which the following commands are sent. |
+| ChangeSpeedOverride | [MC_ChangeSpeedOverrideFB](FunctionBlocks-BasicMove-MC_ChangeSpeedOverrideFB) | Changes the speed override of the robot while it is moving. |
+| ReadMessages | [MC_ReadMessagesFB](FunctionBlocks-Read-MC_ReadMessagesFB) | Fetches the pending messages of the robot controller into the message buffer of the library; used by the RobotTask. |
 | CreateServerLog | *not in the library yet* |  |
 | ReadServerLog | *not in the library yet* |  |
 | CreateClientLog | *not in the library yet* |  |
 | ReadClientLog | *not in the library yet* |  |
-| ReadRobotReferenceDynamics | [MC_ReadRobotReferenceDynamicsFB](FunctionBlocks-Read-MC_ReadRobotReferenceDynamicsFB) | Read reference values of robot dynamics for path movement |
-| WriteFrameData | [MC_WriteFrameDataFB](FunctionBlocks-Write-MC_WriteFrameDataFB) | Change configuration of selected user frame number |
-| WriteToolData | [MC_WriteToolDataFB](FunctionBlocks-Write-MC_WriteToolDataFB) | Change configuration of selected tool number |
-| WriteLoadData | [MC_WriteLoadDataFB](FunctionBlocks-Write-MC_WriteLoadDataFB) | Change configuration of selected payload number |
-| WriteRobotReferenceDynamics | [MC_WriteRobotReferenceDynamicsFB](FunctionBlocks-Write-MC_WriteRobotReferenceDynamicsFB) | Write reference values of robot dynamics for path movement |
-| WriteRobotDefaultDynamics | [MC_WriteRobotDefaultDynamicsFB](FunctionBlocks-Write-MC_WriteRobotDefaultDynamicsFB) | Write default values of dynamic parameters used by move commands |
-| ReadRobotDefaultDynamics | [MC_ReadRobotDefaultDynamicsFB](FunctionBlocks-Read-MC_ReadRobotDefaultDynamicsFB) | Read default values of dynamic parameters used by move commands |
-| ReadFrameData | [MC_ReadFrameDataFB](FunctionBlocks-Read-MC_ReadFrameDataFB) | Read content of selected user frame number |
-| ReadToolData | [MC_ReadToolDataFB](FunctionBlocks-Read-MC_ReadToolDataFB) | Read content of selected tool number |
-| ReadLoadData | [MC_ReadLoadDataFB](FunctionBlocks-Read-MC_ReadLoadDataFB) | Read content of selected payload number |
-| ReadRobotSWLimits | [MC_ReadRobotSWLimitsFB](FunctionBlocks-Read-MC_ReadRobotSWLimitsFB) | Read actual software limits of the axes Positive and negative Limit of Joint J1…J6, E1…E6 |
-| GroupJog | [MC_GroupJogFB](FunctionBlocks-BasicMove-MC_GroupJogFB) | Jog robot manually |
-| MoveLinearAbsolute | [MC_MoveLinearAbsoluteFB](FunctionBlocks-BasicMove-MC_MoveLinearAbsoluteFB) | Move the TCP to an absolute cartesian position (linear interpolation) |
-| MoveDirectAbsolute | [MC_MoveDirectAbsoluteFB](FunctionBlocks-BasicMove-MC_MoveDirectAbsoluteFB) | Move Joints to an absolute cartesian position (Absolute cartesian PTP) (Joint interpolated movement) |
-| MoveAxesAbsolute | [MC_MoveAxesAbsoluteFB](FunctionBlocks-BasicMove-MC_MoveAxesAbsoluteFB) | Move all joints to an absolute joint position (Absolute Joint PTP) |
-| GroupStop | [MC_GroupStopFB](FunctionBlocks-BasicMove-MC_GroupStopFB) | Abort actual movement and delete buffer |
-| GroupInterrupt | [MC_GroupInterruptFB](FunctionBlocks-BasicMove-MC_GroupInterruptFB) | Interrupt active movement, possible to continue movement |
-| GroupContinue | [MC_GroupContinueFB](FunctionBlocks-BasicMove-MC_GroupContinueFB) | Continue interrupted path |
-| ReturnToPrimary | [MC_ReturnToPrimaryFB](FunctionBlocks-BasicMove-MC_ReturnToPrimaryFB) | Return to path left during active interrupt |
+| ReadRobotReferenceDynamics | [MC_ReadRobotReferenceDynamicsFB](FunctionBlocks-Read-MC_ReadRobotReferenceDynamicsFB) | Reads the reference dynamics, the 100 % values to which the percentages of the motion commands refer. |
+| WriteFrameData | [MC_WriteFrameDataFB](FunctionBlocks-Write-MC_WriteFrameDataFB) | Writes a user frame to the robot controller. |
+| WriteToolData | [MC_WriteToolDataFB](FunctionBlocks-Write-MC_WriteToolDataFB) | Writes a tool to the robot controller. |
+| WriteLoadData | [MC_WriteLoadDataFB](FunctionBlocks-Write-MC_WriteLoadDataFB) | Writes a load (payload) to the robot controller. |
+| WriteRobotReferenceDynamics | [MC_WriteRobotReferenceDynamicsFB](FunctionBlocks-Write-MC_WriteRobotReferenceDynamicsFB) | Changes the reference dynamics, the 100 % values to which the percentages of the motion commands refer. |
+| WriteRobotDefaultDynamics | [MC_WriteRobotDefaultDynamicsFB](FunctionBlocks-Write-MC_WriteRobotDefaultDynamicsFB) | Changes the default speed, acceleration and jerk that motions use when no value is given. |
+| ReadRobotDefaultDynamics | [MC_ReadRobotDefaultDynamicsFB](FunctionBlocks-Read-MC_ReadRobotDefaultDynamicsFB) | Reads the default speed, acceleration and jerk that motions use when no value is given. |
+| ReadFrameData | [MC_ReadFrameDataFB](FunctionBlocks-Read-MC_ReadFrameDataFB) | Reads a user frame stored on the robot controller. |
+| ReadToolData | [MC_ReadToolDataFB](FunctionBlocks-Read-MC_ReadToolDataFB) | Reads a tool stored on the robot controller. |
+| ReadLoadData | [MC_ReadLoadDataFB](FunctionBlocks-Read-MC_ReadLoadDataFB) | Reads a load (payload) stored on the robot controller. |
+| ReadRobotSWLimits | [MC_ReadRobotSWLimitsFB](FunctionBlocks-Read-MC_ReadRobotSWLimitsFB) | Reads the software limits of the joints. |
+| GroupJog | [MC_GroupJogFB](FunctionBlocks-BasicMove-MC_GroupJogFB) | Jogs the robot in joints or in a Cartesian coordinate system, continuously or by increments. |
+| MoveLinearAbsolute | [MC_MoveLinearAbsoluteFB](FunctionBlocks-BasicMove-MC_MoveLinearAbsoluteFB) | Moves the tool on a straight line to an absolute Cartesian position. |
+| MoveDirectAbsolute | [MC_MoveDirectAbsoluteFB](FunctionBlocks-BasicMove-MC_MoveDirectAbsoluteFB) | Moves joint-interpolated to an absolute Cartesian position (point-to-point). |
+| MoveAxesAbsolute | [MC_MoveAxesAbsoluteFB](FunctionBlocks-BasicMove-MC_MoveAxesAbsoluteFB) | Moves the joints to an absolute joint position (point-to-point). |
+| GroupStop | [MC_GroupStopFB](FunctionBlocks-BasicMove-MC_GroupStopFB) | Stops the robot and clears all buffered motions. |
+| GroupInterrupt | [MC_GroupInterruptFB](FunctionBlocks-BasicMove-MC_GroupInterruptFB) | Stops the robot on its path so that the interrupted motions can be resumed later. |
+| GroupContinue | [MC_GroupContinueFB](FunctionBlocks-BasicMove-MC_GroupContinueFB) | Resumes motions that were interrupted with MC_GroupInterruptFB. |
+| ReturnToPrimary | [MC_ReturnToPrimaryFB](FunctionBlocks-BasicMove-MC_ReturnToPrimaryFB) | Brings the robot back to the path it left during an interruption, so that the motions can continue. |
 
 <a id="extended"></a>
 
@@ -61,43 +61,43 @@ anything is sent. Within a supported function, single parameter values can still
 
 | Function<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Block<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |---|---|---|
-| MoveLinearRelative | [MC_MoveLinearRelativeFB](FunctionBlocks-AdvancedMove-MC_MoveLinearRelativeFB) | Move the TCP relative to the actual cartesian position (linear interpolation) |
-| MoveDirectRelative | [MC_MoveDirectRelativeFB](FunctionBlocks-AdvancedMove-MC_MoveDirectRelativeFB) | Move Joints relative to relative cartesian position (Relative cartesian PTP) (Joint interpolated movement) |
-| MoveAxesRelative | [MC_MoveAxesRelativeFB](FunctionBlocks-AdvancedMove-MC_MoveAxesRelativeFB) | Move all joints relative to actual joint position (Relative Joint PTP) |
-| MoveLinearAbsoluteJ | [MC_MoveLinearAbsoluteJFB](FunctionBlocks-AdvancedMove-MC_MoveLinearAbsoluteJFB) | Move TCP to an absolute joint position (linear interpolation) |
-| MoveCircularAbsolute | [MC_MoveCircularAbsoluteFB](FunctionBlocks-AdvancedMove-MC_MoveCircularAbsoluteFB) | Move the TCP to an absolute cartesian position (circular interpolation) |
-| MoveCircularRelative | [MC_MoveCircularRelativeFB](FunctionBlocks-AdvancedMove-MC_MoveCircularRelativeFB) | Move the TCP relative to the actual cartesian position (circular interpolation) |
-| MoveLinearOffset | [MC_MoveLinearOffsetFB](FunctionBlocks-AdvancedMove-MC_MoveLinearOffsetFB) | Move the TCP relative to a reference cartesian position (linear interpolation) |
-| MoveDirectOffset | [MC_MoveDirectOffsetFB](FunctionBlocks-AdvancedMove-MC_MoveDirectOffsetFB) | Move the TCP relative to a reference cartesian position (PTPT interpolation) |
-| WaitTime | [MC_WaitTimeFB](FunctionBlocks-Trigger-MC_WaitTimeFB) | Set wait command between motion commands |
-| ReadDigitalInputs | [MC_ReadDigitalInputsFB](FunctionBlocks-Read-MC_ReadDigitalInputsFB) | Read digital input and output group of RC |
-| ReadDigitalOutputs | [MC_ReadDigitalOutputsFB](FunctionBlocks-Read-MC_ReadDigitalOutputsFB) | Read digital output group of RC |
-| WriteDigitalOutputs | [MC_WriteDigitalOutputsFB](FunctionBlocks-Write-MC_WriteDigitalOutputsFB) | Write digital output group of RC |
-| ReadIntegers | [MC_ReadIntegersFB](FunctionBlocks-Read-MC_ReadIntegersFB) | Read integer values on RC |
-| ReadReals | [MC_ReadRealsFB](FunctionBlocks-Read-MC_ReadRealsFB) | Read real values on RC |
-| WriteIntegers | [MC_WriteIntegersFB](FunctionBlocks-Write-MC_WriteIntegersFB) | Write integer values on RC |
-| WriteReals | [MC_WriteRealsFB](FunctionBlocks-Write-MC_WriteRealsFB) | Write real values on RC |
-| MoveLinearCam | [MC_MoveLinearCamFB](FunctionBlocks-AdvancedMove-MC_MoveLinearCamFB) | Set trigger in defined position of path (L = Linear Path) (cartesian) switch periphery. |
+| MoveLinearRelative | [MC_MoveLinearRelativeFB](FunctionBlocks-AdvancedMove-MC_MoveLinearRelativeFB) | Moves the tool on a straight line by a distance relative to the current position. |
+| MoveDirectRelative | [MC_MoveDirectRelativeFB](FunctionBlocks-AdvancedMove-MC_MoveDirectRelativeFB) | Moves joint-interpolated to a Cartesian position given relative to the current position. |
+| MoveAxesRelative | [MC_MoveAxesRelativeFB](FunctionBlocks-AdvancedMove-MC_MoveAxesRelativeFB) | Moves the joints by given angles relative to their current position. |
+| MoveLinearAbsoluteJ | [MC_MoveLinearAbsoluteJFB](FunctionBlocks-AdvancedMove-MC_MoveLinearAbsoluteJFB) | Moves the tool on a straight line to a target that is given as joint position. |
+| MoveCircularAbsolute | [MC_MoveCircularAbsoluteFB](FunctionBlocks-AdvancedMove-MC_MoveCircularAbsoluteFB) | Moves the tool on a circular arc through an auxiliary point to a Cartesian target. |
+| MoveCircularRelative | [MC_MoveCircularRelativeFB](FunctionBlocks-AdvancedMove-MC_MoveCircularRelativeFB) | Moves the tool on a circular arc whose auxiliary point and end point are given relative to the current position. |
+| MoveLinearOffset | [MC_MoveLinearOffsetFB](FunctionBlocks-AdvancedMove-MC_MoveLinearOffsetFB) | Moves on a straight line to a reference position plus an offset. |
+| MoveDirectOffset | [MC_MoveDirectOffsetFB](FunctionBlocks-AdvancedMove-MC_MoveDirectOffsetFB) | Moves joint-interpolated to a reference position plus an offset. |
+| WaitTime | [MC_WaitTimeFB](FunctionBlocks-Trigger-MC_WaitTimeFB) | Inserts a waiting time between two commands of a sequence. |
+| ReadDigitalInputs | [MC_ReadDigitalInputsFB](FunctionBlocks-Read-MC_ReadDigitalInputsFB) | Reads up to 40 digital inputs (5 bytes) of the robot controller, once or continuously. |
+| ReadDigitalOutputs | [MC_ReadDigitalOutputsFB](FunctionBlocks-Read-MC_ReadDigitalOutputsFB) | Reads up to 40 digital outputs (5 bytes) of the robot controller, once or continuously. |
+| WriteDigitalOutputs | [MC_WriteDigitalOutputsFB](FunctionBlocks-Write-MC_WriteDigitalOutputsFB) | Writes a group of digital outputs of the robot controller. |
+| ReadIntegers | [MC_ReadIntegersFB](FunctionBlocks-Read-MC_ReadIntegersFB) | Reads integer registers of the robot controller. |
+| ReadReals | [MC_ReadRealsFB](FunctionBlocks-Read-MC_ReadRealsFB) | Reads real-number registers of the robot controller. |
+| WriteIntegers | [MC_WriteIntegersFB](FunctionBlocks-Write-MC_WriteIntegersFB) | Writes integer registers of the robot controller. |
+| WriteReals | [MC_WriteRealsFB](FunctionBlocks-Write-MC_WriteRealsFB) | Writes real-number registers of the robot controller. |
+| MoveLinearCam | [MC_MoveLinearCamFB](FunctionBlocks-AdvancedMove-MC_MoveLinearCamFB) | Moves on a straight line and switches a digital output byte at a defined point of the path. |
 | MoveDirectCam | *not in the library yet* |  |
-| MoveCircularCam | [MC_MoveCircularCamFB](FunctionBlocks-AdvancedMove-MC_MoveCircularCamFB) | Set a trigger in a defined position of a circular path. |
-| SetTriggerRegister | [MC_SetTriggerRegisterFB](FunctionBlocks-Trigger-MC_SetTriggerRegisterFB) | Trigger "Actions" based on I/O related events (e.g. change of DI’s state) |
-| SetTriggerLimit | [MC_SetTriggerLimitFB](FunctionBlocks-Trigger-MC_SetTriggerLimitFB) | Trigger "Actions" based on physical events (e.g. force limit reached) |
-| SetTriggerUser | [MC_SetTriggerUserFB](FunctionBlocks-Trigger-MC_SetTriggerUserFB) | Trigger "Actions" based on physical events (e.g. force limit reached) |
-| SetTriggerError | [MC_SetTriggerErrorFB](FunctionBlocks-Trigger-MC_SetTriggerErrorFB) | Trigger "Actions" based on incoming error event |
-| ReactAtTrigger | [MC_ReactAtTriggerFB](FunctionBlocks-Trigger-MC_ReactAtTriggerFB) | "Action" that initiates specified events when triggered |
-| WaitForTrigger | [MC_WaitForTriggerFB](FunctionBlocks-Trigger-MC_WaitForTriggerFB) | Wait to process next command in sequence until trigger signal is received |
-| ReadSystemVariable | [MC_ReadSystemVariableFB](FunctionBlocks-Read-MC_ReadSystemVariableFB) | Read specific parameter of the robot |
-| WriteSystemVariable | [MC_WriteSystemVariableFB](FunctionBlocks-Write-MC_WriteSystemVariableFB) | Write specific parameter of the robot |
-| CalculateForwardKinematic | [MC_CalculateForwardKinematicFB](FunctionBlocks-Calculation-MC_CalculateForwardKinematicFB) | Calculate Forward Kinematic |
-| CalculateInverseKinematic | [MC_CalculateInverseKinematicFB](FunctionBlocks-Calculation-MC_CalculateInverseKinematicFB) | Calculate Inverse Kinematic |
-| CalculateCartesianPosition | [MC_CalculateCartesianPositionFB](FunctionBlocks-Calculation-MC_CalculateCartesianPositionFB) | Calculate cartesian position from existing cartesian position |
-| CalculateTool | [MC_CalculateToolFB](FunctionBlocks-Calculation-MC_CalculateToolFB) | Calculate tool (TCP) with four-point method |
-| CalculateFrame | [MC_CalculateFrameFB](FunctionBlocks-Calculation-MC_CalculateFrameFB) | Calculate frame with three-point method |
-| ActivateNextCommand | [MC_ActivateNextCommandFB](FunctionBlocks-Additional-MC_ActivateNextCommandFB) | Cancel currently active move command and continue with the next buffered command |
-| ShiftPosition | [MC_ShiftPositionFB](FunctionBlocks-Additional-MC_ShiftPositionFB) | Transform a defined position in space |
-| CallSubprogram | [MC_CallSubprogramFB](FunctionBlocks-Additional-MC_CallSubprogramFB) | Call subprogram stored in RC from PLC |
-| WriteCallSubprogramCyclic | [MC_WriteCallSubprogramCyclicFB](FunctionBlocks-Additional-MC_WriteCallSubprogramCyclicFB) | Writes cyclic data of called subprogram |
-| ReadCallSubprogramCyclic | [MC_ReadCallSubprogramCyclicFB](FunctionBlocks-Additional-MC_ReadCallSubprogramCyclicFB) | Reads cyclic data of called subprogram |
+| MoveCircularCam | [MC_MoveCircularCamFB](FunctionBlocks-AdvancedMove-MC_MoveCircularCamFB) | Moves on a circular arc and switches a digital output byte at a defined point of the arc. |
+| SetTriggerRegister | [MC_SetTriggerRegisterFB](FunctionBlocks-Trigger-MC_SetTriggerRegisterFB) | Fires a trigger when an input, output or register of the robot controller meets a condition. |
+| SetTriggerLimit | [MC_SetTriggerLimitFB](FunctionBlocks-Trigger-MC_SetTriggerLimitFB) | Fires a trigger when a physical value exceeds a limit: joint current, force, following error or temperature. |
+| SetTriggerUser | [MC_SetTriggerUserFB](FunctionBlocks-Trigger-MC_SetTriggerUserFB) | Fires a trigger on request of the PLC program. |
+| SetTriggerError | [MC_SetTriggerErrorFB](FunctionBlocks-Trigger-MC_SetTriggerErrorFB) | Fires a trigger when the robot reports an error or a message. |
+| ReactAtTrigger | [MC_ReactAtTriggerFB](FunctionBlocks-Trigger-MC_ReactAtTriggerFB) | Lets the robot react by itself when a trigger fires: interrupt, stop, disable or abort. |
+| WaitForTrigger | [MC_WaitForTriggerFB](FunctionBlocks-Trigger-MC_WaitForTriggerFB) | Holds the sequence of the robot until a trigger fires. |
+| ReadSystemVariable | [MC_ReadSystemVariableFB](FunctionBlocks-Read-MC_ReadSystemVariableFB) | Reads up to 8 system parameters of the robot controller, e.g. serial number or firmware version. |
+| WriteSystemVariable | [MC_WriteSystemVariableFB](FunctionBlocks-Write-MC_WriteSystemVariableFB) | Writes up to 8 system parameters of the robot controller. |
+| CalculateForwardKinematic | [MC_CalculateForwardKinematicFB](FunctionBlocks-Calculation-MC_CalculateForwardKinematicFB) | Calculates the Cartesian position that belongs to a joint position. |
+| CalculateInverseKinematic | [MC_CalculateInverseKinematicFB](FunctionBlocks-Calculation-MC_CalculateInverseKinematicFB) | Calculates the joint position that belongs to a Cartesian position. |
+| CalculateCartesianPosition | [MC_CalculateCartesianPositionFB](FunctionBlocks-Calculation-MC_CalculateCartesianPositionFB) | Converts a Cartesian position from one frame into another without moving the robot. |
+| CalculateTool | [MC_CalculateToolFB](FunctionBlocks-Calculation-MC_CalculateToolFB) | Calculates the tool data (TCP) from poses taught at a fixed point. |
+| CalculateFrame | [MC_CalculateFrameFB](FunctionBlocks-Calculation-MC_CalculateFrameFB) | Calculates a user frame from taught points. |
+| ActivateNextCommand | [MC_ActivateNextCommandFB](FunctionBlocks-Additional-MC_ActivateNextCommandFB) | Ends the active motion at once and lets the robot continue with the next command in the buffer. |
+| ShiftPosition | [MC_ShiftPositionFB](FunctionBlocks-Additional-MC_ShiftPositionFB) | Lets the robot controller mirror, rotate or shift a position without moving the robot. |
+| CallSubprogram | [MC_CallSubprogramFB](FunctionBlocks-Additional-MC_CallSubprogramFB) | Starts a program of the robot vendor on the robot controller and exchanges data with it. |
+| WriteCallSubprogramCyclic | [MC_WriteCallSubprogramCyclicFB](FunctionBlocks-Additional-MC_WriteCallSubprogramCyclicFB) | Sends cyclic data from the PLC to a running subprogram. |
+| ReadCallSubprogramCyclic | [MC_ReadCallSubprogramCyclicFB](FunctionBlocks-Additional-MC_ReadCallSubprogramCyclicFB) | Reads the cyclic data that a running subprogram sends to the PLC. |
 
 <a id="optional"></a>
 
@@ -105,54 +105,54 @@ anything is sent. Within a supported function, single parameter values can still
 
 | Function<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Block<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |---|---|---|
-| ReadDHParameter | [MC_ReadDHParameterFB](FunctionBlocks-Read-MC_ReadDHParameterFB) | Read DH (Denavit–Hartenberg) parameters of robot |
-| RestartController | [MC_RestartControllerFB](FunctionBlocks-General-MC_RestartControllerFB) | Restart/reboot of the RC. |
-| ReadActualTCPVelocity | [MC_ReadActualTCPVelocityFB](FunctionBlocks-Read-MC_ReadActualTCPVelocityFB) | Read actual TCP velocity |
-| UserLogin | [MC_UserLoginFB](FunctionBlocks-General-MC_UserLoginFB) | Login on RC from PLC |
-| SwitchLanguage | [MC_SwitchLanguageFB](FunctionBlocks-General-MC_SwitchLanguageFB) | Switch language of robot teach pendant from PLC |
-| WriteRobotSWLimits | [MC_WriteRobotSWLimitsFB](FunctionBlocks-Write-MC_WriteRobotSWLimitsFB) | Change robot limits of robot axes (degree) |
-| SetOperationMode | [MC_SetOperationModeFB](FunctionBlocks-General-MC_SetOperationModeFB) | Switch operation mode of RC (Automatic External, T1 External, T2 External) |
-| ReadWorkArea | [MC_ReadWorkAreaFB](FunctionBlocks-WorkAreas-MC_ReadWorkAreaFB) | Read configuration of defined work areas |
-| WriteWorkArea | [MC_WriteWorkAreaFB](FunctionBlocks-WorkAreas-MC_WriteWorkAreaFB) | Define work area |
-| ActivateWorkArea | [MC_ActivateWorkAreaFB](FunctionBlocks-WorkAreas-MC_ActivateWorkAreaFB) | Enable/Disable work areas of RC and check if TCP is inside/outside of active work area |
-| MonitorWorkArea | [MC_MonitorWorkAreaFB](FunctionBlocks-WorkAreas-MC_MonitorWorkAreaFB) | Monitor enabled work areas |
-| MoveApproachLinear | [MC_MoveApproachLinearFB](FunctionBlocks-AdvancedMove-MC_MoveApproachLinearFB) | Linear Move to target position through auxiliary position defined by offset in all dimensions (movement to target position linear) |
-| MoveDepartLinear | [MC_MoveDepartLinearFB](FunctionBlocks-AdvancedMove-MC_MoveDepartLinearFB) | Linear Move from actual position to destination through auxiliary position, defined by offset in all dimensions (movement to target position linear) |
-| MoveApproachDirect | [MC_MoveApproachDirectFB](FunctionBlocks-AdvancedMove-MC_MoveApproachDirectFB) | Direct Move to target position through auxiliary position defined by offset in all dimensions (movement to target posi tion PTP) |
-| MoveDepartDirect | [MC_MoveDepartDirectFB](FunctionBlocks-AdvancedMove-MC_MoveDepartDirectFB) | Direct Move from actual position to destination through auxiliary position defined by offset in all dimensions (movement to the target position PTP) |
-| SearchHardStop | [MC_SearchHardStopFB](FunctionBlocks-SearchHardstop-MC_SearchHardStopFB) | Move robot into contact with obstruction (mechanical Limit) and hold it in this position |
-| SearchHardStopJ | [MC_SearchHardStopJFB](FunctionBlocks-SearchHardstop-MC_SearchHardStopJFB) | Move robot into contact with obstruction (mechanical Limit) and hold it in this position |
-| MovePickPlaceLinear | [MC_MovePickPlaceLinearFB](FunctionBlocks-AdvancedMove-MC_MovePickPlaceLinearFB) | Command several interpolated movement of robot arm on linear paths from actual position |
-| MovePickPlaceDirect | [MC_MovePickPlaceDirectFB](FunctionBlocks-AdvancedMove-MC_MovePickPlaceDirectFB) | Commands interpolated movement of robot arm on a partly undefined path from actual position |
-| ActivateConveyorTracking | [MC_ActivateConveyorTrackingFB](FunctionBlocks-ConveyorTracking-MC_ActivateConveyorTrackingFB) | Activate conveyor tracking mode |
-| RedefineTrackingPos | [MC_RedefineTrackingPosFB](FunctionBlocks-ConveyorTracking-MC_RedefineTrackingPosFB) | Redefine tracking position for conveyor tracking |
-| SyncToConveyor | [MC_SyncToConveyorFB](FunctionBlocks-ConveyorTracking-MC_SyncToConveyorFB) | Synchronize robot with conveyor |
-| ConfigureConveyor | [MC_ConfigureConveyorFB](FunctionBlocks-ConveyorTracking-MC_ConfigureConveyorFB) | Configure conveyor parameters |
-| MoveSuperImposed | [MC_MoveSuperImposedFB](FunctionBlocks-SuperImposing-MC_MoveSuperImposedFB) | Activate superimposed motion of TCP to defined motion |
-| MoveSuperImposedDynamic | [MC_MoveSuperImposedDynamicFB](FunctionBlocks-SuperImposing-MC_MoveSuperImposedDynamicFB) | Activate superimposed motion of TCP to defined motion |
-| ReadAnalogInput | [MC_ReadAnalogInputFB](FunctionBlocks-Read-MC_ReadAnalogInputFB) | Read analog input of RC |
+| ReadDHParameter | [MC_ReadDHParameterFB](FunctionBlocks-Read-MC_ReadDHParameterFB) | Reads the Denavit-Hartenberg parameters that describe the kinematics of the robot. |
+| RestartController | [MC_RestartControllerFB](FunctionBlocks-General-MC_RestartControllerFB) | Restarts the robot controller; the RobotTask connects again when it is back. |
+| ReadActualTCPVelocity | [MC_ReadActualTCPVelocityFB](FunctionBlocks-Read-MC_ReadActualTCPVelocityFB) | Reads the current speed of the tool center point. |
+| UserLogin | [MC_UserLoginFB](FunctionBlocks-General-MC_UserLoginFB) | Logs a user in on the robot controller. |
+| SwitchLanguage | [MC_SwitchLanguageFB](FunctionBlocks-General-MC_SwitchLanguageFB) | Changes the language of the teach pendant. |
+| WriteRobotSWLimits | [MC_WriteRobotSWLimitsFB](FunctionBlocks-Write-MC_WriteRobotSWLimitsFB) | Changes the software limits of the joints. |
+| SetOperationMode | [MC_SetOperationModeFB](FunctionBlocks-General-MC_SetOperationModeFB) | Switches the robot controller between the external operation modes (automatic, T1 and T2 external). |
+| ReadWorkArea | [MC_ReadWorkAreaFB](FunctionBlocks-WorkAreas-MC_ReadWorkAreaFB) | Reads the definition of a work area. |
+| WriteWorkArea | [MC_WriteWorkAreaFB](FunctionBlocks-WorkAreas-MC_WriteWorkAreaFB) | Defines a work area (box, cylinder, sphere or joint ranges) and the reaction of the robot to it. |
+| ActivateWorkArea | [MC_ActivateWorkAreaFB](FunctionBlocks-WorkAreas-MC_ActivateWorkAreaFB) | Activates or deactivates a work area and chooses how the robot reacts to it. |
+| MonitorWorkArea | [MC_MonitorWorkAreaFB](FunctionBlocks-WorkAreas-MC_MonitorWorkAreaFB) | Reports whether the robot is inside or outside the active work areas. |
+| MoveApproachLinear | [MC_MoveApproachLinearFB](FunctionBlocks-AdvancedMove-MC_MoveApproachLinearFB) | Moves on straight lines to an auxiliary point next to the target (target plus offset) and then to the target, e.g. to approach a part. |
+| MoveDepartLinear | [MC_MoveDepartLinearFB](FunctionBlocks-AdvancedMove-MC_MoveDepartLinearFB) | Moves on straight lines away from the current position by an offset and then to the target, e.g. to leave a part. |
+| MoveApproachDirect | [MC_MoveApproachDirectFB](FunctionBlocks-AdvancedMove-MC_MoveApproachDirectFB) | Moves point-to-point to an auxiliary point next to the target (target plus offset) and then straight to the target, e.g. to approach a part. |
+| MoveDepartDirect | [MC_MoveDepartDirectFB](FunctionBlocks-AdvancedMove-MC_MoveDepartDirectFB) | Moves away from the current position by an offset and then point-to-point to the target, e.g. to leave a part. |
+| SearchHardStop | [MC_SearchHardStopFB](FunctionBlocks-SearchHardstop-MC_SearchHardStopFB) | Moves on a straight line until the robot touches an obstacle, e.g. to find the height of a surface. |
+| SearchHardStopJ | [MC_SearchHardStopJFB](FunctionBlocks-SearchHardstop-MC_SearchHardStopJFB) | Moves point-to-point to a joint position until the robot touches an obstacle. |
+| MovePickPlaceLinear | [MC_MovePickPlaceLinearFB](FunctionBlocks-AdvancedMove-MC_MovePickPlaceLinearFB) | Moves away from the current position, to an auxiliary point next to the target and to the target on straight lines, in one command – as needed to pick or place a part. |
+| MovePickPlaceDirect | [MC_MovePickPlaceDirectFB](FunctionBlocks-AdvancedMove-MC_MovePickPlaceDirectFB) | Moves away from the current position, point-to-point to an auxiliary point next to the target and straight to the target, in one command – as needed to pick or place a part. |
+| ActivateConveyorTracking | [MC_ActivateConveyorTrackingFB](FunctionBlocks-ConveyorTracking-MC_ActivateConveyorTrackingFB) | Switches conveyor tracking on while the block is enabled; the encoder is read by the robot controller or the PLC. |
+| RedefineTrackingPos | [MC_RedefineTrackingPosFB](FunctionBlocks-ConveyorTracking-MC_RedefineTrackingPosFB) | Tells the robot where a detected part lies on the conveyor and assigns it to a tracking frame. |
+| SyncToConveyor | [MC_SyncToConveyorFB](FunctionBlocks-ConveyorTracking-MC_SyncToConveyorFB) | Synchronizes the robot with the part in a tracking frame, so that the following motions move with it. |
+| ConfigureConveyor | [MC_ConfigureConveyorFB](FunctionBlocks-ConveyorTracking-MC_ConfigureConveyorFB) | Writes the configuration of a conveyor: origin, type and the zones in which the robot follows it. |
+| MoveSuperImposed | [MC_MoveSuperImposedFB](FunctionBlocks-SuperImposing-MC_MoveSuperImposedFB) | Adds an offset to a running motion without interrupting it, e.g. a correction measured by a sensor. |
+| MoveSuperImposedDynamic | [MC_MoveSuperImposedDynamicFB](FunctionBlocks-SuperImposing-MC_MoveSuperImposedDynamicFB) | Superimposes an offset on the running motion that follows every change while the block is enabled, e.g. for seam tracking. |
+| ReadAnalogInput | [MC_ReadAnalogInputFB](FunctionBlocks-Read-MC_ReadAnalogInputFB) | Reads an analog input of the robot controller. |
 | ReadAnalogOutput | *not in the library yet* |  |
-| WriteAnalogOutput | [MC_WriteAnalogOutputFB](FunctionBlocks-Write-MC_WriteAnalogOutputFB) | Write analog output of RC |
-| MeasuringInput | [MC_MeasuringInputFB](FunctionBlocks-Additional-MC_MeasuringInputFB) | Capture trigger Position, measuring input |
-| AbortMeasuringInput | [MC_AbortMeasuringInputFB](FunctionBlocks-Additional-MC_AbortMeasuringInputFB) | Abort triggering of Position, measuring input |
-| SetTriggerMotion | [MC_SetTriggerMotionFB](FunctionBlocks-Trigger-MC_SetTriggerMotionFB) | Trigger an action based on a motion related parameter (e.g. progress of trajectory) |
-| OpenBrake | [MC_OpenBrakeFB](FunctionBlocks-Additional-MC_OpenBrakeFB) | Release robot arm's brakes (Enable block, ST-FIX F42) |
-| PathAccuracyMode | [MC_PathAccuracyModeFB](FunctionBlocks-Additional-MC_PathAccuracyModeFB) | Switch path mode between high and low accuracy |
-| AvoidSingularity | [MC_AvoidSingularityFB](FunctionBlocks-Additional-MC_AvoidSingularityFB) | Activate/Deactivate functionality to avoid singularities |
-| ForceControl | [MC_ForceControlFB](FunctionBlocks-ForceControl-MC_ForceControlFB) | Enables the RC to apply user defined force/ torque through RA’s TCP movement |
-| ForceLimit | [MC_ForceLimitFB](FunctionBlocks-ForceControl-MC_ForceLimitFB) | Commands specified reaction from RA when defined force/torque detected |
-| ReadActualForce | [MC_ReadActualForceFB](FunctionBlocks-ForceControl-MC_ReadActualForceFB) | Read actual force/torque at TCP |
-| BrakeTest | [MC_BrakeTestFB](FunctionBlocks-Additional-MC_BrakeTestFB) | Activate robot cycle brake test and give feedback to PLC |
-| SoftSwitchTCP | [MC_SoftSwitchTcpFB](FunctionBlocks-Additional-MC_SoftSwitchTcpFB) | Push robot: Robot calculates opposite vector and moves slowly in that direction |
-| CreateSpline | [MC_CreateSplineFB](FunctionBlocks-Spline-MC_CreateSplineFB) | Create spline on RC from positions stored in PLC |
-| DeleteSpline | [MC_DeleteSplineFB](FunctionBlocks-Spline-MC_DeleteSplineFB) | Delete spline previously created on RC |
-| MoveSpline | [MC_MoveSplineFB](FunctionBlocks-Spline-MC_MoveSplineFB) | Move spline previously created on RC |
-| DynamicSpline | [MC_DynamicSplineFB](FunctionBlocks-Spline-MC_DynamicSplineFB) | Create and move spline on RC simultaneously |
-| LoadMeasurementAutomatic | [MC_LoadMeasurementAutomaticFB](FunctionBlocks-Calculation-MC_LoadMeasurementAutomaticFB) | Automatic detection of load data |
-| LoadMeasurementSequential | [MC_LoadMeasurementSequentialFB](FunctionBlocks-Calculation-MC_LoadMeasurementSequentialFB) | Sequential detection of load data |
-| CollisionDetection | [MC_CollisionDetectionFB](FunctionBlocks-Additional-MC_CollisionDetectionFB) | Turn on/off the collision detection |
-| FreeDrive | [MC_FreeDriveFB](FunctionBlocks-Additional-MC_FreeDriveFB) | Move the robot axes by hand |
-| UnitMeasurement | [MC_UnitMeasurementFB](FunctionBlocks-Additional-MC_UnitMeasurementFB) | Measure the length of objects in the cartesian space, execution time for specified section of a job or signal output time of a specified signal |
+| WriteAnalogOutput | [MC_WriteAnalogOutputFB](FunctionBlocks-Write-MC_WriteAnalogOutputFB) | Writes an analog output of the robot controller. |
+| MeasuringInput | [MC_MeasuringInputFB](FunctionBlocks-Additional-MC_MeasuringInputFB) | Latches the robot position at an edge of a digital input (touch probe). |
+| AbortMeasuringInput | [MC_AbortMeasuringInputFB](FunctionBlocks-Additional-MC_AbortMeasuringInputFB) | Stops a measuring input that was started with MC_MeasuringInputFB before it has captured a position. |
+| SetTriggerMotion | [MC_SetTriggerMotionFB](FunctionBlocks-Trigger-MC_SetTriggerMotionFB) | Fires a trigger at a point of a motion, defined by distance, speed or time. |
+| OpenBrake | [MC_OpenBrakeFB](FunctionBlocks-Additional-MC_OpenBrakeFB) | Releases the brakes of selected axes while the block is enabled, e.g. to free a trapped part after a collision. |
+| PathAccuracyMode | [MC_PathAccuracyModeFB](FunctionBlocks-Additional-MC_PathAccuracyModeFB) | Runs the robot in a high path accuracy mode while the block is enabled. |
+| AvoidSingularity | [MC_AvoidSingularityFB](FunctionBlocks-Additional-MC_AvoidSingularityFB) | Chooses how the robot passes singular poses while the block is enabled. |
+| ForceControl | [MC_ForceControlFB](FunctionBlocks-ForceControl-MC_ForceControlFB) | Controls a force or torque at the tool while the robot moves or stands, e.g. for pressing or grinding. |
+| ForceLimit | [MC_ForceLimitFB](FunctionBlocks-ForceControl-MC_ForceLimitFB) | Limits the force or torque the robot applies during its motions while the block is enabled. |
+| ReadActualForce | [MC_ReadActualForceFB](FunctionBlocks-ForceControl-MC_ReadActualForceFB) | Reads the current force and torque at the tool. |
+| BrakeTest | [MC_BrakeTestFB](FunctionBlocks-Additional-MC_BrakeTestFB) | Runs the brake test of the robot and reports the result of every tested axis. |
+| SoftSwitchTCP | [MC_SoftSwitchTcpFB](FunctionBlocks-Additional-MC_SoftSwitchTcpFB) | Makes the standing robot compliant, so that it can be pushed by hand or by a part and stays where it is pushed. |
+| CreateSpline | [MC_CreateSplineFB](FunctionBlocks-Spline-MC_CreateSplineFB) | Creates a spline on the robot controller from points stored in the PLC. |
+| DeleteSpline | [MC_DeleteSplineFB](FunctionBlocks-Spline-MC_DeleteSplineFB) | Deletes a spline from the robot controller. |
+| MoveSpline | [MC_MoveSplineFB](FunctionBlocks-Spline-MC_MoveSplineFB) | Moves the robot along a spline created before. |
+| DynamicSpline | [MC_DynamicSplineFB](FunctionBlocks-Spline-MC_DynamicSplineFB) | Creates a spline and moves along it at the same time, so that points can be sent while the robot is moving. |
+| LoadMeasurementAutomatic | [MC_LoadMeasurementAutomaticFB](FunctionBlocks-Calculation-MC_LoadMeasurementAutomaticFB) | Lets the robot measure mass, centre of gravity and inertia of its load with a short measurement motion. |
+| LoadMeasurementSequential | [MC_LoadMeasurementSequentialFB](FunctionBlocks-Calculation-MC_LoadMeasurementSequentialFB) | Measures the load step by step in four poses chosen by the user. |
+| CollisionDetection | [MC_CollisionDetectionFB](FunctionBlocks-Additional-MC_CollisionDetectionFB) | Switches the collision detection of the robot on or off and sets its sensitivity. |
+| FreeDrive | [MC_FreeDriveFB](FunctionBlocks-Additional-MC_FreeDriveFB) | Lets an operator guide the robot by hand while the block is enabled (T1 external, enabling switch pressed). |
+| UnitMeasurement | [MC_UnitMeasurementFB](FunctionBlocks-Additional-MC_UnitMeasurementFB) | Measures a distance, a path length or a time on the robot controller between a start and a stop event. |
 | ReadSafeReferencePosition | *not in the library yet* |  |
 | SafeReferencing | *not in the library yet* |  |
 

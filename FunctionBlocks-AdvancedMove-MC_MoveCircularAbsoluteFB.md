@@ -4,7 +4,7 @@
 
 **Group:** Advanced move · **Profile:** [Extended](Concepts-Profiles#extended) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 2106
 
-*Move the TCP to an absolute cartesian position (circular interpolation).*
+*Moves the tool on a circular arc through an auxiliary point to a Cartesian target.*
 
 ![MC_MoveCircularAbsoluteFB](images/fb/MC_MoveCircularAbsoluteFB.svg)
 

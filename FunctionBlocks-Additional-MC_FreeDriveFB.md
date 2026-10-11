@@ -4,7 +4,7 @@
 
 **Group:** Additional · **Profile:** [Optional](Concepts-Profiles#optional) · **Behavior:** [Enable](Concepts-FunctionBlockBehavior#enable-behavior) · **Command type:** 7002
 
-*Move the robot axes by hand.*
+*Lets an operator guide the robot by hand while the block is enabled (T1 external, enabling switch pressed).*
 
 ![MC_FreeDriveFB](images/fb/MC_FreeDriveFB.svg)
 

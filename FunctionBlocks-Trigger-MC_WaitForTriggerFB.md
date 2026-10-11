@@ -4,7 +4,7 @@
 
 **Group:** Trigger · **Profile:** [Extended](Concepts-Profiles#extended) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 3006
 
-*Wait to process next command in sequence until trigger signal is received.*
+*Holds the sequence of the robot until a trigger fires.*
 
 ![MC_WaitForTriggerFB](images/fb/MC_WaitForTriggerFB.svg)
 

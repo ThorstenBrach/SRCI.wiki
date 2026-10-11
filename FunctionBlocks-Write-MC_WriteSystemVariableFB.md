@@ -4,7 +4,7 @@
 
 **Group:** Write · **Profile:** [Extended](Concepts-Profiles#extended) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 5206
 
-*Write specific parameter of the robot.*
+*Writes up to 8 system parameters of the robot controller.*
 
 ![MC_WriteSystemVariableFB](images/fb/MC_WriteSystemVariableFB.svg)
 

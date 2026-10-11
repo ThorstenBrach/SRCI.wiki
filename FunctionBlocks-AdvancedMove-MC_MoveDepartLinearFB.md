@@ -4,8 +4,7 @@
 
 **Group:** Advanced move · **Profile:** [Optional](Concepts-Profiles#optional) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 2203
 
-*Linear Move from actual position to destination through auxiliary position,
-defined by offset in all dimensions (movement to target position linear).*
+*Moves on straight lines away from the current position by an offset and then to the target, e.g. to leave a part.*
 
 ![MC_MoveDepartLinearFB](images/fb/MC_MoveDepartLinearFB.svg)
 

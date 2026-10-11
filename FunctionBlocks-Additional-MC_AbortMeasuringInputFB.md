@@ -4,7 +4,7 @@
 
 **Group:** Additional · **Profile:** [Optional](Concepts-Profiles#optional) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 6000
 
-*Abort triggering of Position, measuring input.*
+*Stops a measuring input that was started with MC_MeasuringInputFB before it has captured a position.*
 
 ![MC_AbortMeasuringInputFB](images/fb/MC_AbortMeasuringInputFB.svg)
 

@@ -4,7 +4,7 @@
 
 **Group:** Read · **Profile:** [Core](Concepts-Profiles#core) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 5105
 
-*Read reference values of robot dynamics for path movement.*
+*Reads the reference dynamics, the 100 % values to which the percentages of the motion commands refer.*
 
 ![MC_ReadRobotReferenceDynamicsFB](images/fb/MC_ReadRobotReferenceDynamicsFB.svg)
 

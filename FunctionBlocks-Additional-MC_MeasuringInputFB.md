@@ -4,7 +4,7 @@
 
 **Group:** Additional · **Profile:** [Optional](Concepts-Profiles#optional) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 6001
 
-*Capture trigger Position, measuring input.*
+*Latches the robot position at an edge of a digital input (touch probe).*
 
 ![MC_MeasuringInputFB](images/fb/MC_MeasuringInputFB.svg)
 

@@ -4,7 +4,7 @@
 
 **Group:** Conveyor tracking · **Profile:** [Optional](Concepts-Profiles#optional) · **Behavior:** [Enable](Concepts-FunctionBlockBehavior#enable-behavior) · **Command type:** 2300
 
-*Activate conveyor tracking mode.*
+*Switches conveyor tracking on while the block is enabled; the encoder is read by the robot controller or the PLC.*
 
 ![MC_ActivateConveyorTrackingFB](images/fb/MC_ActivateConveyorTrackingFB.svg)
 

@@ -4,7 +4,7 @@
 
 **Group:** Advanced move · **Profile:** [Extended](Concepts-Profiles#extended) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 2402
 
-*Set trigger in defined position of path (L = Linear Path) (cartesian) switch periphery.*
+*Moves on a straight line and switches a digital output byte at a defined point of the path.*
 
 ![MC_MoveLinearCamFB](images/fb/MC_MoveLinearCamFB.svg)
 

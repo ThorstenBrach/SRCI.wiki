@@ -4,7 +4,7 @@
 
 **Group:** Calculation · **Profile:** [Extended](Concepts-Profiles#extended) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 7204
 
-*Calculate Inverse Kinematic.*
+*Calculates the joint position that belongs to a Cartesian position.*
 
 ![MC_CalculateInverseKinematicFB](images/fb/MC_CalculateInverseKinematicFB.svg)
 

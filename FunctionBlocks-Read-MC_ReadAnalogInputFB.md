@@ -4,7 +4,7 @@
 
 **Group:** Read · **Profile:** [Optional](Concepts-Profiles#optional) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 6107
 
-*Read analog input of RC.*
+*Reads an analog input of the robot controller.*
 
 ![MC_ReadAnalogInputFB](images/fb/MC_ReadAnalogInputFB.svg)
 

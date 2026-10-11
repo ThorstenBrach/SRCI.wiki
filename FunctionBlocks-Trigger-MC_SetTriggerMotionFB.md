@@ -4,7 +4,7 @@
 
 **Group:** Trigger · **Profile:** [Optional](Concepts-Profiles#optional) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 3003
 
-*Trigger an action based on a motion related parameter (e.g. progress of trajectory).*
+*Fires a trigger at a point of a motion, defined by distance, speed or time.*
 
 ![MC_SetTriggerMotionFB](images/fb/MC_SetTriggerMotionFB.svg)
 

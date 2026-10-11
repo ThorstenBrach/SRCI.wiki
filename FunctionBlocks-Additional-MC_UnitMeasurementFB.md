@@ -4,7 +4,7 @@
 
 **Group:** Additional · **Profile:** [Optional](Concepts-Profiles#optional) · **Behavior:** [Enable](Concepts-FunctionBlockBehavior#enable-behavior) · **Command type:** 7004
 
-*Measure the length of objects in the cartesian space, execution time for specified section of a job or signal output time of a specified signal.*
+*Measures a distance, a path length or a time on the robot controller between a start and a stop event.*
 
 ![MC_UnitMeasurementFB](images/fb/MC_UnitMeasurementFB.svg)
 

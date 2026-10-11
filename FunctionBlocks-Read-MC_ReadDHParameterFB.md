@@ -4,7 +4,7 @@
 
 **Group:** Read · **Profile:** [Optional](Concepts-Profiles#optional) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 5101
 
-*Read DH (Denavit–Hartenberg) parameters of robot.*
+*Reads the Denavit-Hartenberg parameters that describe the kinematics of the robot.*
 
 ![MC_ReadDHParameterFB](images/fb/MC_ReadDHParameterFB.svg)
 

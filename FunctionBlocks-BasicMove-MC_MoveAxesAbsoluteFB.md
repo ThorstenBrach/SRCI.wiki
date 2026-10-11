@@ -4,7 +4,7 @@
 
 **Group:** Basic move · **Profile:** [Core](Concepts-Profiles#core) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 2101
 
-*Move all joints to an absolute joint position (Absolute Joint PTP).*
+*Moves the joints to an absolute joint position (point-to-point).*
 
 ![MC_MoveAxesAbsoluteFB](images/fb/MC_MoveAxesAbsoluteFB.svg)
 

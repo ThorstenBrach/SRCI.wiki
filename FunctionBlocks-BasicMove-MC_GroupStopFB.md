@@ -4,7 +4,7 @@
 
 **Group:** Basic move · **Profile:** [Core](Concepts-Profiles#core) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 2003
 
-*Abort actual movement and delete buffer.*
+*Stops the robot and clears all buffered motions.*
 
 ![MC_GroupStopFB](images/fb/MC_GroupStopFB.svg)
 

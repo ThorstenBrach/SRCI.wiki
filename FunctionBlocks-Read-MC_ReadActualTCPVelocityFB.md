@@ -4,7 +4,7 @@
 
 **Group:** Read · **Profile:** [Optional](Concepts-Profiles#optional) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 5111
 
-*Read actual TCP velocity.*
+*Reads the current speed of the tool center point.*
 
 ![MC_ReadActualTCPVelocityFB](images/fb/MC_ReadActualTCPVelocityFB.svg)
 

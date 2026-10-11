@@ -4,7 +4,7 @@
 
 **Group:** Advanced move · **Profile:** [Extended](Concepts-Profiles#extended) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 2105
 
-*Move all joints relative to actual joint position (Relative Joint PTP).*
+*Moves the joints by given angles relative to their current position.*
 
 ![MC_MoveAxesRelativeFB](images/fb/MC_MoveAxesRelativeFB.svg)
 

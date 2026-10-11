@@ -4,7 +4,7 @@
 
 **Group:** Advanced move · **Profile:** [Extended](Concepts-Profiles#extended) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 2107
 
-*Move the TCP relative to the actual cartesian position (circular interpolation).*
+*Moves the tool on a circular arc whose auxiliary point and end point are given relative to the current position.*
 
 ![MC_MoveCircularRelativeFB](images/fb/MC_MoveCircularRelativeFB.svg)
 

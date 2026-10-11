@@ -4,7 +4,7 @@
 
 **Group:** Read · **Profile:** [Extended](Concepts-Profiles#extended) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 6102
 
-*Read integer values on RC.*
+*Reads integer registers of the robot controller.*
 
 ![MC_ReadIntegersFB](images/fb/MC_ReadIntegersFB.svg)
 

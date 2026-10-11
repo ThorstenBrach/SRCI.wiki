@@ -4,7 +4,7 @@
 
 **Group:** Additional · **Profile:** [Extended](Concepts-Profiles#extended) · **Behavior:** [Enable](Concepts-FunctionBlockBehavior#enable-behavior)
 
-*Writes cyclic data of called subprogram.*
+*Sends cyclic data from the PLC to a running subprogram.*
 
 ![MC_WriteCallSubprogramCyclicFB](images/fb/MC_WriteCallSubprogramCyclicFB.svg)
 

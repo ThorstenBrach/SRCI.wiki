@@ -4,7 +4,7 @@
 
 **Group:** Calculation · **Profile:** [Optional](Concepts-Profiles#optional) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 7006
 
-*Automatic detection of load data.*
+*Lets the robot measure mass, centre of gravity and inertia of its load with a short measurement motion.*
 
 ![MC_LoadMeasurementAutomaticFB](images/fb/MC_LoadMeasurementAutomaticFB.svg)
 

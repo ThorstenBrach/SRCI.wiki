@@ -4,7 +4,7 @@
 
 **Group:** Advanced move · **Profile:** [Optional](Concepts-Profiles#optional) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 2205
 
-*Command several interpolated movement of robot arm on linear paths from actual position.*
+*Moves away from the current position, to an auxiliary point next to the target and to the target on straight lines, in one command – as needed to pick or place a part.*
 
 ![MC_MovePickPlaceLinearFB](images/fb/MC_MovePickPlaceLinearFB.svg)
 

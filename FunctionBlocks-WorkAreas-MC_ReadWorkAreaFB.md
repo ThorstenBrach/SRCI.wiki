@@ -4,7 +4,7 @@
 
 **Group:** Work areas · **Profile:** [Optional](Concepts-Profiles#optional) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 7502
 
-*Read configuration of defined work areas.*
+*Reads the definition of a work area.*
 
 ![MC_ReadWorkAreaFB](images/fb/MC_ReadWorkAreaFB.svg)
 

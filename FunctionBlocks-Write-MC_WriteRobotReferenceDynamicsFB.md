@@ -4,7 +4,7 @@
 
 **Group:** Write · **Profile:** [Core](Concepts-Profiles#core) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 5203
 
-*Write reference values of robot dynamics for path movement.*
+*Changes the reference dynamics, the 100 % values to which the percentages of the motion commands refer.*
 
 ![MC_WriteRobotReferenceDynamicsFB](images/fb/MC_WriteRobotReferenceDynamicsFB.svg)
 

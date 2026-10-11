@@ -4,7 +4,7 @@
 
 **Group:** Read · **Profile:** [Core](Concepts-Profiles#core) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 5106
 
-*Read actual software limits of the axes Positive and negative Limit of Joint J1…J6, E1…E6.*
+*Reads the software limits of the joints.*
 
 ![MC_ReadRobotSWLimitsFB](images/fb/MC_ReadRobotSWLimitsFB.svg)
 

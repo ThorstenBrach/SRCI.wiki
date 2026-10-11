@@ -4,7 +4,7 @@
 
 **Group:** Basic move · **Profile:** [Core](Concepts-Profiles#core) · **Behavior:** [Enable](Concepts-FunctionBlockBehavior#enable-behavior) · **Command type:** 2100
 
-*Jog robot manually.*
+*Jogs the robot in joints or in a Cartesian coordinate system, continuously or by increments.*
 
 ![MC_GroupJogFB](images/fb/MC_GroupJogFB.svg)
 

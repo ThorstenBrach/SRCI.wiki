@@ -4,7 +4,7 @@
 
 **Group:** Additional · **Profile:** [Optional](Concepts-Profiles#optional) · **Behavior:** [Enable](Concepts-FunctionBlockBehavior#enable-behavior) · **Command type:** 7400
 
-*Activate/Deactivate functionality to avoid singularities.*
+*Chooses how the robot passes singular poses while the block is enabled.*
 
 ![MC_AvoidSingularityFB](images/fb/MC_AvoidSingularityFB.svg)
 

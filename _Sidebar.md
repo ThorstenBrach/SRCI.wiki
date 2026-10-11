@@ -208,10 +208,13 @@
 
 **Reference**
 
-- [Elementary data types](Reference-ElementaryDataTypes)
-
+- [Function blocks](Reference-FunctionBlocks)
 - [Structures](Reference-Structures)
 - [Enumerations](Reference-Enumerations)
+- [Elementary data types](Reference-ElementaryDataTypes)
+- [Constants and library parameters](Reference-Constants)
+- [Functions](Reference-Functions)
+- [Error IDs](Reference-ErrorIDs)
 
 **Robot vendors**
 

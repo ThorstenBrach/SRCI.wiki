@@ -4,7 +4,7 @@
 
 **Group:** Force control · **Profile:** [Optional](Concepts-Profiles#optional) · **Behavior:** [Enable](Concepts-FunctionBlockBehavior#enable-behavior) · **Command type:** 7302
 
-*Commands specified reaction from RA when defined force/torque detected.*
+*Limits the force or torque the robot applies during its motions while the block is enabled.*
 
 ![MC_ForceLimitFB](images/fb/MC_ForceLimitFB.svg)
 

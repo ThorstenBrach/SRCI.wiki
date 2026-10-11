@@ -4,7 +4,7 @@
 
 **Group:** Additional · **Profile:** [Extended](Concepts-Profiles#extended) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 7001
 
-*Call subprogram stored in RC from PLC.*
+*Starts a program of the robot vendor on the robot controller and exchanges data with it.*
 
 ![MC_CallSubprogramFB](images/fb/MC_CallSubprogramFB.svg)
 

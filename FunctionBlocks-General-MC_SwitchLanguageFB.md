@@ -4,7 +4,7 @@
 
 **Group:** General · **Profile:** [Optional](Concepts-Profiles#optional) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 1005
 
-*Switch language of robot teach pendant from PLC.*
+*Changes the language of the teach pendant.*
 
 ![MC_SwitchLanguageFB](images/fb/MC_SwitchLanguageFB.svg)
 

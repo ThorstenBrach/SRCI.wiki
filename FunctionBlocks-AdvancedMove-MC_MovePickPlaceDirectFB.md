@@ -4,7 +4,7 @@
 
 **Group:** Advanced move · **Profile:** [Optional](Concepts-Profiles#optional) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 2204
 
-*Commands interpolated movement of robot arm on a partly undefined path from actual position.*
+*Moves away from the current position, point-to-point to an auxiliary point next to the target and straight to the target, in one command – as needed to pick or place a part.*
 
 ![MC_MovePickPlaceDirectFB](images/fb/MC_MovePickPlaceDirectFB.svg)
 

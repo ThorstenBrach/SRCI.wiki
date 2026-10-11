@@ -4,7 +4,7 @@
 
 **Group:** Write · **Profile:** [Extended](Concepts-Profiles#extended) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 6105
 
-*Write integer values on RC.*
+*Writes integer registers of the robot controller.*
 
 ![MC_WriteIntegersFB](images/fb/MC_WriteIntegersFB.svg)
 

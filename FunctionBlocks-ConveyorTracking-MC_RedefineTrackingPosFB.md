@@ -4,7 +4,7 @@
 
 **Group:** Conveyor tracking · **Profile:** [Optional](Concepts-Profiles#optional) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 2302
 
-*Redefine tracking position for conveyor tracking.*
+*Tells the robot where a detected part lies on the conveyor and assigns it to a tracking frame.*
 
 ![MC_RedefineTrackingPosFB](images/fb/MC_RedefineTrackingPosFB.svg)
 

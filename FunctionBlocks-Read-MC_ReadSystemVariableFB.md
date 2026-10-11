@@ -4,7 +4,7 @@
 
 **Group:** Read · **Profile:** [Extended](Concepts-Profiles#extended) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 5109
 
-*Read specific parameter of the robot.*
+*Reads up to 8 system parameters of the robot controller, e.g. serial number or firmware version.*
 
 ![MC_ReadSystemVariableFB](images/fb/MC_ReadSystemVariableFB.svg)
 

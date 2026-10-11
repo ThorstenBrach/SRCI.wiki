@@ -4,7 +4,7 @@
 
 **Group:** Read · **Profile:** [Core](Concepts-Profiles#core) · **Behavior:** [Enable](Concepts-FunctionBlockBehavior#enable-behavior)
 
-*Read the actual position cyclically.*
+*Provides the current position of the robot in every cycle from the cyclic data of the telegram.*
 
 ![MC_ReadActualPositionCyclicFB](images/fb/MC_ReadActualPositionCyclicFB.svg)
 

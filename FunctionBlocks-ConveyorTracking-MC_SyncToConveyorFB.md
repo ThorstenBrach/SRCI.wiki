@@ -4,7 +4,7 @@
 
 **Group:** Conveyor tracking · **Profile:** [Optional](Concepts-Profiles#optional) · **Behavior:** [Enable](Concepts-FunctionBlockBehavior#enable-behavior) · **Command type:** 2303
 
-*Synchronize robot with conveyor.*
+*Synchronizes the robot with the part in a tracking frame, so that the following motions move with it.*
 
 ![MC_SyncToConveyorFB](images/fb/MC_SyncToConveyorFB.svg)
 

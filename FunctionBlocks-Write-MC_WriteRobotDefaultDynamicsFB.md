@@ -4,7 +4,7 @@
 
 **Group:** Write · **Profile:** [Core](Concepts-Profiles#core) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 5202
 
-*Write default values of dynamic parameters used by move commands.*
+*Changes the default speed, acceleration and jerk that motions use when no value is given.*
 
 ![MC_WriteRobotDefaultDynamicsFB](images/fb/MC_WriteRobotDefaultDynamicsFB.svg)
 

@@ -4,7 +4,7 @@
 
 **Group:** Additional · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 7008
 
-*Stops an active subprogram.*
+*Stops a running subprogram of the robot controller.*
 
 ![MC_StopSubprogramFB](images/fb/MC_StopSubprogramFB.svg)
 

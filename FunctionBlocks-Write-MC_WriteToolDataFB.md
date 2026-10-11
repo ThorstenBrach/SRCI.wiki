@@ -4,7 +4,7 @@
 
 **Group:** Write · **Profile:** [Core](Concepts-Profiles#core) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 5205
 
-*Change configuration of selected tool number.*
+*Writes a tool to the robot controller.*
 
 ![MC_WriteToolDataFB](images/fb/MC_WriteToolDataFB.svg)
 

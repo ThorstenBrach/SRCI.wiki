@@ -4,7 +4,7 @@
 
 **Group:** Advanced move · **Profile:** [Extended](Concepts-Profiles#extended) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 2400
 
-*Set a trigger in a defined position of a circular path.*
+*Moves on a circular arc and switches a digital output byte at a defined point of the arc.*
 
 ![MC_MoveCircularCamFB](images/fb/MC_MoveCircularCamFB.svg)
 

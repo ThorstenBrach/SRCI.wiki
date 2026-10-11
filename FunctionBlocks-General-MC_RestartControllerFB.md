@@ -4,7 +4,7 @@
 
 **Group:** General · **Profile:** [Optional](Concepts-Profiles#optional) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 1101
 
-*Restart/reboot of the RC.*
+*Restarts the robot controller; the RobotTask connects again when it is back.*
 
 ![MC_RestartControllerFB](images/fb/MC_RestartControllerFB.svg)
 

@@ -4,7 +4,7 @@
 
 **Group:** Search hard stop · **Profile:** [Optional](Concepts-Profiles#optional) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 2501
 
-*Move robot into contact with obstruction (mechanical Limit) and hold it in this position.*
+*Moves point-to-point to a joint position until the robot touches an obstacle.*
 
 ![MC_SearchHardStopJFB](images/fb/MC_SearchHardStopJFB.svg)
 

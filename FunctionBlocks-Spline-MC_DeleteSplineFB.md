@@ -4,7 +4,7 @@
 
 **Group:** Spline · **Profile:** [Optional](Concepts-Profiles#optional) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 2601
 
-*Delete spline previously created on RC.*
+*Deletes a spline from the robot controller.*
 
 ![MC_DeleteSplineFB](images/fb/MC_DeleteSplineFB.svg)
 

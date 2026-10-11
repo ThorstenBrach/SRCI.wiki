@@ -4,7 +4,7 @@
 
 **Group:** Calculation · **Profile:** [Extended](Concepts-Profiles#extended) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 7201
 
-*Calculate frame with three-point method.*
+*Calculates a user frame from taught points.*
 
 ![MC_CalculateFrameFB](images/fb/MC_CalculateFrameFB.svg)
 

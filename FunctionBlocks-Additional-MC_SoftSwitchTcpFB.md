@@ -4,7 +4,7 @@
 
 **Group:** Additional · **Profile:** [Optional](Concepts-Profiles#optional) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior)
 
-*Push robot: Robot calculates opposite vector and moves slowly in that direction.*
+*Makes the standing robot compliant, so that it can be pushed by hand or by a part and stays where it is pushed.*
 
 ![MC_SoftSwitchTcpFB](images/fb/MC_SoftSwitchTcpFB.svg)
 

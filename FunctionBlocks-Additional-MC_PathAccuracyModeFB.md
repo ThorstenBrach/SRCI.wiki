@@ -4,7 +4,7 @@
 
 **Group:** Additional · **Profile:** [Optional](Concepts-Profiles#optional) · **Behavior:** [Enable](Concepts-FunctionBlockBehavior#enable-behavior) · **Command type:** 7401
 
-*Switch path mode between high and low accuracy.*
+*Runs the robot in a high path accuracy mode while the block is enabled.*
 
 ![MC_PathAccuracyModeFB](images/fb/MC_PathAccuracyModeFB.svg)
 

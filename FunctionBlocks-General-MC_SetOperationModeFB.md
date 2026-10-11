@@ -4,7 +4,7 @@
 
 **Group:** General · **Profile:** [Optional](Concepts-Profiles#optional) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 1003
 
-*Switch operation mode of RC (Automatic External, T1 External, T2 External).*
+*Switches the robot controller between the external operation modes (automatic, T1 and T2 external).*
 
 ![MC_SetOperationModeFB](images/fb/MC_SetOperationModeFB.svg)
 

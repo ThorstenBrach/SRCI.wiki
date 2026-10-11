@@ -4,9 +4,7 @@
 
 **Group:** General · **Profile:** [Core](Concepts-Profiles#core)
 
-*Handles multiple mechanisms required for operation of the interface.
-For maximal performance, this FB must be called after the function FB's,
-so that the data can be written to the fieldbus in the same cycle as the start of FB occours.*
+*Runs the interface: exchanges the telegrams with the robot controller, initializes and synchronizes the connection; called once per cycle.*
 
 ![MC_RobotTaskFB](images/fb/MC_RobotTaskFB.svg)
 

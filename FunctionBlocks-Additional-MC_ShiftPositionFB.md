@@ -4,7 +4,7 @@
 
 **Group:** Additional · **Profile:** [Extended](Concepts-Profiles#extended) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 7205
 
-*Transform a defined position in space.*
+*Lets the robot controller mirror, rotate or shift a position without moving the robot.*
 
 ![MC_ShiftPositionFB](images/fb/MC_ShiftPositionFB.svg)
 

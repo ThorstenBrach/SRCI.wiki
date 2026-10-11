@@ -4,7 +4,7 @@
 
 **Group:** Trigger · **Profile:** [Extended](Concepts-Profiles#extended) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 7005
 
-*Set wait command between motion commands.*
+*Inserts a waiting time between two commands of a sequence.*
 
 ![MC_WaitTimeFB](images/fb/MC_WaitTimeFB.svg)
 

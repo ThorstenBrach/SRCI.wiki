@@ -10,6 +10,8 @@ Sources
   _src/fb/<FB>.md.tpl       hand-written part of a function block page: text above the line
                         `<!-- parameters -->` comes before the parameter tables, the rest after them
   _src/timing/*.json    signal-time diagrams (format: see svg.timing)
+  _src/summaries.json   short description of every function block (own words)
+  _src/functions.json   descriptions of the library functions that are not described by their name
 
 Placeholders in hand-written text
   {{timing NAME}}       signal-time diagram _src/timing/NAME.json -> images/timing/NAME.svg
@@ -17,6 +19,10 @@ Placeholders in hand-written text
   {{fb NAME}}           link to a function block page
   {{type NAME}}         link to the page of a data type
   {{version}}           "specification V1.5.9" (the version of the SRCI specification)
+  {{constants GVL}}     table of a global variable list of the library (constants, library parameters)
+  {{functions FOLDER}}  table of the library functions of a folder (Check, Common, Convert, String, Swap)
+  {{errors KIND R...}}  table of the error / warning / info IDs (KIND error|warning|info) whose code
+                        starts with one of the hex prefixes R (e.g. 8D), or "low" for codes below 16#100
   <!-- st INSTANCE -->   ST example of the block of the page (only in _src/fb): declaration,
   ...                   central call and a step chain that starts the block correctly; the lines
   <!-- done -->         before <!-- done --> set the parameters, the lines after it run on Done
@@ -71,6 +77,12 @@ SKIP_FB = re.compile(r"_ToDo$|[^B]$")  # placeholders and blocks without the FB 
 
 def wiki_link(page: str, text: str | None = None, anchor: str = "") -> str:
     return f"[{text or page}]({page}{'#' + anchor if anchor else ''})"
+
+
+def clean(text: str) -> str:
+    """Library comment without notes about fixes of the library (ST-FIX ...)."""
+    text = re.sub(r"\(?ST-FIX F\d+[^)\n]*\)?", "", text)
+    return re.sub(r"\s{2,}", " ", text).strip()
 
 
 def cell(text: str) -> str:
@@ -185,6 +197,9 @@ class Wiki:
                     self.local_types[v.type] = self.fb_page[fb.name]
         self.written: set[Path] = set()
         self.version = library.version()
+        self.summaries = json.loads((ROOT / "_src" / "summaries.json").read_text(encoding="utf-8"))
+        self.function_docs = json.loads((ROOT / "_src" / "functions.json").read_text(encoding="utf-8"))
+        self.problems: list[str] = [f"{fb.name}: no short description in _src/summaries.json" for fb in self.fbs if fb.name not in self.summaries]
 
     # ------------------------------------------------------------ helpers
 
@@ -196,6 +211,10 @@ class Wiki:
 
     def spec_name(self, fb: str) -> str:
         return re.sub(r"^MC_|FB$", "", fb)
+
+    def summary(self, fb: Pou) -> str:
+        """Short description in own words (_src/summaries.json), else the comment of the library."""
+        return self.summaries.get(fb.name) or fb.doc.strip()
 
     def profile(self, fb: str) -> str:
         return self.profile_of.get(self.spec_name(fb).lower(), "")
@@ -254,9 +273,15 @@ class Wiki:
                 return self.profile_tables()
             if kind == "version":
                 return f"specification V{SPEC_VERSION}"
+            if kind == "constants":
+                return self.constants_table(arg)
+            if kind == "functions":
+                return self.functions_table(arg)
+            if kind == "errors":
+                return self.errors_table(*arg.split())
             raise ValueError(f"unknown placeholder {m.group(0)}")
 
-        return re.sub(r"\{\{(timing|figure|fb|type|version|profiles)\s*([^}]*)\}\}", repl, text)
+        return re.sub(r"\{\{(timing|figure|fb|type|version|profiles|constants|functions|errors)\s*([^}]*)\}\}", repl, text)
 
     def profile_tables(self) -> str:
         by_spec = {self.spec_name(fb.name).lower(): fb for fb in self.fbs}
@@ -268,7 +293,7 @@ class Wiki:
             for n in names:
                 fb = by_spec.get(n.lower())
                 block = f"[{fb.name}]({self.fb_page[fb.name]})" if fb else "*not in the library yet*"
-                rows.append((n, block, cell(fb.doc) if fb else ""))
+                rows.append((n, block, cell(self.summary(fb)) if fb else ""))
                 cols.see("function", n)
                 cols.see("block", block)
             tables.append((profile, rows))
@@ -285,6 +310,129 @@ class Wiki:
                 *[f"| {n} | {b} | {d} |" for n, b, d in rows],
                 "",
             ]
+        return "\n".join(out)
+
+    # ------------------------------------------------------------ reference tables (constants, functions, IDs)
+
+    def constants_table(self, gvl: str) -> str:
+        g = self.lib.gvls[gvl]
+        rows = []
+        cols = Columns()
+        for v in g.vars:
+            value = f"`{v.init.replace('RobotLibraryConstants.', '')}`" if v.init else ""
+            row = {"name": f"**{v.name}**", "type": self.type_link(v.type), "value": value, "description": cell(clean(v.doc))}
+            cols.see("name", row["name"])
+            cols.see("type", row["type"])
+            cols.see("value", row["value"], cap=260)
+            rows.append(row)
+        w = cols.widths(["name", "type", "value", "description"])
+        out = [
+            f"| {header('Name', w['name'])} | {header('Type', w['type'])} | {header('Value', w['value'])} | {header('Description', w['description'])} |",
+            "|---|---|---|---|",
+        ]
+        out += [f"| {r['name']} | {r['type']} | {r['value']} | {r['description']} |" for r in rows]
+        return "\n".join(out)
+
+    def function_doc(self, f: Pou) -> str:
+        if f.name in self.function_docs:
+            return self.function_docs[f.name]
+        args = [v for v in f.own if v.section == "input"]
+        if f.name.endswith("_TO_STRING") and args:
+            t = args[0].type
+            link = self.type_link(t) if t in self.type_page or t in self.lib.types else f"`{t}`"
+            return f"The value of {link} as text, e.g. `NAME (0)`."
+        m = re.fullmatch(r"Is(\w+)Equal", f.name)
+        if m and args:
+            return f"TRUE if both {self.type_link(args[0].type)} values are equal; with `IgnoreTimestamp` the time stamps are not compared."
+        if f.name.startswith("Swap") and args:
+            return f"The {self.type_link(args[0].type)} value with its byte order reversed (telegram byte order)."
+        return cell(clean(f.doc))
+
+    def functions_table(self, folder: str) -> str:
+        fns = sorted(
+            (p for p in self.lib.pous.values() if p.kind == "function" and p.folder[:3] == ("Library", "Functions", folder)),
+            key=lambda p: p.name.lower(),
+        )
+        rows = []
+        cols = Columns()
+        for f in fns:
+            args = ", ".join(f"{v.name}: {svg.short_type(v.type)}" for v in f.own if v.section in ("input", "inout"))
+            sig = f"`{f.name}({args})`" + (f"<br>→ {self.type_link(f.return_type)}" if f.return_type else "")
+            row = {"function": sig, "description": self.function_doc(f)}
+            cols.see("function", sig, cap=380)
+            rows.append(row)
+            if not row["description"]:
+                self.problems.append(f"{f.name}: function without description (_src/functions.json)")
+        w = cols.widths(["function", "description"])
+        out = [f"| {header('Function', w['function'])} | {header('Description', w['description'])} |", "|---|---|"]
+        out += [f"| {r['function']} | {r['description']} |" for r in rows]
+        return "\n".join(out)
+
+    ID_ENUMS = {"error": "RobotLibraryErrorIdEnum", "warning": "RobotLibraryWarningIdEnum", "info": "RobotLibraryInfoIdEnum"}
+
+    @staticmethod
+    def code_value(text: str) -> int:
+        t = text.strip()
+        return int(t[3:], 16) if t.upper().startswith("16#") else int(t)
+
+    @staticmethod
+    def split_id_doc(name: str, doc: str) -> tuple[str, str, str]:
+        """(origin, meaning, where) from the comment of an ID in the library."""
+        text = doc.replace("\r", "")
+        if "corresponding description." in text:  # the first value carries the introduction of the table
+            text = text.split("corresponding description.", 1)[1]
+        lines = [ln.strip() for ln in text.split("\n") if ln.strip() and ln.strip() not in ("START", "END")]
+        lines = [ln for ln in lines if not ln.startswith("ST-FIX") and "-----" not in ln]  # notes, section rulers
+        lines = [ln for ln in lines if not re.fullmatch(r"(?i)(client|server) (error|warning|info)ids", ln)]  # table titles
+        where = [ln for ln in lines if re.match(r"(Commands?\b|Command \")", ln) or re.search(r"\bcommands\.?$", ln)]
+        rest = " ".join(ln for ln in lines if ln not in where)
+        m_all = re.search(r"\s+All [Cc]ommands\.?$", rest)
+        if m_all:
+            rest, where = rest[: m_all.start()], [*where, "all blocks"]
+        origin = ""
+        m = re.match(r"(Client|Server)\s+(.*)", rest, flags=re.S)
+        if m:
+            origin, rest = m.group(1), m.group(2)
+        rest = re.sub(r"^(Program|Parameter) fault\s*:\s*", "", rest).strip()
+        rest = re.sub(r"\s+", " ", rest)
+        if not rest:
+            words = re.sub(r"^(ERR|ERROR|WARN|INFO)_|_0x[0-9A-F]+$", "", name).replace("_", " ").lower()
+            rest = words[:1].upper() + words[1:]
+        where_text = " ".join(where)
+        where_text = re.sub(r"^Commands using the parameter ", "blocks with ", where_text)
+        where_text = re.sub(r"^Commands?:?\s*", "", where_text)
+        where_text = re.sub(r"(?i)^all commands\.?$", "all blocks", where_text)
+        return origin, rest, where_text
+
+    def errors_table(self, kind: str, *ranges: str) -> str:
+        enum = self.lib.types[self.ID_ENUMS[kind]]
+        rows = []
+        for e in enum.values:
+            code = self.code_value(e.value)
+            if code == 0:
+                continue
+            hexcode = f"{code:04X}" if code > 0xFF else f"{code:02X}"
+            if not any((r == "low" and code <= 0xFF) or (r != "low" and code > 0xFF and hexcode.startswith(r.upper())) for r in ranges):
+                continue
+            origin, meaning, where = self.split_id_doc(e.name, e.doc)
+            shown = f"16#{hexcode}" if code > 0xFF or e.value.startswith("16#") else str(code)
+            rows.append((code, shown, e.name, origin, meaning, where))
+        rows.sort()
+        cols = Columns()
+        for _, shown, name, origin, _, _ in rows:
+            cols.see("code", f"`{shown}`")
+            cols.see("name", f"`{name}`", cap=330)
+        w = cols.widths(["code", "name", "description"])
+        out = [f"| {header('Code', w['code'])} | {header('Name', w['name'])} | {header('Meaning', w['description'])} |", "|---|---|---|"]
+        for _, shown, name, origin, meaning, where in rows:
+            text = cell(meaning.rstrip(".") + ".")
+            if origin:
+                text = f"*{origin}:* " + text
+            if where:
+                text += f"<br><sub>{cell(where)}</sub>"
+            out.append(f"| `{shown}` | `{name}` | {text} |")
+        if not rows:
+            self.problems.append(f"{{{{errors {kind} {' '.join(ranges)}}}}}: no IDs in this range")
         return "\n".join(out)
 
     # ------------------------------------------------------------ tables
@@ -578,7 +726,7 @@ class Wiki:
             "",
             " · ".join(facts),
             "",
-            f"*{fb.doc.strip().rstrip('.')}.*" if fb.doc else "",
+            f"*{self.summary(fb).rstrip('.')}.*" if self.summary(fb) else "",
             "",
             f"![{name}](images/fb/{name}.svg)",
             "",
@@ -716,8 +864,15 @@ class Wiki:
             lines.append(f"<details><summary>{GROUP_TITLES[g]}</summary>\n")
             lines += [f"- [{fb.name}]({self.fb_page[fb.name]})" for fb in groups[g]]
             lines.append("\n</details>\n")
-        section("Reference", "Reference-")
-        lines += ["- [Structures](Reference-Structures)", "- [Enumerations](Reference-Enumerations)", ""]
+        # reference: generated indexes first, then the hand-written reference pages in a fixed order
+        lines += ["**Reference**", "", "- [Function blocks](Reference-FunctionBlocks)", "- [Structures](Reference-Structures)",
+                  "- [Enumerations](Reference-Enumerations)"]  # fmt: skip
+        order = ["Reference-ElementaryDataTypes", "Reference-Constants", "Reference-Functions", "Reference-ErrorIDs"]
+        refs = [p for p in pages if p.startswith("Reference-")]
+        for p in sorted(refs, key=lambda p: (order.index(p) if p in order else len(order), p)):
+            first = (ROOT / "_src" / "pages" / f"{p}.md.tpl").read_text(encoding="utf-8").splitlines()[0]
+            lines.append(f"- [{first.lstrip('# ').strip()}]({p})")
+        lines.append("")
         section("Python", "Python-")
         vendors = [p for p in pages if p.startswith("RobotSpecificInformation-")]
         lines += ["**Robot vendors**", "", "- [Overview](Introduction-RobotVendors)", "", "<details><summary>Vendor pages</summary>\n"]
@@ -747,7 +902,7 @@ class Wiki:
         rows = ["# Function blocks", "", "| Function block | Group | Profile | Description |", "|---|---|---|---|"]
         for fb in self.fbs:
             rows.append(
-                f"| [{fb.name}]({self.fb_page[fb.name]}) | {GROUP_TITLES.get(fb.folder[2], fb.folder[2])} | {self.profile(fb.name)} | {cell(fb.doc)} |"
+                f"| [{fb.name}]({self.fb_page[fb.name]}) | {GROUP_TITLES.get(fb.folder[2], fb.folder[2])} | {self.profile(fb.name)} | {cell(self.summary(fb))} |"
             )
         self.write("Reference-FunctionBlocks.md", "\n".join(rows + [""]))
 
@@ -813,7 +968,7 @@ def main(argv: list[str] | None = None) -> int:
         wiki = Wiki(lib, ROOT)
         wiki.build()
         print(f"{len(wiki.written)} files written")
-        problems = check_links(ROOT)
+        problems = wiki.problems + check_links(ROOT)
         for p in problems:
             print(p)
         return 1 if problems else 0
@@ -824,6 +979,7 @@ def main(argv: list[str] | None = None) -> int:
         old = {p.relative_to(ROOT) for p in generated_files(ROOT)}
         problems = [f"missing or extra: {p}" for p in sorted(new ^ old)]
         problems += [f"out of date: {p}" for p in sorted(new & old) if not filecmp.cmp(Path(tmp) / p, ROOT / p, shallow=False)]
+        problems += wiki.problems
     problems += check_links(ROOT)
     for p in problems:
         print(p)

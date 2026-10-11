@@ -4,7 +4,7 @@
 
 **Group:** Conveyor tracking · **Profile:** [Optional](Concepts-Profiles#optional) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 2301
 
-*Configure conveyor parameters.*
+*Writes the configuration of a conveyor: origin, type and the zones in which the robot follows it.*
 
 ![MC_ConfigureConveyorFB](images/fb/MC_ConfigureConveyorFB.svg)
 

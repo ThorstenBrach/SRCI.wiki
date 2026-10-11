@@ -4,7 +4,7 @@
 
 **Group:** Work areas · **Profile:** [Optional](Concepts-Profiles#optional) · **Command type:** 7501
 
-*Monitor enabled work areas.*
+*Reports whether the robot is inside or outside the active work areas.*
 
 ![MC_MonitorWorkAreaFB](images/fb/MC_MonitorWorkAreaFB.svg)
 

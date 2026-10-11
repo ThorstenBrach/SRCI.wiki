@@ -4,7 +4,7 @@
 
 **Group:** Spline · **Profile:** [Optional](Concepts-Profiles#optional) · **Behavior:** [Enable](Concepts-FunctionBlockBehavior#enable-behavior) · **Command type:** 2602
 
-*Create and move spline on RC simultaneously.*
+*Creates a spline and moves along it at the same time, so that points can be sent while the robot is moving.*
 
 ![MC_DynamicSplineFB](images/fb/MC_DynamicSplineFB.svg)
 

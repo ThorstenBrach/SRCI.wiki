@@ -4,7 +4,7 @@
 
 **Group:** Additional · **Profile:** [Core](Concepts-Profiles#core) · **Behavior:** [Enable](Concepts-FunctionBlockBehavior#enable-behavior) · **Command type:** 9000
 
-*Reads and writes specific configuration parameters on RC that are required for the RI to work.*
+*Exchanges the basic configuration between PLC and robot controller during the start of the interface; used by the RobotTask.*
 
 ![MC_ExchangeConfigurationFB](images/fb/MC_ExchangeConfigurationFB.svg)
 

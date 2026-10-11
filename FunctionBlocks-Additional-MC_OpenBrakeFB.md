@@ -4,7 +4,7 @@
 
 **Group:** Additional · **Profile:** [Optional](Concepts-Profiles#optional) · **Behavior:** [Enable](Concepts-FunctionBlockBehavior#enable-behavior) · **Command type:** 7100
 
-*Release robot arm's brakes (Enable block, ST-FIX F42).*
+*Releases the brakes of selected axes while the block is enabled, e.g. to free a trapped part after a collision.*
 
 ![MC_OpenBrakeFB](images/fb/MC_OpenBrakeFB.svg)
 

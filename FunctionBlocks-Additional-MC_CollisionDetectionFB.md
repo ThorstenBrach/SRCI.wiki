@@ -4,7 +4,7 @@
 
 **Group:** Additional · **Profile:** [Optional](Concepts-Profiles#optional) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 7003
 
-*Turn on/off the collision detection.*
+*Switches the collision detection of the robot on or off and sets its sensitivity.*
 
 ![MC_CollisionDetectionFB](images/fb/MC_CollisionDetectionFB.svg)
 

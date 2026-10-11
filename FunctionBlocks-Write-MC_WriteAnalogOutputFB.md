@@ -4,7 +4,7 @@
 
 **Group:** Write · **Profile:** [Optional](Concepts-Profiles#optional) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 6109
 
-*Write analog output of RC.*
+*Writes an analog output of the robot controller.*
 
 ![MC_WriteAnalogOutputFB](images/fb/MC_WriteAnalogOutputFB.svg)
 

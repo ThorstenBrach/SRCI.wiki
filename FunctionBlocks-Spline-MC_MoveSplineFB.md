@@ -4,7 +4,7 @@
 
 **Group:** Spline · **Profile:** [Optional](Concepts-Profiles#optional) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 2603
 
-*Move spline previously created on RC.*
+*Moves the robot along a spline created before.*
 
 ![MC_MoveSplineFB](images/fb/MC_MoveSplineFB.svg)
 

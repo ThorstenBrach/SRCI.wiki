@@ -4,7 +4,7 @@
 
 **Group:** Advanced move · **Profile:** [Extended](Concepts-Profiles#extended) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 2108
 
-*Move Joints relative to relative cartesian position (Relative cartesian PTP) (Joint interpolated movement).*
+*Moves joint-interpolated to a Cartesian position given relative to the current position.*
 
 ![MC_MoveDirectRelativeFB](images/fb/MC_MoveDirectRelativeFB.svg)
 

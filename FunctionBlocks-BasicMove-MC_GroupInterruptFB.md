@@ -4,7 +4,7 @@
 
 **Group:** Basic move · **Profile:** [Core](Concepts-Profiles#core) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 2002
 
-*Interrupt active movement, possible to continue movement.*
+*Stops the robot on its path so that the interrupted motions can be resumed later.*
 
 ![MC_GroupInterruptFB](images/fb/MC_GroupInterruptFB.svg)
 

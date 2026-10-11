@@ -4,7 +4,7 @@
 
 **Group:** Additional · **Profile:** [Extended](Concepts-Profiles#extended) · **Behavior:** [Enable](Concepts-FunctionBlockBehavior#enable-behavior)
 
-*Reads cyclic data of called subprogram.*
+*Reads the cyclic data that a running subprogram sends to the PLC.*
 
 ![MC_ReadCallSubprogramCyclicFB](images/fb/MC_ReadCallSubprogramCyclicFB.svg)
 

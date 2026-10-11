@@ -4,7 +4,7 @@
 
 **Group:** Read · **Profile:** [Core](Concepts-Profiles#core) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 5102
 
-*Read content of selected user frame number.*
+*Reads a user frame stored on the robot controller.*
 
 ![MC_ReadFrameDataFB](images/fb/MC_ReadFrameDataFB.svg)
 

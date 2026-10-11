@@ -4,7 +4,7 @@
 
 **Group:** Advanced move · **Profile:** [Extended](Concepts-Profiles#extended) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 2112
 
-*Move the TCP relative to a reference cartesian position (linear interpolation).*
+*Moves on a straight line to a reference position plus an offset.*
 
 ![MC_MoveLinearOffsetFB](images/fb/MC_MoveLinearOffsetFB.svg)
 

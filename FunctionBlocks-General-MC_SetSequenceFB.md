@@ -4,7 +4,7 @@
 
 **Group:** General · **Profile:** [Core](Concepts-Profiles#core) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 1004
 
-*Set active sequence.*
+*Selects the sequence (primary or secondary) to which the following commands are sent.*
 
 ![MC_SetSequenceFB](images/fb/MC_SetSequenceFB.svg)
 

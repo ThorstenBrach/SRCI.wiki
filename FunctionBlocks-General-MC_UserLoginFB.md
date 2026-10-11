@@ -4,7 +4,7 @@
 
 **Group:** General · **Profile:** [Optional](Concepts-Profiles#optional) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 1006
 
-*Login on RC from PLC.*
+*Logs a user in on the robot controller.*
 
 ![MC_UserLoginFB](images/fb/MC_UserLoginFB.svg)
 

@@ -4,7 +4,7 @@
 
 **Group:** Write · **Profile:** [Core](Concepts-Profiles#core) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 5200
 
-*Change configuration of selected user frame number.*
+*Writes a user frame to the robot controller.*
 
 ![MC_WriteFrameDataFB](images/fb/MC_WriteFrameDataFB.svg)
 

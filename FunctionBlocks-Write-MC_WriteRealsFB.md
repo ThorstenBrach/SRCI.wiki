@@ -4,7 +4,7 @@
 
 **Group:** Write · **Profile:** [Extended](Concepts-Profiles#extended) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 6106
 
-*Write real values on RC.*
+*Writes real-number registers of the robot controller.*
 
 ![MC_WriteRealsFB](images/fb/MC_WriteRealsFB.svg)
 

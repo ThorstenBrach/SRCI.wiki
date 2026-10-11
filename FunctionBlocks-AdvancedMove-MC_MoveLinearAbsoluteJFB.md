@@ -4,7 +4,7 @@
 
 **Group:** Advanced move · **Profile:** [Extended](Concepts-Profiles#extended) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 2109
 
-*Move TCP to an absolute joint position (linear interpolation).*
+*Moves the tool on a straight line to a target that is given as joint position.*
 
 ![MC_MoveLinearAbsoluteJFB](images/fb/MC_MoveLinearAbsoluteJFB.svg)
 

@@ -4,7 +4,7 @@
 
 **Group:** Calculation · **Profile:** [Optional](Concepts-Profiles#optional) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 7007
 
-*Sequential detection of load data.*
+*Measures the load step by step in four poses chosen by the user.*
 
 ![MC_LoadMeasurementSequentialFB](images/fb/MC_LoadMeasurementSequentialFB.svg)
 

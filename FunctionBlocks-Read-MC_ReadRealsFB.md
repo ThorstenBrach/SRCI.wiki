@@ -4,7 +4,7 @@
 
 **Group:** Read · **Profile:** [Extended](Concepts-Profiles#extended) · **Behavior:** [Execute](Concepts-FunctionBlockBehavior#execute-behavior) · **Command type:** 6103
 
-*Read real values on RC.*
+*Reads real-number registers of the robot controller.*
 
 ![MC_ReadRealsFB](images/fb/MC_ReadRealsFB.svg)
 
