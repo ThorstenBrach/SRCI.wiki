@@ -14,8 +14,7 @@ for an automatic reaction (e.g. switch an output, stop) without waiting for the 
 - `ListenerID` > 0: the watching itself only starts when another trigger fires this ID.
 - `ProcessingMode`: `TRIGGER_ONCE` (default) – fires once, then `Done`; `TRIGGER_MULTIPLE` – fires
   every time until the block is executed again with `DEACTIVATE`.
-- `MonitoringActive` is TRUE while the condition is watched. `EvaluateStartCondition` = TRUE also
-  fires if the condition is already met when watching starts.
+- `MonitoringActive` is TRUE while the events are watched.
 - Concept, IDs and outputs of the actions: [Triggers](Concepts-Triggers).
 
 <!-- parameters -->

@@ -8,6 +8,11 @@
 
 ![MC_AbortMeasuringInputFB](images/fb/MC_AbortMeasuringInputFB.svg)
 
+## How it works
+
+Ends active measurements of [MC_MeasuringInputFB](FunctionBlocks-Additional-MC_MeasuringInputFB): `MeasuringID` 0 = all, otherwise the one with
+this ID. The aborted measuring blocks report `CommandAborted`.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_AbortMeasuringInputFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -73,3 +78,55 @@ How the outputs of MC_AbortMeasuringInputFB follow `Execute`. Each column is one
 
 ![MC_AbortMeasuringInputFB: error](images/timing/fb/MC_AbortMeasuringInputFB_error.svg)
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup  : AxesGroup;
+  AbortProbe : MC_AbortMeasuringInputFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+AbortProbe(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT AbortProbe.Busy  ) AND
+          ( NOT AbortProbe.Error ))
+      THEN
+        AbortProbe.ParCmd.MeasuringID := 0;          // all
+        AbortProbe.Execute            := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( AbortProbe.Done )
+      THEN
+        AbortProbe.Execute := FALSE;
+        Step := 30;
+      ELSIF ( AbortProbe.Error )
+      THEN
+        AbortProbe.Execute := FALSE;
+        Step := 900;                // error handling, see AbortProbe.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_AbortMeasuringInputFB
+
+client.execute(MC_AbortMeasuringInputFB())       # MeasuringID 0: all
+```
+
+## See also
+
+[MC_MeasuringInputFB](FunctionBlocks-Additional-MC_MeasuringInputFB)

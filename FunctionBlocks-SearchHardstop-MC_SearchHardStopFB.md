@@ -8,6 +8,20 @@
 
 ![MC_SearchHardStopFB](images/fb/MC_SearchHardStopFB.svg)
 
+## How it works
+
+Moves **linearly** towards `Position` and stops as soon as the robot **touches an obstacle** – to find
+the height of a part or surface, or to press against a stop.
+
+- `DetectionMode` chooses what is watched: `TORQUE` [Nm], `FORCE` [N], `ELECTRICAL_CURRENT` [A] or
+  `FOLLOWING_ERROR` [mm]; `DetectionVector` gives the limit per joint. **Set it** – the start value 0
+  would detect at once.
+- `OutCmd.InClamping` TRUE: contact detected, the robot stands and presses with the limit.
+  `Done` without `InClamping`: the target was reached without contact.
+- The robot may reduce the speed for the search (it reports an info).
+- Not possible while force control, force limit, soft switch, collision detection or free drive is
+  active.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_SearchHardStopFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -94,3 +108,66 @@ How the outputs of MC_SearchHardStopFB follow `Execute`. Each column is one cycl
 
 ![MC_SearchHardStopFB: error](images/timing/fb/MC_SearchHardStopFB_error.svg)
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Search    : MC_SearchHardStopFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Search(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Search.Busy  ) AND
+          ( NOT Search.Error ))
+      THEN
+        Search.ParCmd.Position        := BelowSurface;
+        Search.ParCmd.DetectionMode   := DetectionMode.FORCE;
+        Search.ParCmd.DetectionVector := Limits;
+        Search.Execute                := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( Search.Done )
+      THEN
+        Touched := Search.OutCmd.InClamping;
+        Search.Execute := FALSE;
+        Step := 30;
+      ELSIF (( Search.Error          ) OR
+             ( Search.CommandAborted ))
+      THEN
+        Search.Execute := FALSE;
+        Step := 900;                // error handling, see Search.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_SearchHardStopFB, MC_ReadActualPositionFB
+from srci.types import DetectionMode
+
+s = MC_SearchHardStopFB()
+s.ParCmd.Position = below_surface
+s.ParCmd.DetectionMode = DetectionMode.FORCE
+s.ParCmd.DetectionVector = [20.0] * 6
+client.execute(s, timeout=60.0)
+if s.OutCmd.InClamping:
+    print("surface at", client.execute(MC_ReadActualPositionFB()).OutCmd.ActualCartesianPosition.Z)
+```
+
+## See also
+
+[MC_SearchHardStopJFB](FunctionBlocks-SearchHardstop-MC_SearchHardStopJFB) · [MC_ForceLimitFB](FunctionBlocks-ForceControl-MC_ForceLimitFB)

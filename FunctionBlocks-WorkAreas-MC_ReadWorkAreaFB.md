@@ -8,6 +8,17 @@
 
 ![MC_ReadWorkAreaFB](images/fb/MC_ReadWorkAreaFB.svg)
 
+## How it works
+
+Reads the definition of work area `WorkAreaNo` into `OutCmd.WorkAreaData`.
+
+- A work area (`RobotWorkAreaData`) is a box, cylinder or sphere in a frame, or limits of the axes
+  (`AreaType`). `AreaMode` FALSE = the robot must stay inside, TRUE = it must stay outside.
+  `ReactionMode`: no reaction, abort or interrupt the motion.
+- Work areas are **not a safety function**.
+- With `UpdateSystemData` = TRUE (default) it is also stored in the `WorkAreas` array of the
+  [MC_RobotTaskFB](FunctionBlocks-General-MC_RobotTaskFB) (Python: `client.program.work_areas`).
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_ReadWorkAreaFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -77,3 +88,59 @@ How the outputs of MC_ReadWorkAreaFB follow `Execute`. Each column is one cycle;
 
 ![MC_ReadWorkAreaFB: error](images/timing/fb/MC_ReadWorkAreaFB_error.svg)
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  ReadArea  : MC_ReadWorkAreaFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+ReadArea(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT ReadArea.Busy  ) AND
+          ( NOT ReadArea.Error ))
+      THEN
+        ReadArea.ParCmd.WorkAreaNo := 1;
+        ReadArea.Execute           := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( ReadArea.Done )
+      THEN
+        Area := ReadArea.OutCmd.WorkAreaData;
+        ReadArea.Execute := FALSE;
+        Step := 30;
+      ELSIF ( ReadArea.Error )
+      THEN
+        ReadArea.Execute := FALSE;
+        Step := 900;                // error handling, see ReadArea.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_ReadWorkAreaFB
+
+rd = MC_ReadWorkAreaFB()
+rd.ParCmd.WorkAreaNo = 1
+area = client.execute(rd).OutCmd.WorkAreaData
+print(area.AreaType.name, area.XLowerLimit, area.XUpperLimit)
+```
+
+## See also
+
+[MC_WriteWorkAreaFB](FunctionBlocks-WorkAreas-MC_WriteWorkAreaFB) · [MC_ActivateWorkAreaFB](FunctionBlocks-WorkAreas-MC_ActivateWorkAreaFB) · [MC_MonitorWorkAreaFB](FunctionBlocks-WorkAreas-MC_MonitorWorkAreaFB)

@@ -8,6 +8,14 @@
 
 ![MC_ReadAnalogInputFB](images/fb/MC_ReadAnalogInputFB.svg)
 
+## How it works
+
+Reads one **analog input** of the robot controller: `ParCmd.Index` (1 … 32, must be set) selects it,
+`OutCmd.Value` returns the scaled value with its `Unit` (`VOLT` or `AMPERE`).
+
+- `ProcessingMode` `CONTINUOUS`: new values whenever the input changes, until `DEACTIVATE`. Also
+  usable as trigger action.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_ReadAnalogInputFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -87,3 +95,60 @@ How the outputs of MC_ReadAnalogInputFB follow `Execute`. Each column is one cyc
 
 With `ProcessingMode` *continuous* the block behaves like an Enable block while `Execute` stays TRUE: changed parameters are sent again (`ParameterAccepted`).
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Ain       : MC_ReadAnalogInputFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Ain(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Ain.Busy  ) AND
+          ( NOT Ain.Error ))
+      THEN
+        Ain.ParCmd.Index := 1;
+        Ain.Execute      := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( Ain.Done )
+      THEN
+        Pressure := Ain.OutCmd.Value;
+        Ain.Execute := FALSE;
+        Step := 30;
+      ELSIF (( Ain.Error          ) OR
+             ( Ain.CommandAborted ))
+      THEN
+        Ain.Execute := FALSE;
+        Step := 900;                // error handling, see Ain.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_ReadAnalogInputFB
+
+ain = MC_ReadAnalogInputFB()
+ain.ParCmd.Index = 1
+out = client.execute(ain).OutCmd
+print(out.Value, out.Unit.name)
+```
+
+## See also
+
+[MC_WriteAnalogOutputFB](FunctionBlocks-Write-MC_WriteAnalogOutputFB) · [MC_SetTriggerRegisterFB](FunctionBlocks-Trigger-MC_SetTriggerRegisterFB)

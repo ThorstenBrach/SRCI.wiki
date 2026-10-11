@@ -8,6 +8,21 @@
 
 ![MC_ActivateConveyorTrackingFB](images/fb/MC_ActivateConveyorTrackingFB.svg)
 
+## How it works
+
+Switches on **conveyor tracking** for `ConveyorNo` while `Enable` is TRUE; the robot does not move
+yet. The block must stay enabled while parts are tracked.
+
+- `ConnectionMode`: the encoder of the conveyor is connected to the robot controller
+  (`RC_CONNECTED`) or to the PLC (`PLC_CONNECTED`).
+- `OutCmd.TrackingStatus` shows the phases: enabled, waiting for synchronization, synchronizing,
+  synchronous, desynchronizing, sync-out zone entered / left.
+
+Conveyor tracking works in four steps: [MC_ConfigureConveyorFB](FunctionBlocks-ConveyorTracking-MC_ConfigureConveyorFB) (or configuration on the robot)
+→ [MC_ActivateConveyorTrackingFB](FunctionBlocks-ConveyorTracking-MC_ActivateConveyorTrackingFB) (stays enabled) → [MC_RedefineTrackingPosFB](FunctionBlocks-ConveyorTracking-MC_RedefineTrackingPosFB) when a part
+is detected → [MC_SyncToConveyorFB](FunctionBlocks-ConveyorTracking-MC_SyncToConveyorFB) to follow the part; motions in the tracking frame are then
+relative to the moving part.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_ActivateConveyorTrackingFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -80,3 +95,67 @@ How the outputs of MC_ActivateConveyorTrackingFB follow `Enable`. Each column is
 
 ![MC_ActivateConveyorTrackingFB: error](images/timing/fb/MC_ActivateConveyorTrackingFB_error.svg)
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Enable` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Track     : MC_ActivateConveyorTrackingFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Track(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Track.Busy  ) AND
+          ( NOT Track.Error ))
+      THEN
+        Track.ParCmd.ConveyorNo := 1;
+        Track.Enable            := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // working: Track.Enabled
+      IF ( Track.Error )
+      THEN
+        Track.Enable := FALSE;
+        Step := 900;                // error handling, see Track.ErrorID
+      ELSIF ( Track.Enabled )
+      THEN
+        Synchronous := Track.OutCmd.TrackingStatus.Synchronous;
+        IF ( StopRequest )        // your condition to end
+        THEN
+          Track.Enable := FALSE;
+          Step := 30;
+        END_IF
+      END_IF
+
+  30: // wait until the block has finished
+      IF ( NOT Track.Busy )
+      THEN
+        Step := 40;
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_ActivateConveyorTrackingFB
+
+track = MC_ActivateConveyorTrackingFB()
+track.ParCmd.ConveyorNo = 1
+client.enable(track)
+```
+
+## See also
+
+[MC_ConfigureConveyorFB](FunctionBlocks-ConveyorTracking-MC_ConfigureConveyorFB) · [MC_RedefineTrackingPosFB](FunctionBlocks-ConveyorTracking-MC_RedefineTrackingPosFB) · [MC_SyncToConveyorFB](FunctionBlocks-ConveyorTracking-MC_SyncToConveyorFB)

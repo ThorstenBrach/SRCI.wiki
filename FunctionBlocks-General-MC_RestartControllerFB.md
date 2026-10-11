@@ -8,6 +8,19 @@
 
 ![MC_RestartControllerFB](images/fb/MC_RestartControllerFB.svg)
 
+## How it works
+
+**Restarts the robot controller** (shutdown and reboot).
+
+- Refused while the robot moves.
+- `OutCmd.RestartAccepted` TRUE: the robot accepted the command and is about to restart. The connection
+  is lost (interface not initialized); the [MC_RobotTaskFB](FunctionBlocks-General-MC_RobotTaskFB) connects and synchronizes again when
+  the robot is back.
+- After the restart the robot is in its last operation mode and must be enabled again
+  ([MC_EnableRobotFB](FunctionBlocks-General-MC_EnableRobotFB)).
+- Typical use: apply settings that need a restart (`RestartRequested` of
+  [MC_WriteSystemVariableFB](FunctionBlocks-Write-MC_WriteSystemVariableFB) or [MC_WriteRobotSWLimitsFB](FunctionBlocks-Write-MC_WriteRobotSWLimitsFB)).
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_RestartControllerFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -73,3 +86,55 @@ How the outputs of MC_RestartControllerFB follow `Execute`. Each column is one c
 
 ![MC_RestartControllerFB: error](images/timing/fb/MC_RestartControllerFB_error.svg)
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Restart   : MC_RestartControllerFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Restart(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Restart.Busy  ) AND
+          ( NOT Restart.Error ))
+      THEN
+        Restart.Execute := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( Restart.Done )
+      THEN
+        Restart.Execute := FALSE;
+        Step := 30;
+      ELSIF ( Restart.Error )
+      THEN
+        Restart.Execute := FALSE;
+        Step := 900;                // error handling, see Restart.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_RestartControllerFB
+
+client.execute(MC_RestartControllerFB())
+client.wait_initialized(timeout=180.0)       # wait until the robot is back
+```
+
+## See also
+
+[MC_WriteSystemVariableFB](FunctionBlocks-Write-MC_WriteSystemVariableFB) · [RobotTask and initialization](Concepts-RobotTask)

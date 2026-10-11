@@ -8,6 +8,18 @@
 
 ![MC_BrakeTestFB](images/fb/MC_BrakeTestFB.svg)
 
+## How it works
+
+Runs the **brake test** of the robot for the selected axes (`RobotAxesActive` J1 … J6,
+`ExternalAxesActive` E1 … E6 – select them, none is selected by default).
+
+- The robot moves during the test and ends where it started.
+- Result when `Done`: `OutCmd.RobotAxesStatus` / `ExternalAxesStatus` (TRUE = passed) and warnings per
+  axis. If a brake fails, the robot stops with a warning – move it to a safe position.
+- Many robots require the test cyclically (`BrakeTestRequired` in the status / user data) and stop
+  when the time is over.
+- An interrupted test is invalid and must be repeated.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_BrakeTestFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -84,3 +96,63 @@ How the outputs of MC_BrakeTestFB follow `Execute`. Each column is one cycle; th
 
 ![MC_BrakeTestFB: error](images/timing/fb/MC_BrakeTestFB_error.svg)
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Brake     : MC_BrakeTestFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Brake(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Brake.Busy  ) AND
+          ( NOT Brake.Error ))
+      THEN
+        Brake.ParCmd.RobotAxesActive.AxisJ1 := TRUE;
+        Brake.ParCmd.RobotAxesActive.AxisJ2 := TRUE;
+        Brake.ParCmd.RobotAxesActive.AxisJ3 := TRUE;
+        Brake.Execute                       := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( Brake.Done )
+      THEN
+        BrakesOk := Brake.OutCmd.RobotAxesStatus.AxisJ1 AND Brake.OutCmd.RobotAxesStatus.AxisJ2 AND Brake.OutCmd.RobotAxesStatus.AxisJ3;
+        Brake.Execute := FALSE;
+        Step := 30;
+      ELSIF (( Brake.Error          ) OR
+             ( Brake.CommandAborted ))
+      THEN
+        Brake.Execute := FALSE;
+        Step := 900;                // error handling, see Brake.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_BrakeTestFB
+
+test = MC_BrakeTestFB()
+for j in ("AxisJ1", "AxisJ2", "AxisJ3", "AxisJ4", "AxisJ5", "AxisJ6"):
+    setattr(test.ParCmd.RobotAxesActive, j, True)
+st = client.execute(test, timeout=300.0).OutCmd.RobotAxesStatus
+print("passed" if all(getattr(st, f"AxisJ{i}") for i in range(1, 7)) else "brake failed")
+```
+
+## See also
+
+[MC_OpenBrakeFB](FunctionBlocks-Additional-MC_OpenBrakeFB) · [User data](Concepts-UserData)

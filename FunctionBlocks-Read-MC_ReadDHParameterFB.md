@@ -8,6 +8,16 @@
 
 ![MC_ReadDHParameterFB](images/fb/MC_ReadDHParameterFB.svg)
 
+## How it works
+
+Reads the **kinematic model** of the robot: the Denavit-Hartenberg parameters `Alpha` [°], `A` [mm],
+`D` [mm], `Theta` [°] of every joint, the direction of each joint (`PositiveJointDirection`) and the
+zero positions (`JointZeroPosition`), all in `OutCmd.DHParameter` (index 0 = joint 1).
+
+- `ModifiedConvention` tells how to read the values: classic (FALSE) or modified DH convention.
+- Values the robot does not provide are 0.
+- Use it to calculate kinematics on the PLC, or to check a robot model.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_ReadDHParameterFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -75,3 +85,57 @@ How the outputs of MC_ReadDHParameterFB follow `Execute`. Each column is one cyc
 
 ![MC_ReadDHParameterFB: error](images/timing/fb/MC_ReadDHParameterFB_error.svg)
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Dh        : MC_ReadDHParameterFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Dh(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Dh.Busy  ) AND
+          ( NOT Dh.Error ))
+      THEN
+        Dh.Execute := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( Dh.Done )
+      THEN
+        Model := Dh.OutCmd.DHParameter;
+        Dh.Execute := FALSE;
+        Step := 30;
+      ELSIF ( Dh.Error )
+      THEN
+        Dh.Execute := FALSE;
+        Step := 900;                // error handling, see Dh.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_ReadDHParameterFB
+
+dh = client.execute(MC_ReadDHParameterFB()).OutCmd.DHParameter
+for j in range(6):
+    print(f"J{j + 1}: a={dh.A[j]} d={dh.D[j]} alpha={dh.Alpha[j]}")
+```
+
+## See also
+
+[MC_CalculateForwardKinematicFB](FunctionBlocks-Calculation-MC_CalculateForwardKinematicFB) · [MC_ReadRobotDataFB](FunctionBlocks-Read-MC_ReadRobotDataFB)

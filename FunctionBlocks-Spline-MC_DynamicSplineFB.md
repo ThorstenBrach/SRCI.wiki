@@ -8,6 +8,22 @@
 
 ![MC_DynamicSplineFB](images/fb/MC_DynamicSplineFB.svg)
 
+## How it works
+
+Creates a spline and **moves along it at the same time**, while `Enable` is TRUE: points are sent while
+the robot is already moving, e.g. for paths calculated during the process.
+
+- `Mode`: how the points are connected – discrete points, Bezier, B-splines, cubic Hermite or
+  C-splines (the robot supports some of them).
+- `SplineData[1..64]`: per point the `Position`, dynamics rates (-1 = default), `ToolNo`, `FrameNo`
+  and `MoveTime`; two equal points with a `MoveTime` give a dwell time. Set the rates of every point
+  – the start value 0 means minimum speed.
+- `StartPosition`: the motion starts when this many points are buffered. A point with all zeros ends
+  the spline.
+- `OutCmd`: `Buffered` (points on the robot), `Calculated` (segments that can no longer change),
+  `ActiveIndex`, `SegmentProgress`, `RemainingDistance`, `TrajectoryCompleted`.
+- `Enable` FALSE before the end aborts the motion.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_DynamicSplineFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -91,3 +107,72 @@ How the outputs of MC_DynamicSplineFB follow `Enable`. Each column is one cycle;
 
 ![MC_DynamicSplineFB: error](images/timing/fb/MC_DynamicSplineFB_error.svg)
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Enable` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  DynSpline : MC_DynamicSplineFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+DynSpline(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT DynSpline.Busy  ) AND
+          ( NOT DynSpline.Error ))
+      THEN
+        DynSpline.ParCmd.Mode          := SplineMode.C_SPLINES;
+        DynSpline.ParCmd.StartPosition := 3;
+        DynSpline.Enable               := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // working: DynSpline.Enabled
+      IF ( DynSpline.Error )
+      THEN
+        DynSpline.Enable := FALSE;
+        Step := 900;                // error handling, see DynSpline.ErrorID
+      ELSIF ( DynSpline.Enabled )
+      THEN
+        // add further points to DynSpline.ParCmd.SplineData while the robot moves
+        IF ( StopRequest )        // your condition to end
+        THEN
+          DynSpline.Enable := FALSE;
+          Step := 30;
+        END_IF
+      END_IF
+
+  30: // wait until the block has finished
+      IF ( NOT DynSpline.Busy )
+      THEN
+        Step := 40;
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_DynamicSplineFB
+
+dyn = MC_DynamicSplineFB()
+dyn.ParCmd.StartPosition = 3
+for i, pos in enumerate(first_points, start=1):
+    dyn.ParCmd.SplineData[i].Position = pos
+client.enable(dyn)
+client.run_until(lambda: dyn.OutCmd.TrajectoryCompleted, timeout=120.0)
+client.disable(dyn)
+```
+
+## See also
+
+[MC_CreateSplineFB](FunctionBlocks-Spline-MC_CreateSplineFB) · [MC_MoveSplineFB](FunctionBlocks-Spline-MC_MoveSplineFB)

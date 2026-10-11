@@ -8,6 +8,16 @@
 
 ![MC_SwitchLanguageFB](images/fb/MC_SwitchLanguageFB.svg)
 
+## How it works
+
+Switches the **language of the robot's operating panel** and of the messages it sends from now on.
+
+- `LanguageCode`: two letters as in ISO 639-1, e.g. `'en'`, `'de'`, `'fr'`. Set it – there is no valid
+  start value.
+- `OutCmd.ActualLanguageCode` confirms the language that is now active. An unsupported language gives
+  an error and nothing changes.
+- Messages already in the buffer keep their language.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_SwitchLanguageFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -75,3 +85,57 @@ How the outputs of MC_SwitchLanguageFB follow `Execute`. Each column is one cycl
 
 ![MC_SwitchLanguageFB: error](images/timing/fb/MC_SwitchLanguageFB_error.svg)
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Lang      : MC_SwitchLanguageFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Lang(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Lang.Busy  ) AND
+          ( NOT Lang.Error ))
+      THEN
+        Lang.ParCmd.LanguageCode := 'de';
+        Lang.Execute             := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( Lang.Done )
+      THEN
+        Lang.Execute := FALSE;
+        Step := 30;
+      ELSIF ( Lang.Error )
+      THEN
+        Lang.Execute := FALSE;
+        Step := 900;                // error handling, see Lang.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_SwitchLanguageFB
+
+lang = MC_SwitchLanguageFB()
+lang.ParCmd.LanguageCode = "en"
+print(client.execute(lang).OutCmd.ActualLanguageCode)
+```
+
+## See also
+
+[Diagnostics](Concepts-Diagnostics)

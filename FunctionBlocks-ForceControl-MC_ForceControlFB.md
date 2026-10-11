@@ -8,6 +8,23 @@
 
 ![MC_ForceControlFB](images/fb/MC_ForceControlFB.svg)
 
+## How it works
+
+While `Enable` is TRUE, the robot **controls a force / torque at the TCP** (e.g. pressing, grinding,
+inserting) by correcting the position of the running motion or of the standing robot. Needs a force
+sensor and motions with `Manipulation` = TRUE.
+
+- `TargetValue` [N / Nm] for X, Y, Z, Rx, Ry, Rz in tool or frame (`ReferenceType`). Every axis with a
+  force must be set in `CompliantAxes`.
+- Limits: `MaxVelocity` [%], `MaxDeviation` [mm / °] per axis (0 = none), `TargetWindow` [%] for the
+  "reached" message.
+- Sensor: on the robot controller (`ConnectionMode` `RC_SENSOR_ALGORITHM`) or values from the PLC
+  (`SensorValue`, needs optional cyclic data). `SensorFrame`, `FixedSensor`, `CalibrationData`.
+- On a problem: `ErrorReaction` (abort and move away by `ErrorVector`, abort, or no reaction).
+- `OutCmd.ForceStatus`: applying force, specified force reached, maximum deviation reached, …
+- Not possible together with an active force control, force limit, hard-stop search, soft switch,
+  collision detection or free drive.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_ForceControlFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -94,3 +111,71 @@ How the outputs of MC_ForceControlFB follow `Enable`. Each column is one cycle; 
 
 ![MC_ForceControlFB: error](images/timing/fb/MC_ForceControlFB_error.svg)
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Enable` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Force     : MC_ForceControlFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Force(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Force.Busy  ) AND
+          ( NOT Force.Error ))
+      THEN
+        Force.ParCmd.TargetValue[2] := 20.0;         // 20 N in Z of the tool
+        Force.ParCmd.CompliantAxes  := 2#0000_0100;
+        Force.Enable                := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // working: Force.Enabled
+      IF ( Force.Error )
+      THEN
+        Force.Enable := FALSE;
+        Step := 900;                // error handling, see Force.ErrorID
+      ELSIF ( Force.Enabled )
+      THEN
+        Reached := Force.OutCmd.ForceStatus.SpecifiedForceTorqueReached;
+        IF ( StopRequest )        // your condition to end
+        THEN
+          Force.Enable := FALSE;
+          Step := 30;
+        END_IF
+      END_IF
+
+  30: // wait until the block has finished
+      IF ( NOT Force.Busy )
+      THEN
+        Step := 40;
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_ForceControlFB
+
+force = MC_ForceControlFB()
+force.ParCmd.TargetValue[2] = 20.0            # 20 N along Z of the tool
+force.ParCmd.CompliantAxes = 0b000100
+client.enable(force)
+# ... motion with Manipulation = True ...
+client.disable(force)
+```
+
+## See also
+
+[MC_ForceLimitFB](FunctionBlocks-ForceControl-MC_ForceLimitFB) · [MC_ReadActualForceFB](FunctionBlocks-ForceControl-MC_ReadActualForceFB)

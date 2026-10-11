@@ -8,6 +8,18 @@
 
 ![MC_SetOperationModeFB](images/fb/MC_SetOperationModeFB.svg)
 
+## How it works
+
+Switches the robot controller between the **external operation modes** `AUTO_EXT`, `T1_EXT` and
+`T2_EXT` (see [Operation modes](Concepts-OperationModes)).
+
+- Works only if the robot itself is set to external operation (e.g. key switch). Local modes can only
+  be chosen on the robot.
+- Between `AUTO_EXT` and `T2_EXT` the robot changes only via `T1_EXT`.
+- Leaving automatic mode stops the robot; enable it again afterwards.
+- Set `OperationMode` – the start value is not one of the allowed modes.
+- The current mode is shown in the status word.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_SetOperationModeFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -73,3 +85,58 @@ How the outputs of MC_SetOperationModeFB follow `Execute`. Each column is one cy
 
 ![MC_SetOperationModeFB: error](images/timing/fb/MC_SetOperationModeFB_error.svg)
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  OpMode    : MC_SetOperationModeFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+OpMode(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT OpMode.Busy  ) AND
+          ( NOT OpMode.Error ))
+      THEN
+        OpMode.ParCmd.OperationMode := OperationMode.T1_EXT;
+        OpMode.Execute              := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( OpMode.Done )
+      THEN
+        OpMode.Execute := FALSE;
+        Step := 30;
+      ELSIF ( OpMode.Error )
+      THEN
+        OpMode.Execute := FALSE;
+        Step := 900;                // error handling, see OpMode.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_SetOperationModeFB
+from srci.types import OperationMode
+
+mode = MC_SetOperationModeFB()
+mode.ParCmd.OperationMode = OperationMode.AUTO_EXT
+client.execute(mode)
+```
+
+## See also
+
+[Operation modes](Concepts-OperationModes) · [MC_EnableRobotFB](FunctionBlocks-General-MC_EnableRobotFB)

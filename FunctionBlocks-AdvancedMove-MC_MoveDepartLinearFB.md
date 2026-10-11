@@ -9,6 +9,19 @@ defined by offset in all dimensions (movement to target position linear).*
 
 ![MC_MoveDepartLinearFB](images/fb/MC_MoveDepartLinearFB.svg)
 
+## How it works
+
+Leaves a position in **one command with two straight segments**: first straight away from the current
+position by `Offset` (e.g. 100 mm up out of a fixture), then straight to `TargetPosition`.
+
+- `Offset` (X, Y, Z, Rx, Ry, Rz) in the coordinate system chosen by `ReferenceType` (`TOOL`: along the
+  tool, e.g. 100 mm along the gripper axis; `FRAME`: in frame `FrameNo`).
+- `AuxCornerDistance` [mm] rounds off the corner at the auxiliary point (0 = exact stop there).
+- `VelocityCoefficient` scales the speed of the first (departing) segment relative to `VelocityRate` (1.0 = same
+  speed). **Set it** – the start value 0 means minimum speed.
+- Speed, blending, `ConfigMode` / `TurnMode` and `OriMode` as for every motion block, see
+  [Motion parameters](Concepts-MotionParameters).
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_MoveDepartLinearFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -101,3 +114,63 @@ How the outputs of MC_MoveDepartLinearFB follow `Execute`. Each column is one cy
 
 ![MC_MoveDepartLinearFB: error](images/timing/fb/MC_MoveDepartLinearFB_error.svg)
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Depart    : MC_MoveDepartLinearFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Depart(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Depart.Busy  ) AND
+          ( NOT Depart.Error ))
+      THEN
+        Depart.ParCmd.TargetPosition      := NextPos;
+        Depart.ParCmd.Offset.Z            := -100.0;
+        Depart.ParCmd.ReferenceType       := ReferenceType.TOOL;
+        Depart.ParCmd.VelocityCoefficient := 0.3;
+        Depart.Execute                    := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( Depart.Done )
+      THEN
+        Depart.Execute := FALSE;
+        Step := 30;
+      ELSIF (( Depart.Error          ) OR
+             ( Depart.CommandAborted ))
+      THEN
+        Depart.Execute := FALSE;
+        Step := 900;                // error handling, see Depart.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_MoveDepartLinearFB
+
+dep = MC_MoveDepartLinearFB()
+dep.ParCmd.TargetPosition = next_pos
+dep.ParCmd.Offset.Z = -100.0
+dep.ParCmd.VelocityCoefficient = 0.3
+client.execute(dep, timeout=60.0)
+```
+
+## See also
+
+[MC_MoveApproachLinearFB](FunctionBlocks-AdvancedMove-MC_MoveApproachLinearFB) · [MC_MoveDepartDirectFB](FunctionBlocks-AdvancedMove-MC_MoveDepartDirectFB)

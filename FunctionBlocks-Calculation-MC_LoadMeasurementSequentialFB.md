@@ -8,6 +8,20 @@
 
 ![MC_LoadMeasurementSequentialFB](images/fb/MC_LoadMeasurementSequentialFB.svg)
 
+## How it works
+
+**Measures the load step by step**: move the robot (e.g. with [MC_GroupJogFB](FunctionBlocks-BasicMove-MC_GroupJogFB)) to four
+different poses and save each one, then let the robot calculate.
+
+| `Mode` | Step |
+|---|---|
+| `RESET` (default) | delete the saved poses |
+| `FIRST_POSITION` … `FOURTH_POSITION` | save the current pose |
+| `LOAD_CALCULATION` | calculate; result in `OutCmd.LoadData` |
+
+- The robot must stand still for each step. Four different poses are needed for the calculation.
+- `Mass` [kg]: expected mass, if known.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_LoadMeasurementSequentialFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -85,3 +99,68 @@ How the outputs of MC_LoadMeasurementSequentialFB follow `Execute`. Each column 
 
 With `ProcessingMode` *continuous* the block behaves like an Enable block while `Execute` stays TRUE: changed parameters are sent again (`ParameterAccepted`).
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  LoadSeq   : MC_LoadMeasurementSequentialFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+LoadSeq(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT LoadSeq.Busy  ) AND
+          ( NOT LoadSeq.Error ))
+      THEN
+        LoadSeq.ParCmd.Mode := StepMode;      // FIRST_POSITION ... LOAD_CALCULATION
+        LoadSeq.Execute     := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( LoadSeq.Done )
+      THEN
+        NewLoad := LoadSeq.OutCmd.LoadData;
+        LoadSeq.Execute := FALSE;
+        Step := 30;
+      ELSIF (( LoadSeq.Error          ) OR
+             ( LoadSeq.CommandAborted ))
+      THEN
+        LoadSeq.Execute := FALSE;
+        Step := 900;                // error handling, see LoadSeq.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_LoadMeasurementSequentialFB
+from srci.types import LoadMeasurementSteps
+
+def step(mode):
+    blk = MC_LoadMeasurementSequentialFB()
+    blk.ParCmd.Mode = mode
+    return client.execute(blk, timeout=120.0)
+
+step(LoadMeasurementSteps.RESET)
+for mode in (LoadMeasurementSteps.FIRST_POSITION, LoadMeasurementSteps.SECOND_POSITION,
+             LoadMeasurementSteps.THIRD_POSITION, LoadMeasurementSteps.FOURTH_POSITION):
+    input(f"move the robot to pose {mode.name} and press Enter")
+    step(mode)
+print(step(LoadMeasurementSteps.LOAD_CALCULATION).OutCmd.LoadData)
+```
+
+## See also
+
+[MC_LoadMeasurementAutomaticFB](FunctionBlocks-Calculation-MC_LoadMeasurementAutomaticFB) · [MC_WriteLoadDataFB](FunctionBlocks-Write-MC_WriteLoadDataFB)

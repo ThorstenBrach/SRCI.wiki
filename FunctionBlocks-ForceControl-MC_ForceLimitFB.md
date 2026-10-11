@@ -8,6 +8,18 @@
 
 ![MC_ForceLimitFB](images/fb/MC_ForceLimitFB.svg)
 
+## How it works
+
+While `Enable` is TRUE, the robot **limits the force / torque** it applies during motions
+(`ForceLimit` per axis [N / Nm], 0 = not limited). At the limit it keeps pressing towards the target
+with the limit force and goes on when the obstacle is gone – no error, no abort.
+
+- Sensor on the robot controller (or drive torques) or values from the PLC (`ConnectionMode`).
+- `EmitterID` > 0: reaching the limit fires a trigger, e.g. for [MC_ReactAtTriggerFB](FunctionBlocks-Trigger-MC_ReactAtTriggerFB).
+- `OutCmd.ForceStatus` shows whether the limit is reached.
+- Not possible together with an active force control, force limit, hard-stop search, soft switch,
+  collision detection or free drive.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_ForceLimitFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -87,3 +99,66 @@ How the outputs of MC_ForceLimitFB follow `Enable`. Each column is one cycle; th
 
 ![MC_ForceLimitFB: error](images/timing/fb/MC_ForceLimitFB_error.svg)
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Enable` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Limit     : MC_ForceLimitFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Limit(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Limit.Busy  ) AND
+          ( NOT Limit.Error ))
+      THEN
+        Limit.ParCmd.ForceLimit[2] := 50.0;          // max. 50 N in Z
+        Limit.Enable               := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // working: Limit.Enabled
+      IF ( Limit.Error )
+      THEN
+        Limit.Enable := FALSE;
+        Step := 900;                // error handling, see Limit.ErrorID
+      ELSIF ( Limit.Enabled )
+      THEN
+        IF ( StopRequest )        // your condition to end
+        THEN
+          Limit.Enable := FALSE;
+          Step := 30;
+        END_IF
+      END_IF
+
+  30: // wait until the block has finished
+      IF ( NOT Limit.Busy )
+      THEN
+        Step := 40;
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_ForceLimitFB
+
+lim = MC_ForceLimitFB()
+lim.ParCmd.ForceLimit[2] = 50.0
+client.enable(lim)
+```
+
+## See also
+
+[MC_ForceControlFB](FunctionBlocks-ForceControl-MC_ForceControlFB) · [MC_SetTriggerLimitFB](FunctionBlocks-Trigger-MC_SetTriggerLimitFB)

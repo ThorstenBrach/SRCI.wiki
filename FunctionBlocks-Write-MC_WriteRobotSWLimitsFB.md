@@ -8,6 +8,16 @@
 
 ![MC_WriteRobotSWLimitsFB](images/fb/MC_WriteRobotSWLimitsFB.svg)
 
+## How it works
+
+Writes the **software limits** of the joints J1 … J6 and E1 … E6 (`LimitValues`, lower and upper limit
+per axis in ° or mm), or restores the factory values with `ResetToFactoryDefaults` = TRUE.
+
+- The robot refuses limits outside the mechanical range.
+- `OutCmd.RestartRequested` TRUE: the new limits apply only after a restart of the robot controller
+  ([MC_RestartControllerFB](FunctionBlocks-General-MC_RestartControllerFB)); until then [MC_ReadRobotSWLimitsFB](FunctionBlocks-Read-MC_ReadRobotSWLimitsFB) returns the old values.
+- Read the current limits first and change only what you need.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_WriteRobotSWLimitsFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -76,3 +86,61 @@ How the outputs of MC_WriteRobotSWLimitsFB follow `Execute`. Each column is one 
 
 ![MC_WriteRobotSWLimitsFB: error](images/timing/fb/MC_WriteRobotSWLimitsFB_error.svg)
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Limits    : MC_WriteRobotSWLimitsFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Limits(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Limits.Busy  ) AND
+          ( NOT Limits.Error ))
+      THEN
+        Limits.ParCmd.LimitValues := NewLimits;
+        Limits.Execute            := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( Limits.Done )
+      THEN
+        RestartNeeded := Limits.OutCmd.RestartRequested;
+        Limits.Execute := FALSE;
+        Step := 30;
+      ELSIF ( Limits.Error )
+      THEN
+        Limits.Execute := FALSE;
+        Step := 900;                // error handling, see Limits.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_ReadRobotSWLimitsFB, MC_WriteRobotSWLimitsFB
+
+limits = client.execute(MC_ReadRobotSWLimitsFB()).OutCmd.LimitValues
+limits.J1UpperLimit = 120.0
+wr = MC_WriteRobotSWLimitsFB()
+wr.ParCmd.LimitValues = limits
+if client.execute(wr).OutCmd.RestartRequested:
+    print("restart the robot controller to apply")
+```
+
+## See also
+
+[MC_ReadRobotSWLimitsFB](FunctionBlocks-Read-MC_ReadRobotSWLimitsFB) · [MC_RestartControllerFB](FunctionBlocks-General-MC_RestartControllerFB)

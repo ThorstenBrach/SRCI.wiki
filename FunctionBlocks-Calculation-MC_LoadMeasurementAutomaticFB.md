@@ -8,6 +8,19 @@
 
 ![MC_LoadMeasurementAutomaticFB](images/fb/MC_LoadMeasurementAutomaticFB.svg)
 
+## How it works
+
+The robot **measures the load** at its flange (gripper and part) by moving a few axes and returns
+mass, centre of gravity and inertia in `OutCmd.LoadData` (`LoadDataAvailable`). Store the result with
+[MC_WriteLoadDataFB](FunctionBlocks-Write-MC_WriteLoadDataFB).
+
+- `Mode`: from one position (`Position_1`, with optional ranges `Area_J3` … `Area_J5`), with a
+  rotation of J6 (`CONFIGURATION_ANGLE`, at least ±30°), within ranges of J3 … J6 (`AREA`), or from two
+  positions that differ only in J5 (180°) and J6 (`TWO_POSITIONS`).
+- `Mass` [kg]: the expected mass, if known – improves the result.
+- The measurement starts when the buffer is empty. The start position should be away from the software
+  limits.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_LoadMeasurementAutomaticFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -90,3 +103,65 @@ How the outputs of MC_LoadMeasurementAutomaticFB follow `Execute`. Each column i
 
 ![MC_LoadMeasurementAutomaticFB: error](images/timing/fb/MC_LoadMeasurementAutomaticFB_error.svg)
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  LoadMeas  : MC_LoadMeasurementAutomaticFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+LoadMeas(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT LoadMeas.Busy  ) AND
+          ( NOT LoadMeas.Error ))
+      THEN
+        LoadMeas.ParCmd.Mode       := LoadMeasurementMode.ONE_POSITION;
+        LoadMeas.ParCmd.Position_1 := MeasurePose;
+        LoadMeas.ParCmd.Mass       := 2.5;
+        LoadMeas.Execute           := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( LoadMeas.Done )
+      THEN
+        NewLoad := LoadMeas.OutCmd.LoadData;
+        LoadMeas.Execute := FALSE;
+        Step := 30;
+      ELSIF (( LoadMeas.Error          ) OR
+             ( LoadMeas.CommandAborted ))
+      THEN
+        LoadMeas.Execute := FALSE;
+        Step := 900;                // error handling, see LoadMeas.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_LoadMeasurementAutomaticFB, MC_WriteLoadDataFB
+
+meas = MC_LoadMeasurementAutomaticFB()
+meas.ParCmd.Position_1 = measure_pose
+meas.ParCmd.Mass = 2.5
+load = client.execute(meas, timeout=300.0).OutCmd.LoadData
+wr = MC_WriteLoadDataFB()
+wr.ParCmd.LoadNo, wr.ParCmd.LoadData = 1, load
+client.execute(wr)
+```
+
+## See also
+
+[MC_LoadMeasurementSequentialFB](FunctionBlocks-Calculation-MC_LoadMeasurementSequentialFB) · [MC_WriteLoadDataFB](FunctionBlocks-Write-MC_WriteLoadDataFB)

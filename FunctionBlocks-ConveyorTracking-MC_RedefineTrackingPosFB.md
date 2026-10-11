@@ -8,6 +8,23 @@
 
 ![MC_RedefineTrackingPosFB](images/fb/MC_RedefineTrackingPosFB.svg)
 
+## How it works
+
+Tells the robot **where a detected part lies on the conveyor** and assigns it to the user frame
+`FrameNo`; from then on the robot moves this frame with the conveyor.
+
+- `InitObjectPosition` (X, Y, Z [mm], Rx, Ry, Rz [°] relative to the conveyor origin) and
+  `TrackingOffset` [mm] (how far the conveyor has moved since the detection).
+- Usually fired by a trigger, e.g. a light barrier or camera on the robot controller
+  (`ProcessingMode` `TRIGGER_ONCE` / `TRIGGER_MULTIPLE`, `ListenerID` > 0). Position and offset can then
+  come from real registers of the robot (`StartIndexInitPosition`, `IndexTrackingOffset`).
+- Needs an enabled [MC_ActivateConveyorTrackingFB](FunctionBlocks-ConveyorTracking-MC_ActivateConveyorTrackingFB).
+
+Conveyor tracking works in four steps: [MC_ConfigureConveyorFB](FunctionBlocks-ConveyorTracking-MC_ConfigureConveyorFB) (or configuration on the robot)
+→ [MC_ActivateConveyorTrackingFB](FunctionBlocks-ConveyorTracking-MC_ActivateConveyorTrackingFB) (stays enabled) → [MC_RedefineTrackingPosFB](FunctionBlocks-ConveyorTracking-MC_RedefineTrackingPosFB) when a part
+is detected → [MC_SyncToConveyorFB](FunctionBlocks-ConveyorTracking-MC_SyncToConveyorFB) to follow the part; motions in the tracking frame are then
+relative to the moving part.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_RedefineTrackingPosFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -86,3 +103,60 @@ How the outputs of MC_RedefineTrackingPosFB follow `Execute`. Each column is one
 
 With `ProcessingMode` *continuous* the block behaves like an Enable block while `Execute` stays TRUE: changed parameters are sent again (`ParameterAccepted`).
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Redef     : MC_RedefineTrackingPosFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Redef(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Redef.Busy  ) AND
+          ( NOT Redef.Error ))
+      THEN
+        Redef.ParCmd.ConveyorNo := 1;
+        Redef.ParCmd.FrameNo    := 5;
+        Redef.ParCmd.ListenerID := 4;          // fired by the part sensor
+        Redef.Execute           := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( Redef.Done )
+      THEN
+        Redef.Execute := FALSE;
+        Step := 30;
+      ELSIF ( Redef.Error )
+      THEN
+        Redef.Execute := FALSE;
+        Step := 900;                // error handling, see Redef.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_RedefineTrackingPosFB
+
+redef = MC_RedefineTrackingPosFB()
+redef.ParCmd.ConveyorNo, redef.ParCmd.FrameNo = 1, 5
+redef.ParCmd.ListenerID = 4          # EmitterID of a SetTriggerRegister on the part sensor
+client.start(redef)
+```
+
+## See also
+
+[MC_SyncToConveyorFB](FunctionBlocks-ConveyorTracking-MC_SyncToConveyorFB) · [Triggers](Concepts-Triggers)

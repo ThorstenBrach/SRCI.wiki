@@ -8,6 +8,14 @@
 
 ![MC_ReadActualTCPVelocityFB](images/fb/MC_ReadActualTCPVelocityFB.svg)
 
+## How it works
+
+Reads the **current speed of the TCP** [mm/s] (`OutCmd.ActualTCPVelocity`), once or continuously.
+
+- `ToolNo` / `FrameNo` choose the reference (they do not change the active tool or frame).
+- `ProcessingMode` `CONTINUOUS`: new values whenever the speed changes, `Valid` stays TRUE until
+  `DEACTIVATE`. Also usable as trigger action (`ListenerID`).
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_ReadActualTCPVelocityFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -89,3 +97,59 @@ How the outputs of MC_ReadActualTCPVelocityFB follow `Execute`. Each column is o
 
 With `ProcessingMode` *continuous* the block behaves like an Enable block while `Execute` stays TRUE: changed parameters are sent again (`ParameterAccepted`).
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Speed     : MC_ReadActualTCPVelocityFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Speed(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Speed.Busy  ) AND
+          ( NOT Speed.Error ))
+      THEN
+        Speed.ProcessingMode := ProcessingModeEnum.PARALLEL;
+        Speed.ParCmd.ToolNo  := 1;
+        Speed.Execute        := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( Speed.Done )
+      THEN
+        TcpSpeed := Speed.OutCmd.ActualTCPVelocity;
+        Speed.Execute := FALSE;
+        Step := 30;
+      ELSIF (( Speed.Error          ) OR
+             ( Speed.CommandAborted ))
+      THEN
+        Speed.Execute := FALSE;
+        Step := 900;                // error handling, see Speed.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_ReadActualTCPVelocityFB
+
+v = client.execute(MC_ReadActualTCPVelocityFB()).OutCmd.ActualTCPVelocity
+print(f"{v:.1f} mm/s")
+```
+
+## See also
+
+[MC_ReadActualPositionFB](FunctionBlocks-Read-MC_ReadActualPositionFB) · [Motion parameters](Concepts-MotionParameters)

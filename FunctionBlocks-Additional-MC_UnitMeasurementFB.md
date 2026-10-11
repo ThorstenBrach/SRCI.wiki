@@ -8,6 +8,18 @@
 
 ![MC_UnitMeasurementFB](images/fb/MC_UnitMeasurementFB.svg)
 
+## How it works
+
+Measures a **distance or time** on the robot controller while `Enable` is TRUE: the straight distance
+between start and end point (`VECTOR_LENGTH`), the length of the path travelled (`SEGMENT_LENGTH`), or
+the duration (`TIME_DURATION`); result in `OutCmd.Result`.
+
+- Without trigger (`ListenerID` 0): each rising edge of `NewMeasurement` ends the running measurement
+  and starts the next; `Result` shows the last completed one.
+- With trigger (`ListenerID` > 0): start and stop come from a trigger function, chosen with
+  `TriggerMode` (e.g. start on the positive, stop on the negative trigger).
+- `OutCmd.MeasurementActive` while measuring.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_UnitMeasurementFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -82,3 +94,74 @@ How the outputs of MC_UnitMeasurementFB follow `Enable`. Each column is one cycl
 
 ![MC_UnitMeasurementFB: error](images/timing/fb/MC_UnitMeasurementFB_error.svg)
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Enable` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Meas      : MC_UnitMeasurementFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Meas(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Meas.Busy  ) AND
+          ( NOT Meas.Error ))
+      THEN
+        Meas.ParCmd.MeasuringMode := MeasuringUnitMode.SEGMENT_LENGTH;
+        Meas.Enable               := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // working: Meas.Enabled
+      IF ( Meas.Error )
+      THEN
+        Meas.Enable := FALSE;
+        Step := 900;                // error handling, see Meas.ErrorID
+      ELSIF ( Meas.Enabled )
+      THEN
+        Meas.ParCmd.NewMeasurement := NextPart;    // edge: result of the last part
+        PathLength := Meas.OutCmd.Result;
+        IF ( StopRequest )        // your condition to end
+        THEN
+          Meas.Enable := FALSE;
+          Step := 30;
+        END_IF
+      END_IF
+
+  30: // wait until the block has finished
+      IF ( NOT Meas.Busy )
+      THEN
+        Step := 40;
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_UnitMeasurementFB
+from srci.types import MeasuringUnitMode
+
+m = MC_UnitMeasurementFB()
+m.ParCmd.MeasuringMode = MeasuringUnitMode.SEGMENT_LENGTH
+client.enable(m)
+client.set(m.ParCmd, NewMeasurement=True)      # start
+client.execute(path_motion, timeout=60.0)
+client.set(m.ParCmd, NewMeasurement=False)
+client.set(m.ParCmd, NewMeasurement=True)      # next edge: stop and read
+print(m.OutCmd.Result, "mm")
+```
+
+## See also
+
+[Triggers](Concepts-Triggers)

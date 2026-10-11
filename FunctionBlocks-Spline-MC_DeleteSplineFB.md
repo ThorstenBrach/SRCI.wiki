@@ -8,6 +8,11 @@
 
 ![MC_DeleteSplineFB](images/fb/MC_DeleteSplineFB.svg)
 
+## How it works
+
+Deletes the spline `SplineID` on the robot controller (-1 = all splines). A [MC_MoveSplineFB](FunctionBlocks-Spline-MC_MoveSplineFB) that
+is running this spline is aborted with an error.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_DeleteSplineFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -73,3 +78,57 @@ How the outputs of MC_DeleteSplineFB follow `Execute`. Each column is one cycle;
 
 ![MC_DeleteSplineFB: error](images/timing/fb/MC_DeleteSplineFB_error.svg)
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  DelSpline : MC_DeleteSplineFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+DelSpline(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT DelSpline.Busy  ) AND
+          ( NOT DelSpline.Error ))
+      THEN
+        DelSpline.ParCmd.SplineID := 1;
+        DelSpline.Execute         := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( DelSpline.Done )
+      THEN
+        DelSpline.Execute := FALSE;
+        Step := 30;
+      ELSIF ( DelSpline.Error )
+      THEN
+        DelSpline.Execute := FALSE;
+        Step := 900;                // error handling, see DelSpline.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_DeleteSplineFB
+
+d = MC_DeleteSplineFB()
+d.ParCmd.SplineID = -1          # all
+client.execute(d)
+```
+
+## See also
+
+[MC_CreateSplineFB](FunctionBlocks-Spline-MC_CreateSplineFB)

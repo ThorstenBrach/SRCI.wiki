@@ -8,6 +8,19 @@
 
 ![MC_MoveApproachLinearFB](images/fb/MC_MoveApproachLinearFB.svg)
 
+## How it works
+
+Approaches a target in **one command with two straight segments**: first to an auxiliary point
+`TargetPosition` + `Offset` (e.g. 100 mm above), then straight down to `TargetPosition`.
+
+- `Offset` (X, Y, Z, Rx, Ry, Rz) in the coordinate system chosen by `ReferenceType` (`TOOL`: along the
+  tool, e.g. 100 mm along the gripper axis; `FRAME`: in frame `FrameNo`).
+- `AuxCornerDistance` [mm] rounds off the corner at the auxiliary point (0 = exact stop there).
+- `VelocityCoefficient` scales the speed of the second (final) segment relative to `VelocityRate` (1.0 = same
+  speed). **Set it** – the start value 0 means minimum speed.
+- Speed, blending, `ConfigMode` / `TurnMode` and `OriMode` as for every motion block, see
+  [Motion parameters](Concepts-MotionParameters).
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_MoveApproachLinearFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -100,3 +113,63 @@ How the outputs of MC_MoveApproachLinearFB follow `Execute`. Each column is one 
 
 ![MC_MoveApproachLinearFB: error](images/timing/fb/MC_MoveApproachLinearFB_error.svg)
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Approach  : MC_MoveApproachLinearFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Approach(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Approach.Busy  ) AND
+          ( NOT Approach.Error ))
+      THEN
+        Approach.ParCmd.TargetPosition      := PickPos;
+        Approach.ParCmd.Offset.Z            := -100.0;          // 100 mm before the target, along the tool
+        Approach.ParCmd.ReferenceType       := ReferenceType.TOOL;
+        Approach.ParCmd.VelocityCoefficient := 0.3;     // last segment at 30 %
+        Approach.Execute                    := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( Approach.Done )
+      THEN
+        Approach.Execute := FALSE;
+        Step := 30;
+      ELSIF (( Approach.Error          ) OR
+             ( Approach.CommandAborted ))
+      THEN
+        Approach.Execute := FALSE;
+        Step := 900;                // error handling, see Approach.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_MoveApproachLinearFB
+
+app = MC_MoveApproachLinearFB()
+app.ParCmd.TargetPosition = pick
+app.ParCmd.Offset.Z = -100.0
+app.ParCmd.VelocityCoefficient = 0.3
+client.execute(app, timeout=60.0)
+```
+
+## See also
+
+[MC_MoveDepartLinearFB](FunctionBlocks-AdvancedMove-MC_MoveDepartLinearFB) · [MC_MoveApproachDirectFB](FunctionBlocks-AdvancedMove-MC_MoveApproachDirectFB) · [MC_MovePickPlaceLinearFB](FunctionBlocks-AdvancedMove-MC_MovePickPlaceLinearFB)

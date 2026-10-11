@@ -8,6 +8,17 @@
 
 ![MC_AvoidSingularityFB](images/fb/MC_AvoidSingularityFB.svg)
 
+## How it works
+
+While `Enable` is TRUE, the robot uses the chosen strategy to pass **singular poses** (e.g. joints 4
+and 6 in line):
+
+| `Mode` | Strategy |
+|---|---|
+| `NO_CHANGE` (default) | keep the orientation; joints make an evasive movement, the TCP gets slower there |
+| `LOCK_J4` | joint 4 is held at 0° or 180° |
+| `TOOL_ORIENTATION` | a small change of the tool orientation is allowed |
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_AvoidSingularityFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -74,3 +85,67 @@ How the outputs of MC_AvoidSingularityFB follow `Enable`. Each column is one cyc
 
 ![MC_AvoidSingularityFB: error](images/timing/fb/MC_AvoidSingularityFB_error.svg)
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Enable` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Sing      : MC_AvoidSingularityFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Sing(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Sing.Busy  ) AND
+          ( NOT Sing.Error ))
+      THEN
+        Sing.ParCmd.Mode := SingularityAvoidanceMode.TOOL_ORIENTATION;
+        Sing.Enable      := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // working: Sing.Enabled
+      IF ( Sing.Error )
+      THEN
+        Sing.Enable := FALSE;
+        Step := 900;                // error handling, see Sing.ErrorID
+      ELSIF ( Sing.Enabled )
+      THEN
+        IF ( StopRequest )        // your condition to end
+        THEN
+          Sing.Enable := FALSE;
+          Step := 30;
+        END_IF
+      END_IF
+
+  30: // wait until the block has finished
+      IF ( NOT Sing.Busy )
+      THEN
+        Step := 40;
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_AvoidSingularityFB
+from srci.types import SingularityAvoidanceMode
+
+sing = MC_AvoidSingularityFB()
+sing.ParCmd.Mode = SingularityAvoidanceMode.TOOL_ORIENTATION
+client.enable(sing)
+```
+
+## See also
+
+[Positions and coordinate systems](Concepts-PositionsAndFrames)

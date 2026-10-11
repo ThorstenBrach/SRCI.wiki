@@ -9,6 +9,19 @@ position defined by offset in all dimensions (movement to the target position PT
 
 ![MC_MoveDepartDirectFB](images/fb/MC_MoveDepartDirectFB.svg)
 
+## How it works
+
+Like [MC_MoveDepartLinearFB](FunctionBlocks-AdvancedMove-MC_MoveDepartLinearFB), but after the straight departing segment the robot moves
+**point-to-point** to `TargetPosition` – retract carefully, then travel fast.
+
+- `Offset` (X, Y, Z, Rx, Ry, Rz) in the coordinate system chosen by `ReferenceType` (`TOOL`: along the
+  tool, e.g. 100 mm along the gripper axis; `FRAME`: in frame `FrameNo`).
+- `AuxCornerDistance` [mm] rounds off the corner at the auxiliary point (0 = exact stop there).
+- `VelocityCoefficient` scales the speed of the first (straight) segment relative to `VelocityRate` (1.0 = same
+  speed). **Set it** – the start value 0 means minimum speed.
+- Speed, blending, `ConfigMode` / `TurnMode` and `OriMode` as for every motion block, see
+  [Motion parameters](Concepts-MotionParameters). `OriMode` applies to the straight segment.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_MoveDepartDirectFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -101,3 +114,62 @@ How the outputs of MC_MoveDepartDirectFB follow `Execute`. Each column is one cy
 
 ![MC_MoveDepartDirectFB: error](images/timing/fb/MC_MoveDepartDirectFB_error.svg)
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Depart    : MC_MoveDepartDirectFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Depart(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Depart.Busy  ) AND
+          ( NOT Depart.Error ))
+      THEN
+        Depart.ParCmd.TargetPosition      := NextPos;
+        Depart.ParCmd.Offset.Z            := -100.0;
+        Depart.ParCmd.VelocityCoefficient := 0.3;
+        Depart.Execute                    := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( Depart.Done )
+      THEN
+        Depart.Execute := FALSE;
+        Step := 30;
+      ELSIF (( Depart.Error          ) OR
+             ( Depart.CommandAborted ))
+      THEN
+        Depart.Execute := FALSE;
+        Step := 900;                // error handling, see Depart.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_MoveDepartDirectFB
+
+dep = MC_MoveDepartDirectFB()
+dep.ParCmd.TargetPosition = next_pos
+dep.ParCmd.Offset.Z = -100.0
+dep.ParCmd.VelocityCoefficient = 0.3
+client.execute(dep, timeout=60.0)
+```
+
+## See also
+
+[MC_MoveDepartLinearFB](FunctionBlocks-AdvancedMove-MC_MoveDepartLinearFB) · [MC_MoveApproachDirectFB](FunctionBlocks-AdvancedMove-MC_MoveApproachDirectFB)

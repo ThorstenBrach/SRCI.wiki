@@ -8,6 +8,19 @@
 
 ![MC_FreeDriveFB](images/fb/MC_FreeDriveFB.svg)
 
+## How it works
+
+**Hand guiding**: while `Enable` is TRUE (and `Enabled` is reported), the robot can be pushed and pulled
+by hand.
+
+- Only in **T1 External** with the enabling switch pressed; speed ≤ 250 mm/s. Leaving T1 External
+  stops it.
+- Not possible during a motion. To leave a path and come back: [MC_GroupInterruptFB](FunctionBlocks-BasicMove-MC_GroupInterruptFB) → FreeDrive
+  → [MC_ReturnToPrimaryFB](FunctionBlocks-BasicMove-MC_ReturnToPrimaryFB) → [MC_GroupContinueFB](FunctionBlocks-BasicMove-MC_GroupContinueFB) (it runs in the secondary sequence, like
+  jogging).
+- Not possible together with force control, force limit, hard-stop search, soft switch or collision
+  detection.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_FreeDriveFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -74,3 +87,66 @@ How the outputs of MC_FreeDriveFB follow `Enable`. Each column is one cycle; the
 
 ![MC_FreeDriveFB: error](images/timing/fb/MC_FreeDriveFB_error.svg)
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Enable` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Free      : MC_FreeDriveFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Free(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Free.Busy  ) AND
+          ( NOT Free.Error ))
+      THEN
+        Free.Enable := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // working: Free.Enabled
+      IF ( Free.Error )
+      THEN
+        Free.Enable := FALSE;
+        Step := 900;                // error handling, see Free.ErrorID
+      ELSIF ( Free.Enabled )
+      THEN
+        IF ( StopRequest )        // your condition to end
+        THEN
+          Free.Enable := FALSE;
+          Step := 30;
+        END_IF
+      END_IF
+
+  30: // wait until the block has finished
+      IF ( NOT Free.Busy )
+      THEN
+        Step := 40;
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_FreeDriveFB
+
+free = MC_FreeDriveFB()
+client.enable(free)          # T1 External, enabling switch pressed
+input("guide the robot, then press Enter")
+client.disable(free)
+```
+
+## See also
+
+[MC_GroupJogFB](FunctionBlocks-BasicMove-MC_GroupJogFB) · [Operation modes](Concepts-OperationModes)

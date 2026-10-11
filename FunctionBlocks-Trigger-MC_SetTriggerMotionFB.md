@@ -8,6 +8,19 @@
 
 ![MC_SetTriggerMotionFB](images/fb/MC_SetTriggerMotionFB.svg)
 
+## How it works
+
+A **trigger function linked to a motion**: it fires its `EmitterID` at a point of the motion – e.g.
+switch a glue valve on at 30 % of the path and off 20 mm before the end.
+
+- `ListenerID` = `EmitterID` of the motion block it watches (only motion blocks).
+- `TriggerMode_1` (start) and `TriggerMode_2` (stop, `UNDEFINED` = none): distance in % or mm, TCP
+  speed in % or mm/s, or time in ms – counted from the start (`START_…`) or before the target
+  (`TARGET_…`); `TriggerParameter_1` / `_2` give the values. **Set `TriggerMode_1`** – there is no
+  valid start value.
+- `EmitterID[i]` > 0 starts, < 0 stops the actions with this ListenerID.
+- Without a stop condition, the action stays active after the motion.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_SetTriggerMotionFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -86,3 +99,64 @@ How the outputs of MC_SetTriggerMotionFB follow `Execute`. Each column is one cy
 
 With `ProcessingMode` *continuous* the block behaves like an Enable block while `Execute` stays TRUE: changed parameters are sent again (`ParameterAccepted`).
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Glue      : MC_SetTriggerMotionFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Glue(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Glue.Busy  ) AND
+          ( NOT Glue.Error ))
+      THEN
+        Glue.ParCmd.ListenerID         := 3;                                   // EmitterID of the motion
+        Glue.ParCmd.TriggerMode_1      := TriggerCondition.START_POSITION_DISTANCE_PERCENT;
+        Glue.ParCmd.TriggerParameter_1 := 30.0;
+        Glue.ParCmd.EmitterID[0]       := 8;                                 // action: glue valve
+        Glue.Execute                   := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( Glue.Done )
+      THEN
+        Glue.Execute := FALSE;
+        Step := 30;
+      ELSIF ( Glue.Error )
+      THEN
+        Glue.Execute := FALSE;
+        Step := 900;                // error handling, see Glue.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_SetTriggerMotionFB
+from srci.types import TriggerCondition
+
+trig = MC_SetTriggerMotionFB()
+trig.ParCmd.ListenerID = 3                     # the motion has EmitterID[0] = 3
+trig.ParCmd.TriggerMode_1 = TriggerCondition.START_POSITION_DISTANCE_PERCENT
+trig.ParCmd.TriggerParameter_1 = 30.0
+trig.ParCmd.EmitterID[0] = 8                   # starts the action with ListenerID 8
+client.start(trig)
+```
+
+## See also
+
+[Triggers](Concepts-Triggers) · [MC_MoveLinearCamFB](FunctionBlocks-AdvancedMove-MC_MoveLinearCamFB)

@@ -9,6 +9,20 @@ by offset in all dimensions (movement to target posi tion PTP).*
 
 ![MC_MoveApproachDirectFB](images/fb/MC_MoveApproachDirectFB.svg)
 
+## How it works
+
+Like [MC_MoveApproachLinearFB](FunctionBlocks-AdvancedMove-MC_MoveApproachLinearFB), but the first segment to the auxiliary point
+(`TargetPosition` + `Offset`) is a fast **point-to-point** motion; only the final approach is
+straight.
+
+- `Offset` (X, Y, Z, Rx, Ry, Rz) in the coordinate system chosen by `ReferenceType` (`TOOL`: along the
+  tool, e.g. 100 mm along the gripper axis; `FRAME`: in frame `FrameNo`).
+- `AuxCornerDistance` [mm] rounds off the corner at the auxiliary point (0 = exact stop there).
+- `VelocityCoefficient` scales the speed of the second (straight) segment relative to `VelocityRate` (1.0 = same
+  speed). **Set it** – the start value 0 means minimum speed.
+- Speed, blending, `ConfigMode` / `TurnMode` and `OriMode` as for every motion block, see
+  [Motion parameters](Concepts-MotionParameters). `OriMode` applies to the straight segment.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_MoveApproachDirectFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -101,3 +115,62 @@ How the outputs of MC_MoveApproachDirectFB follow `Execute`. Each column is one 
 
 ![MC_MoveApproachDirectFB: error](images/timing/fb/MC_MoveApproachDirectFB_error.svg)
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Approach  : MC_MoveApproachDirectFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Approach(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Approach.Busy  ) AND
+          ( NOT Approach.Error ))
+      THEN
+        Approach.ParCmd.TargetPosition      := PickPos;
+        Approach.ParCmd.Offset.Z            := -100.0;
+        Approach.ParCmd.VelocityCoefficient := 0.3;
+        Approach.Execute                    := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( Approach.Done )
+      THEN
+        Approach.Execute := FALSE;
+        Step := 30;
+      ELSIF (( Approach.Error          ) OR
+             ( Approach.CommandAborted ))
+      THEN
+        Approach.Execute := FALSE;
+        Step := 900;                // error handling, see Approach.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_MoveApproachDirectFB
+
+app = MC_MoveApproachDirectFB()
+app.ParCmd.TargetPosition = pick
+app.ParCmd.Offset.Z = -100.0
+app.ParCmd.VelocityCoefficient = 0.3
+client.execute(app, timeout=60.0)
+```
+
+## See also
+
+[MC_MoveApproachLinearFB](FunctionBlocks-AdvancedMove-MC_MoveApproachLinearFB) · [MC_MoveDepartDirectFB](FunctionBlocks-AdvancedMove-MC_MoveDepartDirectFB)

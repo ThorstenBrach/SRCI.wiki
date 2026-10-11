@@ -8,6 +8,22 @@
 
 ![MC_ConfigureConveyorFB](images/fb/MC_ConfigureConveyorFB.svg)
 
+## How it works
+
+Writes the **configuration of a conveyor** `ConveyorNo` to the robot controller.
+
+- `ConveyorOrigin`: origin of the conveyor (X axis in the direction of flow; for a circular conveyor
+  the centre). `ConveyorType`: linear or circular (`Radius`).
+- Zones along the conveyor [mm]: `StartDistance` (origin → start of the sync-in zone), `SyncInLength`
+  (the robot speeds up to the conveyor), then the zone in which it follows, `SyncOutLength` and
+  `EndDistance` (end of the sync-out zone). The robot warns when the part enters the sync-out zone and
+  stops when it leaves it.
+
+Conveyor tracking works in four steps: [MC_ConfigureConveyorFB](FunctionBlocks-ConveyorTracking-MC_ConfigureConveyorFB) (or configuration on the robot)
+→ [MC_ActivateConveyorTrackingFB](FunctionBlocks-ConveyorTracking-MC_ActivateConveyorTrackingFB) (stays enabled) → [MC_RedefineTrackingPosFB](FunctionBlocks-ConveyorTracking-MC_RedefineTrackingPosFB) when a part
+is detected → [MC_SyncToConveyorFB](FunctionBlocks-ConveyorTracking-MC_SyncToConveyorFB) to follow the part; motions in the tracking frame are then
+relative to the moving part.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_ConfigureConveyorFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -80,3 +96,64 @@ How the outputs of MC_ConfigureConveyorFB follow `Execute`. Each column is one c
 
 ![MC_ConfigureConveyorFB: error](images/timing/fb/MC_ConfigureConveyorFB_error.svg)
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Conv      : MC_ConfigureConveyorFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Conv(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Conv.Busy  ) AND
+          ( NOT Conv.Error ))
+      THEN
+        Conv.ParCmd.ConveyorNo     := 1;
+        Conv.ParCmd.ConveyorOrigin := ConveyorFrame;
+        Conv.ParCmd.StartDistance  := 200.0;
+        Conv.ParCmd.SyncInLength   := 100.0;
+        Conv.ParCmd.SyncOutLength  := 100.0;
+        Conv.ParCmd.EndDistance    := 1500.0;
+        Conv.Execute               := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( Conv.Done )
+      THEN
+        Conv.Execute := FALSE;
+        Step := 30;
+      ELSIF ( Conv.Error )
+      THEN
+        Conv.Execute := FALSE;
+        Step := 900;                // error handling, see Conv.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_ConfigureConveyorFB
+
+cfg = MC_ConfigureConveyorFB()
+cfg.ParCmd.ConveyorNo = 1
+cfg.ParCmd.StartDistance, cfg.ParCmd.SyncInLength = 200.0, 100.0
+cfg.ParCmd.SyncOutLength, cfg.ParCmd.EndDistance = 100.0, 1500.0
+client.execute(cfg)
+```
+
+## See also
+
+[MC_ActivateConveyorTrackingFB](FunctionBlocks-ConveyorTracking-MC_ActivateConveyorTrackingFB)

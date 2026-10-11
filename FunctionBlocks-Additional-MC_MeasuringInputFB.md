@@ -8,6 +8,17 @@
 
 ![MC_MeasuringInputFB](images/fb/MC_MeasuringInputFB.svg)
 
+## How it works
+
+**Measures the robot position at an edge of a digital input** – touch probing, part detection on the
+fly. The robot latches the Cartesian and joint position at the moment of the edge.
+
+- Input: byte `Index` and `BitNumber`. `MeasuringMode`: next rising edge (default), next falling edge,
+  next edge, or two edges (starting with rising or falling).
+- Result in `OutCmd.Measurings[1]` (and `[2]` for two edges): `MeasuredCartesianPosition` with tool and
+  frame, `MeasuredJointPosition`. `MeasuringID` identifies the measurement.
+- The measurement stays active until the edge comes or [MC_AbortMeasuringInputFB](FunctionBlocks-Additional-MC_AbortMeasuringInputFB) ends it.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_MeasuringInputFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -79,3 +90,63 @@ How the outputs of MC_MeasuringInputFB follow `Execute`. Each column is one cycl
 
 ![MC_MeasuringInputFB: error](images/timing/fb/MC_MeasuringInputFB_error.svg)
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Probe     : MC_MeasuringInputFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Probe(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Probe.Busy  ) AND
+          ( NOT Probe.Error ))
+      THEN
+        Probe.ParCmd.Index     := 1;
+        Probe.ParCmd.BitNumber := 0;
+        Probe.Execute          := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( Probe.Done )
+      THEN
+        Edge := Probe.OutCmd.Measurings[1].MeasuredCartesianPosition;
+        Probe.Execute := FALSE;
+        Step := 30;
+      ELSIF (( Probe.Error          ) OR
+             ( Probe.CommandAborted ))
+      THEN
+        Probe.Execute := FALSE;
+        Step := 900;                // error handling, see Probe.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_MeasuringInputFB
+
+probe = MC_MeasuringInputFB()
+probe.ParCmd.Index, probe.ParCmd.BitNumber = 1, 0
+client.start(probe)
+client.execute(search_motion, timeout=60.0)    # the robot moves over the sensor
+client.wait_done(probe, timeout=5.0)
+print(probe.OutCmd.Measurings[1].MeasuredCartesianPosition)
+```
+
+## See also
+
+[MC_AbortMeasuringInputFB](FunctionBlocks-Additional-MC_AbortMeasuringInputFB) · [MC_SearchHardStopFB](FunctionBlocks-SearchHardstop-MC_SearchHardStopFB)

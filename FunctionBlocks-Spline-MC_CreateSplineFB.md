@@ -8,6 +8,19 @@
 
 ![MC_CreateSplineFB](images/fb/MC_CreateSplineFB.svg)
 
+## How it works
+
+Stores a **spline** (a smooth path through up to 64 points) on the robot controller under `SplineID`;
+[MC_MoveSplineFB](FunctionBlocks-Spline-MC_MoveSplineFB) runs it later, as often as needed, until [MC_DeleteSplineFB](FunctionBlocks-Spline-MC_DeleteSplineFB) removes it.
+
+- `Mode`: how the points are connected – discrete points, Bezier, B-splines, cubic Hermite or
+  C-splines (the robot supports some of them).
+- `SplineData[1..64]`: per point the `Position`, dynamics rates (-1 = default), `ToolNo`, `FrameNo`
+  and `MoveTime`; two equal points with a `MoveTime` give a dwell time. Set the rates of every point
+  – the start value 0 means minimum speed.
+- The points are transferred one after the other; `Done` comes after the last point. An existing
+  `SplineID` gives an error – delete it first.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_CreateSplineFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -75,3 +88,64 @@ How the outputs of MC_CreateSplineFB follow `Execute`. Each column is one cycle;
 
 ![MC_CreateSplineFB: error](images/timing/fb/MC_CreateSplineFB_error.svg)
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Spline    : MC_CreateSplineFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Spline(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Spline.Busy  ) AND
+          ( NOT Spline.Error ))
+      THEN
+        Spline.ParCmd.SplineID   := 1;
+        Spline.ParCmd.Mode       := SplineMode.C_SPLINES;
+        Spline.ParCmd.SplineData := Points;
+        Spline.Execute           := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( Spline.Done )
+      THEN
+        Spline.Execute := FALSE;
+        Step := 30;
+      ELSIF ( Spline.Error )
+      THEN
+        Spline.Execute := FALSE;
+        Step := 900;                // error handling, see Spline.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_CreateSplineFB
+from srci.types import SplineMode
+
+sp = MC_CreateSplineFB()
+sp.ParCmd.SplineID, sp.ParCmd.Mode = 1, SplineMode.C_SPLINES
+for i, pos in enumerate(points, start=1):
+    p = sp.ParCmd.SplineData[i]
+    p.Position = pos
+    p.VelocityRate = p.AccelerationRate = p.DecelerationRate = p.JerkRate = -1.0
+client.execute(sp, timeout=30.0)
+```
+
+## See also
+
+[MC_MoveSplineFB](FunctionBlocks-Spline-MC_MoveSplineFB) · [MC_DynamicSplineFB](FunctionBlocks-Spline-MC_DynamicSplineFB)

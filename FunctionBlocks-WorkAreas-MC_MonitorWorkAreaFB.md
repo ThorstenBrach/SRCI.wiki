@@ -8,6 +8,14 @@
 
 ![MC_MonitorWorkAreaFB](images/fb/MC_MonitorWorkAreaFB.svg)
 
+## How it works
+
+Reports continuously whether work area `WorkAreaNo` is **active** (`OutCmd.ActivationState`) and
+whether it is **violated** (`OutCmd.MonitoringState`), while `Enable` is TRUE and `Valid` is
+reported.
+
+- Switching the block off only stops the reports; the work area itself stays active.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_MonitorWorkAreaFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -77,3 +85,59 @@ How the outputs of MC_MonitorWorkAreaFB follow `Enable`. Each column is one cycl
 
 ![MC_MonitorWorkAreaFB: error](images/timing/fb/MC_MonitorWorkAreaFB_error.svg)
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Mon       : MC_MonitorWorkAreaFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Mon(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Mon.Busy  ) AND
+          ( NOT Mon.Error ))
+      THEN
+        Mon.ParCmd.WorkAreaNo := 1;
+        Mon.Execute           := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( Mon.Done )
+      THEN
+        AreaViolated := ( Mon.OutCmd.MonitoringState <> 0 );
+        Mon.Execute := FALSE;
+        Step := 30;
+      ELSIF ( Mon.Error )
+      THEN
+        Mon.Execute := FALSE;
+        Step := 900;                // error handling, see Mon.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_MonitorWorkAreaFB
+
+mon = MC_MonitorWorkAreaFB()
+mon.ParCmd.WorkAreaNo = 1
+client.enable(mon)
+print("violated" if mon.OutCmd.MonitoringState else "ok")
+```
+
+## See also
+
+[MC_ActivateWorkAreaFB](FunctionBlocks-WorkAreas-MC_ActivateWorkAreaFB) · [MC_WriteWorkAreaFB](FunctionBlocks-WorkAreas-MC_WriteWorkAreaFB)

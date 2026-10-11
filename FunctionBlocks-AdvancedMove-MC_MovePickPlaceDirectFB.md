@@ -8,6 +8,21 @@
 
 ![MC_MovePickPlaceDirectFB](images/fb/MC_MovePickPlaceDirectFB.svg)
 
+## How it works
+
+Like [MC_MovePickPlaceLinearFB](FunctionBlocks-AdvancedMove-MC_MovePickPlaceLinearFB), but the transfer between the two auxiliary points is a fast
+**point-to-point** motion; lifting and lowering are straight.
+
+- Three segments in one command: up by `DepartOffset` from the current position, across to
+  `TargetPosition` + `ApproachOffset`, down to `TargetPosition`. Offsets in tool or frame
+  (`ReferenceType`).
+- `AuxCornerDistance_1` / `_2` [mm] round off the two corners (0 = exact stop).
+- `VelocityCoefficient` scales the speed of the up and down segments (1.0 = full). **Set it** – the
+  start value 0 means minimum speed.
+- `ReductionRate` [%] reduces the speed of the straight segments (100 = no reduction). Set it as well.
+- Speed, blending, `ConfigMode` / `TurnMode` and `OriMode` as for every motion block, see
+  [Motion parameters](Concepts-MotionParameters).
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_MovePickPlaceDirectFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -103,3 +118,64 @@ How the outputs of MC_MovePickPlaceDirectFB follow `Execute`. Each column is one
 
 ![MC_MovePickPlaceDirectFB: error](images/timing/fb/MC_MovePickPlaceDirectFB_error.svg)
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  PickPlace : MC_MovePickPlaceDirectFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+PickPlace(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT PickPlace.Busy  ) AND
+          ( NOT PickPlace.Error ))
+      THEN
+        PickPlace.ParCmd.TargetPosition      := PlacePos;
+        PickPlace.ParCmd.DepartOffset.Z      := -100.0;
+        PickPlace.ParCmd.ApproachOffset.Z    := -100.0;
+        PickPlace.ParCmd.VelocityCoefficient := 1.0;
+        PickPlace.ParCmd.ReductionRate       := 30.0;
+        PickPlace.Execute                    := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( PickPlace.Done )
+      THEN
+        PickPlace.Execute := FALSE;
+        Step := 30;
+      ELSIF (( PickPlace.Error          ) OR
+             ( PickPlace.CommandAborted ))
+      THEN
+        PickPlace.Execute := FALSE;
+        Step := 900;                // error handling, see PickPlace.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_MovePickPlaceDirectFB
+
+pp = MC_MovePickPlaceDirectFB()
+pp.ParCmd.TargetPosition = place
+pp.ParCmd.DepartOffset.Z = pp.ParCmd.ApproachOffset.Z = -100.0
+pp.ParCmd.VelocityCoefficient, pp.ParCmd.ReductionRate = 1.0, 30.0
+client.execute(pp, timeout=60.0)
+```
+
+## See also
+
+[MC_MovePickPlaceLinearFB](FunctionBlocks-AdvancedMove-MC_MovePickPlaceLinearFB)

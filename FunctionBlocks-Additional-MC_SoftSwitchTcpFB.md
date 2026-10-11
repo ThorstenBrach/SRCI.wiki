@@ -8,6 +8,23 @@
 
 ![MC_SoftSwitchTcpFB](images/fb/MC_SoftSwitchTcpFB.svg)
 
+## How it works
+
+Makes the standing robot **compliant**: it can be pushed by hand or by a part within a defined space
+and stays where it is pushed – e.g. to let a gripper align itself to a part. Not intended for
+collaboration with people.
+
+- `ReferenceType` / `ReferenceNo`: tool or frame in which the compliance is defined.
+- `LimitMode` `NO_LIMIT_DEFINED`: the axes in `CompliantAxes` (bits X, Y, Z, RX, RY, RZ) are
+  compliant. `LIMIT_DEFINED`: the robot may move by up to `VectorData` from where it started.
+- Resistance in % of the vendor default (100 = default, 0 … 200): for the TCP (`ResistanceForceTCP`)
+  or per axis (`ResistanceForceAxis`, chosen with `ResistanceForceMode`). Set them – the start value 0
+  means minimum resistance.
+- It is a motion command: `Active` while compliant, `OutCmd.SoftMovement` while it is pushed. It ends
+  with [MC_ActivateNextCommandFB](FunctionBlocks-Additional-MC_ActivateNextCommandFB) or a following motion with `ABORT`.
+- Not possible together with force control, force limit, hard-stop search, collision detection or
+  free drive.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_SoftSwitchTcpFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -87,3 +104,60 @@ How the outputs of MC_SoftSwitchTcpFB follow `Execute`. Each column is one cycle
 
 ![MC_SoftSwitchTcpFB: error](images/timing/fb/MC_SoftSwitchTcpFB_error.svg)
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Soft      : MC_SoftSwitchTcpFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Soft(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Soft.Busy  ) AND
+          ( NOT Soft.Error ))
+      THEN
+        Soft.ParCmd.CompliantAxes      := 2#0000_0011;      // X and Y
+        Soft.ParCmd.ResistanceForceTCP := 100.0;
+        Soft.Execute                   := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( Soft.Done )
+      THEN
+        Soft.Execute := FALSE;
+        Step := 30;
+      ELSIF (( Soft.Error          ) OR
+             ( Soft.CommandAborted ))
+      THEN
+        Soft.Execute := FALSE;
+        Step := 900;                // error handling, see Soft.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_SoftSwitchTcpFB
+
+soft = MC_SoftSwitchTcpFB()
+soft.ParCmd.CompliantAxes = 0b000011          # compliant in X and Y of the tool
+soft.ParCmd.ResistanceForceTCP = 100.0
+client.start(soft)                            # active until the next command takes over
+```
+
+## See also
+
+[MC_ActivateNextCommandFB](FunctionBlocks-Additional-MC_ActivateNextCommandFB) · [MC_FreeDriveFB](FunctionBlocks-Additional-MC_FreeDriveFB)

@@ -8,6 +8,16 @@
 
 ![MC_MoveSplineFB](images/fb/MC_MoveSplineFB.svg)
 
+## How it works
+
+Runs the spline `SplineID` stored with [MC_CreateSplineFB](FunctionBlocks-Spline-MC_CreateSplineFB) as **one motion** from the current
+position; every point is passed exactly.
+
+- `BlendingMode` / `BlendingParameter` and `MoveTime` as for every motion block
+  ([Motion parameters](Concepts-MotionParameters)).
+- `OutCmd.Progress` and `RemainingDistance` show how far the motion has come.
+- An unknown `SplineID` gives an error of the robot.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_MoveSplineFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -85,3 +95,58 @@ How the outputs of MC_MoveSplineFB follow `Execute`. Each column is one cycle; t
 
 ![MC_MoveSplineFB: error](images/timing/fb/MC_MoveSplineFB_error.svg)
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  RunSpline : MC_MoveSplineFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+RunSpline(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT RunSpline.Busy  ) AND
+          ( NOT RunSpline.Error ))
+      THEN
+        RunSpline.ParCmd.SplineID := 1;
+        RunSpline.Execute         := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( RunSpline.Done )
+      THEN
+        RunSpline.Execute := FALSE;
+        Step := 30;
+      ELSIF (( RunSpline.Error          ) OR
+             ( RunSpline.CommandAborted ))
+      THEN
+        RunSpline.Execute := FALSE;
+        Step := 900;                // error handling, see RunSpline.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_MoveSplineFB
+
+run = MC_MoveSplineFB()
+run.ParCmd.SplineID = 1
+client.execute(run, timeout=120.0)
+```
+
+## See also
+
+[MC_CreateSplineFB](FunctionBlocks-Spline-MC_CreateSplineFB) · [MC_DynamicSplineFB](FunctionBlocks-Spline-MC_DynamicSplineFB)

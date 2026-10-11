@@ -8,6 +8,12 @@
 
 ![MC_PathAccuracyModeFB](images/fb/MC_PathAccuracyModeFB.svg)
 
+## How it works
+
+While `Enable` is TRUE, the robot runs in a **high path accuracy mode**: it may reduce the speed so
+that the path deviates less from the programmed one, especially in arcs and corners. `Enabled` shows
+that the mode is active. Costs cycle time.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_PathAccuracyModeFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -72,3 +78,66 @@ How the outputs of MC_PathAccuracyModeFB follow `Enable`. Each column is one cyc
 
 ![MC_PathAccuracyModeFB: error](images/timing/fb/MC_PathAccuracyModeFB_error.svg)
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Enable` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Accurate  : MC_PathAccuracyModeFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Accurate(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Accurate.Busy  ) AND
+          ( NOT Accurate.Error ))
+      THEN
+        Accurate.Enable := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // working: Accurate.Enabled
+      IF ( Accurate.Error )
+      THEN
+        Accurate.Enable := FALSE;
+        Step := 900;                // error handling, see Accurate.ErrorID
+      ELSIF ( Accurate.Enabled )
+      THEN
+        IF ( StopRequest )        // your condition to end
+        THEN
+          Accurate.Enable := FALSE;
+          Step := 30;
+        END_IF
+      END_IF
+
+  30: // wait until the block has finished
+      IF ( NOT Accurate.Busy )
+      THEN
+        Step := 40;
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_PathAccuracyModeFB
+
+acc = MC_PathAccuracyModeFB()
+client.enable(acc)
+# ... accurate motions ...
+client.disable(acc)
+```
+
+## See also
+
+[Motion parameters](Concepts-MotionParameters)

@@ -8,6 +8,21 @@
 
 ![MC_CollisionDetectionFB](images/fb/MC_CollisionDetectionFB.svg)
 
+## How it works
+
+Switches the **collision detection** of the robot on (`ActivateMonitoring` = TRUE) or off. On a
+collision the robot stops, reports an error and sets `CollisionDetected` in the status; after
+acknowledging, the motion can be continued.
+
+- `ReactionMode`: stand still, or move back along the path (`REVERSED_MOVEMENT`).
+- Thresholds: automatic, or manual per axis (`LimitAxis` in %, Nm or mA). `Sensitivity` /
+  `SensitivityAxis` [%]: 100 = vendor default, more = more sensitive (0 … 200). **Set them** – the
+  start value 0 is the lowest sensitivity.
+- With `ProcessingMode` buffered (in the sequence) the detection is switched at an exact point of the
+  program, e.g. off before pressing a part into a fixture and on again afterwards.
+- Not possible together with an active force control, force limit, hard-stop search, soft switch,
+  or free drive.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_CollisionDetectionFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -87,3 +102,60 @@ How the outputs of MC_CollisionDetectionFB follow `Execute`. Each column is one 
 
 With `ProcessingMode` *continuous* the block behaves like an Enable block while `Execute` stays TRUE: changed parameters are sent again (`ParameterAccepted`).
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Coll      : MC_CollisionDetectionFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Coll(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Coll.Busy  ) AND
+          ( NOT Coll.Error ))
+      THEN
+        Coll.ParCmd.ActivateMonitoring := TRUE;
+        Coll.ParCmd.Sensitivity        := 100.0;
+        Coll.Execute                   := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( Coll.Done )
+      THEN
+        Coll.Execute := FALSE;
+        Step := 30;
+      ELSIF (( Coll.Error          ) OR
+             ( Coll.CommandAborted ))
+      THEN
+        Coll.Execute := FALSE;
+        Step := 900;                // error handling, see Coll.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_CollisionDetectionFB
+
+coll = MC_CollisionDetectionFB()
+coll.ParCmd.ActivateMonitoring = True
+coll.ParCmd.Sensitivity = 100.0
+client.execute(coll)
+```
+
+## See also
+
+[Diagnostics](Concepts-Diagnostics) · [MC_ForceLimitFB](FunctionBlocks-ForceControl-MC_ForceLimitFB)

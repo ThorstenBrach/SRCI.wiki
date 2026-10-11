@@ -8,6 +8,20 @@
 
 ![MC_MoveSuperImposedFB](images/fb/MC_MoveSuperImposedFB.svg)
 
+## How it works
+
+**Adds an offset to a running motion** without interrupting it – e.g. a correction measured by a
+sensor.
+
+- The running motion must allow it (`Manipulation` = TRUE in the motion block).
+- `Offset` (X, Y, Z, Rx, Ry, Rz) in the tool or frame (`ReferenceType`).
+- `VelocityDiffRate`, `AccelerationDiffRate`, … are added to the dynamics of the running motion (within
+  the limits of the robot); -1 = default.
+- `ProcessingMode` `PARALLEL` (default): the offset applies to the current motion; `Done` when its
+  shifted target is reached. `CONTINUOUS`: the offset stays over the following motions until
+  `DEACTIVATE`. Also as trigger action.
+- A new call replaces the active offset.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_MoveSuperImposedFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -92,3 +106,58 @@ How the outputs of MC_MoveSuperImposedFB follow `Execute`. Each column is one cy
 
 With `ProcessingMode` *continuous* the block behaves like an Enable block while `Execute` stays TRUE: changed parameters are sent again (`ParameterAccepted`).
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Shift     : MC_MoveSuperImposedFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Shift(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Shift.Busy  ) AND
+          ( NOT Shift.Error ))
+      THEN
+        Shift.ParCmd.Offset.Y      := 2.5;           // correction from a sensor
+        Shift.ParCmd.ReferenceType := ReferenceType.FRAME;
+        Shift.Execute              := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( Shift.Done )
+      THEN
+        Shift.Execute := FALSE;
+        Step := 30;
+      ELSIF ( Shift.Error )
+      THEN
+        Shift.Execute := FALSE;
+        Step := 900;                // error handling, see Shift.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_MoveSuperImposedFB
+
+sup = MC_MoveSuperImposedFB()
+sup.ParCmd.Offset.Y = 2.5
+client.execute(sup, timeout=30.0)
+```
+
+## See also
+
+[MC_MoveSuperImposedDynamicFB](FunctionBlocks-SuperImposing-MC_MoveSuperImposedDynamicFB) · [Motion parameters](Concepts-MotionParameters)

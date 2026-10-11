@@ -8,6 +8,17 @@
 
 ![MC_UserLoginFB](images/fb/MC_UserLoginFB.svg)
 
+## How it works
+
+Logs a user in to the **user administration of the robot controller**, e.g. to unlock functions that
+need a certain user level.
+
+- `Mode`: password only (`PASSWORD_ONLY`), user name and password, or level and password – the robot
+  supports at least one. Fill in `Password`, and `Username` / `LevelID` as needed.
+- `Done` = the user is logged in. A wrong password gives a warning of the robot, not an error;
+  motions are not affected.
+- Keep passwords out of the PLC source code (e.g. read them from a protected recipe).
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_UserLoginFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -76,3 +87,61 @@ How the outputs of MC_UserLoginFB follow `Execute`. Each column is one cycle; th
 
 ![MC_UserLoginFB: error](images/timing/fb/MC_UserLoginFB_error.svg)
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Login     : MC_UserLoginFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Login(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Login.Busy  ) AND
+          ( NOT Login.Error ))
+      THEN
+        Login.ParCmd.Mode     := LogonMode.USERNAME_AND_PASSWORD;
+        Login.ParCmd.Username := 'service';
+        Login.ParCmd.Password := ServicePassword;
+        Login.Execute         := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( Login.Done )
+      THEN
+        Login.Execute := FALSE;
+        Step := 30;
+      ELSIF ( Login.Error )
+      THEN
+        Login.Execute := FALSE;
+        Step := 900;                // error handling, see Login.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_UserLoginFB
+from srci.types import LogonMode
+
+login = MC_UserLoginFB()
+login.ParCmd.Mode = LogonMode.USERNAME_AND_PASSWORD
+login.ParCmd.Username, login.ParCmd.Password = "service", password
+client.execute(login)
+```
+
+## See also
+
+[MC_ReadSystemVariableFB](FunctionBlocks-Read-MC_ReadSystemVariableFB)

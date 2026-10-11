@@ -8,6 +8,16 @@
 
 ![MC_WriteAnalogOutputFB](images/fb/MC_WriteAnalogOutputFB.svg)
 
+## How it works
+
+Writes one **analog output** of the robot controller: `Index` (1 … 32), `Value` and `Unit` (`VOLT`
+or `AMPERE`).
+
+- `ProcessingMode` `CONTINUOUS`: the output follows `Value`, `Index` and `Unit` while the block runs
+  (`ParameterAccepted` confirms each change), until `DEACTIVATE`. Also usable as trigger action, e.g. a
+  dispensing rate set at a point of the path.
+- `HighPriority` puts the command at the front of its buffer (not for buffered/aborting).
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_WriteAnalogOutputFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -87,3 +97,61 @@ How the outputs of MC_WriteAnalogOutputFB follow `Execute`. Each column is one c
 
 With `ProcessingMode` *continuous* the block behaves like an Enable block while `Execute` stays TRUE: changed parameters are sent again (`ParameterAccepted`).
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Aout      : MC_WriteAnalogOutputFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Aout(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Aout.Busy  ) AND
+          ( NOT Aout.Error ))
+      THEN
+        Aout.ParCmd.Index := 1;
+        Aout.ParCmd.Value := 4.5;
+        Aout.ParCmd.Unit  := UnitType.VOLT;
+        Aout.Execute      := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( Aout.Done )
+      THEN
+        Aout.Execute := FALSE;
+        Step := 30;
+      ELSIF (( Aout.Error          ) OR
+             ( Aout.CommandAborted ))
+      THEN
+        Aout.Execute := FALSE;
+        Step := 900;                // error handling, see Aout.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_WriteAnalogOutputFB
+from srci.types import UnitType
+
+aout = MC_WriteAnalogOutputFB()
+aout.ParCmd.Index, aout.ParCmd.Value, aout.ParCmd.Unit = 1, 4.5, UnitType.VOLT
+client.execute(aout)
+```
+
+## See also
+
+[MC_ReadAnalogInputFB](FunctionBlocks-Read-MC_ReadAnalogInputFB) · [Triggers](Concepts-Triggers)

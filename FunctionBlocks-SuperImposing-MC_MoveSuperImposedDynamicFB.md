@@ -8,6 +8,18 @@
 
 ![MC_MoveSuperImposedDynamicFB](images/fb/MC_MoveSuperImposedDynamicFB.svg)
 
+## How it works
+
+**Continuously superimposes an offset** while `Enable` is TRUE – each change of `Offset` is applied
+at once (e.g. seam tracking). `OutCmd.OffsetReached` is TRUE when the current offset is reached.
+
+- The running motion must allow it (`Manipulation` = TRUE in the motion block).
+- `Offset` (X, Y, Z, Rx, Ry, Rz) in the tool or frame (`ReferenceType`).
+- `VelocityDiffRate`, `AccelerationDiffRate`, … are added to the dynamics of the running motion (within
+  the limits of the robot); -1 = default.
+- `InterpolationMode`: linear or direct (point-to-point) movement to the offset.
+- `Enable` FALSE (or an error) returns the robot to the original path.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_MoveSuperImposedDynamicFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -87,3 +99,59 @@ How the outputs of MC_MoveSuperImposedDynamicFB follow `Enable`. Each column is 
 
 ![MC_MoveSuperImposedDynamicFB: error](images/timing/fb/MC_MoveSuperImposedDynamicFB_error.svg)
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Track     : MC_MoveSuperImposedDynamicFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Track(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Track.Busy  ) AND
+          ( NOT Track.Error ))
+      THEN
+        Track.Execute := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( Track.Done )
+      THEN
+        Track.ParCmd.Offset.Z := SeamCorrection;    // updated in every cycle
+        Track.Execute := FALSE;
+        Step := 30;
+      ELSIF ( Track.Error )
+      THEN
+        Track.Execute := FALSE;
+        Step := 900;                // error handling, see Track.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_MoveSuperImposedDynamicFB
+
+dyn = MC_MoveSuperImposedDynamicFB()
+client.enable(dyn)
+for correction in corrections:          # e.g. from a sensor
+    client.set(dyn.ParCmd.Offset, Z=correction)
+client.disable(dyn)
+```
+
+## See also
+
+[MC_MoveSuperImposedFB](FunctionBlocks-SuperImposing-MC_MoveSuperImposedFB)

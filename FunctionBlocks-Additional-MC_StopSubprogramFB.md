@@ -8,6 +8,19 @@
 
 ![MC_StopSubprogramFB](images/fb/MC_StopSubprogramFB.svg)
 
+## How it works
+
+Stops subprograms started with [MC_CallSubprogramFB](FunctionBlocks-Additional-MC_CallSubprogramFB):
+
+| `StopMode` | `TargetID` |
+|---|---|
+| `STOP_JOB_ID` (default) | the `JobID` – all runs of this program |
+| `STOP_INSTANCE_ID` | the `InstanceID` of one run (`OutCmd.InstanceID` of CallSubprogram) |
+| `STOP_ALL_SUBPROGRAMS` | -1 |
+
+- A motion of the subprogram stops on its path; the CallSubprogram block reports `CommandAborted`.
+- `ProcessingMode`: at once (`PARALLEL`, default), in the sequence, or as a trigger action.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_StopSubprogramFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -86,3 +99,60 @@ How the outputs of MC_StopSubprogramFB follow `Execute`. Each column is one cycl
 
 With `ProcessingMode` *continuous* the block behaves like an Enable block while `Execute` stays TRUE: changed parameters are sent again (`ParameterAccepted`).
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  StopSub   : MC_StopSubprogramFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+StopSub(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT StopSub.Busy  ) AND
+          ( NOT StopSub.Error ))
+      THEN
+        StopSub.ParCmd.StopMode := StopMode.STOP_JOB_ID;
+        StopSub.ParCmd.TargetID := 12;
+        StopSub.Execute         := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( StopSub.Done )
+      THEN
+        StopSub.Execute := FALSE;
+        Step := 30;
+      ELSIF (( StopSub.Error          ) OR
+             ( StopSub.CommandAborted ))
+      THEN
+        StopSub.Execute := FALSE;
+        Step := 900;                // error handling, see StopSub.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_StopSubprogramFB
+from srci.types import StopMode
+
+stop = MC_StopSubprogramFB()
+stop.ParCmd.StopMode, stop.ParCmd.TargetID = StopMode.STOP_JOB_ID, 12
+client.execute(stop)
+```
+
+## See also
+
+[MC_CallSubprogramFB](FunctionBlocks-Additional-MC_CallSubprogramFB)

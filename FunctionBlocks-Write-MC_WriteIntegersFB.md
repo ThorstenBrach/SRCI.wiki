@@ -16,8 +16,8 @@ a register number, `ParCmd.Values[i]` is the new value. Unused entries have `Ind
 - Registers are a simple way to exchange numbers with a program on the robot controller, e.g. a part
   type or a counter.
 - `ProcessingMode`: once (*buffered* in the sequence, i.e. after the motions before it, or
-  *parallel*, at once) or *continuous* – then the values are updated whenever they change and `Valid`
-  stays TRUE until the block is set to *deactivate*.
+  *parallel*, at once) or *continuous* – then the robot follows changes of `Index` and `Values`
+  (`ParameterAccepted` confirms each change) until the block is set to *deactivate*.
 - As a trigger action (`ListenerID` > 0) the command is executed when the trigger fires, see
   [Triggers](Concepts-Triggers).
 - `HighPriority` puts the command at the front of its buffer (only for parallel or continuous

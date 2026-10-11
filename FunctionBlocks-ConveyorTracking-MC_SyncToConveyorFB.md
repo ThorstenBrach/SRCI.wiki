@@ -8,6 +8,24 @@
 
 ![MC_SyncToConveyorFB](images/fb/MC_SyncToConveyorFB.svg)
 
+## How it works
+
+**Synchronizes the robot with the part** in tracking frame `FrameNo` (the frame of
+[MC_RedefineTrackingPosFB](FunctionBlocks-ConveyorTracking-MC_RedefineTrackingPosFB)). While synchronous (`OutCmd.InSync`), motions in this frame are
+relative to the moving part.
+
+- `SyncInMode`: start in the sync-in zone (default), after a distance or time (`SyncInParameter`
+  [mm or ms]) or at once.
+- `MaxVelocity` / `MaxAcceleration` limit the catching-up (0 = limits of the robot); the speed must be
+  above the conveyor speed.
+- Synchronization ends when a motion uses another frame, when the frame is written, or when the part
+  leaves the sync-out zone.
+
+Conveyor tracking works in four steps: [MC_ConfigureConveyorFB](FunctionBlocks-ConveyorTracking-MC_ConfigureConveyorFB) (or configuration on the robot)
+→ [MC_ActivateConveyorTrackingFB](FunctionBlocks-ConveyorTracking-MC_ActivateConveyorTrackingFB) (stays enabled) → [MC_RedefineTrackingPosFB](FunctionBlocks-ConveyorTracking-MC_RedefineTrackingPosFB) when a part
+is detected → [MC_SyncToConveyorFB](FunctionBlocks-ConveyorTracking-MC_SyncToConveyorFB) to follow the part; motions in the tracking frame are then
+relative to the moving part.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_SyncToConveyorFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -87,3 +105,70 @@ How the outputs of MC_SyncToConveyorFB follow `Enable`. Each column is one cycle
 
 ![MC_SyncToConveyorFB: error](images/timing/fb/MC_SyncToConveyorFB_error.svg)
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Enable` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Sync      : MC_SyncToConveyorFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Sync(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Sync.Busy  ) AND
+          ( NOT Sync.Error ))
+      THEN
+        Sync.ParCmd.ConveyorNo := 1;
+        Sync.ParCmd.FrameNo    := 5;
+        Sync.Enable            := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // working: Sync.Enabled
+      IF ( Sync.Error )
+      THEN
+        Sync.Enable := FALSE;
+        Step := 900;                // error handling, see Sync.ErrorID
+      ELSIF ( Sync.Enabled )
+      THEN
+        // now move in frame 5 to the part
+        IF ( StopRequest )        // your condition to end
+        THEN
+          Sync.Enable := FALSE;
+          Step := 30;
+        END_IF
+      END_IF
+
+  30: // wait until the block has finished
+      IF ( NOT Sync.Busy )
+      THEN
+        Step := 40;
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_SyncToConveyorFB
+
+sync = MC_SyncToConveyorFB()
+sync.ParCmd.ConveyorNo, sync.ParCmd.FrameNo = 1, 5
+client.enable(sync)
+client.run_until(lambda: sync.OutCmd.InSync, timeout=30.0)
+# ... motions with FrameNo = 5 ...
+```
+
+## See also
+
+[MC_ActivateConveyorTrackingFB](FunctionBlocks-ConveyorTracking-MC_ActivateConveyorTrackingFB) · [MC_RedefineTrackingPosFB](FunctionBlocks-ConveyorTracking-MC_RedefineTrackingPosFB)

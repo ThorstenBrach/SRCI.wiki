@@ -8,6 +8,15 @@
 
 ![MC_ReadActualForceFB](images/fb/MC_ReadActualForceFB.svg)
 
+## How it works
+
+Reads the **force and torque at the TCP** measured by the sensor of the robot (`OutCmd.ActualForce`:
+X, Y, Z [N], Rx, Ry, Rz [Nm]) in tool or frame (`ReferenceType`, `ToolNo`, `FrameNo`).
+
+- `ProcessingMode` `CONTINUOUS`: new values whenever they change, until `DEACTIVATE`. Also as trigger
+  action.
+- The sensor must be configured on the robot controller.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_ReadActualForceFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -86,3 +95,57 @@ How the outputs of MC_ReadActualForceFB follow `Execute`. Each column is one cyc
 
 With `ProcessingMode` *continuous* the block behaves like an Enable block while `Execute` stays TRUE: changed parameters are sent again (`ParameterAccepted`).
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  ReadF     : MC_ReadActualForceFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+ReadF(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT ReadF.Busy  ) AND
+          ( NOT ReadF.Error ))
+      THEN
+        ReadF.ParCmd.ToolNo := 1;
+        ReadF.Execute       := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( ReadF.Done )
+      THEN
+        Fz := ReadF.OutCmd.ActualForce[2];
+        ReadF.Execute := FALSE;
+        Step := 30;
+      ELSIF ( ReadF.Error )
+      THEN
+        ReadF.Execute := FALSE;
+        Step := 900;                // error handling, see ReadF.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_ReadActualForceFB
+
+f = client.execute(MC_ReadActualForceFB()).OutCmd.ActualForce
+print(f"Fz = {f[2]:.1f} N")
+```
+
+## See also
+
+[MC_ForceControlFB](FunctionBlocks-ForceControl-MC_ForceControlFB)

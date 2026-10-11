@@ -8,6 +8,17 @@
 
 ![MC_WriteWorkAreaFB](images/fb/MC_WriteWorkAreaFB.svg)
 
+## How it works
+
+Writes the definition of work area `WorkAreaNo` (`ParCmd.WorkAreaData`). Activate it afterwards with
+[MC_ActivateWorkAreaFB](FunctionBlocks-WorkAreas-MC_ActivateWorkAreaFB).
+
+- A work area (`RobotWorkAreaData`) is a box, cylinder or sphere in a frame, or limits of the axes
+  (`AreaType`). `AreaMode` FALSE = the robot must stay inside, TRUE = it must stay outside.
+  `ReactionMode`: no reaction, abort or interrupt the motion.
+- Work areas are **not a safety function**.
+- Only the fields of the chosen `AreaType` are used. Work areas may overlap.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_WriteWorkAreaFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -77,3 +88,64 @@ How the outputs of MC_WriteWorkAreaFB follow `Execute`. Each column is one cycle
 
 With `ProcessingMode` *continuous* the block behaves like an Enable block while `Execute` stays TRUE: changed parameters are sent again (`ParameterAccepted`).
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  WriteArea : MC_WriteWorkAreaFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+WriteArea(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT WriteArea.Busy  ) AND
+          ( NOT WriteArea.Error ))
+      THEN
+        WriteArea.ParCmd.WorkAreaNo   := 1;
+        WriteArea.ParCmd.WorkAreaData := TableArea;
+        WriteArea.Execute             := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( WriteArea.Done )
+      THEN
+        WriteArea.Execute := FALSE;
+        Step := 30;
+      ELSIF ( WriteArea.Error )
+      THEN
+        WriteArea.Execute := FALSE;
+        Step := 900;                // error handling, see WriteArea.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_WriteWorkAreaFB
+from srci.types import AreaType
+
+wr = MC_WriteWorkAreaFB()
+wr.ParCmd.WorkAreaNo = 1
+a = wr.ParCmd.WorkAreaData
+a.AreaType = AreaType.BOX
+a.XLowerLimit, a.XUpperLimit = 200.0, 800.0
+a.YLowerLimit, a.YUpperLimit = -400.0, 400.0
+a.ZLowerLimit, a.ZUpperLimit = 0.0, 600.0
+client.execute(wr)
+```
+
+## See also
+
+[MC_ActivateWorkAreaFB](FunctionBlocks-WorkAreas-MC_ActivateWorkAreaFB) · [MC_ReadWorkAreaFB](FunctionBlocks-WorkAreas-MC_ReadWorkAreaFB)

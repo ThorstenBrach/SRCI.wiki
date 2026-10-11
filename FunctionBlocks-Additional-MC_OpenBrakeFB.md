@@ -8,6 +8,19 @@
 
 ![MC_OpenBrakeFB](images/fb/MC_OpenBrakeFB.svg)
 
+## How it works
+
+**Releases the brakes** of selected axes while `Enable` is TRUE, so that they can be moved without
+motor power (e.g. to free a trapped person or part after a collision).
+
+> [!WARNING]
+> With released brakes the arm can fall or move by its own weight. Support it before releasing.
+
+- `RobotAxesBrakeRelease` (J1 … J6) and `ExternalAxesBrakeRelease` (E1 … E6) select the axes;
+  `OutCmd.RobotAxesBrakeReleased` / `ExternalAxesBrakeReleased` show the real state.
+- Only possible with drives off (robot not enabled) and a connected, synchronized interface.
+- `Enable` FALSE closes the brakes again.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_OpenBrakeFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -79,3 +92,68 @@ How the outputs of MC_OpenBrakeFB follow `Enable`. Each column is one cycle; the
 
 ![MC_OpenBrakeFB: error](images/timing/fb/MC_OpenBrakeFB_error.svg)
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Enable` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Brake     : MC_OpenBrakeFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Brake(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Brake.Busy  ) AND
+          ( NOT Brake.Error ))
+      THEN
+        Brake.ParCmd.RobotAxesBrakeRelease.AxisJ3 := TRUE;
+        Brake.Enable                              := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // working: Brake.Enabled
+      IF ( Brake.Error )
+      THEN
+        Brake.Enable := FALSE;
+        Step := 900;                // error handling, see Brake.ErrorID
+      ELSIF ( Brake.Enabled )
+      THEN
+        IF ( StopRequest )        // your condition to end
+        THEN
+          Brake.Enable := FALSE;
+          Step := 30;
+        END_IF
+      END_IF
+
+  30: // wait until the block has finished
+      IF ( NOT Brake.Busy )
+      THEN
+        Step := 40;
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_OpenBrakeFB
+
+brake = MC_OpenBrakeFB()
+brake.ParCmd.RobotAxesBrakeRelease.AxisJ3 = True
+client.enable(brake)       # brake of J3 open
+# ... move the axis by hand ...
+client.disable(brake)      # brake closed
+```
+
+## See also
+
+[MC_BrakeTestFB](FunctionBlocks-Additional-MC_BrakeTestFB) · [MC_EnableRobotFB](FunctionBlocks-General-MC_EnableRobotFB)

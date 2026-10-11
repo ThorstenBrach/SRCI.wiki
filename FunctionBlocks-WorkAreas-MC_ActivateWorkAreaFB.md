@@ -8,6 +8,11 @@
 
 ![MC_ActivateWorkAreaFB](images/fb/MC_ActivateWorkAreaFB.svg)
 
+## How it works
+
+**Activates** (`ActivateArea` = TRUE) or deactivates (FALSE) the work area `WorkAreaNo`. From then on
+the robot reacts as defined in the work area when it leaves or enters it.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_ActivateWorkAreaFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -74,3 +79,58 @@ How the outputs of MC_ActivateWorkAreaFB follow `Execute`. Each column is one cy
 
 ![MC_ActivateWorkAreaFB: error](images/timing/fb/MC_ActivateWorkAreaFB_error.svg)
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Act       : MC_ActivateWorkAreaFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Act(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Act.Busy  ) AND
+          ( NOT Act.Error ))
+      THEN
+        Act.ParCmd.WorkAreaNo   := 1;
+        Act.ParCmd.ActivateArea := TRUE;
+        Act.Execute             := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( Act.Done )
+      THEN
+        Act.Execute := FALSE;
+        Step := 30;
+      ELSIF ( Act.Error )
+      THEN
+        Act.Execute := FALSE;
+        Step := 900;                // error handling, see Act.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_ActivateWorkAreaFB
+
+act = MC_ActivateWorkAreaFB()
+act.ParCmd.WorkAreaNo, act.ParCmd.ActivateArea = 1, True
+client.execute(act)
+```
+
+## See also
+
+[MC_WriteWorkAreaFB](FunctionBlocks-WorkAreas-MC_WriteWorkAreaFB) · [MC_MonitorWorkAreaFB](FunctionBlocks-WorkAreas-MC_MonitorWorkAreaFB)
