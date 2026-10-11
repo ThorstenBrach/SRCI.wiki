@@ -65,14 +65,14 @@ system time is read differently, e.g. with the library **SysTimeRtc**:
 
 ```iecst
 VAR
-  Result  : RTS_IEC_RESULT;
-  Now     : DT;
-  SysTime : SystemTime;
+  Result    : RTS_IEC_RESULT;
+  CurrentDT : DT;
+  SysTime   : SystemTime;
 END_VAR
 
-Now                := UDINT_TO_DT(SysTimeRtcGet(pResult := ADR(Result)));   // UTC
-SysTime.SystemDate := DT_TO_DATE(Now);
-SysTime.SystemTime := DT_TO_TOD(Now);
+CurrentDT          := UDINT_TO_DT(SysTimeRtcGet(pResult := ADR(Result)));   // UTC
+SysTime.SystemDate := DT_TO_DATE(CurrentDT);
+SysTime.SystemTime := DT_TO_TOD(CurrentDT);
 ```
 
 Tie `Enable` of the RobotTask to the state of the PROFINET device of the robot (instead of

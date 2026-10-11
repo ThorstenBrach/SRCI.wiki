@@ -95,15 +95,15 @@ PROGRAM Robot
 VAR
   First        : BOOL := TRUE;
   LocalTime    : FB_LocalSystemTime;      // Tc2_Utilities
-  Now          : DT;
+  CurrentDT    : DT;
   SysTime      : SystemTime;
 END_VAR
 
 // current date and time for the time stamps of the library
-LocalTime(sNetID := '', bEnable := TRUE, dwCycle := 1);
-Now                := SYSTEMTIME_TO_DT(LocalTime.systemTime);
-SysTime.SystemDate := DT_TO_DATE(Now);
-SysTime.SystemTime := DT_TO_TOD(Now);
+LocalTime(sNetID := '', bEnable := TRUE, dwCycle := 1, dwOpt := 1, tTimeout := T#2S);
+CurrentDT          := SYSTEMTIME_TO_DT(LocalTime.systemTime);
+SysTime.SystemDate := DT_TO_DATE(CurrentDT);
+SysTime.SystemTime := DT_TO_TOD(CurrentDT);
 
 // configuration, read at the rising edge of Enable of the RobotTask
 IF ( First )
