@@ -1,16 +1,15 @@
-# Kawasaki
+# Kawasaki Robotics
 
-> [!NOTE]
-> Work in progress - more content coming soon.
+Release state of SRCI (see [Robot vendors](Introduction-RobotVendors)): **Broad release**.
 
-## Description
+## PROFINET configuration
 
-Work in progress - more content coming soon.
+The example project of the library contains a configuration with 256-byte input and output
+areas for a Kawasaki robot. Test results are not documented yet.
 
-## Specific SRCI settings
+## Your results
 
-Work in progress - more content coming soon.
-
-## Additional information
-
-Work in progress - more content coming soon.
+Have you used SRCI with a robot of this vendor? Please share what worked and what did not – the
+firmware version, the profile the robot reports, the telegram length, refused parameter values
+and their error codes – as an [issue in the SRCI repository](https://github.com/ThorstenBrach/SRCI/issues).
+The [JAKA page](RobotSpecificInformation-Jaka) shows what is useful to know.

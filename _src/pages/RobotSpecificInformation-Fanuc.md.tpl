@@ -1,16 +1,15 @@
 # Fanuc
 
-> [!NOTE]
-> Work in progress - more content coming soon.
+Release state of SRCI (see [Robot vendors](Introduction-RobotVendors)): **In progress**.
 
-## Description
+## Experience with this library
 
-Work in progress - more content coming soon.
+The Core profile has been tested successfully with a Fanuc robot and the PLC library. Details of
+the configuration are not documented yet.
 
-## Specific SRCI settings
+## Your results
 
-Work in progress - more content coming soon.
-
-## Additional information
-
-Work in progress - more content coming soon.
+Have you used SRCI with a robot of this vendor? Please share what worked and what did not – the
+firmware version, the profile the robot reports, the telegram length, refused parameter values
+and their error codes – as an [issue in the SRCI repository](https://github.com/ThorstenBrach/SRCI/issues).
+The [JAKA page](RobotSpecificInformation-Jaka) shows what is useful to know.

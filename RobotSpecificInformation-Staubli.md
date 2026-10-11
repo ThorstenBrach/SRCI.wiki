@@ -1,16 +1,21 @@
-# Staubli
+# Stäubli
 
-> [!NOTE]
-> Work in progress - more content coming soon.
+Release state of SRCI (see [Robot vendors](Introduction-RobotVendors)): **Broad release**.
 
-## Description
+## Experience with this library
 
-Work in progress - more content coming soon.
+The Core profile has been tested successfully with a Stäubli robot and the PLC library
+(TwinCAT, EL6631).
 
-## Specific SRCI settings
+## PROFINET configuration
 
-Work in progress - more content coming soon.
+The GSDML offers the telegram as one input and one output module of 256 bytes
+(*256 Bytes Input*, *256 Bytes Output*). Link them directly to `RobotInData` / `RobotOutData` and
+set both telegram lengths to 256.
 
-## Additional information
+## Your results
 
-Work in progress - more content coming soon.
+Have you used SRCI with a robot of this vendor? Please share what worked and what did not – the
+firmware version, the profile the robot reports, the telegram length, refused parameter values
+and their error codes – as an [issue in the SRCI repository](https://github.com/ThorstenBrach/SRCI/issues).
+The [JAKA page](RobotSpecificInformation-Jaka) shows what is useful to know.

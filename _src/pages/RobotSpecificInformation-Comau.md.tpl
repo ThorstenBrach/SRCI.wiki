@@ -1,16 +1,32 @@
 # Comau
 
-> [!NOTE]
-> Work in progress - more content coming soon.
+Release state of SRCI (see [Robot vendors](Introduction-RobotVendors)): **Not released anymore**.
 
-## Description
+## PROFINET configuration
 
-Work in progress - more content coming soon.
+The GSDML offers the telegram as **four modules of 64 bytes** in each direction. Link each module
+to its own array and copy them into the 256-byte arrays of the RobotTask in the order of the
+modules – the inputs before the RobotTask, the outputs after it:
 
-## Specific SRCI settings
+```iecst
+// before the RobotTask
+SysDepMemCpy(ADR(RobotIn[0]),   ADR(ComauIn1), 64);
+SysDepMemCpy(ADR(RobotIn[64]),  ADR(ComauIn2), 64);
+SysDepMemCpy(ADR(RobotIn[128]), ADR(ComauIn3), 64);
+SysDepMemCpy(ADR(RobotIn[192]), ADR(ComauIn4), 64);
 
-Work in progress - more content coming soon.
+// ... command blocks, RobotTask ...
 
-## Additional information
+// after the RobotTask
+SysDepMemCpy(ADR(ComauOut1), ADR(RobotOut[0]),   64);
+SysDepMemCpy(ADR(ComauOut2), ADR(RobotOut[64]),  64);
+SysDepMemCpy(ADR(ComauOut3), ADR(RobotOut[128]), 64);
+SysDepMemCpy(ADR(ComauOut4), ADR(RobotOut[192]), 64);
+```
 
-Work in progress - more content coming soon.
+## Your results
+
+Have you used SRCI with a robot of this vendor? Please share what worked and what did not – the
+firmware version, the profile the robot reports, the telegram length, refused parameter values
+and their error codes – as an [issue in the SRCI repository](https://github.com/ThorstenBrach/SRCI/issues).
+The [JAKA page](RobotSpecificInformation-Jaka) shows what is useful to know.
