@@ -16,7 +16,7 @@ and the first motion – the code there works in CODESYS as well, except the sys
 | PLC | CODESYS V3.5 with a runtime, e.g. CODESYS Control Win, Control for Linux or a PLC with CODESYS runtime |
 | PROFINET controller | **CODESYS PROFINET Controller SL** (licensed per target) |
 | Robot | robot controller with the SRCI option of the vendor and its **GSDML** file |
-| Library | `RobotLibrary.library` and `RobotLibrarySysDep_3S.library` from the [SRCI repository](https://github.com/ThorstenBrach/SRCI) |
+| Library | `RobotLibrary.library` and `RobotLibrarySysDep_3S.library` from the [SRCI repository](https://github.com/ThorstenBrach/SRCI_CLIENT_PLC) |
 
 ## 1. Install the library
 
@@ -86,7 +86,7 @@ Log in, start the application and watch the same variables as in TwinCAT: `Robot
 `SystemLog`. The [Error IDs](Reference-ErrorIDs#first-aid) list the typical problems at start-up.
 
 An example project for CODESYS is in the
-[SRCI repository](https://github.com/ThorstenBrach/SRCI/tree/main/Example) (`Example/Codesys`).
+[SRCI repository](https://github.com/ThorstenBrach/SRCI_CLIENT_PLC/tree/main/Example) (`Example/Codesys`).
 
 ## Next steps
 

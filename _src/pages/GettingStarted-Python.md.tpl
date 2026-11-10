@@ -15,7 +15,7 @@ set the inputs, start the block, wait for the result.
 |---|---|
 | Python | 3.12 or newer, Windows or Linux; no further packages |
 | Package | `srci-client` (import `srci`) from [SRCI_CLIENT_PY](https://github.com/ThorstenBrach/SRCI_CLIENT_PY) |
-| Connection | a PLC as TCP/IP bridge to the fieldbus of the robot ([SRCI_TcpIp_Bridge](https://github.com/ThorstenBrach/SRCI_TcpIp_Bridge), TwinCAT or CODESYS), or a robot that offers SRCI directly over TCP |
+| Connection | a PLC as TCP/IP bridge to the fieldbus of the robot ([SRCI_SERVER_BRIDGE_TCP_IP](https://github.com/ThorstenBrach/SRCI_SERVER_BRIDGE_TCP_IP), TwinCAT or CODESYS), or a robot that offers SRCI directly over TCP |
 
 ## 1. Install
 
@@ -167,4 +167,4 @@ joint moves and a blended rectangle, a tour through every function of the Core p
 first steps with a real robot behind a TwinCAT bridge.
 
 For a graphical teach pendant built on this library see
-[SRCI_PY_HMI](https://github.com/ThorstenBrach/SRCI_PY_HMI).
+[SRCI_CLIENT_PY_HMI](https://github.com/ThorstenBrach/SRCI_CLIENT_PY_HMI).

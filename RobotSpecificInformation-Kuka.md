@@ -11,5 +11,5 @@ the configuration are not documented yet.
 
 Have you used SRCI with a robot of this vendor? Please share what worked and what did not – the
 firmware version, the profile the robot reports, the telegram length, refused parameter values
-and their error codes – as an [issue in the SRCI repository](https://github.com/ThorstenBrach/SRCI/issues).
+and their error codes – as an [issue in the SRCI repository](https://github.com/ThorstenBrach/SRCI_CLIENT_PLC/issues).
 The [JAKA page](RobotSpecificInformation-Jaka) shows what is useful to know.

@@ -15,7 +15,7 @@ assumes a robot controller with SRCI on PROFINET; for other fieldbuses only step
 | PLC | TwinCAT 3.1 (XAE and a runtime, e.g. the PC itself or an embedded PC) |
 | PROFINET controller | an **EL6631** EtherCAT terminal, or **TF6271** (PROFINET controller on an Ethernet port of the PC) |
 | Robot | robot controller with the SRCI option of the vendor and its **GSDML** file |
-| Library | `RobotLibrary.library` and `RobotLibrarySysDep_Tc.library` from the [SRCI repository](https://github.com/ThorstenBrach/SRCI) (root folder or the latest release) |
+| Library | `RobotLibrary.library` and `RobotLibrarySysDep_Tc.library` from the [SRCI repository](https://github.com/ThorstenBrach/SRCI_CLIENT_PLC) (root folder or the latest release) |
 
 ## 1. Install the library
 
@@ -207,7 +207,7 @@ END_CASE
 | `MessageLog` | the messages of the robot and of the library, newest first |
 | `SystemLog` | the log of the library (commands, responses, errors) |
 
-The [example project](https://github.com/ThorstenBrach/SRCI/tree/main/Example) in the repository
+The [example project](https://github.com/ThorstenBrach/SRCI_CLIENT_PLC/tree/main/Example) in the repository
 contains a complete TwinCAT program with an example for every block of the Core and Extended
 profile and a logger that writes the log into a file.
 

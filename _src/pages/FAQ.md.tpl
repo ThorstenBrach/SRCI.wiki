@@ -44,7 +44,7 @@ block belongs to the robot whose `AxesGroup` it gets.
 **Can Python talk to the robot without a PLC?**
 Only if the robot controller offers SRCI over TCP/IP. Usually the robot is a PROFINET device; then
 a PLC is needed as bridge between TCP/IP and PROFINET (see
-[SRCI_TcpIp_Bridge](https://github.com/ThorstenBrach/SRCI_TcpIp_Bridge)).
+[SRCI_SERVER_BRIDGE_TCP_IP](https://github.com/ThorstenBrach/SRCI_SERVER_BRIDGE_TCP_IP)).
 
 ## Motion
 
@@ -84,6 +84,6 @@ part of the public packages. Without a robot you can still run your program agai
 ## Help
 
 Report problems and questions as an issue in the
-[SRCI repository](https://github.com/ThorstenBrach/SRCI/issues) (PLC library and wiki) or in
+[SRCI repository](https://github.com/ThorstenBrach/SRCI_CLIENT_PLC/issues) (PLC library and wiki) or in
 [SRCI_CLIENT_PY](https://github.com/ThorstenBrach/SRCI_CLIENT_PY/issues) (Python). The log of the
 library (`SystemLog`) and the messages of the robot (`MessageLog`) help a lot.

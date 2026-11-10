@@ -66,4 +66,4 @@ to look when a parameter that works on one robot is refused by another.
 > profile has been run with the PLC library or the Python client.
 
 Your experience with a robot helps others: please report it as an
-[issue in the SRCI repository](https://github.com/ThorstenBrach/SRCI/issues).
+[issue in the SRCI repository](https://github.com/ThorstenBrach/SRCI_CLIENT_PLC/issues).

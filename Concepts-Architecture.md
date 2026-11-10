@@ -59,7 +59,7 @@ SRCI only needs a way to exchange a block of bytes consistently in both directio
 most common carrier (the robot controller is an IO device of the PLC), but the same telegrams can
 travel over other fieldbuses or over TCP/IP. The Python client uses TCP: either directly to a robot
 that offers SRCI over TCP, or to a PLC that forwards the telegrams to the fieldbus
-([SRCI_TcpIp_Bridge](https://github.com/ThorstenBrach/SRCI_TcpIp_Bridge)).
+([SRCI_SERVER_BRIDGE_TCP_IP](https://github.com/ThorstenBrach/SRCI_SERVER_BRIDGE_TCP_IP)).
 
 ```mermaid
 flowchart LR
