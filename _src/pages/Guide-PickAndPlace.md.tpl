@@ -261,6 +261,26 @@ part ends with an exact stop. See [Motion parameters](Concepts-MotionParameters)
 [Function block behavior](Concepts-FunctionBlockBehavior#several-motions-in-a-row-the-buffer) for
 the buffer.
 
+## Shorter: one block per transfer
+
+If the robot offers it (Optional profile), {{fb MC_MovePickPlaceLinearFB}} or
+{{fb MC_MovePickPlaceDirectFB}} does up – across – down in **one** command: from the current
+position up by `DepartOffset`, over to the target plus `ApproachOffset`, and down to the target,
+with rounded corners. The chain then needs one motion step per transfer instead of three:
+
+```iecst
+// at the pick position, gripper closed: transfer to the place position
+ToPlace.ParCmd.TargetPosition      := PlacePos;
+ToPlace.ParCmd.DepartOffset.Z      := -100.0;
+ToPlace.ParCmd.ApproachOffset.Z    := -100.0;
+ToPlace.ParCmd.AuxCornerDistance_1 := 30.0;     // round off the corners
+ToPlace.ParCmd.AuxCornerDistance_2 := 30.0;
+ToPlace.ParCmd.VelocityCoefficient := 0.3;      // up and down slower
+ToPlace.Execute := TRUE;
+```
+
+The step chain above uses blocks of the Core and Extended profiles (offset and relative motions, digital outputs); check `RCSupportedFunctions` of your robot, see [Profiles](Concepts-Profiles).
+
 ## The same cell in Python
 
 ```python
