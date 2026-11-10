@@ -87,6 +87,44 @@ How the outputs of MC_ReadRobotReferenceDynamicsFB follow `Execute`. Each column
 
 ## Examples
 
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  ReadRef   : MC_ReadRobotReferenceDynamicsFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+ReadRef(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT ReadRef.Busy  ) AND
+          ( NOT ReadRef.Error ))
+      THEN
+        ReadRef.Execute := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( ReadRef.Done )
+      THEN
+        Velocity100Percent := ReadRef.OutCmd.DynamicValues.VelocityReference;  // mm/s at 100 %
+        ReadRef.Execute := FALSE;
+        Step := 30;
+      ELSIF ( ReadRef.Error )
+      THEN
+        ReadRef.Execute := FALSE;
+        Step := 900;                // error handling, see ReadRef.ErrorID
+      END_IF
+END_CASE
+```
+
 ### Python
 
 ```python

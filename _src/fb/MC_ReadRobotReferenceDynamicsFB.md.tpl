@@ -12,6 +12,11 @@ stored in the PLC copy (`ReferenceDynamics` of the {{fb MC_RobotTaskFB}}, in Pyt
 
 ## Examples
 
+<!-- st ReadRef -->
+<!-- done -->
+Velocity100Percent := ReadRef.OutCmd.DynamicValues.VelocityReference;  // mm/s at 100 %
+<!-- /st -->
+
 ### Python
 
 ```python

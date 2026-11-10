@@ -29,6 +29,14 @@ motion before it in the buffer). The same arc can so be repeated at any place.
 
 ## Examples
 
+<!-- st Half -->
+Half.ParCmd.ReferenceType := ReferenceType.FRAME;  // half circle, diameter 100 mm, in the frame
+Half.ParCmd.CircMode      := CircMode.BORDER;
+Half.ParCmd.AuxPoint.X    := 50.0;
+Half.ParCmd.AuxPoint.Y    := 50.0;
+Half.ParCmd.EndPoint.X    := 100.0;
+<!-- /st -->
+
 ### Python
 
 ```python

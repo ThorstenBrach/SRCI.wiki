@@ -8,6 +8,17 @@
 
 ![MC_ReadAnalogOutputFB](images/fb/MC_ReadAnalogOutputFB.svg)
 
+## How it works
+
+Reads the current value of one **analog output** of the robot controller – the counterpart of
+[MC_WriteAnalogOutputFB](FunctionBlocks-Write-MC_WriteAnalogOutputFB). `ParCmd.Index` (1 … 32, must be set) selects the output,
+`OutCmd.Value` returns the value with its `Unit` (`VOLT` or `AMPERE`).
+
+- Useful to check what the robot program or a trigger action has written, or to show the value
+  on an HMI.
+- With `ListenerID` > 0 the read waits for a trigger and then reports `InvocationCounter` and
+  `OriginID` (see [Triggers](Concepts-Triggers)).
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_ReadAnalogOutputFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -87,3 +98,60 @@ How the outputs of MC_ReadAnalogOutputFB follow `Execute`. Each column is one cy
 
 With `ProcessingMode` *continuous* the block behaves like an Enable block while `Execute` stays TRUE: changed parameters are sent again (`ParameterAccepted`).
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Aout      : MC_ReadAnalogOutputFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Aout(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Aout.Busy  ) AND
+          ( NOT Aout.Error ))
+      THEN
+        Aout.ParCmd.Index := 1;
+        Aout.Execute      := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( Aout.Done )
+      THEN
+        ActualSetpoint := Aout.OutCmd.Value;
+        Aout.Execute := FALSE;
+        Step := 30;
+      ELSIF (( Aout.Error          ) OR
+             ( Aout.CommandAborted ))
+      THEN
+        Aout.Execute := FALSE;
+        Step := 900;                // error handling, see Aout.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_ReadAnalogOutputFB
+
+aout = MC_ReadAnalogOutputFB()
+aout.ParCmd.Index = 1
+out = client.execute(aout).OutCmd
+print(out.Value, out.Unit.name)
+```
+
+## See also
+
+[MC_WriteAnalogOutputFB](FunctionBlocks-Write-MC_WriteAnalogOutputFB) · [MC_ReadAnalogInputFB](FunctionBlocks-Read-MC_ReadAnalogInputFB)

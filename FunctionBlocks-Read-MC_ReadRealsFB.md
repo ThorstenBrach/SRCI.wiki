@@ -100,6 +100,46 @@ With `ProcessingMode` *continuous* the block behaves like an Enable block while 
 
 ## Examples
 
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  ReadReal  : MC_ReadRealsFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+ReadReal(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT ReadReal.Busy  ) AND
+          ( NOT ReadReal.Error ))
+      THEN
+        ReadReal.ParCmd.Index[0] := 1;
+        ReadReal.Execute         := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( ReadReal.Done )
+      THEN
+        MeasuredHeight := ReadReal.OutCmd.Values[0];
+        ReadReal.Execute := FALSE;
+        Step := 30;
+      ELSIF (( ReadReal.Error          ) OR
+             ( ReadReal.CommandAborted ))
+      THEN
+        ReadReal.Execute := FALSE;
+        Step := 900;                // error handling, see ReadReal.ErrorID
+      END_IF
+END_CASE
+```
+
 ### Python
 
 ```python

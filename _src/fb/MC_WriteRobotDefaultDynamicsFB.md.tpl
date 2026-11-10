@@ -12,6 +12,13 @@ not want to change is passed as a negative number.
 
 ## Examples
 
+<!-- st WriteDefaults -->
+WriteDefaults.ParCmd.DynamicValues.VelocityRate     := 30.0;  // % - all motions with VelocityRate -1
+WriteDefaults.ParCmd.DynamicValues.AccelerationRate := -1.0;  // unchanged
+WriteDefaults.ParCmd.DynamicValues.DecelerationRate := -1.0;
+WriteDefaults.ParCmd.DynamicValues.JerkRate         := -1.0;
+<!-- /st -->
+
 ### Python
 
 ```python

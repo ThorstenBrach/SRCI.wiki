@@ -8,6 +8,32 @@
 
 ![MC_SafeReferencingFB](images/fb/MC_SafeReferencingFB.svg)
 
+## How it works
+
+Runs the **safe referencing** of the robot: the robot moves to a safe reference position and the
+safety controller checks there that the measured position of the axes is correct (with a sensor
+or a confirmation of the user). Many safety controllers ask for it after a restart or at fixed
+intervals; until it is done, safe functions may be limited.
+
+- `ParCmd.JointPosition`: the reference position to move to, usually read with
+  [MC_ReadSafeReferencePositionFB](FunctionBlocks-Additional-MC_ReadSafeReferencePositionFB).
+- `MaximumDistance` [mm] > 0 refuses the motion if the TCP is farther away than this – a protection
+  against unexpected long moves; `0` means the robot must already stand there; `< 0` (default)
+  no limit.
+- Speed and `ToolNo` as for a motion; the command is buffered like a motion (`AbortingMode`,
+  `SequenceFlag`).
+- `OutCmd.Status` tells how far the referencing is:
+
+| Status | Meaning | What to do |
+|---|---|---|
+| 0 | not started | – |
+| 1 | in progress | wait |
+| 2 | completed for all required positions | done |
+| 3 | another position needs to be referenced | run the block again with the next position |
+| 4 | the user has to confirm something | confirm at the robot, then go on |
+
+With several reference positions, execute the block once per position until `Status` = 2.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_SafeReferencingFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -87,3 +113,73 @@ How the outputs of MC_SafeReferencingFB follow `Execute`. Each column is one cyc
 
 ![MC_SafeReferencingFB: error](images/timing/fb/MC_SafeReferencingFB_error.svg)
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  SafeRef   : MC_SafeReferencingFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+SafeRef(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT SafeRef.Busy  ) AND
+          ( NOT SafeRef.Error ))
+      THEN
+        SafeRef.ParCmd.JointPosition   := RefPos[RefIndex];
+        SafeRef.ParCmd.MaximumDistance := 200.0;      // refuse if more than 200 mm away
+        SafeRef.ParCmd.VelocityRate    := 20.0;
+        SafeRef.Execute                := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( SafeRef.Done )
+      THEN
+        CASE SafeRef.OutCmd.Status OF
+        2: Referenced := TRUE;
+        3: RefIndex   := RefIndex + 1;              // next position, execute again
+        END_CASE
+        SafeRef.Execute := FALSE;
+        Step := 30;
+      ELSIF (( SafeRef.Error          ) OR
+             ( SafeRef.CommandAborted ))
+      THEN
+        SafeRef.Execute := FALSE;
+        Step := 900;                // error handling, see SafeRef.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_SafeReferencingFB
+
+for position in positions:                    # from MC_ReadSafeReferencePositionFB
+    ref = MC_SafeReferencingFB()
+    ref.ParCmd.JointPosition = position
+    ref.ParCmd.MaximumDistance = 200.0
+    ref.ParCmd.VelocityRate = 20.0
+    status = client.execute(ref, timeout=120.0).OutCmd.Status
+    if status == 2:
+        break
+```
+
+> [!CAUTION]
+> The robot moves. Check the reference position and the way to it before the first run, and use
+> a low speed.
+
+## See also
+
+[MC_ReadSafeReferencePositionFB](FunctionBlocks-Additional-MC_ReadSafeReferencePositionFB) · [MC_BrakeTestFB](FunctionBlocks-Additional-MC_BrakeTestFB) · [Operation modes and safety](Concepts-OperationModes)

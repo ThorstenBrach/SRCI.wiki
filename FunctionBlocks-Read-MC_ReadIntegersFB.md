@@ -100,6 +100,47 @@ With `ProcessingMode` *continuous* the block behaves like an Enable block while 
 
 ## Examples
 
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  ReadInt   : MC_ReadIntegersFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+ReadInt(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT ReadInt.Busy  ) AND
+          ( NOT ReadInt.Error ))
+      THEN
+        ReadInt.ParCmd.Index[0] := 1;
+        ReadInt.ParCmd.Index[1] := 2;
+        ReadInt.Execute         := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( ReadInt.Done )
+      THEN
+        PartCount := ReadInt.OutCmd.Values[0];
+        ReadInt.Execute := FALSE;
+        Step := 30;
+      ELSIF (( ReadInt.Error          ) OR
+             ( ReadInt.CommandAborted ))
+      THEN
+        ReadInt.Execute := FALSE;
+        Step := 900;                // error handling, see ReadInt.ErrorID
+      END_IF
+END_CASE
+```
+
 ### Python
 
 ```python

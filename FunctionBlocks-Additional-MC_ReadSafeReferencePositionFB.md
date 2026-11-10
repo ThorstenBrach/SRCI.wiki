@@ -8,6 +8,20 @@
 
 ![MC_ReadSafeReferencePositionFB](images/fb/MC_ReadSafeReferencePositionFB.svg)
 
+## How it works
+
+Reads a **safe reference position** of the robot. These joint positions are defined during the
+safety commissioning of the robot; the safety controller uses them to check that the position
+measurement of the axes is still correct. The block only reads – it does not move the robot.
+
+- `ParCmd.Index` (1 … n) selects the position; `0` is invalid.
+- `OutCmd.Position` returns the joint position, `OutCmd.NumberOfPositions` how many reference
+  positions are defined (0: none).
+- The command runs in the parallel buffer: it works while motions are running and without power.
+
+Typical use: read all reference positions once (Index 1 … `NumberOfPositions`) and hand each of
+them to [MC_SafeReferencingFB](FunctionBlocks-Additional-MC_SafeReferencingFB).
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_ReadSafeReferencePositionFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -76,3 +90,64 @@ How the outputs of MC_ReadSafeReferencePositionFB follow `Execute`. Each column 
 
 ![MC_ReadSafeReferencePositionFB: error](images/timing/fb/MC_ReadSafeReferencePositionFB_error.svg)
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  ReadRef   : MC_ReadSafeReferencePositionFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+ReadRef(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT ReadRef.Busy  ) AND
+          ( NOT ReadRef.Error ))
+      THEN
+        ReadRef.ParCmd.Index := 1;
+        ReadRef.Execute      := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( ReadRef.Done )
+      THEN
+        RefPos[1]      := ReadRef.OutCmd.Position;
+        RefPosCount    := ReadRef.OutCmd.NumberOfPositions;
+        ReadRef.Execute := FALSE;
+        Step := 30;
+      ELSIF ( ReadRef.Error )
+      THEN
+        ReadRef.Execute := FALSE;
+        Step := 900;                // error handling, see ReadRef.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_ReadSafeReferencePositionFB
+
+read = MC_ReadSafeReferencePositionFB()
+read.ParCmd.Index = 1
+out = client.execute(read).OutCmd
+positions = [out.Position]
+for index in range(2, out.NumberOfPositions + 1):
+    read = MC_ReadSafeReferencePositionFB()
+    read.ParCmd.Index = index
+    positions.append(client.execute(read).OutCmd.Position)
+```
+
+## See also
+
+[MC_SafeReferencingFB](FunctionBlocks-Additional-MC_SafeReferencingFB) · [MC_BrakeTestFB](FunctionBlocks-Additional-MC_BrakeTestFB) · [Operation modes and safety](Concepts-OperationModes)

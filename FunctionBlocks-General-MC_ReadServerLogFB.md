@@ -8,6 +8,24 @@
 
 ![MC_ReadServerLogFB](images/fb/MC_ReadServerLogFB.svg)
 
+## How it works
+
+Reads a **server log** of the robot controller into the array `LogFile`, one text line (CSV) per
+element. The first line is the header of the log.
+
+- `ParCmd.ServerLogID` selects the log: `-1` (default) the latest, `> 0` the one created with
+  [MC_CreateServerLogFB](FunctionBlocks-General-MC_CreateServerLogFB).
+- `StartLine` is the first line to transfer (1 = header); `ContextFilter` limits the lines to some
+  contexts (all 0: no filter).
+- The block ends with `Done` when the end of the log is reached (`EndOfLogReached`) or when
+  `LogFile` is full. Then `ReceivedLogLines` lines are in `LogFile`; to read on, execute it again
+  with `StartLine` = `LogLine` + 1.
+- `AvailableLogLines` / `AvailableFilteredLogLines` tell how long the log is, `Progress` how much
+  is transferred.
+- A log can be long and the transfer takes many cycles. Size `LogFile` to what you really want to
+  see.
+- The command runs in the parallel buffer: it works while motions are running and without power.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_ReadServerLogFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -85,3 +103,35 @@ How the outputs of MC_ReadServerLogFB follow `Execute`. Each column is one cycle
 
 ![MC_ReadServerLogFB: error](images/timing/fb/MC_ReadServerLogFB_error.svg)
 
+
+## Examples
+
+```iecst
+VAR
+  LogLines : ARRAY [1..200] OF STRING(RobotLibraryParameter.LOG_LINE_LEN);
+  ReadLog  : MC_ReadServerLogFB;
+END_VAR
+
+ReadLog.ParCmd.ServerLogID := LastLogID;     // from MC_CreateServerLogFB
+ReadLog(AxesGroup := AxesGroup, Execute := ReadLogStart, LogFile := LogLines);
+IF ReadLog.Done THEN
+  ReadLogStart := FALSE;                      // ReadLog.OutCmd.ReceivedLogLines lines in LogLines
+END_IF
+```
+
+### Python
+
+```python
+from srci.fb import MC_ReadServerLogFB
+
+read = MC_ReadServerLogFB()
+read.ParCmd.ServerLogID = log_id
+read.LogFile = [""] * 200
+client.execute(read, timeout=60.0)
+for line in read.LogFile[: read.OutCmd.ReceivedLogLines]:
+    print(line)
+```
+
+## See also
+
+[MC_CreateServerLogFB](FunctionBlocks-General-MC_CreateServerLogFB) · [MC_ReadMessagesFB](FunctionBlocks-Read-MC_ReadMessagesFB) · [Diagnostics](Concepts-Diagnostics)

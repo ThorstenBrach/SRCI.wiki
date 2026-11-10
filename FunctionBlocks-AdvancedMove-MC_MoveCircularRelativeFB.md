@@ -133,6 +133,49 @@ How the outputs of MC_MoveCircularRelativeFB follow `Execute`. Each column is on
 
 ## Examples
 
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Half      : MC_MoveCircularRelativeFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Half(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Half.Busy  ) AND
+          ( NOT Half.Error ))
+      THEN
+        Half.ParCmd.ReferenceType := ReferenceType.FRAME;  // half circle, diameter 100 mm, in the frame
+        Half.ParCmd.CircMode      := CircMode.BORDER;
+        Half.ParCmd.AuxPoint.X    := 50.0;
+        Half.ParCmd.AuxPoint.Y    := 50.0;
+        Half.ParCmd.EndPoint.X    := 100.0;
+        Half.Execute              := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( Half.Done )
+      THEN
+        Half.Execute := FALSE;
+        Step := 30;
+      ELSIF (( Half.Error          ) OR
+             ( Half.CommandAborted ))
+      THEN
+        Half.Execute := FALSE;
+        Step := 900;                // error handling, see Half.ErrorID
+      END_IF
+END_CASE
+```
+
 ### Python
 
 ```python

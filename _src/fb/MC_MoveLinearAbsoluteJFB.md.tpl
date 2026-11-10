@@ -14,6 +14,11 @@ tool `ToolNo` and then moves linearly.
 
 ## Examples
 
+<!-- st MoveJ -->
+MoveJ.ParCmd.JointPosition    := TaughtJoints;    // joint values, the path is a straight line
+MoveJ.ParCmd.JointPosition.J1 := TaughtJoints.J1 + 10.0;
+<!-- /st -->
+
 ### Python
 
 ```python

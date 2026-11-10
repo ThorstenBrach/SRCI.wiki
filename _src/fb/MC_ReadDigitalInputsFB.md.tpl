@@ -13,6 +13,13 @@ a byte address (1 = inputs 1 … 8 of that byte, as numbered by the robot), `Out
 
 ## Examples
 
+<!-- st Din -->
+Din.ParCmd.Index[0] := 1;                          // byte 1
+Din.ParCmd.Index[1] := 2;                          // byte 2
+<!-- done -->
+PartPresent := Din.OutCmd.Values[0].0;             // input 1 of byte 1
+<!-- /st -->
+
 ### Python
 
 ```python

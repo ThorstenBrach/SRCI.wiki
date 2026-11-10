@@ -19,6 +19,10 @@ possible, but not straight.
 
 ## Examples
 
+<!-- st Away -->
+Away.ParCmd.Distance.X := -200.0;                  // 200 mm back along the tool X axis
+<!-- /st -->
+
 ### Python
 
 ```python

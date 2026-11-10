@@ -100,6 +100,46 @@ With `ProcessingMode` *continuous* the block behaves like an Enable block while 
 
 ## Examples
 
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Dout      : MC_ReadDigitalOutputsFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Dout(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Dout.Busy  ) AND
+          ( NOT Dout.Error ))
+      THEN
+        Dout.ParCmd.Index[0] := 1;
+        Dout.Execute         := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( Dout.Done )
+      THEN
+        GripperClosed := Dout.OutCmd.Values[0].0;
+        Dout.Execute := FALSE;
+        Step := 30;
+      ELSIF (( Dout.Error          ) OR
+             ( Dout.CommandAborted ))
+      THEN
+        Dout.Execute := FALSE;
+        Step := 900;                // error handling, see Dout.ErrorID
+      END_IF
+END_CASE
+```
+
 ### Python
 
 ```python

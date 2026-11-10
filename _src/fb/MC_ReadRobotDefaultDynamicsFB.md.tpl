@@ -11,6 +11,11 @@ stored in the PLC copy (`DefaultDynamics` of the {{fb MC_RobotTaskFB}}, in Pytho
 
 ## Examples
 
+<!-- st ReadDefaults -->
+<!-- done -->
+DefaultVelocity := ReadDefaults.OutCmd.DynamicValues.VelocityRate;   // %
+<!-- /st -->
+
 ### Python
 
 ```python

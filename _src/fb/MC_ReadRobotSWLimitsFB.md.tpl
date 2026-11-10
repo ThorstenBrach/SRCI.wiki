@@ -16,6 +16,12 @@ Writing the limits (`MC_WriteRobotSWLimitsFB`) belongs to the Optional profile.
 
 ## Examples
 
+<!-- st ReadLimits -->
+<!-- done -->
+J1Min := ReadLimits.OutCmd.LimitValues.J1LowerLimit;
+J1Max := ReadLimits.OutCmd.LimitValues.J1UpperLimit;
+<!-- /st -->
+
 ### Python
 
 ```python

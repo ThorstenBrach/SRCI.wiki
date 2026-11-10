@@ -13,6 +13,12 @@ a register number, `OutCmd.Values[i]` returns the value. Unused entries have `In
 
 ## Examples
 
+<!-- st ReadReal -->
+ReadReal.ParCmd.Index[0] := 1;
+<!-- done -->
+MeasuredHeight := ReadReal.OutCmd.Values[0];
+<!-- /st -->
+
 ### Python
 
 ```python

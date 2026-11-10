@@ -92,6 +92,45 @@ How the outputs of MC_ReadRobotSWLimitsFB follow `Execute`. Each column is one c
 
 ## Examples
 
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup  : AxesGroup;
+  ReadLimits : MC_ReadRobotSWLimitsFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+ReadLimits(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT ReadLimits.Busy  ) AND
+          ( NOT ReadLimits.Error ))
+      THEN
+        ReadLimits.Execute := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( ReadLimits.Done )
+      THEN
+        J1Min := ReadLimits.OutCmd.LimitValues.J1LowerLimit;
+        J1Max := ReadLimits.OutCmd.LimitValues.J1UpperLimit;
+        ReadLimits.Execute := FALSE;
+        Step := 30;
+      ELSIF ( ReadLimits.Error )
+      THEN
+        ReadLimits.Execute := FALSE;
+        Step := 900;                // error handling, see ReadLimits.ErrorID
+      END_IF
+END_CASE
+```
+
 ### Python
 
 ```python

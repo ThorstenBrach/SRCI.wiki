@@ -90,6 +90,48 @@ How the outputs of MC_WriteRobotDefaultDynamicsFB follow `Execute`. Each column 
 
 ## Examples
 
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup     : AxesGroup;
+  WriteDefaults : MC_WriteRobotDefaultDynamicsFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+WriteDefaults(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT WriteDefaults.Busy  ) AND
+          ( NOT WriteDefaults.Error ))
+      THEN
+        WriteDefaults.ParCmd.DynamicValues.VelocityRate     := 30.0;  // % - all motions with VelocityRate -1
+        WriteDefaults.ParCmd.DynamicValues.AccelerationRate := -1.0;  // unchanged
+        WriteDefaults.ParCmd.DynamicValues.DecelerationRate := -1.0;
+        WriteDefaults.ParCmd.DynamicValues.JerkRate         := -1.0;
+        WriteDefaults.Execute                               := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( WriteDefaults.Done )
+      THEN
+        WriteDefaults.Execute := FALSE;
+        Step := 30;
+      ELSIF (( WriteDefaults.Error          ) OR
+             ( WriteDefaults.CommandAborted ))
+      THEN
+        WriteDefaults.Execute := FALSE;
+        Step := 900;                // error handling, see WriteDefaults.ErrorID
+      END_IF
+END_CASE
+```
+
 ### Python
 
 ```python

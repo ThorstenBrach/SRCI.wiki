@@ -26,6 +26,13 @@ Because the block stays enabled, a change of the parameters during operation is 
 
 ## Examples
 
+The RobotTask runs this block itself; the result is in the axes group:
+
+```iecst
+ToolsOnRobot := AxesGroup.State.ConfigurationData.HighestToolIndex;
+AcrEntries   := AxesGroup.State.ConfigurationData.LengthACR;
+```
+
 ### Python
 
 ```python

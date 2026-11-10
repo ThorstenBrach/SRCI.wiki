@@ -86,6 +86,44 @@ How the outputs of MC_ReadRobotDefaultDynamicsFB follow `Execute`. Each column i
 
 ## Examples
 
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup    : AxesGroup;
+  ReadDefaults : MC_ReadRobotDefaultDynamicsFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+ReadDefaults(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT ReadDefaults.Busy  ) AND
+          ( NOT ReadDefaults.Error ))
+      THEN
+        ReadDefaults.Execute := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( ReadDefaults.Done )
+      THEN
+        DefaultVelocity := ReadDefaults.OutCmd.DynamicValues.VelocityRate;   // %
+        ReadDefaults.Execute := FALSE;
+        Step := 30;
+      ELSIF ( ReadDefaults.Error )
+      THEN
+        ReadDefaults.Execute := FALSE;
+        Step := 900;                // error handling, see ReadDefaults.ErrorID
+      END_IF
+END_CASE
+```
+
 ### Python
 
 ```python

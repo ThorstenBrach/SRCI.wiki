@@ -115,6 +115,46 @@ How the outputs of MC_MoveDirectOffsetFB follow `Execute`. Each column is one cy
 
 ## Examples
 
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Above     : MC_MoveDirectOffsetFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Above(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Above.Busy  ) AND
+          ( NOT Above.Error ))
+      THEN
+        Above.ParCmd.ReferencePosition := PickPos;
+        Above.ParCmd.Offset.Z          := -150.0;          // 150 mm above the pick position (tool Z down)
+        Above.Execute                  := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( Above.Done )
+      THEN
+        Above.Execute := FALSE;
+        Step := 30;
+      ELSIF (( Above.Error          ) OR
+             ( Above.CommandAborted ))
+      THEN
+        Above.Execute := FALSE;
+        Step := 900;                // error handling, see Above.ErrorID
+      END_IF
+END_CASE
+```
+
 ### Python
 
 ```python

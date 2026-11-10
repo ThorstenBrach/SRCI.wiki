@@ -116,6 +116,45 @@ How the outputs of MC_MoveDirectRelativeFB follow `Execute`. Each column is one 
 
 ## Examples
 
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  Away      : MC_MoveDirectRelativeFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+Away(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT Away.Busy  ) AND
+          ( NOT Away.Error ))
+      THEN
+        Away.ParCmd.Distance.X := -200.0;                  // 200 mm back along the tool X axis
+        Away.Execute           := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( Away.Done )
+      THEN
+        Away.Execute := FALSE;
+        Step := 30;
+      ELSIF (( Away.Error          ) OR
+             ( Away.CommandAborted ))
+      THEN
+        Away.Execute := FALSE;
+        Step := 900;                // error handling, see Away.ErrorID
+      END_IF
+END_CASE
+```
+
 ### Python
 
 ```python

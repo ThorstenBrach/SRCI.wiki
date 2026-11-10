@@ -13,6 +13,13 @@ a register number, `OutCmd.Values[i]` returns the value. Unused entries have `In
 
 ## Examples
 
+<!-- st ReadInt -->
+ReadInt.ParCmd.Index[0] := 1;
+ReadInt.ParCmd.Index[1] := 2;
+<!-- done -->
+PartCount := ReadInt.OutCmd.Values[0];
+<!-- /st -->
+
 ### Python
 
 ```python

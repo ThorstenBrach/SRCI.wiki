@@ -16,6 +16,11 @@ position and an offset – the fast variant of {{fb MC_MoveLinearOffsetFB}} for 
 
 ## Examples
 
+<!-- st Above -->
+Above.ParCmd.ReferencePosition := PickPos;
+Above.ParCmd.Offset.Z          := -150.0;          // 150 mm above the pick position (tool Z down)
+<!-- /st -->
+
 ### Python
 
 ```python

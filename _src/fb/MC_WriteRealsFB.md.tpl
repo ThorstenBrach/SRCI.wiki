@@ -15,6 +15,11 @@ a register number, `ParCmd.Values[i]` is the new value. Unused entries have `Ind
 
 ## Examples
 
+<!-- st WriteReal -->
+WriteReal.ParCmd.Index[0]  := 1;
+WriteReal.ParCmd.Values[0] := 12.5;
+<!-- /st -->
+
 ### Python
 
 ```python

@@ -99,6 +99,13 @@ How the outputs of MC_ReadRobotDataFB follow `Execute`. Each column is one cycle
 
 ## Examples
 
+The RobotTask reads the robot data once while connecting; read them from the axes group:
+
+```iecst
+Manufacturer := AxesGroup.State.RobotData.RCManufacturer;
+CycleTime    := AxesGroup.State.RobotData.InterpreterCycleTime;
+```
+
 ### Python
 
 ```python

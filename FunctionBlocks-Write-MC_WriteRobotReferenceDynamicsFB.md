@@ -92,6 +92,48 @@ How the outputs of MC_WriteRobotReferenceDynamicsFB follow `Execute`. Each colum
 
 ## Examples
 
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  WriteRef  : MC_WriteRobotReferenceDynamicsFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+WriteRef(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT WriteRef.Busy  ) AND
+          ( NOT WriteRef.Error ))
+      THEN
+        WriteRef.ParCmd.DynamicValues.VelocityReference     := 500.0;   // mm/s at 100 %
+        WriteRef.ParCmd.DynamicValues.AccelerationReference := 2000.0;  // mm/s²
+        WriteRef.ParCmd.DynamicValues.DecelerationReference := -1.0;    // unchanged
+        WriteRef.ParCmd.DynamicValues.JerkReference         := -1.0;
+        WriteRef.Execute                                    := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( WriteRef.Done )
+      THEN
+        WriteRef.Execute := FALSE;
+        Step := 30;
+      ELSIF (( WriteRef.Error          ) OR
+             ( WriteRef.CommandAborted ))
+      THEN
+        WriteRef.Execute := FALSE;
+        Step := 900;                // error handling, see WriteRef.ErrorID
+      END_IF
+END_CASE
+```
+
 ### Python
 
 ```python

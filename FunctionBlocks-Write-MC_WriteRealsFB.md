@@ -102,6 +102,46 @@ With `ProcessingMode` *continuous* the block behaves like an Enable block while 
 
 ## Examples
 
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  WriteReal : MC_WriteRealsFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+WriteReal(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT WriteReal.Busy  ) AND
+          ( NOT WriteReal.Error ))
+      THEN
+        WriteReal.ParCmd.Index[0]  := 1;
+        WriteReal.ParCmd.Values[0] := 12.5;
+        WriteReal.Execute          := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( WriteReal.Done )
+      THEN
+        WriteReal.Execute := FALSE;
+        Step := 30;
+      ELSIF (( WriteReal.Error          ) OR
+             ( WriteReal.CommandAborted ))
+      THEN
+        WriteReal.Execute := FALSE;
+        Step := 900;                // error handling, see WriteReal.ErrorID
+      END_IF
+END_CASE
+```
+
 ### Python
 
 ```python

@@ -8,6 +8,19 @@
 
 ![MC_CreateServerLogFB](images/fb/MC_CreateServerLogFB.svg)
 
+## How it works
+
+Makes the robot controller store a **server log**: a snapshot of its event log, its system states
+and the content of its command register at this moment. `OutCmd.ServerLogID` returns the ID of the
+new log; read it with [MC_ReadServerLogFB](FunctionBlocks-General-MC_ReadServerLogFB).
+
+- Use it right after something went wrong (an error, an unexpected stop): the log then shows what
+  the robot controller saw just before. Combined with a trigger (`ListenerID` > 0) the log is
+  created exactly at the moment of the event, without the delay of the PLC.
+- The robot controller keeps a limited number of logs. When there is no room left, it overwrites
+  the oldest one and reports an info.
+- The command runs in the parallel buffer: it works while motions are running and without power.
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_CreateServerLogFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
@@ -84,3 +97,56 @@ How the outputs of MC_CreateServerLogFB follow `Execute`. Each column is one cyc
 
 With `ProcessingMode` *continuous* the block behaves like an Enable block while `Execute` stays TRUE: changed parameters are sent again (`ParameterAccepted`).
 
+
+## Examples
+
+### Structured Text
+
+The block is called at one central place in every cycle (see [RobotTask and initialization](Concepts-RobotTask#rules-for-the-plc-program)); the program only sets its inputs and `Execute` and evaluates the outputs.
+
+```iecst
+VAR_GLOBAL
+  AxesGroup : AxesGroup;
+  CreateLog : MC_CreateServerLogFB;
+END_VAR
+
+// central call of all blocks of this robot, in every cycle, before the RobotTask
+CreateLog(AxesGroup := AxesGroup);
+```
+
+```iecst
+CASE Step OF
+  10: // start: only when the block is free
+      IF (( NOT CreateLog.Busy  ) AND
+          ( NOT CreateLog.Error ))
+      THEN
+        CreateLog.Execute := TRUE;
+        Step := 20;
+      END_IF
+
+  20: // wait for the result, then reset Execute
+      IF ( CreateLog.Done )
+      THEN
+        LastLogID := CreateLog.OutCmd.ServerLogID;
+        CreateLog.Execute := FALSE;
+        Step := 30;
+      ELSIF (( CreateLog.Error          ) OR
+             ( CreateLog.CommandAborted ))
+      THEN
+        CreateLog.Execute := FALSE;
+        Step := 900;                // error handling, see CreateLog.ErrorID
+      END_IF
+END_CASE
+```
+
+### Python
+
+```python
+from srci.fb import MC_CreateServerLogFB
+
+log_id = client.execute(MC_CreateServerLogFB()).OutCmd.ServerLogID
+```
+
+## See also
+
+[MC_ReadServerLogFB](FunctionBlocks-General-MC_ReadServerLogFB) · [MC_ReadMessagesFB](FunctionBlocks-Read-MC_ReadMessagesFB) · [Diagnostics](Concepts-Diagnostics)

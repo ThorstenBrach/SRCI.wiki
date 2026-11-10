@@ -20,6 +20,12 @@ a byte address, `ParCmd.Values[i]` is the new value. Unused entries have `Index`
 
 ## Examples
 
+<!-- st Dout -->
+Dout.ParCmd.Index[0]         := 1;
+Dout.ParCmd.OutputBitmask[0] := 2#0000_0001;       // only output 1 of byte 1
+Dout.ParCmd.Values[0]        := 2#0000_0001;       // switch it on
+<!-- /st -->
+
 ### Python
 
 ```python

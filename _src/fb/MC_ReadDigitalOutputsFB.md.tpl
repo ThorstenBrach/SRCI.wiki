@@ -13,6 +13,12 @@ a byte address, `OutCmd.Values[i]` returns the value. Unused entries have `Index
 
 ## Examples
 
+<!-- st Dout -->
+Dout.ParCmd.Index[0] := 1;
+<!-- done -->
+GripperClosed := Dout.OutCmd.Values[0].0;
+<!-- /st -->
+
 ### Python
 
 ```python

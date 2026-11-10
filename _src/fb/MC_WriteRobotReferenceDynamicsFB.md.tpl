@@ -14,6 +14,13 @@ every motion.
 
 ## Examples
 
+<!-- st WriteRef -->
+WriteRef.ParCmd.DynamicValues.VelocityReference     := 500.0;   // mm/s at 100 %
+WriteRef.ParCmd.DynamicValues.AccelerationReference := 2000.0;  // mm/s²
+WriteRef.ParCmd.DynamicValues.DecelerationReference := -1.0;    // unchanged
+WriteRef.ParCmd.DynamicValues.JerkReference         := -1.0;
+<!-- /st -->
+
 ### Python
 
 ```python

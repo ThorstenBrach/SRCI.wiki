@@ -17,6 +17,11 @@ a register number, `ParCmd.Values[i]` is the new value. Unused entries have `Ind
 
 ## Examples
 
+<!-- st WriteInt -->
+WriteInt.ParCmd.Index[0]  := 1;
+WriteInt.ParCmd.Values[0] := 42;
+<!-- /st -->
+
 ### Python
 
 ```python

@@ -13,6 +13,13 @@ not support a function, the block ends with an error at once, without asking the
 
 ## Examples
 
+The RobotTask reads the robot data once while connecting; read them from the axes group:
+
+```iecst
+Manufacturer := AxesGroup.State.RobotData.RCManufacturer;
+CycleTime    := AxesGroup.State.RobotData.InterpreterCycleTime;
+```
+
 ### Python
 
 ```python

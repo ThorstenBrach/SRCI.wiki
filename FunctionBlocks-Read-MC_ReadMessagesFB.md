@@ -101,6 +101,15 @@ How the outputs of MC_ReadMessagesFB follow `Enable`. Each column is one cycle; 
 
 ## Examples
 
+The RobotTask runs this block itself; the messages are in the axes group, newest first:
+
+```iecst
+FOR i := 0 TO UINT_TO_INT(AxesGroup.MessageLog.MessagesEntries) - 1
+DO
+  // AxesGroup.MessageLog.Messages[i].Severity, .MessageCode, .MessageText
+END_FOR
+```
+
 ### Python
 
 ```python
