@@ -36,6 +36,8 @@ This manual is valid for the SRCI {{version}}.
 | know what a robot brand supports | [Profiles](Concepts-Profiles) and [Robot vendors](Introduction-RobotVendors) |
 | solve a problem | [Troubleshooting](Troubleshooting), [Error IDs](Reference-ErrorIDs), [FAQ](FAQ) |
 | use the Python classes | [Python API](Python-API) |
+| set up and teach a robot with a tablet | [Teach pendant (HMI)](HMI-Introduction) |
+| connect Python to a PROFINET robot through a PLC | [TCP/IP bridge](Bridge-TcpIp) |
 
 ## How a command works, in one picture
 

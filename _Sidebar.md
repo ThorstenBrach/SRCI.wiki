@@ -232,6 +232,15 @@
 
 - [Python API](Python-API)
 
+**Teach pendant (HMI)**
+
+- [Teach pendant (SRCI_CLIENT_PY_HMI)](HMI-Introduction)
+- [Teach pendant: operating manual](HMI-OperatingManual)
+
+**TCP/IP bridge**
+
+- [TCP/IP bridge (SRCI_SERVER_BRIDGE_TCP_IP)](Bridge-TcpIp)
+
 **Help**
 
 - [Troubleshooting](Troubleshooting)

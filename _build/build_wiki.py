@@ -896,6 +896,8 @@ class Wiki:
             lines.append(f"- [{first.lstrip('# ').strip()}]({p})")
         lines.append("")
         section("Python", "Python-")
+        section("Teach pendant (HMI)", "HMI-")
+        section("TCP/IP bridge", "Bridge-")
         helps = [p for p in ("Troubleshooting", "FAQ", "Glossary") if p in pages]
         if helps:
             lines += ["**Help**", "", *[f"- [{p}]({p})" for p in helps], ""]
