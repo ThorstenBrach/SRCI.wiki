@@ -122,6 +122,39 @@ data set and does not compare it; it does not stop with an error. If the robot
 has more entries than the PLC array, the RobotTask reports an error – make the arrays large enough
 (library parameters `TOOL_MAX`, `FRAME_MAX`, `LOAD_MAX`).
 
+{{figure synchronization}}
+
+### Which data are synchronized
+
+| Data set | PLC side (input of the RobotTask) | Mode in `SynchronizationModes` | Flag while it runs |
+|---|---|---|---|
+| tools | `ToolData[0..TOOL_MAX-1]` | `.Tool[...]` | `ToolDataSynchronizing` |
+| frames | `FrameData[0..FRAME_MAX-1]` | `.Frame[...]` | `FrameDataSynchronizing` |
+| loads | `LoadData[0..LOAD_MAX-1]` | `.Load[...]` | `LoadDataSynchronizing` |
+| work areas | `WorkAreas[...]` | `.WorkAreas[...]` | `WorkAreaDataSynchronizing` |
+| software limits | `SWLimits` | `.SWLimits[...]` | `SWLimitsSynchronizing` |
+| default dynamics | `DefaultDynamics` | `.DefaultDynamics[...]` | `DefaultDynamicsSynchronizing` |
+| reference dynamics | `ReferenceDynamics` | `.ReferenceDynamics[...]` | `ReferenceDynamicsSynchronizing` |
+
+The flags are in `UserData`; `Synchronized` becomes TRUE when no data set is synchronizing any
+more and none is out of step.
+
+### Choosing the modes
+
+| Your situation | During start-up | After start-up |
+|---|---|---|
+| The PLC program is the master of the data (recipes, tool data from a database) | `CLIENT_TO_SERVER` | `CLIENT_TO_SERVER` |
+| The data are taught at the robot; the PLC only uses them | `SERVER_TO_CLIENT` | `SERVER_TO_CLIENT` |
+| Data are changed on both sides during operation | `SERVER_TO_CLIENT` or `CLIENT_TO_SERVER` | `AUTOMATIC` |
+| A data set is not used at all | `NO_SYNCHRONIZATION` | `NO_SYNCHRONIZATION` |
+
+- Writing with {{fb MC_WriteToolDataFB}}, {{fb MC_WriteFrameDataFB}}, {{fb MC_WriteLoadDataFB}}
+  changes the robot and the PLC copy at the same time; the data stay in step.
+- If the robot refuses a value (e.g. a load above the payload), the PLC copy is **not** changed and
+  the message of the write command tells why.
+- `AUTOMATIC` decides by the time stamp of each entry which side changed last. It is not allowed
+  during the start-up, because at that moment neither side knows what the other one did meanwhile.
+
 `Rob.Parameter.SyncReaction` tells the robot what to do while data are not in step:
 `NO_REACTION`, `NO_AUTOMATIC_DISABLE` (the robot can only be enabled when in step),
 `INTERRUPT_WHEN_SEQUENCE_IS_EMPTY` or `IMMEDIATE_INTERRUPT`.

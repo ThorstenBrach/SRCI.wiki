@@ -13,21 +13,55 @@ delay of a round trip to the PLC.
 | Examples | write outputs, read inputs or positions, start a measurement | {{fb MC_SetTriggerMotionFB}} (path distance, velocity, time), {{fb MC_SetTriggerRegisterFB}} (I/O, registers), {{fb MC_SetTriggerLimitFB}} (current, force, temperature), {{fb MC_SetTriggerUserFB}} (signal from the PLC), {{fb MC_SetTriggerErrorFB}} (command error), motion blocks (`EmitterID`: when the motion becomes active) |
 
 When the condition of a trigger function is met, the robot executes every action whose
-`ListenerID` equals the `EmitterID`. One trigger can start several actions, and one action can be
-started by several triggers. `ListenerID = 0` means "no trigger": the command runs at once as usual.
+`ListenerID` equals the `EmitterID` of the trigger. One trigger can start several actions, and one
+action can be started by several triggers. `ListenerID = 0` means "no trigger": the command runs
+at once as usual.
 
-```mermaid
-sequenceDiagram
-  participant P as PLC / Python
-  participant R as Robot controller
-  P->>R: WriteDigitalOutputs (ListenerID 7, trigger processing mode)
-  Note over R: buffered, waits for ID 7
-  P->>R: MoveLinearAbsolute
-  P->>R: SetTriggerMotion (EmitterID 7: 50 mm before the target)
-  Note over R: robot moves ...
-  R->>R: condition met: execute all actions with ListenerID 7
-  R-->>P: WriteDigitalOutputs: InvocationCounter +1, OriginID = FollowID of the trigger
+## A chain of IDs
+
+The blocks are connected only by numbers: the **`EmitterID` of one block is the `ListenerID` of
+the next**. A typical chain has three links – the motion, the trigger function that watches it, and
+the action:
+
+{{figure trigger_chain}}
+
+1. The **motion** gets `EmitterID[0] = 3`. It fires 3 when it becomes active.
+2. {{fb MC_SetTriggerMotionFB}} listens to 3 (`ListenerID = 3`). From that moment it watches the
+   path of this motion and fires its own `EmitterID[0] = 8` when the condition is met (here: 30 %
+   of the distance).
+3. The **action** – {{fb MC_WriteDigitalOutputsFB}} with `ListenerID = 8` and a trigger processing
+   mode – is executed by the robot controller at that moment.
+
+Because the robot controller does all of it, the output switches exactly at the point of the
+path. A PLC that watches the position and switches the output itself would always be one round trip
+(a few cycles) late – at 1 m/s that is several millimetres.
+
+```iecst
+// 1. the action: waits for ID 8
+Valve.ProcessingMode            := ProcessingMode.TRIGGER_ONCE;
+Valve.SequenceFlag              := SequenceFlag.NO_SEQUENCE;
+Valve.ParCmd.ListenerID         := 8;
+Valve.ParCmd.Index[0]           := 1;
+Valve.ParCmd.OutputBitmask[0]   := 2#0000_0001;
+Valve.ParCmd.Values[0]          := 2#0000_0001;
+Valve.Execute                   := TRUE;            // send it first: it waits in the robot
+
+// 2. the trigger function: listens to the motion, fires 8 at 30 % of the path
+AtThirty.ParCmd.ListenerID         := 3;
+AtThirty.ParCmd.TriggerMode_1      := TriggerCondition.START_POSITION_DISTANCE_PERCENT;
+AtThirty.ParCmd.TriggerParameter_1 := 30.0;
+AtThirty.ParCmd.EmitterID[0]       := 8;
+AtThirty.Execute                   := Valve.CommandBuffered;
+
+// 3. the motion: fires 3 when it starts
+Move.ParCmd.Position     := GlueEnd;
+Move.ParCmd.EmitterID[0] := 3;
+Move.Execute             := AtThirty.CommandBuffered;
 ```
+
+Send the links in this order – action, trigger function, motion – so that each one is waiting
+before the one that fires it starts. `Valve.OutCmd.InvocationCounter` becomes 1 when the output
+was switched.
 
 ## Processing modes for actions
 
@@ -44,8 +78,12 @@ which trigger (the `FollowID` of the trigger function; negative when the trigger
 
 ## Rules
 
-- Send the action before or together with the trigger; a trigger without a waiting action only
-  produces a warning.
+- Send the action before the trigger; a trigger without a waiting action only produces a warning
+  (`WARN_TRIGGER_EVENT_WITHOUT_ASSOCIATED_ACTION`).
+- `ListenerID` must not equal the `EmitterID` of the same block, and a trigger based
+  `ProcessingMode` needs `ListenerID` > 0.
+- Distance triggers in mm do not work for every motion (e.g. axis motions); use percent or time
+  there.
 - Actions run in every operation mode and robot state once they are triggered – plan the safety of
   triggered outputs like any other output of the cell.
 - Trigger functions are part of the Extended profile ({{fb MC_SetTriggerMotionFB}}: Optional); check

@@ -514,3 +514,197 @@ def pick_and_place() -> str:
     )
     body.append(f'<text x="{bx + 614}" y="{by + 20}" font-size="12" fill="{INK}">closed = green</text>')
     return card(w, h, "".join(body), "Pick and place")
+
+
+
+def secondary_sequence() -> str:
+    """Top view: a motion is interrupted, the robot is jogged away, returns to the path and continues."""
+    w, h = 760, 400
+    dur = 14.0
+    n = 280
+    p_start, p_end = (90.0, 250.0), (640.0, 250.0)
+    p_int = (300.0, 250.0)
+    p_jog = (360.0, 120.0)
+    stops = [
+        ("start", p_start, 0.6, "MoveLinear active (primary sequence)", "primary"),
+        ("interrupt", p_int, 2.4, "MoveLinear active (primary sequence)", "primary"),
+        ("stand", p_int, 1.2, "GroupInterrupt: stopped on the path, queue kept", "primary"),
+        ("jog", p_jog, 2.4, "GroupJog: moved away by hand", "secondary"),
+        ("stand2", p_jog, 1.0, "robot off the path: GroupContinue would be refused", "secondary"),
+        ("return", p_int, 2.2, "ReturnToPrimary: back to the interruption point", "secondary"),
+        ("back", p_int, 1.0, "on the path again (InPrimaryPos)", "primary"),
+        ("continue", p_end, 2.6, "GroupContinue: MoveLinear completes, then Done", "primary"),
+        ("end", p_end, 0.6, "Done", "primary"),
+    ]
+    frames, steps = _path_frames([(a, b, c, d, e) for a, b, c, d, e in stops], n)
+    body = [
+        f'<text x="20" y="28" font-size="14" font-weight="600" fill="{INK}">Interrupt, jog, return, continue – seen from above</text>',
+        f'<line x1="{p_start[0]}" y1="{p_start[1]}" x2="{p_end[0]}" y2="{p_end[1]}" stroke="{ACCENT}" stroke-width="3"/>',
+        f'<text x="{p_start[0]}" y="{p_start[1] + 24}" font-size="12" fill="{ACCENT}">path of the primary sequence (MoveLinear)</text>',
+        f'<circle cx="{p_int[0]}" cy="{p_int[1]}" r="6" fill="#ffffff" stroke="{WARN}" stroke-width="2"/>',
+        f'<text x="{p_int[0] - 10}" y="{p_int[1] + 42}" font-size="11" fill="{WARN}">interruption point</text>',
+        f'<polyline points="{p_int[0]},{p_int[1]} {p_jog[0]},{p_jog[1]}" fill="none" stroke="{ACCENT2}" stroke-width="2" stroke-dasharray="6 4"/>',
+        f'<text x="{p_jog[0] + 10}" y="{p_jog[1] - 8}" font-size="11" fill="{ACCENT2}">secondary sequence: jog and return</text>',
+    ]
+    for label, p in (("start", p_start), ("target", p_end)):
+        body.append(f'<circle cx="{p[0]}" cy="{p[1]}" r="5" fill="#ffffff" stroke="{INK}" stroke-width="2"/>')
+        body.append(f'<text x="{p[0] - 14}" y="{p[1] - 12}" font-size="12" fill="{INK}">{label}</text>')
+    xs = ";".join(f"{x:.1f}" for x, _ in frames)
+    ys = ";".join(f"{y:.1f}" for _, y in frames)
+    body.append(
+        f'<circle r="11" fill="{INK}" opacity="0.85"><animate attributeName="cx" values="{xs}" dur="{dur}s" repeatCount="indefinite"/>'
+        f'<animate attributeName="cy" values="{ys}" dur="{dur}s" repeatCount="indefinite"/></circle>'
+    )
+    # status lines
+    bx, by = 20, 315
+    body.append(f'<text x="{bx}" y="{by}" font-size="12" fill="{MUTED}">what happens</text>')
+    body.append(f'<text x="{bx + 470}" y="{by}" font-size="12" fill="{MUTED}">active sequence</text>')
+    body.append(f'<text x="{bx + 610}" y="{by}" font-size="12" fill="{MUTED}">InPrimaryPos</text>')
+    for (t0, t1, text, seq), (_, _, _, _, _) in zip(steps, stops):
+        body.append(f'<text x="{bx}" y="{by + 22}" font-size="13" font-weight="600" fill="{INK}" opacity="0">{escape(text)}{_discrete_show(t0, t1, dur)}</text>')
+        color = ACCENT if seq == "primary" else ACCENT2
+        body.append(f'<text x="{bx + 470}" y="{by + 22}" font-size="13" font-weight="600" fill="{color}" opacity="0">{seq}{_discrete_show(t0, t1, dur)}</text>')
+    off0, off1 = steps[3][0], steps[6][0]
+    body.append(
+        f'<text x="{bx + 610}" y="{by + 22}" font-size="13" font-weight="600" fill="{ACCENT2}">TRUE'
+        f'<animate attributeName="opacity" values="1;0;1" keyTimes="0;{off0:.4f};{off1:.4f}" calcMode="discrete" dur="{dur}s" repeatCount="indefinite"/></text>'
+    )
+    body.append(
+        f'<text x="{bx + 610}" y="{by + 22}" font-size="13" font-weight="600" fill="{WARN}" opacity="0">FALSE'
+        f'<animate attributeName="opacity" values="0;1;0" keyTimes="0;{off0:.4f};{off1:.4f}" calcMode="discrete" dur="{dur}s" repeatCount="indefinite"/></text>'
+    )
+    body.append(f'<text x="{bx}" y="{by + 60}" font-size="11" fill="{MUTED}">The commands of the primary sequence are kept while the secondary sequence is active; GroupContinue resumes them.</text>')
+    return card(w, h, "".join(body), "Primary and secondary sequence")
+
+
+
+def trigger_chain() -> str:
+    """Motion -> trigger function -> action: the output switches exactly at 30 % of the path."""
+    w, h = 760, 430
+    dur = 10.0
+    n = 200
+    x0, x1, y = 70.0, 690.0, 80.0
+    t_move0, t_move1 = 0.10, 0.80  # share of the loop for the motion
+    frac = 0.30
+    xs, t_fire = [], None
+    for k in range(n + 1):
+        t = k / n
+        if t < t_move0:
+            s = 0.0
+        elif t > t_move1:
+            s = 1.0
+        else:
+            s = _profile((t - t_move0) / (t_move1 - t_move0))
+        if t_fire is None and s >= frac:
+            t_fire = t
+        xs.append(x0 + (x1 - x0) * s)
+    # the PLC would see the point one round trip later (a few cycles)
+    t_plc = t_fire + 0.045
+    k_plc = int(t_plc * n)
+    x_plc = xs[k_plc]
+    x_trig = x0 + (x1 - x0) * frac
+    body = [
+        f'<text x="20" y="28" font-size="14" font-weight="600" fill="{INK}">A trigger switches an output at 30 % of the path – in the robot controller</text>',
+        f'<line x1="{x0}" y1="{y}" x2="{x1}" y2="{y}" stroke="{ACCENT}" stroke-width="3"/>',
+        f'<line x1="{x_trig:.1f}" y1="{y - 18}" x2="{x_trig:.1f}" y2="{y + 18}" stroke="{ACCENT2}" stroke-width="2"/>',
+        f'<text x="{x_trig - 4:.1f}" y="{y - 24}" text-anchor="middle" font-size="11" fill="{ACCENT2}">30 %: trigger</text>',
+        f'<line x1="{x_plc:.1f}" y1="{y - 10}" x2="{x_plc:.1f}" y2="{y + 30}" stroke="{WARN}" stroke-width="2" stroke-dasharray="4 3"/>',
+        f'<text x="{x_plc + 4:.1f}" y="{y + 44}" font-size="11" fill="{WARN}">a PLC program would switch here (one round trip later)</text>',
+        f'<circle r="10" cy="{y}" fill="{INK}" opacity="0.85"><animate attributeName="cx" values="{";".join(f"{x:.1f}" for x in xs)}" dur="{dur}s" repeatCount="indefinite"/></circle>',
+    ]
+    boxes = [
+        (40, "MoveLinearAbsolute", "EmitterID[0] = 3", "fires 3 when it becomes active", ACCENT),
+        (280, "SetTriggerMotion", "ListenerID 3 → EmitterID[0] = 8", "watches the path of the motion", "#8250df"),
+        (520, "WriteDigitalOutputs", "ListenerID 8, trigger once", "the action: output on", ACCENT2),
+    ]
+    by, bw, bh = 170, 200, 70
+    for i, (bx, name, ids, note, color) in enumerate(boxes):
+        body.append(f'<rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="6" fill="{FILL}" stroke="{color}" stroke-width="2"/>')
+        body.append(f'<text x="{bx + 10}" y="{by + 22}" font-size="13" font-weight="600" fill="{INK}">{escape(name)}</text>')
+        body.append(f'<text x="{bx + 10}" y="{by + 42}" font-size="12" fill="{color}">{escape(ids)}</text>')
+        body.append(f'<text x="{bx + 10}" y="{by + 60}" font-size="11" fill="{MUTED}">{escape(note)}</text>')
+        if i < 2:
+            ax = bx + bw
+            body.append(f'<line x1="{ax}" y1="{by + bh / 2}" x2="{ax + 38}" y2="{by + bh / 2}" stroke="{MUTED}" stroke-width="2"/>')
+            body.append(f'<path d="M{ax + 38},{by + bh / 2 - 5} L{ax + 46},{by + bh / 2} L{ax + 38},{by + bh / 2 + 5} Z" fill="{MUTED}"/>')
+    # highlights: motion active at t_move0, trigger fires at t_fire
+    def flash(bx: float, t: float, color: str) -> str:
+        return (
+            f'<rect x="{bx - 3}" y="{by - 3}" width="{bw + 6}" height="{bh + 6}" rx="8" fill="none" stroke="{color}" stroke-width="4" opacity="0">'
+            f'<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;{t:.4f};{min(t + 0.08, 0.99):.4f};1" dur="{dur}s" repeatCount="indefinite"/></rect>'
+        )
+    body += [flash(40, t_move0, ACCENT), flash(280, t_move0 + 0.01, "#8250df"), flash(280, t_fire, "#8250df"), flash(520, t_fire + 0.005, ACCENT2)]
+    # pulses along the arrows
+    for (xa, xb), t in (((240, 286), t_move0), ((480, 526), t_fire)):
+        body.append(
+            f'<circle r="6" cy="{by + bh / 2}" fill="{WARN}" opacity="0"><animate attributeName="cx" values="{xa};{xa};{xb};{xb}" keyTimes="0;{t:.4f};{t + 0.04:.4f};1" dur="{dur}s" repeatCount="indefinite"/>'
+            f'<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;{t:.4f};{t + 0.04:.4f};1" dur="{dur}s" repeatCount="indefinite"/></circle>'
+        )
+    # output lamp and invocation counter of the action
+    ly = 290
+    body.append(f'<text x="520" y="{ly}" font-size="12" fill="{MUTED}">output</text>')
+    body.append(
+        f'<circle cx="580" cy="{ly - 4}" r="8" stroke="{INK}"><animate attributeName="fill" values="#ffffff;{ACCENT2};#ffffff" keyTimes="0;{t_fire:.4f};0.97" calcMode="discrete" dur="{dur}s" repeatCount="indefinite"/></circle>'
+    )
+    body.append(f'<text x="520" y="{ly + 24}" font-size="12" fill="{MUTED}">InvocationCounter</text>')
+    for val, t0, t1 in (("0", 0.0, t_fire), ("1", t_fire, 1.0)):
+        body.append(f'<text x="640" y="{ly + 24}" font-size="13" font-weight="600" fill="{INK}" opacity="0">{val}{_discrete_show(t0, t1, dur)}</text>')
+    body.append(
+        f'<text x="40" y="{ly + 70}" font-size="12" fill="{INK}">The robot controller decides at the moment the TCP passes the point; the PLC is not involved.</text>'
+    )
+    body.append(
+        f'<text x="40" y="{ly + 90}" font-size="12" fill="{INK}">The IDs connect the blocks: the EmitterID of one block is the ListenerID of the next.</text>'
+    )
+    return card(w, h, "".join(body), "Trigger chain")
+
+
+
+def synchronization() -> str:
+    """Tool data in the PLC and in the robot: compared at the start-up and copied in the chosen direction."""
+    w, h = 760, 380
+    dur = 12.0
+    plc = ["100.0", "0.0", "55.5", "12.0"]
+    rob = ["100.0", "80.0", "55.5", "0.0"]
+    differ = [1, 3]
+    phases = [
+        (0.00, 0.50, "CLIENT_TO_SERVER", "the PLC values are written to the robot", "right"),
+        (0.50, 1.00, "SERVER_TO_CLIENT", "the robot values are read into the PLC", "left"),
+    ]
+    tx_plc, tx_rob, ty = 80, 470, 110
+    body = [
+        f'<text x="20" y="28" font-size="14" font-weight="600" fill="{INK}">Synchronization at the start-up: the same tools in the PLC and in the robot</text>',
+        f'<text x="{tx_plc}" y="{ty - 22}" font-size="13" font-weight="600" fill="{ACCENT}">PLC: ToolData[ ]</text>',
+        f'<text x="{tx_rob}" y="{ty - 22}" font-size="13" font-weight="600" fill="{ACCENT2}">robot controller: tools</text>',
+    ]
+    for i in range(4):
+        y = ty + i * 34
+        for x, color in ((tx_plc, ACCENT), (tx_rob, ACCENT2)):
+            body.append(f'<rect x="{x}" y="{y}" width="210" height="28" rx="4" fill="{FILL}" stroke="{color}"/>')
+            body.append(f'<text x="{x + 10}" y="{y + 19}" font-size="12" fill="{MUTED}">tool {i + 1}   Z =</text>')
+    for (t0, t1, mode, text, direction) in phases:
+        # values: before the copy the original values, after it the copied ones
+        tc = t0 + 0.22
+        for i in range(4):
+            y = ty + i * 34 + 19
+            for side, x, vals in (("plc", tx_plc, plc), ("rob", tx_rob, rob)):
+                before = vals[i]
+                after = (plc[i] if side == "rob" and direction == "right" else rob[i] if side == "plc" and direction == "left" else vals[i])
+                changes = i in differ and before != after
+                color = WARN if (i in differ) else INK
+                body.append(f'<text x="{x + 120}" y="{y}" font-size="13" font-weight="600" fill="{color}" opacity="0">{before} mm{_discrete_show(t0, tc if changes else t1, dur)}</text>')
+                if changes:
+                    body.append(f'<text x="{x + 120}" y="{y}" font-size="13" font-weight="600" fill="{ACCENT2}" opacity="0">{after} mm{_discrete_show(tc, t1, dur)}</text>')
+            if i in differ:
+                x1, x2 = (tx_plc + 214, tx_rob - 6) if direction == "right" else (tx_rob - 6, tx_plc + 214)
+                body.append(
+                    f'<circle r="6" cy="{ty + i * 34 + 14}" fill="{WARN}" opacity="0">'
+                    f'<animate attributeName="cx" values="{x1};{x1};{x2};{x2}" keyTimes="0;{t0 + 0.08:.4f};{tc:.4f};1" dur="{dur}s" repeatCount="indefinite"/>'
+                    f'<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;{t0 + 0.08:.4f};{tc:.4f};1" dur="{dur}s" repeatCount="indefinite"/></circle>'
+                )
+        body.append(f'<text x="20" y="282" font-size="12" fill="{MUTED}" opacity="0">SynchronizationModes.Tool[DURING_START_UP]{_discrete_show(t0, t1, dur)}</text>')
+        body.append(f'<text x="20" y="304" font-size="14" font-weight="600" fill="{INK}" opacity="0">{mode}: {escape(text)}{_discrete_show(t0, t1, dur)}</text>')
+        body.append(f'<text x="560" y="304" font-size="13" fill="{MUTED}" opacity="0">Synchronized{_discrete_show(t0, t1, dur)}</text>')
+        body.append(f'<text x="660" y="304" font-size="13" font-weight="600" fill="{WARN}" opacity="0">FALSE{_discrete_show(t0, t0 + 0.27, dur)}</text>')
+        body.append(f'<text x="660" y="304" font-size="13" font-weight="600" fill="{ACCENT2}" opacity="0">TRUE{_discrete_show(t0 + 0.27, t1, dur)}</text>')
+    body.append(f'<text x="20" y="340" font-size="11" fill="{MUTED}">Red: the entries that differ. They are copied in the direction of the mode; entries that are equal stay as they are.</text>')
+    return card(w, h, "".join(body), "Synchronization")

@@ -26,22 +26,7 @@ Only one sequence is active at a time. While the secondary sequence is active, t
 paused and keeps its queue untouched. A motion for the secondary sequence is only accepted while the
 secondary sequence is active; otherwise the robot answers with an error.
 
-```mermaid
-sequenceDiagram
-  participant U as Your program
-  participant P as Primary sequence
-  participant S as Secondary sequence
-  U->>P: MoveLinear 1, MoveLinear 2 (buffered)
-  Note over P: MoveLinear 1 active
-  U->>P: GroupInterrupt
-  Note over P: paused on the path, queue kept
-  U->>S: GroupJog (secondary is used automatically)
-  Note over S: robot moved away by hand
-  U->>S: ReturnToPrimary
-  Note over S: back on the path, InPrimaryPos = TRUE
-  U->>P: GroupContinue
-  Note over P: MoveLinear 1 finishes, then MoveLinear 2
-```
+{{figure secondary_sequence}}
 
 ## Switching
 
@@ -71,11 +56,86 @@ Blocks with `ProcessingMode` (reads, outputs, triggers) choose between *buffered
 sequence, like a motion), *parallel* (at once, next to the motions), *continuous* (repeated until
 deactivated) and the trigger variants.
 
+## Step by step: pause, jog, return, continue
+
+The typical use of the secondary sequence: the operator pauses the program, moves the robot by
+hand (e.g. to remove a part), and the program goes on where it stopped.
+
+```iecst
+CASE Service OF
+  0:  IF ServiceRequest THEN
+        Interrupt.Execute := TRUE;                 // MC_GroupInterruptFB
+        Service := 10;
+      END_IF
+
+  10: IF Interrupt.Done THEN                       // robot stands on its path, queue kept
+        Interrupt.Execute := FALSE;
+        Jog.Enable := TRUE;                        // MC_GroupJogFB, secondary sequence
+        Service := 20;
+      END_IF
+
+  20: // the operator jogs with the direction bits of Jog.ParCmd.Control
+      IF ServiceDone THEN
+        Jog.Enable := FALSE;
+        Return.ParCmd.TrajectoryMode := TrajectoryMode.LINEAR_MOVEMENT;
+        Return.ParCmd.DistanceLimit  := 500.0;     // [mm] refuse if farther away
+        Return.ParCmd.ToolNo         := 1;          // tool and frame of the interrupted motion
+        Return.ParCmd.FrameNo        := 0;
+        Return.Enable := TRUE;                     // MC_ReturnToPrimaryFB, moves while TRUE
+        Service := 30;
+      END_IF
+
+  30: IF Return.Done THEN                          // back on the path: InPrimaryPos
+        Return.Enable := FALSE;
+        Continue.Execute := TRUE;                  // MC_GroupContinueFB
+        Service := 40;
+      END_IF
+
+  40: IF Continue.Done THEN                        // the primary sequence runs again
+        Continue.Execute := FALSE;
+        Service := 0;
+      END_IF
+END_CASE
+```
+
+- **GroupInterrupt** stops the robot on its path; the active motion shows `CommandInterrupted`,
+  the waiting ones stay `CommandBuffered`. Nothing is lost.
+- **GroupJog** runs in the secondary sequence by itself. The robot leaves the path, the status
+  bit `InPrimaryPos` becomes FALSE.
+- **ReturnToPrimary** moves back to the point where the robot left the path (`ReturnMode`
+  *interruption point*) or to the end of the interrupted motion. It moves only while `Enable` is
+  TRUE – an operator can hold a button for it. It refuses if the robot is farther away than
+  `DistanceLimit`, or if tool, frame or load data were changed meanwhile.
+- **GroupContinue** is only accepted when the robot is back on its path. The interrupted motion
+  finishes, the buffered ones follow.
+
+> [!NOTE]
+> Robots differ in details. Some refuse GroupContinue in the manual modes T1/T2 (`16#8C10`); then
+> the motion is released with HoldToRun of {{fb MC_EnableRobotFB}}. On some robots ReturnToPrimary
+> works only when GroupJog switched to the secondary sequence itself, not after an own
+> SetSequence. The vendor pages under *Robot vendors* list what is known.
+
+## Where other commands go: ProcessingMode
+
+Read, write, I/O and trigger blocks have a `ProcessingMode` that decides where the command runs:
+
+| ProcessingMode | The command ... | Example |
+|---|---|---|
+| *buffered* | waits in the sequence like a motion and runs when the motions before it are done | switch a valve exactly after the robot has reached the position |
+| *parallel* | runs at once, next to the motions | read a register while the robot moves |
+| *continuous* | runs at once and repeats until it is set to *deactivate*; `Valid` stays TRUE | show the current position on an HMI |
+| *trigger once / multiple* | waits for a trigger (`ListenerID`) and runs when it fires | read a value at the moment a sensor switches |
+
+`SequenceFlag` must fit: buffered commands need a sequence (`PRIMARY_SEQUENCE` or
+`SECONDARY_SEQUENCE`), parallel and continuous commands `NO_SEQUENCE`. Not every block offers
+every mode – the parameter table of the block lists them.
+
 ## Rules
 
 - Do not switch sequences while a motion block of the other sequence is still `Busy` and expected to
   finish – its commands are deleted or paused.
 - After working in the secondary sequence, always bring the robot back with ReturnToPrimary before
   GroupContinue; GroupContinue refuses if the robot is not on its path.
-- In the manual operation modes (T1/T2) GroupContinue is not allowed; the motion is released with
-  HoldToRun of {{fb MC_EnableRobotFB}}.
+- GroupStop empties the active sequence; after GroupStop there is nothing to continue.
+- Only one GroupJog and one ReturnToPrimary can be active at a time (`16#8F12`), and both need the
+  secondary sequence free of other commands.

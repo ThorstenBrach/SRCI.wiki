@@ -24,3 +24,48 @@ print(ud.RCManufacturer, ud.OperationMode.name, f"override {ud.ActualOverride} %
 if ud.ErrorPending:
     print("robot reports an error - see the message log")
 ```
+
+## Typical uses
+
+**An operator panel.** Most of what a panel shows comes directly from `UserData`: the state of the
+robot, the operation mode, the override, whether an error is pending, the current position.
+
+```iecst
+// lamp "robot ready": connected, in step, drives on, no error
+LampReady := UserData.Initialized AND UserData.Synchronized AND UserData.Enabled AND NOT UserData.ErrorPending;
+
+// text of the operation mode for the HMI
+ModeText  := OPERATION_MODE_TO_STRING(UserData.OperationMode);
+
+// the robot is paused in the middle of a program and can be continued
+CanContinue := UserData.PrimarySequencePaused AND UserData.InPrimaryPos;
+```
+
+**Interlocks.** Use the state bits to guard your own logic, e.g. open a door only while the robot
+does not move (`NOT UserData.IsMoving`), or start the next part only when the robot is `Idle`.
+
+**Diagnostics of the connection.** `Initialized`, `Synchronized` and the `…Synchronizing` flags
+show at which point a start-up hangs; the identification members (`RCManufacturer`,
+`RCFirmwareVersion`, `RCSRCIVersion`) belong into every report to a robot vendor.
+
+## State bits at a glance
+
+| Member | TRUE when ... |
+|---|---|
+| `Initialized` | the RobotTask is connected; commands can be sent |
+| `Synchronized` | all selected data sets are in step |
+| `Enabled` | the drives are on |
+| `Idle` | no command is running on the robot |
+| `Executing` | a command is running |
+| `IsMoving` | the robot moves |
+| `Interrupted` | the primary sequence is interrupted (GroupInterrupt, drives off, HoldToRun released) |
+| `PrimarySequencePaused` | the primary sequence is paused, e.g. while the secondary one is active |
+| `SecondarySequenceActive` | the secondary sequence is active (jog, return, own commands) |
+| `InPrimaryPos` | the robot stands on the path of the primary sequence |
+| `ErrorPending` | the robot reports an error; acknowledge with {{fb MC_GroupResetFB}} |
+| `BrakeTestRequired` | the safety controller asks for a brake test ({{fb MC_BrakeTestFB}}) |
+| `CollisionDetected` | a collision was detected |
+| `RestartInProgress` / `RestartRequested` | the robot controller restarts or asks for a restart |
+
+The bits come from the status word of the robot; robots that do not offer a bit leave it FALSE
+(e.g. `IsBlending` on some robots).
