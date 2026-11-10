@@ -10,20 +10,50 @@
 
 ## How it works
 
-While `Enable` is TRUE, the robot **controls a force / torque at the TCP** (e.g. pressing, grinding,
-inserting) by correcting the position of the running motion or of the standing robot. Needs a force
-sensor and motions with `Manipulation` = TRUE.
+While `Enable` is TRUE, the robot **controls a force and torque at the TCP**: it corrects the
+position of the running motion – or of the standing robot – so that the measured force reaches the
+value you set. Typical tasks are pressing with a defined force, grinding and polishing along a
+surface, inserting a part with compliance, or finding a contact softly. A force/torque sensor is
+needed.
 
-- `TargetValue` [N / Nm] for X, Y, Z, Rx, Ry, Rz in tool or frame (`ReferenceType`). Every axis with a
-  force must be set in `CompliantAxes`.
-- Limits: `MaxVelocity` [%], `MaxDeviation` [mm / °] per axis (0 = none), `TargetWindow` [%] for the
-  "reached" message.
-- Sensor: on the robot controller (`ConnectionMode` `RC_SENSOR_ALGORITHM`) or values from the PLC
-  (`SensorValue`, needs optional cyclic data). `SensorFrame`, `FixedSensor`, `CalibrationData`.
-- On a problem: `ErrorReaction` (abort and move away by `ErrorVector`, abort, or no reaction).
-- `OutCmd.ForceStatus`: applying force, specified force reached, maximum deviation reached, …
+![calc_force_limit_control](images/figures/calc_force_limit_control.svg)
+
+The difference to [MC_ForceLimitFB](FunctionBlocks-ForceControl-MC_ForceLimitFB): a force limit only caps the force of a position-controlled
+motion; force control actively **holds** a force. To read the force without controlling it use
+[MC_ReadActualForceFB](FunctionBlocks-ForceControl-MC_ReadActualForceFB).
+
+Main parameters:
+
+- `TargetValue[0..5]` [N] / [Nm]: the force in X, Y, Z and the torque around X, Y, Z, in the tool
+  (`ReferenceType` = `TOOL`, with `ToolNo`) or in a frame (`FRAME`, with `FrameNo`).
+- `CompliantAxes`: bit 0 … 5 = X, Y, Z, Rx, Ry, Rz – the directions in which the robot may give way.
+  Every direction with a force must be set here (e.g. `2#0000_0100` for Z).
+- Limits: `MaxVelocity` [%] of the compliant motion (0 = limit of the robot controller),
+  `MaxDeviation[0..5]` [mm] / [°] how far the robot may move away from the path (0 = no limit),
+  `TargetWindow` – the tolerance for "force reached".
+- Sensor: `ConnectionMode` `RC_SENSOR_ALGORITHM` (sensor and control in the robot controller,
+  default), `PLC_SENSOR_RC_ALGORITHM` (the PLC sends the measured values in `SensorValue`, which needs
+  the optional cyclic force data) or `PLC_SENSOR_ALGORITHM` (the control itself runs in the PLC).
+  `SensorFrame` and `FixedSensor` describe where the sensor is; `CalibrationData` is the number of
+  the load data used for the gravity compensation of the sensor.
+- On a fault: `ErrorReaction` – `ABORT_AND_MOVE` (default: abort the motion, clear the buffered
+  motions and move by `ErrorVector` in `ErrorReferenceType` / `ErrorToolNo` / `ErrorFrameNo`),
+  `ABORT` (the same without the move), or `NO_REACTION`.
+
+Behaviour: an Enable block (see [Function block behavior](Concepts-FunctionBlockBehavior)).
+`Enabled` follows `OutCmd.ForceStatus.ForceControlEnabled`; `Valid` is TRUE while the status is
+current. Changed parameters are sent while enabled – e.g. to ramp the force – and confirmed with
+`ParameterAccepted`. `OutCmd.ForceStatus` shows `ApplyingForce`, `SpecifiedForceTorqueReached` and
+`MaxDeviationReached`.
+
+Points to watch:
+
+- The motions that the force control may correct need `Manipulation` = TRUE.
+- With the default `ErrorReaction` and an `ErrorVector` of zeros the robot aborts but does not
+  move away – set a retreat vector if the tool must leave the part.
 - Not possible together with an active force control, force limit, hard-stop search, soft switch,
   collision detection or free drive.
+- Which sensor modes a robot supports differs – see the vendor pages.
 
 ## Parameters
 

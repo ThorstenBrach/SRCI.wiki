@@ -11,13 +11,23 @@
 ## How it works
 
 Reads the current value of one **analog output** of the robot controller – the counterpart of
-[MC_WriteAnalogOutputFB](FunctionBlocks-Write-MC_WriteAnalogOutputFB). `ParCmd.Index` (1 … 32, must be set) selects the output,
-`OutCmd.Value` returns the value with its `Unit` (`VOLT` or `AMPERE`).
+[MC_WriteAnalogOutputFB](FunctionBlocks-Write-MC_WriteAnalogOutputFB). `ParCmd.Index` selects the output (1 … 32); the default 0 is not
+valid and ends with `ERR_INVALID_PAR_CMD`. `OutCmd.Value` returns the value, `OutCmd.Unit` its unit
+(`VOLT` or `AMPERE`).
 
-- Useful to check what the robot program or a trigger action has written, or to show the value
-  on an HMI.
-- With `ListenerID` > 0 the read waits for a trigger and then reports `InvocationCounter` and
-  `OriginID` (see [Triggers](Concepts-Triggers)).
+**When to use it.** Check what the robot program, a trigger action or another PLC block has
+written, e.g. the set value of a glue pump or a welding current, or show it on an HMI. To read the
+analog inputs use [MC_ReadAnalogInputFB](FunctionBlocks-Read-MC_ReadAnalogInputFB).
+
+**ProcessingMode** (see [Sequences](Concepts-Sequences#where-other-commands-go-processingmode)):
+
+- `PARALLEL` (default): once, at once.
+- `BUFFERED` (with `SequenceFlag` `PRIMARY_SEQUENCE` / `SECONDARY_SEQUENCE`): after the motions
+  before it – useful to confirm a value that a buffered [MC_WriteAnalogOutputFB](FunctionBlocks-Write-MC_WriteAnalogOutputFB) has set.
+- `CONTINUOUS`: a new value whenever the output changes; `Valid` stays TRUE until
+  `ProcessingMode` `DEACTIVATE` and a new rising edge of `Execute` end it.
+- Trigger modes with `ListenerID` > 0: read when the trigger fires and report
+  `InvocationCounter` and `OriginID` (see [Triggers](Concepts-Triggers)).
 
 ## Parameters
 
@@ -154,4 +164,4 @@ print(out.Value, out.Unit.name)
 
 ## See also
 
-[MC_WriteAnalogOutputFB](FunctionBlocks-Write-MC_WriteAnalogOutputFB) · [MC_ReadAnalogInputFB](FunctionBlocks-Read-MC_ReadAnalogInputFB)
+[MC_WriteAnalogOutputFB](FunctionBlocks-Write-MC_WriteAnalogOutputFB) · [MC_ReadAnalogInputFB](FunctionBlocks-Read-MC_ReadAnalogInputFB) · [MC_ReadDigitalOutputsFB](FunctionBlocks-Read-MC_ReadDigitalOutputsFB)

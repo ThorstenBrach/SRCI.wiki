@@ -1,24 +1,45 @@
 ## How it works
 
-A **trigger function** that fires its `EmitterID` when a physical value of the robot exceeds a
-limit – joint current, force/torque, following error or temperature. Combined with
-{{fb MC_ReactAtTriggerFB}} the robot can stop by itself on overload.
+A **trigger function** that watches a physical value of the robot – joint current, force/torque,
+following error or temperature – and fires its `EmitterID` when the value exceeds a limit. The
+actions with this `ListenerID` then run at once in the robot controller. Combined with
+{{fb MC_ReactAtTriggerFB}} the robot stops by itself on an overload; combined with
+{{fb MC_WriteDigitalOutputsFB}} it switches a signal exactly at the moment of the overload.
 
-- `TriggerMode`: `JOINT_CURRENT` [mA], `FORCE` [Nm], `FOLLOWING_ERROR` [mm], `TEMPERATURE` [°C]; the
-  robot supports at least one.
-- `Data_1[i]` = limit that fires, `Data_2[i]` = limit that resets (`Data_1` ≥ `Data_2`); index 0 … 5 =
-  axes 1 … 6, 6 … 11 = external axes (following error: only index 0).
-- **999999 = do not watch this axis.** The start value is 0 for every entry – fill all entries you do
-  not use with 999999.
-- `OutCmd.Data` shows the current values while `Valid` is TRUE.
-- `EmitterID` (1 … 127) names the actions it starts; a negative value stops them instead. The
-  default 0 is not valid – set it.
-- `ListenerID` > 0: the watching itself only starts when another trigger fires this ID.
-- `ProcessingMode`: `TRIGGER_ONCE` (default) – fires once, then `Done`; `TRIGGER_MULTIPLE` – fires
-  every time until the block is executed again with `DEACTIVATE`.
-- `MonitoringActive` is TRUE while the condition is watched. `EvaluateStartCondition` = TRUE also
-  fires if the condition is already met when watching starts.
-- Concept, IDs and outputs of the actions: [Triggers](Concepts-Triggers).
+{{figure calc_trigger_limit}}
+
+- `TriggerMode`: `JOINT_CURRENT` [mA], `FORCE` [Nm], `FOLLOWING_ERROR` [mm] (distance of the robot
+  from the calculated path) or `TEMPERATURE` [°C]. The default `INVALID` must be changed; a robot
+  supports at least one of the modes.
+- `Data_1[i]`: the limit – above it the trigger fires and the actions start.
+- `Data_2[i]`: the reset limit – below it the actions are stopped again. Keep `Data_1` ≥ `Data_2`;
+  the gap is a hysteresis, so that a value that wobbles around the limit does not fire again and
+  again.
+- Index 0 … 5 = axes 1 … 6, index 6 … 11 = external axes 1 … 6. For `FOLLOWING_ERROR` only index 0 is
+  used.
+- **999999 = do not watch this entry.** In the library every entry starts with 0, which would fire at
+  once – fill all entries you do not use with 999999.
+- `OutCmd.Data` shows the current values of the watched quantity.
+
+The IDs:
+
+- `EmitterID` (1 … 127) starts the actions with this `ListenerID`; a negative value stops them. The
+  default 0 does not connect anything – set it.
+- `ListenerID` > 0: the watching itself only starts when another trigger fires this ID, e.g. only
+  during one motion.
+
+Behaviour: `ProcessingMode` `TRIGGER_ONCE` (default) fires once and then ends with `Done`;
+`TRIGGER_MULTIPLE` fires every time the value crosses `Data_1` again, until you send the block with
+`DEACTIVATE`. `MonitoringActive` is TRUE while the value is watched. `EvaluateStartCondition` = TRUE
+also fires if the value is already above the limit when watching starts. Concept and rules:
+[Triggers](Concepts-Triggers).
+
+Points to watch:
+
+- Send the actions first, then this block.
+- Find realistic limits by reading the values in normal operation first (`OutCmd.Data`); a limit
+  close to normal values fires during fast motions.
+- This is no replacement for the safety functions or the collision detection of the robot.
 
 <!-- parameters -->
 
@@ -48,4 +69,4 @@ client.start(lim)
 
 ## See also
 
-{{fb MC_ReactAtTriggerFB}} · [Triggers](Concepts-Triggers)
+{{fb MC_ReactAtTriggerFB}} · {{fb MC_ForceLimitFB}} · [Triggers](Concepts-Triggers)

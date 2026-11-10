@@ -10,11 +10,25 @@
 
 ## How it works
 
-Reads one **analog input** of the robot controller: `ParCmd.Index` (1 … 32, must be set) selects it,
-`OutCmd.Value` returns the scaled value with its `Unit` (`VOLT` or `AMPERE`).
+Reads one **analog input** of the robot controller, e.g. a pressure, distance or force sensor
+wired to the robot. `ParCmd.Index` selects the input (1 … 32); the default 0 is not valid and ends
+with `ERR_INVALID_PAR_CMD`, so always set it. `OutCmd.Value` returns the value as the robot scales
+it, `OutCmd.Unit` its unit (`VOLT` or `AMPERE`). Which inputs exist and how they are scaled is
+configured on the robot – check the robot documentation.
 
-- `ProcessingMode` `CONTINUOUS`: new values whenever the input changes, until `DEACTIVATE`. Also
-  usable as trigger action.
+**When to use it.** Sensors wired to the PLC are read by the PLC directly; this block is for
+signals that end at the robot. To read what the robot outputs use [MC_ReadAnalogOutputFB](FunctionBlocks-Read-MC_ReadAnalogOutputFB), for
+digital signals [MC_ReadDigitalInputsFB](FunctionBlocks-Read-MC_ReadDigitalInputsFB).
+
+**ProcessingMode** (see [Sequences](Concepts-Sequences#where-other-commands-go-processingmode)):
+
+- `PARALLEL` (default): read once, at once, also during a motion.
+- `BUFFERED` (with `SequenceFlag` `PRIMARY_SEQUENCE` / `SECONDARY_SEQUENCE`): read after the
+  motions before it, e.g. the sensor value when the robot has reached the measuring position.
+- `CONTINUOUS`: a new value whenever the input changes; `Valid` stays TRUE until the block is ended
+  with `ProcessingMode` `DEACTIVATE` and a new rising edge of `Execute`.
+- Trigger modes with `ListenerID` > 0: read at the moment a trigger fires (see
+  [Triggers](Concepts-Triggers)); `InvocationCounter` and `OriginID` tell which trigger.
 
 ## Parameters
 
@@ -151,4 +165,4 @@ print(out.Value, out.Unit.name)
 
 ## See also
 
-[MC_WriteAnalogOutputFB](FunctionBlocks-Write-MC_WriteAnalogOutputFB) · [MC_SetTriggerRegisterFB](FunctionBlocks-Trigger-MC_SetTriggerRegisterFB)
+[MC_ReadAnalogOutputFB](FunctionBlocks-Read-MC_ReadAnalogOutputFB) · [MC_WriteAnalogOutputFB](FunctionBlocks-Write-MC_WriteAnalogOutputFB) · [MC_ReadDigitalInputsFB](FunctionBlocks-Read-MC_ReadDigitalInputsFB) · [MC_SetTriggerRegisterFB](FunctionBlocks-Trigger-MC_SetTriggerRegisterFB)

@@ -1,17 +1,28 @@
 ## How it works
 
-Writes values into the integer register of the robot controller. Up to 7 values entries at once: `ParCmd.Index[i]` selects
-a register number, `ParCmd.Values[i]` is the new value. Unused entries have `Index` 0.
+Writes values into the **integer registers** of the robot controller. Registers are a simple way to
+exchange numbers with a program or a configuration on the robot – a part type, a counter, a recipe
+number, a status code for the robot's own logic. Up to 7 registers are written with one command:
+`ParCmd.Index[i]` selects the register, `ParCmd.Values[i]` (INT, −32768 … 32767) is the new value.
 
-- Registers are a simple way to exchange numbers with a program on the robot controller, e.g. a part
-  type or a counter.
-- `ProcessingMode`: once (*buffered* in the sequence, i.e. after the motions before it, or
-  *parallel*, at once) or *continuous* – then the robot follows changes of `Index` and `Values`
-  (`ParameterAccepted` confirms each change) until the block is set to *deactivate*.
-- As a trigger action (`ListenerID` > 0) the command is executed when the trigger fires, see
-  [Triggers](Concepts-Triggers).
-- `HighPriority` puts the command at the front of its buffer (only for parallel or continuous
-  processing).
+- Unused entries keep `Index` 0 **and** `Values` 0; a value for index 0 gives the info `16#6D51`.
+- Which register numbers exist depends on the robot (see the vendor pages). The robot refuses
+  numbers it does not have.
+- For floating point values use {{fb MC_WriteRealsFB}}; to read registers use
+  {{fb MC_ReadIntegersFB}}. Registers can also start a trigger, see {{fb MC_SetTriggerRegisterFB}}.
+
+**When the registers are written** (`ProcessingMode`, `SequenceFlag`):
+
+- `PARALLEL` (default, with `NO_SEQUENCE`): at once, also while the robot moves.
+- `BUFFERED` / `ABORTING` with `PRIMARY_SEQUENCE` or `SECONDARY_SEQUENCE`: in the sequence, after the
+  motions before it – e.g. count a part when the robot has placed it.
+- `CONTINUOUS`: the robot follows every change of `Index` and `Values` (`ParameterAccepted` confirms
+  each change) until the block is executed with `DEACTIVATE`.
+- `TRIGGER_ONCE`, `TRIGGER_MULTIPLE`, `TRIGGER_CONTINUOUS` with `ListenerID` > 0: when a trigger fires,
+  see [Triggers](Concepts-Triggers).
+
+A `SequenceFlag` or `ListenerID` that does not fit the mode is refused by the block. `HighPriority`
+puts the command at the front of its buffer.
 
 <!-- parameters -->
 
@@ -35,4 +46,4 @@ client.execute(block)
 
 ## See also
 
-{{fb MC_ReadIntegersFB}} · {{fb MC_WriteRealsFB}}
+{{fb MC_ReadIntegersFB}} · {{fb MC_WriteRealsFB}} · [Sequences](Concepts-Sequences#where-other-commands-go-processingmode)

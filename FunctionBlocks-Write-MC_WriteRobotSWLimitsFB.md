@@ -10,13 +10,33 @@
 
 ## How it works
 
-Writes the **software limits** of the joints J1 … J6 and E1 … E6 (`LimitValues`, lower and upper limit
-per axis in ° or mm), or restores the factory values with `ResetToFactoryDefaults` = TRUE.
+Writes the **software limits** of the axes: for each robot joint J1 … J6 and each external axis
+E1 … E6 a lower and an upper limit (`LimitValues`, in [°] for rotary and [mm] for linear axes). The
+robot does not move any axis beyond these limits – a motion that would cross one is refused or
+stopped. Alternatively, `ResetToFactoryDefaults` = TRUE restores the limits the robot was delivered
+with.
 
-- The robot refuses limits outside the mechanical range.
-- `OutCmd.RestartRequested` TRUE: the new limits apply only after a restart of the robot controller
-  ([MC_RestartControllerFB](FunctionBlocks-General-MC_RestartControllerFB)); until then [MC_ReadRobotSWLimitsFB](FunctionBlocks-Read-MC_ReadRobotSWLimitsFB) returns the old values.
-- Read the current limits first and change only what you need.
+**When to use it:** to keep the robot away from parts of the cell (a wall, a column, a cable that
+must not be wound up) in joint space, or to restore the factory limits after a change. For
+Cartesian areas use work areas ([MC_WriteWorkAreaFB](FunctionBlocks-WorkAreas-MC_WriteWorkAreaFB)).
+
+**Over time:**
+
+- The robot checks the values; limits outside the mechanical range of an axis are refused.
+- `Done` with `OutCmd.RestartRequested` TRUE: the robot accepted the limits, but they become active
+  only after a restart of the robot controller ([MC_RestartControllerFB](FunctionBlocks-General-MC_RestartControllerFB)). Until then
+  [MC_ReadRobotSWLimitsFB](FunctionBlocks-Read-MC_ReadRobotSWLimitsFB) returns the old values.
+- The command runs in parallel to the motions; it has no `ProcessingMode`.
+
+**Pitfalls:**
+
+- `LimitValues` contains all 24 values, and all of them are sent. The start values are 0.0 – a
+  block written with only one limit set would send 0.0 for all other limits. **Read the
+  current limits first** ([MC_ReadRobotSWLimitsFB](FunctionBlocks-Read-MC_ReadRobotSWLimitsFB)), change only what you need and write the
+  whole set back, as in the examples.
+- If the software limits are synchronized by the [MC_RobotTaskFB](FunctionBlocks-General-MC_RobotTaskFB) (`SWLimits`), change the
+  PLC copy instead or keep both in step, see
+  [RobotTask and initialization](Concepts-RobotTask#synchronization-of-data).
 
 ## Parameters
 
@@ -109,7 +129,7 @@ CASE Step OF
       IF (( NOT Limits.Busy  ) AND
           ( NOT Limits.Error ))
       THEN
-        Limits.ParCmd.LimitValues := NewLimits;
+        Limits.ParCmd.LimitValues := NewLimits;     // the complete set, read before with MC_ReadRobotSWLimitsFB
         Limits.Execute            := TRUE;
         Step := 20;
       END_IF
@@ -143,4 +163,4 @@ if client.execute(wr).OutCmd.RestartRequested:
 
 ## See also
 
-[MC_ReadRobotSWLimitsFB](FunctionBlocks-Read-MC_ReadRobotSWLimitsFB) · [MC_RestartControllerFB](FunctionBlocks-General-MC_RestartControllerFB)
+[MC_ReadRobotSWLimitsFB](FunctionBlocks-Read-MC_ReadRobotSWLimitsFB) · [MC_RestartControllerFB](FunctionBlocks-General-MC_RestartControllerFB) · [MC_WriteWorkAreaFB](FunctionBlocks-WorkAreas-MC_WriteWorkAreaFB)

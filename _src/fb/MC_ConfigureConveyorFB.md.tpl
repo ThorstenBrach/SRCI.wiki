@@ -1,18 +1,41 @@
 ## How it works
 
-Writes the **configuration of a conveyor** `ConveyorNo` to the robot controller.
+Writes the **configuration of conveyor** `ConveyorNo` to the robot controller: where the belt is,
+whether it is straight or round, and where along the belt the robot may catch up with a part and
+must let it go. The robot does not move. Many robots can also be configured on the robot
+controller itself; then this block is not needed.
 
-- `ConveyorOrigin`: origin of the conveyor (X axis in the direction of flow; for a circular conveyor
-  the centre). `ConveyorType`: linear or circular (`Radius`).
-- Zones along the conveyor [mm]: `StartDistance` (origin → start of the sync-in zone), `SyncInLength`
-  (the robot speeds up to the conveyor), then the zone in which it follows, `SyncOutLength` and
-  `EndDistance` (end of the sync-out zone). The robot warns when the part enters the sync-out zone and
-  stops when it leaves it.
+{{figure calc_conveyor_tracking}}
 
-Conveyor tracking works in four steps: {{fb MC_ConfigureConveyorFB}} (or configuration on the robot)
-→ {{fb MC_ActivateConveyorTrackingFB}} (stays enabled) → {{fb MC_RedefineTrackingPosFB}} when a part
-is detected → {{fb MC_SyncToConveyorFB}} to follow the part; motions in the tracking frame are then
-relative to the moving part.
+- `ConveyorOrigin` (frame data, relative to `ConveyorOrigin.ReferenceFrame`): the origin of the
+  belt. Its **X axis points in the direction of flow**. For a circular conveyor
+  (`ConveyorType` = `CIRCULAR_CONVEYOR_TRACKING`) the origin is the centre and `Radius` [mm] the
+  radius.
+- The zones are measured along the belt from the origin [mm]:
+  - `StartDistance`: origin → start of the **sync-in zone**. Before it the robot does not start to
+    synchronize (with `SyncInMode` `IN_SYNC_IN_ZONE` of {{fb MC_SyncToConveyorFB}}).
+  - `SyncInLength`: length of the sync-in zone, in which the robot catches up with the part.
+  - `SyncOutLength`: length of the **sync-out zone** before the end.
+  - `EndDistance`: origin → end of the sync-out zone, the end of the range in which the robot
+    follows a part.
+- Between the sync-in and the sync-out zone the robot works on the part.
+  `OutCmd.TrackingStatus` of {{fb MC_ActivateConveyorTrackingFB}} reports when the part enters
+  (`SyncOutZoneEntered`) and leaves (`SyncOutZoneLeft`) the sync-out zone; how the robot reacts there
+  is decided by the robot controller – see the robot documentation.
+
+When to use it: once at start-up, or when the conveyor or the zones change. Configure before
+{{fb MC_ActivateConveyorTrackingFB}} is enabled.
+
+Behaviour: an Execute block outside the sequence; it ends with `Done` when the robot controller has
+taken the configuration (see [Function block behavior](Concepts-FunctionBlockBehavior)).
+
+Points to watch:
+
+- Measure `ConveyorOrigin` like a user frame, e.g. with {{fb MC_CalculateFrameFB}} (origin on the
+  belt, the X point downstream).
+- Choose the zones so that the robot can reach the part in the whole range from `StartDistance` to
+  `EndDistance`, and so that `StartDistance` + `SyncInLength` < `EndDistance` − `SyncOutLength`.
+- The robot must be able to reach the belt speed within `SyncInLength`.
 
 <!-- parameters -->
 
@@ -41,4 +64,4 @@ client.execute(cfg)
 
 ## See also
 
-{{fb MC_ActivateConveyorTrackingFB}}
+{{fb MC_ActivateConveyorTrackingFB}} · {{fb MC_SyncToConveyorFB}} · {{fb MC_CalculateFrameFB}}

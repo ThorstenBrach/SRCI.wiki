@@ -11,17 +11,32 @@
 ## How it works
 
 GroupInterrupt **pauses** the active sequence: the robot brakes on its path and waits. Nothing is
-deleted – the interrupted motion and all buffered motions are kept, and
-[MC_GroupContinueFB](FunctionBlocks-BasicMove-MC_GroupContinueFB) resumes them.
+deleted – the interrupted motion and all buffered motions are kept on the robot controller, and
+[MC_GroupContinueFB](FunctionBlocks-BasicMove-MC_GroupContinueFB) resumes them exactly where the robot stopped.
 
-- `Active` is TRUE while the robot brakes, `Done` when it stands.
-- The interrupted motion block shows `CommandInterrupted` instead of `Active`; `Busy` stays TRUE.
-- Motions started during the interruption are buffered; they run after GroupContinue.
-- While the primary sequence is interrupted, the robot can be jogged ([MC_GroupJogFB](FunctionBlocks-BasicMove-MC_GroupJogFB)) and
-  brought back to its path ([MC_ReturnToPrimaryFB](FunctionBlocks-BasicMove-MC_ReturnToPrimaryFB)) before it continues.
-- [MC_GroupStopFB](FunctionBlocks-BasicMove-MC_GroupStopFB) during an interruption discards the paused motions.
+**When to use it:** an operator pause button, a light curtain or door request that is handled by
+the PLC program (on top of the safety system, not instead of it), a part check in the middle of a
+path, or to correct the position by hand: interrupt, jog away and back, continue. If the motions
+shall not be completed, use [MC_GroupStopFB](FunctionBlocks-BasicMove-MC_GroupStopFB). To only slow the robot down, use
+[MC_ChangeSpeedOverrideFB](FunctionBlocks-BasicMove-MC_ChangeSpeedOverrideFB).
 
 ![interrupt_and_stop](images/figures/interrupt_and_stop.svg)
+
+**Behavior over time:**
+
+- So that the robot reacts at once, the library signals the request in the cyclic part of the
+  telegram in the same cycle; the command itself follows.
+- `Active` is TRUE while the robot brakes, `Done` when it stands.
+- The interrupted motion block shows `CommandInterrupted` instead of `Active`; its `Busy` stays
+  TRUE.
+- Motions started during the interruption are buffered; they run after GroupContinue.
+- While the primary sequence is interrupted, the robot can be moved in the secondary sequence:
+  jogged with [MC_GroupJogFB](FunctionBlocks-BasicMove-MC_GroupJogFB) and brought back to its path with [MC_ReturnToPrimaryFB](FunctionBlocks-BasicMove-MC_ReturnToPrimaryFB)
+  before it continues (see [Sequences](Concepts-Sequences#step-by-step-pause-jog-return-continue)
+  and the animation on [MC_GroupContinueFB](FunctionBlocks-BasicMove-MC_GroupContinueFB)).
+- [MC_GroupStopFB](FunctionBlocks-BasicMove-MC_GroupStopFB) during an interruption discards the paused motions.
+
+GroupInterrupt is not a safety function. For a safe stop use the safety system of the robot cell.
 
 ## Parameters
 

@@ -10,18 +10,39 @@
 
 ## How it works
 
-Calculates a **user frame** from taught points, e.g. on a table or fixture.
+Calculates a **user frame from taught points** – the usual way to measure a table, a fixture or a
+pallet. Teach a few points on the object with a measured tool tip, send them, and the robot
+controller returns position and orientation of the new frame. The robot does not move, and the
+frame is **not stored** yet: write the result with [MC_WriteFrameDataFB](FunctionBlocks-Write-MC_WriteFrameDataFB).
+
+![calc_frame_three_points](images/figures/calc_frame_three_points.svg)
 
 | `Mode` | Points |
 |---|---|
-| `THREE_POINT_METHOD` (default) | `Origin`, `Position_X` (on +X), `Position_XY` (anywhere in the XY plane, +Y side) |
-| `FOUR_POINT_METHOD` | as above, then the origin is moved to `OriginShift` – for an origin the robot cannot reach |
+| `THREE_POINT_METHOD` (default) | `Origin`, `Position_X` (on the +X axis), `Position_XY` (anywhere in the XY plane, on the +Y side) |
+| `FOUR_POINT_METHOD` | as above, plus `OriginShift` – for an origin the robot cannot reach, e.g. inside an object |
 | `ONE_POINT_METHOD` | position and orientation of `Origin` become the frame |
 
-- The points are given in `FrameNo`; the result is relative to `ReferenceFrame`.
-- Result in `OutCmd` (`Position`, `ReferenceFrame`); store it with [MC_WriteFrameDataFB](FunctionBlocks-Write-MC_WriteFrameDataFB).
-- A pure calculation on the robot controller; the robot does not move. It runs in parallel to the
-  motions.
+With the three-point method, `Origin` → `Position_X` gives the X direction. Y is at right angles to
+X, on the side where `Position_XY` lies; Z follows from X and Y (right-handed). `Position_XY` therefore
+does not have to lie on the Y axis.
+
+When to use it: whenever positions should follow an object. Teach the work positions in the new
+frame; when the object is moved, measure the frame again and the positions stay valid. To convert
+single positions between frames use [MC_CalculateCartesianPositionFB](FunctionBlocks-Calculation-MC_CalculateCartesianPositionFB).
+
+Behaviour: an Execute block outside the sequence; it runs in parallel to the motions and ends with
+`Done` (see [Function block behavior](Concepts-FunctionBlockBehavior)).
+
+Points to watch:
+
+- The points are given in frame `FrameNo` (usually 0 = world); the result is relative to
+  `ReferenceFrame`. `OutCmd.ReferenceFrame` repeats it – copy it into `FrameData.ReferenceFrame`
+  when you store the frame.
+- Teach the points with a **measured tool** (TCP); errors of the tool go directly into the frame.
+- Keep the points far apart. `Position_X` close to the origin, or `Position_XY` close to the X line,
+  make the orientation inaccurate; the robot controller may refuse points on one line.
+- Not every robot offers every method – see the vendor pages.
 
 ## Parameters
 
@@ -147,13 +168,21 @@ END_CASE
 ### Python
 
 ```python
-from srci.fb import MC_CalculateFrameFB
+from srci.fb import MC_CalculateFrameFB, MC_WriteFrameDataFB
 
 calc = MC_CalculateFrameFB()
 calc.ParCmd.Origin, calc.ParCmd.Position_X, calc.ParCmd.Position_XY = p0, p1, p2
-frame = client.execute(calc).OutCmd.Position
+out = client.execute(calc).OutCmd
+
+wr = MC_WriteFrameDataFB()
+wr.ParCmd.FrameNo = 3
+fd = wr.ParCmd.FrameData
+fd.X, fd.Y, fd.Z = out.Position.X, out.Position.Y, out.Position.Z
+fd.Rx, fd.Ry, fd.Rz = out.Position.Rx, out.Position.Ry, out.Position.Rz
+fd.ReferenceFrame = out.ReferenceFrame
+client.execute(wr)
 ```
 
 ## See also
 
-[MC_WriteFrameDataFB](FunctionBlocks-Write-MC_WriteFrameDataFB) · [Positions and coordinate systems](Concepts-PositionsAndFrames)
+[MC_WriteFrameDataFB](FunctionBlocks-Write-MC_WriteFrameDataFB) · [MC_CalculateToolFB](FunctionBlocks-Calculation-MC_CalculateToolFB) · [Positions and coordinate systems](Concepts-PositionsAndFrames)

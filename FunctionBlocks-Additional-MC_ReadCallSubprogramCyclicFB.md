@@ -10,15 +10,22 @@
 
 ## How it works
 
-Receives **26 bytes from a running subprogram in every cycle** (`OutCmd.Data`), without commands –
-e.g. a measured value or a state of the robot program.
+**Receives 26 bytes from a running subprogram in every cycle** (`OutCmd.Data`), without a command
+and without a handshake – e.g. a measured value, a step number or a state of a robot program started
+with [MC_CallSubprogramFB](FunctionBlocks-Additional-MC_CallSubprogramFB).
 
-- `OutCmd.Data` is valid while `Enabled` is TRUE.
-- The data travel in the optional cyclic part of the telegram. The robot only sends / accepts them
-  if `UseCallSubprogram` is set in `ParCfg.Plc.OptionalCyclic` / `ParCfg.Rob.OptionalCyclic` of the
+- `OutCmd.Data` is updated with every telegram while `Enabled` is TRUE. It always shows the latest
+  value; a value that the subprogram writes and overwrites between two telegrams is not seen.
+- The data travel in the optional cyclic part of the telegram. The robot only sends them if
+  `UseCallSubprogram` is set in `ParCfg.Plc.OptionalCyclic` / `ParCfg.Rob.OptionalCyclic` of the
   [MC_RobotTaskFB](FunctionBlocks-General-MC_RobotTaskFB) **before the connection is set up**; switching it later needs a new
-  initialization.
-- The meaning of the 26 bytes is defined by you and the subprogram ([MC_CallSubprogramFB](FunctionBlocks-Additional-MC_CallSubprogramFB)).
+  initialization. As long as the cyclic area is not active, the block stays `Busy` and does not
+  report `Enabled`.
+- The meaning of the 26 bytes is defined by you and the subprogram. To know that a value is new,
+  let the subprogram count up a byte with each new value.
+
+The opposite direction is [MC_WriteCallSubprogramCyclicFB](FunctionBlocks-Additional-MC_WriteCallSubprogramCyclicFB). The final result of a subprogram
+(up to 190 bytes) comes in `OutCmd.ReturnData` of [MC_CallSubprogramFB](FunctionBlocks-Additional-MC_CallSubprogramFB).
 
 ## Parameters
 
@@ -147,4 +154,4 @@ print(r.OutCmd.Data[0])
 
 ## See also
 
-[MC_WriteCallSubprogramCyclicFB](FunctionBlocks-Additional-MC_WriteCallSubprogramCyclicFB) · [MC_CallSubprogramFB](FunctionBlocks-Additional-MC_CallSubprogramFB)
+[MC_WriteCallSubprogramCyclicFB](FunctionBlocks-Additional-MC_WriteCallSubprogramCyclicFB) · [MC_CallSubprogramFB](FunctionBlocks-Additional-MC_CallSubprogramFB) · [RobotTask](Concepts-RobotTask)

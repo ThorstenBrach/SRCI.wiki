@@ -10,20 +10,40 @@
 
 ## How it works
 
-Moves all joints to the angles in `ParCmd.JointPosition` (J1..J6, external axes E1..E6). The
-joints start and stop together; the path of the TCP in space is a curve that follows from the joint
-motion.
-
-- Joint positions are unambiguous: no tool, frame, configuration or turn number is needed to
-  describe the target. That makes this block the safe choice for a home position or for leaving
-  an awkward pose.
-- Units: degrees for rotary axes, mm for linear axes (see `AxesGroup.State.RobotData.AxisJointUnit`).
-- Speed: `VelocityRate` etc. in % of the reference values, `-1` = default of the robot; or a fixed
-  duration with `MoveTime`.
-- Buffering, blending and abort work as for every motion block, see
-  [Function block behavior](Concepts-FunctionBlockBehavior) and [BlendingMode](Enumerations-BlendingMode).
+MoveAxesAbsolute moves **all joints to given angles** (`ParCmd.JointPosition`: J1..J6 and the
+external axes E1..E6). The joints start and stop together; the path of the TCP in space is a curve
+that follows from the joint motion, not a straight line.
 
 ![linear_vs_joint](images/figures/linear_vs_joint.svg)
+
+**When to use it:** joint positions are unambiguous – no tool, frame, arm configuration or turn
+number is needed to describe the target. That makes this block the safe choice for a home or
+parking position, for leaving an awkward pose near a singularity, and for positions taught on the
+robot as joint values. Use [MC_MoveDirectAbsoluteFB](FunctionBlocks-BasicMove-MC_MoveDirectAbsoluteFB) for a Cartesian target reached the same
+fast way, [MC_MoveLinearAbsoluteFB](FunctionBlocks-BasicMove-MC_MoveLinearAbsoluteFB) when the path in space matters, and
+[MC_MoveAxesRelativeFB](FunctionBlocks-AdvancedMove-MC_MoveAxesRelativeFB) to move joints by a difference.
+
+**Important parameters:**
+
+- `JointPosition`: degrees for rotary axes, mm for linear axes (see
+  `AxesGroup.State.RobotData.AxisJointUnit`). Start from the actual joint position
+  ([MC_ReadActualPositionFB](FunctionBlocks-Read-MC_ReadActualPositionFB)) and change the joints you need, as in the Python example.
+- Speed: `VelocityRate`, `AccelerationRate`, `DecelerationRate`, `JerkRate` in % of the reference
+  values of the robot; a negative value (default) takes the default of the robot controller. Or a
+  fixed duration with `MoveTime` (> 0; the rates are then not used). The speed override scales
+  the result. See [Motion parameters](Concepts-MotionParameters).
+- `BlendingMode` / `BlendingParameter`: stop exactly at the target or blend into the next buffered
+  motion; `AbortingMode` / `SequenceFlag`: append to the buffer or replace the running motion. See
+  [Function block behavior](Concepts-FunctionBlockBehavior#several-motions-in-a-row-the-buffer).
+- `Manipulation` = TRUE allows [MC_MoveSuperImposedFB](FunctionBlocks-SuperImposing-MC_MoveSuperImposedFB) to add an offset to this motion;
+  `EmitterID` starts or stops trigger actions while it runs ([Triggers](Concepts-Triggers)).
+- `OutCmd.Progress` [%] shows how far the motion has come (-1 if the robot controller does not
+  report it).
+
+**Behavior over time:** like every motion block – `CommandBuffered` while waiting in the buffer,
+`Active` while moving, `Done` at the target. A new rising edge of `Execute` while the block is
+still `Busy` is ignored, a changed target is not used (finding F113, open). Wait for the end or use
+a second instance.
 
 ## Parameters
 

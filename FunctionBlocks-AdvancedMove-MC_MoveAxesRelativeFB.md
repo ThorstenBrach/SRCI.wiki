@@ -10,14 +10,33 @@
 
 ## How it works
 
-Moves the **joints by an angle** (`ParCmd.JointDistance`: J1 … J6 [° or mm], E1 … E6) from the
-current position, or from the target of the motion before it in the buffer. All joints start and
-stop together.
+Moves the **joints by a distance** (`ParCmd.JointDistance`: J1 … J6, E1 … E6) from the start of
+the motion. The values are [°] for rotary joints and [mm] for linear joints. All joints start and
+stop together (joint interpolation), so the TCP path in space is a curve.
 
-- Useful to turn a single joint (e.g. J6 by 90° to turn a part) without knowing the absolute
-  angles.
-- No tool, frame, configuration or turn number is needed.
-- Speed and blending as for every motion block, see [Motion parameters](Concepts-MotionParameters).
+**When to use it:** when the motion is defined in joint values and not by a point – turn the last
+joint by 90° to turn a part or unscrew a cap, move an external axis (E1 …) by a fixed step, or
+rotate the base away from a collision area without knowing the absolute angles. Related blocks:
+
+- [MC_MoveAxesAbsoluteFB](FunctionBlocks-BasicMove-MC_MoveAxesAbsoluteFB): joint target as absolute values.
+- [MC_MoveDirectRelativeFB](FunctionBlocks-AdvancedMove-MC_MoveDirectRelativeFB): distance in Cartesian values, point-to-point.
+- [MC_GroupJogFB](FunctionBlocks-BasicMove-MC_GroupJogFB): move joints by hand (hold to run).
+
+**Behavior over time:** like every buffered motion block (see
+[Function block behavior](Concepts-FunctionBlockBehavior)). The distance counts from the current
+joint position, or from the target of the motion before it in the buffer; several relative
+motions in a row add up.
+
+**Important parameters:**
+
+- `JointDistance`: only the joints with a value other than 0 move; leave the others at 0.
+- No frame, configuration or turn number is needed – the joint target is unambiguous.
+  `ToolNo` is the only Cartesian setting; the joint distance does not depend on it.
+- `VelocityRate` is a percentage of the joint speed here, not of the TCP speed.
+  `MoveTime`, the other dynamics and blending: see [Motion parameters](Concepts-MotionParameters).
+
+**Pitfalls:** the PLC does not know the joint limits – the robot controller checks them and
+reports an error if the target lies outside. A large turn of a wrist joint can wind up cables or hoses on the tool.
 
 ## Parameters
 
@@ -156,4 +175,4 @@ client.execute(turn, timeout=30.0)
 
 ## See also
 
-[MC_MoveAxesAbsoluteFB](FunctionBlocks-BasicMove-MC_MoveAxesAbsoluteFB) · [MC_GroupJogFB](FunctionBlocks-BasicMove-MC_GroupJogFB)
+[MC_MoveAxesAbsoluteFB](FunctionBlocks-BasicMove-MC_MoveAxesAbsoluteFB) · [MC_MoveDirectRelativeFB](FunctionBlocks-AdvancedMove-MC_MoveDirectRelativeFB) · [MC_GroupJogFB](FunctionBlocks-BasicMove-MC_GroupJogFB)

@@ -856,3 +856,22 @@ def user_frame() -> str:
     body.append(f'<text x="330" y="348" font-size="12" fill="{INK}" opacity="0">P1 … P3 are unchanged – the robot reaches them on the moved table.{_discrete_show(0.30, 0.80, dur)}</text>')
     body.append(f'<text x="330" y="330" font-size="12" fill="{INK}" opacity="0">and back{_discrete_show(0.80, 1.0, dur)}</text>')
     return card(w, h, "".join(body), "User frame")
+
+
+
+# ------------------------------------------------------------------ figures of the block pages
+# Figures of the function block pages live in figures_<group>.py next to this file; every public
+# function there is available as {{figure NAME}} like the ones above.
+def _load_block_figures() -> None:
+    import importlib
+    from pathlib import Path
+
+    for path in sorted(Path(__file__).parent.glob("figures_*.py")):
+        module = importlib.import_module(path.stem)
+        for name in getattr(module, "__all__", []):
+            if name in globals():
+                raise ValueError(f"figure {name} of {path.name} exists already")
+            globals()[name] = getattr(module, name)
+
+
+_load_block_figures()

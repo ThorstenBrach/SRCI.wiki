@@ -1,15 +1,34 @@
 ## How it works
 
-Stores a **spline** (a smooth path through up to 64 points) on the robot controller under `SplineID`;
-{{fb MC_MoveSplineFB}} runs it later, as often as needed, until {{fb MC_DeleteSplineFB}} removes it.
+CreateSpline **stores a spline** – a smooth path defined by up to 64 points – on the robot
+controller under the number `SplineID`. The robot does not move. {{fb MC_MoveSplineFB}} runs the
+stored spline later, as often as needed, until {{fb MC_DeleteSplineFB}} removes it.
 
-- `Mode`: how the points are connected – discrete points, Bezier, B-splines, cubic Hermite or
-  C-splines (the robot supports some of them).
-- `SplineData[1..64]`: per point the `Position`, dynamics rates (-1 = default), `ToolNo`, `FrameNo`
-  and `MoveTime`; two equal points with a `MoveTime` give a dwell time. Set the rates of every point
-  – the start value 0 means minimum speed.
-- The points are transferred one after the other; `Done` comes after the last point. An existing
-  `SplineID` gives an error – delete it first.
+{{figure bm_spline}}
+
+**When to use it:** for paths that cannot be put together from lines and circles without stops or
+visible corners – free-form contours for gluing, sealing, deburring or painting, or a smooth
+transfer path around obstacles. If the points are only known while the robot moves, use
+{{fb MC_DynamicSplineFB}}. For a few straight segments blended motions
+({{fb MC_MoveLinearAbsoluteFB}} with `BlendingMode`) are often enough.
+
+**Important parameters:**
+
+- `Mode`: how the robot calculates the path from the points – *DISCRETE_POINTS*, *BEZIER_SPLINE*,
+  *B_SPLINES*, *CUBIC_HERMITE_SPLINE* or *C_SPLINES*. Whether the path passes through every point
+  or only near it depends on the mode. Robot controllers support only some of the modes; an
+  unsupported one is answered with an error.
+- `SplineData[1..64]`: per point the `Position` in frame `FrameNo` for tool `ToolNo`, the dynamics
+  rates and `MoveTime`. Fill the points from index 1 without gaps; the library sends the points up
+  to the highest entry that is not empty. Without any point the block ends with an error.
+- Dynamics per point: `VelocityRate`, `AccelerationRate`, `DecelerationRate`, `JerkRate` in %,
+  negative = default of the robot. **Set them for every point** – the start value 0 means the
+  internal minimum speed. `MoveTime` > 0 gives a fixed time to reach the point instead; two equal
+  points in a row with a `MoveTime` give a dwell time on the path.
+
+**Behavior over time:** the points are sent one after the other, each confirmed by the robot
+controller; `Done` comes after the last point. This takes a few cycles per point. An existing
+`SplineID` gives an error – delete it first or use another number.
 
 <!-- parameters -->
 
@@ -38,4 +57,4 @@ client.execute(sp, timeout=30.0)
 
 ## See also
 
-{{fb MC_MoveSplineFB}} · {{fb MC_DynamicSplineFB}}
+{{fb MC_MoveSplineFB}} · {{fb MC_DeleteSplineFB}} · {{fb MC_DynamicSplineFB}}

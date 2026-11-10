@@ -1,12 +1,21 @@
 ## How it works
 
-Switches the **language of the robot's operating panel** and of the messages it sends from now on.
+Switches the **language of the robot's operating panel** and of the message texts the robot sends
+from now on. The robot does not move and its program is not affected.
 
-- `LanguageCode`: two letters as in ISO 639-1, e.g. `'en'`, `'de'`, `'fr'`. Set it – there is no valid
-  start value.
-- `OutCmd.ActualLanguageCode` confirms the language that is now active. An unsupported language gives
-  an error and nothing changes.
-- Messages already in the buffer keep their language.
+**When to use it:** when the language of the machine HMI changes, so that the message texts in
+`AxesGroup.MessageLog` (see [Diagnostics](Concepts-Diagnostics)) and on the robot panel match the
+language of the operator. Run it once after the start-up and whenever the operator changes the
+language.
+
+**What to know:**
+
+- `ParCmd.LanguageCode`: two letters as in ISO 639-1, e.g. `'en'`, `'de'`, `'fr'`. Set it – the start
+  value is empty and is refused by the block.
+- `OutCmd.ActualLanguageCode` confirms the language that is now active. If the robot does not offer
+  the language, it answers with an error and keeps the old one.
+- Messages that are already in the buffer keep their language; only new messages use the new one.
+- Which languages are available depends on the robot; check the robot documentation.
 
 <!-- parameters -->
 
@@ -28,4 +37,4 @@ print(client.execute(lang).OutCmd.ActualLanguageCode)
 
 ## See also
 
-[Diagnostics](Concepts-Diagnostics)
+[Diagnostics](Concepts-Diagnostics) · {{fb MC_ReadMessagesFB}}

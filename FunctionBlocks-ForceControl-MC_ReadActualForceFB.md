@@ -10,12 +10,27 @@
 
 ## How it works
 
-Reads the **force and torque at the TCP** measured by the sensor of the robot (`OutCmd.ActualForce`:
-X, Y, Z [N], Rx, Ry, Rz [Nm]) in tool or frame (`ReferenceType`, `ToolNo`, `FrameNo`).
+Reads the **force and torque at the TCP** measured by the force/torque sensor of the robot:
+`OutCmd.ActualForce[0..2]` = force in X, Y, Z [N], `[3..5]` = torque around X, Y, Z [Nm]. The values
+refer to the tool (`ReferenceType` `TOOL`, `ToolNo`) or to a frame (`FRAME`, `FrameNo`);
+`CalibrationData` is the number of the load data used for the gravity compensation of the sensor.
 
-- `ProcessingMode` `CONTINUOUS`: new values whenever they change, until `DEACTIVATE`. Also as trigger
-  action.
-- The sensor must be configured on the robot controller.
+Use it to check a contact force, to log the force of a joining process, or to decide in the PLC
+whether a part is present. To make the robot react to a force without the PLC delay use
+[MC_SetTriggerLimitFB](FunctionBlocks-Trigger-MC_SetTriggerLimitFB); to limit or hold a force use [MC_ForceLimitFB](FunctionBlocks-ForceControl-MC_ForceLimitFB) /
+[MC_ForceControlFB](FunctionBlocks-ForceControl-MC_ForceControlFB).
+
+`ProcessingMode` decides how often it reads:
+
+- `PARALLEL` (default): one value, then `Done`.
+- `CONTINUOUS`: the values are updated until you send the block again with `DEACTIVATE`; `Valid` is
+  TRUE while they are current.
+- `TRIGGER_ONCE`, `TRIGGER_CONTINUOUS`, `TRIGGER_MULTIPLE` with `ListenerID` > 0: read at the moment
+  a trigger fires – e.g. the force exactly at a point of the path. `OutCmd.InvocationCounter` counts
+  the readings ([Triggers](Concepts-Triggers)).
+
+The sensor must be configured on the robot controller. See
+[Function block behavior](Concepts-FunctionBlockBehavior) for the outputs.
 
 ## Parameters
 
@@ -148,4 +163,4 @@ print(f"Fz = {f[2]:.1f} N")
 
 ## See also
 
-[MC_ForceControlFB](FunctionBlocks-ForceControl-MC_ForceControlFB)
+[MC_ForceControlFB](FunctionBlocks-ForceControl-MC_ForceControlFB) · [MC_ForceLimitFB](FunctionBlocks-ForceControl-MC_ForceLimitFB) · [MC_SetTriggerLimitFB](FunctionBlocks-Trigger-MC_SetTriggerLimitFB)

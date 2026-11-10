@@ -10,13 +10,39 @@
 
 ## How it works
 
-Runs the spline `SplineID` stored with [MC_CreateSplineFB](FunctionBlocks-Spline-MC_CreateSplineFB) as **one motion** from the current
-position; every point is passed exactly.
+MoveSpline **runs a stored spline** as one motion: the robot moves from its current position along
+the path that was stored with [MC_CreateSplineFB](FunctionBlocks-Spline-MC_CreateSplineFB) under `SplineID`, without stopping at the
+points in between. The spline stays stored and can be run again; [MC_DeleteSplineFB](FunctionBlocks-Spline-MC_DeleteSplineFB) removes
+it.
 
-- `BlendingMode` / `BlendingParameter` and `MoveTime` as for every motion block
-  ([Motion parameters](Concepts-MotionParameters)).
-- `OutCmd.Progress` and `RemainingDistance` show how far the motion has come.
-- An unknown `SplineID` gives an error of the robot.
+![bm_spline](images/figures/bm_spline.svg)
+
+**When to use it:** to run a free-form path that was prepared once – a glue bead, a seam, a
+contour – any number of times. For a path that is only known while the robot moves use
+[MC_DynamicSplineFB](FunctionBlocks-Spline-MC_DynamicSplineFB).
+
+**Important parameters:**
+
+- `SplineID` (0 … 127): the stored spline. An unknown `SplineID` is answered with an error of the
+  robot controller. The speed of the path comes from the rates stored with the points; the speed
+  override scales it.
+- `MoveTime` > 0: a fixed time for the whole motion instead of the stored speeds; the robot
+  controller reports an error if it cannot keep it.
+- `BlendingMode` / `BlendingParameter`: the transition into the next buffered motion at the end of
+  the spline, `AbortingMode` / `SequenceFlag`: append or replace – as for every motion block
+  ([Function block behavior](Concepts-FunctionBlockBehavior#several-motions-in-a-row-the-buffer)).
+  Note: the start value of `BlendingParameter` is [0, 0] in this block, while the field
+  documentation names 10 for the first entry (the Move blocks start with [10, 0]). Set it when you
+  use a blending mode.
+
+**Where does the motion start?** From where the robot is. If that is not the first point of the
+spline, the robot controller decides how it reaches the path – move to the first point before (e.g.
+with [MC_MoveLinearAbsoluteFB](FunctionBlocks-BasicMove-MC_MoveLinearAbsoluteFB)) to get a defined start.
+
+**Behavior over time:** `CommandBuffered` – `Active` – `Done`, like every motion block.
+`OutCmd.ActualIndex` shows the active segment of the spline, `Progress` [%] and `RemainingDistance`
+[mm] how far the motion has come. If the spline is deleted while it runs, the block ends with an
+error. A new rising edge of `Execute` while the block is `Busy` is ignored (finding F113, open).
 
 ## Parameters
 
@@ -149,4 +175,4 @@ client.execute(run, timeout=120.0)
 
 ## See also
 
-[MC_CreateSplineFB](FunctionBlocks-Spline-MC_CreateSplineFB) · [MC_DynamicSplineFB](FunctionBlocks-Spline-MC_DynamicSplineFB)
+[MC_CreateSplineFB](FunctionBlocks-Spline-MC_CreateSplineFB) · [MC_DeleteSplineFB](FunctionBlocks-Spline-MC_DeleteSplineFB) · [MC_DynamicSplineFB](FunctionBlocks-Spline-MC_DynamicSplineFB)

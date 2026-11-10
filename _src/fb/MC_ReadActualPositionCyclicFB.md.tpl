@@ -1,23 +1,36 @@
 ## How it works
 
-Delivers the robot position **in every cycle**, without sending a command. The robot puts its
-position into the cyclic part of every telegram; this block makes it available in `OutCmd`.
+Delivers the actual robot position **in every cycle**, without sending a command. The robot puts
+its position into the optional cyclic part of every telegram; this block copies it to `OutCmd`
+while it is enabled. Use it for an HMI display, for monitoring zones on the PLC, or wherever a
+command round trip would be too slow. For a single, exact reading in any tool and frame use
+{{fb MC_ReadActualPositionFB}}.
 
-- The robot only sends the position if it was configured **before the connection is set up**:
-  `ParCfg.Rob.OptionalCyclic.UseCartesianPosition` / `UseJointPosition` (and the `…Ext` variants
-  for external axes) of the {{fb MC_RobotTaskFB}}. Asking for data that is not configured ends with
-  an error.
-- `ParCmd.ReadCartesianPosition` / `ReadJointPosition` choose what the block delivers (both FALSE
-  by default – set at least one).
-- `ToolNo` / `FrameNo` choose tool and frame of the Cartesian position; `-1` = whatever the robot
-  uses right now. The values are only updated while the robot reports the requested tool and
-  frame; `OutCmd.CoordinateSystem` shows which ones the position refers to,
-  `OutCmd.CurrentCoordinateSystem` which ones the running motion uses.
-- `OutCmd.Reading…` tell which values are valid.
+{{figure rd_position_update_modes}}
 
-Each enabled data block makes the telegram longer. Configure only what you need.
+**Configure before connecting.** The robot only sends what was chosen in the configuration of the
+{{fb MC_RobotTaskFB}} before the connection is set up: `ParCfg.Rob.OptionalCyclic.UseCartesianPosition`,
+`UseJointPosition` and the `…Ext` variants for the external axes E2…E6. An `…Ext` option without its
+basic option switches the basic one on automatically. Each enabled data block makes the telegram
+longer – configure only what you need.
 
-For a single, exact reading with any tool and frame use {{fb MC_ReadActualPositionFB}}.
+**What the block delivers.** `ParCmd.ReadCartesianPosition`, `ReadCartesianPositionExt`,
+`ReadJointPosition` and `ReadJointPositionExt` choose the values (all FALSE by default – set at
+least one). Asking for data that are not configured ends with `ERR_INVALID_PAR_CMD`.
+`OutCmd.Reading…` tell which values are valid. The values are available in two forms:
+`CartesianPosition` / `JointPosition` with all axes, and the parts `…Short` (without E2…E6) and
+`…Ext` (E2…E6 only).
+
+**Tool and frame.** `ToolNo` / `FrameNo` ask the robot to report the Cartesian position in this
+tool and frame (`-1` = whatever the robot uses right now, `0` = flange / world). There is only one
+such request per robot, so use one instance per axes group. After `Enable` or a change of
+`ParCmd` the block is `Busy` until the robot reports the requested tool and frame; then
+`Enabled` is TRUE and the values follow every cycle. `OutCmd.CoordinateSystem` shows the tool and
+frame of the delivered position, `OutCmd.CurrentCoordinateSystem` those of the running motion.
+
+**Disabling.** With `Enable` FALSE the outputs are cleared, but the robot keeps sending the data
+until the RobotTask is initialized again. Known open finding F125: the library does not report the
+warning `WARN_CYCLIC_DATA_DISABLED_STILL_ACTIVE` (16#7303) in this case.
 
 <!-- parameters -->
 
@@ -44,8 +57,9 @@ pos.ParCmd.ReadCartesianPosition = True
 pos.ParCmd.ToolNo = pos.ParCmd.FrameNo = -1
 client.enable(pos)
 print(pos.OutCmd.CartesianPosition.X)          # updated in every cycle from now on
+client.disable(pos)
 ```
 
 ## See also
 
-{{fb MC_ReadActualPositionFB}} · [Architecture: the telegram](Concepts-Architecture#the-telegram)
+{{fb MC_ReadActualPositionFB}} · {{fb MC_RobotTaskFB}} · [Architecture: the telegram](Concepts-Architecture#the-telegram) · [RobotTask and initialization](Concepts-RobotTask#configuration-parcfg)

@@ -10,19 +10,37 @@
 
 ## How it works
 
-The speed override scales the speed of all motions of the robot, like the override knob of a
-teach pendant: 100 % runs the motions as programmed, 50 % at half speed, 0 % holds the robot.
+ChangeSpeedOverride sets the **speed override** of the robot: one percentage that scales the speed
+of all programmed motions, like the override knob of a teach pendant. 100 % runs the motions as
+programmed, 50 % at half speed, 0 % holds the robot on its path without ending the motion.
 
-- It applies to all motion commands except jogging ([MC_GroupJogFB](FunctionBlocks-BasicMove-MC_GroupJogFB) has its own override)
-  and hand guiding.
-- It can be changed during a motion. If the robot controller supports it, the running motion
-  slows down or speeds up at once; otherwise the new value applies from the next motion.
-- After every new connection the robot starts with **5 %** – set the override you want after
-  start-up.
-- The current override is reported in every cycle (`AxesGroup.Cyclic.RobToPlc.Override`).
+![bm_speed_override](images/figures/bm_speed_override.svg)
 
-In the manual operation modes the robot limits the TCP speed (≤ 250 mm/s in T1) and may reduce the
-override by itself; it reports this as information, not as an error.
+**When to use it:** a slow first run of a new program, a "reduce speed" button on the HMI, or a
+slower speed while an operator is near the cell (on top of the safety functions, never instead of
+them). To pause a sequence in a defined way use [MC_GroupInterruptFB](FunctionBlocks-BasicMove-MC_GroupInterruptFB), to end it
+[MC_GroupStopFB](FunctionBlocks-BasicMove-MC_GroupStopFB). Jogging is not affected: [MC_GroupJogFB](FunctionBlocks-BasicMove-MC_GroupJogFB) has its own `Override`.
+
+**Behavior over time:**
+
+- The block runs in parallel to the motions: it is not put into the motion buffer and does not
+  wait for a motion to end. `Done` means that the robot controller has taken over the new value.
+- It acts on the running motion. As the animation shows, the robot brakes or accelerates on its
+  path; the path and the target stay the same, only the time changes. If the robot controller
+  cannot change a running motion, the new value applies from the next motion (check the robot
+  documentation).
+- The override in force is reported in every cycle in `AxesGroup.Cyclic.RobToPlc.Override`. Use
+  this value for displays, not the last value you sent: the robot controller can lower it by
+  itself, e.g. in the manual operation modes (in T1 the TCP speed is limited to 250 mm/s anyway).
+  It reports such a reduction as information, not as an error.
+
+**Parameter:** `Override` [%] from 0 to 100. Other values (and NaN) are refused by the block with
+an error before anything is sent.
+
+> [!NOTE]
+> The start value of `ParCmd.Override` is **5 %**, while the specification names 10 % as the
+> default (finding F117, open). Always set the value explicitly. Do not rely on the override the
+> robot uses after start-up either: set the value you want once the RobotTask is initialized.
 
 ## Parameters
 
@@ -142,4 +160,4 @@ client.execute(override)
 
 ## See also
 
-[Motion parameters](Concepts-MotionParameters) · [MC_GroupJogFB](FunctionBlocks-BasicMove-MC_GroupJogFB)
+[Motion parameters](Concepts-MotionParameters#speed-override) · [MC_GroupJogFB](FunctionBlocks-BasicMove-MC_GroupJogFB) · [MC_GroupInterruptFB](FunctionBlocks-BasicMove-MC_GroupInterruptFB)

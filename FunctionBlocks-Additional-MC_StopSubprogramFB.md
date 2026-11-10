@@ -10,16 +10,29 @@
 
 ## How it works
 
-Stops subprograms started with [MC_CallSubprogramFB](FunctionBlocks-Additional-MC_CallSubprogramFB):
+**Stops subprograms that were started with [MC_CallSubprogramFB](FunctionBlocks-Additional-MC_CallSubprogramFB).** A motion of the subprogram
+stops on its path; the CallSubprogram block of the stopped run reports `CommandAborted` and delivers
+no `ReturnData`. Use it when a robot program must be ended early – e.g. a palletizing routine at the
+end of a shift, or a subprogram that waits for a condition that will not come.
 
-| `StopMode` | `TargetID` |
-|---|---|
-| `STOP_JOB_ID` (default) | the `JobID` – all runs of this program |
-| `STOP_INSTANCE_ID` | the `InstanceID` of one run (`OutCmd.InstanceID` of CallSubprogram) |
-| `STOP_ALL_SUBPROGRAMS` | -1 |
+Which runs are stopped – `ParCmd.StopMode` and `ParCmd.TargetID`:
 
-- A motion of the subprogram stops on its path; the CallSubprogram block reports `CommandAborted`.
-- `ProcessingMode`: at once (`PARALLEL`, default), in the sequence, or as a trigger action.
+| `StopMode` | `TargetID` | Stops |
+|---|---|---|
+| `STOP_JOB_ID` (default) | the `JobID` | all runs of this program |
+| `STOP_INSTANCE_ID` | `OutCmd.InstanceID` of the CallSubprogram block | exactly this run |
+| `STOP_ALL_SUBPROGRAMS` | not used (leave -1) | every running subprogram |
+
+`TargetID` starts with -1 (invalid) – set it for the first two modes. `STOP_INSTANCE_ID` is the safe
+choice when the same program may run more than once at the same time.
+
+**When it acts** – `ProcessingMode`: `PARALLEL` (default) at once; `BUFFERED` / `ABORTING` in the
+sequence (then set `SequenceFlag` to the primary or secondary sequence – with `NO_SEQUENCE` the block
+reports an error); `TRIGGER_ONCE` / `TRIGGER_MULTIPLE` when a trigger fires `ParCmd.ListenerID`.
+`ParCmd.EmitterID` lets the stop itself start other actions ([Triggers](Concepts-Triggers)).
+
+A subprogram started with `ProcessingMode` `CONTINUOUS` can also be ended by sending its
+CallSubprogram block again with `DEACTIVATE` ([Function block behavior](Concepts-FunctionBlockBehavior)).
 
 ## Parameters
 
@@ -122,8 +135,8 @@ CASE Step OF
       IF (( NOT StopSub.Busy  ) AND
           ( NOT StopSub.Error ))
       THEN
-        StopSub.ParCmd.StopMode := StopMode.STOP_JOB_ID;
-        StopSub.ParCmd.TargetID := 12;
+        StopSub.ParCmd.StopMode := StopMode.STOP_INSTANCE_ID;
+        StopSub.ParCmd.TargetID := Sub.OutCmd.InstanceID;    // exactly this run
         StopSub.Execute         := TRUE;
         Step := 20;
       END_IF
@@ -149,10 +162,10 @@ from srci.fb import MC_StopSubprogramFB
 from srci.types import StopMode
 
 stop = MC_StopSubprogramFB()
-stop.ParCmd.StopMode, stop.ParCmd.TargetID = StopMode.STOP_JOB_ID, 12
+stop.ParCmd.StopMode, stop.ParCmd.TargetID = StopMode.STOP_JOB_ID, 12    # all runs of JobID 12
 client.execute(stop)
 ```
 
 ## See also
 
-[MC_CallSubprogramFB](FunctionBlocks-Additional-MC_CallSubprogramFB)
+[MC_CallSubprogramFB](FunctionBlocks-Additional-MC_CallSubprogramFB) · [Sequences](Concepts-Sequences)

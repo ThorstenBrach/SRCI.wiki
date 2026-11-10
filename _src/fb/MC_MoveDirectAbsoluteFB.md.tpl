@@ -1,18 +1,38 @@
 ## How it works
 
-Moves the TCP to a Cartesian target (`ParCmd.Position`) the **fastest way for the joints**
-(point-to-point): all joints move at once and arrive together. The path of the TCP in space is not
-a straight line – use {{fb MC_MoveLinearAbsoluteFB}} for that.
-
-- The target is given in the frame `FrameNo` for the tool `ToolNo`.
-- A Cartesian target can usually be reached with several arm poses. `ConfigMode` (shoulder,
-  elbow, wrist) and `TurnMode` (turn numbers of the joints) choose which one:
-  *same* as now, *free* (the robot decides) or exactly the one stored in the position.
-- Speed in % of the reference values, `-1` = default of the robot; or a fixed duration with
-  `MoveTime`.
-- `OutCmd.Progress` and `OutCmd.RemainingDistance` show how far the motion has come.
+MoveDirectAbsolute moves the TCP to a **Cartesian target** (`ParCmd.Position`) the **fastest way
+for the joints** (point-to-point): the robot calculates the joint angles of the target, and all
+joints move at once and arrive together. The path of the TCP in space is a curve, not a straight
+line.
 
 {{figure linear_vs_joint}}
+
+**When to use it:** for transfer motions in free space – from one station to the next, to an
+approach point above a part – where the shape of the path does not matter and cycle time does.
+Use {{fb MC_MoveLinearAbsoluteFB}} when the TCP must follow a straight line (approach, insert,
+glue), {{fb MC_MoveAxesAbsoluteFB}} when the target is given as joint angles, and
+{{fb MC_MoveDirectRelativeFB}} for a target relative to the current position. Make sure the curved
+path is free of obstacles: it is not obvious from the start and target alone.
+
+**Important parameters:**
+
+- `Position` is given in the frame `FrameNo` (0 = world coordinate system) for the tool `ToolNo`
+  (0 = flange). Both must exist on the robot controller.
+- `ConfigMode` (shoulder, elbow, wrist) and `TurnMode` (turn numbers of the joints) choose which of
+  the possible arm poses is used for the target: *same* as now, *free* (the robot decides) or
+  exactly the one stored in `Position`. With a joint motion this choice decides how far the joints
+  turn – see [Positions and coordinate systems](Concepts-PositionsAndFrames).
+- Speed: rates in % of the reference values, negative (default) = default of the robot; or a fixed
+  duration with `MoveTime`. See [Motion parameters](Concepts-MotionParameters).
+- `BlendingMode` / `BlendingParameter`, `AbortingMode` / `SequenceFlag`: as for every motion block,
+  see [Function block behavior](Concepts-FunctionBlockBehavior#several-motions-in-a-row-the-buffer).
+- `Manipulation` (allow {{fb MC_MoveSuperImposedFB}}) and `EmitterID` ([Triggers](Concepts-Triggers)).
+- `OutCmd.Progress` [%] and `OutCmd.RemainingDistance` [mm] show how far the motion has come (-1 if
+  the robot controller does not report them).
+
+**Behavior over time:** `CommandBuffered` – `Active` – `Done`. A new rising edge of `Execute` while
+the block is still `Busy` is ignored, a changed target is not used (finding F113, open). Wait for
+the end or use a second instance.
 
 <!-- parameters -->
 

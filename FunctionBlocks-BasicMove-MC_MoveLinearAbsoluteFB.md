@@ -43,8 +43,19 @@ stops exactly at the target or blends into the next buffered motion; `AbortingMo
 motion is appended to the buffer or replaces the running motion. See
 [Function block behavior](Concepts-FunctionBlockBehavior#several-motions-in-a-row-the-buffer).
 
+![blending](images/figures/blending.svg)
+
 **How far is it?** While the motion is active, `OutCmd.Progress` and `OutCmd.RemainingDistance`
 show how far the robot has come (if the robot controller supports these optional values).
+
+**Corrections and actions on the way:** `Manipulation` = TRUE allows [MC_MoveSuperImposedFB](FunctionBlocks-SuperImposing-MC_MoveSuperImposedFB)
+and [MC_MoveSuperImposedDynamicFB](FunctionBlocks-SuperImposing-MC_MoveSuperImposedDynamicFB) to shift this motion, e.g. by a sensor correction.
+`EmitterID` starts or stops trigger actions while the motion runs, e.g. switch an output at a
+certain point of the path ([Triggers](Concepts-Triggers)).
+
+**One instance, one motion:** a new rising edge of `Execute` while the block is still `Busy` is
+ignored, a changed target is not used (finding F113, open). Wait for `Done`, or use one instance
+per motion as in the rectangle example below.
 
 ## Parameters
 

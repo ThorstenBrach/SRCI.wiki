@@ -12,12 +12,31 @@
 
 Inserts a **pause** of `ParCmd.WaitTime` [ms] into the sequence: the robot finishes the motions
 before it, waits, and then goes on with the next command in the buffer. The PLC does not need to
-time the pause itself, and the motions behind it stay buffered.
+time the pause itself, and the motions behind it can already be sent – the robot keeps the order.
+Typical uses: let a gripper close or a vacuum build up, give a process a dwell time, or wait for a
+part to settle before measuring.
 
-- `OutCmd.ElapsedTime` counts up while waiting.
-- While the sequence is interrupted ([MC_GroupInterruptFB](FunctionBlocks-BasicMove-MC_GroupInterruptFB), HoldToRun released) the time stops
-  and continues with the sequence.
-- With `AbortingMode = ABORT` the pause replaces everything in the buffer.
+![calc_wait_commands](images/figures/calc_wait_commands.svg)
+
+A pause that ends on a signal instead of after a time is [MC_WaitForTriggerFB](FunctionBlocks-Trigger-MC_WaitForTriggerFB). A pause that
+should only stop the robot temporarily, with an unknown end, is [MC_GroupInterruptFB](FunctionBlocks-BasicMove-MC_GroupInterruptFB) /
+[MC_GroupContinueFB](FunctionBlocks-BasicMove-MC_GroupContinueFB).
+
+Behaviour over time (see [Function block behavior](Concepts-FunctionBlockBehavior)):
+
+- `CommandBuffered` while the pause waits in the sequence, `Active` while it runs, `Done` when the
+  time is over. `OutCmd.ElapsedTime` [ms] counts up while waiting.
+- While the sequence is interrupted ([MC_GroupInterruptFB](FunctionBlocks-BasicMove-MC_GroupInterruptFB), HoldToRun released)
+  `CommandInterrupted` is TRUE and the time stops; it continues with the sequence.
+- `AbortingMode` = `BUFFER` (default) appends the pause; `ABORT` replaces everything in the buffer
+  with the pause. A stop of the sequence ends it with `CommandAborted`.
+- `SequenceFlag`: `PRIMARY_SEQUENCE` (default) or `SECONDARY_SEQUENCE`.
+
+Points to watch:
+
+- A pause between two blended motions breaks the blending: the robot comes to a stand before the
+  pause.
+- The pause is measured by the robot controller; its resolution is that of the robot controller.
 
 ## Parameters
 
@@ -136,7 +155,7 @@ END_CASE
 ### Python
 
 ```python
-from srci.fb import MC_MoveLinearAbsoluteFB, MC_WaitTimeFB
+from srci.fb import MC_WaitTimeFB
 
 client.start(move_to_pick)     # motion blocks prepared before
 wait = MC_WaitTimeFB()
@@ -148,4 +167,4 @@ client.wait_done(move_away, timeout=60.0)
 
 ## See also
 
-[Sequences](Concepts-Sequences) · [MC_WaitForTriggerFB](FunctionBlocks-Trigger-MC_WaitForTriggerFB)
+[Sequences](Concepts-Sequences) · [MC_WaitForTriggerFB](FunctionBlocks-Trigger-MC_WaitForTriggerFB) · [MC_GroupInterruptFB](FunctionBlocks-BasicMove-MC_GroupInterruptFB)

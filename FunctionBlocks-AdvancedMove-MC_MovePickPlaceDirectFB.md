@@ -10,18 +10,41 @@
 
 ## How it works
 
-Like [MC_MovePickPlaceLinearFB](FunctionBlocks-AdvancedMove-MC_MovePickPlaceLinearFB), but the transfer between the two auxiliary points is a fast
-**point-to-point** motion; lifting and lowering are straight.
+A complete **pick or place motion in one command**: straight up out of the current position by
+`DepartOffset`, a fast **point-to-point** transfer to `TargetPosition` + `ApproachOffset`, and
+straight down into `TargetPosition`. Lifting and lowering are straight, only the transfer is
+joint-interpolated.
 
-- Three segments in one command: up by `DepartOffset` from the current position, across to
-  `TargetPosition` + `ApproachOffset`, down to `TargetPosition`. Offsets in tool or frame
-  (`ReferenceType`).
-- `AuxCornerDistance_1` / `_2` [mm] round off the two corners (0 = exact stop).
-- `VelocityCoefficient` scales the speed of the up and down segments (1.0 = full). **Set it** – the
-  start value 0 means minimum speed.
-- `ReductionRate` [%] reduces the speed of the straight segments (100 = no reduction). Set it as well.
-- Speed, blending, `ConfigMode` / `TurnMode` and `OriMode` as for every motion block, see
+**When to use it:** for the "lift – transfer – lower" cycle when the space between the stations is
+free and cycle time counts. Related blocks:
+
+- [MC_MovePickPlaceLinearFB](FunctionBlocks-AdvancedMove-MC_MovePickPlaceLinearFB): the transfer is a straight line (predictable path).
+- [MC_MoveDepartDirectFB](FunctionBlocks-AdvancedMove-MC_MoveDepartDirectFB) / [MC_MoveApproachDirectFB](FunctionBlocks-AdvancedMove-MC_MoveApproachDirectFB): only the first or the last part.
+- [Pick and place guide](Guide-PickAndPlace): the complete cycle with gripper and step chain.
+
+![am_pick_place](images/figures/am_pick_place.svg)
+
+**Behavior over time:** like every buffered motion block (see
+[Function block behavior](Concepts-FunctionBlockBehavior)). `Active` covers all three segments;
+`Done` comes when `TargetPosition` is reached.
+
+**Important parameters:**
+
+- `DepartOffset` ([AuxOffset](Structures-AuxOffset)): first auxiliary point, relative to the **start** position;
+  `ApproachOffset`: second auxiliary point, relative to `TargetPosition`.
+- `ReferenceType`: `TOOL` (default) = offsets along the tool axes; `FRAME` = along frame `FrameNo`.
+- `AuxCornerDistance_1` / `AuxCornerDistance_2` [mm]: round the corners at the two auxiliary
+  points; 0 (default) = exact stop.
+- `VelocityCoefficient` (factor) and `ReductionRate` [%]: both define the speed of the straight
+  segments relative to `VelocityRate`. **Both default to 0, which means minimum speed** – set
+  both, e.g. `VelocityCoefficient := 1.0` and `ReductionRate := 30.0`. How the robot combines the
+  two values can differ; check the vendor pages and test at low speed.
+- `OriMode`, `ConfigMode` / `TurnMode`, speed, `MoveTime` and blending at the end: see
   [Motion parameters](Concepts-MotionParameters).
+
+**Pitfalls:** the transfer is curved and can bulge out of the straight line between the two
+auxiliary points – keep the space free. Keep the corner distances smaller than the offsets, so that
+the part has left the fixture before the robot turns away.
 
 ## Parameters
 
@@ -178,4 +201,4 @@ client.execute(pp, timeout=60.0)
 
 ## See also
 
-[MC_MovePickPlaceLinearFB](FunctionBlocks-AdvancedMove-MC_MovePickPlaceLinearFB)
+[MC_MovePickPlaceLinearFB](FunctionBlocks-AdvancedMove-MC_MovePickPlaceLinearFB) · [MC_MoveApproachDirectFB](FunctionBlocks-AdvancedMove-MC_MoveApproachDirectFB) · [MC_MoveDepartDirectFB](FunctionBlocks-AdvancedMove-MC_MoveDepartDirectFB)

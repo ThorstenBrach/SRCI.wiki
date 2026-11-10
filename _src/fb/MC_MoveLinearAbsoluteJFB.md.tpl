@@ -1,14 +1,37 @@
 ## How it works
 
 Moves the TCP on a **straight line** to a target that is given as **joint position**
-(`ParCmd.JointPosition`). The robot calculates the Cartesian target from the joint angles and the
-tool `ToolNo` and then moves linearly.
+(`ParCmd.JointPosition`: J1 … J6, E1 … E6). The robot calculates the Cartesian pose of the target
+from the joint values and the tool `ToolNo`, and then moves linearly to it. At the end the robot
+stands exactly in the given joint position.
 
-- Advantage over {{fb MC_MoveLinearAbsoluteFB}}: the target pose is unambiguous (no configuration
-  or turn numbers needed), e.g. for positions taught as joint angles.
-- `OriMode` chooses how the orientation changes on the way (linear, joint interpolated, fixed,
-  along the path).
-- Speed and blending as for every motion block, see [Motion parameters](Concepts-MotionParameters).
+**When to use it:** the target was taught or read as joint values (e.g. with
+{{fb MC_ReadActualPositionFB}}), but the way to it must be straight – e.g. moving into a machine
+or along a fixture. Related blocks:
+
+- {{fb MC_MoveLinearAbsoluteFB}}: the same path, target given as Cartesian position.
+- {{fb MC_MoveAxesAbsoluteFB}}: the same joint target, reached joint-interpolated (curved path,
+  faster, always possible).
+
+{{figure linear_vs_joint}}
+
+**Behavior over time:** like every buffered motion block, see
+[Function block behavior](Concepts-FunctionBlockBehavior).
+
+**Important parameters:**
+
+- `JointPosition`: [°] for rotary joints, [mm] for linear joints. Because the target is a joint
+  position, the arm configuration and the turn numbers are fixed by it – this block has no
+  `FrameNo`, `ConfigMode` or `TurnMode`.
+- `ToolNo`: the tool whose TCP moves on the straight line. Use the same tool as when the joint
+  values were taught, otherwise the line is drawn by another point of the tool.
+- `OriMode`: how the orientation changes on the way (`LINEAR_INTERPOLATED`, `JOINT_INTERPOLATED`,
+  `FIX`, `PATH`).
+- Speed, `MoveTime` and blending: see [Motion parameters](Concepts-MotionParameters).
+
+**Pitfalls:** a straight line is not always possible even if the target is reachable – if the line
+passes a singular position or the start and target configuration differ, the robot refuses the
+motion or stops with an error. Use {{fb MC_MoveAxesAbsoluteFB}} in that case.
 
 <!-- parameters -->
 
@@ -35,4 +58,4 @@ client.execute(move, timeout=30.0)
 
 ## See also
 
-{{fb MC_MoveLinearAbsoluteFB}} · {{fb MC_MoveAxesAbsoluteFB}}
+{{fb MC_MoveLinearAbsoluteFB}} · {{fb MC_MoveAxesAbsoluteFB}} · {{fb MC_ReadActualPositionFB}}

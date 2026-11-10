@@ -11,20 +11,32 @@
 ## How it works
 
 Reads a **server log** of the robot controller into the array `LogFile`, one text line (CSV) per
-element. The first line is the header of the log.
+element. The first line of a log is its header. The log itself is created with
+[MC_CreateServerLogFB](FunctionBlocks-General-MC_CreateServerLogFB); this block only transfers it to the PLC, where you can show it on an
+HMI or store it in a file.
 
-- `ParCmd.ServerLogID` selects the log: `-1` (default) the latest, `> 0` the one created with
-  [MC_CreateServerLogFB](FunctionBlocks-General-MC_CreateServerLogFB).
-- `StartLine` is the first line to transfer (1 = header); `ContextFilter` limits the lines to some
-  contexts (all 0: no filter).
-- The block ends with `Done` when the end of the log is reached (`EndOfLogReached`) or when
-  `LogFile` is full. Then `ReceivedLogLines` lines are in `LogFile`; to read on, execute it again
-  with `StartLine` = `LogLine` + 1.
-- `AvailableLogLines` / `AvailableFilteredLogLines` tell how long the log is, `Progress` how much
-  is transferred.
-- A log can be long and the transfer takes many cycles. Size `LogFile` to what you really want to
-  see.
-- The command runs in the parallel buffer: it works while motions are running and without power.
+**Which part of which log:**
+
+- `ParCmd.ServerLogID` selects the log: `-1` (default) the latest, `0` the oldest, `> 0` the one
+  with this ID (`OutCmd.ServerLogID` of CreateServerLog). Values below `-1` are refused.
+- `StartLine` is the first line to transfer (1 = header, 0 is refused).
+- `ContextFilter` limits the lines to some contexts (all 0: no filter).
+- `ExportMode` must stay 0 (output to `LogFile`); the export to a file on the robot is not supported.
+
+**Over time:** the transfer takes many cycles, because the log arrives piece by piece. `Progress`
+[%] shows how far it is. The block ends with `Done` when the end of the log is reached
+(`EndOfLogReached`) or when `LogFile` is full. Then `ReceivedLogLines` lines are in `LogFile` and
+`LogLine` is the number of the last line received. To read on, execute the block again with
+`StartLine` = `LogLine` + 1.
+
+**Pitfalls:**
+
+- `AvailableLogLines` / `AvailableFilteredLogLines` tell how long the log is. A log can be long;
+  size `LogFile` to what you really want to see.
+- A line longer than `LOG_LINE_LEN` (library parameter) is cut; the library writes a note to the
+  system log.
+- The command runs in parallel to the motions and with low priority, so other commands go first.
+  It works while the robot moves and with the drives off.
 
 ## Parameters
 

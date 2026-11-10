@@ -10,13 +10,37 @@
 
 ## How it works
 
-Writes the **default dynamics**: the rates [%] the robot uses for a motion whose `VelocityRate`,
-`AccelerationRate`, … are `-1`.
+Writes the **default dynamics** of the robot: the rates [%] of velocity, acceleration, deceleration
+and jerk that the robot uses for every motion whose own `VelocityRate`, `AccelerationRate`, … are
+negative (`-1`, "use the default"). The rates refer to the reference dynamics
+([MC_WriteRobotReferenceDynamicsFB](FunctionBlocks-Write-MC_WriteRobotReferenceDynamicsFB)): 100 % is the full reference value.
 
-This is a quick way to make all motions that use the defaults slower or faster. A value you do
-not want to change is passed as a negative number.
+**When to use it:** to make all motions that use the defaults slower or faster in one step – for
+example 30 % while a new program is tested, 100 % in production – without touching every motion
+block. To scale *all* motions at once, including those with their own rates, use the speed
+override instead ([MC_ChangeSpeedOverrideFB](FunctionBlocks-BasicMove-MC_ChangeSpeedOverrideFB)).
 
+**The values in `ParCmd.DynamicValues`:**
+
+| Value | Effect |
+|---|---|
+| `< 0` | this value is not changed |
+| `0` | default rate 0 %: motions that use the default move with the robot's internal minimal value |
+| `> 0` | new default rate [%], up to 655.35 |
+
+> [!WARNING]
+> The start values of `DynamicValues` are 0.0, not a negative "do not change" (open finding F126).
+> A block written with only `VelocityRate` set therefore sets acceleration, deceleration and jerk
+> to 0 %, the minimal value of the robot. **Set all four values explicitly** – a negative value
+> for each one you do not want to change.
+
+- `OutCmd.DefaultDynamicValues` returns the defaults that are active after the command.
 - A running motion keeps its dynamics; the new values apply from the next motion on.
+- The block refuses values above 655.35 and non-numeric values (NaN). Values the robot cannot use
+  are refused by the robot.
+- If the default dynamics are synchronized by the [MC_RobotTaskFB](FunctionBlocks-General-MC_RobotTaskFB) (`DefaultDynamics`), keep
+  the PLC copy in step or write through the synchronization, see
+  [RobotTask and initialization](Concepts-RobotTask#synchronization-of-data).
 
 ## Parameters
 
@@ -144,8 +168,10 @@ d.AccelerationRate = -1.0   # unchanged
 d.DecelerationRate = -1.0
 d.JerkRate = -1.0
 client.execute(block)
+print(block.OutCmd.DefaultDynamicValues)
 ```
 
 ## See also
 
-[MC_ReadRobotDefaultDynamicsFB](FunctionBlocks-Read-MC_ReadRobotDefaultDynamicsFB) · [Motion parameters](Concepts-MotionParameters#dynamics-rates-in-percent)
+[MC_ReadRobotDefaultDynamicsFB](FunctionBlocks-Read-MC_ReadRobotDefaultDynamicsFB) · [MC_WriteRobotReferenceDynamicsFB](FunctionBlocks-Write-MC_WriteRobotReferenceDynamicsFB) ·
+[Motion parameters](Concepts-MotionParameters#dynamics-rates-in-percent)

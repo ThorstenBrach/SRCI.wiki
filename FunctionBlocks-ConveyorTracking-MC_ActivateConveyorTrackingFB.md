@@ -10,18 +10,43 @@
 
 ## How it works
 
-Switches on **conveyor tracking** for `ConveyorNo` while `Enable` is TRUE; the robot does not move
-yet. The block must stay enabled while parts are tracked.
+Switches on **conveyor tracking** for conveyor `ConveyorNo` while `Enable` is TRUE. From then on the
+robot controller follows the travel of the belt; the robot itself does not move yet. Keep the
+block enabled as long as parts are tracked – disabling it ends the tracking of this conveyor.
 
-- `ConnectionMode`: the encoder of the conveyor is connected to the robot controller
-  (`RC_CONNECTED`) or to the PLC (`PLC_CONNECTED`).
-- `OutCmd.TrackingStatus` shows the phases: enabled, waiting for synchronization, synchronizing,
-  synchronous, desynchronizing, sync-out zone entered / left.
+Conveyor tracking is a chain of four blocks:
 
-Conveyor tracking works in four steps: [MC_ConfigureConveyorFB](FunctionBlocks-ConveyorTracking-MC_ConfigureConveyorFB) (or configuration on the robot)
-→ [MC_ActivateConveyorTrackingFB](FunctionBlocks-ConveyorTracking-MC_ActivateConveyorTrackingFB) (stays enabled) → [MC_RedefineTrackingPosFB](FunctionBlocks-ConveyorTracking-MC_RedefineTrackingPosFB) when a part
-is detected → [MC_SyncToConveyorFB](FunctionBlocks-ConveyorTracking-MC_SyncToConveyorFB) to follow the part; motions in the tracking frame are then
-relative to the moving part.
+1. [MC_ConfigureConveyorFB](FunctionBlocks-ConveyorTracking-MC_ConfigureConveyorFB) – where the belt is and where the zones are (or configure it on
+   the robot controller).
+2. **MC_ActivateConveyorTrackingFB** – this block: the robot counts the belt travel.
+3. [MC_RedefineTrackingPosFB](FunctionBlocks-ConveyorTracking-MC_RedefineTrackingPosFB) – a part is detected: a user frame is put on the part and moves
+   with the belt from then on.
+4. [MC_SyncToConveyorFB](FunctionBlocks-ConveyorTracking-MC_SyncToConveyorFB) – the robot catches up with the part; motions in that frame are
+   relative to the moving part.
+
+![calc_conveyor_tracking](images/figures/calc_conveyor_tracking.svg)
+
+The belt travel comes from an encoder (`ConnectionMode`):
+
+- `RC_CONNECTED` (default): the encoder is wired to the robot controller.
+  `OutCmd.RCEncoderValue` shows the travel since the activation.
+- `PLC_CONNECTED`: the encoder is read by the PLC. Write the current value to
+  `ParCmd.PLCEncoderValue` in every cycle; while the block is enabled, every change is sent to the
+  robot controller (`ParameterAccepted` confirms it). A frozen value means a standing belt for the
+  robot.
+
+Behaviour: an Enable block (see [Function block behavior](Concepts-FunctionBlockBehavior)).
+`Enabled` follows `OutCmd.TrackingStatus.ConveyorTrackingEnabled`; `Valid` is TRUE while the
+outputs carry current values. `OutCmd.TrackingStatus` shows the phases of the tracking: waiting for
+synchronization, synchronizing, synchronous, desynchronizing, sync-out zone entered and left – the
+same status for all parts of this conveyor.
+
+Points to watch:
+
+- Each robot supports at least one of the two connection modes, not necessarily both – see the
+  vendor pages.
+- With `PLC_CONNECTED` the delay between the encoder and the robot (bus, PLC cycle) becomes a
+  position error at the part. Keep the PLC cycle short and constant.
 
 ## Parameters
 
@@ -150,10 +175,14 @@ END_CASE
 
 ```python
 from srci.fb import MC_ActivateConveyorTrackingFB
+from srci.types import ConnectionMode
 
 track = MC_ActivateConveyorTrackingFB()
 track.ParCmd.ConveyorNo = 1
+track.ParCmd.ConnectionMode = ConnectionMode.RC_CONNECTED
 client.enable(track)
+# ... parts are tracked ...
+client.disable(track)
 ```
 
 ## See also

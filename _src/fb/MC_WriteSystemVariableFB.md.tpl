@@ -1,13 +1,33 @@
 ## How it works
 
-Writes up to 8 **system parameters** of the robot controller (standardized list, or vendor list with
-`RCParameter` = TRUE).
+Writes up to 8 **system parameters** of the robot controller with one command – settings of the
+controller itself, not of a motion (for example a configuration value of the robot or of its
+interface). Which parameters exist, and what they mean, comes from a parameter list:
 
-- For each entry: `ParameterID[i]`, `SubParameterID[i]`, **`DataType[i]`** (the start value
-  `TYPE_BOOL` is rarely right – set it) and the 4 raw bytes in `Data_i`.
-- `Done` means the robot accepted the values. `RestartRequested` TRUE: the change only takes effect
-  after a restart of the robot controller (the status word shows it as well).
-- Read-only parameters and invalid values are refused by the robot.
+- `RCParameter` FALSE (default): the standardized parameter list of the interface.
+- `RCParameter` TRUE: the manufacturer's own list – see the robot documentation.
+
+**Each entry `i`** (0 … 7) consists of `ParameterID[i]` (1 … 65535; 0 = entry not used),
+`SubParameterID[i]` (0 for parameters without sub parameters), **`DataType[i]`** and the value as 4
+raw bytes in `Data_i` (`Data_0` … `Data_7`). The block does not convert values: put the bytes of the
+value into `Data_i` yourself, in the byte order and length that `DataType[i]` and the robot expect.
+
+- Set `DataType[i]` for every entry you use – the start value `TYPE_BOOL` is rarely right.
+- Read the parameter first with {{fb MC_ReadSystemVariableFB}}; it shows the data type and the
+  current value in the same layout.
+- Some parameters are only writable for a certain user level; log in first with
+  {{fb MC_UserLoginFB}}.
+
+**Result:** `Done` means the robot accepted the values. Read-only parameters and invalid values are
+refused by the robot (`Error`). `RestartRequested` (output of the block and in `OutCmd`) TRUE: the
+change only takes effect after a restart of the robot controller ({{fb MC_RestartControllerFB}});
+the status word shows it as well (`UserData.RestartRequested`).
+
+**When it is written** (`ProcessingMode`, `SequenceFlag`): `PARALLEL` (default, with
+`NO_SEQUENCE`) at once; `BUFFERED` / `ABORTING` with a sequence after the motions before it;
+`CONTINUOUS` and the trigger modes as described in
+[Sequences](Concepts-Sequences#where-other-commands-go-processingmode) and
+[Triggers](Concepts-Triggers).
 
 <!-- parameters -->
 
@@ -35,4 +55,4 @@ if client.execute(wr).OutCmd.RestartRequested:
 
 ## See also
 
-{{fb MC_ReadSystemVariableFB}}
+{{fb MC_ReadSystemVariableFB}} · {{fb MC_UserLoginFB}} · {{fb MC_RestartControllerFB}}

@@ -10,16 +10,24 @@
 
 ## How it works
 
-Sends **26 bytes to a running subprogram in every cycle** (`ParCmd.Data`), without commands – e.g.
-a correction value or a speed from the PLC.
+**Sends 26 bytes to a running subprogram in every cycle** (`ParCmd.Data`), without a command and
+without a handshake – e.g. a correction value, a speed factor or a "go on" bit from the PLC to a
+robot program started with [MC_CallSubprogramFB](FunctionBlocks-Additional-MC_CallSubprogramFB).
 
-- While `Enable` is TRUE and `Enabled` is reported, every change of `Data` goes out with the next
-  telegram.
-- The data travel in the optional cyclic part of the telegram. The robot only sends / accepts them
-  if `UseCallSubprogram` is set in `ParCfg.Plc.OptionalCyclic` / `ParCfg.Rob.OptionalCyclic` of the
+- While `Enable` is TRUE and `Enabled` is reported, the current content of `Data` goes out with
+  every telegram. The subprogram reads the latest value; it does not see every single change.
+- The data travel in the optional cyclic part of the telegram. The robot only accepts them if
+  `UseCallSubprogram` is set in `ParCfg.Plc.OptionalCyclic` / `ParCfg.Rob.OptionalCyclic` of the
   [MC_RobotTaskFB](FunctionBlocks-General-MC_RobotTaskFB) **before the connection is set up**; switching it later needs a new
-  initialization.
-- The meaning of the 26 bytes is defined by you and the subprogram ([MC_CallSubprogramFB](FunctionBlocks-Additional-MC_CallSubprogramFB)).
+  initialization. (The block itself sets the PLC-side flag while `Enable` is TRUE, but that also only
+  takes effect with the next initialization.) As long as the cyclic area is not active, the block
+  stays `Busy` and does not report `Enabled`.
+- The meaning of the 26 bytes is defined by you and the subprogram. If several bytes belong
+  together (e.g. a REAL), write them in the same cycle; if the subprogram must react to each new
+  value once, add a counter byte that the subprogram compares.
+
+The opposite direction is [MC_ReadCallSubprogramCyclicFB](FunctionBlocks-Additional-MC_ReadCallSubprogramCyclicFB). For parameters of a single call
+(up to 190 bytes) use `ParCmd.Data` of [MC_CallSubprogramFB](FunctionBlocks-Additional-MC_CallSubprogramFB).
 
 ## Parameters
 
@@ -120,6 +128,7 @@ CASE Step OF
       ELSIF ( SubOut.Enabled )
       THEN
         SubOut.ParCmd.Data[0] := Correction;
+        SubOut.ParCmd.Data[1] := Counter;      // the subprogram reacts when it changes
         IF ( StopRequest )        // your condition to end
         THEN
           SubOut.Enable := FALSE;
@@ -148,4 +157,4 @@ client.set(w.ParCmd, Data=[5] + [0] * 25)
 
 ## See also
 
-[MC_ReadCallSubprogramCyclicFB](FunctionBlocks-Additional-MC_ReadCallSubprogramCyclicFB) · [MC_CallSubprogramFB](FunctionBlocks-Additional-MC_CallSubprogramFB)
+[MC_ReadCallSubprogramCyclicFB](FunctionBlocks-Additional-MC_ReadCallSubprogramCyclicFB) · [MC_CallSubprogramFB](FunctionBlocks-Additional-MC_CallSubprogramFB) · [RobotTask](Concepts-RobotTask)

@@ -10,17 +10,40 @@
 
 ## How it works
 
-A command **in the sequence** that holds the robot until a trigger with the same ID fires – e.g.
-"wait until the part is present" between two motions, decided on the robot controller instead of
-in the PLC.
+A command **in the sequence** that holds the robot until a trigger fires: the motions before it are
+completed, then the robot waits, and the commands behind it start only when a trigger function fires
+an `EmitterID` equal to this block's `ListenerID`. Typical use: "wait at the station until the part
+is present" – decided on the robot controller from its own input, without a round trip to the PLC,
+while the PLC has already sent the following motions.
 
-- `ListenerID` (> 0) = `EmitterID` of the trigger that releases it.
-- `ProcessingMode`: `TRIGGER_BUFFERED` (default) – appended to the sequence; `TRIGGER_ABORTING` –
-  empties the sequence first. `SequenceFlag` primary or secondary.
-- `ConditionalWait` decides whether a trigger that fires while the command is still waiting in the
-  buffer already counts, or only one that fires when the robot has reached the command. Check the
-  behavior of your robot.
-- `Active` is TRUE while the robot waits. While the sequence is interrupted, triggers are ignored.
+![calc_wait_commands](images/figures/calc_wait_commands.svg)
+
+A fixed pause is [MC_WaitTimeFB](FunctionBlocks-Trigger-MC_WaitTimeFB); a wait decided by the PLC is simply not sending the next
+motion yet. Typical trigger functions are [MC_SetTriggerRegisterFB](FunctionBlocks-Trigger-MC_SetTriggerRegisterFB) (input, register) and
+[MC_SetTriggerUserFB](FunctionBlocks-Trigger-MC_SetTriggerUserFB) (fired by the PLC).
+
+- `ListenerID` (> 0) = `EmitterID` of the trigger that releases the wait; 0 is refused.
+- `ProcessingMode`: `TRIGGER_BUFFERED` (default) appends the wait to the sequence;
+  `TRIGGER_ABORTING` empties the sequence first. `SequenceFlag`: `PRIMARY_SEQUENCE` (default) or
+  `SECONDARY_SEQUENCE`.
+- `ConditionalWait` decides **from when a trigger counts**:
+  - FALSE (default): as soon as the command is buffered – a trigger that fires while the robot is
+    still on its way already releases the wait, and the robot goes on without waiting.
+  - TRUE: only once the command is active – a trigger must fire after the robot has arrived.
+
+Behaviour over time: `CommandBuffered` while the command waits in the sequence, `Active` while the
+robot waits for the trigger, `Done` when it was released. `CommandInterrupted` while the sequence is
+interrupted – triggers are ignored then – and `CommandAborted` if the sequence is stopped (see
+[Function block behavior](Concepts-FunctionBlockBehavior)). `OutCmd.InvocationCounter` and
+`OriginID` tell that and by which trigger it was released.
+
+Points to watch:
+
+- Make sure the trigger function is active **before** the robot reaches the wait, otherwise the
+  robot waits for ever. Plan a timeout in the PLC (e.g. on `Active`) and a way out
+  ([MC_GroupStopFB](FunctionBlocks-BasicMove-MC_GroupStopFB)).
+- With an edge condition (e.g. rising edge of an input) a signal that is already TRUE does not fire
+  – set `EvaluateStartCondition` of the trigger function.
 
 ## Parameters
 

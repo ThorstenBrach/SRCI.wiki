@@ -10,12 +10,34 @@
 
 ## How it works
 
-Converts a Cartesian position from one frame into another: `ParCmd.CartesianPosition` is given in
-`FrameNo`, the result `OutCmd.CartesianPositionReturn` in `TargetFrameNo`.
+Lets the robot controller **express a Cartesian position in another frame**. You give the
+position `ParCmd.CartesianPosition` as it is seen in frame `FrameNo`; the block returns the same
+point in space, seen in frame `TargetFrameNo`, in `OutCmd.CartesianPositionReturn`. The robot does
+not move.
 
-- Useful e.g. to store a position taught in the world as position in a user frame.
-- A pure calculation on the robot controller; the robot does not move. It runs in parallel to the
-  motions.
+Typical tasks:
+
+- Store a position that was taught in the world (frame 0) as a position in a user frame, so that it
+  follows the fixture when the frame is measured again.
+- Convert a position from a camera or a measuring device (given in its own user frame) into the
+  world, e.g. to check it against a work area.
+- Compare positions that were taught in different frames.
+
+To get from **joints** to Cartesian values use [MC_CalculateForwardKinematicFB](FunctionBlocks-Calculation-MC_CalculateForwardKinematicFB), the other way
+round [MC_CalculateInverseKinematicFB](FunctionBlocks-Calculation-MC_CalculateInverseKinematicFB).
+
+Behaviour: an ordinary Execute block that is not part of the sequence – it runs in parallel to the
+motions and ends with `Done` as soon as the robot controller has answered (see
+[Function block behavior](Concepts-FunctionBlockBehavior)).
+
+Points to watch:
+
+- The calculation uses the **frame data stored in the robot controller**. Change a frame with
+  [MC_WriteFrameDataFB](FunctionBlocks-Write-MC_WriteFrameDataFB) first, then convert.
+- `FrameNo` must exist on the robot (at most the highest frame index of the robot, otherwise
+  `ERR_FRAMENO_UNAVAILABLE`); `TargetFrameNo` must be 0 … 254.
+- `OutCmd.TargetFrameNoReturn` repeats the frame of the result – check it before you use the
+  position.
 
 ## Parameters
 
@@ -145,4 +167,4 @@ in_table = client.execute(conv).OutCmd.CartesianPositionReturn
 
 ## See also
 
-[MC_CalculateFrameFB](FunctionBlocks-Calculation-MC_CalculateFrameFB) · [Positions and coordinate systems](Concepts-PositionsAndFrames)
+[MC_CalculateFrameFB](FunctionBlocks-Calculation-MC_CalculateFrameFB) · [MC_CalculateForwardKinematicFB](FunctionBlocks-Calculation-MC_CalculateForwardKinematicFB) · [Positions and coordinate systems](Concepts-PositionsAndFrames)

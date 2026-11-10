@@ -20,8 +20,9 @@ intervals; until it is done, safe functions may be limited.
 - `MaximumDistance` [mm] > 0 refuses the motion if the TCP is farther away than this – a protection
   against unexpected long moves; `0` means the robot must already stand there; `< 0` (default)
   no limit.
-- Speed and `ToolNo` as for a motion; the command is buffered like a motion (`AbortingMode`,
-  `SequenceFlag`).
+- Speed and `ToolNo` as for a motion: `VelocityRate`, `AccelerationRate` … [%] < 0 (default) use
+  the default dynamics of the robot; `MoveTime` > 0 sets the duration of the move instead of the
+  speed. The command is buffered like a motion (`AbortingMode` default `BUFFER`, `SequenceFlag`).
 - `OutCmd.Status` tells how far the referencing is:
 
 | Status | Meaning | What to do |

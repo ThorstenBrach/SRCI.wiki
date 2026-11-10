@@ -10,16 +10,40 @@
 
 ## How it works
 
-Leaves a position in **one command with two straight segments**: first straight away from the current
-position by `Offset` (e.g. 100 mm up out of a fixture), then straight to `TargetPosition`.
+Leaves a position in **one command with two straight segments**: first straight out of the
+current position by `Offset` (e.g. 100 mm up out of a fixture), then straight on to
+`TargetPosition`. The robot calculates the auxiliary point after the first segment.
 
-- `Offset` (X, Y, Z, Rx, Ry, Rz) in the coordinate system chosen by `ReferenceType` (`TOOL`: along the
-  tool, e.g. 100 mm along the gripper axis; `FRAME`: in frame `FrameNo`).
-- `AuxCornerDistance` [mm] rounds off the corner at the auxiliary point (0 = exact stop there).
-- `VelocityCoefficient` scales the speed of the first (departing) segment relative to `VelocityRate` (1.0 = same
-  speed). **Set it** – the start value 0 means minimum speed.
-- Speed, blending, `ConfigMode` / `TurnMode` and `OriMode` as for every motion block, see
+**When to use it:** after a pick, a joining or an insertion – the gripper must leave the part
+along its axis before it may move sideways. Related blocks:
+
+- [MC_MoveDepartDirectFB](FunctionBlocks-AdvancedMove-MC_MoveDepartDirectFB): the second segment is point-to-point (faster, curved path).
+- [MC_MoveApproachLinearFB](FunctionBlocks-AdvancedMove-MC_MoveApproachLinearFB): the opposite – to a point before the target, then straight in.
+- [MC_MovePickPlaceLinearFB](FunctionBlocks-AdvancedMove-MC_MovePickPlaceLinearFB): depart, transfer and approach in one command.
+- [MC_MoveLinearRelativeFB](FunctionBlocks-AdvancedMove-MC_MoveLinearRelativeFB): only the straight move out, as a separate motion.
+
+![am_approach_depart](images/figures/am_approach_depart.svg)
+
+**Behavior over time:** like every buffered motion block (see
+[Function block behavior](Concepts-FunctionBlockBehavior)). The start is the current position, or
+the target of the motion before it in the buffer. `Active` covers both segments; `Done` comes when
+`TargetPosition` is reached.
+
+**Important parameters:**
+
+- `Offset` ([AuxOffset](Structures-AuxOffset): X, Y, Z [mm], Rx, Ry, Rz [°]): how far the first segment leads
+  out of the start. `ReferenceType` = `TOOL` (default): along the tool axes (e.g. `Offset.Z :=
+  -100.0` = 100 mm back along the gripper axis); `FRAME`: along the axes of frame `FrameNo`.
+- `TargetPosition`: absolute target of the command in the frame `FrameNo` with the tool `ToolNo`.
+- `AuxCornerDistance` [mm]: rounds the corner at the auxiliary point; 0 (default) = exact stop.
+- `VelocityCoefficient`: factor on `VelocityRate` for the departing segment.
+  **The default 0 means minimum speed** – always set it (1.0 = same speed).
+- `OriMode`, `ConfigMode` / `TurnMode`, speed, `MoveTime` and blending at the end: see
   [Motion parameters](Concepts-MotionParameters).
+
+**Pitfalls:** the offset is applied to the start position, so a wrong sign drives the tool into
+the part. Check it once at low speed. Which segment the coefficient slows down can differ between
+robots – check the vendor pages.
 
 ## Parameters
 
@@ -172,4 +196,4 @@ client.execute(dep, timeout=60.0)
 
 ## See also
 
-[MC_MoveApproachLinearFB](FunctionBlocks-AdvancedMove-MC_MoveApproachLinearFB) · [MC_MoveDepartDirectFB](FunctionBlocks-AdvancedMove-MC_MoveDepartDirectFB)
+[MC_MoveApproachLinearFB](FunctionBlocks-AdvancedMove-MC_MoveApproachLinearFB) · [MC_MoveDepartDirectFB](FunctionBlocks-AdvancedMove-MC_MoveDepartDirectFB) · [MC_MovePickPlaceLinearFB](FunctionBlocks-AdvancedMove-MC_MovePickPlaceLinearFB)

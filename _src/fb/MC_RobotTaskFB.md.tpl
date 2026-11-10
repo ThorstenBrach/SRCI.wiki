@@ -1,25 +1,51 @@
 ## How it works
 
 MC_RobotTaskFB connects the PLC (or the Python program) with one robot and keeps the connection
-alive. It is **not** a command to the robot: it builds and reads the telegrams in every cycle,
-sends the commands of all other blocks of the same `AxesGroup`, distributes the responses and
-keeps tools, frames, loads and other data in step with the robot controller.
+alive. It is **not** a command to the robot: in every cycle it reads the telegram from the robot,
+distributes the responses to the blocks of the same `AxesGroup`, collects their new commands and
+parameter updates, and writes the next telegram. On the way it supervises the LifeSign of the robot
+and keeps tools, frames, loads and the other configuration data in step with the robot controller.
+Without a running RobotTask no other block can send anything.
 
-- `Enable` TRUE starts the connection. `Initialized` becomes TRUE when the connection is set up
-  and the robot data are read – from then on all other blocks can send commands.
-- `Synchronized` becomes TRUE when the selected data are the same on both sides.
+**Over time:**
+
+- At the rising edge of `Enable` the block reads `ParCfg` and starts the start-up sequence; `Busy`
+  is TRUE. Changes of `ParCfg` take effect only at the next rising edge.
+- `Initialized` becomes TRUE when the connection is set up and the robot data are read – from now
+  on all other blocks can send commands. The supported functions and the data of the robot are then
+  in `AxesGroup.State.RobotData`.
+- `Synchronized` becomes TRUE when the selected data are the same on both sides. Blocks that need
+  the data in step (for example {{fb MC_EnableRobotFB}} with a synchronization after the start-up)
+  are refused before that – wait for it.
 - `Enable` FALSE ends the connection; all open commands are dropped.
-- `RobotInData` / `RobotOutData` are the I/O areas of the robot on the fieldbus.
-- `ToolData`, `FrameData`, `LoadData`, `WorkAreas`, `SWLimits`, `DefaultDynamics`,
-  `ReferenceDynamics` are the data that are synchronized (see `ParCfg.Plc.Parameter.SynchronizationModes`).
-- `MessageLog` and `SystemLog` receive the messages of the robot and the log of the library.
+- If the robot's LifeSign stops for longer than `ParCfg.Com.LifeSignTimeOut`, the block reports
+  `ERR_CONNECTION_LOST` and resets `Initialized` and `Synchronized`.
 
-The complete start-up sequence, the configuration in `ParCfg` and the synchronization are
-described in [RobotTask and initialization](Concepts-RobotTask).
+**The in-out parameters:**
+
+- `RobotInData` / `RobotOutData` are the I/O areas of the robot on the fieldbus. Their size must fit
+  `ParCfg.Com.TelegramLengthRobToPlc` / `TelegramLengthPlcToRob`.
+- `ToolData`, `FrameData`, `LoadData`, `WorkAreas`, `SWLimits`, `DefaultDynamics`,
+  `ReferenceDynamics` are the PLC copies of the robot data. Which of them are compared, and in which
+  direction, is set in `ParCfg.Plc.Parameter.SynchronizationModes`.
+- `UserData` holds the cyclic state of the robot (operation mode, positions, status bits).
+- `MessageLog` receives the messages of the robot, `SystemLog` the log of the library.
+
+The complete start-up sequence, the configuration in `ParCfg` and the synchronization are described
+in [RobotTask and initialization](Concepts-RobotTask).
+
+{{figure synchronization}}
 
 > [!IMPORTANT]
 > Call MC_RobotTaskFB in **every cycle**, in the same task as the command blocks and **after**
 > them. Set `ParCfg.Plc.CycleTime` to the cycle time of this task.
+
+**Pitfalls:**
+
+- The default `LifeSignTimeOut` of 50 ms is too short for many robots, especially behind a bridge or
+  a slow fieldbus; 300 – 500 ms are common.
+- If the robot has more tools, frames or loads than the PLC arrays can hold, the synchronization
+  reports an error. Size the arrays with the library parameters `TOOL_MAX`, `FRAME_MAX`, `LOAD_MAX`.
 
 <!-- parameters -->
 

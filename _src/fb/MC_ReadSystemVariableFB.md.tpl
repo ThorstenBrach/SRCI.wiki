@@ -1,14 +1,34 @@
 ## How it works
 
-Reads up to 8 **system parameters** of the robot controller at once – from the standardized list of
-the specification (e.g. serial number, vendor, firmware, IP address) or, with `RCParameter` = TRUE,
-from the vendor's own list.
+Reads up to 8 **system parameters** of the robot controller with one command – values that are
+not covered by an own block, e.g. serial number, vendor, firmware version or IP address. The
+parameters are addressed by number:
 
-- `ParameterID[i]` (0 = unused) and `SubParameterID[i]` (0 for parameters without sub-parameters, e.g.
-  the 4 bytes of an IP address are sub-parameters).
-- Result: `OutCmd.DataType[i]` tells the type (BOOL, BYTE, … REAL, CHAR, 4 CHAR) and `Data_i` holds
-  the 4 raw bytes – decode them according to the type.
-- `ProcessingMode` `CONTINUOUS` delivers new values when they change, until `DEACTIVATE`.
+- `RCParameter` = FALSE (default): numbers of the standardized parameter list of the
+  specification; TRUE: numbers of the vendor's own list (see the robot documentation).
+- `ParameterID[i]` – the parameter number; 0 = entry not used.
+- `SubParameterID[i]` – the element of a parameter that consists of several values (e.g. the four
+  bytes of an IP address are sub-parameters); 0 for parameters without sub-parameters.
+
+**Result.** For every entry `OutCmd.DataType[i]` tells the data type of the value (a code of the
+type list of the specification: BOOL, BYTE, WORD, … REAL, CHAR, 4 CHAR) and `Data_0` … `Data_7`
+hold its 4 raw bytes. Decode them according to the type, e.g. convert the bytes of a `REAL` or
+join the characters of a text.
+
+**ProcessingMode** (see [Sequences](Concepts-Sequences#where-other-commands-go-processingmode)):
+
+- `PARALLEL` (default): once, at once.
+- `BUFFERED` (with `SequenceFlag` `PRIMARY_SEQUENCE` / `SECONDARY_SEQUENCE`): after the commands
+  before it in the sequence.
+- `CONTINUOUS`: a new answer whenever a value changes; `Valid` stays TRUE until `ProcessingMode`
+  `DEACTIVATE` and a new rising edge of `Execute` end it.
+- Trigger modes with `ListenerID` > 0: read when the trigger fires (see [Triggers](Concepts-Triggers)).
+
+**When to use it.** Service screens and logging of controller data, or vendor-specific settings
+that the standard blocks do not cover. For the fixed robot data (manufacturer, serial numbers,
+supported functions) {{fb MC_ReadRobotDataFB}} is simpler; to change a parameter use
+{{fb MC_WriteSystemVariableFB}}. Which parameters a robot offers differs – check the robot
+documentation and the vendor pages.
 
 <!-- parameters -->
 

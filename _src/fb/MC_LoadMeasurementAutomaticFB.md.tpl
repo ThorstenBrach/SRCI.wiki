@@ -1,15 +1,39 @@
 ## How it works
 
-The robot **measures the load** at its flange (gripper and part) by moving a few axes and returns
-mass, centre of gravity and inertia in `OutCmd.LoadData` (`LoadDataAvailable`). Store the result with
-{{fb MC_WriteLoadDataFB}}.
+The robot **measures the load at its flange** (gripper plus part) by itself: it moves some wrist
+axes in a measuring motion, evaluates its drives and returns mass, centre of gravity and
+inertia in `OutCmd.LoadData` (with `LoadDataAvailable` = TRUE). The result is **not stored**: write it
+with {{fb MC_WriteLoadDataFB}} into a load number (the tool data refer to it with
+`ToolData.LoadNo`).
 
-- `Mode`: from one position (`Position_1`, with optional ranges `Area_J3` … `Area_J5`), with a
-  rotation of J6 (`CONFIGURATION_ANGLE`, at least ±30°), within ranges of J3 … J6 (`AREA`), or from two
-  positions that differ only in J5 (180°) and J6 (`TWO_POSITIONS`).
-- `Mass` [kg]: the expected mass, if known – improves the result.
-- The measurement starts when the buffer is empty. The start position should be away from the software
-  limits.
+**The robot moves.** The block is a command of the sequence (`SequenceFlag` primary or secondary,
+`AbortingMode`): it starts when the motions before it are finished, like a motion command, and
+reports `Active` while measuring. Keep the area around the wrist free and start from a position
+well away from the software limits.
+
+| `Mode` | Measuring motion | Parameters used |
+|---|---|---|
+| `ONE_POSITION` (default) | from one joint position | `Position_1`, optional ranges `Area_J3` … `Area_J6` |
+| `CONFIGURATION_ANGLE` | from one position, turning by a configuration angle | `Position_1`, `ConfigurationAngle` [°] |
+| `AREA` | within ranges of the wrist axes | `Area_J3` … `Area_J6` (two limits each, any order) [°] |
+| `TWO_POSITIONS` | from two defined positions | `Position_1`, `Position_2` |
+
+When to use it: after changing a gripper, or to check a load that the gripper data sheet does not
+give exactly. Correct load data matter for path accuracy, collision detection and the life of the
+gearboxes. If the robot cannot move freely through a measuring motion, use
+{{fb MC_LoadMeasurementSequentialFB}} (you move the robot to the poses yourself).
+
+Behaviour over time: like a motion – `CommandBuffered` while waiting in the sequence, `Active` while
+measuring, `Done` with the result. An interrupt pauses it (`CommandInterrupted`); a stop or an
+aborting command ends it with `CommandAborted` (see
+[Function block behavior](Concepts-FunctionBlockBehavior)). A measurement can take a while – use a
+generous timeout.
+
+Points to watch:
+
+- `Mass` [kg]: the expected mass if you know it; it helps the robot controller.
+- Measure without a part and with a part separately if the robot carries both states.
+- Which modes and ranges a robot accepts differs between robots – see the vendor pages.
 
 <!-- parameters -->
 

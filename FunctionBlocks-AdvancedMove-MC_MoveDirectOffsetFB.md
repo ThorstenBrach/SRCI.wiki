@@ -10,17 +10,34 @@
 
 ## How it works
 
-Moves point-to-point (joints together, curved path) to a position calculated from a reference
-position and an offset – the fast variant of [MC_MoveLinearOffsetFB](FunctionBlocks-AdvancedMove-MC_MoveLinearOffsetFB) for free moves.
+Moves **point-to-point** (all joints start and stop together, the TCP path is a curve) to a
+position that the robot calculates from a reference position and an offset: target =
+`ReferencePosition` shifted by `Offset`. It is the fast variant of [MC_MoveLinearOffsetFB](FunctionBlocks-AdvancedMove-MC_MoveLinearOffsetFB).
 
-- Target = `ReferencePosition` shifted by `Offset` (X, Y, Z [mm], Rx, Ry, Rz [°]).
-- `ReferenceType` decides in which coordinate system the offset applies:
-  - `TOOL` (default): along the axes of the tool **at the reference position** – e.g. "100 mm above the
-    pick position along the gripper axis".
-  - `FRAME`: along the axes of the frame `FrameNo`.
-- Typical use: approach and depart positions, or a grid of positions from one taught point.
-- Speed, buffering, blending, `ConfigMode` / `TurnMode`: as for every motion block, see
-  [Motion parameters](Concepts-MotionParameters).
+**When to use it:** to get near a taught point quickly – above a pick position, in front of a
+machine door – when the path to it is free. The start position does not matter. Related blocks:
+
+- [MC_MoveLinearOffsetFB](FunctionBlocks-AdvancedMove-MC_MoveLinearOffsetFB): the same target on a straight line.
+- [MC_MoveDirectRelativeFB](FunctionBlocks-AdvancedMove-MC_MoveDirectRelativeFB): shift from the **current** position instead of a reference.
+- [MC_MoveApproachDirectFB](FunctionBlocks-AdvancedMove-MC_MoveApproachDirectFB): offset point and the straight final segment in one command.
+
+![am_target_modes](images/figures/am_target_modes.svg)
+
+**Behavior over time:** like every buffered motion block, see
+[Function block behavior](Concepts-FunctionBlockBehavior).
+
+**Important parameters:**
+
+- `ReferencePosition`: absolute position in the frame `FrameNo` with the tool `ToolNo`.
+- `Offset` (X, Y, Z [mm], Rx, Ry, Rz [°]): the shift, including a change of orientation.
+- `ReferenceType`: `TOOL` (default) = along the axes of the tool **at the reference position**;
+  `FRAME` = along the axes of the frame `FrameNo`.
+- `ConfigMode` / `TurnMode`: decide which arm configuration the robot uses for the target – with a
+  point-to-point motion this matters more than with a linear one. `OriMode`, speed, `MoveTime` and
+  blending: see [Motion parameters](Concepts-MotionParameters).
+
+**Pitfalls:** the curved path is not predictable in Cartesian space – do not use it close to
+obstacles. Check the direction of the offset once at low speed.
 
 ## Parameters
 
@@ -168,4 +185,4 @@ client.execute(above, timeout=30.0)
 
 ## See also
 
-[MC_MoveLinearOffsetFB](FunctionBlocks-AdvancedMove-MC_MoveLinearOffsetFB) · [MC_MoveDirectAbsoluteFB](FunctionBlocks-BasicMove-MC_MoveDirectAbsoluteFB)
+[MC_MoveLinearOffsetFB](FunctionBlocks-AdvancedMove-MC_MoveLinearOffsetFB) · [MC_MoveDirectAbsoluteFB](FunctionBlocks-BasicMove-MC_MoveDirectAbsoluteFB) · [MC_MoveDirectRelativeFB](FunctionBlocks-AdvancedMove-MC_MoveDirectRelativeFB)

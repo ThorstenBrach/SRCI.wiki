@@ -10,18 +10,37 @@
 
 ## How it works
 
-Moves the TCP **by a distance** (`ParCmd.Distance`) like [MC_MoveLinearRelativeFB](FunctionBlocks-AdvancedMove-MC_MoveLinearRelativeFB), but
-point-to-point: the joints move together and the path in space is a curve. Faster and always
-possible, but not straight.
+Moves the TCP **by a distance** (`ParCmd.Distance`: X, Y, Z [mm], Rx, Ry, Rz [°]) like
+[MC_MoveLinearRelativeFB](FunctionBlocks-AdvancedMove-MC_MoveLinearRelativeFB), but **point-to-point**: the joints move together and the path in
+space is a curve. The target is the same as with the linear variant; only the way to it differs.
 
-- The distance is counted from the current position, or from the target of the motion before it in
-  the buffer.
-- `ReferenceType` decides in which coordinate system the values apply:
-  - `TOOL` (default): in the tool coordinate system of `ToolNo` – "move 50 mm along the tool axis".
+**When to use it:** to move away by a known distance when the path does not matter – e.g. back
+out of a machine area into free space. A point-to-point motion is usually faster and is not
+blocked by singular positions on the way. Related blocks:
+
+- [MC_MoveLinearRelativeFB](FunctionBlocks-AdvancedMove-MC_MoveLinearRelativeFB): the same distance on a straight line.
+- [MC_MoveDirectOffsetFB](FunctionBlocks-AdvancedMove-MC_MoveDirectOffsetFB): shift from a **reference position** instead of the start.
+- [MC_MoveAxesRelativeFB](FunctionBlocks-AdvancedMove-MC_MoveAxesRelativeFB): distance in joint values.
+
+![am_target_modes](images/figures/am_target_modes.svg)
+
+**Behavior over time:** like every buffered motion block (see
+[Function block behavior](Concepts-FunctionBlockBehavior)). The distance counts from the current
+position, or from the target of the motion before it in the buffer; several relative motions in a
+row add up.
+
+**Important parameters:**
+
+- `ReferenceType`:
+  - `TOOL` (default): along the axes of the tool `ToolNo` – "move 50 mm along the tool axis".
     `FrameNo` is ignored.
-  - `FRAME`: in the frame `FrameNo` – "move 50 mm up in the table frame".
-- Speed, buffering, blending, `ConfigMode` / `TurnMode`: as for every motion block, see
-  [Motion parameters](Concepts-MotionParameters).
+  - `FRAME`: along the axes of the frame `FrameNo` – "move 50 mm up in the table frame".
+- `ConfigMode` / `TurnMode`: which arm configuration the robot uses at the target. This block has
+  no `OriMode` – the orientation changes with the joints.
+- Speed, `MoveTime` and blending: see [Motion parameters](Concepts-MotionParameters).
+
+**Pitfalls:** the curved path can leave the straight line between start and target by a lot –
+see the picture below. Use it only where the space around is free.
 
 ![linear_vs_joint](images/figures/linear_vs_joint.svg)
 
@@ -167,4 +186,4 @@ client.execute(away, timeout=30.0)
 
 ## See also
 
-[MC_MoveLinearRelativeFB](FunctionBlocks-AdvancedMove-MC_MoveLinearRelativeFB) · [MC_MoveDirectAbsoluteFB](FunctionBlocks-BasicMove-MC_MoveDirectAbsoluteFB)
+[MC_MoveLinearRelativeFB](FunctionBlocks-AdvancedMove-MC_MoveLinearRelativeFB) · [MC_MoveDirectAbsoluteFB](FunctionBlocks-BasicMove-MC_MoveDirectAbsoluteFB) · [MC_MoveDirectOffsetFB](FunctionBlocks-AdvancedMove-MC_MoveDirectOffsetFB)

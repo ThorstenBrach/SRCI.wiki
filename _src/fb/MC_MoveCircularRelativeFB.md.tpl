@@ -1,29 +1,43 @@
 ## How it works
 
 Moves the TCP on a **circular arc** like {{fb MC_MoveCircularAbsoluteFB}}, but `AuxPoint` and
-`EndPoint` are **distances** from the start of the arc (the current position, or the target of the
-motion before it in the buffer). The same arc can so be repeated at any place.
+`EndPoint` are **distances from the start** of the arc (the current position, or the target of
+the motion before it in the buffer). The same arc can so be repeated at any place without new
+taught points.
 
-- `ReferenceType` decides in which coordinate system the values apply:
-  - `TOOL` (default): in the tool coordinate system of `ToolNo` – "move 50 mm along the tool axis".
-    `FrameNo` is ignored.
-  - `FRAME`: in the frame `FrameNo` – "move 50 mm up in the table frame".
-- `CircMode` chooses how the circle is defined with `AuxPoint` (the robot supports at least one):
+**When to use it:** for the same round contour on several parts or places – a radius at each
+corner of a rectangle, a hole pattern, a circle around wherever the tool is now. Related blocks:
 
-  | `CircMode` | `AuxPoint` is ... | end of the arc |
-  |---|---|---|
-  | `BORDER` (default) | a point on the arc between start and end | `EndPoint` |
-  | `CENTER` | the centre of the circle | `EndPoint` |
-  | `CENTER_WITH_ANGLE` | the centre of the circle | `Angle` [°] from the start, in the plane `CircPlane` |
-  | `RADIUS` | a vector whose length is the radius; the plane follows the right-hand rule | `EndPoint` |
+- {{fb MC_MoveCircularAbsoluteFB}}: points given as absolute positions.
+- {{fb MC_MoveLinearRelativeFB}}: straight line by a distance.
 
-- `PathChoice` chooses the direction (clockwise / counterclockwise) where it is not given by the
-  points.
-- `Tolerance` [mm] (`CENTER`): start, end and auxiliary point must have the same distance from the
-  centre; small differences up to this tolerance are evened out by the robot, larger ones give an
-  error.
-- Speed, buffering, blending, `ConfigMode` / `TurnMode`: as for every motion block, see
-  [Motion parameters](Concepts-MotionParameters).
+**Circle modes:** `CircMode` sets the meaning of `AuxPoint`; the robot supports at least one mode.
+
+{{figure am_circle_modes}}
+
+| `CircMode` | `AuxPoint` (distance from the start) | end of the arc |
+|---|---|---|
+| `BORDER` (default) | a point on the arc | `EndPoint` |
+| `CENTER` | the centre; `PathChoice` sets the direction, `Tolerance` [mm] the allowed radius difference | `EndPoint` |
+| `CENTER_WITH_ANGLE` | the centre | `Angle` [°] in the plane `CircPlane`, direction `PathChoice`; `EndPoint` ignored |
+| `RADIUS` | a vector: length = radius, perpendicular on the circle plane | `EndPoint` |
+
+**Coordinate system of the distances:** `ReferenceType` decides it.
+
+- `TOOL` (default): in the axes of the tool `ToolNo` at the start – "a half circle of 100 mm in the
+  tool XY plane". `FrameNo` is ignored. The arc turns with the tool.
+- `FRAME`: in the axes of the frame `FrameNo` – "a half circle on the table", independent of how the
+  tool is turned.
+
+**Behavior over time:** like every buffered motion block (see
+[Function block behavior](Concepts-FunctionBlockBehavior)). Because the arc starts where the motion
+before it ends, a chain of relative arcs and lines draws a contour piece by piece.
+
+**Important parameters:** `OriMode` for the orientation along the arc; speed, `MoveTime`,
+blending, `ConfigMode` / `TurnMode`: see [Motion parameters](Concepts-MotionParameters).
+
+**Pitfalls:** with `TOOL` the arc depends on the orientation of the tool at the start – a tilted
+tool gives a tilted circle. For a contour on a flat part `FRAME` is usually what you mean.
 
 <!-- parameters -->
 
@@ -53,4 +67,4 @@ client.execute(half, timeout=60.0)
 
 ## See also
 
-{{fb MC_MoveCircularAbsoluteFB}} · {{fb MC_MoveLinearRelativeFB}}
+{{fb MC_MoveCircularAbsoluteFB}} · {{fb MC_MoveCircularCamFB}} · {{fb MC_MoveLinearRelativeFB}}

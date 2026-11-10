@@ -28,6 +28,10 @@ Typical situations:
 If nothing is pending, GroupReset does nothing and ends with `Done`. If the cause of an error is
 still there, the robot controller reports the error again right after the reset.
 
+GroupReset only acknowledges. It does not switch the drives on ([MC_EnableRobotFB](FunctionBlocks-General-MC_EnableRobotFB)), does not
+resume an interrupted motion ([MC_GroupContinueFB](FunctionBlocks-BasicMove-MC_GroupContinueFB)) and does not empty the motion buffer
+([MC_GroupStopFB](FunctionBlocks-BasicMove-MC_GroupStopFB)). It has no parameters and runs in parallel to the motions.
+
 ![GroupReset after an error](images/timing/group_reset.svg)
 
 The messages are deleted when GroupReset is `Done`. The motion block that had the error keeps its

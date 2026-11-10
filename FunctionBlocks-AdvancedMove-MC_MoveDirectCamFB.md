@@ -10,23 +10,39 @@
 
 ## How it works
 
-A point-to-point motion like [MC_MoveDirectAbsoluteFB](FunctionBlocks-BasicMove-MC_MoveDirectAbsoluteFB) that **switches a digital output byte
-at a point of the path** – the PTP counterpart of [MC_MoveLinearCamFB](FunctionBlocks-AdvancedMove-MC_MoveLinearCamFB). Use it when the path
-between the points does not matter, but an output must switch at a defined place: a gripper that
-opens shortly before the target, a camera trigger on the way.
+A point-to-point motion like [MC_MoveDirectAbsoluteFB](FunctionBlocks-BasicMove-MC_MoveDirectAbsoluteFB) that also **switches a digital output
+byte at a point of the path** – the PTP counterpart of [MC_MoveLinearCamFB](FunctionBlocks-AdvancedMove-MC_MoveLinearCamFB). The robot
+controller switches the output itself when the TCP passes the point, without the delay of the PLC.
 
-- The output: `Index` (byte address), `OutputBitmask` (only these bits are changed), `Value` (new
-  value of the byte).
-- Where it switches: `TriggerDistance` [mm] from the start of the motion, or from its end with
-  `RelativePosition` = TRUE; `TriggerDelay` [ms] adds a time after that point (a delay alone counts
-  from the start). With blending, start and end are those of the blended path.
-- A PTP path is not a straight line: the distance is measured along the path the TCP really takes,
-  so the switching point is less easy to predict than with a linear motion. Check it once at low
-  speed.
-- If the switching point lies outside the motion, the output is not switched and the block reports
-  a warning.
-- Speed, buffering, blending, `ConfigMode` / `TurnMode`: as for every motion block, see
-  [Motion parameters](Concepts-MotionParameters).
+**When to use it:** when the path between the points does not matter, but an output must switch on
+the way: a gripper that opens shortly before the place position, a blow-off valve, a signal to a
+machine that the robot is about to arrive. Related blocks:
+
+- [MC_MoveLinearCamFB](FunctionBlocks-AdvancedMove-MC_MoveLinearCamFB) / [MC_MoveCircularCamFB](FunctionBlocks-AdvancedMove-MC_MoveCircularCamFB): the same for a straight line or an arc.
+- [MC_WriteDigitalOutputsFB](FunctionBlocks-Write-MC_WriteDigitalOutputsFB) with a trigger ([Triggers](Concepts-Triggers)): more flexible.
+
+![am_cam](images/figures/am_cam.svg)
+
+**Behavior over time:** like every buffered motion block (see
+[Function block behavior](Concepts-FunctionBlockBehavior)). The output switches once and keeps its
+new value; `Done` comes when `Position` is reached.
+
+**Important parameters:**
+
+- The output: `Index` (byte address), `OutputBitmask` (bits that may change), `Value` (their new
+  state).
+- The point: `TriggerDistance` **[%] of the motion**, counted from the start (`RelativePosition` =
+  FALSE, default) or back from the end (`RelativePosition` = TRUE). The robot supports at least one
+  of the two references.
+- `TriggerDelay` [ms] switches this time after the point.
+- With blending, start and end are those of the blended path.
+- `Position`, speed, `MoveTime`, `ConfigMode` / `TurnMode`: as for
+  [MC_MoveDirectAbsoluteFB](FunctionBlocks-BasicMove-MC_MoveDirectAbsoluteFB), see [Motion parameters](Concepts-MotionParameters). There is no
+  `OriMode` – the orientation changes with the joints.
+
+**Pitfalls:** the unit is % here, in [MC_MoveLinearCamFB](FunctionBlocks-AdvancedMove-MC_MoveLinearCamFB) it is mm. A PTP path is not a
+straight line, so the place where a percentage lies is less easy to predict – check it once at low
+speed. A point outside the motion is not switched; the block reports a warning (`WarningID`).
 
 ## Parameters
 
@@ -147,7 +163,7 @@ CASE Step OF
         MoveCam.ParCmd.OutputBitmask    := 2#0000_0010;
         MoveCam.ParCmd.Value            := 2#0000_0000;   // gripper open
         MoveCam.ParCmd.RelativePosition := TRUE;          // counted from the end of the motion
-        MoveCam.ParCmd.TriggerDistance  := 10.0;          // 10 mm before the target
+        MoveCam.ParCmd.TriggerDistance  := 5.0;           // 5 % before the target
         MoveCam.Execute                 := TRUE;
         Step := 20;
       END_IF
@@ -175,10 +191,10 @@ move = MC_MoveDirectCamFB()
 move.ParCmd.Position = place_pos
 move.ParCmd.Index, move.ParCmd.OutputBitmask, move.ParCmd.Value = 1, 0b10, 0b00
 move.ParCmd.RelativePosition = True
-move.ParCmd.TriggerDistance = 10.0
+move.ParCmd.TriggerDistance = 5.0       # 5 % before the target
 client.execute(move, timeout=60.0)
 ```
 
 ## See also
 
-[MC_MoveLinearCamFB](FunctionBlocks-AdvancedMove-MC_MoveLinearCamFB) · [MC_MoveDirectAbsoluteFB](FunctionBlocks-BasicMove-MC_MoveDirectAbsoluteFB) · [Triggers](Concepts-Triggers)
+[MC_MoveLinearCamFB](FunctionBlocks-AdvancedMove-MC_MoveLinearCamFB) · [MC_MoveCircularCamFB](FunctionBlocks-AdvancedMove-MC_MoveCircularCamFB) · [MC_MoveDirectAbsoluteFB](FunctionBlocks-BasicMove-MC_MoveDirectAbsoluteFB) · [Triggers](Concepts-Triggers)

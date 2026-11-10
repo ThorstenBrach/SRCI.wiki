@@ -10,16 +10,28 @@
 
 ## How it works
 
-**Restarts the robot controller** (shutdown and reboot).
+**Restarts the robot controller** (shutdown and reboot), as if it were switched off and on again.
+The block has no parameters.
 
-- Refused while the robot moves.
-- `OutCmd.RestartAccepted` TRUE: the robot accepted the command and is about to restart. The connection
-  is lost (interface not initialized); the [MC_RobotTaskFB](FunctionBlocks-General-MC_RobotTaskFB) connects and synchronizes again when
-  the robot is back.
+**When to use it:** to apply settings that only take effect after a restart – when
+[MC_WriteSystemVariableFB](FunctionBlocks-Write-MC_WriteSystemVariableFB) or [MC_WriteRobotSWLimitsFB](FunctionBlocks-Write-MC_WriteRobotSWLimitsFB) report `RestartRequested`, or
+when the status word of the robot asks for a restart (`UserData.RestartRequested`). It is not a way to clear errors; use
+[MC_GroupResetFB](FunctionBlocks-General-MC_GroupResetFB) for that.
+
+**Over time:**
+
+- The robot refuses the command while it moves. Stop the program first.
+- `Done` with `OutCmd.RestartAccepted` TRUE: the robot accepted the command and is about to restart.
+- Shortly afterwards the connection is lost: the [MC_RobotTaskFB](FunctionBlocks-General-MC_RobotTaskFB) reports
+  `ERR_CONNECTION_LOST`, `Initialized` and `Synchronized` fall, and all blocks of this robot end.
+  When the robot is back, reset `Enable` of the RobotTask and set it again; it then connects and
+  synchronizes as at the first start (see
+  [When the connection is lost](Concepts-RobotTask#when-the-connection-is-lost)).
 - After the restart the robot is in its last operation mode and must be enabled again
   ([MC_EnableRobotFB](FunctionBlocks-General-MC_EnableRobotFB)).
-- Typical use: apply settings that need a restart (`RestartRequested` of
-  [MC_WriteSystemVariableFB](FunctionBlocks-Write-MC_WriteSystemVariableFB) or [MC_WriteRobotSWLimitsFB](FunctionBlocks-Write-MC_WriteRobotSWLimitsFB)).
+
+A restart takes from several seconds to a few minutes, depending on the robot. Plan the time in the
+PLC program (timeouts, messages on the HMI).
 
 ## Parameters
 
@@ -137,4 +149,5 @@ client.wait_initialized(timeout=180.0)       # wait until the robot is back
 
 ## See also
 
-[MC_WriteSystemVariableFB](FunctionBlocks-Write-MC_WriteSystemVariableFB) · [RobotTask and initialization](Concepts-RobotTask)
+[MC_WriteSystemVariableFB](FunctionBlocks-Write-MC_WriteSystemVariableFB) · [MC_WriteRobotSWLimitsFB](FunctionBlocks-Write-MC_WriteRobotSWLimitsFB) ·
+[RobotTask and initialization](Concepts-RobotTask)

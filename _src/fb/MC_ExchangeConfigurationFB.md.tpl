@@ -6,21 +6,25 @@ initialization and keeps it enabled; you normally **do not call it yourself** �
 
 Sent to the robot:
 
-- behavior of the motion buffer: `DelayTime`, `WaitForNrOfCmd`, `WaitAtBlendingZone`,
+- behavior of the motion buffer: `DelayTime` (wait time before the first motion of an empty buffer
+  starts), `WaitForNrOfCmd` (how many motions the robot collects for blending), `WaitAtBlendingZone`,
   `AllowDynamicBlending`, `AllowSecSeqWhileSubprogram`
-- `LifeSignTimeOut`, logging level, `SyncDelay`, `SyncReaction` and which data are synchronized
+- `LifeSignTimeOut` [ms] (default 50, below 10 invalid), `LogLevel` of the server log, `SyncDelay`
+  [ms], `SyncReaction` and which data are synchronized (`DataEnableSync`)
 
 Received from the robot (in `OutCmd`, copied to `AxesGroup.State.ConfigurationData`):
 
 - size of the command register (`LengthACR`) and the highest tool, frame, load and work area
-  numbers the robot offers
+  numbers the robot offers – blocks check their numbers against them (e.g. `WorkAreaNo`)
 - change counters of tools, frames, loads and work areas – the RobotTask uses them to notice
-  changes made on the robot side
-- state information: working hours, brake test required, step mode, path accuracy mode,
-  singularity avoidance, collision detection
+  changes made on the robot side ([synchronization](Concepts-RobotTask))
+- state information: working hours (`RAWorkingHours`, `RCWorkingHours`), `BrakeTestRequired`, step
+  mode, path accuracy mode, singularity avoidance, collision detection, which dynamics status bits
+  the robot supports, number of server log entries
 
 Because the block stays enabled, a change of the parameters during operation is sent again;
-`ParameterAccepted` confirms it.
+`ParameterAccepted` confirms it. A `LifeSignTimeOut` that is too short for the network and the
+PLC cycle leads to communication errors – leave a margin of several cycles.
 
 <!-- parameters -->
 
@@ -31,6 +35,7 @@ The RobotTask runs this block itself; the result is in the axes group:
 ```iecst
 ToolsOnRobot := AxesGroup.State.ConfigurationData.HighestToolIndex;
 AcrEntries   := AxesGroup.State.ConfigurationData.LengthACR;
+NeedBrakeTest := AxesGroup.State.ConfigurationData.BrakeTestRequired;
 ```
 
 ### Python

@@ -10,14 +10,26 @@
 
 ## How it works
 
-Reads the current state of digital outputs of the robot controller. Up to 5 bytes (40 outputs) entries at once: `ParCmd.Index[i]` selects
-a byte address, `OutCmd.Values[i]` returns the value. Unused entries have `Index` 0.
+Reads the current state of **digital outputs of the robot controller**, byte by byte: up to 5
+bytes (40 outputs) with one command. `ParCmd.Index[i]` selects a byte (1 = outputs 1 … 8, as
+numbered by the robot), `OutCmd.Values[i]` returns its 8 outputs as a `BYTE` (bit 0 = first output
+of the byte). Leave unused entries at 0.
 
-- `ProcessingMode`: once (*buffered* in the sequence, i.e. after the motions before it, or
-  *parallel*, at once) or *continuous* – then the values are updated whenever they change and `Valid`
-  stays TRUE until the block is set to *deactivate*.
-- As a trigger action (`ListenerID` > 0) the command is executed when the trigger fires, see
-  [Triggers](Concepts-Triggers).
+**When to use it.** Check what the robot program, a trigger action or a buffered
+[MC_WriteDigitalOutputsFB](FunctionBlocks-Write-MC_WriteDigitalOutputsFB) has switched, e.g. whether the gripper valve is really on, or show
+the outputs on an HMI. To read the inputs use [MC_ReadDigitalInputsFB](FunctionBlocks-Read-MC_ReadDigitalInputsFB).
+
+**ProcessingMode** (see [Sequences](Concepts-Sequences#where-other-commands-go-processingmode)):
+
+- `PARALLEL` (default, `SequenceFlag` `NO_SEQUENCE`): at once, also during a motion.
+- `BUFFERED` (`SequenceFlag` `PRIMARY_SEQUENCE` / `SECONDARY_SEQUENCE`): after the commands before
+  it in the sequence – the state after a buffered write. `CommandBuffered` is TRUE while it waits.
+- `CONTINUOUS`: a new answer whenever an output changes; `Valid` stays TRUE until `ProcessingMode`
+  `DEACTIVATE` and a new rising edge of `Execute` end it.
+- Trigger modes with `ListenerID` > 0: read when the trigger fires (see [Triggers](Concepts-Triggers)).
+
+Which outputs exist depends on the robot and its I/O configuration – check the robot
+documentation.
 
 ## Parameters
 
@@ -154,4 +166,4 @@ print(f"byte 1: {values[0]:08b}")
 
 ## See also
 
-[MC_WriteDigitalOutputsFB](FunctionBlocks-Write-MC_WriteDigitalOutputsFB) · [MC_ReadDigitalInputsFB](FunctionBlocks-Read-MC_ReadDigitalInputsFB)
+[MC_WriteDigitalOutputsFB](FunctionBlocks-Write-MC_WriteDigitalOutputsFB) · [MC_ReadDigitalInputsFB](FunctionBlocks-Read-MC_ReadDigitalInputsFB) · [MC_ReadAnalogOutputFB](FunctionBlocks-Read-MC_ReadAnalogOutputFB)

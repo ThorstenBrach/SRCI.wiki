@@ -10,19 +10,32 @@
 
 ## How it works
 
-Reads the tool data (TCP) number `ParCmd.ToolNo` from the robot controller. The result is in
-`OutCmd.ToolData` ([ToolData](Structures-ToolData)); `OutCmd.ToolNoReturn` repeats the number that was read.
+Reads one **tool** (TCP definition) from the robot controller. `ParCmd.ToolNo` selects it; the
+result is in `OutCmd.ToolData` ([ToolData](Structures-ToolData)), and `OutCmd.ToolNoReturn` tells which number
+was read.
 
 A tool describes the tip of the gripper or torch (TCP) relative to the flange: position X/Y/Z
 [mm], orientation Rx/Ry/Rz [°], the number of the load data that belongs to it (`LoadNo`), a
 physical tool `ID` and whether the tool is mounted on the flange or stands fixed in the cell
 (`ExternalTCP`).
 
-- Tool 0 is the flange itself and cannot be changed; tools 1 … 254 can be defined.
-- With `UpdateSystemData = TRUE` (default) the values are also stored in the PLC copy
-  (`ToolData` array of the [MC_RobotTaskFB](FunctionBlocks-General-MC_RobotTaskFB), in Python `client.program.tools[n]`).
-- The [MC_RobotTaskFB](FunctionBlocks-General-MC_RobotTaskFB) reads all tools by itself during the synchronization (if configured);
-  call this block when you need one value now.
+**ToolNo.** `1 … 254` = defined tools, `0` = the flange itself (default; it cannot be changed),
+`-1` = the tool the robot uses right now – `ToolNoReturn` then tells which one it is. A number
+above the highest tool index of the robot ends with `ERR_TOOLNO_UNAVAILABLE`, a number outside
+−1 … 254 with `ERR_TOOLNO_RANGE`.
+
+**PLC copy.** With `UpdateSystemData = TRUE` (default) a successful read also stores the values in
+the PLC copy of the tools (`ToolData` array of the [MC_RobotTaskFB](FunctionBlocks-General-MC_RobotTaskFB), in Python
+`client.program.tools[n]`) in the element with the index `ToolNoReturn`. If the array has no such
+element, the block reports the warning `WARN_SAVE_TOOL_FAILED`. The RobotTask reads the tools by
+itself during the synchronization (if configured, see
+[RobotTask and initialization](Concepts-RobotTask#synchronization-of-data)); use this block when
+you need one tool now, e.g. after it was measured on the robot.
+
+**When to use it.** Check which TCP is active before a measurement, show tool data on an HMI, or
+read a tool, correct it on the PLC and write it back with [MC_WriteToolDataFB](FunctionBlocks-Write-MC_WriteToolDataFB). The load of
+the tool is read with [MC_ReadLoadDataFB](FunctionBlocks-Read-MC_ReadLoadDataFB). The block has no `ProcessingMode`; it runs at once,
+next to the motions.
 
 ## Parameters
 
@@ -141,11 +154,12 @@ END_CASE
 from srci.fb import MC_ReadToolDataFB
 
 block = MC_ReadToolDataFB()
-block.ParCmd.ToolNo = 1
-data = client.execute(block).OutCmd.ToolData
-print(f"TCP: X={data.X} Y={data.Y} Z={data.Z}  load {data.LoadNo}")
+block.ParCmd.ToolNo = -1                       # the active tool
+out = client.execute(block).OutCmd
+data = out.ToolData
+print(f"tool {out.ToolNoReturn}: X={data.X} Y={data.Y} Z={data.Z}  load {data.LoadNo}")
 ```
 
 ## See also
 
-[MC_WriteToolDataFB](FunctionBlocks-Write-MC_WriteToolDataFB) · [Positions and coordinate systems](Concepts-PositionsAndFrames) · [RobotTask and initialization](Concepts-RobotTask#synchronization-of-data)
+[MC_WriteToolDataFB](FunctionBlocks-Write-MC_WriteToolDataFB) · [MC_ReadLoadDataFB](FunctionBlocks-Read-MC_ReadLoadDataFB) · [Positions and coordinate systems](Concepts-PositionsAndFrames) · [RobotTask and initialization](Concepts-RobotTask#synchronization-of-data)

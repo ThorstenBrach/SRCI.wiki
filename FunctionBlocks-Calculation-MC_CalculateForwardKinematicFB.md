@@ -10,13 +10,35 @@
 
 ## How it works
 
-Lets the robot controller calculate the **Cartesian position** that belongs to a joint position
-(`ParCmd.JointPosition`), for the tool `ToolNo` in the frame `FrameNo`.
+Lets the robot controller calculate the **Cartesian position that belongs to a joint position**
+(forward kinematics). You give the joint angles in `ParCmd.JointPosition`; the block returns where
+the TCP of tool `ToolNo` would be, seen in frame `FrameNo`, in `OutCmd.CartesianPosition`. The robot
+does not move.
 
-- Result: `OutCmd.CartesianPosition` including configuration and turn numbers;
-  `TargetToolNoReturn` / `TargetFrameNoReturn` repeat tool and frame.
-- A pure calculation on the robot controller; the robot does not move. It runs in parallel to the
-  motions.
+Typical tasks:
+
+- Turn positions that were taught as joint values into Cartesian targets, e.g. for a linear motion
+  ([MC_MoveLinearAbsoluteFB](FunctionBlocks-BasicMove-MC_MoveLinearAbsoluteFB)) or to add an offset in X, Y, Z.
+- Show on an HMI where a stored joint position is in the cell.
+- Check a joint position against a work area before the robot goes there.
+
+The opposite direction is [MC_CalculateInverseKinematicFB](FunctionBlocks-Calculation-MC_CalculateInverseKinematicFB); to change only the frame of a
+Cartesian position use [MC_CalculateCartesianPositionFB](FunctionBlocks-Calculation-MC_CalculateCartesianPositionFB). For the *current* position of the robot
+read it with [MC_ReadActualPositionFB](FunctionBlocks-Read-MC_ReadActualPositionFB) instead.
+
+Behaviour: an Execute block outside the sequence; it runs in parallel to the motions and ends with
+`Done` when the result is there (see [Function block behavior](Concepts-FunctionBlockBehavior)).
+
+Points to watch:
+
+- The result contains the **arm configuration and the turn numbers** of the joint position. Keep
+  them when you use the position as a target – they make sure the robot reaches it in the same
+  posture.
+- `OutCmd.TargetToolNoReturn` / `TargetFrameNoReturn` repeat the tool and frame of the result.
+- `ToolNo` and `FrameNo` must exist on the robot controller (`ERR_TOOLNO_UNAVAILABLE`,
+  `ERR_FRAMENO_UNAVAILABLE`). The calculation uses the tool and frame data stored there.
+- External axes in the joint position are used as the robot controller defines them; check the
+  robot documentation.
 
 ## Parameters
 
@@ -146,4 +168,4 @@ tcp = client.execute(fk).OutCmd.CartesianPosition
 
 ## See also
 
-[MC_CalculateInverseKinematicFB](FunctionBlocks-Calculation-MC_CalculateInverseKinematicFB) · [Positions and coordinate systems](Concepts-PositionsAndFrames)
+[MC_CalculateInverseKinematicFB](FunctionBlocks-Calculation-MC_CalculateInverseKinematicFB) · [MC_CalculateCartesianPositionFB](FunctionBlocks-Calculation-MC_CalculateCartesianPositionFB) · [Positions and coordinate systems](Concepts-PositionsAndFrames)

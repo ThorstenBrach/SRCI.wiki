@@ -14,7 +14,7 @@ Reads a **safe reference position** of the robot. These joint positions are defi
 safety commissioning of the robot; the safety controller uses them to check that the position
 measurement of the axes is still correct. The block only reads – it does not move the robot.
 
-- `ParCmd.Index` (1 … n) selects the position; `0` is invalid.
+- `ParCmd.Index` (1 … n, default 1) selects the position; `0` is invalid.
 - `OutCmd.Position` returns the joint position, `OutCmd.NumberOfPositions` how many reference
   positions are defined (0: none).
 - The command runs in the parallel buffer: it works while motions are running and without power.

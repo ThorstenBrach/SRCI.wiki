@@ -10,14 +10,27 @@
 
 ## How it works
 
-Reads the fixed data of the robot: manufacturer, controller and firmware, robot ID, the used axes
-and their units, the cycle time of the interpreter and the list of functions the robot supports.
+Reads the **fixed data of the robot**: manufacturer (`RCManufacturer`), order and serial numbers
+of controller and arm, firmware and interface version (`RCFirmwareVersion`,
+`RCInterpreterVersion`), the unique `RobotID` of the arm, which joints and external axes are used
+and whether each one is linear [mm] or rotary [°] (`AxisJointUsed`, `AxisExternalUsed`,
+`AxisJointUnit`, `AxisExternalUnit`), the cycle time of the interpreter [ms]
+(`InterpreterCycleTime`) and the list of functions the robot supports (`RCSupportedFunctions`).
 
-[MC_RobotTaskFB](FunctionBlocks-General-MC_RobotTaskFB) runs it once during the initialization; the result is in
-`AxesGroup.State.RobotData`. You only call it yourself if you want to read it again.
+You normally **do not call this block yourself**: the [MC_RobotTaskFB](FunctionBlocks-General-MC_RobotTaskFB) runs it once during the
+initialization; the result is in `AxesGroup.State.RobotData`. Call it only if you want to read the
+data again.
 
-`RCSupportedFunctions` is checked by every block before it sends its command: if the robot does
-not support a function, the block ends with an error at once, without asking the robot.
+**RCSupportedFunctions** is the key to the profiles: every block checks its bit before it sends
+its command. If the robot does not support the function, the block ends at once with
+`ERR_FUNCTION_NOT_SUPPORTED`, without asking the robot. `ExchangeConfiguration`, `ReadRobotData`
+and `ReadMessages` are always marked as supported, because the connection needs them. Check the
+list before you design a cell around an optional function – see [Profiles](Concepts-Profiles)
+and the vendor pages.
+
+**When to use the data.** Show manufacturer, serial number and firmware on a service screen, log
+them with production data, check `RobotID` to detect an exchanged arm, or scale displays with the
+axis units. `InterpreterCycleTime` tells how often the robot works on new commands.
 
 ## Parameters
 
@@ -103,7 +116,8 @@ The RobotTask reads the robot data once while connecting; read them from the axe
 
 ```iecst
 Manufacturer := AxesGroup.State.RobotData.RCManufacturer;
-CycleTime    := AxesGroup.State.RobotData.InterpreterCycleTime;
+CycleTime    := AxesGroup.State.RobotData.InterpreterCycleTime;            // [ms]
+CanJog       := AxesGroup.State.RobotData.RCSupportedFunctions.GroupJog;
 ```
 
 ### Python
@@ -111,8 +125,9 @@ CycleTime    := AxesGroup.State.RobotData.InterpreterCycleTime;
 ```python
 rd = client.program.axes_group.State.RobotData
 print(rd.RCManufacturer, rd.RobotID, rd.InterpreterCycleTime)
+print("jog supported:", rd.RCSupportedFunctions.GroupJog)
 ```
 
 ## See also
 
-[MC_RobotTaskFB](FunctionBlocks-General-MC_RobotTaskFB) · [Profiles](Concepts-Profiles)
+[MC_RobotTaskFB](FunctionBlocks-General-MC_RobotTaskFB) · [MC_ExchangeConfigurationFB](FunctionBlocks-Additional-MC_ExchangeConfigurationFB) · [Profiles](Concepts-Profiles) · [RobotTask and initialization](Concepts-RobotTask#the-start-up-sequence)

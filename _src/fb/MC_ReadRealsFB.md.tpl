@@ -1,13 +1,26 @@
 ## How it works
 
-Reads values of the real (floating point) register of the robot controller. Up to 7 values entries at once: `ParCmd.Index[i]` selects
-a register number, `OutCmd.Values[i]` returns the value. Unused entries have `Index` 0.
+Reads values of the **real (floating point) registers** of the robot controller: up to 7 registers
+with one command. `ParCmd.Index[i]` selects a register number (as numbered by the robot, 1 … 255),
+`OutCmd.Values[i]` returns its value as `REAL`. Leave unused entries at 0. How many registers a
+robot has is vendor specific – check the robot documentation.
 
-- `ProcessingMode`: once (*buffered* in the sequence, i.e. after the motions before it, or
-  *parallel*, at once) or *continuous* – then the values are updated whenever they change and `Valid`
-  stays TRUE until the block is set to *deactivate*.
-- As a trigger action (`ListenerID` > 0) the command is executed when the trigger fires, see
-  [Triggers](Concepts-Triggers).
+**When to use it.** Exchange measured or calculated values with a robot program or a trigger
+action, e.g. a height measured by the robot, an offset or a process value. For whole numbers use
+{{fb MC_ReadIntegersFB}}, to write registers {{fb MC_WriteRealsFB}}.
+
+**ProcessingMode** (see [Sequences](Concepts-Sequences#where-other-commands-go-processingmode)):
+
+- `PARALLEL` (default, `SequenceFlag` `NO_SEQUENCE`): at once, next to the motions.
+- `BUFFERED` (`SequenceFlag` `PRIMARY_SEQUENCE` / `SECONDARY_SEQUENCE`): after the commands before
+  it in the sequence – the value as it is when the robot gets there. `CommandBuffered` is TRUE while
+  it waits.
+- `CONTINUOUS`: a new answer whenever one of the registers changes; `Valid` stays TRUE until
+  `ProcessingMode` `DEACTIVATE` and a new rising edge of `Execute` end it.
+- Trigger modes with `ListenerID` > 0: read when the trigger fires; `InvocationCounter` and
+  `OriginID` tell which trigger (see [Triggers](Concepts-Triggers)).
+
+The behaviour over time is the same as for {{fb MC_ReadIntegersFB}} (figure there).
 
 <!-- parameters -->
 

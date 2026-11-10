@@ -10,16 +10,25 @@
 
 ## How it works
 
-**Hand guiding**: while `Enable` is TRUE (and `Enabled` is reported), the robot can be pushed and pulled
-by hand.
+**Hand guiding**: while `Enable` is TRUE and the robot reports `Enabled`, the robot can be pushed and
+pulled by hand. Typically the robot controller compensates the weight of arm, tool and load, so the
+arm follows the hand and stays where it is released. Typical uses: teaching positions quickly, moving
+the robot out of a tight spot, guiding it close to a part before a fine jog.
 
-- Only in **T1 External** with the enabling switch pressed; speed ≤ 250 mm/s. Leaving T1 External
-  stops it.
+- Only in **T1 External** with the enabling switch pressed; the speed is limited (≤ 250 mm/s).
+  Leaving T1 External ends it ([Operation modes](Concepts-OperationModes)).
+- `Enabled` (and `OutCmd.Enabled`) come from the robot: TRUE means hand guiding is really active.
+  With `Enable` = FALSE the robot holds the position it was guided to.
 - Not possible during a motion. To leave a path and come back: [MC_GroupInterruptFB](FunctionBlocks-BasicMove-MC_GroupInterruptFB) → FreeDrive
-  → [MC_ReturnToPrimaryFB](FunctionBlocks-BasicMove-MC_ReturnToPrimaryFB) → [MC_GroupContinueFB](FunctionBlocks-BasicMove-MC_GroupContinueFB) (it runs in the secondary sequence, like
-  jogging).
+  → [MC_ReturnToPrimaryFB](FunctionBlocks-BasicMove-MC_ReturnToPrimaryFB) → [MC_GroupContinueFB](FunctionBlocks-BasicMove-MC_GroupContinueFB).
 - Not possible together with force control, force limit, hard-stop search, soft switch or collision
-  detection.
+  detection – switch these off first.
+- Set the correct tool and load ([MC_WriteToolDataFB](FunctionBlocks-Write-MC_WriteToolDataFB), [MC_WriteLoadDataFB](FunctionBlocks-Write-MC_WriteLoadDataFB)) before: with
+  wrong mass data the arm may not stay where it is released.
+
+For a robot that should yield to a part in a limited space while the program runs, use
+[MC_SoftSwitchTcpFB](FunctionBlocks-Additional-MC_SoftSwitchTcpFB); for moving by buttons, [MC_GroupJogFB](FunctionBlocks-BasicMove-MC_GroupJogFB). To read the guided position,
+use [MC_ReadActualPositionFB](FunctionBlocks-Read-MC_ReadActualPositionFB).
 
 ## Parameters
 
@@ -139,14 +148,15 @@ END_CASE
 ### Python
 
 ```python
-from srci.fb import MC_FreeDriveFB
+from srci.fb import MC_FreeDriveFB, MC_ReadActualPositionFB
 
 free = MC_FreeDriveFB()
 client.enable(free)          # T1 External, enabling switch pressed
 input("guide the robot, then press Enter")
 client.disable(free)
+taught = client.execute(MC_ReadActualPositionFB()).OutCmd
 ```
 
 ## See also
 
-[MC_GroupJogFB](FunctionBlocks-BasicMove-MC_GroupJogFB) · [Operation modes](Concepts-OperationModes)
+[MC_GroupJogFB](FunctionBlocks-BasicMove-MC_GroupJogFB) · [MC_SoftSwitchTcpFB](FunctionBlocks-Additional-MC_SoftSwitchTcpFB) · [Operation modes](Concepts-OperationModes)

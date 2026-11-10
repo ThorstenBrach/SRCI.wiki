@@ -11,15 +11,24 @@
 ## How it works
 
 **Releases the brakes** of selected axes while `Enable` is TRUE, so that they can be moved without
-motor power (e.g. to free a trapped person or part after a collision).
+motor power – e.g. to free a trapped person or part after a collision, or to move an axis by hand
+during service.
 
 > [!WARNING]
-> With released brakes the arm can fall or move by its own weight. Support it before releasing.
+> With released brakes the arm can fall or move by its own weight. Support it before releasing,
+> and release one axis at a time.
 
-- `RobotAxesBrakeRelease` (J1 … J6) and `ExternalAxesBrakeRelease` (E1 … E6) select the axes;
-  `OutCmd.RobotAxesBrakeReleased` / `ExternalAxesBrakeReleased` show the real state.
-- Only possible with drives off (robot not enabled) and a connected, synchronized interface.
-- `Enable` FALSE closes the brakes again.
+- `RobotAxesBrakeRelease` (J1 … J6) and `ExternalAxesBrakeRelease` (E1 … E6) select the axes; no axis
+  is selected at the start. `OutCmd.RobotAxesBrakeReleased` / `ExternalAxesBrakeReleased` show the
+  real state reported by the robot – rely on these, not on your selection.
+- Only possible with the drives off (robot not enabled, see [MC_EnableRobotFB](FunctionBlocks-General-MC_EnableRobotFB)) and a connected,
+  synchronized interface.
+- The block works in the parallel buffer. While it is enabled, a changed selection is sent again
+  (`ParameterAccepted`), so you can release and close single axes one after the other.
+- `Enable` = FALSE closes all brakes of this block again. Check the `...BrakeReleased` outputs before
+  you enable the robot again.
+
+[MC_BrakeTestFB](FunctionBlocks-Additional-MC_BrakeTestFB) is the opposite case: it checks that the brakes hold.
 
 ## Parameters
 
@@ -127,6 +136,7 @@ CASE Step OF
         Step := 900;                // error handling, see Brake.ErrorID
       ELSIF ( Brake.Enabled )
       THEN
+        J3Free := Brake.OutCmd.RobotAxesBrakeReleased.AxisJ3;
         IF ( StopRequest )        // your condition to end
         THEN
           Brake.Enable := FALSE;
@@ -156,4 +166,4 @@ client.disable(brake)      # brake closed
 
 ## See also
 
-[MC_BrakeTestFB](FunctionBlocks-Additional-MC_BrakeTestFB) · [MC_EnableRobotFB](FunctionBlocks-General-MC_EnableRobotFB)
+[MC_BrakeTestFB](FunctionBlocks-Additional-MC_BrakeTestFB) · [MC_EnableRobotFB](FunctionBlocks-General-MC_EnableRobotFB) · [Operation modes](Concepts-OperationModes)

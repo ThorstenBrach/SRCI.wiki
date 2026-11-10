@@ -10,12 +10,26 @@
 
 ## How it works
 
-Reads the **default dynamics**: the rates [%] the robot uses for a motion whose `VelocityRate`,
-`AccelerationRate`, … are `-1`.
+Reads the **default dynamics** of the robot: the rates [%] it uses for a motion whose
+`VelocityRate`, `AccelerationRate`, `DecelerationRate` or `JerkRate` is `-1` – and `-1` is the
+start value of these rates in every motion block. So these values decide how fast a program runs
+in which the rates were never set.
 
-The result is in `OutCmd.DynamicValues`. With `UpdateSystemData = TRUE` (default) it is also
-stored in the PLC copy (`DefaultDynamics` of the [MC_RobotTaskFB](FunctionBlocks-General-MC_RobotTaskFB), in Python
-`client.program.default_dynamics`).
+The result is in `OutCmd.DynamicValues` ([DefaultDynamics](Structures-DefaultDynamics)): `VelocityRate`,
+`AccelerationRate`, `DecelerationRate`, `JerkRate` in % of the reference dynamics, and the
+`Timestamp` of the data. Deceleration and jerk are optional for the robot; if it does not provide
+them, they are `-1`. What 100 % means in mm/s, mm/s², mm/s³ is read with
+[MC_ReadRobotReferenceDynamicsFB](FunctionBlocks-Read-MC_ReadRobotReferenceDynamicsFB).
+
+**PLC copy.** With `UpdateSystemData = TRUE` (default) a successful read also stores the values in
+the PLC copy (`DefaultDynamics` of the [MC_RobotTaskFB](FunctionBlocks-General-MC_RobotTaskFB), in Python
+`client.program.default_dynamics`). The RobotTask reads them by itself during the synchronization
+(if configured, see [RobotTask and initialization](Concepts-RobotTask#synchronization-of-data)).
+
+**When to use it.** Check the default speed before the first automatic run, show it on a service
+screen, or read it, change it and write it back with [MC_WriteRobotDefaultDynamicsFB](FunctionBlocks-Write-MC_WriteRobotDefaultDynamicsFB). The
+speed override ([MC_ChangeSpeedOverrideFB](FunctionBlocks-BasicMove-MC_ChangeSpeedOverrideFB)) acts on top of these rates. The block has no
+`ProcessingMode`; it runs at once, next to the motions.
 
 ## Parameters
 
@@ -130,9 +144,9 @@ END_CASE
 from srci.fb import MC_ReadRobotDefaultDynamicsFB
 
 d = client.execute(MC_ReadRobotDefaultDynamicsFB()).OutCmd.DynamicValues
-print(f"default velocity {d.VelocityRate} %")
+print(f"default velocity {d.VelocityRate} %, acceleration {d.AccelerationRate} %")
 ```
 
 ## See also
 
-[MC_WriteRobotDefaultDynamicsFB](FunctionBlocks-Write-MC_WriteRobotDefaultDynamicsFB) · [Motion parameters](Concepts-MotionParameters#dynamics-rates-in-percent)
+[MC_WriteRobotDefaultDynamicsFB](FunctionBlocks-Write-MC_WriteRobotDefaultDynamicsFB) · [MC_ReadRobotReferenceDynamicsFB](FunctionBlocks-Read-MC_ReadRobotReferenceDynamicsFB) · [Motion parameters](Concepts-MotionParameters#dynamics-rates-in-percent)

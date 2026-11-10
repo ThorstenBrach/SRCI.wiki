@@ -10,14 +10,28 @@
 
 ## How it works
 
-Logs a user in to the **user administration of the robot controller**, e.g. to unlock functions that
-need a certain user level.
+Logs a user in to the **user administration of the robot controller**. Some robots unlock functions
+or parameters only for a certain user level – for example writing system parameters with
+[MC_WriteSystemVariableFB](FunctionBlocks-Write-MC_WriteSystemVariableFB) or changing safety-related settings. The robot does not move.
 
-- `Mode`: password only (`PASSWORD_ONLY`), user name and password, or level and password – the robot
-  supports at least one. Fill in `Password`, and `Username` / `LevelID` as needed.
-- `Done` = the user is logged in. A wrong password gives a warning of the robot, not an error;
+**What to set:**
+
+- `ParCmd.Mode` chooses how the user is identified; the robot supports at least one of the modes:
+
+  | `Mode` | Needed | Check in the block |
+  |---|---|---|
+  | `PASSWORD_ONLY` (default) | `Password` | `Password` not empty |
+  | `USERNAME_AND_PASSWORD` | `Username`, `Password` | both not empty |
+  | `LEVEL_ID_AND_PASSWORD` | `LevelID`, `Password` | `LevelID` 0 … 127, `Password` not empty |
+
+- `Done` means the user is logged in. A wrong password gives a warning of the robot, not an error;
   motions are not affected.
-- Keep passwords out of the PLC source code (e.g. read them from a protected recipe).
+- How long the login lasts and what each level may do is decided by the robot controller; check the
+  robot documentation.
+
+**Security:** the password is sent in plain text in the telegram. Keep it out of the PLC source code
+(for example read it from a protected recipe or let the operator enter it on the HMI), and clear
+`ParCmd.Password` after `Done`.
 
 ## Parameters
 
@@ -120,6 +134,7 @@ CASE Step OF
   20: // wait for the result, then reset Execute
       IF ( Login.Done )
       THEN
+        Login.ParCmd.Password := '';
         Login.Execute := FALSE;
         Step := 30;
       ELSIF ( Login.Error )
@@ -140,8 +155,9 @@ login = MC_UserLoginFB()
 login.ParCmd.Mode = LogonMode.USERNAME_AND_PASSWORD
 login.ParCmd.Username, login.ParCmd.Password = "service", password
 client.execute(login)
+login.ParCmd.Password = ""
 ```
 
 ## See also
 
-[MC_ReadSystemVariableFB](FunctionBlocks-Read-MC_ReadSystemVariableFB)
+[MC_ReadSystemVariableFB](FunctionBlocks-Read-MC_ReadSystemVariableFB) · [MC_WriteSystemVariableFB](FunctionBlocks-Write-MC_WriteSystemVariableFB)

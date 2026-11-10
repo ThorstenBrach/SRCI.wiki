@@ -10,8 +10,20 @@
 
 ## How it works
 
-Ends active measurements of [MC_MeasuringInputFB](FunctionBlocks-Additional-MC_MeasuringInputFB): `MeasuringID` 0 = all, otherwise the one with
-this ID. The aborted measuring blocks report `CommandAborted`.
+**Ends measurements of [MC_MeasuringInputFB](FunctionBlocks-Additional-MC_MeasuringInputFB) that still wait for their edge.** The robot does
+not move and running motions are not affected; only the waiting measurement is removed.
+
+- `MeasuringID` = 0 (default): all active measurements are ended.
+- `MeasuringID` > 0: only the measurement with this ID – take it from `OutCmd.MeasuringID` of the
+  measuring block, which is valid as soon as the measurement is active.
+
+The ended measuring blocks report `CommandAborted` and deliver no positions. The abort block itself
+reports `Done` when the robot controller has carried it out. It runs in parallel to the sequence
+(no `ProcessingMode`).
+
+Typical use: a search motion has reached its end and the sensor has not switched – end the
+measurement, so that the measuring block becomes free again, and report "part not found". A
+measuring block has no timeout of its own, so plan this case in every step chain that measures.
 
 ## Parameters
 
@@ -101,7 +113,7 @@ CASE Step OF
       IF (( NOT AbortProbe.Busy  ) AND
           ( NOT AbortProbe.Error ))
       THEN
-        AbortProbe.ParCmd.MeasuringID := 0;          // all
+        AbortProbe.ParCmd.MeasuringID := Probe.OutCmd.MeasuringID;   // only this measurement; 0 = all
         AbortProbe.Execute            := TRUE;
         Step := 20;
       END_IF
@@ -124,9 +136,13 @@ END_CASE
 ```python
 from srci.fb import MC_AbortMeasuringInputFB
 
-client.execute(MC_AbortMeasuringInputFB())       # MeasuringID 0: all
+client.execute(search_motion, timeout=60.0)
+if not probe.Done:                                     # the sensor did not switch
+    abort = MC_AbortMeasuringInputFB()
+    abort.ParCmd.MeasuringID = probe.OutCmd.MeasuringID
+    client.execute(abort)                              # probe reports CommandAborted
 ```
 
 ## See also
 
-[MC_MeasuringInputFB](FunctionBlocks-Additional-MC_MeasuringInputFB)
+[MC_MeasuringInputFB](FunctionBlocks-Additional-MC_MeasuringInputFB) · [MC_UnitMeasurementFB](FunctionBlocks-Additional-MC_UnitMeasurementFB)

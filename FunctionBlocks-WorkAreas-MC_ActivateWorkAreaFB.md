@@ -10,8 +10,24 @@
 
 ## How it works
 
-**Activates** (`ActivateArea` = TRUE) or deactivates (FALSE) the work area `WorkAreaNo`. From then on
-the robot reacts as defined in the work area when it leaves or enters it.
+**Switches the monitoring of work area `WorkAreaNo` on (`ActivateArea` = TRUE) or off (FALSE).**
+From the activation on, the robot controller watches the area and reacts as written in its
+definition: `AreaMode` decides whether the robot must stay inside or outside, `ReactionMode` whether
+a violation is only reported, aborts the motion or interrupts it (see the animation on
+[MC_WriteWorkAreaFB](FunctionBlocks-WorkAreas-MC_WriteWorkAreaFB)).
+
+Typical use: activate a "do not enter" box over a loading station while an operator works there,
+and deactivate it when the station is free again; or activate a stay-inside area while a new program
+is tried out.
+
+- Write the definition first with [MC_WriteWorkAreaFB](FunctionBlocks-WorkAreas-MC_WriteWorkAreaFB). An active area can only be overwritten
+  if its `ActiveModification` is TRUE – otherwise deactivate it, write it, activate it again.
+- The block reports `Done` when the robot has switched the monitoring. It runs in the parallel
+  buffer, i.e. at once and not at a place in the sequence.
+- To see whether an area is active and whether it is violated, use [MC_MonitorWorkAreaFB](FunctionBlocks-WorkAreas-MC_MonitorWorkAreaFB).
+- `WorkAreaNo` must not be higher than the highest work area number the robot reports; otherwise the
+  block reports an error.
+- Work areas are **not a safety function**.
 
 ## Parameters
 
@@ -103,7 +119,7 @@ CASE Step OF
           ( NOT Act.Error ))
       THEN
         Act.ParCmd.WorkAreaNo   := 1;
-        Act.ParCmd.ActivateArea := TRUE;
+        Act.ParCmd.ActivateArea := TRUE;       // FALSE: deactivate
         Act.Execute             := TRUE;
         Step := 20;
       END_IF
@@ -133,4 +149,4 @@ client.execute(act)
 
 ## See also
 
-[MC_WriteWorkAreaFB](FunctionBlocks-WorkAreas-MC_WriteWorkAreaFB) · [MC_MonitorWorkAreaFB](FunctionBlocks-WorkAreas-MC_MonitorWorkAreaFB)
+[MC_WriteWorkAreaFB](FunctionBlocks-WorkAreas-MC_WriteWorkAreaFB) · [MC_MonitorWorkAreaFB](FunctionBlocks-WorkAreas-MC_MonitorWorkAreaFB) · [MC_ReadWorkAreaFB](FunctionBlocks-WorkAreas-MC_ReadWorkAreaFB)

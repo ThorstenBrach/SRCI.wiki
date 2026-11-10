@@ -10,22 +10,44 @@
 
 ## How it works
 
-A **trigger function** that fires its `EmitterID` when the robot reports an error or a message –
-for an automatic reaction (e.g. switch an output, stop) without waiting for the PLC.
+A **trigger function** that watches the errors and messages of the robot controller and fires its
+`EmitterID` when a matching one occurs. The actions with this `ListenerID` then run at once in the
+robot controller – e.g. switch a warning output on with [MC_WriteDigitalOutputsFB](FunctionBlocks-Write-MC_WriteDigitalOutputsFB), stop the
+robot with [MC_ReactAtTriggerFB](FunctionBlocks-Trigger-MC_ReactAtTriggerFB), or read the position at the moment of the fault with
+[MC_ReadActualPositionFB](FunctionBlocks-Read-MC_ReadActualPositionFB). The PLC still gets the error at its own blocks; the trigger only
+saves the delay until the PLC reacts.
 
-- `Mode` chooses which events count: errors of all commands (`ANY_COMMAND`, default), of a command
-  class (general, administrative, motion, periphery, extended commands), specific message codes
-  (`SPECIFIC_…`, codes in `MessageCodes`, up to 16) or any message of the robot interpreter or
-  robot controller.
-- `IncludeParameterValidation` = TRUE also counts errors of the parameter checks of the robot.
-- Only events of the robot controller count, not errors the library finds before sending.
-- `EmitterID` (1 … 127) names the actions it starts; a negative value stops them instead. The
-  default 0 is not valid – set it.
+`Mode` chooses which events count:
+
+| `Mode` | Fires on |
+|---|---|
+| `ANY_COMMAND` (default) | an error of any command |
+| `GENERAL_COMMANDS`, `ADMINISTRATIVE_COMMANDS`, `MOVE_COMMANDS`, `PERIPHERY_COMMANDS`, `EXTENDED_COMMANDS` | an error of a command of this class |
+| `SPECIFIC_COMMAND_OR_RI_MESSAGE`, `SPECIFIC_RC_OR_RA_MESSAGE_CODE` | one of the codes in `MessageCodes` (up to 16) |
+| `ANY_RI_MESSAGE_CODE`, `ANY_RC_OR_RA_MESSAGE_CODE` | any message of the robot interpreter / of the robot controller and arm |
+
+- `IncludeParameterValidation` = TRUE (for the command classes) also counts commands that the robot
+  controller refused because of wrong parameters.
+- Only events of the robot controller count – errors that the library finds before sending a
+  command never reach the robot.
+
+The IDs:
+
+- `EmitterID` (1 … 127) starts the actions with this `ListenerID`; a negative value stops them. The
+  default 0 does not connect anything – set it.
 - `ListenerID` > 0: the watching itself only starts when another trigger fires this ID.
-- `ProcessingMode`: `TRIGGER_ONCE` (default) – fires once, then `Done`; `TRIGGER_MULTIPLE` – fires
-  every time until the block is executed again with `DEACTIVATE`.
-- `MonitoringActive` is TRUE while the events are watched.
-- Concept, IDs and outputs of the actions: [Triggers](Concepts-Triggers).
+
+Behaviour: `ProcessingMode` `TRIGGER_ONCE` (default) fires once and then ends with `Done`;
+`TRIGGER_MULTIPLE` fires every time until you send the block again with `DEACTIVATE`.
+`CommandBuffered` is TRUE when the robot controller has accepted the block, `MonitoringActive` while
+the events are watched. `OutCmd.FollowID` identifies this trigger in the `OriginID` of the actions it
+started. Concept and rules: [Triggers](Concepts-Triggers).
+
+Points to watch:
+
+- Send the actions first, then this block; otherwise the first event finds no waiting action.
+- Which message codes a robot reports is robot specific – see the vendor pages and
+  [Diagnostics](Concepts-Diagnostics).
 
 ## Parameters
 
@@ -161,4 +183,4 @@ client.start(trig)
 
 ## See also
 
-[MC_ReactAtTriggerFB](FunctionBlocks-Trigger-MC_ReactAtTriggerFB) · [Diagnostics](Concepts-Diagnostics)
+[MC_ReactAtTriggerFB](FunctionBlocks-Trigger-MC_ReactAtTriggerFB) · [Diagnostics](Concepts-Diagnostics) · [Triggers](Concepts-Triggers)

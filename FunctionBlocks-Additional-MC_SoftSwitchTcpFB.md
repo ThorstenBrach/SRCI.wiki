@@ -10,20 +10,37 @@
 
 ## How it works
 
-Makes the standing robot **compliant**: it can be pushed by hand or by a part within a defined space
-and stays where it is pushed – e.g. to let a gripper align itself to a part. Not intended for
-collaboration with people.
+**Makes the standing robot compliant**: it can be pushed by hand or by a part within a defined space
+and stays where it is pushed. Typical uses: let a gripper align itself to a part or a fixture before
+it closes, let a part settle into a nest, push the robot aside a little during set-up. Not intended
+for collaboration with people.
 
-- `ReferenceType` / `ReferenceNo`: tool or frame in which the compliance is defined.
-- `LimitMode` `NO_LIMIT_DEFINED`: the axes in `CompliantAxes` (bits X, Y, Z, RX, RY, RZ) are
-  compliant. `LIMIT_DEFINED`: the robot may move by up to `VectorData` from where it started.
-- Resistance in % of the vendor default (100 = default, 0 … 200): for the TCP (`ResistanceForceTCP`)
-  or per axis (`ResistanceForceAxis`, chosen with `ResistanceForceMode`). Set them – the start value 0
-  means minimum resistance.
-- It is a motion command: `Active` while compliant, `OutCmd.SoftMovement` while it is pushed. It ends
-  with [MC_ActivateNextCommandFB](FunctionBlocks-Additional-MC_ActivateNextCommandFB) or a following motion with `ABORT`.
-- Not possible together with force control, force limit, hard-stop search, collision detection or
-  free drive.
+Related blocks: [MC_FreeDriveFB](FunctionBlocks-Additional-MC_FreeDriveFB) is hand guiding in T1 without limits; [MC_ForceControlFB](FunctionBlocks-ForceControl-MC_ForceControlFB)
+and [MC_ForceLimitFB](FunctionBlocks-ForceControl-MC_ForceLimitFB) control or limit a force during a motion.
+
+**Over time:** a command of the sequence like a motion (`AbortingMode`, default `BUFFER`;
+`SequenceFlag`, default `PRIMARY_SEQUENCE`). When it is reached in the sequence it becomes `Active`
+and stays compliant – it has no end of its own. It ends when [MC_ActivateNextCommandFB](FunctionBlocks-Additional-MC_ActivateNextCommandFB) lets the
+robot go on with the next command, or when a following motion is sent with `AbortingMode` `ABORT`.
+`OutCmd.SoftMovement` reports a compliant movement of the robot.
+
+**Parameters:**
+
+- `ReferenceType` / `ReferenceNo`: tool or frame in which the directions are defined (0 = flange
+  or WCS). In the tool the directions move with the gripper – usually what you want for aligning.
+- `LimitMode` `NO_LIMIT_DEFINED` (default): the directions selected in `CompliantAxes` are compliant
+  (bit 0 = X, 1 = Y, 2 = Z, 3 = RX, 4 = RY, 5 = RZ); the robot stops at its mechanical or software
+  limits. `LIMIT_DEFINED`: the robot may move along the limits in `VectorData` from where it started
+  and stops there.
+- Resistance in % of the vendor default, 0 … 200 (100 = default, lower = easier to push):
+  `ResistanceForceMode` `RESISTANCE_FORCE_TCP` uses one value `ResistanceForceTCP`,
+  `RESISTANCE_FORCE_AXIS` one value per direction in `ResistanceForceAxis[0..5]`. **Set them** – the
+  start value 0 means minimum resistance.
+
+**Pitfalls:** not possible together with force control, force limit, hard-stop search, collision
+detection or free drive – switch them off first. Set correct tool and load data first, otherwise
+the robot may drift without being pushed. Which modes are supported depends on the robot – see the
+vendor pages.
 
 ## Parameters
 
@@ -127,7 +144,8 @@ CASE Step OF
       IF (( NOT Soft.Busy  ) AND
           ( NOT Soft.Error ))
       THEN
-        Soft.ParCmd.CompliantAxes      := 2#0000_0011;      // X and Y
+        Soft.ParCmd.ReferenceType      := ReferenceType.TOOL;
+        Soft.ParCmd.CompliantAxes      := 2#0000_0011;      // X and Y of the tool
         Soft.ParCmd.ResistanceForceTCP := 100.0;
         Soft.Execute                   := TRUE;
         Step := 20;
@@ -150,14 +168,16 @@ END_CASE
 ### Python
 
 ```python
-from srci.fb import MC_SoftSwitchTcpFB
+from srci.fb import MC_ActivateNextCommandFB, MC_SoftSwitchTcpFB
 
 soft = MC_SoftSwitchTcpFB()
 soft.ParCmd.CompliantAxes = 0b000011          # compliant in X and Y of the tool
 soft.ParCmd.ResistanceForceTCP = 100.0
 client.start(soft)                            # active until the next command takes over
+# ... close the gripper while the robot yields ...
+client.execute(MC_ActivateNextCommandFB())    # end the compliance, go on with the program
 ```
 
 ## See also
 
-[MC_ActivateNextCommandFB](FunctionBlocks-Additional-MC_ActivateNextCommandFB) · [MC_FreeDriveFB](FunctionBlocks-Additional-MC_FreeDriveFB)
+[MC_ActivateNextCommandFB](FunctionBlocks-Additional-MC_ActivateNextCommandFB) · [MC_FreeDriveFB](FunctionBlocks-Additional-MC_FreeDriveFB) · [MC_ForceLimitFB](FunctionBlocks-ForceControl-MC_ForceLimitFB)
