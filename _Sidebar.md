@@ -226,6 +226,7 @@
 - [Constants and library parameters](Reference-Constants)
 - [Functions](Reference-Functions)
 - [Error IDs](Reference-ErrorIDs)
+- [Versions and compatibility](Reference-Versions)
 
 **Python**
 
