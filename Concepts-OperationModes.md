@@ -32,10 +32,15 @@ The normal production mode. Buffered motions start as soon as they arrive (or af
 
 The manual modes for setting up, teaching and testing from the PLC:
 
+![hold_to_run](images/figures/hold_to_run.svg)
+
 - The robot moves only while the **enabling switch** is pressed and `HoldToRun` of
   [MC_EnableRobotFB](FunctionBlocks-General-MC_EnableRobotFB) is TRUE. Releasing either one pauses the motion; it continues when both
   are active again.
-- [MC_GroupContinueFB](FunctionBlocks-BasicMove-MC_GroupContinueFB) is not allowed; `HoldToRun` takes its place.
+- [MC_GroupContinueFB](FunctionBlocks-BasicMove-MC_GroupContinueFB) is not allowed (`16#8C10`); `HoldToRun` takes its place.
+- Some robots wait for a new rising edge of `HoldToRun` for **every** buffered command, also for
+  data commands in the sequence, and report the waiting command as `CommandInterrupted` instead of
+  `CommandBuffered`. Release and press `HoldToRun` again when a command waits.
 - With `StepMode` the robot stops after each motion and waits for a rising edge of `ManualStep` –
   useful for checking a program point by point.
 - In T1 External the robot limits the TCP speed to 250 mm/s on its own, whatever rates and override

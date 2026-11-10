@@ -5,6 +5,8 @@ every cycle and shown in `AxesGroup.State` (e.g. `StatusRobotArm`). A change alw
 direction: the interface (RI) influences the robot arm (RA), the robot arm influences the
 commands.
 
+{{figure robot_states}}
+
 ## Interface state (RI)
 
 ```mermaid

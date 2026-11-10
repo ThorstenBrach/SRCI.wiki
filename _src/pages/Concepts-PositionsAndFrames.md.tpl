@@ -33,6 +33,8 @@ flowchart LR
 - **Loads** (1 … 254): mass, centre of gravity and inertia of what the robot carries; a tool points
   to its load with `LoadNo`.
 
+{{figure user_frame}}
+
 A motion block chooses the systems with `ToolNo` and `FrameNo`: the TCP of tool `ToolNo` moves to
 the position, which is given in frame `FrameNo`. Reading blocks use `-1` for "the ones the robot
 uses right now".

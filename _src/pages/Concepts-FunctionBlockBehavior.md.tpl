@@ -109,6 +109,24 @@ robot must then be reset with [GroupReset](FunctionBlocks-General-MC_GroupResetF
 - The falling edge of `Enable` ends the function: `Enabled` falls in the same cycle, `Busy` and
   the other outputs return to FALSE as soon as the robot controller has confirmed.
 
+## How many commands at once
+
+Every command that is on its way or running takes an entry in the **command register** – on the
+client side (the *active command register* of the library, `ACTIVE_CMD_REGISTER_ENTRIES_MAX` = 50
+entries) and on the robot controller.
+
+- An entry is taken with the rising edge of `Execute` / `Enable` and given back when the command
+  has ended and the block has taken its result.
+- **Continuous** and **trigger** commands keep their entry until they are deactivated – many of
+  them at the same time fill the register.
+- When 80 % of the entries are in use, the blocks report the warning `WARN_ACR_FREE_ENTRIES_LOW`;
+  when none is left, a new command ends with `ERR_NO_FREE_ACR_ENTRY` and is not sent.
+- The robot controller has its own limit. It warns with `WARN_ACR_ALMOST_FULL`; when its register
+  runs full, it disables the robot (`ERR_ACR_REGISER_IS_FULL`).
+
+In practice: do not keep hundreds of commands waiting in advance. A few motions ahead are enough
+for blending; send the rest when the first ones are done.
+
 ## Rules that always apply
 
 - Of `Busy`, `Done`, `Error` and `CommandAborted` only one is TRUE at a time. While `Execute` is

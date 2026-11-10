@@ -708,3 +708,151 @@ def synchronization() -> str:
         body.append(f'<text x="660" y="304" font-size="13" font-weight="600" fill="{ACCENT2}" opacity="0">TRUE{_discrete_show(t0 + 0.27, t1, dur)}</text>')
     body.append(f'<text x="20" y="340" font-size="11" fill="{MUTED}">Red: the entries that differ. They are copied in the direction of the mode; entries that are equal stay as they are.</text>')
     return card(w, h, "".join(body), "Synchronization")
+
+
+
+def robot_states() -> str:
+    """The three state machines of the robot during a typical scenario, active state highlighted."""
+    w, h = 760, 360
+    rows = [
+        ("Interface (RI)", ["NOT_INITIALIZED", "INITIALIZED", "SYNCHRONIZED"]),
+        ("Power (RA)", ["NOT_ENABLED", "ENABLED"]),
+        ("Sequence (RA)", ["IDLE", "EXECUTING", "INTERRUPTED"]),
+    ]
+    scenario = [
+        ("RobotTask Enable: connection set up", ("INITIALIZED", "NOT_ENABLED", "IDLE")),
+        ("tools, frames, ... in step", ("SYNCHRONIZED", "NOT_ENABLED", "IDLE")),
+        ("EnableRobot: drives on", ("SYNCHRONIZED", "ENABLED", "IDLE")),
+        ("MoveLinearAbsolute: the robot moves", ("SYNCHRONIZED", "ENABLED", "EXECUTING")),
+        ("GroupInterrupt: paused on the path", ("SYNCHRONIZED", "ENABLED", "INTERRUPTED")),
+        ("GroupContinue: goes on", ("SYNCHRONIZED", "ENABLED", "EXECUTING")),
+        ("safety stop: drives off, motion interrupted", ("SYNCHRONIZED", "NOT_ENABLED", "INTERRUPTED")),
+        ("GroupReset + EnableRobot: drives on again", ("SYNCHRONIZED", "ENABLED", "INTERRUPTED")),
+        ("GroupContinue: the motion is completed", ("SYNCHRONIZED", "ENABLED", "EXECUTING")),
+        ("Done: nothing left to do", ("SYNCHRONIZED", "ENABLED", "IDLE")),
+    ]
+    dur = 2.0 * len(scenario)
+    body = [f'<text x="20" y="28" font-size="14" font-weight="600" fill="{INK}">Three state machines, one scenario</text>']
+    y0, bw, bh, gap = 60, 170, 34, 18
+    for r, (title, states) in enumerate(rows):
+        y = y0 + r * 70
+        body.append(f'<text x="20" y="{y + 22}" font-size="12" font-weight="600" fill="{MUTED}">{escape(title)}</text>')
+        for c, st in enumerate(states):
+            x = 150 + c * (bw + gap)
+            body.append(f'<rect x="{x}" y="{y}" width="{bw}" height="{bh}" rx="6" fill="{FILL}" stroke="{LINE}" stroke-width="2"/>')
+            # highlight while this state is active
+            vals, times = [], []
+            for k, (_, active) in enumerate(scenario):
+                vals.append("1" if active[r] == st else "0")
+                times.append(f"{k / len(scenario):.4f}")
+            color = WARN if st in ("NOT_INITIALIZED", "NOT_ENABLED", "INTERRUPTED") else ACCENT2 if st in ("SYNCHRONIZED", "ENABLED", "EXECUTING") else ACCENT
+            body.append(
+                f'<rect x="{x}" y="{y}" width="{bw}" height="{bh}" rx="6" fill="{color}" opacity="0">'
+                f'<animate attributeName="opacity" values="{";".join(vals)}" keyTimes="{";".join(times)}" calcMode="discrete" dur="{dur}s" repeatCount="indefinite"/></rect>'
+            )
+            body.append(f'<text x="{x + bw / 2}" y="{y + 22}" text-anchor="middle" font-size="12" font-weight="600" fill="{INK}">{st}</text>')
+    # caption of the scenario step
+    for k, (text, _) in enumerate(scenario):
+        t0, t1 = k / len(scenario), (k + 1) / len(scenario)
+        body.append(f'<text x="20" y="290" font-size="14" font-weight="600" fill="{INK}" opacity="0">{k + 1}. {escape(text)}{_discrete_show(t0, t1, dur)}</text>')
+    # progress bar
+    body.append(f'<rect x="20" y="310" width="720" height="6" rx="3" fill="{LINE}"/>')
+    body.append(
+        f'<rect x="20" y="310" width="0" height="6" rx="3" fill="{ACCENT}"><animate attributeName="width" values="0;720" dur="{dur}s" repeatCount="indefinite"/></rect>'
+    )
+    body.append(f'<text x="20" y="340" font-size="11" fill="{MUTED}">A safety stop does not abort the motion: it is interrupted and can be continued after the drives are on again.</text>')
+    return card(w, h, "".join(body), "States")
+
+
+def hold_to_run() -> str:
+    """T1/T2 External: the motion runs only while the enabling switch and HoldToRun are active."""
+    w, h = 760, 330
+    dur = 10.0
+    n = 200
+    # signals over time (fractions of the loop)
+    switch = [(0.05, 0.95)]
+    hold = [(0.15, 0.45), (0.58, 0.90)]
+
+    def on(t: float, spans: list[tuple[float, float]]) -> bool:
+        return any(a <= t < b for a, b in spans)
+
+    v = []
+    cur = 0.0
+    for k in range(n + 1):
+        t = k / n
+        target = 1.0 if on(t, switch) and on(t, hold) else 0.0
+        cur += (target - cur) * 0.25
+        v.append(cur)
+    x0, gw = 150, 580
+
+    def lane(y: float, label: str, spans: list[tuple[float, float]], color: str) -> str:
+        pts = []
+        for k in range(n + 1):
+            t = k / n
+            pts.append(f"{x0 + gw * t:.1f},{y + (0 if on(t, spans) else 22):.1f}")
+        return (f'<text x="20" y="{y + 16}" font-size="12" fill="{INK}">{escape(label)}</text>'
+                f'<polyline points="{" ".join(pts)}" fill="none" stroke="{color}" stroke-width="2"/>')
+
+    body = [
+        f'<text x="20" y="28" font-size="14" font-weight="600" fill="{INK}">T1 / T2 External: the robot moves only while both are active</text>',
+        lane(50, "enabling switch", switch, INK),
+        lane(100, "HoldToRun", hold, ACCENT),
+    ]
+    vy, vh = 160, 70
+    pts = " ".join(f"{x0 + gw * k / n:.1f},{vy + vh - vh * vk:.1f}" for k, vk in enumerate(v))
+    body += [
+        f'<text x="20" y="{vy + 30}" font-size="12" fill="{INK}">velocity</text>',
+        f'<line x1="{x0}" y1="{vy + vh}" x2="{x0 + gw}" y2="{vy + vh}" stroke="{MUTED}"/>',
+        f'<polyline points="{pts}" fill="{FILL}" stroke="{ACCENT2}" stroke-width="2"/>',
+        f'<line x1="{x0}" y1="40" x2="{x0}" y2="{vy + vh}" stroke="{WARN}" stroke-width="2">'
+        f'<animate attributeName="x1" values="{x0};{x0 + gw}" dur="{dur}s" repeatCount="indefinite"/>'
+        f'<animate attributeName="x2" values="{x0};{x0 + gw}" dur="{dur}s" repeatCount="indefinite"/></line>',
+        f'<text x="{x0 + gw * 0.47:.0f}" y="{vy + vh + 18}" font-size="11" fill="{WARN}">released: the motion pauses (CommandInterrupted)</text>',
+        f'<text x="20" y="{vy + vh + 50}" font-size="12" fill="{INK}">Some robots also wait for a new rising edge of HoldToRun for every buffered command.</text>',
+        f'<text x="20" y="{vy + vh + 70}" font-size="12" fill="{INK}">In T1 External the robot limits the TCP speed to 250 mm/s itself.</text>',
+    ]
+    return card(w, h, "".join(body), "HoldToRun")
+
+
+
+def user_frame() -> str:
+    """Top view: positions taught in a user frame follow when the frame (the table) is moved."""
+    w, h = 760, 380
+    dur = 10.0
+    ox, oy = 110, 300  # world origin (robot base)
+    body = [
+        f'<text x="20" y="28" font-size="14" font-weight="600" fill="{INK}">Positions in a user frame follow the frame</text>',
+        f'<circle cx="{ox}" cy="{oy}" r="22" fill="{FILL}" stroke="{MUTED}" stroke-width="2"/>',
+        f'<text x="{ox}" y="{oy + 40}" text-anchor="middle" font-size="11" fill="{MUTED}">robot base</text>',
+        f'<line x1="{ox}" y1="{oy}" x2="{ox + 70}" y2="{oy}" stroke="{WARN}" stroke-width="3"/>',
+        f'<line x1="{ox}" y1="{oy}" x2="{ox}" y2="{oy - 70}" stroke="{ACCENT2}" stroke-width="3"/>',
+        f'<text x="{ox + 74}" y="{oy + 4}" font-size="12" fill="{WARN}">X</text>',
+        f'<text x="{ox - 4}" y="{oy - 76}" font-size="12" fill="{ACCENT2}">Y</text>',
+        f'<text x="{ox + 8}" y="{oy - 30}" font-size="11" fill="{MUTED}">world (frame 0)</text>',
+    ]
+    # the table with frame 1 and three positions, moved and turned between two placements
+    fx, fy = 0, 0
+    table = (
+        f'<rect x="-20" y="-150" width="230" height="170" rx="6" fill="{FILL}" stroke="{MUTED}" stroke-width="2"/>'
+        f'<line x1="0" y1="0" x2="60" y2="0" stroke="{WARN}" stroke-width="2.5"/>'
+        f'<line x1="0" y1="0" x2="0" y2="-60" stroke="{ACCENT2}" stroke-width="2.5"/>'
+        f'<text x="6" y="14" font-size="11" fill="{INK}">frame 1</text>'
+    )
+    for i, (px, py) in enumerate(((60, -50), (120, -50), (120, -110))):
+        table += f'<circle cx="{px}" cy="{py}" r="7" fill="{ACCENT}"/><text x="{px + 10}" y="{py + 4}" font-size="11" fill="{INK}">P{i + 1}</text>'
+    a = (330, 270, 0)
+    b = (420, 240, -25)
+    vals = f"{a[0]},{a[1]};{a[0]},{a[1]};{b[0]},{b[1]};{b[0]},{b[1]};{a[0]},{a[1]}"
+    rots = f"{a[2]};{a[2]};{b[2]};{b[2]};{a[2]}"
+    kt = "0;0.30;0.45;0.80;1"
+    body.append(
+        f'<g><animateTransform attributeName="transform" type="translate" values="{vals}" keyTimes="{kt}" dur="{dur}s" repeatCount="indefinite"/>'
+        f'<g><animateTransform attributeName="transform" type="rotate" values="{rots}" keyTimes="{kt}" dur="{dur}s" repeatCount="indefinite"/>'
+        f'{table}</g></g>'
+    )
+    # caption switching between the two placements
+    body.append(f'<text x="330" y="330" font-size="12" fill="{INK}" opacity="0">Frame 1 written with the old place of the table{_discrete_show(0.0, 0.30, dur)}</text>')
+    body.append(f'<text x="330" y="330" font-size="12" fill="{WARN}" opacity="0">The table was moved: WriteFrameData with the new place{_discrete_show(0.30, 0.80, dur)}</text>')
+    body.append(f'<text x="330" y="348" font-size="12" fill="{INK}" opacity="0">P1 … P3 are unchanged – the robot reaches them on the moved table.{_discrete_show(0.30, 0.80, dur)}</text>')
+    body.append(f'<text x="330" y="330" font-size="12" fill="{INK}" opacity="0">and back{_discrete_show(0.80, 1.0, dur)}</text>')
+    return card(w, h, "".join(body), "User frame")
