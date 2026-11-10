@@ -343,4 +343,4 @@ case, also on Ctrl+C. For a pause in Python, run the cycle in a thread and call
 ## See also
 
 [Function block behavior](Concepts-FunctionBlockBehavior) · [Sequences](Concepts-Sequences) ·
-[Troubleshooting](Troubleshooting)
+[Troubleshooting](Troubleshooting) · [Commissioning](Guide-Commissioning)

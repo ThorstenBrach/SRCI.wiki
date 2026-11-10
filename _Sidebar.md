@@ -8,6 +8,7 @@
 
 **Guides**
 
+- [Commissioning](Guide-Commissioning)
 - [Application example: pick and place](Guide-PickAndPlace)
 
 **Concepts**
