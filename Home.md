@@ -29,6 +29,7 @@ This manual is valid for the SRCI specification V1.5.9.
 | understand how SRCI works | [Architecture](Concepts-Architecture), then [Function block behavior](Concepts-FunctionBlockBehavior) |
 | move a robot from a PLC | [Getting started: TwinCAT](GettingStarted-TwinCAT) / [CODESYS](GettingStarted-CODESYS) |
 | move a robot from Python | [Getting started: Python](GettingStarted-Python) |
+| build a complete cell (step chain, errors, pause) | [Application example: pick and place](Guide-PickAndPlace) |
 | look up a function block | [Function blocks](Reference-FunctionBlocks) (also in the sidebar) |
 | look up a data type | [Structures](Reference-Structures), [Enumerations](Reference-Enumerations) |
 | know what a robot brand supports | [Profiles](Concepts-Profiles) and [Robot vendors](Introduction-RobotVendors) |

@@ -6,6 +6,10 @@
 - [Getting started: Python](GettingStarted-Python)
 - [Getting started: TwinCAT](GettingStarted-TwinCAT)
 
+**Guides**
+
+- [Application example: pick and place](Guide-PickAndPlace)
+
 **Concepts**
 
 - [Architecture](Concepts-Architecture)

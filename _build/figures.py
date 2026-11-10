@@ -368,3 +368,149 @@ def aborting_modes() -> str:
               [(0.30, "blending zone: motion 2 takes over")]),
     ]
     return card(w, h, "".join(body), "BUFFER and ABORT")
+
+
+
+# ------------------------------------------------------------------ animations of the guides
+
+
+def _discrete_show(t0: float, t1: float, dur: float) -> str:
+    """Animation that shows an element only between t0 and t1 (fractions of the loop)."""
+    if t0 <= 0.0:
+        return f'<animate attributeName="opacity" values="1;0" keyTimes="0;{t1:.4f}" calcMode="discrete" dur="{dur}s" repeatCount="indefinite"/>'
+    if t1 >= 1.0:
+        return f'<animate attributeName="opacity" values="0;1" keyTimes="0;{t0:.4f}" calcMode="discrete" dur="{dur}s" repeatCount="indefinite"/>'
+    return f'<animate attributeName="opacity" values="0;1;0" keyTimes="0;{t0:.4f};{t1:.4f}" calcMode="discrete" dur="{dur}s" repeatCount="indefinite"/>'
+
+
+def _path_frames(stops: list[tuple[str, tuple[float, float], float, str, str]], n: int) -> tuple[list[tuple[float, float]], list[tuple[float, float, str, str]]]:
+    """Positions per frame for a list of (name, point, duration, step text, block) and the steps with their times.
+
+    The first entry is the start point (duration = dwell at the start); every further entry is a motion
+    to its point with a trapezoidal profile, or a dwell when the point does not change."""
+    total = sum(d for _, _, d, _, _ in stops)
+    frames, steps = [], []
+    t = 0.0
+    for i, (_, p, d, text, block) in enumerate(stops):
+        steps.append((t / total, (t + d) / total, text, block))
+        t += d
+    for k in range(n + 1):
+        tt = k / n * total
+        acc = 0.0
+        pos = stops[0][1]
+        for i, (_, p, d, _, _) in enumerate(stops):
+            if tt <= acc + d or i == len(stops) - 1:
+                prev = stops[i - 1][1] if i > 0 else p
+                tau = 0.0 if d == 0 else min(1.0, max(0.0, (tt - acc) / d))
+                s = _profile(tau, 0.3)
+                pos = (prev[0] + (p[0] - prev[0]) * s, prev[1] + (p[1] - prev[1]) * s)
+                break
+            acc += d
+        frames.append(pos)
+    return frames, steps
+
+
+def pick_and_place() -> str:
+    """Side view of a pick and place cycle with the step of the program and the gripper output."""
+    w, h = 760, 400
+    dur = 14.0
+    n = 280
+    home, a_pick, pick = (380.0, 80.0), (150.0, 130.0), (150.0, 236.0)
+    a_place, place = (610.0, 130.0), (610.0, 236.0)
+    stops = [
+        ("home", home, 1.0, "10  robot at home", "MC_MoveAxesAbsoluteFB"),
+        ("above pick", a_pick, 1.6, "20  above the part", "MC_MoveDirectOffsetFB"),
+        ("pick", pick, 1.2, "30  down to the part (linear)", "MC_MoveLinearAbsoluteFB"),
+        ("grip", pick, 0.8, "40  close the gripper", "MC_WriteDigitalOutputsFB"),
+        ("up", a_pick, 1.0, "50  up (linear)", "MC_MoveLinearRelativeFB"),
+        ("above place", a_place, 1.8, "60  above the place position", "MC_MoveDirectOffsetFB"),
+        ("place", place, 1.2, "70  down (linear)", "MC_MoveLinearAbsoluteFB"),
+        ("release", place, 0.8, "80  open the gripper", "MC_WriteDigitalOutputsFB"),
+        ("up", a_place, 1.0, "90  up (linear)", "MC_MoveLinearRelativeFB"),
+        ("home", home, 1.6, "100 back home, next cycle", "MC_MoveAxesAbsoluteFB"),
+    ]
+    frames, steps = _path_frames(stops, n)
+    t_grip = steps[3][1]
+    t_release = steps[7][1]
+    body = [
+        f'<text x="20" y="28" font-size="14" font-weight="600" fill="{INK}">Pick and place: one cycle of the step chain</text>',
+        f'<rect x="20" y="300" width="720" height="6" fill="{MUTED}"/>',
+        f'<rect x="95" y="262" width="110" height="38" fill="{FILL}" stroke="{MUTED}"/>',
+        f'<text x="150" y="324" text-anchor="middle" font-size="12" fill="{MUTED}">pick station</text>',
+        f'<rect x="555" y="262" width="110" height="38" fill="{FILL}" stroke="{MUTED}"/>',
+        f'<text x="610" y="324" text-anchor="middle" font-size="12" fill="{MUTED}">place station</text>',
+    ]
+    # taught points
+    for label, p in (("home", home), ("above pick", a_pick), ("pick", pick), ("above place", a_place), ("place", place)):
+        body.append(f'<circle cx="{p[0]}" cy="{p[1]}" r="3.5" fill="#ffffff" stroke="{MUTED}"/>')
+        dx = 10 if p[0] < 600 else -10
+        anchor = "start" if p[0] < 600 else "end"
+        body.append(f'<text x="{p[0] + dx}" y="{p[1] - 6}" text-anchor="{anchor}" font-size="11" fill="{MUTED}">{label}</text>')
+    # path of the TCP
+    path = " ".join(f"{x:.1f},{y:.1f}" for x, y in frames)
+    body.append(f'<polyline points="{path}" fill="none" stroke="{ACCENT}" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.5"/>')
+    # the part: at the pick station, carried, at the place station
+    part_frames = []
+    for k, (x, y) in enumerate(frames):
+        t = k / n
+        if t < t_grip:
+            part_frames.append(pick)
+        elif t < t_release:
+            part_frames.append((x, y))
+        else:
+            part_frames.append(place)
+    pv = ";".join(f"{x - pick[0]:.1f},{y - pick[1]:.1f}" for x, y in part_frames)
+    body.append(
+        f'<g><rect x="{pick[0] - 18}" y="{pick[1] + 6}" width="36" height="20" rx="3" fill="#bf8700" stroke="{INK}"/>'
+        f'<animateTransform attributeName="transform" type="translate" values="{pv}" dur="{dur}s" repeatCount="indefinite"/></g>'
+    )
+    # arm: two links from a fixed base to the flange above the gripper (elbow up), and the gripper
+    gv = ";".join(f"{x:.1f},{y:.1f}" for x, y in frames)
+    base = (380.0, 300.0)
+    l1, l2 = 175.0, 160.0
+    arm_frames = []
+    for x, y in frames:
+        fx, fy = x - base[0], base[1] - (y - 46)
+        d = min(l1 + l2 - 1, math.hypot(fx, fy))
+        c2 = (d * d - l1 * l1 - l2 * l2) / (2 * l1 * l2)
+        q2 = -math.acos(max(-1.0, min(1.0, c2)))
+        q1 = math.atan2(fy, fx) - math.atan2(l2 * math.sin(q2), l1 + l2 * math.cos(q2))
+        if fx < 0:  # mirror the elbow so that it stays above the arm on both sides
+            q2 = -q2
+            q1 = math.atan2(fy, fx) - math.atan2(l2 * math.sin(q2), l1 + l2 * math.cos(q2))
+        ex, ey = base[0] + l1 * math.cos(q1), base[1] - l1 * math.sin(q1)
+        arm_frames.append(f"{base[0]:.1f},{base[1]:.1f} {ex:.1f},{ey:.1f} {x:.1f},{y - 46:.1f}")
+    body.append(f'<rect x="{base[0] - 22}" y="{base[1] - 14}" width="44" height="14" rx="3" fill="{MUTED}"/>')
+    body.append(
+        f'<polyline points="{arm_frames[0]}" fill="none" stroke="{INK}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" opacity="0.8">'
+        f'<animate attributeName="points" values="{";".join(arm_frames)}" dur="{dur}s" repeatCount="indefinite"/></polyline>'
+    )
+    open_x, closed_x = 24, 19
+    finger = (
+        f'<animate attributeName="x" values="{{a}};{{b}};{{a}}" keyTimes="0;{steps[3][0] + (t_grip - steps[3][0]) * 0.5:.4f};{steps[7][0] + (t_release - steps[7][0]) * 0.5:.4f}" '
+        f'calcMode="discrete" dur="{dur}s" repeatCount="indefinite"/>'
+    )
+    body.append(
+        f'<g><animateTransform attributeName="transform" type="translate" values="{gv}" dur="{dur}s" repeatCount="indefinite"/>'
+        f'<rect x="-6" y="-46" width="12" height="26" fill="{INK}"/>'
+        f'<rect x="-28" y="-22" width="56" height="10" rx="2" fill="{ACCENT}"/>'
+        f'<rect x="-{open_x}" y="-12" width="5" height="22" fill="{ACCENT}">{finger.format(a=-open_x, b=-closed_x - 1)}</rect>'
+        f'<rect x="{open_x - 5}" y="-12" width="5" height="22" fill="{ACCENT}">{finger.format(a=open_x - 5, b=closed_x - 4)}</rect>'
+        f'</g>'
+    )
+    # step, block and gripper output
+    bx, by = 20, 352
+    body.append(f'<text x="{bx}" y="{by}" font-size="12" fill="{MUTED}">step</text>')
+    body.append(f'<text x="{bx + 300}" y="{by}" font-size="12" fill="{MUTED}">block</text>')
+    for t0, t1, text, block in steps:
+        body.append(f'<text x="{bx}" y="{by + 20}" font-size="13" font-weight="600" fill="{INK}" opacity="0">{escape(text)}{_discrete_show(t0, t1, dur)}</text>')
+        body.append(f'<text x="{bx + 300}" y="{by + 20}" font-size="13" fill="{ACCENT}" opacity="0">{escape(block)}{_discrete_show(t0, t1, dur)}</text>')
+    lamp_on = steps[3][0] + (t_grip - steps[3][0]) * 0.5
+    lamp_off = steps[7][0] + (t_release - steps[7][0]) * 0.5
+    body.append(f'<text x="{bx + 590}" y="{by}" font-size="12" fill="{MUTED}">output 1 (gripper)</text>')
+    body.append(
+        f'<circle cx="{bx + 600}" cy="{by + 15}" r="8" stroke="{INK}">'
+        f'<animate attributeName="fill" values="#ffffff;{ACCENT2};#ffffff" keyTimes="0;{lamp_on:.4f};{lamp_off:.4f}" calcMode="discrete" dur="{dur}s" repeatCount="indefinite"/></circle>'
+    )
+    body.append(f'<text x="{bx + 614}" y="{by + 20}" font-size="12" fill="{INK}">closed = green</text>')
+    return card(w, h, "".join(body), "Pick and place")
