@@ -87,6 +87,8 @@ sequenceDiagram
 1. **Handshake.** The RobotTask looks at the state the robot reports and sends `INITIALIZE`,
    `RESUME` (the robot still knows the last connection) or first acknowledges a pending
    connection error. When the robot reports `INITIALIZED`, the SRCI major versions are compared.
+   If the robot is still `INITIALIZED` from an earlier connection (for example after a restart of
+   the PLC only), the RobotTask first resets the interface (`RESET`) and then starts normally.
 2. **Messages.** [ReadMessages](FunctionBlocks-Read-MC_ReadMessagesFB) is started and stays
    active; from now on all messages of the robot arrive in `AxesGroup.MessageLog`.
 3. **Configuration.** [ExchangeConfiguration](FunctionBlocks-Additional-MC_ExchangeConfigurationFB)
@@ -114,7 +116,9 @@ phase which side wins:
 | `SERVER_TO_CLIENT` | the robot values are read into the PLC |
 | `AUTOMATIC` | after start-up only: the side that changed last wins |
 
-Index `[DURING_START_UP]` applies while connecting, `[AFTER_START_UP]` while running. If the robot
+Index `[DURING_START_UP]` applies while connecting, `[AFTER_START_UP]` while running. `AUTOMATIC`
+during the start-up, or an undefined mode, is not used: the RobotTask reports a warning for this
+data set and does not compare it; it does not stop with an error. If the robot
 has more entries than the PLC array, the RobotTask reports an error – make the arrays large enough
 (library parameters `TOOL_MAX`, `FRAME_MAX`, `LOAD_MAX`).
 

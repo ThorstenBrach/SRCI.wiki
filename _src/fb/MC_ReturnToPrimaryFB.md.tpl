@@ -3,7 +3,9 @@
 Brings the robot back to the path of the interrupted primary sequence after it was moved away in
 the secondary sequence (e.g. with {{fb MC_GroupJogFB}}). Then {{fb MC_GroupContinueFB}} can resume.
 
-- The robot moves only **while `Enable` is TRUE**. Reset `Enable` to stop; set it again to go on.
+- The robot moves only **while `Enable` is TRUE**. Reset `Enable` to stop: the robot stops and the
+  block shows `CommandAborted` for one cycle, then all outputs are FALSE. Set `Enable` again to go
+  on.
   Parameter changes take effect at the next rising edge of `Enable`. `Done` is set when the robot
   has arrived.
 - `ReturnMode` chooses the target: the point where the sequence was interrupted, or the end point

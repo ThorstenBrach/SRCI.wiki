@@ -54,9 +54,10 @@ waits, and becomes `Active` when the robot starts its path. With a
 [BlendingMode](Enumerations-BlendingMode) other than `EXACT_STOP` the robot does not stop between
 the two motions but blends the corner.
 
-Every motion needs its **own block instance**. If you start the same instance again before it has
-finished, it reports only the result of the new command; the earlier one keeps running in the
-robot controller, but you can no longer see when it ends.
+Every motion needs its **own block instance**. A new rising edge of `Execute` while a motion block
+is still `Busy` is ignored: no new command is sent and a changed target is not used (known issue
+F113, open). Wait for `Done`, `Error` or `CommandAborted`, or use a second instance. Blocks with a
+`ProcessingMode` start the command again with the current inputs.
 
 ### Aborting a motion
 
@@ -105,8 +106,8 @@ robot must then be reset with [GroupReset](FunctionBlocks-General-MC_GroupResetF
   input values are sent to the robot controller.
 - `Valid`: the outputs carry current values (for example a cyclically read position). `Valid` and
   `Error` are never TRUE at the same time.
-- The falling edge of `Enable` ends the function; all outputs return to FALSE as soon as the robot
-  controller has confirmed.
+- The falling edge of `Enable` ends the function: `Enabled` falls in the same cycle, `Busy` and
+  the other outputs return to FALSE as soon as the robot controller has confirmed.
 
 ## Rules that always apply
 

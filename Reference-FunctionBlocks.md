@@ -14,6 +14,8 @@
 | [MC_OpenBrakeFB](FunctionBlocks-Additional-MC_OpenBrakeFB) | Additional | Optional | Releases the brakes of selected axes while the block is enabled, e.g. to free a trapped part after a collision. |
 | [MC_PathAccuracyModeFB](FunctionBlocks-Additional-MC_PathAccuracyModeFB) | Additional | Optional | Runs the robot in a high path accuracy mode while the block is enabled. |
 | [MC_ReadCallSubprogramCyclicFB](FunctionBlocks-Additional-MC_ReadCallSubprogramCyclicFB) | Additional | Extended | Reads the cyclic data that a running subprogram sends to the PLC. |
+| [MC_ReadSafeReferencePositionFB](FunctionBlocks-Additional-MC_ReadSafeReferencePositionFB) | Additional | Optional | Reads one of the safe reference positions defined during the safety commissioning of the robot. |
+| [MC_SafeReferencingFB](FunctionBlocks-Additional-MC_SafeReferencingFB) | Additional | Optional | Moves the robot to a safe reference position so that the robot controller can validate the position. |
 | [MC_ShiftPositionFB](FunctionBlocks-Additional-MC_ShiftPositionFB) | Additional | Extended | Lets the robot controller mirror, rotate or shift a position without moving the robot. |
 | [MC_SoftSwitchTcpFB](FunctionBlocks-Additional-MC_SoftSwitchTcpFB) | Additional | Optional | Makes the standing robot compliant, so that it can be pushed by hand or by a part and stays where it is pushed. |
 | [MC_StopSubprogramFB](FunctionBlocks-Additional-MC_StopSubprogramFB) | Additional |  | Stops a running subprogram of the robot controller. |
@@ -27,6 +29,7 @@
 | [MC_MoveCircularRelativeFB](FunctionBlocks-AdvancedMove-MC_MoveCircularRelativeFB) | Advanced move | Extended | Moves the tool on a circular arc whose auxiliary point and end point are given relative to the current position. |
 | [MC_MoveDepartDirectFB](FunctionBlocks-AdvancedMove-MC_MoveDepartDirectFB) | Advanced move | Optional | Moves away from the current position by an offset and then point-to-point to the target, e.g. to leave a part. |
 | [MC_MoveDepartLinearFB](FunctionBlocks-AdvancedMove-MC_MoveDepartLinearFB) | Advanced move | Optional | Moves on straight lines away from the current position by an offset and then to the target, e.g. to leave a part. |
+| [MC_MoveDirectCamFB](FunctionBlocks-AdvancedMove-MC_MoveDirectCamFB) | Advanced move | Extended | Moves point to point to a Cartesian position and switches a digital output byte at a defined point of the path. |
 | [MC_MoveDirectOffsetFB](FunctionBlocks-AdvancedMove-MC_MoveDirectOffsetFB) | Advanced move | Extended | Moves joint-interpolated to a reference position plus an offset. |
 | [MC_MoveDirectRelativeFB](FunctionBlocks-AdvancedMove-MC_MoveDirectRelativeFB) | Advanced move | Extended | Moves joint-interpolated to a Cartesian position given relative to the current position. |
 | [MC_MoveLinearAbsoluteJFB](FunctionBlocks-AdvancedMove-MC_MoveLinearAbsoluteJFB) | Advanced move | Extended | Moves the tool on a straight line to a target that is given as joint position. |
@@ -58,8 +61,10 @@
 | [MC_ForceControlFB](FunctionBlocks-ForceControl-MC_ForceControlFB) | Force control | Optional | Controls a force or torque at the tool while the robot moves or stands, e.g. for pressing or grinding. |
 | [MC_ForceLimitFB](FunctionBlocks-ForceControl-MC_ForceLimitFB) | Force control | Optional | Limits the force or torque the robot applies during its motions while the block is enabled. |
 | [MC_ReadActualForceFB](FunctionBlocks-ForceControl-MC_ReadActualForceFB) | Force control | Optional | Reads the current force and torque at the tool. |
+| [MC_CreateServerLogFB](FunctionBlocks-General-MC_CreateServerLogFB) | General | Core | Makes the robot controller store a snapshot of its event log, system states and command register as a server log and returns its ID. |
 | [MC_EnableRobotFB](FunctionBlocks-General-MC_EnableRobotFB) | General | Core | Switches the drives of the robot on and keeps them on while the block is enabled. |
 | [MC_GroupResetFB](FunctionBlocks-General-MC_GroupResetFB) | General | Core | Acknowledges the pending errors of the robot controller and of the library. |
+| [MC_ReadServerLogFB](FunctionBlocks-General-MC_ReadServerLogFB) | General | Core | Reads a server log of the robot controller line by line into an array of text lines. |
 | [MC_RestartControllerFB](FunctionBlocks-General-MC_RestartControllerFB) | General | Optional | Restarts the robot controller; the RobotTask connects again when it is back. |
 | [MC_RobotTaskFB](FunctionBlocks-General-MC_RobotTaskFB) | General | Core | Runs the interface: exchanges the telegrams with the robot controller, initializes and synchronizes the connection; called once per cycle. |
 | [MC_SetOperationModeFB](FunctionBlocks-General-MC_SetOperationModeFB) | General | Optional | Switches the robot controller between the external operation modes (automatic, T1 and T2 external). |
@@ -70,6 +75,7 @@
 | [MC_ReadActualPositionFB](FunctionBlocks-Read-MC_ReadActualPositionFB) | Read | Core | Reads the current position once: Cartesian with configuration and turns, and the joint values. |
 | [MC_ReadActualTCPVelocityFB](FunctionBlocks-Read-MC_ReadActualTCPVelocityFB) | Read | Optional | Reads the current speed of the tool center point. |
 | [MC_ReadAnalogInputFB](FunctionBlocks-Read-MC_ReadAnalogInputFB) | Read | Optional | Reads an analog input of the robot controller. |
+| [MC_ReadAnalogOutputFB](FunctionBlocks-Read-MC_ReadAnalogOutputFB) | Read | Optional | Reads the current value of an analog output of the robot controller. |
 | [MC_ReadDHParameterFB](FunctionBlocks-Read-MC_ReadDHParameterFB) | Read | Optional | Reads the Denavit-Hartenberg parameters that describe the kinematics of the robot. |
 | [MC_ReadDigitalInputsFB](FunctionBlocks-Read-MC_ReadDigitalInputsFB) | Read | Extended | Reads up to 40 digital inputs (5 bytes) of the robot controller, once or continuously. |
 | [MC_ReadDigitalOutputsFB](FunctionBlocks-Read-MC_ReadDigitalOutputsFB) | Read | Extended | Reads up to 40 digital outputs (5 bytes) of the robot controller, once or continuously. |

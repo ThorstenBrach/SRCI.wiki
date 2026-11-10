@@ -72,3 +72,29 @@ client.program.ParCfg.Rob.Parameter.WaitAtBlendingZone = False
 client.wait_initialized(timeout=15.0)
 client.execute(MC_GroupResetFB())          # always before EnableRobot
 ```
+
+## Firmware 3.3.15
+
+Results of a test run with firmware 3.3.15 (November 2026, T1 External and Automatic External).
+Motions, jogging, GroupStop, GroupInterrupt, GroupContinue, ReturnToPrimary, sequences and the data
+commands work.
+
+- **External control.** Switch the robot to Automatic first, then the control source can be set to
+  external. Otherwise commands are refused with `16#0070`.
+- **RCSupportedFunctions** are all 0, so the client refuses the commands. They work when the check
+  of the client is skipped.
+- **T1 External: HoldToRun.** Every buffered command, also a data command, waits for the rising
+  edge of `HoldToRun` of {{fb MC_EnableRobotFB}}. The robot
+  reports the waiting command only as `CommandInterrupted` (info `16#6F01`), not as
+  `CommandBuffered`: set `HoldToRun` on either of them.
+- **GroupContinue** is refused in a manual mode (`16#8C10`).
+- **ReturnToPrimary** works when GroupJog changes to the secondary sequence itself. After an own
+  SetSequence to the secondary sequence it stays `BUFFERED`.
+- **ReturnToPrimary with `END_POSITION`** ended with `16#6C03` and the power off. Afterwards motions
+  went to wrong positions and reported Done too early, until the controller was restarted.
+- **Not supported:** DecelerationRate and JerkRate (`16#8E03`, `16#8E04`), Rx, Ry, Rz of a load
+  (`16#8E36`), `WaitAtBlendingZone` TRUE (`16#8E21`), operation mode T2 external (`16#8E12`). `TurnMode` only `FREE`, `BlendingMode` only 0
+  and 4, `OriMode` only `LINEAR_INTERPOLATED` (others `16#8E08`). Blending needs `MOVEJ_MOVEL_BLEND=1` and `MOVEJ_MOVEJ_BLEND=1` in `usersetting.ini`.
+- **Brakes.** At every power off the arm sinks into the brakes, about 6 mm at the tool in our
+  position. It adds up if the robot is switched on and off without moving back.
+- **EnableRobot right after a disable** can be refused with `16#8F12`: wait a moment.

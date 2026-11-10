@@ -112,5 +112,11 @@
   "MC_WriteRobotReferenceDynamicsFB": "Changes the reference dynamics, the 100 % values to which the percentages of the motion commands refer.",
   "MC_WriteRobotSWLimitsFB": "Changes the software limits of the joints.",
   "MC_WriteSystemVariableFB": "Writes up to 8 system parameters of the robot controller.",
-  "MC_WriteToolDataFB": "Writes a tool to the robot controller."
+  "MC_WriteToolDataFB": "Writes a tool to the robot controller.",
+  "MC_CreateServerLogFB": "Makes the robot controller store a snapshot of its event log, system states and command register as a server log and returns its ID.",
+  "MC_ReadServerLogFB": "Reads a server log of the robot controller line by line into an array of text lines.",
+  "MC_MoveDirectCamFB": "Moves point to point to a Cartesian position and switches a digital output byte at a defined point of the path.",
+  "MC_ReadAnalogOutputFB": "Reads the current value of an analog output of the robot controller.",
+  "MC_ReadSafeReferencePositionFB": "Reads one of the safe reference positions defined during the safety commissioning of the robot.",
+  "MC_SafeReferencingFB": "Moves the robot to a safe reference position so that the robot controller can validate the position."
 }

@@ -17,7 +17,6 @@
 | 7 | **ERR_INVALID_PAR_CMD_SYNC_REACTION** | Parameter fault : Invalid command parameter SyncReaction |
 | 8 | **ERR_INVALID_PAR_CMD** | Invalid command parameter - see log file for details (LogLevel Error) |
 | 9 | **ERR_SYNC_STATE_PROHIBITS_COMMAND** | Synchronisation state prohibits command execution |
-| 10 | **ERR_SYNC_MODE_INVALID** | Synchronisation mode is invalid |
 | 11 | **ERR_LOADNO_UNAVAILABLE** | Client Invalid parameter value - LoadNo not available on RC Commands using the parameter "LoadNo" |
 | 12 | **ERR_WORKAREANO_RANGE** | Client Invalid parameter value - WorkAreaNo outside of the allowed range -1..254 Commands using the parameter "WorkAreaNo" |
 | 13 | **ERR_WORKAREANO_UNAVAILABLE** | Client Invalid parameter value - LoadNo not available on RC Commands using the parameter "LoadNo" |

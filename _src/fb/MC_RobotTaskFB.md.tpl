@@ -74,7 +74,9 @@ print(task.Initialized, task.Synchronized)
 
 - One RobotTask and one `AxesGroup` per robot.
 - `AxesGroupID` selects the robot when several robots share one telegram; leave it at 0 for one
-  robot per connection.
+  robot per connection. Valid are 0..15; other values are refused with `16#80AA`.
+- A second RobotTask on the same `AxesGroup` or the same telegram buffers is refused
+  (`ERR_AXESGROUP_INVALID` / `ERR_PERIPHERY_INVALID`).
 - If the connection is lost (`ERR_CONNECTION_LOST`), reset `Enable` and set it again.
 
 ## See also

@@ -17,7 +17,7 @@
 | [CircMode](Enumerations-CircMode) | `SINT` | 4 |
 | [CircPlane](Enumerations-CircPlane) | `SINT` | 3 |
 | [CmdMessageState](Enumerations-CmdMessageState) | `USINT` | 10 |
-| [CmdType](Enumerations-CmdType) | `UINT` | 115 |
+| [CmdType](Enumerations-CmdType) | `UINT` | 119 |
 | [CollisionReactionMode](Enumerations-CollisionReactionMode) | `USINT` | 2 |
 | [ComDirection](Enumerations-ComDirection) | `INT` | 2 |
 | [ConnectionMode](Enumerations-ConnectionMode) | `SINT` | 2 |
@@ -59,7 +59,7 @@
 | [ResistanceForceMode](Enumerations-ResistanceForceMode) | `USINT` | 2 |
 | [ReturnMode](Enumerations-ReturnMode) | `BYTE` | 2 |
 | [RiState](Enumerations-RiState) | `USINT` | 3 |
-| [RobotLibraryErrorIdEnum](Enumerations-RobotLibraryErrorIdEnum) | `WORD` | 315 |
+| [RobotLibraryErrorIdEnum](Enumerations-RobotLibraryErrorIdEnum) | `WORD` | 314 |
 | [RobotLibraryInfoIdEnum](Enumerations-RobotLibraryInfoIdEnum) | `WORD` | 51 |
 | [RobotLibraryWarningIdEnum](Enumerations-RobotLibraryWarningIdEnum) | `WORD` | 61 |
 | [SensorConnectionMode](Enumerations-SensorConnectionMode) | `USINT` | 3 |

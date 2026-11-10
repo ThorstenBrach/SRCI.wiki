@@ -123,5 +123,9 @@
 | 7002 | **FreeDrive** | Move the robot axes by hand |
 | 7004 | **UnitMeasurement** | Measure the length of objects in the cartesian space, execution time for specified section of a job or signal output time of a specified signal |
 | 2109 | **MoveLinearAbsoluteJ** | ST-FIX F35: spec 6.3.12 Type 2109 (missing in the library) |
+| 9003 | **CreateServerLog** | ST-FIX F108: create a server log on the RC (spec 6.2.5) |
+| 9004 | **ReadServerLog** | ST-FIX F108: read a server log from the RC (spec 6.2.6) |
+| 7009 | **ReadSafeReferencePosition** | ST-FIX F109: read the safe reference position of the RC (spec 6.5.38) |
+| 7010 | **SafeReferencing** | ST-FIX F109: execute the safe referencing process on the RC (spec 6.5.39) |
 
 In Python: `from srci.types import CmdType`, e.g. `CmdType.RobotTask`.

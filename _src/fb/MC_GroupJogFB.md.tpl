@@ -10,6 +10,9 @@ the robot moves in that direction; when the bit is reset, it stops.
 - `IncrementalTranslation` [mm] / `IncrementalRotation` [°] > 0: each rising edge of a bit moves
   one step; `OutCmd.DistanceReached` reports the end of the step. `0` = continuous.
 - `OutCmd.MotionActive` is TRUE while the robot moves.
+- If the robot controller aborts the jog (info `16#6C14` / `16#6C15`), the block reports
+  `CommandAborted`.
+- An invalid `ToolNo` while jogging ends with `Error` at once, and the robot stops.
 
 Jogging runs in the **secondary sequence**. A running motion must be paused first – otherwise
 GroupJog answers with an error. The typical pattern:

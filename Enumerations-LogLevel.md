@@ -4,6 +4,8 @@
 
 **Enumeration** of `Severity`
 
+ST-FIX W02: no attribute 'to_string' - LogLevel is an alias of Severity, the attribute is only valid for enumerations
+
 ## Values
 
 | Value | Name | Description |

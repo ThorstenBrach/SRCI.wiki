@@ -58,6 +58,21 @@ blended with 50 mm corner deviation.
 - **Message codes.** The error code in the messages of the robot (read by
   [MC_ReadMessagesFB](FunctionBlocks-Read-MC_ReadMessagesFB)) appears with swapped byte order (e.g. `16#A8000000`).
 
+## Python
+
+The SRCI_CLIENT_PY repository contains an example for this robot behind a TwinCAT bridge:
+[examples/jaka_minicobo](https://github.com/ThorstenBrach/SRCI_CLIENT_PY/tree/main/examples/jaka_minicobo).
+It reads all data without moving (`info`), moves one joint a few degrees and back (`move`) and
+probes the supported modes (`blending`).
+
+```python
+client = SrciClient(TcpTransport("192.168.2.10", 5000, 256, 256))
+client.program.ParCfg.Com.LifeSignTimeOut = 500
+client.program.ParCfg.Rob.Parameter.WaitAtBlendingZone = False
+client.wait_initialized(timeout=15.0)
+client.execute(MC_GroupResetFB())          # always before EnableRobot
+```
+
 ## Firmware 3.3.15
 
 Results of a test run with firmware 3.3.15 (November 2026, T1 External and Automatic External).
@@ -83,18 +98,3 @@ commands work.
 - **Brakes.** At every power off the arm sinks into the brakes, about 6 mm at the tool in our
   position. It adds up if the robot is switched on and off without moving back.
 - **EnableRobot right after a disable** can be refused with `16#8F12`: wait a moment.
-
-## Python
-
-The SRCI_CLIENT_PY repository contains an example for this robot behind a TwinCAT bridge:
-[examples/jaka_minicobo](https://github.com/ThorstenBrach/SRCI_CLIENT_PY/tree/main/examples/jaka_minicobo).
-It reads all data without moving (`info`), moves one joint a few degrees and back (`move`) and
-probes the supported modes (`blending`).
-
-```python
-client = SrciClient(TcpTransport("192.168.2.10", 5000, 256, 256))
-client.program.ParCfg.Com.LifeSignTimeOut = 500
-client.program.ParCfg.Rob.Parameter.WaitAtBlendingZone = False
-client.wait_initialized(timeout=15.0)
-client.execute(MC_GroupResetFB())          # always before EnableRobot
-```

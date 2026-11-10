@@ -25,8 +25,10 @@
 
 <details><summary>General</summary>
 
+- [MC_CreateServerLogFB](FunctionBlocks-General-MC_CreateServerLogFB)
 - [MC_EnableRobotFB](FunctionBlocks-General-MC_EnableRobotFB)
 - [MC_GroupResetFB](FunctionBlocks-General-MC_GroupResetFB)
+- [MC_ReadServerLogFB](FunctionBlocks-General-MC_ReadServerLogFB)
 - [MC_RestartControllerFB](FunctionBlocks-General-MC_RestartControllerFB)
 - [MC_RobotTaskFB](FunctionBlocks-General-MC_RobotTaskFB)
 - [MC_SetOperationModeFB](FunctionBlocks-General-MC_SetOperationModeFB)
@@ -60,6 +62,7 @@
 - [MC_MoveCircularRelativeFB](FunctionBlocks-AdvancedMove-MC_MoveCircularRelativeFB)
 - [MC_MoveDepartDirectFB](FunctionBlocks-AdvancedMove-MC_MoveDepartDirectFB)
 - [MC_MoveDepartLinearFB](FunctionBlocks-AdvancedMove-MC_MoveDepartLinearFB)
+- [MC_MoveDirectCamFB](FunctionBlocks-AdvancedMove-MC_MoveDirectCamFB)
 - [MC_MoveDirectOffsetFB](FunctionBlocks-AdvancedMove-MC_MoveDirectOffsetFB)
 - [MC_MoveDirectRelativeFB](FunctionBlocks-AdvancedMove-MC_MoveDirectRelativeFB)
 - [MC_MoveLinearAbsoluteJFB](FunctionBlocks-AdvancedMove-MC_MoveLinearAbsoluteJFB)
@@ -77,6 +80,7 @@
 - [MC_ReadActualPositionFB](FunctionBlocks-Read-MC_ReadActualPositionFB)
 - [MC_ReadActualTCPVelocityFB](FunctionBlocks-Read-MC_ReadActualTCPVelocityFB)
 - [MC_ReadAnalogInputFB](FunctionBlocks-Read-MC_ReadAnalogInputFB)
+- [MC_ReadAnalogOutputFB](FunctionBlocks-Read-MC_ReadAnalogOutputFB)
 - [MC_ReadDHParameterFB](FunctionBlocks-Read-MC_ReadDHParameterFB)
 - [MC_ReadDigitalInputsFB](FunctionBlocks-Read-MC_ReadDigitalInputsFB)
 - [MC_ReadDigitalOutputsFB](FunctionBlocks-Read-MC_ReadDigitalOutputsFB)
@@ -149,6 +153,8 @@
 - [MC_OpenBrakeFB](FunctionBlocks-Additional-MC_OpenBrakeFB)
 - [MC_PathAccuracyModeFB](FunctionBlocks-Additional-MC_PathAccuracyModeFB)
 - [MC_ReadCallSubprogramCyclicFB](FunctionBlocks-Additional-MC_ReadCallSubprogramCyclicFB)
+- [MC_ReadSafeReferencePositionFB](FunctionBlocks-Additional-MC_ReadSafeReferencePositionFB)
+- [MC_SafeReferencingFB](FunctionBlocks-Additional-MC_SafeReferencingFB)
 - [MC_ShiftPositionFB](FunctionBlocks-Additional-MC_ShiftPositionFB)
 - [MC_SoftSwitchTcpFB](FunctionBlocks-Additional-MC_SoftSwitchTcpFB)
 - [MC_StopSubprogramFB](FunctionBlocks-Additional-MC_StopSubprogramFB)
