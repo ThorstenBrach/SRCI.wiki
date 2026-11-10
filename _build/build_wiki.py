@@ -1,7 +1,7 @@
 """Build the SRCI wiki from the PLC library and the hand-written texts.
 
-    python _build/build_wiki.py --library ../SRCI/RobotLibrary.xml           # write the wiki
-    python _build/build_wiki.py --library ../SRCI/RobotLibrary.xml --check   # exit 1 if out of date
+    python _build/build_wiki.py --library ../SRCI_CLIENT_PLC/RobotLibrary.xml           # write the wiki
+    python _build/build_wiki.py --library ../SRCI_CLIENT_PLC/RobotLibrary.xml --check   # exit 1 if out of date
 
 Sources
   RobotLibrary.xml      interfaces, data types, defaults, comments (PLCopen XML of the library)
