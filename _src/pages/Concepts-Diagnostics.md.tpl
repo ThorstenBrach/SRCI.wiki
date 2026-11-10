@@ -34,6 +34,9 @@ for m in log.Messages[:log.MessagesEntries]:
 
 ## Typical problems
 
+A longer guide by symptom is on the page [Troubleshooting](Troubleshooting); what every code means
+and what to do is in [Error IDs](Reference-ErrorIDs).
+
 | Symptom | Usual cause | What to do |
 |---|---|---|
 | every block ends with `ERR_COMMANDS_NOT_ENABLED` | RobotTask not initialized | check `RobotTask.Error`, connection, telegram length |

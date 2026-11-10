@@ -198,6 +198,7 @@ class Wiki:
         self.written: set[Path] = set()
         self.version = library.version()
         self.summaries = json.loads((ROOT / "_src" / "summaries.json").read_text(encoding="utf-8"))
+        self.remedies = json.loads((ROOT / "_src" / "remedies.json").read_text(encoding="utf-8"))
         self.function_docs = json.loads((ROOT / "_src" / "functions.json").read_text(encoding="utf-8"))
         self.problems: list[str] = [f"{fb.name}: no short description in _src/summaries.json" for fb in self.fbs if fb.name not in self.summaries]
 
@@ -404,6 +405,13 @@ class Wiki:
         where_text = re.sub(r"(?i)^all commands\.?$", "all blocks", where_text)
         return origin, rest, where_text
 
+    def remedy(self, name: str) -> str:
+        """What to do for an ID (_src/remedies.json): by name, else the first matching rule."""
+        text = self.remedies["codes"].get(name)
+        if text is None:
+            text = next((r["text"] for r in self.remedies["rules"] if re.search(r["match"], name)), "")
+        return self.expand(text) if text else ""
+
     def errors_table(self, kind: str, *ranges: str) -> str:
         enum = self.lib.types[self.ID_ENUMS[kind]]
         rows = []
@@ -422,15 +430,28 @@ class Wiki:
         for _, shown, name, origin, _, _ in rows:
             cols.see("code", f"`{shown}`")
             cols.see("name", f"`{name}`", cap=330)
-        w = cols.widths(["code", "name", "description"])
-        out = [f"| {header('Code', w['code'])} | {header('Name', w['name'])} | {header('Meaning', w['description'])} |", "|---|---|---|"]
+        with_remedy = kind in ("error", "warning")
+        w = cols.widths(["code", "name", "description", "remedy"] if with_remedy else ["code", "name", "description"])
+        if with_remedy:
+            half = (w["description"] + w["remedy"]) / 2
+            w["description"] = w["remedy"] = half
+        head = f"| {header('Code', w['code'])} | {header('Name', w['name'])} | {header('Meaning', w['description'])} |"
+        if with_remedy:
+            head += f" {header('What to do', w['remedy'])} |"
+        out = [head, "|---|---|---|---|" if with_remedy else "|---|---|---|"]
         for _, shown, name, origin, meaning, where in rows:
             text = cell(meaning.rstrip(".") + ".")
             if origin:
                 text = f"*{origin}:* " + text
             if where:
                 text += f"<br><sub>{cell(where)}</sub>"
-            out.append(f"| `{shown}` | `{name}` | {text} |")
+            line = f"| `{shown}` | `{name}` | {text} |"
+            if with_remedy:
+                todo = self.remedy(name)
+                if not todo:
+                    self.problems.append(f"{name}: no remedy in _src/remedies.json")
+                line += f" {cell(todo)} |"
+            out.append(line)
         if not rows:
             self.problems.append(f"{{{{errors {kind} {' '.join(ranges)}}}}}: no IDs in this range")
         return "\n".join(out)
@@ -853,6 +874,7 @@ class Wiki:
                 lines.append("")
 
         section("Getting started", "GettingStarted-")
+        section("Guides", "Guide-")
         section("Concepts", "Concepts-")
         lines += ["**Function blocks**", ""]
         groups: dict[str, list[Pou]] = {}
@@ -874,7 +896,7 @@ class Wiki:
             lines.append(f"- [{first.lstrip('# ').strip()}]({p})")
         lines.append("")
         section("Python", "Python-")
-        helps = [p for p in ("FAQ", "Glossary") if p in pages]
+        helps = [p for p in ("Troubleshooting", "FAQ", "Glossary") if p in pages]
         if helps:
             lines += ["**Help**", "", *[f"- [{p}]({p})" for p in helps], ""]
         vendors = [p for p in pages if p.startswith("RobotSpecificInformation-")]

@@ -32,7 +32,7 @@ This manual is valid for the SRCI specification V1.5.9.
 | look up a function block | [Function blocks](Reference-FunctionBlocks) (also in the sidebar) |
 | look up a data type | [Structures](Reference-Structures), [Enumerations](Reference-Enumerations) |
 | know what a robot brand supports | [Profiles](Concepts-Profiles) and [Robot vendors](Introduction-RobotVendors) |
-| solve a problem | [Error IDs](Reference-ErrorIDs), [FAQ](FAQ) |
+| solve a problem | [Troubleshooting](Troubleshooting), [Error IDs](Reference-ErrorIDs), [FAQ](FAQ) |
 | use the Python classes | [Python API](Python-API) |
 
 ## How a command works, in one picture
