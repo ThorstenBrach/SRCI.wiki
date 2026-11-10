@@ -73,7 +73,12 @@ client.wait_initialized(timeout=15.0)
 client.execute(MC_GroupResetFB())          # always before EnableRobot
 ```
 
-## Firmware 3.3.15
+## Tested firmware versions
+
+Results per firmware version of the robot controller: what works, what is refused and with
+which error code.
+
+### Firmware 3.3.15
 
 Results of a test run with firmware 3.3.15 (November 2026, T1 External and Automatic External).
 Motions, jogging, GroupStop, GroupInterrupt, GroupContinue, ReturnToPrimary, sequences and the data
@@ -98,3 +103,9 @@ commands work.
 - **Brakes.** At every power off the arm sinks into the brakes, about 6 mm at the tool in our
   position. It adds up if the robot is switched on and off without moving back.
 - **EnableRobot right after a disable** can be refused with `16#8F12`: wait a moment.
+
+## Your results
+
+Have you used SRCI with a robot of this vendor? Please share what worked and what did not – the
+firmware version, the profile the robot reports, the telegram length, refused parameter values
+and their error codes – as an [issue in the SRCI repository](https://github.com/ThorstenBrach/SRCI_CLIENT_PLC/issues).

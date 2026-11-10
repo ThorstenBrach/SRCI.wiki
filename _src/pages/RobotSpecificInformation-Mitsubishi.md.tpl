@@ -9,6 +9,25 @@ No tests with this library are documented yet. The general procedure is describe
 functions the robot offers is reported in `AxesGroup.State.RobotData` after the connection is set
 up (see [Profiles](Concepts-Profiles)).
 
+## PROFINET configuration
+
+No information yet.
+
+## Settings that matter
+
+No information yet.
+
+## Behavior to know
+
+No information yet.
+
+## Tested firmware versions
+
+Results per firmware version of the robot controller: what works, what is refused and with
+which error code.
+
+No information yet.
+
 ## Your results
 
 Have you used SRCI with a robot of this vendor? Please share what worked and what did not – the

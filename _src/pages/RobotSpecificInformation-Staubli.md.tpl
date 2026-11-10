@@ -13,6 +13,21 @@ The GSDML offers the telegram as one input and one output module of 256 bytes
 (*256 Bytes Input*, *256 Bytes Output*). Link them directly to `RobotInData` / `RobotOutData` and
 set both telegram lengths to 256.
 
+## Settings that matter
+
+No information yet.
+
+## Behavior to know
+
+No information yet.
+
+## Tested firmware versions
+
+Results per firmware version of the robot controller: what works, what is refused and with
+which error code.
+
+No information yet.
+
 ## Your results
 
 Have you used SRCI with a robot of this vendor? Please share what worked and what did not – the

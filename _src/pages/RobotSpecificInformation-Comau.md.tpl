@@ -2,6 +2,10 @@
 
 Release state of SRCI (see [Robot vendors](Introduction-RobotVendors)): **Not released anymore**.
 
+## Experience with this library
+
+No information yet.
+
 ## PROFINET configuration
 
 The GSDML offers the telegram as **four modules of 64 bytes** in each direction. Link each module
@@ -23,6 +27,21 @@ SysDepMemCpy(ADR(ComauOut2), ADR(RobotOut[64]),  64);
 SysDepMemCpy(ADR(ComauOut3), ADR(RobotOut[128]), 64);
 SysDepMemCpy(ADR(ComauOut4), ADR(RobotOut[192]), 64);
 ```
+
+## Settings that matter
+
+No information yet.
+
+## Behavior to know
+
+No information yet.
+
+## Tested firmware versions
+
+Results per firmware version of the robot controller: what works, what is refused and with
+which error code.
+
+No information yet.
 
 ## Your results
 

@@ -41,6 +41,17 @@ END_FOR
 |---|---|---|
 | Synchronization of work areas | `NO_SYNCHRONIZATION` | not supported by the robot |
 
+## Behavior to know
+
+No information yet.
+
+## Tested firmware versions
+
+Results per firmware version of the robot controller: what works, what is refused and with
+which error code.
+
+No information yet.
+
 ## Your results
 
 Have you used SRCI with a robot of this vendor? Please share what worked and what did not – the
