@@ -25,6 +25,11 @@ intervals; until it is done, safe functions may be limited.
 
 With several reference positions, execute the block once per position until `Status` = 2.
 
+The figure shows this with two reference positions, read before with
+{{fb MC_ReadSafeReferencePositionFB}}:
+
+{{figure fbb_safe_referencing}}
+
 <!-- parameters -->
 
 ## Examples

@@ -21,6 +21,11 @@ A six-axis robot can usually reach the same TCP pose in several postures. The **
 (`CartesianPosition.TurnNumber`) choose the solution. With `USE_CONFIG` the values in the position
 are used; with `FREE` the robot controller may choose a posture itself.
 
+![fa_kinematics](images/figures/fa_kinematics.svg)
+
+The animation shows the three cases: forward (the opposite block), one target with two postures,
+and a target out of reach, where the block ends with `Error`.
+
 Typical tasks:
 
 - **Reachability check** before a motion: if the position cannot be reached (outside the work space,

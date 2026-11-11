@@ -9,6 +9,11 @@ robot has is vendor specific – check the robot documentation.
 action, e.g. a height measured by the robot, an offset or a process value. For whole numbers use
 {{fb MC_ReadIntegersFB}}, to write registers {{fb MC_WriteRealsFB}}.
 
+`Index[i]` selects the register, `Values[i]` carries its value; the robot program or a trigger
+action uses the same registers:
+
+{{figure fc_registers}}
+
 **ProcessingMode** (see [Sequences](Concepts-Sequences#where-other-commands-go-processingmode)):
 
 - `PARALLEL` (default, `SequenceFlag` `NO_SEQUENCE`): at once, next to the motions.

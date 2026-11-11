@@ -30,6 +30,11 @@ Cartesian areas use work areas ([MC_WriteWorkAreaFB](FunctionBlocks-WorkAreas-MC
   [MC_ReadRobotSWLimitsFB](FunctionBlocks-Read-MC_ReadRobotSWLimitsFB) returns the old values.
 - The command runs in parallel to the motions; it has no `ProcessingMode`.
 
+The figure shows the limits of J1 in a top view, and why a written limit can apply only after a
+restart:
+
+![fc_sw_limits](images/figures/fc_sw_limits.svg)
+
 **Pitfalls:**
 
 - `LimitValues` contains all 24 values, and all of them are sent. The start values are 0.0 – a

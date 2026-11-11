@@ -11,6 +11,11 @@ lowest and highest position the robot controller allows (`J1LowerLimit`, `J1Uppe
   (`AxisJointUnit`, `AxisJointUsed`, … of {{fb MC_ReadRobotDataFB}}); limits of unused axes have no
   meaning.
 
+The figure shows the limits of J1 in a top view, and why a written limit can apply only after a
+restart:
+
+{{figure fc_sw_limits}}
+
 **PLC copy.** With `UpdateSystemData = TRUE` (default) a successful read also stores the values in
 the PLC copy (`SWLimits` of the {{fb MC_RobotTaskFB}}, in Python `client.program.sw_limits`). The
 RobotTask reads them by itself during the synchronization (if configured, see

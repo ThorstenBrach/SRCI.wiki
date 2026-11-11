@@ -21,6 +21,10 @@ gravity X/Y/Z [mm] relative to the flange, orientation of the principal axes Rx/
 moments of inertia Ix/Iy/Iz [kg·m²]. The robot needs it for its dynamics and for collision
 detection; tools refer to it with `LoadNo`.
 
+Tool and load are measured from the flange, a frame from its `ReferenceFrame`:
+
+![fc_tool_load_frame](images/figures/fc_tool_load_frame.svg)
+
 **LoadNo – set it.** `1 … 254` = defined loads, `-1` = the load the robot uses right now
 (`LoadNoReturn` then tells which one). `0` cannot be read – and 0 is the initial value, so a block
 without a `LoadNo` ends with `ERR_LOADNO_RANGE`. A number above the highest load index of the robot
@@ -33,6 +37,11 @@ element, the block reports the warning `WARN_SAVE_LOAD_FAILED`. The RobotTask re
 itself during the synchronization (if configured, see
 [RobotTask and initialization](Concepts-RobotTask#synchronization-of-data)); use this block when
 you need one load now.
+
+How a read (also with `-1`) and a write keep the PLC copy in step – shown for tools; frames and
+loads work the same way:
+
+![fc_system_data_copy](images/figures/fc_system_data_copy.svg)
 
 **When to use it.** Check that the right load is active before a fast motion or before enabling
 collision detection, or read a load, adapt the mass for a heavier part and write it back with

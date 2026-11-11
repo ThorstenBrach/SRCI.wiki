@@ -5,6 +5,11 @@ Reads the **force and torque at the TCP** measured by the force/torque sensor of
 refer to the tool (`ReferenceType` `TOOL`, `ToolNo`) or to a frame (`FRAME`, `FrameNo`);
 `CalibrationData` is the number of the load data used for the gravity compensation of the sensor.
 
+{{figure fa_force_torque}}
+
+The same force gives other numbers in the two references: in the axes of the tilted tool it splits
+into X and Z, in the axes of the frame it is a pure Z force.
+
 Use it to check a contact force, to log the force of a joining process, or to decide in the PLC
 whether a part is present. To make the robot react to a force without the PLC delay use
 {{fb MC_SetTriggerLimitFB}}; to limit or hold a force use {{fb MC_ForceLimitFB}} /

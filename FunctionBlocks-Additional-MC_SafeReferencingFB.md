@@ -37,6 +37,11 @@ intervals; until it is done, safe functions may be limited.
 
 With several reference positions, execute the block once per position until `Status` = 2.
 
+The figure shows this with two reference positions, read before with
+[MC_ReadSafeReferencePositionFB](FunctionBlocks-Additional-MC_ReadSafeReferencePositionFB):
+
+![fbb_safe_referencing](images/figures/fbb_safe_referencing.svg)
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_SafeReferencingFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.

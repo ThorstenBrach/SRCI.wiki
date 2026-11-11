@@ -17,6 +17,11 @@ Reads the **default dynamics** of the robot: the rates [%] it uses for a motion 
 start value of these rates in every motion block. So these values decide how fast a program runs
 in which the rates were never set.
 
+The figure shows the whole chain from the rate of a motion block to the speed of the robot, which
+block sets which step, and what the start values 0.0 of the write blocks do (F126):
+
+![fc_dynamics_chain](images/figures/fc_dynamics_chain.svg)
+
 The result is in `OutCmd.DynamicValues` ([DefaultDynamics](Structures-DefaultDynamics)): `VelocityRate`,
 `AccelerationRate`, `DecelerationRate`, `JerkRate` in % of the reference dynamics, and the
 `Timestamp` of the data. Deceleration and jerk are optional for the robot; if it does not provide

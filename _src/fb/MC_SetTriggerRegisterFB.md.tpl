@@ -23,6 +23,11 @@ For analog values and registers the condition is: exceeding or falling below a t
 limit (`[1]` < `[2]`). The `…_INVERTED` variants are defined by the robot controller – check the robot
 documentation.
 
+{{figure fa_trigger_conditions}}
+
+Each dot marks a moment at which the trigger fires for this `TriggerMode`: edges of a digital signal
+above, threshold and range conditions of a value below.
+
 The IDs:
 
 - `EmitterID` (1 … 127) starts the actions with this `ListenerID`; a negative value stops them. The

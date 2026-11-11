@@ -41,6 +41,11 @@ happens is chosen with the block inputs `ProcessingMode` and `SequenceFlag`:
   sequence – exactly between two motions, e.g. off before the press-in motion and on again after
   it. Other combinations are refused with an error.
 
+The figure shows this use: the detection is switched off in the sequence before the press-in motion
+and on again after it, so the intended contact does not stop the robot.
+
+![fbb_collision_press_in](images/figures/fbb_collision_press_in.svg)
+
 `ParCmd.ProcessingMode` and `ParCmd.SequenceFlag` are only checked for valid values; what counts are
 the block inputs of the same name.
 

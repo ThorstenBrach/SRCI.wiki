@@ -18,6 +18,11 @@ during service.
 - `Enable` = FALSE closes all brakes of this block again. Check the `...BrakeReleased` outputs before
   you enable the robot again.
 
+The figure shows the release of one brake: the selection, the state reported by the robot, and why
+the arm must be supported.
+
+{{figure fbb_open_brake}}
+
 {{fb MC_BrakeTestFB}} is the opposite case: it checks that the brakes hold.
 
 <!-- parameters -->

@@ -21,6 +21,10 @@ and orientation Rx/Ry/Rz [°] relative to the frame `ReferenceFrame` (0 = world)
 of motion blocks are given in a frame (`FrameNo`), so a whole program can be moved by changing
 one frame.
 
+Tool and load are measured from the flange, a frame from its `ReferenceFrame`:
+
+![fc_tool_load_frame](images/figures/fc_tool_load_frame.svg)
+
 **FrameNo.** `1 … 254` = user frames, `0` = the world coordinate system (default), `-1` = the
 frame the robot uses right now – `FrameNoReturn` then tells which one it is. A number above the
 highest frame index of the robot ends with `ERR_FRAMENO_UNAVAILABLE`, a number outside −1 … 254 with
@@ -34,6 +38,11 @@ the PLC copy of the frames (`FrameData` array of the [MC_RobotTaskFB](FunctionBl
 the synchronization (if configured, see
 [RobotTask and initialization](Concepts-RobotTask#synchronization-of-data)); use this block when
 you need one frame now, e.g. after it was changed on the teach pendant.
+
+How a read (also with `-1`) and a write keep the PLC copy in step – shown for tools; frames and
+loads work the same way:
+
+![fc_system_data_copy](images/figures/fc_system_data_copy.svg)
 
 **When to use it.** Show or check a frame, copy it, or calculate a corrected frame on the PLC and
 write it back with [MC_WriteFrameDataFB](FunctionBlocks-Write-MC_WriteFrameDataFB). The block has no `ProcessingMode`; it runs at once,

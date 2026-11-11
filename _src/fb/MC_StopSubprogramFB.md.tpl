@@ -16,6 +16,10 @@ Which runs are stopped – `ParCmd.StopMode` and `ParCmd.TargetID`:
 `TargetID` starts with -1 (invalid) – set it for the first two modes. `STOP_INSTANCE_ID` is the safe
 choice when the same program may run more than once at the same time.
 
+The figure compares the three modes on the same three running subprograms:
+
+{{figure fbb_stop_subprogram}}
+
 **When it acts** – `ProcessingMode`: `PARALLEL` (default) at once; `BUFFERED` / `ABORTING` in the
 sequence (then set `SequenceFlag` to the primary or secondary sequence – with `NO_SEQUENCE` the block
 reports an error); `TRIGGER_ONCE` / `TRIGGER_MULTIPLE` when a trigger fires `ParCmd.ListenerID`.

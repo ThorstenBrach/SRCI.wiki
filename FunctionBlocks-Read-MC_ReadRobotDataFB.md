@@ -30,6 +30,10 @@ and `ReadMessages` are always marked as supported, because the connection needs 
 list before you design a cell around an optional function – see [Profiles](Concepts-Profiles)
 and the vendor pages.
 
+The check at the start-up:
+
+![ca_profile_check](images/figures/ca_profile_check.svg)
+
 **When to use the data.** Show manufacturer, serial number and firmware on a service screen, log
 them with production data, check `RobotID` to detect an exchanged arm, or scale displays with the
 axis units. `InterpreterCycleTime` tells how often the robot works on new commands.

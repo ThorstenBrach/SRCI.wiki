@@ -24,6 +24,10 @@ the subprogram reports it. `OutCmd.InstanceID` is valid as soon as the command i
 stop exactly this run with {{fb MC_StopSubprogramFB}}. When the subprogram has ended, the block
 reports `Done` and `OutCmd.ReturnData` holds its result (`Valid` = TRUE).
 
+The figure shows which data travel when, together with the cyclic data of the two companion blocks:
+
+{{figure fbb_subprogram_data}}
+
 **Pitfalls:**
 
 - While a subprogram runs in the primary sequence, jogging and {{fb MC_ReturnToPrimaryFB}} are only

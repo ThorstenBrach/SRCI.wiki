@@ -22,6 +22,12 @@ the detection, without the delay of the PLC.
   immediate call without trigger (`ListenerID` = 0).
 - Needs an enabled {{fb MC_ActivateConveyorTrackingFB}} for `ConveyorNo`.
 
+{{figure fa_redefine_tracking}}
+
+The part passes the sensor, the trigger fires, and the action places frame 5 on the part: at the
+position from the registers plus the belt travel since the detection. From then on the frame moves
+with the belt.
+
 Behaviour: `CommandBuffered` (and `ParameterAccepted`) while the action waits for its trigger;
 `OutCmd.InvocationCounter` counts how often it was executed, `OriginID` tells which trigger started
 it. With `TRIGGER_ONCE` the block ends with `Done` after the first execution. The general rules are

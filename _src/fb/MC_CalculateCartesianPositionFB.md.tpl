@@ -5,6 +5,11 @@ position `ParCmd.CartesianPosition` as it is seen in frame `FrameNo`; the block 
 point in space, seen in frame `TargetFrameNo`, in `OutCmd.CartesianPositionReturn`. The robot does
 not move.
 
+{{figure fa_frame_conversion}}
+
+The point P does not move; only the numbers change, because frame 1 has another origin and another
+direction than frame 0.
+
 Typical tasks:
 
 - Store a position that was taught in the world (frame 0) as a position in a user frame, so that it

@@ -33,6 +33,11 @@ saves the delay until the PLC reacts.
 - Only events of the robot controller count – errors that the library finds before sending a
   command never reach the robot.
 
+![fa_trigger_error](images/figures/fa_trigger_error.svg)
+
+In the animation `Mode` = `MOVE_COMMANDS`: only the errors of motion commands fire the trigger;
+the other events pass without effect.
+
 The IDs:
 
 - `EmitterID` (1 … 127) starts the actions with this `ListenerID`; a negative value stops them. The

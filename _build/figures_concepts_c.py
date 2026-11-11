@@ -195,7 +195,7 @@ def cc_lifesign_loss() -> str:
     top = 60
     body = [_title("LifeSign: both sides count every cycle; a counter that stops ends the connection")]
     body.append(f'<text x="{x0}" y="{top - 14}" font-size="11" fill="{MUTED}">one column = one PLC cycle</text>')
-    rows = ["LifeSign PLC â†’ robot", "LifeSign robot â†’ PLC", "unchanged for", "Initialized", "ErrorID"]
+    rows = ["LifeSign PLC → robot", "LifeSign robot → PLC", "unchanged for", "Initialized", "ErrorID"]
     ys = [top + i * 44 for i in range(len(rows))]
     for y, name in zip(ys, rows):
         body.append(_label(y + 16, name))
@@ -253,7 +253,7 @@ def cc_command_routing() -> str:
     slot_w, slot_h, gap = 122, 46, 8
     qx = 200  # first slot of the queues
     y_pri, y_sec, y_par = 90, 200, 300
-    body = [_title("Where a command goes: ExecMode decides â€“ primary, secondary or parallel")]
+    body = [_title("Where a command goes: ExecMode decides – primary, secondary or parallel")]
     # lanes
     for y, name, note, col in (
         (y_pri, "primary sequence", "one after the other", ACCENT),
@@ -264,7 +264,7 @@ def cc_command_routing() -> str:
         body.append(f'<text x="20" y="{y + 18}" font-size="13" font-weight="600" fill="{col}">{escape(name)}</text>')
         body.append(f'<text x="20" y="{y + 36}" font-size="11" fill="{MUTED}">{escape(note)}</text>')
     body.append(f'<text x="{qx}" y="{y_pri - 14}" font-size="11" fill="{MUTED}">active â† waiting</text>')
-    body.append(f'<text x="{qx}" y="{y_sec + 28}" font-size="12" fill="{MUTED}">empty â€“ SetSequence or GroupJog would make it active</text>')
+    body.append(f'<text x="{qx}" y="{y_sec + 28}" font-size="12" fill="{MUTED}">empty – SetSequence or GroupJog would make it active</text>')
     src = (684.0, 44.0)
     # command: (label, mode text, t_arrive, lane, slot, t_leave, color)
     cmds = [
@@ -308,7 +308,7 @@ def cc_command_routing() -> str:
     body.append(f'<rect x="{src[0] - 4}" y="{src[1] - 4}" width="56" height="34" rx="6" fill="{FILL}" stroke="{MUTED}"/>')
     body.append(f'<text x="{src[0] + 24}" y="{src[1] + 17}" text-anchor="middle" font-size="12" font-weight="600" fill="{INK}">PLC</text>')
     caps = [
-        (0.0, 0.14, "MoveLinear 1: AbortingMode BUFFER + SequenceFlag PRIMARY â†’ appended; the queue was empty, so it runs."),
+        (0.0, 0.14, "MoveLinear 1: AbortingMode BUFFER + SequenceFlag PRIMARY → appended; the queue was empty, so it runs."),
         (0.14, 0.24, "MoveLinear 2 waits behind it (blending is possible because it is already there)."),
         (0.24, 0.36, "WriteOutputs with ProcessingMode BUFFERED waits for the motions before it."),
         (0.36, 0.48, "ReadPosition PARALLEL (SequenceFlag NO_SEQUENCE) runs at once, the robot keeps moving."),
@@ -359,7 +359,7 @@ def cc_status_bits() -> str:
 
     top = 52
     vh = 70
-    body = [_title("Status word during two blended motions with a pause â€“ the bits follow the motion")]
+    body = [_title("Status word during two blended motions with a pause – the bits follow the motion")]
     body.append(_label(top + 40, "TCP velocity"))
     pts = " ".join(f"{x0 + gw * k / n:.1f},{top + vh - vh * v(k / n):.1f}" for k in range(n + 1))
     body.append(f'<line x1="{x0}" y1="{top + vh}" x2="{x0 + gw}" y2="{top + vh}" stroke="{MUTED}"/>')
@@ -429,7 +429,7 @@ def cc_trigger_modes() -> str:
     stop = 0.80
     deact = 0.90
     top = 60
-    body = [_title("The same trigger fires three times â€“ what the actions do in each ProcessingMode")]
+    body = [_title("The same trigger fires three times – what the actions do in each ProcessingMode")]
     # trigger lane
     body.append(_label(top + 16, "trigger fires"))
     body.append(f'<line x1="{x0}" y1="{top + 22}" x2="{x0 + gw}" y2="{top + 22}" stroke="{MUTED}"/>')
@@ -439,7 +439,7 @@ def cc_trigger_modes() -> str:
         body.append(f'<text x="{x + 4:.1f}" y="{top + 2}" font-size="11" fill="{PURPLE}">+8</text>')
     xs = x0 + gw * stop
     body.append(f'<line x1="{xs:.1f}" y1="{top + 22}" x2="{xs:.1f}" y2="{top + 44}" stroke="{WARN}" stroke-width="3"/>')
-    body.append(f'<text x="{xs + 4:.1f}" y="{top + 44}" font-size="11" fill="{WARN}">âˆ’8 (stop)</text>')
+    body.append(f'<text x="{xs + 4:.1f}" y="{top + 44}" font-size="11" fill="{WARN}">−8 (stop)</text>')
     rows_y = [top + 70, top + 150, top + 230]
     pulse = 0.035
     # TRIGGER_ONCE
@@ -448,7 +448,7 @@ def cc_trigger_modes() -> str:
     body.append(_label(y + 20, "runs once, then Done", 11, MUTED))
     body.append(_digital(x0, gw, y - 6, 18, [(fires[0], fires[0] + pulse)], ACCENT2))
     body.append(_bus(x0, x0 + gw * fires[0], y + 22, 16, "CommandBuffered", ACCENT, "#ffffff", 10))
-    body.append(_bus(x0 + gw * (fires[0] + pulse), x0 + gw, y + 22, 16, "Done â€“ later triggers find no action", MUTED, FILL, 10))
+    body.append(_bus(x0 + gw * (fires[0] + pulse), x0 + gw, y + 22, 16, "Done – later triggers find no action", MUTED, FILL, 10))
     # TRIGGER_MULTIPLE
     y = rows_y[1]
     body.append(_label(y + 4, "TRIGGER_MULTIPLE", 12, INK))
@@ -482,7 +482,7 @@ def cc_trigger_modes() -> str:
         (0.0, fires[0], "All three actions wait in the robot controller with ListenerID 8."),
         (fires[0], fires[1], "First trigger: every action runs. TRIGGER_ONCE is finished (Done)."),
         (fires[1], stop, "Further triggers: only TRIGGER_MULTIPLE runs again and counts."),
-        (stop, deact, "A trigger with EmitterID âˆ’8 stops the continuous action."),
+        (stop, deact, "A trigger with EmitterID −8 stops the continuous action."),
         (deact, 1.0, "The PLC sends the MULTIPLE action again with DEACTIVATE: it is removed."),
     ]
     for t0, t1, cap in caps:

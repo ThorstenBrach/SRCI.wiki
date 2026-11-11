@@ -26,6 +26,12 @@ or to log cycle data. For the position use [MC_ReadActualPositionFB](FunctionBlo
 - `CONTINUOUS`: the robot sends a new value whenever the speed changes; `Valid` stays TRUE. End it
   with `ProcessingMode` `DEACTIVATE` and a new rising edge of `Execute`.
 
+The speed depends on the point that is measured. In the figure the robot first moves linearly, then
+turns the tool about its TCP: read with `ToolNo` 1 the speed drops to 0, read with `ToolNo` 0 the
+flange still moves.
+
+![fc_tcp_velocity](images/figures/fc_tcp_velocity.svg)
+
 **Triggers.** The block accepts the trigger modes and a `ListenerID`, but the command it sends has
 no field for the `ListenerID` (the specification lists the trigger modes, its command layout has no
 trigger IDs). A triggered read is therefore executed at once, not when the trigger fires, and

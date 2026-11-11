@@ -26,6 +26,11 @@ A last step calculates mass, centre of gravity and inertia from the saved poses 
 Execute the block once per step with the next `Mode` (one instance, a new rising edge each time).
 Store the result with [MC_WriteLoadDataFB](FunctionBlocks-Write-MC_WriteLoadDataFB).
 
+![fa_load_measurement](images/figures/fa_load_measurement.svg)
+
+The middle row is this block: `RESET`, four saved poses with your motions in between, then
+`LOAD_CALCULATION`. The upper row shows the automatic measurement for comparison.
+
 When to use it: when the robot cannot make the measuring motion of
 [MC_LoadMeasurementAutomaticFB](FunctionBlocks-Calculation-MC_LoadMeasurementAutomaticFB) – e.g. in a tight cell – or when you want to choose the poses
 yourself.

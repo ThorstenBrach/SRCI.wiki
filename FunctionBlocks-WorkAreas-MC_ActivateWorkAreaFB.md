@@ -22,6 +22,11 @@ Typical use: activate a "do not enter" box over a loading station while an opera
 and deactivate it when the station is free again; or activate a stay-inside area while a new program
 is tried out.
 
+![fa_work_area_activation](images/figures/fa_work_area_activation.svg)
+
+The same motion twice: before the activation the robot crosses the area; after `Done` the robot
+controller watches it and reacts as defined in the area (here `ABORT`).
+
 - Write the definition first with [MC_WriteWorkAreaFB](FunctionBlocks-WorkAreas-MC_WriteWorkAreaFB). An active area can only be overwritten
   if its `ActiveModification` is TRUE – otherwise deactivate it, write it, activate it again.
 - The block reports `Done` when the robot has switched the monitoring. It runs in the parallel

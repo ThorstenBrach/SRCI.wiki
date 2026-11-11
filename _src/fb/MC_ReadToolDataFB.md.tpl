@@ -9,6 +9,10 @@ A tool describes the tip of the gripper or torch (TCP) relative to the flange: p
 physical tool `ID` and whether the tool is mounted on the flange or stands fixed in the cell
 (`ExternalTCP`).
 
+Tool and load are measured from the flange, a frame from its `ReferenceFrame`:
+
+{{figure fc_tool_load_frame}}
+
 **ToolNo.** `1 … 254` = defined tools, `0` = the flange itself (default; it cannot be changed),
 `-1` = the tool the robot uses right now – `ToolNoReturn` then tells which one it is. A number
 above the highest tool index of the robot ends with `ERR_TOOLNO_UNAVAILABLE`, a number outside
@@ -21,6 +25,11 @@ element, the block reports the warning `WARN_SAVE_TOOL_FAILED`. The RobotTask re
 itself during the synchronization (if configured, see
 [RobotTask and initialization](Concepts-RobotTask#synchronization-of-data)); use this block when
 you need one tool now, e.g. after it was measured on the robot.
+
+How a read (also with `-1`) and a write keep the PLC copy in step – shown for tools; frames and
+loads work the same way:
+
+{{figure fc_system_data_copy}}
 
 **When to use it.** Check which TCP is active before a measurement, show tool data on an HMI, or
 read a tool, correct it on the PLC and write it back with {{fb MC_WriteToolDataFB}}. The load of

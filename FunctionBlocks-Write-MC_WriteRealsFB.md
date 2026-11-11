@@ -22,6 +22,11 @@ works like [MC_WriteIntegersFB](FunctionBlocks-Write-MC_WriteIntegersFB), only w
 - Which register numbers exist depends on the robot (see the vendor pages). The robot refuses
   numbers it does not have. To read the registers use [MC_ReadRealsFB](FunctionBlocks-Read-MC_ReadRealsFB).
 
+`Index[i]` selects the register, `Values[i]` carries its value; the robot program or a trigger
+action uses the same registers:
+
+![fc_registers](images/figures/fc_registers.svg)
+
 **When the registers are written** (`ProcessingMode`, `SequenceFlag`):
 
 - `PARALLEL` (default, with `NO_SEQUENCE`): at once, also while the robot moves.

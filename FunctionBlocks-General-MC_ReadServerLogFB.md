@@ -31,6 +31,11 @@ HMI or store it in a file.
 `LogLine` is the number of the last line received. To read on, execute the block again with
 `StartLine` = `LogLine` + 1.
 
+![fa_server_log](images/figures/fa_server_log.svg)
+
+In the animation the log has 12 lines and `LogFile` has room for 8: the block ends with `Done` when
+`LogFile` is full, `Progress` stops at 67 %, and the next call starts with `StartLine` = 9.
+
 **Pitfalls:**
 
 - `AvailableLogLines` / `AvailableFilteredLogLines` tell how long the log is. A log can be long;

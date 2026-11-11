@@ -23,9 +23,14 @@ parameters are addressed by number:
   bytes of an IP address are sub-parameters); 0 for parameters without sub-parameters.
 
 **Result.** For every entry `OutCmd.DataType[i]` tells the data type of the value (a code of the
-type list of the specification: BOOL, BYTE, WORD, … REAL, CHAR, 4 CHAR) and `Data_0` … `Data_7`
+type list of the specification, the values of [DataType](Enumerations-DataType): 1 = BOOL … 11 = REAL, 12 = CHAR,
+13 = CHAR_ARRAY) and `Data_0` … `Data_7`
 hold its 4 raw bytes. Decode them according to the type, e.g. convert the bytes of a `REAL` or
 join the characters of a text.
+
+How an entry is addressed and how its four bytes are decoded:
+
+![fc_system_variable](images/figures/fc_system_variable.svg)
 
 **ProcessingMode** (see [Sequences](Concepts-Sequences#where-other-commands-go-processingmode)):
 

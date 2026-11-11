@@ -13,6 +13,10 @@ end up in the message buffer of the axes group, `AxesGroup.MessageLog.Messages` 
 - when the buffer is full, the oldest message of the lowest severity is removed first, so severe
   messages are kept longest.
 
+The way of the messages into the buffer of the axes group:
+
+{{figure ca_message_flow}}
+
 **How the transfer works.** The robot sends one message per answer and waits until the PLC
 acknowledges it with its `MsgID`; only then it sends the next one. So no message is lost, even if
 many arrive at once – they just come in one after the other. `NumberOfActiveErrors` /

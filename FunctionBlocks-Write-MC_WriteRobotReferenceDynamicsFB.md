@@ -22,6 +22,11 @@ Changing them changes the meaning of every rate: with a reference velocity of 50
 use the default rates, use [MC_WriteRobotDefaultDynamicsFB](FunctionBlocks-Write-MC_WriteRobotDefaultDynamicsFB); to scale all motions for a while,
 use the speed override ([MC_ChangeSpeedOverrideFB](FunctionBlocks-BasicMove-MC_ChangeSpeedOverrideFB)).
 
+The figure shows the whole chain from the rate of a motion block to the speed of the robot, which
+block sets which step, and what the start values 0.0 of the write blocks do (F126):
+
+![fc_dynamics_chain](images/figures/fc_dynamics_chain.svg)
+
 **The values in `ParCmd.DynamicValues`:**
 
 | Value | Effect |

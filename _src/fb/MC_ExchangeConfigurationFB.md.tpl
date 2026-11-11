@@ -22,9 +22,16 @@ Received from the robot (in `OutCmd`, copied to `AxesGroup.State.ConfigurationDa
   mode, path accuracy mode, singularity avoidance, collision detection, which dynamics status bits
   the robot supports, number of server log entries
 
-Because the block stays enabled, a change of the parameters during operation is sent again;
-`ParameterAccepted` confirms it. A `LifeSignTimeOut` that is too short for the network and the
-PLC cycle leads to communication errors – leave a margin of several cycles.
+The figure shows where the block runs in the start-up of the RobotTask (step 4-5):
+
+{{figure cc_startup_handshake}}
+
+The RobotTask fills the parameters **once**, in this start-up step, from the copy of `ParCfg` it
+takes at the rising edge of its `Enable`. The block then stays enabled, but during operation only
+the in-sync flags of the synchronization (`DataInSync`) are updated. A change of
+`ParCfg.Rob.Parameter` therefore reaches the robot only after the RobotTask is disabled and enabled
+again. A `LifeSignTimeOut` that is too short for the network and the PLC cycle leads to
+communication errors – leave a margin of several cycles.
 
 <!-- parameters -->
 

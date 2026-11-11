@@ -12,6 +12,10 @@ measurement of the axes is still correct. The block only reads – it does not m
 Typical use: read all reference positions once (Index 1 … `NumberOfPositions`) and hand each of
 them to {{fb MC_SafeReferencingFB}}.
 
+The figure shows this sequence with two reference positions:
+
+{{figure fbb_safe_referencing}}
+
 <!-- parameters -->
 
 ## Examples

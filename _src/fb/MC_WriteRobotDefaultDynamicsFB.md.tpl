@@ -10,6 +10,11 @@ example 30 % while a new program is tested, 100 % in production – without touc
 block. To scale *all* motions at once, including those with their own rates, use the speed
 override instead ({{fb MC_ChangeSpeedOverrideFB}}).
 
+The figure shows the whole chain from the rate of a motion block to the speed of the robot, which
+block sets which step, and what the start values 0.0 of the write blocks do (F126):
+
+{{figure fc_dynamics_chain}}
+
 **The values in `ParCmd.DynamicValues`:**
 
 | Value | Effect |

@@ -15,6 +15,11 @@ Typical use: a search motion has reached its end and the sensor has not switched
 measurement, so that the measuring block becomes free again, and report "part not found". A
 measuring block has no timeout of its own, so plan this case in every step chain that measures.
 
+The figure shows this case: the search motion ends without an edge, and the measuring block waits
+until the abort ends it.
+
+{{figure fbb_abort_measuring}}
+
 <!-- parameters -->
 
 ## Examples

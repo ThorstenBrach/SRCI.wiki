@@ -19,6 +19,11 @@ strategy the robot slows down strongly or stops with an error. Joint motions
 ([MC_MoveAxesAbsoluteFB](FunctionBlocks-BasicMove-MC_MoveAxesAbsoluteFB), [MC_MoveDirectAbsoluteFB](FunctionBlocks-BasicMove-MC_MoveDirectAbsoluteFB)) are not affected – they have no
 problem with singular poses.
 
+The figure shows why: near J5 = 0 the wrist must turn J4 (and J6) by up to 180° on a short piece of
+path – the closer the path passes, the faster.
+
+![fbb_wrist_singularity](images/figures/fbb_wrist_singularity.svg)
+
 | `Mode` | Strategy | Consequence |
 |---|---|---|
 | `NO_CHANGE` (default) | the orientation of the tool is kept; joints make an evasive movement | the TCP may get slower near the singularity |

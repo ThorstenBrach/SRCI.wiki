@@ -30,6 +30,10 @@ value into `Data_i` yourself, in the byte order and length that `DataType[i]` an
 - Some parameters are only writable for a certain user level; log in first with
   [MC_UserLoginFB](FunctionBlocks-General-MC_UserLoginFB).
 
+How an entry is addressed and how its four bytes are decoded:
+
+![fc_system_variable](images/figures/fc_system_variable.svg)
+
 **Result:** `Done` means the robot accepted the values. Read-only parameters and invalid values are
 refused by the robot (`Error`). `RestartRequested` (output of the block and in `OutCmd`) TRUE: the
 change only takes effect after a restart of the robot controller ([MC_RestartControllerFB](FunctionBlocks-General-MC_RestartControllerFB));

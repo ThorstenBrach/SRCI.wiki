@@ -7,6 +7,11 @@ volt (`VOLT`) or ampere (`AMPERE`). The value must lie in the range of the outpu
 values outside it. To write several outputs, use one block per output. To read an output back, use
 {{fb MC_ReadAnalogOutputFB}}.
 
+The robot controller sits between the PLC and the signals: inputs come from the device, outputs go
+to it, and the PLC reads both through the robot.
+
+{{figure fc_robot_io}}
+
 **When the output changes** (`ProcessingMode`, `SequenceFlag`):
 
 - `PARALLEL` (default, with `NO_SEQUENCE`): at once, also while the robot moves.

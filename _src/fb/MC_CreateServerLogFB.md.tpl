@@ -4,6 +4,11 @@ Makes the robot controller store a **server log**: a snapshot of its event log, 
 and the content of its command register at this moment. `OutCmd.ServerLogID` returns the ID of the
 new log; read it with {{fb MC_ReadServerLogFB}}. The robot does not move and nothing else changes.
 
+{{figure fa_server_log}}
+
+The animation shows both steps: CreateServerLog stores the snapshot as a new log on the robot
+controller (here it overwrites the oldest one), ReadServerLog then fetches it line by line.
+
 **When to use it:** right after something went wrong (an error, an unexpected stop), so that the
 log shows what the robot controller saw just before. For the messages that are pending now,
 {{fb MC_ReadMessagesFB}} or `AxesGroup.MessageLog` is enough; a server log is the detailed record

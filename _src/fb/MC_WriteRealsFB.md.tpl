@@ -10,6 +10,11 @@ works like {{fb MC_WriteIntegersFB}}, only with REAL values.
 - Which register numbers exist depends on the robot (see the vendor pages). The robot refuses
   numbers it does not have. To read the registers use {{fb MC_ReadRealsFB}}.
 
+`Index[i]` selects the register, `Values[i]` carries its value; the robot program or a trigger
+action uses the same registers:
+
+{{figure fc_registers}}
+
 **When the registers are written** (`ProcessingMode`, `SequenceFlag`):
 
 - `PARALLEL` (default, with `NO_SEQUENCE`): at once, also while the robot moves.

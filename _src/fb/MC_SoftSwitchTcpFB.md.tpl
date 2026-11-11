@@ -14,6 +14,11 @@ and stays compliant – it has no end of its own. It ends when {{fb MC_ActivateN
 robot go on with the next command, or when a following motion is sent with `AbortingMode` `ABORT`.
 `OutCmd.SoftMovement` reports a compliant movement of the robot.
 
+The figure shows a typical use: a gripper that stands a little off the part closes and is pushed into
+alignment by the part.
+
+{{figure fbb_soft_switch}}
+
 **Parameters:**
 
 - `ReferenceType` / `ReferenceNo`: tool or frame in which the directions are defined (0 = flange

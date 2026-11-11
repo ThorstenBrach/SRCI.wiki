@@ -10,6 +10,11 @@ configured on the robot – check the robot documentation.
 signals that end at the robot. To read what the robot outputs use {{fb MC_ReadAnalogOutputFB}}, for
 digital signals {{fb MC_ReadDigitalInputsFB}}.
 
+The robot controller sits between the PLC and the signals: inputs come from the device, outputs go
+to it, and the PLC reads both through the robot.
+
+{{figure fc_robot_io}}
+
 **ProcessingMode** (see [Sequences](Concepts-Sequences#where-other-commands-go-processingmode)):
 
 - `PARALLEL` (default): read once, at once, also during a motion.

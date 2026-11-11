@@ -9,6 +9,11 @@ of the byte). Leave unused entries at 0.
 {{fb MC_WriteDigitalOutputsFB}} has switched, e.g. whether the gripper valve is really on, or show
 the outputs on an HMI. To read the inputs use {{fb MC_ReadDigitalInputsFB}}.
 
+The figure also shows the numbering: `Index[i]` = 1 is the byte of the outputs 1 … 8, bit 0 of
+`Values[i]` is output 1.
+
+{{figure fc_robot_io}}
+
 **ProcessingMode** (see [Sequences](Concepts-Sequences#where-other-commands-go-processingmode)):
 
 - `PARALLEL` (default, `SequenceFlag` `NO_SEQUENCE`): at once, also during a motion.

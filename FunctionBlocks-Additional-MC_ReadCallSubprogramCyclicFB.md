@@ -26,6 +26,10 @@ with [MC_CallSubprogramFB](FunctionBlocks-Additional-MC_CallSubprogramFB).
 - The meaning of the 26 bytes is defined by you and the subprogram. To know that a value is new,
   let the subprogram count up a byte with each new value.
 
+The figure shows the cyclic data next to the data of the call itself:
+
+![fbb_subprogram_data](images/figures/fbb_subprogram_data.svg)
+
 The opposite direction is [MC_WriteCallSubprogramCyclicFB](FunctionBlocks-Additional-MC_WriteCallSubprogramCyclicFB). The final result of a subprogram
 (up to 190 bytes) comes in `OutCmd.ReturnData` of [MC_CallSubprogramFB](FunctionBlocks-Additional-MC_CallSubprogramFB).
 

@@ -21,6 +21,11 @@ valid and ends with `ERR_INVALID_PAR_CMD`. `OutCmd.Value` returns the value, `Ou
 written, e.g. the set value of a glue pump or a welding current, or show it on an HMI. To read the
 analog inputs use [MC_ReadAnalogInputFB](FunctionBlocks-Read-MC_ReadAnalogInputFB).
 
+The robot controller sits between the PLC and the signals: inputs come from the device, outputs go
+to it, and the PLC reads both through the robot.
+
+![fc_robot_io](images/figures/fc_robot_io.svg)
+
 **ProcessingMode** (see [Sequences](Concepts-Sequences#where-other-commands-go-processingmode)):
 
 - `PARALLEL` (default): once, at once.

@@ -5,6 +5,11 @@ programmed path – especially in arcs, corners and at higher speed – and the 
 speed where it would otherwise leave the path. The block has no parameters; which
 measures the robot takes is decided by the robot controller.
 
+The figure shows the idea with a simple model: at a corner, normal planning cuts the corner, the
+accurate mode slows down and stays closer to the path.
+
+{{figure fbb_path_accuracy}}
+
 **When to use:** processes where the path itself is the result – gluing, sealing, welding, cutting,
 deburring, or measuring along a contour. For pure handling it only costs cycle time. Switch it on
 for these motions and off again afterwards.

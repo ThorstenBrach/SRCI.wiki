@@ -17,6 +17,11 @@ Cartesian path motions; for joint motions the robot uses the maximum of each axi
 **Example.** With `VelocityReference` = 1000 mm/s a linear motion with `VelocityRate` = 25 % runs
 at 250 mm/s (before the speed override).
 
+The figure shows the whole chain from the rate of a motion block to the speed of the robot, which
+block sets which step, and what the start values 0.0 of the write blocks do (F126):
+
+{{figure fc_dynamics_chain}}
+
 **PLC copy.** With `UpdateSystemData = TRUE` (default) a successful read also stores the values in
 the PLC copy (`ReferenceDynamics` of the {{fb MC_RobotTaskFB}}, in Python
 `client.program.reference_dynamics`). The RobotTask reads them by itself during the

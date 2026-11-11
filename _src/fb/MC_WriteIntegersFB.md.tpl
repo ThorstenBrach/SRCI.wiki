@@ -11,6 +11,11 @@ number, a status code for the robot's own logic. Up to 7 registers are written w
 - For floating point values use {{fb MC_WriteRealsFB}}; to read registers use
   {{fb MC_ReadIntegersFB}}. Registers can also start a trigger, see {{fb MC_SetTriggerRegisterFB}}.
 
+`Index[i]` selects the register, `Values[i]` carries its value; the robot program or a trigger
+action uses the same registers:
+
+{{figure fc_registers}}
+
 **When the registers are written** (`ProcessingMode`, `SequenceFlag`):
 
 - `PARALLEL` (default, with `NO_SEQUENCE`): at once, also while the robot moves.

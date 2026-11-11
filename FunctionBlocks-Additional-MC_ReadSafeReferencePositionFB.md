@@ -24,6 +24,10 @@ measurement of the axes is still correct. The block only reads – it does not m
 Typical use: read all reference positions once (Index 1 … `NumberOfPositions`) and hand each of
 them to [MC_SafeReferencingFB](FunctionBlocks-Additional-MC_SafeReferencingFB).
 
+The figure shows this sequence with two reference positions:
+
+![fbb_safe_referencing](images/figures/fbb_safe_referencing.svg)
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_ReadSafeReferencePositionFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.

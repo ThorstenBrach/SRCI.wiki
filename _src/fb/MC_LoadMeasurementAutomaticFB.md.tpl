@@ -23,6 +23,12 @@ give exactly. Correct load data matter for path accuracy, collision detection an
 gearboxes. If the robot cannot move freely through a measuring motion, use
 {{fb MC_LoadMeasurementSequentialFB}} (you move the robot to the poses yourself).
 
+{{figure fa_load_measurement}}
+
+The upper row is this block: one command, the robot makes the measuring motion itself. The middle
+row is the sequential measurement. Both end with `OutCmd.LoadData`, which you write into a load
+number.
+
 Behaviour over time: like a motion – `CommandBuffered` while waiting in the sequence, `Active` while
 measuring, `Done` with the result. An interrupt pauses it (`CommandInterrupted`); a stop or an
 aborting command ends it with `CommandAborted` (see

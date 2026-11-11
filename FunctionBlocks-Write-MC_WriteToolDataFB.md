@@ -18,6 +18,10 @@ turned (`Rx`, `Ry`, `Rz` [°]). The robot stores the tool permanently. Every mot
 `ToolNo` then moves the new TCP along its path; a motion that is already running keeps the values it
 started with.
 
+Tool and load are measured from the flange, a frame from its `ReferenceFrame`:
+
+![fc_tool_load_frame](images/figures/fc_tool_load_frame.svg)
+
 **When to use it:** after a tool change or a new measurement of the TCP, or when the PLC is the
 master of the tool data (from a recipe or a database). To calculate a TCP from taught points, see
 [MC_CalculateToolFB](FunctionBlocks-Calculation-MC_CalculateToolFB).
@@ -41,6 +45,11 @@ after the motions before it – useful when a tool change happens inside a buffe
 modes are refused.
 
 **PLC copy:** when the robot has accepted the tool, the block also updates the PLC copy (`ToolData[n]` of the [MC_RobotTaskFB](FunctionBlocks-General-MC_RobotTaskFB), in Python `client.program.tools[n]`), so PLC and robot stay in step. A refused write leaves the PLC copy unchanged. How the copy is compared with the robot at the start-up and later is set with the synchronization modes, see [RobotTask and initialization](Concepts-RobotTask#synchronization-of-data).
+
+How a read (also with `-1`) and a write keep the PLC copy in step – shown for tools; frames and
+loads work the same way:
+
+![fc_system_data_copy](images/figures/fc_system_data_copy.svg)
 
 ## Parameters
 

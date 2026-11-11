@@ -29,6 +29,11 @@ rotate the base away from a collision area without knowing the absolute angles. 
 joint position, or from the target of the motion before it in the buffer; several relative
 motions in a row add up.
 
+![fa_axes_relative](images/figures/fa_axes_relative.svg)
+
+Three relative motions of J1 in the buffer: each starts at the target of the one before, so
++40°, +40° and −80° bring the joint back to its start.
+
 **Important parameters:**
 
 - `JointDistance`: only the joints with a value other than 0 move; leave the others at 0.

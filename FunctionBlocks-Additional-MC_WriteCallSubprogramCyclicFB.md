@@ -28,6 +28,10 @@ robot program started with [MC_CallSubprogramFB](FunctionBlocks-Additional-MC_Ca
   together (e.g. a REAL), write them in the same cycle; if the subprogram must react to each new
   value once, add a counter byte that the subprogram compares.
 
+The figure shows the cyclic data next to the data of the call itself:
+
+![fbb_subprogram_data](images/figures/fbb_subprogram_data.svg)
+
 The opposite direction is [MC_ReadCallSubprogramCyclicFB](FunctionBlocks-Additional-MC_ReadCallSubprogramCyclicFB). For parameters of a single call
 (up to 190 bytes) use `ParCmd.Data` of [MC_CallSubprogramFB](FunctionBlocks-Additional-MC_CallSubprogramFB).
 

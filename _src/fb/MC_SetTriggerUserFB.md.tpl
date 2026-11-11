@@ -19,6 +19,11 @@ fires the trigger when motion 1 is done and goes on with motion 2. Several actio
 `ListenerID` can be started together, and a negative ID stops them again (e.g. a continuous
 action).
 
+{{figure fa_user_trigger}}
+
+Both cases send the same three commands at the same time. With `TRIGGER_ONCE` the output switches
+during motion 1; with `TRIGGER_BUFFERED` it switches when motion 1 is done.
+
 Behaviour: `CommandBuffered` when the robot controller has accepted the block, `Done` when the
 trigger has fired. In the sequence it behaves like any sequence command: `CommandInterrupted` while
 the sequence is interrupted, `CommandAborted` if it is aborted before it fires (see

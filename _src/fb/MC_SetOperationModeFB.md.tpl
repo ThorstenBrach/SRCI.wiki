@@ -9,6 +9,11 @@ manual modes for setting up and testing.
 selector switch "automatic / set-up" on the machine panel. Where the mode is chosen on the robot
 itself, you only read it from the status word (`UserData.OperationMode`) and do not need this block.
 
+{{figure fa_operation_modes}}
+
+The block can only switch between the three external modes on the right; the local modes on the
+left are chosen on the robot.
+
 **What to know:**
 
 - Set `ParCmd.OperationMode`. Only the three external modes are accepted; the start value and the

@@ -7,6 +7,10 @@ the orientation of the principal inertia axes (`Rx`, `Ry`, `Rz` [°]) and the mo
 load (`ToolData.LoadNo`) are planned with the new values; a motion that is already running keeps the
 values it started with.
 
+Tool and load are measured from the flange, a frame from its `ReferenceFrame`:
+
+{{figure fc_tool_load_frame}}
+
 **Why it matters:** the robot controller uses the load to plan accelerations and to supervise its
 drives. Too small values make the robot overshoot and can trigger the collision detection; too large
 values slow it down and make it less sensitive. Typical use: one load for the empty gripper, one for
@@ -24,6 +28,11 @@ after the motions before it – e.g. switch to the heavier load right after the 
 Other modes are refused.
 
 **PLC copy:** when the robot has accepted the load, the block also updates the PLC copy (`LoadData[n]` of the {{fb MC_RobotTaskFB}}, in Python `client.program.loads[n]`), so PLC and robot stay in step. A refused write leaves the PLC copy unchanged. How the copy is compared with the robot at the start-up and later is set with the synchronization modes, see [RobotTask and initialization](Concepts-RobotTask#synchronization-of-data).
+
+How a read (also with `-1`) and a write keep the PLC copy in step – shown for tools; frames and
+loads work the same way:
+
+{{figure fc_system_data_copy}}
 
 <!-- parameters -->
 

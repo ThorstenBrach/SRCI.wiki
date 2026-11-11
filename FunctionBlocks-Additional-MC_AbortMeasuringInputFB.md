@@ -27,6 +27,11 @@ Typical use: a search motion has reached its end and the sensor has not switched
 measurement, so that the measuring block becomes free again, and report "part not found". A
 measuring block has no timeout of its own, so plan this case in every step chain that measures.
 
+The figure shows this case: the search motion ends without an edge, and the measuring block waits
+until the abort ends it.
+
+![fbb_abort_measuring](images/figures/fbb_abort_measuring.svg)
+
 ## Parameters
 
 The names are the same in Structured Text and in Python (`MC_AbortMeasuringInputFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.

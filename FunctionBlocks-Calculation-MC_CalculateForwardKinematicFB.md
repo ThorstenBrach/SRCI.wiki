@@ -17,6 +17,11 @@ Lets the robot controller calculate the **Cartesian position that belongs to a j
 the TCP of tool `ToolNo` would be, seen in frame `FrameNo`, in `OutCmd.CartesianPosition`. The robot
 does not move.
 
+![fa_kinematics](images/figures/fa_kinematics.svg)
+
+The first part of the animation is this block: one set of joint angles gives exactly one TCP
+position. The other parts show the opposite direction, [MC_CalculateInverseKinematicFB](FunctionBlocks-Calculation-MC_CalculateInverseKinematicFB).
+
 Typical tasks:
 
 - Turn positions that were taught as joint values into Cartesian targets, e.g. for a linear motion
