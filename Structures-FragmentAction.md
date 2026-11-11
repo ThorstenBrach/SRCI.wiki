@@ -9,7 +9,7 @@
 ## Members
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Complete</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 00 : Command Message is completely received – Flag to trigger processing of the payload</td></tr>
 <tr><td><b>Reset</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 01 :(only client-&gt;server): The first message fragment of a new CMD resets (set all ACR values of this CMD ID to 0) the ACR entry</td></tr>
 <tr><td><b>Clear</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 02: Clears the receiving buffer by setting all of its Bytes to 0.</td></tr>

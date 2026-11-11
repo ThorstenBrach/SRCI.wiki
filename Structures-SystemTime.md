@@ -9,7 +9,7 @@
 ## Members
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>SystemDate</b></td><td><a href="Reference-ElementaryDataTypes">DATE</a></td><td align="center"></td><td>Date of the system</td></tr>
 <tr><td><b>SystemTime</b></td><td><a href="Reference-ElementaryDataTypes">TOD</a></td><td align="center"></td><td>Time of the system</td></tr>
 </table>

@@ -9,7 +9,7 @@
 ## Members
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>SubProgramData</b></td><td><a href="Structures-AxesGroupCyclicOptionalDataSubProgram">AxesGroupCyclicOptionalDataSubProgram</a></td><td align="center"></td><td>Transmit cyclic data from PLC to RC for the usage in a subprogram on the RC called via the function “CallSubprogram”</td></tr>
 <tr><td><b>CartesianPosition</b></td><td><a href="Structures-AxesGroupCyclicOptionalDataCartesianPosition">AxesGroupCyclicOptionalDataCartesianPosition</a></td><td align="center"></td><td>short cartesian position with TCP position (X, Y,Z), rotation (RX, RY, RZ), configuration bytes (Config, TurnNumber), position of first external axis (E1) and corresponding coordinate systems (ToolNo, FrameNo)</td></tr>
 <tr><td><b>CartesianPositionExt</b></td><td><a href="Structures-AxesGroupCyclicOptionalDataCartesianPositionExt">AxesGroupCyclicOptionalDataCartesianPositionExt</a></td><td align="center"></td><td>the external axis values for an extended cartesian position (E2, E3, E4, E5, E6) When selected, Tool and Frame will automatically cyclically be sent from client to server.</td></tr>

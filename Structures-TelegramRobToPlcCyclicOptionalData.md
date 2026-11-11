@@ -9,7 +9,7 @@
 ## Members
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>SubProgramData</b></td><td><a href="Structures-TelegramRobToPlcCyclicOptionalSubProgramData">TelegramRobToPlcCyclicOptionalSubProgramData</a></td><td align="center"></td><td>Transmit cyclic data from PLC to RC for the usage in a subprogram on the RC called via the function “CallSubprogram”</td></tr>
 <tr><td><b>CartesianPosition</b></td><td><a href="Structures-TelegramRobToPlcCyclicOptionalCartesianPosition">TelegramRobToPlcCyclicOptionalCartesianPosition</a></td><td align="center"></td><td>cartesian position with TCP position (X, Y,Z), rotation (RX, RY, RZ), configuration bytes (Config, TurnNumber), position of first external axis (E1) and corresponding coordinate systems (ToolNo, FrameNo)</td></tr>
 <tr><td><b>JointPosition</b></td><td><a href="Structures-TelegramRobToPlcCyclicOptionalJointPosition">TelegramRobToPlcCyclicOptionalJointPosition</a></td><td align="center"></td><td>axes position with joint values (J1, J2, J3,J4, J5, J6) and position of first external axis (E1)</td></tr>

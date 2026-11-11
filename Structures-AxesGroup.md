@@ -9,7 +9,7 @@
 ## Members
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Parameter</b></td><td><a href="Structures-AxesGroupParameter">AxesGroupParameter</a></td><td align="center"></td><td>Parameter</td></tr>
 <tr><td><b>State</b></td><td><a href="Structures-AxesGroupState">AxesGroupState</a></td><td align="center"></td><td>RI state information (see chapter 5.5.3)</td></tr>
 <tr><td><b>MessageLog</b></td><td><code>AxesGroupMessageLogFB</code></td><td align="center"></td><td>RC, RA, RI, and CMD warnings and errors (see chapter 5.5.11)</td></tr>

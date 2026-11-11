@@ -69,7 +69,7 @@ The names are the same in Structured Text and in Python (`MC_RobotTaskFB().ParCm
 ### Inputs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Enable</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>Set TRUE (default) to initialize the interface</td></tr>
 <tr><td><b>RobotName</b></td><td><a href="Reference-ElementaryDataTypes">STRING(20)</a></td><td align="center">M</td><td>User defined robot name</td></tr>
 <tr><td><b>SystemTime</b></td><td><a href="Structures-SystemTime">SystemTime</a></td><td align="center"></td><td>Current System Time</td></tr>
@@ -81,7 +81,7 @@ The names are the same in Structured Text and in Python (`MC_RobotTaskFB().ParCm
 ### In-outs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>RobotInData</b></td><td>ARRAY[*] OF<br><a href="Reference-ElementaryDataTypes">BYTE</a></td><td align="center">M</td><td>Inputs of PLC for communication from RC</td></tr>
 <tr><td><b>RobotOutData</b></td><td>ARRAY[*] OF<br><a href="Reference-ElementaryDataTypes">BYTE</a></td><td align="center">M</td><td>Outputs of PLC for communication to RC</td></tr>
 <tr><td><b>UserData</b></td><td><a href="Structures-UserData">UserData</a></td><td align="center">M</td><td>User data stored on the PLC according to Table 6-10</td></tr>
@@ -100,7 +100,7 @@ The names are the same in Structured Text and in Python (`MC_RobotTaskFB().ParCm
 ### Outputs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Busy</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>FB is being processed</td></tr>
 <tr><td><b>Initialized</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>Interface is initialized (RI state: "Initialized"). For more information on RI states refer to chapter 5.5.3.1.</td></tr>
 <tr><td><b>Synchronized</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Server and client were successfully synchronized (RI state: "Synchronized"). For more information on the synchronization mechanism refer to chapter 5.6.7.</td></tr>

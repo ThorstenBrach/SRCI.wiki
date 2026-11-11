@@ -44,7 +44,7 @@ The names are the same in Structured Text and in Python (`MC_OpenBrakeFB().ParCm
 ### Inputs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Enable</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>Set TRUE to activate / Set False to deactivate</td></tr>
 <tr><td><b>Name</b></td><td><a href="Reference-ElementaryDataTypes">STRING(80)</a></td><td align="center">M</td><td>User defined command name</td></tr>
 <tr><td><b>ExecMode</b></td><td><a href="Enumerations-ExecutionMode">ExecutionMode</a><br>= <code>PARALLEL</code></td><td align="center"></td><td>Execution Mode</td></tr>
@@ -55,14 +55,14 @@ The names are the same in Structured Text and in Python (`MC_OpenBrakeFB().ParCm
 ### In-outs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>AxesGroup</b></td><td><a href="Structures-AxesGroup">AxesGroup</a></td><td align="center">M</td><td>Robot assignment of function</td></tr>
 </table>
 
 ### Outputs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Enabled</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>TRUE while function is active</td></tr>
 <tr><td><b>Busy</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>FB is being processed</td></tr>
 <tr><td><b>CommandBuffered</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>Command is transferred and confirmed by the RC</td></tr>
@@ -83,7 +83,7 @@ The names are the same in Structured Text and in Python (`MC_OpenBrakeFB().ParCm
 ### ParCmd: OpenBrakeParCmd
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>RobotAxesBrakeRelease</b></td><td><a href="Structures-RobotAxesFlags">RobotAxesFlags</a></td><td align="center">M</td><td>Defines which brake of the robot axes must be released.<br>• TRUE: Open the brake of the axis.<br>• FALSE (default): Close the brake of the axis.</td></tr>
 <tr><td><b>ExternalAxesBrakeRelease</b></td><td><a href="Structures-ExternalAxesFlags">ExternalAxesFlags</a></td><td align="center"></td><td>Defines which brake of the external robot axis must be released.<br>• TRUE: Open the brake of the axis.<br>• FALSE (default): Close the brake of the axis. See Table 6-676 for bit assignment.</td></tr>
 </table>
@@ -93,7 +93,7 @@ The names are the same in Structured Text and in Python (`MC_OpenBrakeFB().ParCm
 ### OutCmd: OpenBrakeOutCmd
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Enabled</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>TRUE when "OpenBrake" is active.</td></tr>
 <tr><td><b>RobotAxesBrakeReleased</b></td><td><a href="Structures-RobotAxesFlags">RobotAxesFlags</a></td><td align="center">M</td><td>Indicates the brake release status of the main robot axes.<br>• TRUE: The brake of the axis is opened.<br>• FALSE: The brake of the axis is closed. See Table 6-735 for bit assignment</td></tr>
 <tr><td><b>ExternalAxesBrakeReleased</b></td><td><a href="Structures-ExternalAxesFlags">ExternalAxesFlags</a></td><td align="center"></td><td>Indicates the brake release status of the external robot axes.<br>• TRUE: The brake of the axis is opened.<br>• FALSE: The brake of the axis is closed/not supported See Table 6-735 for bit assignment</td></tr>

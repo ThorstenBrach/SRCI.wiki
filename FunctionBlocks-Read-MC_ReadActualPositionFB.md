@@ -51,7 +51,7 @@ The names are the same in Structured Text and in Python (`MC_ReadActualPositionF
 ### Inputs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Execute</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Start of the command at the rising edge</td></tr>
 <tr><td><b>Name</b></td><td><a href="Reference-ElementaryDataTypes">STRING(80)</a></td><td align="center"></td><td>User defined command name</td></tr>
 <tr><td><b>ExecMode</b></td><td><a href="Enumerations-ExecutionMode">ExecutionMode</a><br>= <code>PARALLEL</code></td><td align="center"></td><td>Execution Mode</td></tr>
@@ -64,14 +64,14 @@ The names are the same in Structured Text and in Python (`MC_ReadActualPositionF
 ### In-outs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>AxesGroup</b></td><td><a href="Structures-AxesGroup">AxesGroup</a></td><td align="center">M</td><td>Robot assignment of function</td></tr>
 </table>
 
 ### Outputs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Done</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>The command has been completed successfully</td></tr>
 <tr><td><b>Valid</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE, while the following outputs return valid values<br>• ActualCartesianPosition<br>• ToolNoReturn<br>• FrameNoReturn<br>• ActualJointPosition</td></tr>
 <tr><td><b>Busy</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>FB is being processed</td></tr>
@@ -95,7 +95,7 @@ The names are the same in Structured Text and in Python (`MC_ReadActualPositionF
 ### ParCmd: ReadActualPositionParCmd
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>ToolNo</b></td><td><a href="Reference-ElementaryDataTypes">INT</a></td><td align="center"></td><td>Index of tool of returned position<br>• -1: Currently used tool on RC<br>• 0: Flange (default)<br>• 1..254: Tool frames</td></tr>
 <tr><td><b>FrameNo</b></td><td><a href="Reference-ElementaryDataTypes">INT</a></td><td align="center"></td><td>Index of frame of returned position<br>• -1: Currently used frame on RC<br>• 0: WCS (default)<br>• 1..254: User frames</td></tr>
 <tr><td><b>ListenerID</b></td><td><a href="Reference-ElementaryDataTypes">SINT</a></td><td align="center"></td><td>ID of associated trigger function<br>• 0: No Trigger (default) -&gt; No trigger related behavior<br>• &gt;0: Trigger              -&gt; Start executing when the trigger function with the identical EmitterID is triggered. Always positive. For more information, see chapter 5.5.12 Triggers</td></tr>
@@ -106,7 +106,7 @@ The names are the same in Structured Text and in Python (`MC_ReadActualPositionF
 ### OutCmd: ReadActualPositionOutCmd
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>InvocationCounter</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center">M</td><td>Relates to ListenerID &gt;0 Number of successful trigger -based command invocations For more information refer to chapter 5.5.12.4.</td></tr>
 <tr><td><b>OriginID</b></td><td><a href="Reference-ElementaryDataTypes">INT</a></td><td align="center">M</td><td>Unique system-generated ID of the "Action" when the function is triggered.<br>• &gt;0: The "Action" is started by the trigger funcrion with identical FollowID.<br>• &lt;0: The "Action" is stopped by the trigger function with identical FollowID. For more information see chapter 5.5.12.4 EmitterID, ListenerID, FollowID and OriginID</td></tr>
 <tr><td><b>ToolNoReturn</b></td><td><a href="Reference-ElementaryDataTypes">INT</a></td><td align="center"></td><td>Index of tool of returned position<br>• -1: Currently used tool on RC<br>• 0: Flange (default)<br>• 1..254: Tool frames</td></tr>

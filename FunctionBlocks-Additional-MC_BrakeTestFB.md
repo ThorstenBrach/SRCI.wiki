@@ -48,7 +48,7 @@ The names are the same in Structured Text and in Python (`MC_BrakeTestFB().ParCm
 ### Inputs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Execute</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>Start of the command at the rising edge</td></tr>
 <tr><td><b>Name</b></td><td><a href="Reference-ElementaryDataTypes">STRING(80)</a></td><td align="center">M</td><td>User defined command name</td></tr>
 <tr><td><b>ExecMode</b></td><td><a href="Enumerations-ExecutionMode">ExecutionMode</a><br>= <code>SEQUENCE_PRIMARY</code></td><td align="center"></td><td>Execution Mode</td></tr>
@@ -61,14 +61,14 @@ The names are the same in Structured Text and in Python (`MC_BrakeTestFB().ParCm
 ### In-outs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>AxesGroup</b></td><td><a href="Structures-AxesGroup">AxesGroup</a></td><td align="center">M</td><td>Robot assignment of function</td></tr>
 </table>
 
 ### Outputs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Done</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>The command has been completed successfully</td></tr>
 <tr><td><b>Busy</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>FB is being processed</td></tr>
 <tr><td><b>CommandBuffered</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>Command is transferred and confirmed by the RC</td></tr>
@@ -91,7 +91,7 @@ The names are the same in Structured Text and in Python (`MC_BrakeTestFB().ParCm
 ### ParCmd: BrakeTestParCmd
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>RobotAxesActive</b></td><td><a href="Structures-RobotAxesFlags">RobotAxesFlags</a></td><td align="center"></td><td>Defines which of the robot axis should be activated for the brake test.<br>• TRUE (default): Axis activated.<br>• FALSE: Axis deactivated. See Table 6-735 for bit assignment.</td></tr>
 <tr><td><b>ExternalAxesActive</b></td><td><a href="Structures-ExternalAxesFlags">ExternalAxesFlags</a></td><td align="center"></td><td>Defines which of the external robot axis should be activated for the brake test.<br>• TRUE: Axis activated.<br>• FALSE (default): Axis deactivated. See Table 6-735 for bit assignment.</td></tr>
 </table>
@@ -101,7 +101,7 @@ The names are the same in Structured Text and in Python (`MC_BrakeTestFB().ParCm
 ### OutCmd: BrakeTestOutCmd
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>RobotAxesStatus</b></td><td><a href="Structures-RobotAxesFlags">RobotAxesFlags</a></td><td align="center"></td><td>Indicates the result of the brake test of the robot axes related to the brake test.<br>• TRUE: The brake test has been realized successfully.<br>• FALSE: The brake test failed. See Table 6-735 for bit assignment.</td></tr>
 <tr><td><b>ExternalAxesStatus</b></td><td><a href="Structures-ExternalAxesFlags">ExternalAxesFlags</a></td><td align="center"></td><td>Indicates the result of the brake test of the external robot axes related to the brake test.<br>• TRUE: The brake test has been realized successfully.<br>• FALSE: The brake test failed. See Table 6-735 for bit assignment.</td></tr>
 <tr><td><b>RobotAxesWarning</b></td><td><a href="Structures-RobotAxesFlags">RobotAxesFlags</a></td><td align="center"></td><td>Indicates the warning messages availability related to the brake functionality of the robot axes reported by the RC.<br>• TRUE: One or more warning messages are available.<br>• FALSE: No warning message is available. See Table 6-735 for bit assignment.</td></tr>

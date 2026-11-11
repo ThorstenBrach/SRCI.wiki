@@ -49,7 +49,7 @@ The names are the same in Structured Text and in Python (`MC_ReadMessagesFB().Pa
 ### Inputs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Enable</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Set TRUE to activate / Set False to deactivate</td></tr>
 <tr><td><b>Name</b></td><td><a href="Reference-ElementaryDataTypes">STRING(80)</a></td><td align="center"></td><td>User defined command name</td></tr>
 <tr><td><b>ExecMode</b></td><td><a href="Enumerations-ExecutionMode">ExecutionMode</a><br>= <code>PARALLEL</code></td><td align="center"></td><td>Execution Mode</td></tr>
@@ -60,14 +60,14 @@ The names are the same in Structured Text and in Python (`MC_ReadMessagesFB().Pa
 ### In-outs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>AxesGroup</b></td><td><a href="Structures-AxesGroup">AxesGroup</a></td><td align="center"></td><td>Robot assignment of function</td></tr>
 </table>
 
 ### Outputs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Enabled</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE while function is active</td></tr>
 <tr><td><b>Valid</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE, while the following outputs return valid values:<br>• Values</td></tr>
 <tr><td><b>Busy</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>FB is being processed</td></tr>
@@ -88,7 +88,7 @@ The names are the same in Structured Text and in Python (`MC_ReadMessagesFB().Pa
 ### ParCmd: ReadMessagesParCmd
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>MsgID</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center"></td><td>ID for function specific acknowledgement mechanism</td></tr>
 <tr><td><b>MessageLevel</b></td><td><a href="Enumerations-MessageLevel">MessageLevel</a><br>= <code>DEBUG</code>&nbsp;¹</td><td align="center"></td><td>Defines up to which level of severity messages will be transmitted to the PLC’s message buffer</td></tr>
 </table>
@@ -98,7 +98,7 @@ The names are the same in Structured Text and in Python (`MC_ReadMessagesFB().Pa
 ### OutCmd: ReadMessagesOutCmd
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>MsgId</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center"></td><td>ID for function specific acknowledgement mechanism</td></tr>
 <tr><td><b>NumberOfActiveErrors</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center"></td><td>Number of pending errors on RC</td></tr>
 <tr><td><b>NumberOfActiveWarnings</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center"></td><td>Number if pending warnings in RC</td></tr>

@@ -9,7 +9,7 @@
 ## Members
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>EnableSyncTool</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a><br>= <code>TRUE</code></td><td align="center"></td><td>Set TRUE (default), to activate the synchronizationrelated comparison mechanism for tool data</td></tr>
 <tr><td><b>EnableSyncFrame</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a><br>= <code>TRUE</code></td><td align="center"></td><td>Set TRUE (default), to activate the synchronizationrelated comparison mechanism for frame data</td></tr>
 <tr><td><b>EnableSyncLoad</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a><br>= <code>TRUE</code></td><td align="center"></td><td>Set TRUE (default), to activate the synchronizationrelated comparison mechanism for load data</td></tr>

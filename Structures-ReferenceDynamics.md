@@ -9,7 +9,7 @@
 ## Members
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Timestamp</b></td><td><a href="Structures-IEC_TIMESTAMP">IEC_TIMESTAMP</a></td><td align="center"></td><td>Timestamp</td></tr>
 <tr><td><b>VelocityReference</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Path velocity &#91;mm/s](tangent) at 100%<br>• &lt;0: (default) - Do not change values<br>• ≥0: Change values according to input value</td></tr>
 <tr><td><b>AccelerationReference</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Path acceleration &#91;mm/s2] at 100%<br>• &lt;0: (default) - Do not change values<br>• ≥0: Change values according to input value</td></tr>

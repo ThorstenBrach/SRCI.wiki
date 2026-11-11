@@ -15,7 +15,7 @@
 ## Members
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>IsMoving</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 00: TRUE, when robot’s axes values change due to physical movement of axes</td></tr>
 <tr><td><b>PrimarySequencePaused</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 01: TRUE, when move commands buffered by the primary sequence are currently not processed</td></tr>
 <tr><td><b>InPrimaryPos</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 02: TRUE, when robot is moving in the primary sequence, FALSE when robot leaves its position by other means Switches back to TRUE in the following two scenarios: 1. During a change to the primary sequence the current TCP position is equal to<br>• position when the primary sequence was left<br>• target position of an interrupted move command of the primary sequence (see "ReturnToPrimary": "ReturnMode" "End position" chapter 6.3.11) 2. The primary sequence is active, and the buffer is empty while a new command is buffered by the primary sequence Independent of RA state</td></tr>

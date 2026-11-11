@@ -53,7 +53,7 @@ The names are the same in Structured Text and in Python (`MC_CalculateCartesianP
 ### Inputs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Execute</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>Start of the command at the rising edge</td></tr>
 <tr><td><b>Name</b></td><td><a href="Reference-ElementaryDataTypes">STRING(80)</a></td><td align="center">M</td><td>User defined command name</td></tr>
 <tr><td><b>ExecMode</b></td><td><a href="Enumerations-ExecutionMode">ExecutionMode</a><br>= <code>PARALLEL</code></td><td align="center"></td><td>Execution Mode</td></tr>
@@ -64,14 +64,14 @@ The names are the same in Structured Text and in Python (`MC_CalculateCartesianP
 ### In-outs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>AxesGroup</b></td><td><a href="Structures-AxesGroup">AxesGroup</a></td><td align="center">M</td><td>Robot assignment of function</td></tr>
 </table>
 
 ### Outputs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Done</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>The command has been completed successfully</td></tr>
 <tr><td><b>Busy</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>FB is being processed</td></tr>
 <tr><td><b>CommandBuffered</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>Command is transferred and confirmed by the RC</td></tr>
@@ -91,7 +91,7 @@ The names are the same in Structured Text and in Python (`MC_CalculateCartesianP
 ### ParCmd: CalculateCartesianPositionParCmd
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>FrameNo</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center"></td><td>Index of initial frame<br>• 0: WCS (default)<br>• 1..254: User frames</td></tr>
 <tr><td><b>TargetFrameNo</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center"></td><td>Index of target frame<br>• 0: WCS (default)<br>• 1..254: User frames</td></tr>
 <tr><td><b>CartesianPosition</b></td><td><a href="Structures-RobotCartesianPosition">RobotCartesianPosition</a></td><td align="center">M</td><td>Robot cartesian position.</td></tr>
@@ -102,7 +102,7 @@ The names are the same in Structured Text and in Python (`MC_CalculateCartesianP
 ### OutCmd: CalculateCartesianPositionOutCmd
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>TargetToolNoReturn</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center"></td><td>Index of target tool<br>• 0: Flange (default)<br>• 1..254: Tool frames</td></tr>
 <tr><td><b>TargetFrameNoReturn</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center"></td><td>Index of target frame<br>• 0: WCS<br>• 1..254: User frames</td></tr>
 <tr><td><b>CartesianPositionReturn</b></td><td><a href="Structures-RobotCartesianPosition">RobotCartesianPosition</a></td><td align="center"></td><td>Calculated cartesian position</td></tr>

@@ -9,7 +9,7 @@
 ## Members
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>FatalErrorClient</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Client reports a fatal error</td></tr>
 <tr><td><b>InvalidFrames</b></td><td><a href="Reference-ElementaryDataTypes">UDINT</a></td><td align="center"></td><td>Invalid frames counter</td></tr>
 <tr><td><b>Synchronized</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>PLC and RC are synchronized</td></tr>

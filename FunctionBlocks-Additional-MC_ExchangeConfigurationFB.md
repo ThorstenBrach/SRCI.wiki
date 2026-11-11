@@ -52,7 +52,7 @@ The names are the same in Structured Text and in Python (`MC_ExchangeConfigurati
 ### Inputs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Enable</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Set TRUE to activate / Set False to deactivate</td></tr>
 <tr><td><b>Name</b></td><td><a href="Reference-ElementaryDataTypes">STRING(80)</a></td><td align="center"></td><td>User defined command name</td></tr>
 <tr><td><b>ExecMode</b></td><td><a href="Enumerations-ExecutionMode">ExecutionMode</a><br>= <code>PARALLEL</code></td><td align="center"></td><td>Execution Mode</td></tr>
@@ -63,14 +63,14 @@ The names are the same in Structured Text and in Python (`MC_ExchangeConfigurati
 ### In-outs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>AxesGroup</b></td><td><a href="Structures-AxesGroup">AxesGroup</a></td><td align="center"></td><td>Robot assignment of function</td></tr>
 </table>
 
 ### Outputs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Enabled</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE while function is active</td></tr>
 <tr><td><b>Busy</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>FB is being processed</td></tr>
 <tr><td><b>CommandBuffered</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Command is transferred and confirmed by the RC</td></tr>
@@ -91,7 +91,7 @@ The names are the same in Structured Text and in Python (`MC_ExchangeConfigurati
 ### ParCmd: ExchangeConfigurationParCmd
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>LogLevel</b></td><td><a href="Enumerations-LogLevel">LogLevel</a></td><td align="center"></td><td>Defines up to which level of severity messages will be logged in the RC's server log</td></tr>
 <tr><td><b>WaitAtBlendingZone</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Defines blending behavior for single move commands. One of the optional modes must be supported.<br>• 0 (default): Move to end position Robot moves exactly the target position independently of the selected "BlendingMode"<br>• 1: Wait at blending parameter Robot stops its movement when the specified blending parameter is reached</td></tr>
 <tr><td><b>AllowSecSeqWhileSubprogram</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Allow a sequence switch from primary to secondary while a subprogram called via CallSubprogram (6.5.18) in the sequence is in progress</td></tr>
@@ -110,7 +110,7 @@ The names are the same in Structured Text and in Python (`MC_ExchangeConfigurati
 ### OutCmd: ExchangeConfigurationOutCmd
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>LengthACR</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td align="center"></td><td>Returns a metric of how many CMDs it can receive and manage at the same time</td></tr>
 <tr><td><b>HighestToolIndex</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center"></td><td>Highest index of available tools on the RC.</td></tr>
 <tr><td><b>HighestFrameIndex</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center"></td><td>Highest index of available frames on the RC.</td></tr>

@@ -9,7 +9,7 @@
 ## Members
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>CmdID</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td align="center"></td><td>Command Instance Identifier used to assign the CMD payload to a specific CMD instance</td></tr>
 <tr><td><b>Reserve</b></td><td><a href="Reference-ElementaryDataTypes">BYTE</a></td><td align="center"></td><td>Empty reserve byte</td></tr>
 <tr><td><b>FragmentAction</b></td><td><a href="Reference-ElementaryDataTypes">BYTE</a></td><td align="center"></td><td>Fragment Action Byte</td></tr>

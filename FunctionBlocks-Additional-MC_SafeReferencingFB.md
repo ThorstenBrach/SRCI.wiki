@@ -49,7 +49,7 @@ The names are the same in Structured Text and in Python (`MC_SafeReferencingFB()
 ### Inputs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Execute</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>Start of the command at the rising edge</td></tr>
 <tr><td><b>Name</b></td><td><a href="Reference-ElementaryDataTypes">STRING(80)</a></td><td align="center">M</td><td>User defined command name</td></tr>
 <tr><td><b>ExecMode</b></td><td><a href="Enumerations-ExecutionMode">ExecutionMode</a><br>= <code>SEQUENCE_PRIMARY</code></td><td align="center"></td><td>Execution Mode</td></tr>
@@ -62,14 +62,14 @@ The names are the same in Structured Text and in Python (`MC_SafeReferencingFB()
 ### In-outs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>AxesGroup</b></td><td><a href="Structures-AxesGroup">AxesGroup</a></td><td align="center">M</td><td>Robot assignment of function</td></tr>
 </table>
 
 ### Outputs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Done</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>The command has been completed successfully</td></tr>
 <tr><td><b>Busy</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>FB is being processed</td></tr>
 <tr><td><b>CommandBuffered</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>Command is transferred and confirmed by the RC</td></tr>
@@ -92,7 +92,7 @@ The names are the same in Structured Text and in Python (`MC_SafeReferencingFB()
 ### ParCmd: SafeReferencingParCmd
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>JointPosition</b></td><td><a href="Structures-RobotJointPosition">RobotJointPosition</a></td><td align="center">M</td><td>Absolute safe referencing position of the robot in joint position<br>• J1..J6: Position &#91;°] of the joints of the robot<br>• E1..E6: Position of the external axes</td></tr>
 <tr><td><b>MaximumDistance</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a><br>= <code>-1.0</code></td><td align="center">O</td><td>Maximum permissible distance &#91;mm] between the current TCP location and the target position defined via "JointPosition" (sphere around "JointPosition"):<br>• &lt;0 (default): Do not use a maximum distance<br>• 0: Current position and "JointPosition" must be identical<br>• &gt;0: Use the parameter value as maximum distance</td></tr>
 <tr><td><b>VelocityRate</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a><br>= <code>-1.0</code></td><td align="center">M</td><td>Velocity of the movement in % of nominal velocity<br>• &lt;0%: (default) - Use default velocity<br>• 0%:           - Use internal minimal velocity<br>• 100%:           - Use maximal reference velocity See chapter 5.5.7 Robot dynamics</td></tr>
@@ -108,7 +108,7 @@ The names are the same in Structured Text and in Python (`MC_SafeReferencingFB()
 ### OutCmd: SafeReferencingOutCmd
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Status</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center">M</td><td>Status of the referencing process:<br>• 0: Safe referencing not started<br>• 1: Safe referencing in progress<br>• 2: Referencing successfully completed for all required positions<br>• 3: Additional position needs to be referenced<br>• 4: Additional user input required</td></tr>
 </table>
 

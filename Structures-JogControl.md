@@ -9,7 +9,7 @@
 ## Members
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>X_J1_Pos</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Mode Frame : Movement in positive direction X of selected frame Mode Tool  : Movement in positive direction X of selected tool Mode Axes  : Movement in positive direction joint 1</td></tr>
 <tr><td><b>X_J1_Neg</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Mode Frame : Movement in negative direction X of selected frame Mode Tool  : Movement in negative direction X of selected tool Mode Axes  : Movement in negative direction joint 1</td></tr>
 <tr><td><b>Y_J2_Pos</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Mode Frame : Movement in positive direction Y of selected frame Mode Tool  : Movement in positive direction Y of selected tool Mode Axes  : Movement in positive direction joint 2</td></tr>

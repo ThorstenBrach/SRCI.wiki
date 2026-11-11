@@ -9,7 +9,7 @@
 ## Members
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>LowerLimit</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a><br>= <code>0</code></td><td align="center"></td><td>Relates to AreaType Axes. Negative work area limit for Joint<br>• 0 (default) : No work area restriction of joint if lower and upper limit are set to 0<br>• 16#FFFF_FFFF: No lower work area restrictions for Joint</td></tr>
 <tr><td><b>UpperLimit</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a><br>= <code>0</code></td><td align="center"></td><td>Relates to AreaType Axes. positive work area limit for Joint<br>• 0 (default) : No work area restriction of joint if lower and upper limit of are set to 0<br>• 16#FFFF_FFFF: No lower work area restrictions for Joint</td></tr>
 </table>

@@ -51,7 +51,7 @@ The names are the same in Structured Text and in Python (`MC_ReadActualPositionC
 ### Inputs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Enable</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Set TRUE to activate / Set False to deactivate</td></tr>
 <tr><td><b>Name</b></td><td><a href="Reference-ElementaryDataTypes">STRING(80)</a></td><td align="center"></td><td>User defined command name</td></tr>
 <tr><td><b>ExecMode</b></td><td><a href="Enumerations-ExecutionMode">ExecutionMode</a><br>= <code>PARALLEL</code></td><td align="center"></td><td>Execution Mode</td></tr>
@@ -62,14 +62,14 @@ The names are the same in Structured Text and in Python (`MC_ReadActualPositionC
 ### In-outs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>AxesGroup</b></td><td><a href="Structures-AxesGroup">AxesGroup</a></td><td align="center"></td><td>Robot assignment of function</td></tr>
 </table>
 
 ### Outputs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Enabled</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>TRUE while function is active</td></tr>
 <tr><td><b>Busy</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>FB is being processed</td></tr>
 <tr><td><b>OutCmd</b></td><td><a href="FunctionBlocks-Read-MC_ReadActualPositionCyclicFB#readactualpositioncyclicoutcmd">ReadActualPositionCyclicOutCmd</a></td><td align="center"></td><td>Results of the command, see <a href="#readactualpositioncyclicoutcmd">OutCmd</a></td></tr>
@@ -88,7 +88,7 @@ The names are the same in Structured Text and in Python (`MC_ReadActualPositionC
 ### ParCmd: ReadActualPositionCyclicParCmd
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>ReadCartesianPosition</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Set TRUE (default) to activate cyclic transmission of cartesian position without external axes</td></tr>
 <tr><td><b>ReadCartesianPositionExt</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Set TRUE to activate cyclic transmission of external axes values of cartesian position -  Default: False</td></tr>
 <tr><td><b>ToolNo</b></td><td><a href="Reference-ElementaryDataTypes">INT</a></td><td align="center"></td><td>Index of tool of returned position<br>• -1: Currently used tool on RC<br>• 0: Flange (default)<br>• 1..254: Tool frames</td></tr>
@@ -102,7 +102,7 @@ The names are the same in Structured Text and in Python (`MC_ReadActualPositionC
 ### OutCmd: ReadActualPositionCyclicOutCmd
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>ReadingCartesianPosition</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE, while the output CartesianPosition returns valid values</td></tr>
 <tr><td><b>ReadingCartesianPositionExt</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE, while the output ExtCartesianPosition returns valid values</td></tr>
 <tr><td><b>ReadingJointPosition</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE, while the output JointPosition returns valid values</td></tr>

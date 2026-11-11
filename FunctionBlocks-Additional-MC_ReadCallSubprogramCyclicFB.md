@@ -40,7 +40,7 @@ The names are the same in Structured Text and in Python (`MC_ReadCallSubprogramC
 ### Inputs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Enable</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Set TRUE to activate / Set False to deactivate</td></tr>
 <tr><td><b>Name</b></td><td><a href="Reference-ElementaryDataTypes">STRING(80)</a></td><td align="center"></td><td>User defined command name</td></tr>
 <tr><td><b>ExecMode</b></td><td><a href="Enumerations-ExecutionMode">ExecutionMode</a><br>= <code>PARALLEL</code></td><td align="center"></td><td>Execution Mode</td></tr>
@@ -51,14 +51,14 @@ The names are the same in Structured Text and in Python (`MC_ReadCallSubprogramC
 ### In-outs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>AxesGroup</b></td><td><a href="Structures-AxesGroup">AxesGroup</a></td><td align="center"></td><td>Robot assignment of function</td></tr>
 </table>
 
 ### Outputs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Enabled</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE while function is active</td></tr>
 <tr><td><b>Busy</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>FB is being processed</td></tr>
 <tr><td><b>OutCmd</b></td><td><a href="FunctionBlocks-Additional-MC_ReadCallSubprogramCyclicFB#readcallsubprogramcyclicoutcmd">ReadCallSubprogramCyclicOutCmd</a></td><td align="center"></td><td>Results of the command, see <a href="#readcallsubprogramcyclicoutcmd">OutCmd</a></td></tr>
@@ -83,7 +83,7 @@ The names are the same in Structured Text and in Python (`MC_ReadCallSubprogramC
 ### OutCmd: ReadCallSubprogramCyclicOutCmd
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Data</b></td><td>ARRAY[0..25] OF<br><a href="Reference-ElementaryDataTypes">BYTE</a></td><td align="center"></td><td>Cyclic input data of subprogram</td></tr>
 </table>
 

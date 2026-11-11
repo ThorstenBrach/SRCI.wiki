@@ -52,7 +52,7 @@ The names are the same in Structured Text and in Python (`MC_ReadServerLogFB().P
 ### Inputs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Execute</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>Start of the command at the rising edge</td></tr>
 <tr><td><b>Name</b></td><td><a href="Reference-ElementaryDataTypes">STRING(80)</a></td><td align="center">M</td><td>User defined command name</td></tr>
 <tr><td><b>ExecMode</b></td><td><a href="Enumerations-ExecutionMode">ExecutionMode</a><br>= <code>PARALLEL</code></td><td align="center"></td><td>Execution Mode</td></tr>
@@ -63,7 +63,7 @@ The names are the same in Structured Text and in Python (`MC_ReadServerLogFB().P
 ### In-outs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>AxesGroup</b></td><td><a href="Structures-AxesGroup">AxesGroup</a></td><td align="center">M</td><td>Robot assignment of function</td></tr>
 <tr><td><b>LogFile</b></td><td>ARRAY[*] OF<br><a href="Reference-ElementaryDataTypes">STRING(LOG_LINE_LEN)</a></td><td align="center"></td><td>Requested log file: one log line per element</td></tr>
 </table>
@@ -71,7 +71,7 @@ The names are the same in Structured Text and in Python (`MC_ReadServerLogFB().P
 ### Outputs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Done</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>The command has been completed successfully</td></tr>
 <tr><td><b>Busy</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>FB is being processed</td></tr>
 <tr><td><b>CommandBuffered</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>Command is transferred and confirmed by the RC</td></tr>
@@ -91,7 +91,7 @@ The names are the same in Structured Text and in Python (`MC_ReadServerLogFB().P
 ### ParCmd: ReadServerLogParCmd
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>ServerLogID</b></td><td><a href="Reference-ElementaryDataTypes">INT</a><br>= <code>-1</code></td><td align="center">M</td><td>ID of the requested server log<br>• -1 (default): latest server log<br>• 0: oldest server log (SRCI SDK 1.1; spec table 6-119: 1)<br>• &gt;0: server log with this ID (OutCmd.ServerLogID of CreateServerLog)</td></tr>
 <tr><td><b>StartLine</b></td><td><a href="Reference-ElementaryDataTypes">UDINT</a><br>= <code>1</code></td><td align="center">M</td><td>First log line of the requested log that is transferred to the PLC (1: log header)</td></tr>
 <tr><td><b>ContextFilter</b></td><td>ARRAY[0..9] OF<br><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center">M</td><td>Only log lines of these contexts (spec table 6-118); all 0: no filter</td></tr>
@@ -104,7 +104,7 @@ The names are the same in Structured Text and in Python (`MC_ReadServerLogFB().P
 ### OutCmd: ReadServerLogOutCmd
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>AvailableLogLines</b></td><td><a href="Reference-ElementaryDataTypes">UDINT</a></td><td align="center"></td><td>Total number of log lines in the requested log</td></tr>
 <tr><td><b>AvailableFilteredLogLines</b></td><td><a href="Reference-ElementaryDataTypes">UDINT</a></td><td align="center"></td><td>Number of log lines in the requested log after the ContextFilter</td></tr>
 <tr><td><b>ReceivedLogLines</b></td><td><a href="Reference-ElementaryDataTypes">UDINT</a></td><td align="center">M</td><td>Number of log lines received and stored in LogFile (spec table 6-120: USINT)</td></tr>

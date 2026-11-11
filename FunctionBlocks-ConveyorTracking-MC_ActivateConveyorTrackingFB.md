@@ -57,7 +57,7 @@ The names are the same in Structured Text and in Python (`MC_ActivateConveyorTra
 ### Inputs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Enable</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>Set TRUE to activate / Set False to deactivate</td></tr>
 <tr><td><b>Name</b></td><td><a href="Reference-ElementaryDataTypes">STRING(80)</a></td><td align="center">M</td><td>User defined command name</td></tr>
 <tr><td><b>ExecMode</b></td><td><a href="Enumerations-ExecutionMode">ExecutionMode</a><br>= <code>CONTINUOUS</code></td><td align="center"></td><td>Execution Mode</td></tr>
@@ -68,14 +68,14 @@ The names are the same in Structured Text and in Python (`MC_ActivateConveyorTra
 ### In-outs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>AxesGroup</b></td><td><a href="Structures-AxesGroup">AxesGroup</a></td><td align="center">M</td><td>Robot assignment of function</td></tr>
 </table>
 
 ### Outputs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Enabled</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE while function is active</td></tr>
 <tr><td><b>Valid</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE, while the following outputs return valid values:<br>• TrackingStatusByte<br>• RCEncoderValue</td></tr>
 <tr><td><b>Busy</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>FB is being processed</td></tr>
@@ -97,7 +97,7 @@ The names are the same in Structured Text and in Python (`MC_ActivateConveyorTra
 ### ParCmd: ActivateConveyorTrackingParCmd
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>ConveyorNo</b></td><td><a href="Reference-ElementaryDataTypes">SINT</a></td><td align="center">M</td><td>Index of assigned conveyor</td></tr>
 <tr><td><b>ConnectionMode</b></td><td><a href="Enumerations-ConnectionMode">ConnectionMode</a><br>= <code>RC_CONNECTED</code>&nbsp;¹</td><td align="center">M</td><td>Specifies encoder connection setup (at least one option must be supported)</td></tr>
 <tr><td><b>PLCEncoderValue</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center">M</td><td>Relates to "ConnectionMode" 1 – "PLC connected": Value of the encoder connected to the conveyor belt</td></tr>
@@ -108,7 +108,7 @@ The names are the same in Structured Text and in Python (`MC_ActivateConveyorTra
 ### OutCmd: ActivateConveyorTrackingOutCmd
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>TrackingStatus</b></td><td><a href="Structures-TrackingStatus">TrackingStatus</a></td><td align="center"></td><td>Current status of "ConveyorTracking" according to Table 6-432</td></tr>
 <tr><td><b>RCEncoderValue</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center">M</td><td>Relates to "ConnectionMode" 1 – "RC connected": Traveled distance of assigned conveyor since ConveyorTracking has been activated (offset)</td></tr>
 </table>

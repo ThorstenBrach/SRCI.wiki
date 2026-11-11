@@ -9,7 +9,7 @@
 ## Members
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>SRCIVersion</b></td><td><a href="Structures-VersionStruct">VersionStruct</a></td><td align="center"></td><td>Version of SRCI specification Bit 0-4 : Minor version = Features        (0..31) Bit 5-7 : Major version = Breaking change (0..07)</td></tr>
 <tr><td><b>FastStop</b></td><td><a href="Reference-ElementaryDataTypes">BYTE</a></td><td align="center"></td><td>Fast stop trigger</td></tr>
 <tr><td><b>LifeSign</b></td><td><a href="Reference-ElementaryDataTypes">BYTE</a></td><td align="center"></td><td>Connection alive signal</td></tr>

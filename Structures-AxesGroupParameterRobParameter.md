@@ -9,7 +9,7 @@
 ## Members
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>RobotName</b></td><td><a href="Reference-ElementaryDataTypes">STRING(20)</a></td><td align="center"></td><td>User defined robot name</td></tr>
 <tr><td><b>LengthACR</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a><br>= <code>50</code></td><td align="center"></td><td>Returns a metric of how many CMDs it can receive and manage at the same time must be initialized with a value &gt; 3, because during the interface initialization at least 3 commands are executed after ReadRobotData command the value is set to the correct ACR length wich is supported by the RC.</td></tr>
 <tr><td><b>HighestToolIndex</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center"></td><td>Highest index of available tools on the RC.</td></tr>

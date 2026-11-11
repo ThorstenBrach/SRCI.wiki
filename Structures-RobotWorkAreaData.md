@@ -9,7 +9,7 @@
 ## Members
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Timestamp</b></td><td><a href="Structures-IEC_TIMESTAMP">IEC_TIMESTAMP</a></td><td align="center"></td><td>Timestamp</td></tr>
 <tr><td><b>AreaType</b></td><td><a href="Enumerations-AreaType">AreaType</a><br>= <code>AXES</code>&nbsp;¹</td><td align="center"></td><td>Defines type of work area</td></tr>
 <tr><td><b>AreaMode</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a><br>= <code>FALSE</code></td><td align="center"></td><td>Defines violation condition<br>• FALSE (default) : Robot must not leave defined area<br>• TRUE            : Robot must not enter defined area</td></tr>

@@ -595,7 +595,7 @@ class Wiki:
 
     PARAM_COLS = ["name", "type", "mo", "description"]
     # the same widths in every parameter and member table of the wiki (98 % of the names and types fit)
-    PARAM_HEAD = [("Name", 190), ("Type = default", 210), ("M/O", 40), ("Description", None)]
+    PARAM_HEAD = [("Name", 180), ("Type = default", 235), ("M/O", 40), ("Description", None)]
 
     def param_rows(self, vs: list[Var], mo: dict[str, str], defaults: bool = True, member: bool = False) -> list[dict[str, str]]:
         rows = []

@@ -53,7 +53,7 @@ The names are the same in Structured Text and in Python (`MC_MoveSuperImposedDyn
 ### Inputs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Enable</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>Start of the command at the rising edge</td></tr>
 <tr><td><b>Name</b></td><td><a href="Reference-ElementaryDataTypes">STRING(80)</a></td><td align="center">M</td><td>User defined command name</td></tr>
 <tr><td><b>ExecMode</b></td><td><a href="Enumerations-ExecutionMode">ExecutionMode</a><br>= <code>SEQUENCE_PRIMARY</code></td><td align="center"></td><td>Execution Mode</td></tr>
@@ -64,14 +64,14 @@ The names are the same in Structured Text and in Python (`MC_MoveSuperImposedDyn
 ### In-outs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>AxesGroup</b></td><td><a href="Structures-AxesGroup">AxesGroup</a></td><td align="center">M</td><td>Robot assignment of function</td></tr>
 </table>
 
 ### Outputs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Enabled</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>TRUE, when function is enabled and continuously reads the input parameters.</td></tr>
 <tr><td><b>Busy</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>FB is being processed</td></tr>
 <tr><td><b>CommandBuffered</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>Command is transferred and confirmed by the RC</td></tr>
@@ -93,7 +93,7 @@ The names are the same in Structured Text and in Python (`MC_MoveSuperImposedDyn
 ### ParCmd: MoveSuperImposedDynamicParCmd
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Offset</b></td><td><a href="Structures-RobotCartesianPosition">RobotCartesianPosition</a></td><td align="center">M</td><td>Additional distance and orientation for superimposed positioning</td></tr>
 <tr><td><b>ReferenceType</b></td><td><a href="Enumerations-ReferenceType">ReferenceType</a><br>= <code>TOOL</code>&nbsp;¹</td><td align="center">M</td><td>Defines type of reference coordinate system of the offset position.</td></tr>
 <tr><td><b>VelocityDiffRate</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center">M</td><td>Value of the maximum velocity difference of the additional motion (not necessary reached).<br>• &gt; 0% Use specified value.<br>• ≤ 0% Use the velocity defined by the move command that is superimposed. If no motion is active, use internal minimal velocity. (default) See chapter 5.5.7 Robot dynamics</td></tr>
@@ -110,7 +110,7 @@ The names are the same in Structured Text and in Python (`MC_MoveSuperImposedDyn
 ### OutCmd: MoveSuperImposedDynamicOutCmd
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>RemainingDistance</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center">O</td><td>Distance-to-go &#91;mm] of the current job<br>• -1: No valid value because move command is not yet active (valid values are pending) or not supported by RC<br>• &gt;0: Actual distance between current and target position<br>• 0: Target position reached</td></tr>
 <tr><td><b>Progress</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center">O</td><td>Percentage of already traversed superimposed offset. If not supported : • -1</td></tr>
 <tr><td><b>OffsetReached</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>TRUE if the offset for superimposed positioning is reached.</td></tr>

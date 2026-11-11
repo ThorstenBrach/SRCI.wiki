@@ -60,7 +60,7 @@ The names are the same in Structured Text and in Python (`MC_SetTriggerLimitFB()
 ### Inputs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Execute</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>Start of the command at the rising edge</td></tr>
 <tr><td><b>Name</b></td><td><a href="Reference-ElementaryDataTypes">STRING(80)</a></td><td align="center">M</td><td>User defined command name</td></tr>
 <tr><td><b>ExecMode</b></td><td><a href="Enumerations-ExecutionMode">ExecutionMode</a><br>= <code>PARALLEL</code></td><td align="center"></td><td>Execution Mode</td></tr>
@@ -72,14 +72,14 @@ The names are the same in Structured Text and in Python (`MC_SetTriggerLimitFB()
 ### In-outs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>AxesGroup</b></td><td><a href="Structures-AxesGroup">AxesGroup</a></td><td align="center">M</td><td>Robot assignment of function</td></tr>
 </table>
 
 ### Outputs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Done</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>The command has been completed successfully</td></tr>
 <tr><td><b>Valid</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>TRUE, while the following outputs return valid values:<br>• Data</td></tr>
 <tr><td><b>Busy</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>FB is being processed</td></tr>
@@ -101,7 +101,7 @@ The names are the same in Structured Text and in Python (`MC_SetTriggerLimitFB()
 ### ParCmd: SetTriggerLimitParCmd
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>TriggerMode</b></td><td><a href="Enumerations-TriggerModeLimit">TriggerModeLimit</a><br>= <code>INVALID</code>&nbsp;¹</td><td align="center">M</td><td>Specifies the trigger event by exceeding of the following limit values (one of the following options must be supported)</td></tr>
 <tr><td><b>EvaluateStartCondition</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Determines whether the start condition is evaluated or not.<br>• FALSE: Start condition is not evaluated (default).<br>• TRUE: Start condition is evaluated</td></tr>
 <tr><td><b>Data_1</b></td><td>ARRAY[0..11] OF<br><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center">M</td><td>If the tolerance limits for the respective actual data values from the RC are exceeded, the Action function that will be executed. For "TriggerMode" 1, 2 and 4 the tolerance limits must be entered as follows:<br>• &#91;0..5]: relates to axes 1 to 6<br>• &#91;6..11]: relates to external axes 1 to 6. For "TriggerMode" 3 the tolerance limits must be entered as follows:<br>• &#91;0]: Following Error in mm.<br>• &#91;1..11]: Undefined and not relevant. For all array entries default: 999999</td></tr>
@@ -115,7 +115,7 @@ The names are the same in Structured Text and in Python (`MC_SetTriggerLimitFB()
 ### OutCmd: SetTriggerLimitOutCmd
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>OriginID</b></td><td><a href="Reference-ElementaryDataTypes">INT</a></td><td align="center">M</td><td>Unique system-generated ID of the "Action" when the function is triggered.<br>• &gt;0: The "Action" is started by the trigger function with identical FollowID.<br>• &lt;0: The "Action" is stopped by the trigger function with identical FollowID. For more information see chapter 5.5.12.4 EmitterID, ListenerID, FollowID and OriginID</td></tr>
 <tr><td><b>InvocationCounter</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center">M</td><td>Relates to ListenerID &gt;0 Number of successful trigger -based command invocations For more information refer to chapter 5.5.12.4.</td></tr>
 <tr><td><b>FollowID</b></td><td><a href="Reference-ElementaryDataTypes">DINT</a></td><td align="center">M</td><td>Unique system-generated ID of the trigger function when the function is called by user. For more information see chapter 5.5.12.4.</td></tr>

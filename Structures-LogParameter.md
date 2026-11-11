@@ -9,7 +9,7 @@
 ## Members
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>CreateCmd</b></td><td><a href="Enumerations-LogLevel">LogLevel</a></td><td align="center"></td><td>Log level setting for creating commands</td></tr>
 <tr><td><b>UpdateCmd</b></td><td><a href="Enumerations-LogLevel">LogLevel</a></td><td align="center"></td><td>Log level setting for updating commands</td></tr>
 <tr><td><b>GenSeq</b></td><td><a href="Enumerations-LogLevel">LogLevel</a></td><td align="center"></td><td>Log level setting for generating sequence</td></tr>

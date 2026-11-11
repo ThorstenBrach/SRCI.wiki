@@ -9,7 +9,7 @@
 ## Members
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>X</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Force on the X-Axis</td></tr>
 <tr><td><b>Y</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Force on the Y-Axis</td></tr>
 <tr><td><b>Z</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Force on the Z-Axis</td></tr>

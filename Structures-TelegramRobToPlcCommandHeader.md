@@ -9,7 +9,7 @@
 ## Members
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>ParSeq</b></td><td><a href="Reference-ElementaryDataTypes">BYTE</a></td><td align="center"></td><td>Parameter squence</td></tr>
 <tr><td><b>State</b></td><td><a href="Enumerations-CmdMessageState">CmdMessageState</a><br>= <code>EMPTY</code>&nbsp;¹</td><td align="center"></td><td>message Staet</td></tr>
 <tr><td><b>AlarmMessageSeverity</b></td><td><a href="Reference-ElementaryDataTypes">SINT</a></td><td align="center"></td><td>Alarm Message Severity</td></tr>

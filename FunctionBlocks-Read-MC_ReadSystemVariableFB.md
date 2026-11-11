@@ -54,7 +54,7 @@ The names are the same in Structured Text and in Python (`MC_ReadSystemVariableF
 ### Inputs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Execute</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>Start of the command at the rising edge</td></tr>
 <tr><td><b>Name</b></td><td><a href="Reference-ElementaryDataTypes">STRING(80)</a></td><td align="center">M</td><td>User defined command name</td></tr>
 <tr><td><b>ExecMode</b></td><td><a href="Enumerations-ExecutionMode">ExecutionMode</a><br>= <code>PARALLEL</code></td><td align="center"></td><td>Execution Mode</td></tr>
@@ -67,14 +67,14 @@ The names are the same in Structured Text and in Python (`MC_ReadSystemVariableF
 ### In-outs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>AxesGroup</b></td><td><a href="Structures-AxesGroup">AxesGroup</a></td><td align="center">M</td><td>Robot assignment of function</td></tr>
 </table>
 
 ### Outputs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Done</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>The command has been completed successfully</td></tr>
 <tr><td><b>Valid</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE, while the following outputs return valid values:<br>• DataType<br>• Data_0<br>• Data_1<br>• Data_2<br>• Data_3<br>• Data_4<br>• Data_5<br>• Data_6<br>• Data_7</td></tr>
 <tr><td><b>Busy</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>FB is being processed</td></tr>
@@ -98,7 +98,7 @@ The names are the same in Structured Text and in Python (`MC_ReadSystemVariableF
 ### ParCmd: ReadSystemVariableParCmd
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>RCParameter</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>Defines the parameter list which should be used:<br>• FALSE: Standardized parameter list (default):<br>• Read parameters on the RC based on a standardized parameter list<br>• TRUE: Manufacturer specific parameter list:<br>• Read parameters on the RC based on robot manufacturers-specific parameter lists</td></tr>
 <tr><td><b>ParameterID</b></td><td>ARRAY[0..7] OF<br><a href="Reference-ElementaryDataTypes">UINT</a></td><td align="center">M</td><td>Requested parameter ID in selected parameter list.<br>• 0: undefined (default)<br>• 1..65 535: Parameter ID</td></tr>
 <tr><td><b>SubParameterID</b></td><td>ARRAY[0..7] OF<br><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center">M</td><td>ID of the requested sub parameter in selected parameter list.<br>• 0: ID 0 (default) (relates only to parameters without sub parameters)<br>• 1..255: Indices 1 to 255 (relates only to parameters with sub parameters)</td></tr>
@@ -110,7 +110,7 @@ The names are the same in Structured Text and in Python (`MC_ReadSystemVariableF
 ### OutCmd: ReadSystemVariableOutCmd
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>OriginID</b></td><td><a href="Reference-ElementaryDataTypes">INT</a></td><td align="center">M</td><td>Unique system-generated ID of the "Action" when the function is triggered.<br>• &gt;0: The "Action" is started by the trigger function with identical FollowID.<br>• &lt;0: The "Action" is stopped by the trigger function with identical FollowID. For more information see chapter 5.5.12.4 EmitterID, ListenerID, FollowID and OriginID</td></tr>
 <tr><td><b>InvocationCounter</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center">M</td><td>Relates to ListenerID &gt;0 Number of successful trigger -based command invocations For more information refer to chapter 5.5.12.4.</td></tr>
 <tr><td><b>DataType</b></td><td>ARRAY[0..7] OF<br><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center">M</td><td>Parameter data type as specified in Table 6-613.</td></tr>

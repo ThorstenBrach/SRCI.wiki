@@ -9,7 +9,7 @@
 ## Members
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Reserved</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Byte 00 - Bit 0</td></tr>
 <tr><td><b>ReadRobotData</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a><br>= <code>TRUE</code></td><td align="center"></td><td>Byte 00 - Bit 1 -&gt; must be initialized with true, because this command is part of the interface initialization</td></tr>
 <tr><td><b>EnableRobot</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Byte 00 - Bit 2</td></tr>

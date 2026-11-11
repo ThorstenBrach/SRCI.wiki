@@ -9,7 +9,7 @@
 ## Members
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Timestamp</b></td><td><a href="Structures-IEC_TIMESTAMP">IEC_TIMESTAMP</a></td><td align="center"></td><td>Timestamp</td></tr>
 <tr><td><b>J1LowerLimit</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Negative software limit for Joint J1 &#91;mm/°]</td></tr>
 <tr><td><b>J1UpperLimit</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Positive software limit for Joint J1 &#91;mm/°]</td></tr>

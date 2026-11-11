@@ -9,7 +9,7 @@
 ## Members
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Timestamp</b></td><td><a href="Structures-SystemTime">SystemTime</a></td><td align="center"></td><td>Timestamp</td></tr>
 <tr><td><b>State</b></td><td><a href="Enumerations-BufferStateRsp">BufferStateRsp</a><br>= <code>EMPTY</code>&nbsp;¹</td><td align="center"></td><td></td></tr>
 <tr><td><b>Payload</b></td><td>ARRAY[0..RESPONSE_PAYLOAD_MAX] OF<br><a href="Reference-ElementaryDataTypes">BYTE</a></td><td align="center"></td><td>Payload defined by type per CMD definition. Processed by Appl. Layer Task.</td></tr>

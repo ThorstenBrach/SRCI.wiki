@@ -9,7 +9,7 @@
 ## Members
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>InSync</b></td><td><a href="Structures-AxesGroupStateSyncState">AxesGroupStateSyncState</a></td><td align="center"></td><td>Synchronisation state of the datasets</td></tr>
 <tr><td><b>UnSyncNo</b></td><td><a href="Structures-AxesGroupStateSyncStateNo">AxesGroupStateSyncStateNo</a></td><td align="center"></td><td>Number of the dataset which has been changed locally</td></tr>
 </table>

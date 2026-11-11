@@ -55,7 +55,7 @@ The names are the same in Structured Text and in Python (`MC_ReturnToPrimaryFB()
 ### Inputs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Enable</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>Activate ReturnToPrimary</td></tr>
 <tr><td><b>Name</b></td><td><a href="Reference-ElementaryDataTypes">STRING(80)</a></td><td align="center">M</td><td>User defined command name</td></tr>
 <tr><td><b>ExecMode</b></td><td><a href="Enumerations-ExecutionMode">ExecutionMode</a><br>= <code>SEQUENCE_PRIMARY</code></td><td align="center"></td><td>Execution Mode</td></tr>
@@ -66,14 +66,14 @@ The names are the same in Structured Text and in Python (`MC_ReturnToPrimaryFB()
 ### In-outs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>AxesGroup</b></td><td><a href="Structures-AxesGroup">AxesGroup</a></td><td align="center">M</td><td>Robot assignment of function</td></tr>
 </table>
 
 ### Outputs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Done</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>The command has been completed successfully</td></tr>
 <tr><td><b>Busy</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>FB is being processed</td></tr>
 <tr><td><b>CommandBuffered</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>Command is transferred and confirmed by the RC</td></tr>
@@ -96,7 +96,7 @@ The names are the same in Structured Text and in Python (`MC_ReturnToPrimaryFB()
 ### ParCmd: ReturnToPrimaryParCmd
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>ReturnMode</b></td><td><a href="Enumerations-ReturnMode">ReturnMode</a><br>= <code>INTERRUPT_POSITION</code>&nbsp;¹</td><td align="center">M</td><td>Defines target position when function is executed:<br>• 0: Interrupt position (default) - Returns to position active,  when interrupt was executed<br>• 1: End position                 - Returns to target position of interrupted segment</td></tr>
 <tr><td><b>VelocityRate</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a><br>= <code>-1.0</code></td><td align="center">M</td><td>TCP velocity in % of nominal velocity<br>• &lt;0%: (default) - Use default velocity<br>• 0%:           - Use internal minimal velocity<br>• 100%:           - Use maximal reference velocity See chapter 5.5.7 Robot dynamics</td></tr>
 <tr><td><b>AccelerationRate</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a><br>= <code>-1.0</code></td><td align="center">M</td><td>Acceleration for movement in % of nominal acceleration<br>• &lt;0%: (default) - Use default acceleration<br>• 0%:           - Use internal minimal acceleration<br>• 100%:           - Use maximal reference acceleration See chapter 5.5.7 Robot dynamics</td></tr>
@@ -115,7 +115,7 @@ The names are the same in Structured Text and in Python (`MC_ReturnToPrimaryFB()
 ### OutCmd: ReturnToPrimaryOutCmd
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>RemainingDistance</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center">O</td><td>Distance-to-go of the current job.<br>• -1: No valid value because move command is not yet active (valid values are pending) or not supported by RC<br>• &gt;0: Actual distance between current and target position<br>• 0: Target position reached</td></tr>
 <tr><td><b>Progress</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center">O</td><td>Percentage of already traversed distance of current job. If not supported : • -1</td></tr>
 <tr><td><b>PrimaryPosToolNo</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center">M</td><td>Tool index of target position of ReturnToPrimary<br>• 0: Flange<br>• 1..254: Tool frames</td></tr>

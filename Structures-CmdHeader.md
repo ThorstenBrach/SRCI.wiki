@@ -9,7 +9,7 @@
 ## Members
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>CmdTyp</b></td><td><a href="Enumerations-CmdType">CmdType</a><br>= <code>RobotTask</code>&nbsp;¹</td><td align="center"></td><td>Type of command - For more information see chapter 5.6.4.</td></tr>
 <tr><td><b>ExecMode</b></td><td><a href="Enumerations-ExecutionMode">ExecutionMode</a><br>= <code>SEQUENCE_PRIMARY</code>&nbsp;¹</td><td align="center"></td><td>Specifies target buffer and processing behavior - For more information see chapter 5.6.4.5</td></tr>
 <tr><td><b>ParSeq</b></td><td><a href="Reference-ElementaryDataTypes">BYTE</a></td><td align="center"></td><td>Parameter Sequence, used to identify sets of CMD parameter</td></tr>

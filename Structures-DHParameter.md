@@ -9,7 +9,7 @@
 ## Members
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Alpha</b></td><td>ARRAY[0..6] OF<br><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>DH parameter α for each joint - 0 If not supported</td></tr>
 <tr><td><b>A</b></td><td>ARRAY[0..6] OF<br><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>DH parameters A for each joint - 0 If not supported</td></tr>
 <tr><td><b>D</b></td><td>ARRAY[0..6] OF<br><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>DH parameters D for each joint - 0 If not supported</td></tr>

@@ -63,7 +63,7 @@ The names are the same in Structured Text and in Python (`MC_SetTriggerErrorFB()
 ### Inputs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Execute</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>Start of the command at the rising edge</td></tr>
 <tr><td><b>Name</b></td><td><a href="Reference-ElementaryDataTypes">STRING(80)</a></td><td align="center">M</td><td>User defined command name</td></tr>
 <tr><td><b>ExecMode</b></td><td><a href="Enumerations-ExecutionMode">ExecutionMode</a><br>= <code>PARALLEL</code></td><td align="center"></td><td>Execution Mode</td></tr>
@@ -75,14 +75,14 @@ The names are the same in Structured Text and in Python (`MC_SetTriggerErrorFB()
 ### In-outs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>AxesGroup</b></td><td><a href="Structures-AxesGroup">AxesGroup</a></td><td align="center">M</td><td>Robot assignment of function</td></tr>
 </table>
 
 ### Outputs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Done</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>The command has been completed successfully</td></tr>
 <tr><td><b>Busy</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>FB is being processed</td></tr>
 <tr><td><b>CommandBuffered</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>Command is transferred and confirmed by the RC</td></tr>
@@ -103,7 +103,7 @@ The names are the same in Structured Text and in Python (`MC_SetTriggerErrorFB()
 ### ParCmd: SetTriggerErrorParCmd
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Mode</b></td><td><a href="Enumerations-ErrorTriggerMode">ErrorTriggerMode</a><br>= <code>ANY_COMMAND</code>&nbsp;¹</td><td align="center">M</td><td>Defines error origin through which the associated Action will be triggered</td></tr>
 <tr><td><b>MessageCodes</b></td><td>ARRAY[0..MESSAGE_CODES_MAX] OF<br><a href="Reference-ElementaryDataTypes">DWORD</a></td><td align="center">M</td><td>Defines message codes through which the associated Action will be triggered (relates to Mode 6 and 7)</td></tr>
 <tr><td><b>IncludeParameterValidation</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Defines if parametrization messages are included (relates to Mode 0 to 5)<br>• FALSE (default): Do not include incorrect parametrization<br>• TRUE: Include incorrect parametrization</td></tr>
@@ -116,7 +116,7 @@ The names are the same in Structured Text and in Python (`MC_SetTriggerErrorFB()
 ### OutCmd: SetTriggerErrorOutCmd
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>OriginID</b></td><td><a href="Reference-ElementaryDataTypes">INT</a></td><td align="center">M</td><td>Unique system-generated ID of the "Action" when the function is triggered.<br>• &gt;0: The "Action" is started by the trigger function with identical FollowID.<br>• &lt;0: The "Action" is stopped by the trigger function with identical FollowID. For more information see chapter 5.5.12.4 EmitterID, ListenerID, FollowID and OriginID</td></tr>
 <tr><td><b>InvocationCounter</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center">M</td><td>Relates to ListenerID &gt;0 Number of successful trigger -based command invocations For more information refer to chapter 5.5.12.4.</td></tr>
 <tr><td><b>FollowID</b></td><td><a href="Reference-ElementaryDataTypes">DINT</a></td><td align="center">M</td><td>Unique system-generated ID of the trigger function when the function is called by user. For more information see chapter 5.5.12.4.</td></tr>

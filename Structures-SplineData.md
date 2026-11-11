@@ -9,7 +9,7 @@
 ## Members
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Position</b></td><td><a href="Structures-RobotCartesianPosition">RobotCartesianPosition</a></td><td align="center"></td><td>Absolute target coordinates in the selected coordinate system (see ToolNo and FrameNo).</td></tr>
 <tr><td><b>VelocityRate</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>TCP velocity in % of nominal velocity.<br>• &lt;0% : Use default velocity (default)<br>• 0% : Use internal minimal velocity<br>• 100% : Use maximal reference velocity<br>• See chapter 5.5.7 Robot dynamics</td></tr>
 <tr><td><b>AccelerationRate</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Acceleration for movement in % of nominal acceleration.<br>• &lt;0% : Use default acceleration (default)<br>• 0% : Use internal minimal acceleration<br>• 100% : Use maximal reference acceleration<br>• See chapter 5.5.7 Robot dynamics</td></tr>

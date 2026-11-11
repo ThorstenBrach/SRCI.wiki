@@ -49,7 +49,7 @@ The names are the same in Structured Text and in Python (`MC_UnitMeasurementFB()
 ### Inputs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Enable</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>Set TRUE to activate / Set False to deactivate</td></tr>
 <tr><td><b>Name</b></td><td><a href="Reference-ElementaryDataTypes">STRING(80)</a></td><td align="center">M</td><td>User defined command name</td></tr>
 <tr><td><b>ExecMode</b></td><td><a href="Enumerations-ExecutionMode">ExecutionMode</a><br>= <code>PARALLEL</code></td><td align="center"></td><td>Execution Mode</td></tr>
@@ -60,14 +60,14 @@ The names are the same in Structured Text and in Python (`MC_UnitMeasurementFB()
 ### In-outs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>AxesGroup</b></td><td><a href="Structures-AxesGroup">AxesGroup</a></td><td align="center">M</td><td>Robot assignment of function</td></tr>
 </table>
 
 ### Outputs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Enabled</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>TRUE while function is active</td></tr>
 <tr><td><b>Busy</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>FB is being processed</td></tr>
 <tr><td><b>CommandBuffered</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>Command is transferred and confirmed by the RC</td></tr>
@@ -88,7 +88,7 @@ The names are the same in Structured Text and in Python (`MC_UnitMeasurementFB()
 ### ParCmd: UnitMeasurementParCmd
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>TriggerMode</b></td><td><a href="Enumerations-TriggerModeMeasurement">TriggerModeMeasurement</a><br>= <code>NO_TRIGGER</code>&nbsp;¹</td><td align="center">M</td><td>Reaction type of measurement in relation to the trigger signal with the "ListenerID &gt; 0" (at least one option must be supported):</td></tr>
 <tr><td><b>NewMeasurement</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>Relates to "TriggerMode" "No trigger related behavior". Set TRUE to start first measurement. Set TRUE again to receive new result data referring to previous rising edge of NewMeasurement.</td></tr>
 <tr><td><b>MeasuringMode</b></td><td><a href="Enumerations-MeasuringUnitMode">MeasuringUnitMode</a><br>= <code>VECTOR_LENGTH</code>&nbsp;¹</td><td align="center">M</td><td>Type of measurement (at least one option must be supported). If the parameter is changed during the active measurement, the RC returns an error</td></tr>
@@ -100,7 +100,7 @@ The names are the same in Structured Text and in Python (`MC_UnitMeasurementFB()
 ### OutCmd: UnitMeasurementOutCmd
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>MeasurementActive</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>TRUE, while the measurement is active.</td></tr>
 <tr><td><b>Result</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center">M</td><td>Measurement result depending on the measurement type setting of the "MeasuringMode".</td></tr>
 <tr><td><b>OriginID</b></td><td><a href="Reference-ElementaryDataTypes">INT</a></td><td align="center">M</td><td>Unique system-generated ID of the "Action" when the function is triggered.<br>• &gt;0: The "Action" is started by the trigger function with identical FollowID.<br>• &lt;0: The "Action" is stopped by the trigger function with identical FollowID. For more information see chapter 5.5.12.4 EmitterID, ListenerID, FollowID and OriginID</td></tr>

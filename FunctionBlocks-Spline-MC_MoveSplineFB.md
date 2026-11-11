@@ -53,7 +53,7 @@ The names are the same in Structured Text and in Python (`MC_MoveSplineFB().ParC
 ### Inputs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Execute</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>Start of the command at the rising edge</td></tr>
 <tr><td><b>Name</b></td><td><a href="Reference-ElementaryDataTypes">STRING(80)</a></td><td align="center">M</td><td>User defined command name</td></tr>
 <tr><td><b>ExecMode</b></td><td><a href="Enumerations-ExecutionMode">ExecutionMode</a><br>= <code>SEQUENCE_PRIMARY</code></td><td align="center"></td><td>Execution Mode</td></tr>
@@ -66,14 +66,14 @@ The names are the same in Structured Text and in Python (`MC_MoveSplineFB().ParC
 ### In-outs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>AxesGroup</b></td><td><a href="Structures-AxesGroup">AxesGroup</a></td><td align="center"></td><td>Robot assignment of function</td></tr>
 </table>
 
 ### Outputs
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Done</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>The command has been completed successfully</td></tr>
 <tr><td><b>Busy</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>FB is being processed</td></tr>
 <tr><td><b>CommandBuffered</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>Command is transferred and confirmed by the RC</td></tr>
@@ -96,7 +96,7 @@ The names are the same in Structured Text and in Python (`MC_MoveSplineFB().ParC
 ### ParCmd: MoveSplineParCmd
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>SplineID</b></td><td><a href="Reference-ElementaryDataTypes">SINT</a></td><td align="center">M</td><td>Index of the spline data set, on which the spline trajectory is based</td></tr>
 <tr><td><b>BlendingMode</b></td><td><a href="Enumerations-BlendingMode">BlendingMode</a><br>= <code>EXACT_STOP</code>&nbsp;¹</td><td align="center">M</td><td>Parameter which determines the transition behavior at the end of the movement to be sent to the next command. The user can choose a transition type between exact stop and different blend possibilities.</td></tr>
 <tr><td><b>BlendingParameter</b></td><td>ARRAY[0..1] OF<br><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Additional parameter for the blending mode, to define i.e. velocity limit (%) or blending radius<br>• &#91;0]: default 10<br>• &#91;1]: default 0</td></tr>
@@ -108,7 +108,7 @@ The names are the same in Structured Text and in Python (`MC_MoveSplineFB().ParC
 ### OutCmd: MoveSplineOutCmd
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>ActualIndex</b></td><td><a href="Reference-ElementaryDataTypes">SINT</a></td><td align="center">M</td><td>Index of the currently active segment of spline data set.</td></tr>
 <tr><td><b>Progress</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center">O</td><td>Percentage of already traversed distance of current job. If not supported : • -1</td></tr>
 <tr><td><b>RemainingDistance</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center">O</td><td>Distance-to-go of the current job.<br>• -1: No valid value because move command is not yet active (valid values are pending) or not supported by RC<br>• &gt;0: Actual distance between current and target position<br>• 0: Target position reached</td></tr>

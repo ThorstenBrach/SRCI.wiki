@@ -9,7 +9,7 @@
 ## Members
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>MajorVersion</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center"></td><td>Major version</td></tr>
 <tr><td><b>MinorVersion</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center"></td><td>Minor version</td></tr>
 <tr><td><b>PatchVersion</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center"></td><td>Patch version</td></tr>

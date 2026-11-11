@@ -9,7 +9,7 @@
 ## Members
 
 <table>
-<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>ConveyorTrackingEnabled</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE, while a "ConveyorTracking" function is enabled</td></tr>
 <tr><td><b>WaitingForSynchronization</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE, while robot is waiting for condition defined by "SyncInMode" after "SyncToConveyor" has been executed</td></tr>
 <tr><td><b>Synchronizing</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE, while robot is matching the TCP’s velocity to the conveyor’s velocity</td></tr>
