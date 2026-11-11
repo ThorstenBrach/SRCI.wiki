@@ -26,27 +26,28 @@ srci.configure(TOOL_MAX=20, FRAME_MAX=20, LOAD_MAX=20)
 
 `MESSAGE_TEXT_LEN` is a string length and cannot be changed in Python.
 
-| Name | Type | Value | Description |
-|---|---|---|---|
-| **TOOL_MAX** | [DINT](Reference-ElementaryDataTypes) | `20` | Maximal amount of tools SRCI_PLC_TEST: 20 like the SDK simulator (was the parameter of the library reference) |
-| **FRAME_MAX** | [DINT](Reference-ElementaryDataTypes) | `20` | Maximal amount of frames SRCI_PLC_TEST: 20 like the SDK simulator (was the parameter of the library reference) |
-| **LOAD_MAX** | [DINT](Reference-ElementaryDataTypes) | `20` | Maximal amount of loads SRCI_PLC_TEST: 20 like the SDK simulator (was the parameter of the library reference) |
-| **WORK_AREAS_MAX** | [DINT](Reference-ElementaryDataTypes) | `16` | Maximal amount of work areas |
-| **SYSTEM_LOG_MAX** | [DINT](Reference-ElementaryDataTypes) | `32` | Maximal amount of system logs |
-| **MESSAGE_LOG_MAX** | [DINT](Reference-ElementaryDataTypes) | `100` | Maximal amount of message logs |
-| **MESSAGE_TEXT_LEN** | [DINT](Reference-ElementaryDataTypes) | `255` | Maximum string length for message texts |
-| **LIST_ENTRIES_MAX** | [DINT](Reference-ElementaryDataTypes) | `100` | Maximal amount of List entries |
-| **PARAMETER_PAYLOAD_MAX** | [DINT](Reference-ElementaryDataTypes) | `255` | Maximal amount of bytes for the parameter payload |
-| **RESPONSE_PAYLOAD_MAX** | [DINT](Reference-ElementaryDataTypes) | `255` | Maximal amount of bytes for the response payload |
-| **SUB_PROGRAM_DATA_MAX** | [DINT](Reference-ElementaryDataTypes) | `189` | Maximal amount of bytes that can be exchanged with the sub program on the RC |
-| **SPLINE_DATA_MAX** | [DINT](Reference-ElementaryDataTypes) | `64` | Maximal amount of spline data |
-| **ACTIVE_CMD_REGISTER_ENTRIES_MAX** | [DINT](Reference-ElementaryDataTypes) | `50` | Maximal amount of entries in the Active Command Register |
-| **MESSAGE_CODES_MAX** | [DINT](Reference-ElementaryDataTypes) | `15` | Maximal amount of message codes |
-| **FRAGMENT_MAX** | [DINT](Reference-ElementaryDataTypes) | `31` | Maximal amount of fragments |
-| **SWAP_BYTE_ORDER** | [BOOL](Reference-ElementaryDataTypes) | `TRUE` | Flag to indicate that the byte order must be changed |
-| **INVALID_FRAMES_CHECK_TIMEOUT** | [TIME](Reference-ElementaryDataTypes) | `TIME#1m0s0ms` | Timeout for checking for invalid frames |
-| **ACR_USAGE_WARNING_LIMIT** | [REAL](Reference-ElementaryDataTypes) | `80.0` | Warning limit for ACR registers running low |
-| **LOG_LINE_LEN** | [DINT](Reference-ElementaryDataTypes) | `1023` |  |
+<table>
+<tr><th width="260">Name</th><th width="150">Type</th><th width="150">Value</th><th width="202">Description</th></tr>
+<tr><td><b>TOOL_MAX</b></td><td><a href="Reference-ElementaryDataTypes">DINT</a></td><td><code>20</code></td><td>Maximal amount of tools SRCI_PLC_TEST: 20 like the SDK simulator (was the parameter of the library reference)</td></tr>
+<tr><td><b>FRAME_MAX</b></td><td><a href="Reference-ElementaryDataTypes">DINT</a></td><td><code>20</code></td><td>Maximal amount of frames SRCI_PLC_TEST: 20 like the SDK simulator (was the parameter of the library reference)</td></tr>
+<tr><td><b>LOAD_MAX</b></td><td><a href="Reference-ElementaryDataTypes">DINT</a></td><td><code>20</code></td><td>Maximal amount of loads SRCI_PLC_TEST: 20 like the SDK simulator (was the parameter of the library reference)</td></tr>
+<tr><td><b>WORK_AREAS_MAX</b></td><td><a href="Reference-ElementaryDataTypes">DINT</a></td><td><code>16</code></td><td>Maximal amount of work areas</td></tr>
+<tr><td><b>SYSTEM_LOG_MAX</b></td><td><a href="Reference-ElementaryDataTypes">DINT</a></td><td><code>32</code></td><td>Maximal amount of system logs</td></tr>
+<tr><td><b>MESSAGE_LOG_MAX</b></td><td><a href="Reference-ElementaryDataTypes">DINT</a></td><td><code>100</code></td><td>Maximal amount of message logs</td></tr>
+<tr><td><b>MESSAGE_TEXT_LEN</b></td><td><a href="Reference-ElementaryDataTypes">DINT</a></td><td><code>255</code></td><td>Maximum string length for message texts</td></tr>
+<tr><td><b>LIST_ENTRIES_MAX</b></td><td><a href="Reference-ElementaryDataTypes">DINT</a></td><td><code>100</code></td><td>Maximal amount of List entries</td></tr>
+<tr><td><b>PARAMETER_PAYLOAD_MAX</b></td><td><a href="Reference-ElementaryDataTypes">DINT</a></td><td><code>255</code></td><td>Maximal amount of bytes for the parameter payload</td></tr>
+<tr><td><b>RESPONSE_PAYLOAD_MAX</b></td><td><a href="Reference-ElementaryDataTypes">DINT</a></td><td><code>255</code></td><td>Maximal amount of bytes for the response payload</td></tr>
+<tr><td><b>SUB_PROGRAM_DATA_MAX</b></td><td><a href="Reference-ElementaryDataTypes">DINT</a></td><td><code>189</code></td><td>Maximal amount of bytes that can be exchanged with the sub program on the RC</td></tr>
+<tr><td><b>SPLINE_DATA_MAX</b></td><td><a href="Reference-ElementaryDataTypes">DINT</a></td><td><code>64</code></td><td>Maximal amount of spline data</td></tr>
+<tr><td><b>ACTIVE_CMD_REGISTER_ENTRIES_MAX</b></td><td><a href="Reference-ElementaryDataTypes">DINT</a></td><td><code>50</code></td><td>Maximal amount of entries in the Active Command Register</td></tr>
+<tr><td><b>MESSAGE_CODES_MAX</b></td><td><a href="Reference-ElementaryDataTypes">DINT</a></td><td><code>15</code></td><td>Maximal amount of message codes</td></tr>
+<tr><td><b>FRAGMENT_MAX</b></td><td><a href="Reference-ElementaryDataTypes">DINT</a></td><td><code>31</code></td><td>Maximal amount of fragments</td></tr>
+<tr><td><b>SWAP_BYTE_ORDER</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td><code>TRUE</code></td><td>Flag to indicate that the byte order must be changed</td></tr>
+<tr><td><b>INVALID_FRAMES_CHECK_TIMEOUT</b></td><td><a href="Reference-ElementaryDataTypes">TIME</a></td><td><code>TIME#1m0s0ms</code></td><td>Timeout for checking for invalid frames</td></tr>
+<tr><td><b>ACR_USAGE_WARNING_LIMIT</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td><code>80.0</code></td><td>Warning limit for ACR registers running low</td></tr>
+<tr><td><b>LOG_LINE_LEN</b></td><td><a href="Reference-ElementaryDataTypes">DINT</a></td><td><code>1023</code></td><td></td></tr>
+</table>
 
 ## Constants
 
@@ -55,27 +56,29 @@ srci.configure(TOOL_MAX=20, FRAME_MAX=20, LOAD_MAX=20)
 `RobotLibraryConstants` holds fixed values: the SRCI version that the library implements, its own
 version, the return values of the internal functions and a few limits. They cannot be changed.
 
-| Name | Type | Value | Description |
-|---|---|---|---|
-| **SRCIVersion** | [VersionStruct](Structures-VersionStruct) | `(MajorVersion := 1, MinorVersion := 5, PatchVersion := 0)` | Version of SRCI specification Bit 0-4 : Minor version = Features (0..31) Bit 5-7 : Major version = Breaking change (0..07) |
-| **PLCLibraryVersion** | [VersionStruct](Structures-VersionStruct) | `(MajorVersion := 1, MinorVersion := 5, PatchVersion := 4)` | Version of the PLC library |
-| **AXES_GROUP_ID_MIN** | [BYTE](Reference-ElementaryDataTypes) | `0` | Minimal axes group ID |
-| **AXES_GROUP_ID_MAX** | [BYTE](Reference-ElementaryDataTypes) | `15` | Maximal axes groups ID |
-| **OK** | [DINT](Reference-ElementaryDataTypes) | `0` | OK = 0 |
-| **RUNNING** | [DINT](Reference-ElementaryDataTypes) | `1` | Running = 1 |
-| **HAS_ERROR** | [DINT](Reference-ElementaryDataTypes) | `-1` | HasError = -1 |
-| **XNULL** | [DWORD](Reference-ElementaryDataTypes) | `0` | Null pointer |
-| **NULL_POINTER** | POINTER TO [BYTE](Reference-ElementaryDataTypes) | `0` | Null pointer |
-| **REAL_CONVERSION_FACTOR** | [REAL](Reference-ElementaryDataTypes) | `100` | Real conversion factor ( REAL * 100 -&gt; TO_INT ) |
-| **ACTIVE_CMD** | [UDINT](Reference-ElementaryDataTypes) | `1` | Active command |
-| **BUFFER_CMD** | [UDINT](Reference-ElementaryDataTypes) | `2` | Buffered command |
-| **MAX_ADD_TEXT_LENGTH** | [DINT](Reference-ElementaryDataTypes) | `40` | Maximal length of additional text |
-| **SERVER_LOG_CONTENT_MAX** | [DINT](Reference-ElementaryDataTypes) | `179` | spec table 6-124: 187) |
+<table>
+<tr><th width="260">Name</th><th width="150">Type</th><th width="150">Value</th><th width="202">Description</th></tr>
+<tr><td><b>SRCIVersion</b></td><td><a href="Structures-VersionStruct">VersionStruct</a></td><td><code>(MajorVersion := 1, MinorVersion := 5, PatchVersion := 0)</code></td><td>Version of SRCI specification Bit 0-4 : Minor version = Features (0..31) Bit 5-7 : Major version = Breaking change (0..07)</td></tr>
+<tr><td><b>PLCLibraryVersion</b></td><td><a href="Structures-VersionStruct">VersionStruct</a></td><td><code>(MajorVersion := 1, MinorVersion := 5, PatchVersion := 4)</code></td><td>Version of the PLC library</td></tr>
+<tr><td><b>AXES_GROUP_ID_MIN</b></td><td><a href="Reference-ElementaryDataTypes">BYTE</a></td><td><code>0</code></td><td>Minimal axes group ID</td></tr>
+<tr><td><b>AXES_GROUP_ID_MAX</b></td><td><a href="Reference-ElementaryDataTypes">BYTE</a></td><td><code>15</code></td><td>Maximal axes groups ID</td></tr>
+<tr><td><b>OK</b></td><td><a href="Reference-ElementaryDataTypes">DINT</a></td><td><code>0</code></td><td>OK = 0</td></tr>
+<tr><td><b>RUNNING</b></td><td><a href="Reference-ElementaryDataTypes">DINT</a></td><td><code>1</code></td><td>Running = 1</td></tr>
+<tr><td><b>HAS_ERROR</b></td><td><a href="Reference-ElementaryDataTypes">DINT</a></td><td><code>-1</code></td><td>HasError = -1</td></tr>
+<tr><td><b>XNULL</b></td><td><a href="Reference-ElementaryDataTypes">DWORD</a></td><td><code>0</code></td><td>Null pointer</td></tr>
+<tr><td><b>NULL_POINTER</b></td><td>POINTER TO <a href="Reference-ElementaryDataTypes">BYTE</a></td><td><code>0</code></td><td>Null pointer</td></tr>
+<tr><td><b>REAL_CONVERSION_FACTOR</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td><code>100</code></td><td>Real conversion factor ( REAL * 100 -&gt; TO_INT )</td></tr>
+<tr><td><b>ACTIVE_CMD</b></td><td><a href="Reference-ElementaryDataTypes">UDINT</a></td><td><code>1</code></td><td>Active command</td></tr>
+<tr><td><b>BUFFER_CMD</b></td><td><a href="Reference-ElementaryDataTypes">UDINT</a></td><td><code>2</code></td><td>Buffered command</td></tr>
+<tr><td><b>MAX_ADD_TEXT_LENGTH</b></td><td><a href="Reference-ElementaryDataTypes">DINT</a></td><td><code>40</code></td><td>Maximal length of additional text</td></tr>
+<tr><td><b>SERVER_LOG_CONTENT_MAX</b></td><td><a href="Reference-ElementaryDataTypes">DINT</a></td><td><code>179</code></td><td>spec table 6-124: 187)</td></tr>
+</table>
 
 ## Defines
 
 <a id="defines"></a>
 
-| Name | Type | Value | Description |
-|---|---|---|---|
-| **MaxTypeNameLength** | [INT](Reference-ElementaryDataTypes) |  | Maximal length of type name |
+<table>
+<tr><th width="260">Name</th><th width="150">Type</th><th width="150">Value</th><th width="202">Description</th></tr>
+<tr><td><b>MaxTypeNameLength</b></td><td><a href="Reference-ElementaryDataTypes">INT</a></td><td></td><td>Maximal length of type name</td></tr>
+</table>

@@ -8,16 +8,17 @@
 
 ## Members
 
-| Name | Type | Description |
-|---|---|---|
-| **Position** | [RobotCartesianPosition](Structures-RobotCartesianPosition) | Absolute target coordinates in the selected coordinate system (see ToolNo and FrameNo). |
-| **VelocityRate** | [REAL](Reference-ElementaryDataTypes) | TCP velocity in % of nominal velocity.<br>• &lt;0% : Use default velocity (default)<br>• 0% : Use internal minimal velocity<br>• 100% : Use maximal reference velocity<br>• See chapter 5.5.7 Robot dynamics |
-| **AccelerationRate** | [REAL](Reference-ElementaryDataTypes) | Acceleration for movement in % of nominal acceleration.<br>• &lt;0% : Use default acceleration (default)<br>• 0% : Use internal minimal acceleration<br>• 100% : Use maximal reference acceleration<br>• See chapter 5.5.7 Robot dynamics |
-| **DecelerationRate** | [REAL](Reference-ElementaryDataTypes) | Deceleration for movement in % of nominal deceleration.<br>• &lt;0% : Use default deceleration (default)<br>• 0% : Use internal minimal deceleration<br>• 100% : Use maximal reference deceleration<br>• See chapter 5.5.7 Robot dynamics |
-| **JerkRate** | [REAL](Reference-ElementaryDataTypes) | Jerk of the movement in % of nominal jerk. &lt;0% o Use default jerk (default) 0% o Use internal minimal jerk 100% o Use maximal reference jerk See chapter 5.5.7 Robot dynamics |
-| **ToolNo** | [USINT](Reference-ElementaryDataTypes) | Index of tool 0: Flange (default) 1..254: Tool frames |
-| **FrameNo** | [USINT](Reference-ElementaryDataTypes) | Index of frame 0: WCS (default) 1..254: User frames |
-| **MoveTime** | [TIME](Reference-ElementaryDataTypes) | \[ms] Parameter is used if it is greater than 0 (default): Parameter defines the time for the movement to reach the target position Velocity input can be ignored Acceleration, Deceleration and jerk will be ignored Define two consecutive points with identical positions and specified Time to realize waiting time on spline. Error is sent by the RC, if the time cannot be kept. |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>Position</b></td><td><a href="Structures-RobotCartesianPosition">RobotCartesianPosition</a></td><td>Absolute target coordinates in the selected coordinate system (see ToolNo and FrameNo).</td></tr>
+<tr><td><b>VelocityRate</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>TCP velocity in % of nominal velocity.<br>• &lt;0% : Use default velocity (default)<br>• 0% : Use internal minimal velocity<br>• 100% : Use maximal reference velocity<br>• See chapter 5.5.7 Robot dynamics</td></tr>
+<tr><td><b>AccelerationRate</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Acceleration for movement in % of nominal acceleration.<br>• &lt;0% : Use default acceleration (default)<br>• 0% : Use internal minimal acceleration<br>• 100% : Use maximal reference acceleration<br>• See chapter 5.5.7 Robot dynamics</td></tr>
+<tr><td><b>DecelerationRate</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Deceleration for movement in % of nominal deceleration.<br>• &lt;0% : Use default deceleration (default)<br>• 0% : Use internal minimal deceleration<br>• 100% : Use maximal reference deceleration<br>• See chapter 5.5.7 Robot dynamics</td></tr>
+<tr><td><b>JerkRate</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Jerk of the movement in % of nominal jerk. &lt;0% o Use default jerk (default) 0% o Use internal minimal jerk 100% o Use maximal reference jerk See chapter 5.5.7 Robot dynamics</td></tr>
+<tr><td><b>ToolNo</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Index of tool 0: Flange (default) 1..254: Tool frames</td></tr>
+<tr><td><b>FrameNo</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Index of frame 0: WCS (default) 1..254: User frames</td></tr>
+<tr><td><b>MoveTime</b></td><td><a href="Reference-ElementaryDataTypes">TIME</a></td><td>&#91;ms] Parameter is used if it is greater than 0 (default): Parameter defines the time for the movement to reach the target position Velocity input can be ignored Acceleration, Deceleration and jerk will be ignored Define two consecutive points with identical positions and specified Time to realize waiting time on spline. Error is sent by the RC, if the time cannot be kept.</td></tr>
+</table>
 
 ---
 

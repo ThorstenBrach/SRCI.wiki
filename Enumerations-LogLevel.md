@@ -10,8 +10,9 @@ ST-FIX W02: no attribute 'to_string' - LogLevel is an alias of Severity, the att
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+</table>
 
 
 

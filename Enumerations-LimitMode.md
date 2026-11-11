@@ -8,10 +8,11 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **NO_LIMIT_DEFINED** | 0: No limit defined (default) The robot can be moved in the direction set with the input parameter "CompliantAxes" in a compliant manner by applying an external force on it. By reaching the mechanical or software limits, the robot stops. |
-| 1 | **LIMIT_DEFINED** | 1: Limit defined The robot can be moved along the defined vector in a compliant manner by applying an external force on it. By reaching the vector limit defined by the input parameter "VectorData", the robot stops. |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>NO_LIMIT_DEFINED</b></td><td>0: No limit defined (default) The robot can be moved in the direction set with the input parameter "CompliantAxes" in a compliant manner by applying an external force on it. By reaching the mechanical or software limits, the robot stops.</td></tr>
+<tr><td>1</td><td><b>LIMIT_DEFINED</b></td><td>1: Limit defined The robot can be moved along the defined vector in a compliant manner by applying an external force on it. By reaching the vector limit defined by the input parameter "VectorData", the robot stops.</td></tr>
+</table>
 
 In Python: `from srci.types import LimitMode`, e.g. `LimitMode.NO_LIMIT_DEFINED`.
 

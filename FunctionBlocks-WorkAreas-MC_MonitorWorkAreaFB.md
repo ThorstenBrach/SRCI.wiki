@@ -35,58 +35,63 @@ robot does not stop. Work areas are **not a safety function**.
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_MonitorWorkAreaFB().ParCmd.…`). Default: the start value of the block (¹ an enumeration without initial value starts with its value 0). <sup>M</sup> / <sup>O</sup> after the name: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text and in Python (`MC_MonitorWorkAreaFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). <sup>M</sup> / <sup>O</sup> after the name: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
-| Name | Type | Default | Description |
-|---|---|---|---|
-| **Enable**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) |  | Set TRUE to activate monitoring of work areas |
-| **Name**&nbsp;<sup>M</sup> | [STRING(80)](Reference-ElementaryDataTypes) |  | User defined command name |
-| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode) | `PARALLEL` | Execution Mode |
-| **Priority** | [PriorityLevel](Enumerations-PriorityLevel) | `NORMAL` | Priority |
-| **ParCmd** | [MonitorWorkAreaParCmd](FunctionBlocks-WorkAreas-MC_MonitorWorkAreaFB#monitorworkareaparcmd) |  | Parameters of the command, see [ParCmd](#monitorworkareaparcmd) |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>Enable</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Set TRUE to activate monitoring of work areas</td></tr>
+<tr><td><b>Name</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">STRING(80)</a></td><td>User defined command name</td></tr>
+<tr><td><b>ExecMode</b></td><td><a href="Enumerations-ExecutionMode">ExecutionMode</a><br>= <code>PARALLEL</code></td><td>Execution Mode</td></tr>
+<tr><td><b>Priority</b></td><td><a href="Enumerations-PriorityLevel">PriorityLevel</a><br>= <code>NORMAL</code></td><td>Priority</td></tr>
+<tr><td><b>ParCmd</b></td><td><a href="FunctionBlocks-WorkAreas-MC_MonitorWorkAreaFB#monitorworkareaparcmd">MonitorWorkAreaParCmd</a></td><td>Parameters of the command, see <a href="#monitorworkareaparcmd">ParCmd</a></td></tr>
+</table>
 
 ### In-outs
 
-| Name | Type | Description |
-|---|---|---|
-| **AxesGroup**&nbsp;<sup>M</sup> | [AxesGroup](Structures-AxesGroup) | Robot assignment of function |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>AxesGroup</b>&nbsp;<sup>M</sup></td><td><a href="Structures-AxesGroup">AxesGroup</a></td><td>Robot assignment of function</td></tr>
+</table>
 
 ### Outputs
 
-| Name | Type | Description |
-|---|---|---|
-| **Valid** | [BOOL](Reference-ElementaryDataTypes) | TRUE, while the following outputs return valid values ActivationState MonitoringState |
-| **Busy**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | FB is being processed |
-| **CommandBuffered**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | Command is transferred and confirmed by the RC |
-| **ParameterAccepted**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | Receiving of input parameter values has been acknowledged by RC |
-| **OutCmd** | [MonitorWorkAreaOutCmd](FunctionBlocks-WorkAreas-MC_MonitorWorkAreaFB#monitorworkareaoutcmd) | Results of the command, see [OutCmd](#monitorworkareaoutcmd) |
-| **Error**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | An error occurred during the execution of the command |
-| **ErrorID**&nbsp;<sup>M</sup> | [WORD](Reference-ElementaryDataTypes) | ErrorID reported by RC for error identification according to Table 7-1 |
-| **ErrorIdEnum** | [RobotLibraryErrorIdEnum](Enumerations-RobotLibraryErrorIdEnum) |  |
-| **ErrorAddTxt** | [STRING(40)](Reference-ElementaryDataTypes) |  |
-| **WarningID** | [WORD](Reference-ElementaryDataTypes) | WarningID for warning identification reported during execution of command according to Table 7-3 |
-| **WarningIdEnum** | [RobotLibraryWarningIdEnum](Enumerations-RobotLibraryWarningIdEnum) |  |
-| **InfoID** | [WORD](Reference-ElementaryDataTypes) | InfoID for info identification reported during execution of command according to Table 7-5 |
-| **InfoIdEnum** | [RobotLibraryInfoIdEnum](Enumerations-RobotLibraryInfoIdEnum) |  |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>Valid</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, while the following outputs return valid values ActivationState MonitoringState</td></tr>
+<tr><td><b>Busy</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>FB is being processed</td></tr>
+<tr><td><b>CommandBuffered</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Command is transferred and confirmed by the RC</td></tr>
+<tr><td><b>ParameterAccepted</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Receiving of input parameter values has been acknowledged by RC</td></tr>
+<tr><td><b>OutCmd</b></td><td><a href="FunctionBlocks-WorkAreas-MC_MonitorWorkAreaFB#monitorworkareaoutcmd">MonitorWorkAreaOutCmd</a></td><td>Results of the command, see <a href="#monitorworkareaoutcmd">OutCmd</a></td></tr>
+<tr><td><b>Error</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>An error occurred during the execution of the command</td></tr>
+<tr><td><b>ErrorID</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>ErrorID reported by RC for error identification according to Table 7-1</td></tr>
+<tr><td><b>ErrorIdEnum</b></td><td><a href="Enumerations-RobotLibraryErrorIdEnum">RobotLibraryErrorIdEnum</a></td><td></td></tr>
+<tr><td><b>ErrorAddTxt</b></td><td><a href="Reference-ElementaryDataTypes">STRING(40)</a></td><td></td></tr>
+<tr><td><b>WarningID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>WarningID for warning identification reported during execution of command according to Table 7-3</td></tr>
+<tr><td><b>WarningIdEnum</b></td><td><a href="Enumerations-RobotLibraryWarningIdEnum">RobotLibraryWarningIdEnum</a></td><td></td></tr>
+<tr><td><b>InfoID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>InfoID for info identification reported during execution of command according to Table 7-5</td></tr>
+<tr><td><b>InfoIdEnum</b></td><td><a href="Enumerations-RobotLibraryInfoIdEnum">RobotLibraryInfoIdEnum</a></td><td></td></tr>
+</table>
 
 <a id="monitorworkareaparcmd"></a>
 
 ### ParCmd: MonitorWorkAreaParCmd
 
-| Name | Type | Description |
-|---|---|---|
-| **WorkAreaNo**&nbsp;<sup>M</sup> | [USINT](Reference-ElementaryDataTypes) | Index of robot work area to be monitored<br>• 0 (default)..254 |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>WorkAreaNo</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Index of robot work area to be monitored<br>• 0 (default)..254</td></tr>
+</table>
 
 <a id="monitorworkareaoutcmd"></a>
 
 ### OutCmd: MonitorWorkAreaOutCmd
 
-| Name | Type | Description |
-|---|---|---|
-| **ActivationState**&nbsp;<sup>M</sup> | [WORD](Reference-ElementaryDataTypes) | Bits return TRUE when work area defined by Index is active |
-| **MonitoringState**&nbsp;<sup>M</sup> | [WORD](Reference-ElementaryDataTypes) | Bits return TRUE when violation is reported. |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>ActivationState</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>Bits return TRUE when work area defined by Index is active</td></tr>
+<tr><td><b>MonitoringState</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>Bits return TRUE when violation is reported.</td></tr>
+</table>
 
 <details><summary>Internal interface</summary>
 

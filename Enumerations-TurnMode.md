@@ -8,11 +8,12 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **USE_TURN_NUMBER** | Use TurnNumber in position |
-| 1 | **SAME** | Do not change TurnNumber with this movement |
-| 2 | **FREE** | TurnNumber in position is not used but the Robot is free to change TurnNumber |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>USE_TURN_NUMBER</b></td><td>Use TurnNumber in position</td></tr>
+<tr><td>1</td><td><b>SAME</b></td><td>Do not change TurnNumber with this movement</td></tr>
+<tr><td>2</td><td><b>FREE</b></td><td>TurnNumber in position is not used but the Robot is free to change TurnNumber</td></tr>
+</table>
 
 In Python: `from srci.types import TurnMode`, e.g. `TurnMode.USE_TURN_NUMBER`.
 

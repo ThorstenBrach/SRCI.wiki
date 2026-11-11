@@ -8,12 +8,13 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **EMPTY** | PDF Seite 353 |
-| 1 | **RECEIVING** |  |
-| 2 | **RECEIVED** |  |
-| 3 | **PROCESSED** |  |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>EMPTY</b></td><td>PDF Seite 353</td></tr>
+<tr><td>1</td><td><b>RECEIVING</b></td><td></td></tr>
+<tr><td>2</td><td><b>RECEIVED</b></td><td></td></tr>
+<tr><td>3</td><td><b>PROCESSED</b></td><td></td></tr>
+</table>
 
 In Python: `from srci.types import BufferStateRsp`, e.g. `BufferStateRsp.EMPTY`.
 

@@ -8,17 +8,18 @@
 
 ## Members
 
-| Name | Type | Description |
-|---|---|---|
-| **X** | [REAL](Reference-ElementaryDataTypes) | TCP Position on the X-Axis |
-| **Y** | [REAL](Reference-ElementaryDataTypes) | TCP Position on the Y-Axis |
-| **Z** | [REAL](Reference-ElementaryDataTypes) | TCP Position on the Z-Axis |
-| **Rx** | [REAL](Reference-ElementaryDataTypes) | Rotation around the X-Axis (RX) |
-| **Ry** | [REAL](Reference-ElementaryDataTypes) | Rotation around the Y-Axis (RY) |
-| **Rz** | [REAL](Reference-ElementaryDataTypes) | Rotation around the Z-Axis (RZ) |
-| **Config** | [ArmConfigParameter](Structures-ArmConfigParameter) | Configuration data of the robot (Config) |
-| **TurnNumber** | [TurnNumber](Structures-TurnNumber) | Turn number of the axes (TurnNumber) |
-| **E1** | [REAL](Reference-ElementaryDataTypes) | Position of first external axis |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>X</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>TCP Position on the X-Axis</td></tr>
+<tr><td><b>Y</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>TCP Position on the Y-Axis</td></tr>
+<tr><td><b>Z</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>TCP Position on the Z-Axis</td></tr>
+<tr><td><b>Rx</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Rotation around the X-Axis (RX)</td></tr>
+<tr><td><b>Ry</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Rotation around the Y-Axis (RY)</td></tr>
+<tr><td><b>Rz</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Rotation around the Z-Axis (RZ)</td></tr>
+<tr><td><b>Config</b></td><td><a href="Structures-ArmConfigParameter">ArmConfigParameter</a></td><td>Configuration data of the robot (Config)</td></tr>
+<tr><td><b>TurnNumber</b></td><td><a href="Structures-TurnNumber">TurnNumber</a></td><td>Turn number of the axes (TurnNumber)</td></tr>
+<tr><td><b>E1</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Position of first external axis</td></tr>
+</table>
 
 ---
 

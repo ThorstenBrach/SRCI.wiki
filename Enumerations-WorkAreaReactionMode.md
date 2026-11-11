@@ -8,11 +8,12 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **NO_REACTION** | 0: No reaction (default)<br>• RC reports violation<br>• Robot is not stopped |
-| 1 | **ABORT** | 1: Abort<br>• RC reports violation<br>• RC returns error<br>• Robot is stopped<br>• Sequence buffer emptied |
-| 2 | **INTERRUPT** | 2: Interrupt<br>• RC reports violation<br>• Robot movement is paused<br>• Movement can be continued by function GroupContinue |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>NO_REACTION</b></td><td>0: No reaction (default)<br>• RC reports violation<br>• Robot is not stopped</td></tr>
+<tr><td>1</td><td><b>ABORT</b></td><td>1: Abort<br>• RC reports violation<br>• RC returns error<br>• Robot is stopped<br>• Sequence buffer emptied</td></tr>
+<tr><td>2</td><td><b>INTERRUPT</b></td><td>2: Interrupt<br>• RC reports violation<br>• Robot movement is paused<br>• Movement can be continued by function GroupContinue</td></tr>
+</table>
 
 In Python: `from srci.types import WorkAreaReactionMode`, e.g. `WorkAreaReactionMode.NO_REACTION`.
 

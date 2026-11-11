@@ -49,63 +49,68 @@ Points to watch:
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_WaitForTriggerFB().ParCmd.…`). Default: the start value of the block (¹ an enumeration without initial value starts with its value 0). <sup>M</sup> / <sup>O</sup> after the name: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text and in Python (`MC_WaitForTriggerFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). <sup>M</sup> / <sup>O</sup> after the name: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
-| Name | Type | Default | Description |
-|---|---|---|---|
-| **Execute**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) |  | Start of the command at the rising edge |
-| **Name**&nbsp;<sup>M</sup> | [STRING(80)](Reference-ElementaryDataTypes) |  | User defined command name |
-| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode) | `SEQUENCE_PRIMARY` | Execution Mode |
-| **Priority** | [PriorityLevel](Enumerations-PriorityLevel) | `NORMAL` | Priority |
-| **ProcessingMode**&nbsp;<sup>M</sup> | [ProcessingMode](Enumerations-ProcessingMode) | `TRIGGER_BUFFERED` | Processing mode |
-| **SequenceFlag**&nbsp;<sup>M</sup> | [SequenceFlag](Enumerations-SequenceFlag) | `PRIMARY_SEQUENCE` | Defines the target sequence in which the command will be executed |
-| **ParCmd** | [WaitForTriggerParCmd](FunctionBlocks-Trigger-MC_WaitForTriggerFB#waitfortriggerparcmd) |  | Parameters of the command, see [ParCmd](#waitfortriggerparcmd) |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>Execute</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Start of the command at the rising edge</td></tr>
+<tr><td><b>Name</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">STRING(80)</a></td><td>User defined command name</td></tr>
+<tr><td><b>ExecMode</b></td><td><a href="Enumerations-ExecutionMode">ExecutionMode</a><br>= <code>SEQUENCE_PRIMARY</code></td><td>Execution Mode</td></tr>
+<tr><td><b>Priority</b></td><td><a href="Enumerations-PriorityLevel">PriorityLevel</a><br>= <code>NORMAL</code></td><td>Priority</td></tr>
+<tr><td><b>ProcessingMode</b>&nbsp;<sup>M</sup></td><td><a href="Enumerations-ProcessingMode">ProcessingMode</a><br>= <code>TRIGGER_BUFFERED</code></td><td>Processing mode</td></tr>
+<tr><td><b>SequenceFlag</b>&nbsp;<sup>M</sup></td><td><a href="Enumerations-SequenceFlag">SequenceFlag</a><br>= <code>PRIMARY_SEQUENCE</code></td><td>Defines the target sequence in which the command will be executed</td></tr>
+<tr><td><b>ParCmd</b></td><td><a href="FunctionBlocks-Trigger-MC_WaitForTriggerFB#waitfortriggerparcmd">WaitForTriggerParCmd</a></td><td>Parameters of the command, see <a href="#waitfortriggerparcmd">ParCmd</a></td></tr>
+</table>
 
 ### In-outs
 
-| Name | Type | Description |
-|---|---|---|
-| **AxesGroup**&nbsp;<sup>M</sup> | [AxesGroup](Structures-AxesGroup) | Robot assignment of function |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>AxesGroup</b>&nbsp;<sup>M</sup></td><td><a href="Structures-AxesGroup">AxesGroup</a></td><td>Robot assignment of function</td></tr>
+</table>
 
 ### Outputs
 
-| Name | Type | Description |
-|---|---|---|
-| **Done**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | The command has been completed successfully |
-| **Busy**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | FB is being processed |
-| **CommandBuffered**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | Command is transferred and confirmed by the RC |
-| **Active**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | Command is currently processed by the active sequence, takes control of the motion of the according axis group and is waiting for Trigger. |
-| **CommandAborted**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | The command was aborted by another command |
-| **CommandInterrupted**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | TRUE, while command is interrupted during execution and can be continued. |
-| **OutCmd** | [WaitForTriggerOutCmd](FunctionBlocks-Trigger-MC_WaitForTriggerFB#waitfortriggeroutcmd) | Results of the command, see [OutCmd](#waitfortriggeroutcmd) |
-| **Error**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | An error occurred during the execution of the command |
-| **ErrorID**&nbsp;<sup>M</sup> | [WORD](Reference-ElementaryDataTypes) | ErrorID reported by RC for error identification according to Table 7-1 |
-| **ErrorIdEnum** | [RobotLibraryErrorIdEnum](Enumerations-RobotLibraryErrorIdEnum) |  |
-| **ErrorAddTxt** | [STRING(40)](Reference-ElementaryDataTypes) |  |
-| **WarningID** | [WORD](Reference-ElementaryDataTypes) | WarningID for warning identification reported during execution of command according to Table 7-3 |
-| **WarningIdEnum** | [RobotLibraryWarningIdEnum](Enumerations-RobotLibraryWarningIdEnum) |  |
-| **InfoID** | [WORD](Reference-ElementaryDataTypes) | InfoID for info identification reported during execution of command according to Table 7-5 |
-| **InfoIdEnum** | [RobotLibraryInfoIdEnum](Enumerations-RobotLibraryInfoIdEnum) |  |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>Done</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>The command has been completed successfully</td></tr>
+<tr><td><b>Busy</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>FB is being processed</td></tr>
+<tr><td><b>CommandBuffered</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Command is transferred and confirmed by the RC</td></tr>
+<tr><td><b>Active</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Command is currently processed by the active sequence, takes control of the motion of the according axis group and is waiting for Trigger.</td></tr>
+<tr><td><b>CommandAborted</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>The command was aborted by another command</td></tr>
+<tr><td><b>CommandInterrupted</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, while command is interrupted during execution and can be continued.</td></tr>
+<tr><td><b>OutCmd</b></td><td><a href="FunctionBlocks-Trigger-MC_WaitForTriggerFB#waitfortriggeroutcmd">WaitForTriggerOutCmd</a></td><td>Results of the command, see <a href="#waitfortriggeroutcmd">OutCmd</a></td></tr>
+<tr><td><b>Error</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>An error occurred during the execution of the command</td></tr>
+<tr><td><b>ErrorID</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>ErrorID reported by RC for error identification according to Table 7-1</td></tr>
+<tr><td><b>ErrorIdEnum</b></td><td><a href="Enumerations-RobotLibraryErrorIdEnum">RobotLibraryErrorIdEnum</a></td><td></td></tr>
+<tr><td><b>ErrorAddTxt</b></td><td><a href="Reference-ElementaryDataTypes">STRING(40)</a></td><td></td></tr>
+<tr><td><b>WarningID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>WarningID for warning identification reported during execution of command according to Table 7-3</td></tr>
+<tr><td><b>WarningIdEnum</b></td><td><a href="Enumerations-RobotLibraryWarningIdEnum">RobotLibraryWarningIdEnum</a></td><td></td></tr>
+<tr><td><b>InfoID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>InfoID for info identification reported during execution of command according to Table 7-5</td></tr>
+<tr><td><b>InfoIdEnum</b></td><td><a href="Enumerations-RobotLibraryInfoIdEnum">RobotLibraryInfoIdEnum</a></td><td></td></tr>
+</table>
 
 <a id="waitfortriggerparcmd"></a>
 
 ### ParCmd: WaitForTriggerParCmd
 
-| Name | Type | Description |
-|---|---|---|
-| **ListenerID**&nbsp;<sup>M</sup> | [SINT](Reference-ElementaryDataTypes) | ID of associated trigger function:<br>• 0: Immediately (default) - Start executing this function immediately.<br>• &gt;0: Trigger -  Start executing, when the trigger function with the identical EmitterID is triggered. Always positive. For more information, see chapter 5.5.12 Triggers |
-| **ConditionalWait**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | Defines the time at which the trigger can be reacted to<br>• 0: Conditional - Trigger signal accepted as soon as the function is BUFFERED<br>• 1: Absolute - Trigger signal accepted as soon as the function is ACTIVE |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>ListenerID</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">SINT</a></td><td>ID of associated trigger function:<br>• 0: Immediately (default) - Start executing this function immediately.<br>• &gt;0: Trigger -  Start executing, when the trigger function with the identical EmitterID is triggered. Always positive. For more information, see chapter 5.5.12 Triggers</td></tr>
+<tr><td><b>ConditionalWait</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Defines the time at which the trigger can be reacted to<br>• 0: Conditional - Trigger signal accepted as soon as the function is BUFFERED<br>• 1: Absolute - Trigger signal accepted as soon as the function is ACTIVE</td></tr>
+</table>
 
 <a id="waitfortriggeroutcmd"></a>
 
 ### OutCmd: WaitForTriggerOutCmd
 
-| Name | Type | Description |
-|---|---|---|
-| **OriginID**&nbsp;<sup>M</sup> | [INT](Reference-ElementaryDataTypes) | Unique system-generated ID of the "Action" when the function is triggered.<br>• &gt;0: The "Action" is started by the trigger function with identical FollowID.<br>• &lt;0: The "Action" is stopped by the trigger function with identical FollowID. For more information see chapter 5.5.12.4 EmitterID, ListenerID, FollowID and OriginID |
-| **InvocationCounter**&nbsp;<sup>M</sup> | [USINT](Reference-ElementaryDataTypes) | Relates to ListenerID &gt;0 Number of successful trigger -based command invocations For more information refer to chapter 5.5.12.4. |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>OriginID</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">INT</a></td><td>Unique system-generated ID of the "Action" when the function is triggered.<br>• &gt;0: The "Action" is started by the trigger function with identical FollowID.<br>• &lt;0: The "Action" is stopped by the trigger function with identical FollowID. For more information see chapter 5.5.12.4 EmitterID, ListenerID, FollowID and OriginID</td></tr>
+<tr><td><b>InvocationCounter</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Relates to ListenerID &gt;0 Number of successful trigger -based command invocations For more information refer to chapter 5.5.12.4.</td></tr>
+</table>
 
 <details><summary>Internal interface</summary>
 

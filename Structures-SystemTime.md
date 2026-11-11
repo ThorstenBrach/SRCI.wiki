@@ -8,10 +8,11 @@
 
 ## Members
 
-| Name | Type | Description |
-|---|---|---|
-| **SystemDate** | [DATE](Reference-ElementaryDataTypes) | Date of the system |
-| **SystemTime** | [TOD](Reference-ElementaryDataTypes) | Time of the system |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>SystemDate</b></td><td><a href="Reference-ElementaryDataTypes">DATE</a></td><td>Date of the system</td></tr>
+<tr><td><b>SystemTime</b></td><td><a href="Reference-ElementaryDataTypes">TOD</a></td><td>Time of the system</td></tr>
+</table>
 
 ## Used by
 

@@ -43,56 +43,61 @@ different order, so the numbers differ). Use the convention your kinematics code
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_ReadDHParameterFB().ParCmd.…`). Default: the start value of the block (¹ an enumeration without initial value starts with its value 0). <sup>M</sup> / <sup>O</sup> after the name: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text and in Python (`MC_ReadDHParameterFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). <sup>M</sup> / <sup>O</sup> after the name: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
-| Name | Type | Default | Description |
-|---|---|---|---|
-| **Execute**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) |  | Start of the command at the rising edge |
-| **Name**&nbsp;<sup>M</sup> | [STRING(80)](Reference-ElementaryDataTypes) |  | User defined command name |
-| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode) | `PARALLEL` | Execution Mode |
-| **Priority** | [PriorityLevel](Enumerations-PriorityLevel) | `NORMAL` | Priority |
-| **ParCmd** | [ReadDHParameterParCmd](FunctionBlocks-Read-MC_ReadDHParameterFB#readdhparameterparcmd) |  | Parameters of the command, see [ParCmd](#readdhparameterparcmd) |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>Execute</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Start of the command at the rising edge</td></tr>
+<tr><td><b>Name</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">STRING(80)</a></td><td>User defined command name</td></tr>
+<tr><td><b>ExecMode</b></td><td><a href="Enumerations-ExecutionMode">ExecutionMode</a><br>= <code>PARALLEL</code></td><td>Execution Mode</td></tr>
+<tr><td><b>Priority</b></td><td><a href="Enumerations-PriorityLevel">PriorityLevel</a><br>= <code>NORMAL</code></td><td>Priority</td></tr>
+<tr><td><b>ParCmd</b></td><td><a href="FunctionBlocks-Read-MC_ReadDHParameterFB#readdhparameterparcmd">ReadDHParameterParCmd</a></td><td>Parameters of the command, see <a href="#readdhparameterparcmd">ParCmd</a></td></tr>
+</table>
 
 ### In-outs
 
-| Name | Type | Description |
-|---|---|---|
-| **AxesGroup**&nbsp;<sup>M</sup> | [AxesGroup](Structures-AxesGroup) | Robot assignment of function |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>AxesGroup</b>&nbsp;<sup>M</sup></td><td><a href="Structures-AxesGroup">AxesGroup</a></td><td>Robot assignment of function</td></tr>
+</table>
 
 ### Outputs
 
-| Name | Type | Description |
-|---|---|---|
-| **Done**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | The command has been completed successfully |
-| **Busy**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | FB is being processed |
-| **CommandBuffered**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | Command is transferred and confirmed by the RC |
-| **OutCmd** | [ReadDHParameterOutCmd](FunctionBlocks-Read-MC_ReadDHParameterFB#readdhparameteroutcmd) | Results of the command, see [OutCmd](#readdhparameteroutcmd) |
-| **Error**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | An error occurred during the execution of the command |
-| **ErrorID**&nbsp;<sup>M</sup> | [WORD](Reference-ElementaryDataTypes) | ErrorID reported by RC for error identification according to Table 7-1 |
-| **ErrorIdEnum** | [RobotLibraryErrorIdEnum](Enumerations-RobotLibraryErrorIdEnum) |  |
-| **ErrorAddTxt** | [STRING(40)](Reference-ElementaryDataTypes) |  |
-| **WarningID** | [WORD](Reference-ElementaryDataTypes) | WarningID for warning identification reported during execution of command according to Table 7-3 |
-| **WarningIdEnum** | [RobotLibraryWarningIdEnum](Enumerations-RobotLibraryWarningIdEnum) |  |
-| **InfoID** | [WORD](Reference-ElementaryDataTypes) | InfoID for info identification reported during execution of command according to Table 7-5 |
-| **InfoIdEnum** | [RobotLibraryInfoIdEnum](Enumerations-RobotLibraryInfoIdEnum) |  |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>Done</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>The command has been completed successfully</td></tr>
+<tr><td><b>Busy</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>FB is being processed</td></tr>
+<tr><td><b>CommandBuffered</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Command is transferred and confirmed by the RC</td></tr>
+<tr><td><b>OutCmd</b></td><td><a href="FunctionBlocks-Read-MC_ReadDHParameterFB#readdhparameteroutcmd">ReadDHParameterOutCmd</a></td><td>Results of the command, see <a href="#readdhparameteroutcmd">OutCmd</a></td></tr>
+<tr><td><b>Error</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>An error occurred during the execution of the command</td></tr>
+<tr><td><b>ErrorID</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>ErrorID reported by RC for error identification according to Table 7-1</td></tr>
+<tr><td><b>ErrorIdEnum</b></td><td><a href="Enumerations-RobotLibraryErrorIdEnum">RobotLibraryErrorIdEnum</a></td><td></td></tr>
+<tr><td><b>ErrorAddTxt</b></td><td><a href="Reference-ElementaryDataTypes">STRING(40)</a></td><td></td></tr>
+<tr><td><b>WarningID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>WarningID for warning identification reported during execution of command according to Table 7-3</td></tr>
+<tr><td><b>WarningIdEnum</b></td><td><a href="Enumerations-RobotLibraryWarningIdEnum">RobotLibraryWarningIdEnum</a></td><td></td></tr>
+<tr><td><b>InfoID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>InfoID for info identification reported during execution of command according to Table 7-5</td></tr>
+<tr><td><b>InfoIdEnum</b></td><td><a href="Enumerations-RobotLibraryInfoIdEnum">RobotLibraryInfoIdEnum</a></td><td></td></tr>
+</table>
 
 <a id="readdhparameterparcmd"></a>
 
 ### ParCmd: ReadDHParameterParCmd
 
-| Name | Type | Description |
-|---|---|---|
-| **ModifiedConvention**&nbsp;<sup>O</sup> | [BOOL](Reference-ElementaryDataTypes) | Determines if returned DH parameters use modified convention or classic convention.<br>• 0: Classic convention (default)<br>• 1: Modified convention |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>ModifiedConvention</b>&nbsp;<sup>O</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Determines if returned DH parameters use modified convention or classic convention.<br>• 0: Classic convention (default)<br>• 1: Modified convention</td></tr>
+</table>
 
 <a id="readdhparameteroutcmd"></a>
 
 ### OutCmd: ReadDHParameterOutCmd
 
-| Name | Type | Description |
-|---|---|---|
-| **DHParameter** | [DHParameter](Structures-DHParameter) | Denavit–Hartenberg parameter |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>DHParameter</b></td><td><a href="Structures-DHParameter">DHParameter</a></td><td>Denavit–Hartenberg parameter</td></tr>
+</table>
 
 <details><summary>Internal interface</summary>
 

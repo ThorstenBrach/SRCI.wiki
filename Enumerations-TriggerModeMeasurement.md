@@ -8,11 +8,12 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **NO_TRIGGER** | (default) No trigger related behavior |
-| 1 | **POSITIVE_START_NEGATIVE_STOP** | 1: Starts the measurement with the positive trigger event and stops it with the negative trigger event when the trigger function with the identical EmitterID is activated. |
-| 2 | **POSITIVE_START_STOP** | 2: Starts and stops the measurement with the positive trigger event when the trigger function with the identical EmitterID is activated. |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>NO_TRIGGER</b></td><td>(default) No trigger related behavior</td></tr>
+<tr><td>1</td><td><b>POSITIVE_START_NEGATIVE_STOP</b></td><td>1: Starts the measurement with the positive trigger event and stops it with the negative trigger event when the trigger function with the identical EmitterID is activated.</td></tr>
+<tr><td>2</td><td><b>POSITIVE_START_STOP</b></td><td>2: Starts and stops the measurement with the positive trigger event when the trigger function with the identical EmitterID is activated.</td></tr>
+</table>
 
 In Python: `from srci.types import TriggerModeMeasurement`, e.g. `TriggerModeMeasurement.NO_TRIGGER`.
 

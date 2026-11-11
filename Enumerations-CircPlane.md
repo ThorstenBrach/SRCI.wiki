@@ -8,11 +8,12 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **XZ_PLANE** | x-z-plane |
-| 1 | **YZ_PLANE** | y-z-plane |
-| 2 | **XY_PLANE** | x-y-plane |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>XZ_PLANE</b></td><td>x-z-plane</td></tr>
+<tr><td>1</td><td><b>YZ_PLANE</b></td><td>y-z-plane</td></tr>
+<tr><td>2</td><td><b>XY_PLANE</b></td><td>x-y-plane</td></tr>
+</table>
 
 In Python: `from srci.types import CircPlane`, e.g. `CircPlane.XZ_PLANE`.
 

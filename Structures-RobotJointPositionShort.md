@@ -8,15 +8,16 @@
 
 ## Members
 
-| Name | Type | Description |
-|---|---|---|
-| **J1** | [REAL](Reference-ElementaryDataTypes) | Position of first joint of the robot |
-| **J2** | [REAL](Reference-ElementaryDataTypes) | Position of second joint of the robot |
-| **J3** | [REAL](Reference-ElementaryDataTypes) | Position of third joint of the robot |
-| **J4** | [REAL](Reference-ElementaryDataTypes) | Position of fourth joint of the robot |
-| **J5** | [REAL](Reference-ElementaryDataTypes) | Position of fifth joint of the robot |
-| **J6** | [REAL](Reference-ElementaryDataTypes) | Position of sixth joint of the robot |
-| **E1** | [REAL](Reference-ElementaryDataTypes) | Position of first external axis |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>J1</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Position of first joint of the robot</td></tr>
+<tr><td><b>J2</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Position of second joint of the robot</td></tr>
+<tr><td><b>J3</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Position of third joint of the robot</td></tr>
+<tr><td><b>J4</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Position of fourth joint of the robot</td></tr>
+<tr><td><b>J5</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Position of fifth joint of the robot</td></tr>
+<tr><td><b>J6</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Position of sixth joint of the robot</td></tr>
+<tr><td><b>E1</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Position of first external axis</td></tr>
+</table>
 
 ---
 

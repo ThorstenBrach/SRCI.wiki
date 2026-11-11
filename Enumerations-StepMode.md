@@ -8,11 +8,12 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **DEACTIVATE** | StepMode is deactivated |
-| 1 | **BLENDING** | Blending<br>• The robot moves on the blended trajectory<br>• The movement is interrupted when the active segment changes |
-| 2 | **EXACT_STOP** | Exact stop<br>• The robot moves to the defined target positions without blending<br>• The movement is interrupted when the defined target position is reached |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>DEACTIVATE</b></td><td>StepMode is deactivated</td></tr>
+<tr><td>1</td><td><b>BLENDING</b></td><td>Blending<br>• The robot moves on the blended trajectory<br>• The movement is interrupted when the active segment changes</td></tr>
+<tr><td>2</td><td><b>EXACT_STOP</b></td><td>Exact stop<br>• The robot moves to the defined target positions without blending<br>• The movement is interrupted when the defined target position is reached</td></tr>
+</table>
 
 In Python: `from srci.types import StepMode`, e.g. `StepMode.DEACTIVATE`.
 

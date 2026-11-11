@@ -8,15 +8,16 @@
 
 ## Members
 
-| Name | Type | Description |
-|---|---|---|
-| **X** | [REAL](Reference-ElementaryDataTypes) | Force on the X-Axis |
-| **Y** | [REAL](Reference-ElementaryDataTypes) | Force on the Y-Axis |
-| **Z** | [REAL](Reference-ElementaryDataTypes) | Force on the Z-Axis |
-| **Rx** | [REAL](Reference-ElementaryDataTypes) | Force around the X-Axis (RX) |
-| **Ry** | [REAL](Reference-ElementaryDataTypes) | Force around the Y-Axis (RY) |
-| **Rz** | [REAL](Reference-ElementaryDataTypes) | Force around the Z-Axis (RZ) |
-| **Active** | [BOOL](Reference-ElementaryDataTypes) | indicates that this optional parameter will be used |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>X</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Force on the X-Axis</td></tr>
+<tr><td><b>Y</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Force on the Y-Axis</td></tr>
+<tr><td><b>Z</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Force on the Z-Axis</td></tr>
+<tr><td><b>Rx</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Force around the X-Axis (RX)</td></tr>
+<tr><td><b>Ry</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Force around the Y-Axis (RY)</td></tr>
+<tr><td><b>Rz</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Force around the Z-Axis (RZ)</td></tr>
+<tr><td><b>Active</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>indicates that this optional parameter will be used</td></tr>
+</table>
 
 ---
 

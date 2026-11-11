@@ -8,12 +8,13 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 1 | **VERY_HIGH** | priority level is very high |
-| 2 | **HIGH** | priority level is high |
-| 3 | **NORMAL** | priority level is normal |
-| 4 | **LOW** | priority level is low |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>1</td><td><b>VERY_HIGH</b></td><td>priority level is very high</td></tr>
+<tr><td>2</td><td><b>HIGH</b></td><td>priority level is high</td></tr>
+<tr><td>3</td><td><b>NORMAL</b></td><td>priority level is normal</td></tr>
+<tr><td>4</td><td><b>LOW</b></td><td>priority level is low</td></tr>
+</table>
 
 In Python: `from srci.types import PriorityLevel`, e.g. `PriorityLevel.VERY_HIGH`.
 

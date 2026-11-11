@@ -8,11 +8,12 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **VECTOR_LENGTH** | 0: VectorLength (default) Defines the distance in millimeter between two points in cartesian space. |
-| 1 | **SEGMENT_LENGTH** | 1: SegmentLength Defines the distance in mm covered between the two points in cartesian space |
-| 2 | **TIME_DURATION** | 2: Time Defines the duration in milliseconds between the start and end point. |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>VECTOR_LENGTH</b></td><td>0: VectorLength (default) Defines the distance in millimeter between two points in cartesian space.</td></tr>
+<tr><td>1</td><td><b>SEGMENT_LENGTH</b></td><td>1: SegmentLength Defines the distance in mm covered between the two points in cartesian space</td></tr>
+<tr><td>2</td><td><b>TIME_DURATION</b></td><td>2: Time Defines the duration in milliseconds between the start and end point.</td></tr>
+</table>
 
 In Python: `from srci.types import MeasuringUnitMode`, e.g. `MeasuringUnitMode.VECTOR_LENGTH`.
 

@@ -40,40 +40,43 @@ axis units. `InterpreterCycleTime` tells how often the robot works on new comman
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_ReadRobotDataFB().ParCmd.…`). Default: the start value of the block (¹ an enumeration without initial value starts with its value 0). <sup>M</sup> / <sup>O</sup> after the name: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text and in Python (`MC_ReadRobotDataFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). <sup>M</sup> / <sup>O</sup> after the name: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
-| Name | Type | Default | Description |
-|---|---|---|---|
-| **Execute** | [BOOL](Reference-ElementaryDataTypes) |  | Start of the command at the rising edge |
-| **Name** | [STRING(80)](Reference-ElementaryDataTypes) |  | User defined command name |
-| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode) | `PARALLEL` | Execution Mode |
-| **Priority** | [PriorityLevel](Enumerations-PriorityLevel) | `NORMAL` | Priority |
-| **ParCmd** | [ReadRobotDataParCmd](FunctionBlocks-Read-MC_ReadRobotDataFB#readrobotdataparcmd) |  | Parameters of the command, see [ParCmd](#readrobotdataparcmd) |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>Execute</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Start of the command at the rising edge</td></tr>
+<tr><td><b>Name</b></td><td><a href="Reference-ElementaryDataTypes">STRING(80)</a></td><td>User defined command name</td></tr>
+<tr><td><b>ExecMode</b></td><td><a href="Enumerations-ExecutionMode">ExecutionMode</a><br>= <code>PARALLEL</code></td><td>Execution Mode</td></tr>
+<tr><td><b>Priority</b></td><td><a href="Enumerations-PriorityLevel">PriorityLevel</a><br>= <code>NORMAL</code></td><td>Priority</td></tr>
+<tr><td><b>ParCmd</b></td><td><a href="FunctionBlocks-Read-MC_ReadRobotDataFB#readrobotdataparcmd">ReadRobotDataParCmd</a></td><td>Parameters of the command, see <a href="#readrobotdataparcmd">ParCmd</a></td></tr>
+</table>
 
 ### In-outs
 
-| Name | Type | Description |
-|---|---|---|
-| **AxesGroup** | [AxesGroup](Structures-AxesGroup) | Robot assignment of function |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>AxesGroup</b></td><td><a href="Structures-AxesGroup">AxesGroup</a></td><td>Robot assignment of function</td></tr>
+</table>
 
 ### Outputs
 
-| Name | Type | Description |
-|---|---|---|
-| **Done** | [BOOL](Reference-ElementaryDataTypes) | The command has been completed successfully |
-| **Busy** | [BOOL](Reference-ElementaryDataTypes) | FB is being processed |
-| **CommandBuffered** | [BOOL](Reference-ElementaryDataTypes) | Command is transferred and confirmed by the RC |
-| **OutCmd** | [ReadRobotDataOutCmd](FunctionBlocks-Read-MC_ReadRobotDataFB#readrobotdataoutcmd) | Results of the command, see [OutCmd](#readrobotdataoutcmd) |
-| **Error** | [BOOL](Reference-ElementaryDataTypes) | An error occurred during the execution of the command |
-| **ErrorID** | [WORD](Reference-ElementaryDataTypes) | ErrorID reported by RC for error identification according to Table 7-1 |
-| **ErrorIdEnum** | [RobotLibraryErrorIdEnum](Enumerations-RobotLibraryErrorIdEnum) |  |
-| **ErrorAddTxt** | [STRING(40)](Reference-ElementaryDataTypes) |  |
-| **WarningID** | [WORD](Reference-ElementaryDataTypes) | WarningID for warning identification reported during execution of command according to Table 7-3 |
-| **WarningIdEnum** | [RobotLibraryWarningIdEnum](Enumerations-RobotLibraryWarningIdEnum) |  |
-| **InfoID** | [WORD](Reference-ElementaryDataTypes) | InfoID for info identification reported during execution of command according to Table 7-5 |
-| **InfoIdEnum** | [RobotLibraryInfoIdEnum](Enumerations-RobotLibraryInfoIdEnum) |  |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>Done</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>The command has been completed successfully</td></tr>
+<tr><td><b>Busy</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>FB is being processed</td></tr>
+<tr><td><b>CommandBuffered</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Command is transferred and confirmed by the RC</td></tr>
+<tr><td><b>OutCmd</b></td><td><a href="FunctionBlocks-Read-MC_ReadRobotDataFB#readrobotdataoutcmd">ReadRobotDataOutCmd</a></td><td>Results of the command, see <a href="#readrobotdataoutcmd">OutCmd</a></td></tr>
+<tr><td><b>Error</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>An error occurred during the execution of the command</td></tr>
+<tr><td><b>ErrorID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>ErrorID reported by RC for error identification according to Table 7-1</td></tr>
+<tr><td><b>ErrorIdEnum</b></td><td><a href="Enumerations-RobotLibraryErrorIdEnum">RobotLibraryErrorIdEnum</a></td><td></td></tr>
+<tr><td><b>ErrorAddTxt</b></td><td><a href="Reference-ElementaryDataTypes">STRING(40)</a></td><td></td></tr>
+<tr><td><b>WarningID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>WarningID for warning identification reported during execution of command according to Table 7-3</td></tr>
+<tr><td><b>WarningIdEnum</b></td><td><a href="Enumerations-RobotLibraryWarningIdEnum">RobotLibraryWarningIdEnum</a></td><td></td></tr>
+<tr><td><b>InfoID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>InfoID for info identification reported during execution of command according to Table 7-5</td></tr>
+<tr><td><b>InfoIdEnum</b></td><td><a href="Enumerations-RobotLibraryInfoIdEnum">RobotLibraryInfoIdEnum</a></td><td></td></tr>
+</table>
 
 <a id="readrobotdataparcmd"></a>
 
@@ -85,21 +88,22 @@ The names are the same in Structured Text and in Python (`MC_ReadRobotDataFB().P
 
 ### OutCmd: ReadRobotDataOutCmd
 
-| Name | Type | Description |
-|---|---|---|
-| **RCManufacturer** | [STRING(20)](Reference-ElementaryDataTypes) | RC manufacturer name |
-| **RCOrderID** | [STRING(20)](Reference-ElementaryDataTypes) | RC part number |
-| **RCSerialNumber** | [STRING(16)](Reference-ElementaryDataTypes) | RC serial number |
-| **RASerialNumber** | [STRING(16)](Reference-ElementaryDataTypes) | RA serial number |
-| **RCFirmwareVersion** | [STRING(12)](Reference-ElementaryDataTypes) | Robot firmware version in manufacturer -specific format |
-| **RCInterpreterVersion** | [STRING(5)](Reference-ElementaryDataTypes) | Version of the server implementation in the format X.X.X (spec table 6-18) (ST-FIX F46: comment missing) |
-| **AxisJointUsed** | [AxisJointUsed](Structures-AxisJointUsed) | TRUE = Axis used in Robot FALSE = Axis NOT used. See Table 6-13 for bit assignment |
-| **AxisExternalUsed** | [AxisExternalUsed](Structures-AxisExternalUsed) | TRUE = Axis used by Robot FALSE = Axis NOT used. See Table 6-13 for bit assignment. |
-| **AxisJointUnit** | [AxisJointUnit](Structures-AxisJointUnit) | TRUE = mm FALSE = ° See Table 6-13 for bit assignment. |
-| **AxisExternalUnit** | [AxisExternalUnit](Structures-AxisExternalUnit) | TRUE = mm FALSE = ° See Table 6-13 for bit assignment |
-| **RCSupportedFunctions** | [RCSupportedFunctions](Structures-RCSupportedFunctions) | • TRUE: Function is supported by RC • FALSE: Function is not supported by RC See Table 6-14 for bit assignment. |
-| **RobotID** | [STRING(16)](Reference-ElementaryDataTypes) | Unique and unmodifiable identification of the RA. |
-| **InterpreterCycleTime** | [UINT](Reference-ElementaryDataTypes) | Interpreter task cycle time of the RC \[ms] |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>RCManufacturer</b></td><td><a href="Reference-ElementaryDataTypes">STRING(20)</a></td><td>RC manufacturer name</td></tr>
+<tr><td><b>RCOrderID</b></td><td><a href="Reference-ElementaryDataTypes">STRING(20)</a></td><td>RC part number</td></tr>
+<tr><td><b>RCSerialNumber</b></td><td><a href="Reference-ElementaryDataTypes">STRING(16)</a></td><td>RC serial number</td></tr>
+<tr><td><b>RASerialNumber</b></td><td><a href="Reference-ElementaryDataTypes">STRING(16)</a></td><td>RA serial number</td></tr>
+<tr><td><b>RCFirmwareVersion</b></td><td><a href="Reference-ElementaryDataTypes">STRING(12)</a></td><td>Robot firmware version in manufacturer -specific format</td></tr>
+<tr><td><b>RCInterpreterVersion</b></td><td><a href="Reference-ElementaryDataTypes">STRING(5)</a></td><td>Version of the server implementation in the format X.X.X (spec table 6-18) (ST-FIX F46: comment missing)</td></tr>
+<tr><td><b>AxisJointUsed</b></td><td><a href="Structures-AxisJointUsed">AxisJointUsed</a></td><td>TRUE = Axis used in Robot FALSE = Axis NOT used. See Table 6-13 for bit assignment</td></tr>
+<tr><td><b>AxisExternalUsed</b></td><td><a href="Structures-AxisExternalUsed">AxisExternalUsed</a></td><td>TRUE = Axis used by Robot FALSE = Axis NOT used. See Table 6-13 for bit assignment.</td></tr>
+<tr><td><b>AxisJointUnit</b></td><td><a href="Structures-AxisJointUnit">AxisJointUnit</a></td><td>TRUE = mm FALSE = ° See Table 6-13 for bit assignment.</td></tr>
+<tr><td><b>AxisExternalUnit</b></td><td><a href="Structures-AxisExternalUnit">AxisExternalUnit</a></td><td>TRUE = mm FALSE = ° See Table 6-13 for bit assignment</td></tr>
+<tr><td><b>RCSupportedFunctions</b></td><td><a href="Structures-RCSupportedFunctions">RCSupportedFunctions</a></td><td>• TRUE: Function is supported by RC • FALSE: Function is not supported by RC See Table 6-14 for bit assignment.</td></tr>
+<tr><td><b>RobotID</b></td><td><a href="Reference-ElementaryDataTypes">STRING(16)</a></td><td>Unique and unmodifiable identification of the RA.</td></tr>
+<tr><td><b>InterpreterCycleTime</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td>Interpreter task cycle time of the RC &#91;ms]</td></tr>
+</table>
 
 <details><summary>Internal interface</summary>
 

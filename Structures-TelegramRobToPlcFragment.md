@@ -8,10 +8,11 @@
 
 ## Members
 
-| Name | Type | Description |
-|---|---|---|
-| **Header** | [TelegramRobToPlcFragmentHeader](Structures-TelegramRobToPlcFragmentHeader) | Header |
-| **Command** | [TelegramRobToPlcCommand](Structures-TelegramRobToPlcCommand) | Command |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>Header</b></td><td><a href="Structures-TelegramRobToPlcFragmentHeader">TelegramRobToPlcFragmentHeader</a></td><td>Header</td></tr>
+<tr><td><b>Command</b></td><td><a href="Structures-TelegramRobToPlcCommand">TelegramRobToPlcCommand</a></td><td>Command</td></tr>
+</table>
 
 ---
 

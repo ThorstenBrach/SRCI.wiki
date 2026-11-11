@@ -4,12 +4,13 @@
 
 [Function blocks](Reference-FunctionBlocks) › Work areas
 
-| Function block | Profile | Description |
-|---|---|---|
-| [MC_ActivateWorkAreaFB](FunctionBlocks-WorkAreas-MC_ActivateWorkAreaFB) | Optional | Activates or deactivates a work area and chooses how the robot reacts to it. |
-| [MC_MonitorWorkAreaFB](FunctionBlocks-WorkAreas-MC_MonitorWorkAreaFB) | Optional | Reports whether the robot is inside or outside the active work areas. |
-| [MC_ReadWorkAreaFB](FunctionBlocks-WorkAreas-MC_ReadWorkAreaFB) | Optional | Reads the definition of a work area. |
-| [MC_WriteWorkAreaFB](FunctionBlocks-WorkAreas-MC_WriteWorkAreaFB) | Optional | Defines a work area (box, cylinder, sphere or joint ranges) and the reaction of the robot to it. |
+<table>
+<tr><th width="300">Function block</th><th width="90">Profile</th><th width="399">Description</th></tr>
+<tr><td><a href="FunctionBlocks-WorkAreas-MC_ActivateWorkAreaFB">MC_ActivateWorkAreaFB</a></td><td>Optional</td><td>Activates or deactivates a work area and chooses how the robot reacts to it.</td></tr>
+<tr><td><a href="FunctionBlocks-WorkAreas-MC_MonitorWorkAreaFB">MC_MonitorWorkAreaFB</a></td><td>Optional</td><td>Reports whether the robot is inside or outside the active work areas.</td></tr>
+<tr><td><a href="FunctionBlocks-WorkAreas-MC_ReadWorkAreaFB">MC_ReadWorkAreaFB</a></td><td>Optional</td><td>Reads the definition of a work area.</td></tr>
+<tr><td><a href="FunctionBlocks-WorkAreas-MC_WriteWorkAreaFB">MC_WriteWorkAreaFB</a></td><td>Optional</td><td>Defines a work area (box, cylinder, sphere or joint ranges) and the reaction of the robot to it.</td></tr>
+</table>
 
 ---
 

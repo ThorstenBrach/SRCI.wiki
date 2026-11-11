@@ -8,10 +8,11 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **Linear_interpolation** | Linear interpolation |
-| 1 | **Direct_interpolation** | Direct interpolation (PTP) |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>Linear_interpolation</b></td><td>Linear interpolation</td></tr>
+<tr><td>1</td><td><b>Direct_interpolation</b></td><td>Direct interpolation (PTP)</td></tr>
+</table>
 
 In Python: `from srci.types import InterpolationMode`, e.g. `InterpolationMode.Linear_interpolation`.
 

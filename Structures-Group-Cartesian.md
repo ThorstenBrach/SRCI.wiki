@@ -4,15 +4,16 @@
 
 [Structures](Reference-Structures) › Cartesian positions and forces
 
-| Structure | Description |
-|---|---|
-| [RobotCartesianForce](Structures-RobotCartesianForce) |  |
-| [RobotCartesianForceExt](Structures-RobotCartesianForceExt) |  |
-| [RobotCartesianForceShort](Structures-RobotCartesianForceShort) |  |
-| [RobotCartesianPosition](Structures-RobotCartesianPosition) |  |
-| [RobotCartesianPositionBase](Structures-RobotCartesianPositionBase) |  |
-| [RobotCartesianPositionExt](Structures-RobotCartesianPositionExt) |  |
-| [RobotCartesianPositionShort](Structures-RobotCartesianPositionShort) |  |
+<table>
+<tr><th width="300">Structure</th><th width="516">Description</th></tr>
+<tr><td><a href="Structures-RobotCartesianForce">RobotCartesianForce</a></td><td></td></tr>
+<tr><td><a href="Structures-RobotCartesianForceExt">RobotCartesianForceExt</a></td><td></td></tr>
+<tr><td><a href="Structures-RobotCartesianForceShort">RobotCartesianForceShort</a></td><td></td></tr>
+<tr><td><a href="Structures-RobotCartesianPosition">RobotCartesianPosition</a></td><td></td></tr>
+<tr><td><a href="Structures-RobotCartesianPositionBase">RobotCartesianPositionBase</a></td><td></td></tr>
+<tr><td><a href="Structures-RobotCartesianPositionExt">RobotCartesianPositionExt</a></td><td></td></tr>
+<tr><td><a href="Structures-RobotCartesianPositionShort">RobotCartesianPositionShort</a></td><td></td></tr>
+</table>
 
 ---
 

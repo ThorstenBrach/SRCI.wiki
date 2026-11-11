@@ -8,18 +8,19 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **ANY_COMMAND** | Any command (default) |
-| 1 | **GENERAL_COMMANDS** | General commands |
-| 2 | **ADMINISTRATIVE_COMMANDS** | Administrative commands |
-| 3 | **MOVE_COMMANDS** | Move commands |
-| 4 | **PERIPHERY_COMMANDS** | Periphery commands |
-| 5 | **EXTENDED_COMMANDS** | Extended commands |
-| 6 | **SPECIFIC_COMMAND_OR_RI_MESSAGE** | Specific command or RI message |
-| 7 | **SPECIFIC_RC_OR_RA_MESSAGE_CODE** | Specific RC or RA message code |
-| 8 | **ANY_RI_MESSAGE_CODE** | Any RI message code |
-| 9 | **ANY_RC_OR_RA_MESSAGE_CODE** | Any RC or RA message code |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>ANY_COMMAND</b></td><td>Any command (default)</td></tr>
+<tr><td>1</td><td><b>GENERAL_COMMANDS</b></td><td>General commands</td></tr>
+<tr><td>2</td><td><b>ADMINISTRATIVE_COMMANDS</b></td><td>Administrative commands</td></tr>
+<tr><td>3</td><td><b>MOVE_COMMANDS</b></td><td>Move commands</td></tr>
+<tr><td>4</td><td><b>PERIPHERY_COMMANDS</b></td><td>Periphery commands</td></tr>
+<tr><td>5</td><td><b>EXTENDED_COMMANDS</b></td><td>Extended commands</td></tr>
+<tr><td>6</td><td><b>SPECIFIC_COMMAND_OR_RI_MESSAGE</b></td><td>Specific command or RI message</td></tr>
+<tr><td>7</td><td><b>SPECIFIC_RC_OR_RA_MESSAGE_CODE</b></td><td>Specific RC or RA message code</td></tr>
+<tr><td>8</td><td><b>ANY_RI_MESSAGE_CODE</b></td><td>Any RI message code</td></tr>
+<tr><td>9</td><td><b>ANY_RC_OR_RA_MESSAGE_CODE</b></td><td>Any RC or RA message code</td></tr>
+</table>
 
 In Python: `from srci.types import ErrorTriggerMode`, e.g. `ErrorTriggerMode.ANY_COMMAND`.
 

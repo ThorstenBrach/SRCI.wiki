@@ -4,10 +4,11 @@
 
 [Function blocks](Reference-FunctionBlocks) › Search hard stop
 
-| Function block | Profile | Description |
-|---|---|---|
-| [MC_SearchHardStopFB](FunctionBlocks-SearchHardstop-MC_SearchHardStopFB) | Optional | Moves on a straight line until the robot touches an obstacle, e.g. to find the height of a surface. |
-| [MC_SearchHardStopJFB](FunctionBlocks-SearchHardstop-MC_SearchHardStopJFB) | Optional | Moves point-to-point to a joint position until the robot touches an obstacle. |
+<table>
+<tr><th width="300">Function block</th><th width="90">Profile</th><th width="399">Description</th></tr>
+<tr><td><a href="FunctionBlocks-SearchHardstop-MC_SearchHardStopFB">MC_SearchHardStopFB</a></td><td>Optional</td><td>Moves on a straight line until the robot touches an obstacle, e.g. to find the height of a surface.</td></tr>
+<tr><td><a href="FunctionBlocks-SearchHardstop-MC_SearchHardStopJFB">MC_SearchHardStopJFB</a></td><td>Optional</td><td>Moves point-to-point to a joint position until the robot touches an obstacle.</td></tr>
+</table>
 
 ---
 

@@ -8,15 +8,16 @@
 
 ## Members
 
-| Name | Type | Description |
-|---|---|---|
-| **J1** | [REAL](Reference-ElementaryDataTypes) | Current of first joint of the robot |
-| **J2** | [REAL](Reference-ElementaryDataTypes) | Current of second joint of the robot |
-| **J3** | [REAL](Reference-ElementaryDataTypes) | Current of third joint of the robot |
-| **J4** | [REAL](Reference-ElementaryDataTypes) | Current of fourth joint of the robot |
-| **J5** | [REAL](Reference-ElementaryDataTypes) | Current of fifth joint of the robot |
-| **J6** | [REAL](Reference-ElementaryDataTypes) | Current of sixth joint of the robot |
-| **Active** | [BOOL](Reference-ElementaryDataTypes) | indicates that this optional parameter will be used |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>J1</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Current of first joint of the robot</td></tr>
+<tr><td><b>J2</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Current of second joint of the robot</td></tr>
+<tr><td><b>J3</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Current of third joint of the robot</td></tr>
+<tr><td><b>J4</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Current of fourth joint of the robot</td></tr>
+<tr><td><b>J5</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Current of fifth joint of the robot</td></tr>
+<tr><td><b>J6</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Current of sixth joint of the robot</td></tr>
+<tr><td><b>Active</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>indicates that this optional parameter will be used</td></tr>
+</table>
 
 ---
 

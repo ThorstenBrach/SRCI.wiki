@@ -8,10 +8,11 @@
 
 ## Members
 
-| Name | Type | Description |
-|---|---|---|
-| **LifeSign** | [BYTE](Reference-ElementaryDataTypes) | Life Sign |
-| **Reserve** | [BYTE](Reference-ElementaryDataTypes) | Reserve |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>LifeSign</b></td><td><a href="Reference-ElementaryDataTypes">BYTE</a></td><td>Life Sign</td></tr>
+<tr><td><b>Reserve</b></td><td><a href="Reference-ElementaryDataTypes">BYTE</a></td><td>Reserve</td></tr>
+</table>
 
 ---
 

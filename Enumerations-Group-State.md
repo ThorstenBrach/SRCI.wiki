@@ -4,17 +4,18 @@
 
 [Enumerations](Reference-Enumerations) › States
 
-| Enumeration | Base type | Values |
-|---|---|---|
-| [ActiveCommandRegisterState](Enumerations-ActiveCommandRegisterState) | `INT` | IS_FREE, IS_PROCESSING, IS_FINAL |
-| [BufferStateCmd](Enumerations-BufferStateCmd) | `INT` | EMPTY, CREATED, UPDATE_AVAILABLE, SENDING, PROCESSED |
-| [BufferStateRsp](Enumerations-BufferStateRsp) | `INT` | EMPTY, RECEIVING, RECEIVED, PROCESSED |
-| [CmdMessageState](Enumerations-CmdMessageState) | `USINT` | EMPTY, CREATED, BUFFERED, BUFFERED_IN_PLANNER, ACTIVE, INTERRUPTED, … (10) |
-| [InitializationState](Enumerations-InitializationState) | `INT` | DEFAULT, ERROR_TELEGRAM_CONTROL, ERROR_INIT_LOST, ERROR_TELEGRAM_LENGTH, ERROR_INCOMPATIBLE_SRCI, ERROR_LIFESIGN_TIMEOUT, … (16) |
-| [RaPowerState](Enumerations-RaPowerState) | `USINT` | NOT_ENABLED, ENABLED |
-| [RaSequenceState](Enumerations-RaSequenceState) | `USINT` | IDLE, EXECUTING, INTERRUPTED |
-| [RiState](Enumerations-RiState) | `USINT` | NOT_INITIALIZED, INITIALIZED, SYNCHRONIZED |
-| [TelegramState](Enumerations-TelegramState) | `USINT` | UNDEFINED, ERROR_161_TELEGRAM_CONTROL_MISMATCH_TELEGRAM_STATE, ERROR_162_INIT_LOST_UNKNOWN, ERROR_163_TELEGRAM_LENGTH_MISMATCH, ERROR_164_SRCI_MAJOR_VERSION_INCOMPATIBLE, ERROR_165_LIFESIGN_TIMEOUT, … (17) |
+<table>
+<tr><th width="300">Enumeration</th><th width="100">Base type</th><th width="389">Values</th></tr>
+<tr><td><a href="Enumerations-ActiveCommandRegisterState">ActiveCommandRegisterState</a></td><td><code>INT</code></td><td>IS_FREE, IS_PROCESSING, IS_FINAL</td></tr>
+<tr><td><a href="Enumerations-BufferStateCmd">BufferStateCmd</a></td><td><code>INT</code></td><td>EMPTY, CREATED, UPDATE_AVAILABLE, SENDING, PROCESSED</td></tr>
+<tr><td><a href="Enumerations-BufferStateRsp">BufferStateRsp</a></td><td><code>INT</code></td><td>EMPTY, RECEIVING, RECEIVED, PROCESSED</td></tr>
+<tr><td><a href="Enumerations-CmdMessageState">CmdMessageState</a></td><td><code>USINT</code></td><td>EMPTY, CREATED, BUFFERED, BUFFERED_IN_PLANNER, ACTIVE, INTERRUPTED, … (10)</td></tr>
+<tr><td><a href="Enumerations-InitializationState">InitializationState</a></td><td><code>INT</code></td><td>DEFAULT, ERROR_TELEGRAM_CONTROL, ERROR_INIT_LOST, ERROR_TELEGRAM_LENGTH, ERROR_INCOMPATIBLE_SRCI, ERROR_LIFESIGN_TIMEOUT, … (16)</td></tr>
+<tr><td><a href="Enumerations-RaPowerState">RaPowerState</a></td><td><code>USINT</code></td><td>NOT_ENABLED, ENABLED</td></tr>
+<tr><td><a href="Enumerations-RaSequenceState">RaSequenceState</a></td><td><code>USINT</code></td><td>IDLE, EXECUTING, INTERRUPTED</td></tr>
+<tr><td><a href="Enumerations-RiState">RiState</a></td><td><code>USINT</code></td><td>NOT_INITIALIZED, INITIALIZED, SYNCHRONIZED</td></tr>
+<tr><td><a href="Enumerations-TelegramState">TelegramState</a></td><td><code>USINT</code></td><td>UNDEFINED, ERROR_161_TELEGRAM_CONTROL_MISMATCH_TELEGRAM_STATE, ERROR_162_INIT_LOST_UNKNOWN, ERROR_163_TELEGRAM_LENGTH_MISMATCH, ERROR_164_SRCI_MAJOR_VERSION_INCOMPATIBLE, ERROR_165_LIFESIGN_TIMEOUT, … (17)</td></tr>
+</table>
 
 ---
 

@@ -8,12 +8,13 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 4 | **DEBUG** | Debugging messages, Informative messages, Warning messages, Error messages, Fatal error messages |
-| 5 | **INFO** | Informative messages, Warning messages, Error messages, Fatal error messages |
-| 20 | **WARNING** | Warning messages, Error messages, Fatal error messages |
-| 28 | **ERROR** | Error messages, Fatal error messages |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>4</td><td><b>DEBUG</b></td><td>Debugging messages, Informative messages, Warning messages, Error messages, Fatal error messages</td></tr>
+<tr><td>5</td><td><b>INFO</b></td><td>Informative messages, Warning messages, Error messages, Fatal error messages</td></tr>
+<tr><td>20</td><td><b>WARNING</b></td><td>Warning messages, Error messages, Fatal error messages</td></tr>
+<tr><td>28</td><td><b>ERROR</b></td><td>Error messages, Fatal error messages</td></tr>
+</table>
 
 In Python: `from srci.types import MessageLevel`, e.g. `MessageLevel.DEBUG`.
 

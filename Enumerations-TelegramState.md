@@ -8,25 +8,26 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **UNDEFINED** | Default |
-| 161 | **ERROR_161_TELEGRAM_CONTROL_MISMATCH_TELEGRAM_STATE** | Telegram control does not match the telegram state |
-| 162 | **ERROR_162_INIT_LOST_UNKNOWN** | Initialization lost for unknown reason. See message log after reinitializing |
-| 163 | **ERROR_163_TELEGRAM_LENGTH_MISMATCH** | Telegram length does not match the length provided in the communication interface. |
-| 164 | **ERROR_164_SRCI_MAJOR_VERSION_INCOMPATIBLE** | Incompatible major SRCI version |
-| 165 | **ERROR_165_LIFESIGN_TIMEOUT** | Lifesign timeout |
-| 166 | **ERROR_166_CYCLIC_DATA_TOO_LARGE** | The selected optional cyclic data does not fit in the given telegram size |
-| 167 | **ERROR_167_INTERFACE_WAS_RESET_AFTER_INIT** | The robot interface was reset after being initialized |
-| 168 | **ERROR_168_TELEGRAM_SEQ_TIMEOUT** | Telegram sequence timeout |
-| 169 | **ERROR_169_TELEGRAM_NO_CHANGED_AFTER_INIT** | The telegram number changed after initialization |
-| 170 | **ERROR_170_AXESGROUP_ID_INVALID** | Invalid AxesGroupID |
-| 171 | **ERROR_171_TELEGRAM_NUMBER_INVALID** | Telegram number is invalid. E.g. TwoSequences is only activated in one direction |
-| 172 | **ERROR_172_TELEGRAM_NUMBER_NOT_SUPPORTED** | Telegram Number is not supported |
-| 173 | **ERROR_173_SERVER_CONNECTION_LOST** | Server connection lost |
-| 253 | **READY_TO_RESUME** | The RC is currently not initialized but has state in the ACR |
-| 254 | **READY_FOR_INITIALIZATION** | The RC is currently not initialized and has no state in the ACR |
-| 255 | **INITIALIZED** | The RC state is Initialized |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>UNDEFINED</b></td><td>Default</td></tr>
+<tr><td>161</td><td><b>ERROR_161_TELEGRAM_CONTROL_MISMATCH_TELEGRAM_STATE</b></td><td>Telegram control does not match the telegram state</td></tr>
+<tr><td>162</td><td><b>ERROR_162_INIT_LOST_UNKNOWN</b></td><td>Initialization lost for unknown reason. See message log after reinitializing</td></tr>
+<tr><td>163</td><td><b>ERROR_163_TELEGRAM_LENGTH_MISMATCH</b></td><td>Telegram length does not match the length provided in the communication interface.</td></tr>
+<tr><td>164</td><td><b>ERROR_164_SRCI_MAJOR_VERSION_INCOMPATIBLE</b></td><td>Incompatible major SRCI version</td></tr>
+<tr><td>165</td><td><b>ERROR_165_LIFESIGN_TIMEOUT</b></td><td>Lifesign timeout</td></tr>
+<tr><td>166</td><td><b>ERROR_166_CYCLIC_DATA_TOO_LARGE</b></td><td>The selected optional cyclic data does not fit in the given telegram size</td></tr>
+<tr><td>167</td><td><b>ERROR_167_INTERFACE_WAS_RESET_AFTER_INIT</b></td><td>The robot interface was reset after being initialized</td></tr>
+<tr><td>168</td><td><b>ERROR_168_TELEGRAM_SEQ_TIMEOUT</b></td><td>Telegram sequence timeout</td></tr>
+<tr><td>169</td><td><b>ERROR_169_TELEGRAM_NO_CHANGED_AFTER_INIT</b></td><td>The telegram number changed after initialization</td></tr>
+<tr><td>170</td><td><b>ERROR_170_AXESGROUP_ID_INVALID</b></td><td>Invalid AxesGroupID</td></tr>
+<tr><td>171</td><td><b>ERROR_171_TELEGRAM_NUMBER_INVALID</b></td><td>Telegram number is invalid. E.g. TwoSequences is only activated in one direction</td></tr>
+<tr><td>172</td><td><b>ERROR_172_TELEGRAM_NUMBER_NOT_SUPPORTED</b></td><td>Telegram Number is not supported</td></tr>
+<tr><td>173</td><td><b>ERROR_173_SERVER_CONNECTION_LOST</b></td><td>Server connection lost</td></tr>
+<tr><td>253</td><td><b>READY_TO_RESUME</b></td><td>The RC is currently not initialized but has state in the ACR</td></tr>
+<tr><td>254</td><td><b>READY_FOR_INITIALIZATION</b></td><td>The RC is currently not initialized and has no state in the ACR</td></tr>
+<tr><td>255</td><td><b>INITIALIZED</b></td><td>The RC state is Initialized</td></tr>
+</table>
 
 In Python: `from srci.types import TelegramState`, e.g. `TelegramState.UNDEFINED`.
 

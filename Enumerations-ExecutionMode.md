@@ -8,16 +8,17 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **SEQUENCE_PRIMARY** | Command is buffered in sequence buffer and executed once |
-| 1 | **SEQUENCE_ABORT_OTHERS_PRIMARY** | Command is buffered in sequence buffer, aborts and empties previous commands in sequence buffer, and is executed once |
-| 2 | **PARALLEL** | Command is buffered in parallel buffer and executed once. The execution may also be Trigger based. |
-| 3 | **CONTINUOUS** | Command is buffered in parallel buffer and executed repeatedly until deliberate deactivation by user. The de- and activation may also be Trigger based. |
-| 5 | **TRIGGER_MULTIPLE** | Command is buffered and executed once when triggered. The CMD remains in the buffer until removed by the user. |
-| 7 | **SEQUENCE_SECONDARY** | Command is buffered in sequence buffer and executed once (Secondary) |
-| 8 | **SEQUENCE_ABORT_OTHERS_SECONDARY** | Command is buffered in sequence buffer, aborts and empties previous commands in sequence buffer and is executed once (Secondary) |
-| 9 | **STOP_PARALLEL_CONTINUOUS_TRIGGER** | CMD execution is stopped and/or CMD is removed from the buffer. |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>SEQUENCE_PRIMARY</b></td><td>Command is buffered in sequence buffer and executed once</td></tr>
+<tr><td>1</td><td><b>SEQUENCE_ABORT_OTHERS_PRIMARY</b></td><td>Command is buffered in sequence buffer, aborts and empties previous commands in sequence buffer, and is executed once</td></tr>
+<tr><td>2</td><td><b>PARALLEL</b></td><td>Command is buffered in parallel buffer and executed once. The execution may also be Trigger based.</td></tr>
+<tr><td>3</td><td><b>CONTINUOUS</b></td><td>Command is buffered in parallel buffer and executed repeatedly until deliberate deactivation by user. The de- and activation may also be Trigger based.</td></tr>
+<tr><td>5</td><td><b>TRIGGER_MULTIPLE</b></td><td>Command is buffered and executed once when triggered. The CMD remains in the buffer until removed by the user.</td></tr>
+<tr><td>7</td><td><b>SEQUENCE_SECONDARY</b></td><td>Command is buffered in sequence buffer and executed once (Secondary)</td></tr>
+<tr><td>8</td><td><b>SEQUENCE_ABORT_OTHERS_SECONDARY</b></td><td>Command is buffered in sequence buffer, aborts and empties previous commands in sequence buffer and is executed once (Secondary)</td></tr>
+<tr><td>9</td><td><b>STOP_PARALLEL_CONTINUOUS_TRIGGER</b></td><td>CMD execution is stopped and/or CMD is removed from the buffer.</td></tr>
+</table>
 
 In Python: `from srci.types import ExecutionMode`, e.g. `ExecutionMode.SEQUENCE_PRIMARY`.
 

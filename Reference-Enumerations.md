@@ -6,127 +6,135 @@ Grouped like the folders of the library. In Python all enumerations are in `srci
 
 ## [Modes](Enumerations-Group-Mode)
 
-| Enumeration | Base type | Values |
-|---|---|---|
-| [AbortingMode](Enumerations-AbortingMode) | `SINT` | BUFFER, ABORT |
-| [AbortingModeEnum](Enumerations-AbortingModeEnum) | `AbortingMode` | alias of `AbortingMode` |
-| [BlendingMode](Enumerations-BlendingMode) | `USINT` | EXACT_STOP, DEFINED_VELOCITY, CORNER_DISTANCE, MAX_CORNER_DEVIATION, CORNER_DISTANCE_2R, RAMP_OVERLAP, … (7) |
-| [CircMode](Enumerations-CircMode) | `SINT` | BORDER, CENTER, CENTER_WITH_ANGLE, RADIUS |
-| [CollisionReactionMode](Enumerations-CollisionReactionMode) | `USINT` | STANDING_STILL, REVERSED_MOVEMENT |
-| [ConnectionMode](Enumerations-ConnectionMode) | `SINT` | RC_CONNECTED, PLC_CONNECTED |
-| [DefinitionMode](Enumerations-DefinitionMode) | `USINT` | Center, Face |
-| [DetectionMode](Enumerations-DetectionMode) | `USINT` | TORQUE, FORCE, ELECTRICAL_CURRENT, FOLLOWING_ERROR |
-| [ErrorTriggerMode](Enumerations-ErrorTriggerMode) | `SINT` | ANY_COMMAND, GENERAL_COMMANDS, ADMINISTRATIVE_COMMANDS, MOVE_COMMANDS, PERIPHERY_COMMANDS, EXTENDED_COMMANDS, … (10) |
-| [ExecutionMode](Enumerations-ExecutionMode) | `USINT` | SEQUENCE_PRIMARY, SEQUENCE_ABORT_OTHERS_PRIMARY, PARALLEL, CONTINUOUS, TRIGGER_MULTIPLE, SEQUENCE_SECONDARY, … (8) |
-| [FrameCalculationMode](Enumerations-FrameCalculationMode) | `SINT` | THREE_POINT_METHOD, FOUR_POINT_METHOD, ONE_POINT_METHOD |
-| [FunctionMode](Enumerations-FunctionMode) | `INT` | enum_member |
-| [InterpolationMode](Enumerations-InterpolationMode) | `USINT` | Linear_interpolation, Direct_interpolation |
-| [JogMode](Enumerations-JogMode) | `USINT` | JOG_FRAME, JOG_TOOL, JOG_AXES |
-| [LimitMode](Enumerations-LimitMode) | `USINT` | NO_LIMIT_DEFINED, LIMIT_DEFINED |
-| [LoadMeasurementMode](Enumerations-LoadMeasurementMode) | `USINT` | ONE_POSITION, CONFIGURATION_ANGLE, AREA, TWO_POSITIONS |
-| [LogonMode](Enumerations-LogonMode) | `SINT` | PASSWORD_ONLY, USERNAME_AND_PASSWORD, LEVEL_ID_AND_PASSWORD |
-| [MeasuringIoMode](Enumerations-MeasuringIoMode) | `USINT` | MEASUREMENT_AT_NEXT_RISING_EDGE, MEASUREMENT_AT_NEXT_FALLING_EDGE, MEASUREMENT_AT_NEXT_EDGE, MEASUREMENT_AT_TWO_EDGES_BEGIN_WITH_RISING, MEASUREMENT_AT_TWO_EDGES_BEGIN_WITH_FALLING |
-| [MeasuringUnitMode](Enumerations-MeasuringUnitMode) | `USINT` | VECTOR_LENGTH, SEGMENT_LENGTH, TIME_DURATION |
-| [OperationMode](Enumerations-OperationMode) | `USINT` | T1_LOCAL, T2_LOCAL, AUTO, AUTO_EXT, T1_EXT, T2_EXT |
-| [OrientationMode](Enumerations-OrientationMode) | `SINT` | LINEAR_INTERPOLATED, JOINT_INTERPOLATED, FIX, PATH |
-| [OriMode](Enumerations-OriMode) | `USINT` | LINEAR_INTERPOLATED, JOINT_INTERPOLATED, FIX, PATH |
-| [ProcessingMode](Enumerations-ProcessingMode) | `USINT` | BUFFERED, ABORTING, PARALLEL, CONTINUOUS, DEACTIVATE, TRIGGER_BUFFERED, … (10) |
-| [ProcessingModeEnum](Enumerations-ProcessingModeEnum) | `ProcessingMode` | alias of `ProcessingMode` |
-| [ResistanceForceMode](Enumerations-ResistanceForceMode) | `USINT` | RESISTANCE_FORCE_TCP, RESISTANCE_FORCE_AXIS |
-| [ReturnMode](Enumerations-ReturnMode) | `BYTE` | INTERRUPT_POSITION, END_POSITION |
-| [SensorConnectionMode](Enumerations-SensorConnectionMode) | `USINT` | RC_SENSOR_ALGORITHM, PLC_SENSOR_RC_ALGORITHM, PLC_SENSOR_ALGORITHM |
-| [SingularityAvoidanceMode](Enumerations-SingularityAvoidanceMode) | `USINT` | NO_CHANGE, LOCK_J4, TOOL_ORIENTATION |
-| [SplineMode](Enumerations-SplineMode) | `UINT` | DISCRETE_POINTS, BEZIER_SPLINE, B_SPLINES, CUBIC_HERMITE_SPLINE, C_SPLINES |
-| [StepMode](Enumerations-StepMode) | `USINT` | DEACTIVATE, BLENDING, EXACT_STOP |
-| [StopMode](Enumerations-StopMode) | `USINT` | STOP_JOB_ID, STOP_INSTANCE_ID, STOP_ALL_SUBPROGRAMS |
-| [SyncInMode](Enumerations-SyncInMode) | `USINT` | IN_SYNC_IN_ZONE, AFTER_DISTANCE, AFTER_TIME, IMMEDIATELY |
-| [SyncMode](Enumerations-SyncMode) | `USINT` | NO_SYNCHRONIZATION, CLIENT_TO_SERVER, SERVER_TO_CLIENT, AUTOMATIC |
-| [ThresholdMode](Enumerations-ThresholdMode) | `USINT` | AUTOMATIC, MANUAL |
-| [ToolCalculationMode](Enumerations-ToolCalculationMode) | `SINT` | TWO_POINT_Z_METHOD, THREE_POINT_METHOD, FOUR_POINT_METHOD, FIVE_POINT_METHOD, SIX_POINT_METHOD, ABC_WORLD_METHOD, … (7) |
-| [TrajectoryMode](Enumerations-TrajectoryMode) | `USINT` | INVALID, LINEAR_MOVEMENT, PTP_MOVEMENT |
-| [TransformMode](Enumerations-TransformMode) | `SINT` | MIRROR_AT_POINT, MIRROR_AT_STRAIGHT_LINE, MIRROR_AT_PLANE, ROTATE_AROUND_STRAIGHT_LINE, SHIFT_BY_VECTOR |
-| [TriggerModeIo](Enumerations-TriggerModeIo) | `SINT` | INVALID, DIGITAL_INPUT_RISING_EDGE, DIGITAL_INPUT_FALLING_EDGE, DIGITAL_INPUT_RISING_OR_FALLING_EDGE, DIGITAL_INPUT_RISING_OR_FALLING_EDGE_INVERTED, DIGITAL_OUTPUT_RISING_EDGE, … (41) |
-| [TriggerModeLimit](Enumerations-TriggerModeLimit) | `SINT` | INVALID, JOINT_CURRENT, FORCE, FOLLOWING_ERROR, TEMPERATURE |
-| [TriggerModeMeasurement](Enumerations-TriggerModeMeasurement) | `USINT` | NO_TRIGGER, POSITIVE_START_NEGATIVE_STOP, POSITIVE_START_STOP |
-| [TriggerReactionMode](Enumerations-TriggerReactionMode) | `SINT` | NO_REACTION, INTERRUPT, GROUP_STOP, DISABLE_ROBOT, STOP_ACTUAL_MOTION_COMMAND |
-| [TurnMode](Enumerations-TurnMode) | `USINT` | USE_TURN_NUMBER, SAME, FREE |
-| [WorkAreaReactionMode](Enumerations-WorkAreaReactionMode) | `USINT` | NO_REACTION, ABORT, INTERRUPT |
+<table>
+<tr><th width="300">Enumeration</th><th width="100">Base type</th><th width="389">Values</th></tr>
+<tr><td><a href="Enumerations-AbortingMode">AbortingMode</a></td><td><code>SINT</code></td><td>BUFFER, ABORT</td></tr>
+<tr><td><a href="Enumerations-AbortingModeEnum">AbortingModeEnum</a></td><td><code>AbortingMode</code></td><td>alias of <code>AbortingMode</code></td></tr>
+<tr><td><a href="Enumerations-BlendingMode">BlendingMode</a></td><td><code>USINT</code></td><td>EXACT_STOP, DEFINED_VELOCITY, CORNER_DISTANCE, MAX_CORNER_DEVIATION, CORNER_DISTANCE_2R, RAMP_OVERLAP, … (7)</td></tr>
+<tr><td><a href="Enumerations-CircMode">CircMode</a></td><td><code>SINT</code></td><td>BORDER, CENTER, CENTER_WITH_ANGLE, RADIUS</td></tr>
+<tr><td><a href="Enumerations-CollisionReactionMode">CollisionReactionMode</a></td><td><code>USINT</code></td><td>STANDING_STILL, REVERSED_MOVEMENT</td></tr>
+<tr><td><a href="Enumerations-ConnectionMode">ConnectionMode</a></td><td><code>SINT</code></td><td>RC_CONNECTED, PLC_CONNECTED</td></tr>
+<tr><td><a href="Enumerations-DefinitionMode">DefinitionMode</a></td><td><code>USINT</code></td><td>Center, Face</td></tr>
+<tr><td><a href="Enumerations-DetectionMode">DetectionMode</a></td><td><code>USINT</code></td><td>TORQUE, FORCE, ELECTRICAL_CURRENT, FOLLOWING_ERROR</td></tr>
+<tr><td><a href="Enumerations-ErrorTriggerMode">ErrorTriggerMode</a></td><td><code>SINT</code></td><td>ANY_COMMAND, GENERAL_COMMANDS, ADMINISTRATIVE_COMMANDS, MOVE_COMMANDS, PERIPHERY_COMMANDS, EXTENDED_COMMANDS, … (10)</td></tr>
+<tr><td><a href="Enumerations-ExecutionMode">ExecutionMode</a></td><td><code>USINT</code></td><td>SEQUENCE_PRIMARY, SEQUENCE_ABORT_OTHERS_PRIMARY, PARALLEL, CONTINUOUS, TRIGGER_MULTIPLE, SEQUENCE_SECONDARY, … (8)</td></tr>
+<tr><td><a href="Enumerations-FrameCalculationMode">FrameCalculationMode</a></td><td><code>SINT</code></td><td>THREE_POINT_METHOD, FOUR_POINT_METHOD, ONE_POINT_METHOD</td></tr>
+<tr><td><a href="Enumerations-FunctionMode">FunctionMode</a></td><td><code>INT</code></td><td>enum_member</td></tr>
+<tr><td><a href="Enumerations-InterpolationMode">InterpolationMode</a></td><td><code>USINT</code></td><td>Linear_interpolation, Direct_interpolation</td></tr>
+<tr><td><a href="Enumerations-JogMode">JogMode</a></td><td><code>USINT</code></td><td>JOG_FRAME, JOG_TOOL, JOG_AXES</td></tr>
+<tr><td><a href="Enumerations-LimitMode">LimitMode</a></td><td><code>USINT</code></td><td>NO_LIMIT_DEFINED, LIMIT_DEFINED</td></tr>
+<tr><td><a href="Enumerations-LoadMeasurementMode">LoadMeasurementMode</a></td><td><code>USINT</code></td><td>ONE_POSITION, CONFIGURATION_ANGLE, AREA, TWO_POSITIONS</td></tr>
+<tr><td><a href="Enumerations-LogonMode">LogonMode</a></td><td><code>SINT</code></td><td>PASSWORD_ONLY, USERNAME_AND_PASSWORD, LEVEL_ID_AND_PASSWORD</td></tr>
+<tr><td><a href="Enumerations-MeasuringIoMode">MeasuringIoMode</a></td><td><code>USINT</code></td><td>MEASUREMENT_AT_NEXT_RISING_EDGE, MEASUREMENT_AT_NEXT_FALLING_EDGE, MEASUREMENT_AT_NEXT_EDGE, MEASUREMENT_AT_TWO_EDGES_BEGIN_WITH_RISING, MEASUREMENT_AT_TWO_EDGES_BEGIN_WITH_FALLING</td></tr>
+<tr><td><a href="Enumerations-MeasuringUnitMode">MeasuringUnitMode</a></td><td><code>USINT</code></td><td>VECTOR_LENGTH, SEGMENT_LENGTH, TIME_DURATION</td></tr>
+<tr><td><a href="Enumerations-OperationMode">OperationMode</a></td><td><code>USINT</code></td><td>T1_LOCAL, T2_LOCAL, AUTO, AUTO_EXT, T1_EXT, T2_EXT</td></tr>
+<tr><td><a href="Enumerations-OrientationMode">OrientationMode</a></td><td><code>SINT</code></td><td>LINEAR_INTERPOLATED, JOINT_INTERPOLATED, FIX, PATH</td></tr>
+<tr><td><a href="Enumerations-OriMode">OriMode</a></td><td><code>USINT</code></td><td>LINEAR_INTERPOLATED, JOINT_INTERPOLATED, FIX, PATH</td></tr>
+<tr><td><a href="Enumerations-ProcessingMode">ProcessingMode</a></td><td><code>USINT</code></td><td>BUFFERED, ABORTING, PARALLEL, CONTINUOUS, DEACTIVATE, TRIGGER_BUFFERED, … (10)</td></tr>
+<tr><td><a href="Enumerations-ProcessingModeEnum">ProcessingModeEnum</a></td><td><code>ProcessingMode</code></td><td>alias of <code>ProcessingMode</code></td></tr>
+<tr><td><a href="Enumerations-ResistanceForceMode">ResistanceForceMode</a></td><td><code>USINT</code></td><td>RESISTANCE_FORCE_TCP, RESISTANCE_FORCE_AXIS</td></tr>
+<tr><td><a href="Enumerations-ReturnMode">ReturnMode</a></td><td><code>BYTE</code></td><td>INTERRUPT_POSITION, END_POSITION</td></tr>
+<tr><td><a href="Enumerations-SensorConnectionMode">SensorConnectionMode</a></td><td><code>USINT</code></td><td>RC_SENSOR_ALGORITHM, PLC_SENSOR_RC_ALGORITHM, PLC_SENSOR_ALGORITHM</td></tr>
+<tr><td><a href="Enumerations-SingularityAvoidanceMode">SingularityAvoidanceMode</a></td><td><code>USINT</code></td><td>NO_CHANGE, LOCK_J4, TOOL_ORIENTATION</td></tr>
+<tr><td><a href="Enumerations-SplineMode">SplineMode</a></td><td><code>UINT</code></td><td>DISCRETE_POINTS, BEZIER_SPLINE, B_SPLINES, CUBIC_HERMITE_SPLINE, C_SPLINES</td></tr>
+<tr><td><a href="Enumerations-StepMode">StepMode</a></td><td><code>USINT</code></td><td>DEACTIVATE, BLENDING, EXACT_STOP</td></tr>
+<tr><td><a href="Enumerations-StopMode">StopMode</a></td><td><code>USINT</code></td><td>STOP_JOB_ID, STOP_INSTANCE_ID, STOP_ALL_SUBPROGRAMS</td></tr>
+<tr><td><a href="Enumerations-SyncInMode">SyncInMode</a></td><td><code>USINT</code></td><td>IN_SYNC_IN_ZONE, AFTER_DISTANCE, AFTER_TIME, IMMEDIATELY</td></tr>
+<tr><td><a href="Enumerations-SyncMode">SyncMode</a></td><td><code>USINT</code></td><td>NO_SYNCHRONIZATION, CLIENT_TO_SERVER, SERVER_TO_CLIENT, AUTOMATIC</td></tr>
+<tr><td><a href="Enumerations-ThresholdMode">ThresholdMode</a></td><td><code>USINT</code></td><td>AUTOMATIC, MANUAL</td></tr>
+<tr><td><a href="Enumerations-ToolCalculationMode">ToolCalculationMode</a></td><td><code>SINT</code></td><td>TWO_POINT_Z_METHOD, THREE_POINT_METHOD, FOUR_POINT_METHOD, FIVE_POINT_METHOD, SIX_POINT_METHOD, ABC_WORLD_METHOD, … (7)</td></tr>
+<tr><td><a href="Enumerations-TrajectoryMode">TrajectoryMode</a></td><td><code>USINT</code></td><td>INVALID, LINEAR_MOVEMENT, PTP_MOVEMENT</td></tr>
+<tr><td><a href="Enumerations-TransformMode">TransformMode</a></td><td><code>SINT</code></td><td>MIRROR_AT_POINT, MIRROR_AT_STRAIGHT_LINE, MIRROR_AT_PLANE, ROTATE_AROUND_STRAIGHT_LINE, SHIFT_BY_VECTOR</td></tr>
+<tr><td><a href="Enumerations-TriggerModeIo">TriggerModeIo</a></td><td><code>SINT</code></td><td>INVALID, DIGITAL_INPUT_RISING_EDGE, DIGITAL_INPUT_FALLING_EDGE, DIGITAL_INPUT_RISING_OR_FALLING_EDGE, DIGITAL_INPUT_RISING_OR_FALLING_EDGE_INVERTED, DIGITAL_OUTPUT_RISING_EDGE, … (41)</td></tr>
+<tr><td><a href="Enumerations-TriggerModeLimit">TriggerModeLimit</a></td><td><code>SINT</code></td><td>INVALID, JOINT_CURRENT, FORCE, FOLLOWING_ERROR, TEMPERATURE</td></tr>
+<tr><td><a href="Enumerations-TriggerModeMeasurement">TriggerModeMeasurement</a></td><td><code>USINT</code></td><td>NO_TRIGGER, POSITIVE_START_NEGATIVE_STOP, POSITIVE_START_STOP</td></tr>
+<tr><td><a href="Enumerations-TriggerReactionMode">TriggerReactionMode</a></td><td><code>SINT</code></td><td>NO_REACTION, INTERRUPT, GROUP_STOP, DISABLE_ROBOT, STOP_ACTUAL_MOTION_COMMAND</td></tr>
+<tr><td><a href="Enumerations-TurnMode">TurnMode</a></td><td><code>USINT</code></td><td>USE_TURN_NUMBER, SAME, FREE</td></tr>
+<tr><td><a href="Enumerations-WorkAreaReactionMode">WorkAreaReactionMode</a></td><td><code>USINT</code></td><td>NO_REACTION, ABORT, INTERRUPT</td></tr>
+</table>
 
 ## [States](Enumerations-Group-State)
 
-| Enumeration | Base type | Values |
-|---|---|---|
-| [ActiveCommandRegisterState](Enumerations-ActiveCommandRegisterState) | `INT` | IS_FREE, IS_PROCESSING, IS_FINAL |
-| [BufferStateCmd](Enumerations-BufferStateCmd) | `INT` | EMPTY, CREATED, UPDATE_AVAILABLE, SENDING, PROCESSED |
-| [BufferStateRsp](Enumerations-BufferStateRsp) | `INT` | EMPTY, RECEIVING, RECEIVED, PROCESSED |
-| [CmdMessageState](Enumerations-CmdMessageState) | `USINT` | EMPTY, CREATED, BUFFERED, BUFFERED_IN_PLANNER, ACTIVE, INTERRUPTED, … (10) |
-| [InitializationState](Enumerations-InitializationState) | `INT` | DEFAULT, ERROR_TELEGRAM_CONTROL, ERROR_INIT_LOST, ERROR_TELEGRAM_LENGTH, ERROR_INCOMPATIBLE_SRCI, ERROR_LIFESIGN_TIMEOUT, … (16) |
-| [RaPowerState](Enumerations-RaPowerState) | `USINT` | NOT_ENABLED, ENABLED |
-| [RaSequenceState](Enumerations-RaSequenceState) | `USINT` | IDLE, EXECUTING, INTERRUPTED |
-| [RiState](Enumerations-RiState) | `USINT` | NOT_INITIALIZED, INITIALIZED, SYNCHRONIZED |
-| [TelegramState](Enumerations-TelegramState) | `USINT` | UNDEFINED, ERROR_161_TELEGRAM_CONTROL_MISMATCH_TELEGRAM_STATE, ERROR_162_INIT_LOST_UNKNOWN, ERROR_163_TELEGRAM_LENGTH_MISMATCH, ERROR_164_SRCI_MAJOR_VERSION_INCOMPATIBLE, ERROR_165_LIFESIGN_TIMEOUT, … (17) |
+<table>
+<tr><th width="300">Enumeration</th><th width="100">Base type</th><th width="389">Values</th></tr>
+<tr><td><a href="Enumerations-ActiveCommandRegisterState">ActiveCommandRegisterState</a></td><td><code>INT</code></td><td>IS_FREE, IS_PROCESSING, IS_FINAL</td></tr>
+<tr><td><a href="Enumerations-BufferStateCmd">BufferStateCmd</a></td><td><code>INT</code></td><td>EMPTY, CREATED, UPDATE_AVAILABLE, SENDING, PROCESSED</td></tr>
+<tr><td><a href="Enumerations-BufferStateRsp">BufferStateRsp</a></td><td><code>INT</code></td><td>EMPTY, RECEIVING, RECEIVED, PROCESSED</td></tr>
+<tr><td><a href="Enumerations-CmdMessageState">CmdMessageState</a></td><td><code>USINT</code></td><td>EMPTY, CREATED, BUFFERED, BUFFERED_IN_PLANNER, ACTIVE, INTERRUPTED, … (10)</td></tr>
+<tr><td><a href="Enumerations-InitializationState">InitializationState</a></td><td><code>INT</code></td><td>DEFAULT, ERROR_TELEGRAM_CONTROL, ERROR_INIT_LOST, ERROR_TELEGRAM_LENGTH, ERROR_INCOMPATIBLE_SRCI, ERROR_LIFESIGN_TIMEOUT, … (16)</td></tr>
+<tr><td><a href="Enumerations-RaPowerState">RaPowerState</a></td><td><code>USINT</code></td><td>NOT_ENABLED, ENABLED</td></tr>
+<tr><td><a href="Enumerations-RaSequenceState">RaSequenceState</a></td><td><code>USINT</code></td><td>IDLE, EXECUTING, INTERRUPTED</td></tr>
+<tr><td><a href="Enumerations-RiState">RiState</a></td><td><code>USINT</code></td><td>NOT_INITIALIZED, INITIALIZED, SYNCHRONIZED</td></tr>
+<tr><td><a href="Enumerations-TelegramState">TelegramState</a></td><td><code>USINT</code></td><td>UNDEFINED, ERROR_161_TELEGRAM_CONTROL_MISMATCH_TELEGRAM_STATE, ERROR_162_INIT_LOST_UNKNOWN, ERROR_163_TELEGRAM_LENGTH_MISMATCH, ERROR_164_SRCI_MAJOR_VERSION_INCOMPATIBLE, ERROR_165_LIFESIGN_TIMEOUT, … (17)</td></tr>
+</table>
 
 ## [Types](Enumerations-Group-Type)
 
-| Enumeration | Base type | Values |
-|---|---|---|
-| [AreaType](Enumerations-AreaType) | `USINT` | AXES, BOX, CYLINDER, SPHERE |
-| [AxesGroupParameterCmdEntries](Enumerations-AxesGroupParameterCmdEntries) | `UINT` | RobotTask, ReadRobotData, EnableRobot, GroupReset, ReadActualPosition, ReadActualPositionCyclic, … (115) |
-| [CmdType](Enumerations-CmdType) | `UINT` | RobotTask, ReadRobotData, EnableRobot, GroupReset, ReadActualPosition, ReadActualPositionCyclic, … (119) |
-| [ConveyorType](Enumerations-ConveyorType) | `USINT` | LINEAR_CONVEYOR_TRACKING, CIRCULAR_CONVEYOR_TRACKING |
-| [DataType](Enumerations-DataType) | `USINT` | TYPE_BOOL, TYPE_BYTE, TYPE_WORD, TYPE_DWORD, TYPE_SINT, TYPE_USINT, … (13) |
-| [MessageType](Enumerations-MessageType) | `USINT` | RI, RC, RA, CMD |
-| [ReferenceType](Enumerations-ReferenceType) | `USINT` | TOOL, FRAME |
-| [UnitType](Enumerations-UnitType) | `USINT` | VOLT, AMPERE |
+<table>
+<tr><th width="300">Enumeration</th><th width="100">Base type</th><th width="389">Values</th></tr>
+<tr><td><a href="Enumerations-AreaType">AreaType</a></td><td><code>USINT</code></td><td>AXES, BOX, CYLINDER, SPHERE</td></tr>
+<tr><td><a href="Enumerations-AxesGroupParameterCmdEntries">AxesGroupParameterCmdEntries</a></td><td><code>UINT</code></td><td>RobotTask, ReadRobotData, EnableRobot, GroupReset, ReadActualPosition, ReadActualPositionCyclic, … (115)</td></tr>
+<tr><td><a href="Enumerations-CmdType">CmdType</a></td><td><code>UINT</code></td><td>RobotTask, ReadRobotData, EnableRobot, GroupReset, ReadActualPosition, ReadActualPositionCyclic, … (119)</td></tr>
+<tr><td><a href="Enumerations-ConveyorType">ConveyorType</a></td><td><code>USINT</code></td><td>LINEAR_CONVEYOR_TRACKING, CIRCULAR_CONVEYOR_TRACKING</td></tr>
+<tr><td><a href="Enumerations-DataType">DataType</a></td><td><code>USINT</code></td><td>TYPE_BOOL, TYPE_BYTE, TYPE_WORD, TYPE_DWORD, TYPE_SINT, TYPE_USINT, … (13)</td></tr>
+<tr><td><a href="Enumerations-MessageType">MessageType</a></td><td><code>USINT</code></td><td>RI, RC, RA, CMD</td></tr>
+<tr><td><a href="Enumerations-ReferenceType">ReferenceType</a></td><td><code>USINT</code></td><td>TOOL, FRAME</td></tr>
+<tr><td><a href="Enumerations-UnitType">UnitType</a></td><td><code>USINT</code></td><td>VOLT, AMPERE</td></tr>
+</table>
 
 ## [Sequence flag](Enumerations-Group-Flag)
 
-| Enumeration | Base type | Values |
-|---|---|---|
-| [SequenceFlag](Enumerations-SequenceFlag) | `USINT` | NO_SEQUENCE, PRIMARY_SEQUENCE, SECONDARY_SEQUENCE |
-| [SequenceFlagEnum](Enumerations-SequenceFlagEnum) | `SequenceFlag` | alias of `SequenceFlag` |
+<table>
+<tr><th width="300">Enumeration</th><th width="100">Base type</th><th width="389">Values</th></tr>
+<tr><td><a href="Enumerations-SequenceFlag">SequenceFlag</a></td><td><code>USINT</code></td><td>NO_SEQUENCE, PRIMARY_SEQUENCE, SECONDARY_SEQUENCE</td></tr>
+<tr><td><a href="Enumerations-SequenceFlagEnum">SequenceFlagEnum</a></td><td><code>SequenceFlag</code></td><td>alias of <code>SequenceFlag</code></td></tr>
+</table>
 
 ## [Levels](Enumerations-Group-Level)
 
-| Enumeration | Base type | Values |
-|---|---|---|
-| [LogLevel](Enumerations-LogLevel) | `Severity` | alias of `Severity` |
-| [LogLevelEnum](Enumerations-LogLevelEnum) | `LogLevel` | alias of `LogLevel` |
-| [MessageLevel](Enumerations-MessageLevel) | `USINT` | DEBUG, INFO, WARNING, ERROR |
-| [MessageLevelEnum](Enumerations-MessageLevelEnum) | `MessageLevel` | alias of `MessageLevel` |
-| [PriorityLevel](Enumerations-PriorityLevel) | `BYTE` | VERY_HIGH, HIGH, NORMAL, LOW |
+<table>
+<tr><th width="300">Enumeration</th><th width="100">Base type</th><th width="389">Values</th></tr>
+<tr><td><a href="Enumerations-LogLevel">LogLevel</a></td><td><code>Severity</code></td><td>alias of <code>Severity</code></td></tr>
+<tr><td><a href="Enumerations-LogLevelEnum">LogLevelEnum</a></td><td><code>LogLevel</code></td><td>alias of <code>LogLevel</code></td></tr>
+<tr><td><a href="Enumerations-MessageLevel">MessageLevel</a></td><td><code>USINT</code></td><td>DEBUG, INFO, WARNING, ERROR</td></tr>
+<tr><td><a href="Enumerations-MessageLevelEnum">MessageLevelEnum</a></td><td><code>MessageLevel</code></td><td>alias of <code>MessageLevel</code></td></tr>
+<tr><td><a href="Enumerations-PriorityLevel">PriorityLevel</a></td><td><code>BYTE</code></td><td>VERY_HIGH, HIGH, NORMAL, LOW</td></tr>
+</table>
 
 ## [Arm configuration](Enumerations-Group-ArmConfig)
 
-| Enumeration | Base type | Values |
-|---|---|---|
-| [ArmConfigElbow](Enumerations-ArmConfigElbow) | `INT` | USE_CONFIG, SAME, FREE, DOWN, UP |
-| [ArmConfigShoulder](Enumerations-ArmConfigShoulder) | `INT` | USE_CONFIG, SAME, FREE, BACK, FRONT |
-| [ArmConfigWrist](Enumerations-ArmConfigWrist) | `INT` | USE_CONFIG, SAME, FREE, FLIP, NON_FLIP |
+<table>
+<tr><th width="300">Enumeration</th><th width="100">Base type</th><th width="389">Values</th></tr>
+<tr><td><a href="Enumerations-ArmConfigElbow">ArmConfigElbow</a></td><td><code>INT</code></td><td>USE_CONFIG, SAME, FREE, DOWN, UP</td></tr>
+<tr><td><a href="Enumerations-ArmConfigShoulder">ArmConfigShoulder</a></td><td><code>INT</code></td><td>USE_CONFIG, SAME, FREE, BACK, FRONT</td></tr>
+<tr><td><a href="Enumerations-ArmConfigWrist">ArmConfigWrist</a></td><td><code>INT</code></td><td>USE_CONFIG, SAME, FREE, FLIP, NON_FLIP</td></tr>
+</table>
 
 ## [Error, warning and info IDs](Enumerations-Group-Events)
 
-| Enumeration | Base type | Values |
-|---|---|---|
-| [RobotLibraryErrorIdEnum](Enumerations-RobotLibraryErrorIdEnum) | `WORD` | NO_ERROR, ERR_INVALID_STEP, ERR_INVALID_LIBRARY_PARA, ERR_INVALID_AXES_GROUP_ID, ERR_FUNCTION_NOT_SUPPORTED, ERR_TIMEOUT_CMD, … (314) |
-| [RobotLibraryInfoIdEnum](Enumerations-RobotLibraryInfoIdEnum) | `WORD` | NO_INFO, INFO_COLLISION_DETECTED, INFO_MOTION_ERROR, INFO_TARGET_POS_UNREACHABLE, INFO_SW_LIMITS_REACHED, INFO_ABORT_BY_GROUP_STOP, … (51) |
-| [RobotLibraryWarningIdEnum](Enumerations-RobotLibraryWarningIdEnum) | `WORD` | NO_WARNING, WARN_HIGHPRIORITY_IGNORED_SEQ_MODE, WARN_CYCLIC_DATA_DISABLED_STILL_ACTIVE, WARN_ACR_FREE_ENTRIES_LOW, WARN_PARAM_CHANGE_NOT_POSSIBLE_DEACTIVATE_FIRST_CTX, WARN_PARAM_CHANGE_NOT_POSSIBLE_DEACTIVATE_FIRST, … (61) |
+<table>
+<tr><th width="300">Enumeration</th><th width="100">Base type</th><th width="389">Values</th></tr>
+<tr><td><a href="Enumerations-RobotLibraryErrorIdEnum">RobotLibraryErrorIdEnum</a></td><td><code>WORD</code></td><td>NO_ERROR, ERR_INVALID_STEP, ERR_INVALID_LIBRARY_PARA, ERR_INVALID_AXES_GROUP_ID, ERR_FUNCTION_NOT_SUPPORTED, ERR_TIMEOUT_CMD, … (314)</td></tr>
+<tr><td><a href="Enumerations-RobotLibraryInfoIdEnum">RobotLibraryInfoIdEnum</a></td><td><code>WORD</code></td><td>NO_INFO, INFO_COLLISION_DETECTED, INFO_MOTION_ERROR, INFO_TARGET_POS_UNREACHABLE, INFO_SW_LIMITS_REACHED, INFO_ABORT_BY_GROUP_STOP, … (51)</td></tr>
+<tr><td><a href="Enumerations-RobotLibraryWarningIdEnum">RobotLibraryWarningIdEnum</a></td><td><code>WORD</code></td><td>NO_WARNING, WARN_HIGHPRIORITY_IGNORED_SEQ_MODE, WARN_CYCLIC_DATA_DISABLED_STILL_ACTIVE, WARN_ACR_FREE_ENTRIES_LOW, WARN_PARAM_CHANGE_NOT_POSSIBLE_DEACTIVATE_FIRST_CTX, WARN_PARAM_CHANGE_NOT_POSSIBLE_DEACTIVATE_FIRST, … (61)</td></tr>
+</table>
 
 ## [Miscellaneous](Enumerations-Group-Miscellaneous)
 
-| Enumeration | Base type | Values |
-|---|---|---|
-| [AxisUnit](Enumerations-AxisUnit) | `USINT` | DEG, MM |
-| [CircPlane](Enumerations-CircPlane) | `SINT` | XZ_PLANE, YZ_PLANE, XY_PLANE |
-| [ComDirection](Enumerations-ComDirection) | `INT` | PLC_TO_ROB, ROB_TO_PLC |
-| [ControlHalfByte](Enumerations-ControlHalfByte) | `BYTE` | NONE, INITIALIZE, RESUME, RESET, ACK_ERROR, CLIENT_ERROR |
-| [ErrorReaction](Enumerations-ErrorReaction) | `USINT` | ABORT_AND_MOVE, ABORT, NO_REACTION |
-| [LoadMeasurementSteps](Enumerations-LoadMeasurementSteps) | `USINT` | RESET, FIRST_POSITION, SECOND_POSITION, THIRD_POSITION, FOURTH_POSITION, LOAD_CALCULATION |
-| [PathChoice](Enumerations-PathChoice) | `BYTE` | CLOCKWISE, COUNTERCLOCKWISE |
-| [ReferenceElement](Enumerations-ReferenceElement) | `USINT` | NOT_USED, X_AXIS, Y_AXIS, Z_AXIS, XY_PLANE, XZ_PLANE, … (7) |
-| [Severity](Enumerations-Severity) | `SINT` | DEACTIVATE, DEBUG, INFO, WARNING, ERROR, FATAL_ERROR |
-| [SyncDirection](Enumerations-SyncDirection) | `INT` | NO_SYNC, PLC_TO_ROB, ROB_TO_PLC, AUTOMATIC |
-| [SyncReaction](Enumerations-SyncReaction) | `USINT` | NO_REACTION, NO_AUTOMATIC_DISABLE, INTERRUPT_WHEN_SEQUENCE_IS_EMPTY, IMMEDIATE_INTERRUPT |
-| [SyncTime](Enumerations-SyncTime) | `DINT` | DURING_START_UP, AFTER_START_UP |
-| [TriggerCondition](Enumerations-TriggerCondition) | `SINT` | TARGET_POSITION_TIME_MS, TARGET_POSITION_TCP_VELOCITY_ABSOLUTE, TARGET_POSITION_TCP_VELOCITY_PERCENT, TARGET_POSITION_DISTANCE_ABSOLUTE, TARGET_POSITION_DISTANCE_PERCENT, UNDEFINED, … (11) |
-| [UnitLimitAxis](Enumerations-UnitLimitAxis) | `USINT` | PERCENTAGE, NEWTONMETER, MILLIAMPERE |
+<table>
+<tr><th width="300">Enumeration</th><th width="100">Base type</th><th width="389">Values</th></tr>
+<tr><td><a href="Enumerations-AxisUnit">AxisUnit</a></td><td><code>USINT</code></td><td>DEG, MM</td></tr>
+<tr><td><a href="Enumerations-CircPlane">CircPlane</a></td><td><code>SINT</code></td><td>XZ_PLANE, YZ_PLANE, XY_PLANE</td></tr>
+<tr><td><a href="Enumerations-ComDirection">ComDirection</a></td><td><code>INT</code></td><td>PLC_TO_ROB, ROB_TO_PLC</td></tr>
+<tr><td><a href="Enumerations-ControlHalfByte">ControlHalfByte</a></td><td><code>BYTE</code></td><td>NONE, INITIALIZE, RESUME, RESET, ACK_ERROR, CLIENT_ERROR</td></tr>
+<tr><td><a href="Enumerations-ErrorReaction">ErrorReaction</a></td><td><code>USINT</code></td><td>ABORT_AND_MOVE, ABORT, NO_REACTION</td></tr>
+<tr><td><a href="Enumerations-LoadMeasurementSteps">LoadMeasurementSteps</a></td><td><code>USINT</code></td><td>RESET, FIRST_POSITION, SECOND_POSITION, THIRD_POSITION, FOURTH_POSITION, LOAD_CALCULATION</td></tr>
+<tr><td><a href="Enumerations-PathChoice">PathChoice</a></td><td><code>BYTE</code></td><td>CLOCKWISE, COUNTERCLOCKWISE</td></tr>
+<tr><td><a href="Enumerations-ReferenceElement">ReferenceElement</a></td><td><code>USINT</code></td><td>NOT_USED, X_AXIS, Y_AXIS, Z_AXIS, XY_PLANE, XZ_PLANE, … (7)</td></tr>
+<tr><td><a href="Enumerations-Severity">Severity</a></td><td><code>SINT</code></td><td>DEACTIVATE, DEBUG, INFO, WARNING, ERROR, FATAL_ERROR</td></tr>
+<tr><td><a href="Enumerations-SyncDirection">SyncDirection</a></td><td><code>INT</code></td><td>NO_SYNC, PLC_TO_ROB, ROB_TO_PLC, AUTOMATIC</td></tr>
+<tr><td><a href="Enumerations-SyncReaction">SyncReaction</a></td><td><code>USINT</code></td><td>NO_REACTION, NO_AUTOMATIC_DISABLE, INTERRUPT_WHEN_SEQUENCE_IS_EMPTY, IMMEDIATE_INTERRUPT</td></tr>
+<tr><td><a href="Enumerations-SyncTime">SyncTime</a></td><td><code>DINT</code></td><td>DURING_START_UP, AFTER_START_UP</td></tr>
+<tr><td><a href="Enumerations-TriggerCondition">TriggerCondition</a></td><td><code>SINT</code></td><td>TARGET_POSITION_TIME_MS, TARGET_POSITION_TCP_VELOCITY_ABSOLUTE, TARGET_POSITION_TCP_VELOCITY_PERCENT, TARGET_POSITION_DISTANCE_ABSOLUTE, TARGET_POSITION_DISTANCE_PERCENT, UNDEFINED, … (11)</td></tr>
+<tr><td><a href="Enumerations-UnitLimitAxis">UnitLimitAxis</a></td><td><code>USINT</code></td><td>PERCENTAGE, NEWTONMETER, MILLIAMPERE</td></tr>
+</table>

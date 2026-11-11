@@ -4,11 +4,12 @@
 
 [Function blocks](Reference-FunctionBlocks) › Force control
 
-| Function block | Profile | Description |
-|---|---|---|
-| [MC_ForceControlFB](FunctionBlocks-ForceControl-MC_ForceControlFB) | Optional | Controls a force or torque at the tool while the robot moves or stands, e.g. for pressing or grinding. |
-| [MC_ForceLimitFB](FunctionBlocks-ForceControl-MC_ForceLimitFB) | Optional | Limits the force or torque the robot applies during its motions while the block is enabled. |
-| [MC_ReadActualForceFB](FunctionBlocks-ForceControl-MC_ReadActualForceFB) | Optional | Reads the current force and torque at the tool. |
+<table>
+<tr><th width="300">Function block</th><th width="90">Profile</th><th width="399">Description</th></tr>
+<tr><td><a href="FunctionBlocks-ForceControl-MC_ForceControlFB">MC_ForceControlFB</a></td><td>Optional</td><td>Controls a force or torque at the tool while the robot moves or stands, e.g. for pressing or grinding.</td></tr>
+<tr><td><a href="FunctionBlocks-ForceControl-MC_ForceLimitFB">MC_ForceLimitFB</a></td><td>Optional</td><td>Limits the force or torque the robot applies during its motions while the block is enabled.</td></tr>
+<tr><td><a href="FunctionBlocks-ForceControl-MC_ReadActualForceFB">MC_ReadActualForceFB</a></td><td>Optional</td><td>Reads the current force and torque at the tool.</td></tr>
+</table>
 
 ---
 

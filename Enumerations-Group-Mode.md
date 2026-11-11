@@ -4,51 +4,52 @@
 
 [Enumerations](Reference-Enumerations) › Modes
 
-| Enumeration | Base type | Values |
-|---|---|---|
-| [AbortingMode](Enumerations-AbortingMode) | `SINT` | BUFFER, ABORT |
-| [AbortingModeEnum](Enumerations-AbortingModeEnum) | `AbortingMode` | alias of `AbortingMode` |
-| [BlendingMode](Enumerations-BlendingMode) | `USINT` | EXACT_STOP, DEFINED_VELOCITY, CORNER_DISTANCE, MAX_CORNER_DEVIATION, CORNER_DISTANCE_2R, RAMP_OVERLAP, … (7) |
-| [CircMode](Enumerations-CircMode) | `SINT` | BORDER, CENTER, CENTER_WITH_ANGLE, RADIUS |
-| [CollisionReactionMode](Enumerations-CollisionReactionMode) | `USINT` | STANDING_STILL, REVERSED_MOVEMENT |
-| [ConnectionMode](Enumerations-ConnectionMode) | `SINT` | RC_CONNECTED, PLC_CONNECTED |
-| [DefinitionMode](Enumerations-DefinitionMode) | `USINT` | Center, Face |
-| [DetectionMode](Enumerations-DetectionMode) | `USINT` | TORQUE, FORCE, ELECTRICAL_CURRENT, FOLLOWING_ERROR |
-| [ErrorTriggerMode](Enumerations-ErrorTriggerMode) | `SINT` | ANY_COMMAND, GENERAL_COMMANDS, ADMINISTRATIVE_COMMANDS, MOVE_COMMANDS, PERIPHERY_COMMANDS, EXTENDED_COMMANDS, … (10) |
-| [ExecutionMode](Enumerations-ExecutionMode) | `USINT` | SEQUENCE_PRIMARY, SEQUENCE_ABORT_OTHERS_PRIMARY, PARALLEL, CONTINUOUS, TRIGGER_MULTIPLE, SEQUENCE_SECONDARY, … (8) |
-| [FrameCalculationMode](Enumerations-FrameCalculationMode) | `SINT` | THREE_POINT_METHOD, FOUR_POINT_METHOD, ONE_POINT_METHOD |
-| [FunctionMode](Enumerations-FunctionMode) | `INT` | enum_member |
-| [InterpolationMode](Enumerations-InterpolationMode) | `USINT` | Linear_interpolation, Direct_interpolation |
-| [JogMode](Enumerations-JogMode) | `USINT` | JOG_FRAME, JOG_TOOL, JOG_AXES |
-| [LimitMode](Enumerations-LimitMode) | `USINT` | NO_LIMIT_DEFINED, LIMIT_DEFINED |
-| [LoadMeasurementMode](Enumerations-LoadMeasurementMode) | `USINT` | ONE_POSITION, CONFIGURATION_ANGLE, AREA, TWO_POSITIONS |
-| [LogonMode](Enumerations-LogonMode) | `SINT` | PASSWORD_ONLY, USERNAME_AND_PASSWORD, LEVEL_ID_AND_PASSWORD |
-| [MeasuringIoMode](Enumerations-MeasuringIoMode) | `USINT` | MEASUREMENT_AT_NEXT_RISING_EDGE, MEASUREMENT_AT_NEXT_FALLING_EDGE, MEASUREMENT_AT_NEXT_EDGE, MEASUREMENT_AT_TWO_EDGES_BEGIN_WITH_RISING, MEASUREMENT_AT_TWO_EDGES_BEGIN_WITH_FALLING |
-| [MeasuringUnitMode](Enumerations-MeasuringUnitMode) | `USINT` | VECTOR_LENGTH, SEGMENT_LENGTH, TIME_DURATION |
-| [OperationMode](Enumerations-OperationMode) | `USINT` | T1_LOCAL, T2_LOCAL, AUTO, AUTO_EXT, T1_EXT, T2_EXT |
-| [OrientationMode](Enumerations-OrientationMode) | `SINT` | LINEAR_INTERPOLATED, JOINT_INTERPOLATED, FIX, PATH |
-| [OriMode](Enumerations-OriMode) | `USINT` | LINEAR_INTERPOLATED, JOINT_INTERPOLATED, FIX, PATH |
-| [ProcessingMode](Enumerations-ProcessingMode) | `USINT` | BUFFERED, ABORTING, PARALLEL, CONTINUOUS, DEACTIVATE, TRIGGER_BUFFERED, … (10) |
-| [ProcessingModeEnum](Enumerations-ProcessingModeEnum) | `ProcessingMode` | alias of `ProcessingMode` |
-| [ResistanceForceMode](Enumerations-ResistanceForceMode) | `USINT` | RESISTANCE_FORCE_TCP, RESISTANCE_FORCE_AXIS |
-| [ReturnMode](Enumerations-ReturnMode) | `BYTE` | INTERRUPT_POSITION, END_POSITION |
-| [SensorConnectionMode](Enumerations-SensorConnectionMode) | `USINT` | RC_SENSOR_ALGORITHM, PLC_SENSOR_RC_ALGORITHM, PLC_SENSOR_ALGORITHM |
-| [SingularityAvoidanceMode](Enumerations-SingularityAvoidanceMode) | `USINT` | NO_CHANGE, LOCK_J4, TOOL_ORIENTATION |
-| [SplineMode](Enumerations-SplineMode) | `UINT` | DISCRETE_POINTS, BEZIER_SPLINE, B_SPLINES, CUBIC_HERMITE_SPLINE, C_SPLINES |
-| [StepMode](Enumerations-StepMode) | `USINT` | DEACTIVATE, BLENDING, EXACT_STOP |
-| [StopMode](Enumerations-StopMode) | `USINT` | STOP_JOB_ID, STOP_INSTANCE_ID, STOP_ALL_SUBPROGRAMS |
-| [SyncInMode](Enumerations-SyncInMode) | `USINT` | IN_SYNC_IN_ZONE, AFTER_DISTANCE, AFTER_TIME, IMMEDIATELY |
-| [SyncMode](Enumerations-SyncMode) | `USINT` | NO_SYNCHRONIZATION, CLIENT_TO_SERVER, SERVER_TO_CLIENT, AUTOMATIC |
-| [ThresholdMode](Enumerations-ThresholdMode) | `USINT` | AUTOMATIC, MANUAL |
-| [ToolCalculationMode](Enumerations-ToolCalculationMode) | `SINT` | TWO_POINT_Z_METHOD, THREE_POINT_METHOD, FOUR_POINT_METHOD, FIVE_POINT_METHOD, SIX_POINT_METHOD, ABC_WORLD_METHOD, … (7) |
-| [TrajectoryMode](Enumerations-TrajectoryMode) | `USINT` | INVALID, LINEAR_MOVEMENT, PTP_MOVEMENT |
-| [TransformMode](Enumerations-TransformMode) | `SINT` | MIRROR_AT_POINT, MIRROR_AT_STRAIGHT_LINE, MIRROR_AT_PLANE, ROTATE_AROUND_STRAIGHT_LINE, SHIFT_BY_VECTOR |
-| [TriggerModeIo](Enumerations-TriggerModeIo) | `SINT` | INVALID, DIGITAL_INPUT_RISING_EDGE, DIGITAL_INPUT_FALLING_EDGE, DIGITAL_INPUT_RISING_OR_FALLING_EDGE, DIGITAL_INPUT_RISING_OR_FALLING_EDGE_INVERTED, DIGITAL_OUTPUT_RISING_EDGE, … (41) |
-| [TriggerModeLimit](Enumerations-TriggerModeLimit) | `SINT` | INVALID, JOINT_CURRENT, FORCE, FOLLOWING_ERROR, TEMPERATURE |
-| [TriggerModeMeasurement](Enumerations-TriggerModeMeasurement) | `USINT` | NO_TRIGGER, POSITIVE_START_NEGATIVE_STOP, POSITIVE_START_STOP |
-| [TriggerReactionMode](Enumerations-TriggerReactionMode) | `SINT` | NO_REACTION, INTERRUPT, GROUP_STOP, DISABLE_ROBOT, STOP_ACTUAL_MOTION_COMMAND |
-| [TurnMode](Enumerations-TurnMode) | `USINT` | USE_TURN_NUMBER, SAME, FREE |
-| [WorkAreaReactionMode](Enumerations-WorkAreaReactionMode) | `USINT` | NO_REACTION, ABORT, INTERRUPT |
+<table>
+<tr><th width="300">Enumeration</th><th width="100">Base type</th><th width="389">Values</th></tr>
+<tr><td><a href="Enumerations-AbortingMode">AbortingMode</a></td><td><code>SINT</code></td><td>BUFFER, ABORT</td></tr>
+<tr><td><a href="Enumerations-AbortingModeEnum">AbortingModeEnum</a></td><td><code>AbortingMode</code></td><td>alias of <code>AbortingMode</code></td></tr>
+<tr><td><a href="Enumerations-BlendingMode">BlendingMode</a></td><td><code>USINT</code></td><td>EXACT_STOP, DEFINED_VELOCITY, CORNER_DISTANCE, MAX_CORNER_DEVIATION, CORNER_DISTANCE_2R, RAMP_OVERLAP, … (7)</td></tr>
+<tr><td><a href="Enumerations-CircMode">CircMode</a></td><td><code>SINT</code></td><td>BORDER, CENTER, CENTER_WITH_ANGLE, RADIUS</td></tr>
+<tr><td><a href="Enumerations-CollisionReactionMode">CollisionReactionMode</a></td><td><code>USINT</code></td><td>STANDING_STILL, REVERSED_MOVEMENT</td></tr>
+<tr><td><a href="Enumerations-ConnectionMode">ConnectionMode</a></td><td><code>SINT</code></td><td>RC_CONNECTED, PLC_CONNECTED</td></tr>
+<tr><td><a href="Enumerations-DefinitionMode">DefinitionMode</a></td><td><code>USINT</code></td><td>Center, Face</td></tr>
+<tr><td><a href="Enumerations-DetectionMode">DetectionMode</a></td><td><code>USINT</code></td><td>TORQUE, FORCE, ELECTRICAL_CURRENT, FOLLOWING_ERROR</td></tr>
+<tr><td><a href="Enumerations-ErrorTriggerMode">ErrorTriggerMode</a></td><td><code>SINT</code></td><td>ANY_COMMAND, GENERAL_COMMANDS, ADMINISTRATIVE_COMMANDS, MOVE_COMMANDS, PERIPHERY_COMMANDS, EXTENDED_COMMANDS, … (10)</td></tr>
+<tr><td><a href="Enumerations-ExecutionMode">ExecutionMode</a></td><td><code>USINT</code></td><td>SEQUENCE_PRIMARY, SEQUENCE_ABORT_OTHERS_PRIMARY, PARALLEL, CONTINUOUS, TRIGGER_MULTIPLE, SEQUENCE_SECONDARY, … (8)</td></tr>
+<tr><td><a href="Enumerations-FrameCalculationMode">FrameCalculationMode</a></td><td><code>SINT</code></td><td>THREE_POINT_METHOD, FOUR_POINT_METHOD, ONE_POINT_METHOD</td></tr>
+<tr><td><a href="Enumerations-FunctionMode">FunctionMode</a></td><td><code>INT</code></td><td>enum_member</td></tr>
+<tr><td><a href="Enumerations-InterpolationMode">InterpolationMode</a></td><td><code>USINT</code></td><td>Linear_interpolation, Direct_interpolation</td></tr>
+<tr><td><a href="Enumerations-JogMode">JogMode</a></td><td><code>USINT</code></td><td>JOG_FRAME, JOG_TOOL, JOG_AXES</td></tr>
+<tr><td><a href="Enumerations-LimitMode">LimitMode</a></td><td><code>USINT</code></td><td>NO_LIMIT_DEFINED, LIMIT_DEFINED</td></tr>
+<tr><td><a href="Enumerations-LoadMeasurementMode">LoadMeasurementMode</a></td><td><code>USINT</code></td><td>ONE_POSITION, CONFIGURATION_ANGLE, AREA, TWO_POSITIONS</td></tr>
+<tr><td><a href="Enumerations-LogonMode">LogonMode</a></td><td><code>SINT</code></td><td>PASSWORD_ONLY, USERNAME_AND_PASSWORD, LEVEL_ID_AND_PASSWORD</td></tr>
+<tr><td><a href="Enumerations-MeasuringIoMode">MeasuringIoMode</a></td><td><code>USINT</code></td><td>MEASUREMENT_AT_NEXT_RISING_EDGE, MEASUREMENT_AT_NEXT_FALLING_EDGE, MEASUREMENT_AT_NEXT_EDGE, MEASUREMENT_AT_TWO_EDGES_BEGIN_WITH_RISING, MEASUREMENT_AT_TWO_EDGES_BEGIN_WITH_FALLING</td></tr>
+<tr><td><a href="Enumerations-MeasuringUnitMode">MeasuringUnitMode</a></td><td><code>USINT</code></td><td>VECTOR_LENGTH, SEGMENT_LENGTH, TIME_DURATION</td></tr>
+<tr><td><a href="Enumerations-OperationMode">OperationMode</a></td><td><code>USINT</code></td><td>T1_LOCAL, T2_LOCAL, AUTO, AUTO_EXT, T1_EXT, T2_EXT</td></tr>
+<tr><td><a href="Enumerations-OrientationMode">OrientationMode</a></td><td><code>SINT</code></td><td>LINEAR_INTERPOLATED, JOINT_INTERPOLATED, FIX, PATH</td></tr>
+<tr><td><a href="Enumerations-OriMode">OriMode</a></td><td><code>USINT</code></td><td>LINEAR_INTERPOLATED, JOINT_INTERPOLATED, FIX, PATH</td></tr>
+<tr><td><a href="Enumerations-ProcessingMode">ProcessingMode</a></td><td><code>USINT</code></td><td>BUFFERED, ABORTING, PARALLEL, CONTINUOUS, DEACTIVATE, TRIGGER_BUFFERED, … (10)</td></tr>
+<tr><td><a href="Enumerations-ProcessingModeEnum">ProcessingModeEnum</a></td><td><code>ProcessingMode</code></td><td>alias of <code>ProcessingMode</code></td></tr>
+<tr><td><a href="Enumerations-ResistanceForceMode">ResistanceForceMode</a></td><td><code>USINT</code></td><td>RESISTANCE_FORCE_TCP, RESISTANCE_FORCE_AXIS</td></tr>
+<tr><td><a href="Enumerations-ReturnMode">ReturnMode</a></td><td><code>BYTE</code></td><td>INTERRUPT_POSITION, END_POSITION</td></tr>
+<tr><td><a href="Enumerations-SensorConnectionMode">SensorConnectionMode</a></td><td><code>USINT</code></td><td>RC_SENSOR_ALGORITHM, PLC_SENSOR_RC_ALGORITHM, PLC_SENSOR_ALGORITHM</td></tr>
+<tr><td><a href="Enumerations-SingularityAvoidanceMode">SingularityAvoidanceMode</a></td><td><code>USINT</code></td><td>NO_CHANGE, LOCK_J4, TOOL_ORIENTATION</td></tr>
+<tr><td><a href="Enumerations-SplineMode">SplineMode</a></td><td><code>UINT</code></td><td>DISCRETE_POINTS, BEZIER_SPLINE, B_SPLINES, CUBIC_HERMITE_SPLINE, C_SPLINES</td></tr>
+<tr><td><a href="Enumerations-StepMode">StepMode</a></td><td><code>USINT</code></td><td>DEACTIVATE, BLENDING, EXACT_STOP</td></tr>
+<tr><td><a href="Enumerations-StopMode">StopMode</a></td><td><code>USINT</code></td><td>STOP_JOB_ID, STOP_INSTANCE_ID, STOP_ALL_SUBPROGRAMS</td></tr>
+<tr><td><a href="Enumerations-SyncInMode">SyncInMode</a></td><td><code>USINT</code></td><td>IN_SYNC_IN_ZONE, AFTER_DISTANCE, AFTER_TIME, IMMEDIATELY</td></tr>
+<tr><td><a href="Enumerations-SyncMode">SyncMode</a></td><td><code>USINT</code></td><td>NO_SYNCHRONIZATION, CLIENT_TO_SERVER, SERVER_TO_CLIENT, AUTOMATIC</td></tr>
+<tr><td><a href="Enumerations-ThresholdMode">ThresholdMode</a></td><td><code>USINT</code></td><td>AUTOMATIC, MANUAL</td></tr>
+<tr><td><a href="Enumerations-ToolCalculationMode">ToolCalculationMode</a></td><td><code>SINT</code></td><td>TWO_POINT_Z_METHOD, THREE_POINT_METHOD, FOUR_POINT_METHOD, FIVE_POINT_METHOD, SIX_POINT_METHOD, ABC_WORLD_METHOD, … (7)</td></tr>
+<tr><td><a href="Enumerations-TrajectoryMode">TrajectoryMode</a></td><td><code>USINT</code></td><td>INVALID, LINEAR_MOVEMENT, PTP_MOVEMENT</td></tr>
+<tr><td><a href="Enumerations-TransformMode">TransformMode</a></td><td><code>SINT</code></td><td>MIRROR_AT_POINT, MIRROR_AT_STRAIGHT_LINE, MIRROR_AT_PLANE, ROTATE_AROUND_STRAIGHT_LINE, SHIFT_BY_VECTOR</td></tr>
+<tr><td><a href="Enumerations-TriggerModeIo">TriggerModeIo</a></td><td><code>SINT</code></td><td>INVALID, DIGITAL_INPUT_RISING_EDGE, DIGITAL_INPUT_FALLING_EDGE, DIGITAL_INPUT_RISING_OR_FALLING_EDGE, DIGITAL_INPUT_RISING_OR_FALLING_EDGE_INVERTED, DIGITAL_OUTPUT_RISING_EDGE, … (41)</td></tr>
+<tr><td><a href="Enumerations-TriggerModeLimit">TriggerModeLimit</a></td><td><code>SINT</code></td><td>INVALID, JOINT_CURRENT, FORCE, FOLLOWING_ERROR, TEMPERATURE</td></tr>
+<tr><td><a href="Enumerations-TriggerModeMeasurement">TriggerModeMeasurement</a></td><td><code>USINT</code></td><td>NO_TRIGGER, POSITIVE_START_NEGATIVE_STOP, POSITIVE_START_STOP</td></tr>
+<tr><td><a href="Enumerations-TriggerReactionMode">TriggerReactionMode</a></td><td><code>SINT</code></td><td>NO_REACTION, INTERRUPT, GROUP_STOP, DISABLE_ROBOT, STOP_ACTUAL_MOTION_COMMAND</td></tr>
+<tr><td><a href="Enumerations-TurnMode">TurnMode</a></td><td><code>USINT</code></td><td>USE_TURN_NUMBER, SAME, FREE</td></tr>
+<tr><td><a href="Enumerations-WorkAreaReactionMode">WorkAreaReactionMode</a></td><td><code>USINT</code></td><td>NO_REACTION, ABORT, INTERRUPT</td></tr>
+</table>
 
 ---
 

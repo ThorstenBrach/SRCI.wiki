@@ -8,10 +8,11 @@
 
 ## Members
 
-| Name | Type | Description |
-|---|---|---|
-| **ToolNo** | [BYTE](Reference-ElementaryDataTypes) | Current Tool |
-| **FrameNo** | [BYTE](Reference-ElementaryDataTypes) | Current Frame |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>ToolNo</b></td><td><a href="Reference-ElementaryDataTypes">BYTE</a></td><td>Current Tool</td></tr>
+<tr><td><b>FrameNo</b></td><td><a href="Reference-ElementaryDataTypes">BYTE</a></td><td>Current Frame</td></tr>
+</table>
 
 ---
 

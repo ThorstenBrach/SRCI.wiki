@@ -4,47 +4,48 @@
 
 [Structures](Reference-Structures) › Axes group (internal)
 
-| Structure | Description |
-|---|---|
-| [AxesGroup](Structures-AxesGroup) |  |
-| [AxesGroupAcyclic](Structures-AxesGroupAcyclic) |  |
-| [AxesGroupAcyclicAcrEntry](Structures-AxesGroupAcyclicAcrEntry) |  |
-| [AxesGroupAcyclicAcrEntryCmdBuffer](Structures-AxesGroupAcyclicAcrEntryCmdBuffer) |  |
-| [AxesGroupAcyclicAcrEntryRspBuffer](Structures-AxesGroupAcyclicAcrEntryRspBuffer) |  |
-| [AxesGroupAcyclicExecutionOrderList](Structures-AxesGroupAcyclicExecutionOrderList) |  |
-| [AxesGroupCyclic](Structures-AxesGroupCyclic) |  |
-| [AxesGroupCyclicOptionalData](Structures-AxesGroupCyclicOptionalData) |  |
-| [AxesGroupCyclicOptionalDataCartesianPosition](Structures-AxesGroupCyclicOptionalDataCartesianPosition) |  |
-| [AxesGroupCyclicOptionalDataCartesianPositionExt](Structures-AxesGroupCyclicOptionalDataCartesianPositionExt) |  |
-| [AxesGroupCyclicOptionalDataCurrent](Structures-AxesGroupCyclicOptionalDataCurrent) |  |
-| [AxesGroupCyclicOptionalDataCurrentExt](Structures-AxesGroupCyclicOptionalDataCurrentExt) |  |
-| [AxesGroupCyclicOptionalDataForce](Structures-AxesGroupCyclicOptionalDataForce) |  |
-| [AxesGroupCyclicOptionalDataForceExt](Structures-AxesGroupCyclicOptionalDataForceExt) |  |
-| [AxesGroupCyclicOptionalDataJointPosition](Structures-AxesGroupCyclicOptionalDataJointPosition) |  |
-| [AxesGroupCyclicOptionalDataJointPositionExt](Structures-AxesGroupCyclicOptionalDataJointPositionExt) |  |
-| [AxesGroupCyclicOptionalDataPlcToRob](Structures-AxesGroupCyclicOptionalDataPlcToRob) |  |
-| [AxesGroupCyclicOptionalDataRobToPlc](Structures-AxesGroupCyclicOptionalDataRobToPlc) |  |
-| [AxesGroupCyclicOptionalDataSubProgram](Structures-AxesGroupCyclicOptionalDataSubProgram) |  |
-| [AxesGroupCyclicPlcToRob](Structures-AxesGroupCyclicPlcToRob) |  |
-| [AxesGroupCyclicRobToPlc](Structures-AxesGroupCyclicRobToPlc) |  |
-| [AxesGroupMessageLog](Structures-AxesGroupMessageLog) |  |
-| [AxesGroupParameter](Structures-AxesGroupParameter) |  |
-| [AxesGroupParameterOptionalCyclic](Structures-AxesGroupParameterOptionalCyclic) |  |
-| [AxesGroupParameterOptionalCyclicPlcToRob](Structures-AxesGroupParameterOptionalCyclicPlcToRob) |  |
-| [AxesGroupParameterOptionalCyclicRobToPlc](Structures-AxesGroupParameterOptionalCyclicRobToPlc) |  |
-| [AxesGroupParameterPlc](Structures-AxesGroupParameterPlc) |  |
-| [AxesGroupParameterPlcOptionalCyclic](Structures-AxesGroupParameterPlcOptionalCyclic) |  |
-| [AxesGroupParameterPlcParameter](Structures-AxesGroupParameterPlcParameter) |  |
-| [AxesGroupParameterRob](Structures-AxesGroupParameterRob) |  |
-| [AxesGroupParameterRobOptionalCyclic](Structures-AxesGroupParameterRobOptionalCyclic) |  |
-| [AxesGroupParameterRobParameter](Structures-AxesGroupParameterRobParameter) |  |
-| [AxesGroupState](Structures-AxesGroupState) |  |
-| [AxesGroupStateDataChanged](Structures-AxesGroupStateDataChanged) |  |
-| [AxesGroupStateSynchronizing](Structures-AxesGroupStateSynchronizing) |  |
-| [AxesGroupStateSyncState](Structures-AxesGroupStateSyncState) |  |
-| [AxesGroupStateSyncStateNo](Structures-AxesGroupStateSyncStateNo) |  |
-| [AxesGroupStateSyncStatePlc](Structures-AxesGroupStateSyncStatePlc) |  |
-| [AxesGroupStateSyncStateRob](Structures-AxesGroupStateSyncStateRob) |  |
+<table>
+<tr><th width="300">Structure</th><th width="516">Description</th></tr>
+<tr><td><a href="Structures-AxesGroup">AxesGroup</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupAcyclic">AxesGroupAcyclic</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupAcyclicAcrEntry">AxesGroupAcyclicAcrEntry</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupAcyclicAcrEntryCmdBuffer">AxesGroupAcyclicAcrEntryCmdBuffer</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupAcyclicAcrEntryRspBuffer">AxesGroupAcyclicAcrEntryRspBuffer</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupAcyclicExecutionOrderList">AxesGroupAcyclicExecutionOrderList</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupCyclic">AxesGroupCyclic</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupCyclicOptionalData">AxesGroupCyclicOptionalData</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupCyclicOptionalDataCartesianPosition">AxesGroupCyclicOptionalDataCartesianPosition</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupCyclicOptionalDataCartesianPositionExt">AxesGroupCyclicOptionalDataCartesianPositionExt</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupCyclicOptionalDataCurrent">AxesGroupCyclicOptionalDataCurrent</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupCyclicOptionalDataCurrentExt">AxesGroupCyclicOptionalDataCurrentExt</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupCyclicOptionalDataForce">AxesGroupCyclicOptionalDataForce</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupCyclicOptionalDataForceExt">AxesGroupCyclicOptionalDataForceExt</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupCyclicOptionalDataJointPosition">AxesGroupCyclicOptionalDataJointPosition</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupCyclicOptionalDataJointPositionExt">AxesGroupCyclicOptionalDataJointPositionExt</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupCyclicOptionalDataPlcToRob">AxesGroupCyclicOptionalDataPlcToRob</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupCyclicOptionalDataRobToPlc">AxesGroupCyclicOptionalDataRobToPlc</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupCyclicOptionalDataSubProgram">AxesGroupCyclicOptionalDataSubProgram</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupCyclicPlcToRob">AxesGroupCyclicPlcToRob</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupCyclicRobToPlc">AxesGroupCyclicRobToPlc</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupMessageLog">AxesGroupMessageLog</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupParameter">AxesGroupParameter</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupParameterOptionalCyclic">AxesGroupParameterOptionalCyclic</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupParameterOptionalCyclicPlcToRob">AxesGroupParameterOptionalCyclicPlcToRob</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupParameterOptionalCyclicRobToPlc">AxesGroupParameterOptionalCyclicRobToPlc</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupParameterPlc">AxesGroupParameterPlc</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupParameterPlcOptionalCyclic">AxesGroupParameterPlcOptionalCyclic</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupParameterPlcParameter">AxesGroupParameterPlcParameter</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupParameterRob">AxesGroupParameterRob</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupParameterRobOptionalCyclic">AxesGroupParameterRobOptionalCyclic</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupParameterRobParameter">AxesGroupParameterRobParameter</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupState">AxesGroupState</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupStateDataChanged">AxesGroupStateDataChanged</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupStateSynchronizing">AxesGroupStateSynchronizing</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupStateSyncState">AxesGroupStateSyncState</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupStateSyncStateNo">AxesGroupStateSyncStateNo</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupStateSyncStatePlc">AxesGroupStateSyncStatePlc</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupStateSyncStateRob">AxesGroupStateSyncStateRob</a></td><td></td></tr>
+</table>
 
 ---
 

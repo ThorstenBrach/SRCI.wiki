@@ -8,10 +8,11 @@
 
 ## Members
 
-| Name | Type | Description |
-|---|---|---|
-| **PlcToRob** | [TelegramPlcToRob](Structures-TelegramPlcToRob) | PLC to Robot |
-| **RobToPlc** | [TelegramRobToPlc](Structures-TelegramRobToPlc) | Robot to PLC |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>PlcToRob</b></td><td><a href="Structures-TelegramPlcToRob">TelegramPlcToRob</a></td><td>PLC to Robot</td></tr>
+<tr><td><b>RobToPlc</b></td><td><a href="Structures-TelegramRobToPlc">TelegramRobToPlc</a></td><td>Robot to PLC</td></tr>
+</table>
 
 ---
 

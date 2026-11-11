@@ -8,10 +8,11 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **RESISTANCE_FORCE_TCP** | 0 (default): ResistanceForceTCP. Set "0" to set the resistance of the RA against the external force at the TCP. |
-| 1 | **RESISTANCE_FORCE_AXIS** | 1: ResistanceForceAxis. Set "1" to set the resistance of the RA against the external force for each axis independently. |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>RESISTANCE_FORCE_TCP</b></td><td>0 (default): ResistanceForceTCP. Set "0" to set the resistance of the RA against the external force at the TCP.</td></tr>
+<tr><td>1</td><td><b>RESISTANCE_FORCE_AXIS</b></td><td>1: ResistanceForceAxis. Set "1" to set the resistance of the RA against the external force for each axis independently.</td></tr>
+</table>
 
 In Python: `from srci.types import ResistanceForceMode`, e.g. `ResistanceForceMode.RESISTANCE_FORCE_TCP`.
 

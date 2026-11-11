@@ -8,14 +8,15 @@
 
 ## Members
 
-| Name | Type | Description |
-|---|---|---|
-| **X** | [REAL](Reference-ElementaryDataTypes) | Offset in X-Direction |
-| **Y** | [REAL](Reference-ElementaryDataTypes) | Offset in Y-direction |
-| **Z** | [REAL](Reference-ElementaryDataTypes) | Offset in Z-direction |
-| **Rx** | [REAL](Reference-ElementaryDataTypes) | Offset in Rx-Direction |
-| **Ry** | [REAL](Reference-ElementaryDataTypes) | Offset in Ry-direction |
-| **Rz** | [REAL](Reference-ElementaryDataTypes) | Offset in Rz-direction |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>X</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Offset in X-Direction</td></tr>
+<tr><td><b>Y</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Offset in Y-direction</td></tr>
+<tr><td><b>Z</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Offset in Z-direction</td></tr>
+<tr><td><b>Rx</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Offset in Rx-Direction</td></tr>
+<tr><td><b>Ry</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Offset in Ry-direction</td></tr>
+<tr><td><b>Rz</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Offset in Rz-direction</td></tr>
+</table>
 
 ---
 

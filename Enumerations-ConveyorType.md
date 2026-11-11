@@ -8,10 +8,11 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **LINEAR_CONVEYOR_TRACKING** | Linear Conveyor Tracking (default) |
-| 1 | **CIRCULAR_CONVEYOR_TRACKING** | Circular Conveyor Tracking |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>LINEAR_CONVEYOR_TRACKING</b></td><td>Linear Conveyor Tracking (default)</td></tr>
+<tr><td>1</td><td><b>CIRCULAR_CONVEYOR_TRACKING</b></td><td>Circular Conveyor Tracking</td></tr>
+</table>
 
 In Python: `from srci.types import ConveyorType`, e.g. `ConveyorType.LINEAR_CONVEYOR_TRACKING`.
 

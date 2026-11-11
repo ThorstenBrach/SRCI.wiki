@@ -8,12 +8,13 @@
 
 ## Members
 
-| Name | Type | Description |
-|---|---|---|
-| **CreateCmd** | [LogLevel](Enumerations-LogLevel) | Log level setting for creating commands |
-| **UpdateCmd** | [LogLevel](Enumerations-LogLevel) | Log level setting for updating commands |
-| **GenSeq** | [LogLevel](Enumerations-LogLevel) | Log level setting for generating sequence |
-| **DecSeq** | [LogLevel](Enumerations-LogLevel) | Log level for ??? sequence |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>CreateCmd</b></td><td><a href="Enumerations-LogLevel">LogLevel</a></td><td>Log level setting for creating commands</td></tr>
+<tr><td><b>UpdateCmd</b></td><td><a href="Enumerations-LogLevel">LogLevel</a></td><td>Log level setting for updating commands</td></tr>
+<tr><td><b>GenSeq</b></td><td><a href="Enumerations-LogLevel">LogLevel</a></td><td>Log level setting for generating sequence</td></tr>
+<tr><td><b>DecSeq</b></td><td><a href="Enumerations-LogLevel">LogLevel</a></td><td>Log level for ??? sequence</td></tr>
+</table>
 
 ---
 

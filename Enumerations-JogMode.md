@@ -8,11 +8,12 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **JOG_FRAME** | • Jog TCP manually in the given frame (WCS/UCS)<br>• Movement on several coordinate axes simultaneously possible |
-| 1 | **JOG_TOOL** | • Jog TCP manually in the given tool coordinate system<br>• Movement on several coordinate axes simultaneously possible |
-| 2 | **JOG_AXES** | • Jog joints manually without referring to a given frame or tool<br>• Movement of several axes simultaneously possible. |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>JOG_FRAME</b></td><td>• Jog TCP manually in the given frame (WCS/UCS)<br>• Movement on several coordinate axes simultaneously possible</td></tr>
+<tr><td>1</td><td><b>JOG_TOOL</b></td><td>• Jog TCP manually in the given tool coordinate system<br>• Movement on several coordinate axes simultaneously possible</td></tr>
+<tr><td>2</td><td><b>JOG_AXES</b></td><td>• Jog joints manually without referring to a given frame or tool<br>• Movement of several axes simultaneously possible.</td></tr>
+</table>
 
 In Python: `from srci.types import JogMode`, e.g. `JogMode.JOG_FRAME`.
 

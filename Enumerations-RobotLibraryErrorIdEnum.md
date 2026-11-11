@@ -8,322 +8,323 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **NO_ERROR** |  |
-| 1 | **ERR_INVALID_STEP** | START Program fault : Invalid step |
-| 2 | **ERR_INVALID_LIBRARY_PARA** | Program fault : Invalid library parameter |
-| 3 | **ERR_INVALID_AXES_GROUP_ID** | Program fault : Invalid axes groups ID |
-| 5 | **ERR_FUNCTION_NOT_SUPPORTED** | Function is not supported |
-| 6 | **ERR_TIMEOUT_CMD** | Program fault : Timeout during command execution |
-| 7 | **ERR_INVALID_PAR_CMD_SYNC_REACTION** | Parameter fault : Invalid command parameter SyncReaction |
-| 8 | **ERR_INVALID_PAR_CMD** | Invalid command parameter - see log file for details (LogLevel Error) |
-| 9 | **ERR_SYNC_STATE_PROHIBITS_COMMAND** | Synchronisation state prohibits command execution |
-| 11 | **ERR_LOADNO_UNAVAILABLE** | Client Invalid parameter value - LoadNo not available on RC Commands using the parameter "LoadNo" |
-| 12 | **ERR_WORKAREANO_RANGE** | Client Invalid parameter value - WorkAreaNo outside of the allowed range -1..254 Commands using the parameter "WorkAreaNo" |
-| 13 | **ERR_WORKAREANO_UNAVAILABLE** | Client Invalid parameter value - LoadNo not available on RC Commands using the parameter "LoadNo" |
-| 14 | **ERR_TRIGGERMODE_NOT_ALLOWED** | Client Specified TriggerMode not allowed Commands using the parameter "TriggerMode" |
-| 15 | **ERR_FRAMECALCULATIONMODE_INVALID** | Client Specified Frame calculation mode not valid Commands using the parameter "FrameCalculationMode" |
-| 16 | **ERR_SYNC_TOOL_COUNT_RC_HIGHER_THAN_PLC** | RC tool count higher than PLC tool count -&gt; Synchronization not possible |
-| 17 | **ERR_SYNC_LOAD_COUNT_RC_HIGHER_THAN_PLC** | RC load count higher than PLC load count -&gt; Synchronization not possible |
-| 18 | **ERR_SYNC_FRAME_COUNT_RC_HIGHER_THAN_PLC** | RC frame count higher than PLC frame count -&gt; Synchronization not possible |
-| 19 | **ERR_SYNC_WORKAREA_COUNT_RC_HIGHER_THAN_PLC** | RC workarea count higher than PLC workarea count -&gt; Synchronization not possible |
-| 16#A1 | **ERR_TELEGRAM_CONTROL_MISMATCH_TELEGRAM_STATE_0xA1** | END Telegram control does not match the telegram state |
-| 16#A2 | **ERR_INIT_LOST_UNKNOWN_0xA2** | Initialization lost for unknown reason. See message log after reinitializing |
-| 16#A3 | **ERR_TELEGRAM_LENGTH_MISMATCH_0xA3** | Telegram length does not match the length provided in the communication interface. |
-| 16#A4 | **ERR_SRCI_MAJOR_VERSION_INCOMPATIBLE_0xA4** | Incompatible major SRCI version |
-| 16#A5 | **ERR_LIFESIGN_TIMEOUT_0xA5** | Lifesign timeout |
-| 16#A6 | **ERR_CYCLIC_DATA_TOO_LARGE_0xA6** | The selected optional cyclic data does not fit in the given telegram size |
-| 16#A7 | **ERR_INTERFACE_WAS_RESET_AFTER_INIT_0xA7** | The robot interface was reset after being initialized |
-| 16#A8 | **ERR_TELEGRAM_SEQ_TIMEOUT_0xA8** | Telegram sequence timeout |
-| 16#A9 | **ERR_TELEGRAM_NO_CHANGED_AFTER_INIT_0xA9** | The telegram number changed after initialization |
-| 16#AA | **ERR_AXESGROUP_ID_INVALID_0xAA** | Invalid AxesGroupID |
-| 16#AB | **ERR_TELEGRAM_NUMBER_INVALID_0xAB** | Telegram number is invalid. E.g. TwoSequences is only activated in one direction |
-| 16#AC | **ERR_TELEGRAM_NUMBER_NOT_SUPPORTED_0xAC** | Telegram Number is not supported |
-| 16#AD | **ERR_SERVER_CONNECTION_LOST_0xAD** | Server Connection to the communication partner was lost |
-| 16#8401 | **ERR_VELOCITY_INVALID** | Table 5-96: Telegram and Initialization State Initialization may fail due to several reasons, described in the following table. T he failure is signaled using the telegram state byte. 7.1 Table "A" – Command ErrorIDs If an error related to the execution of a function block occurs, the function block returns an ErrorID to specify the error. The errors are stored in the PLC message buffer and are displayed on the function block outputs. In the PLC message buffer, they are dynamically arranged by the client to be displayed as follows: &lt;Origin&gt; &lt;MessageType&gt; &lt;Command name&gt; &lt;Description&gt; More information about the general message handling mechanism can be found in 5.5.11 Diagnostics. The following table gives an overview over the existing ErrorIDs reported by commands and the corresponding description.<br>• ----------------------------------------------------- CLIENT ErrorIDs<br>• ----------------------------------------------------- Client Specified Velocity not valid Commands using the parameter "Velocity" |
-| 16#8402 | **ERR_ACCELERATION_INVALID** | Client Specified Acceleration not valid Commands using the parameter "Acceleration" |
-| 16#8403 | **ERR_DECELERATION_INVALID** | Client Specified Deceleration not valid Commands using the parameter "Deceleration" |
-| 16#8404 | **ERR_JERK_INVALID** | Client Specified Jerk not valid Commands using the parameter "Jerk" |
-| 16#8405 | **ERR_CONFIGMODE_ELBOW_INVALID** | Client Invalid parameter value - ConfigMode Elbow Commands using the parameter "ConfigMode" |
-| 16#8406 | **ERR_CONFIGMODE_SHOULDER_INVALID** | Client Invalid parameter value - ConfigMode Shoulder Commands using the parameter "ConfigMode" |
-| 16#8407 | **ERR_CONFIGMODE_WRIST_INVALID** | Client Invalid parameter value - ConfigMode Wrist Commands using the parameter "ConfigMode" |
-| 16#8409 | **ERR_TRAJECTORYMODE_INVALID** | Client Invalid parameter value - TrajectoryMode Commands using the parameter "TrajectoryMode" |
-| 16#8410 | **ERR_OVERRIDE_INVALID** | Client Invalid parameter value - Override Commands using the parameter "Override" |
-| 16#8411 | **ERR_ABORTINGMODE_INVALID** | Client Invalid parameter value - AbortingMode. Only 0: Buffer / 1: Abort are valid. Commands using the parameter "AbortingMode" |
-| 16#8412 | **ERR_TOOLNO_RANGE** | Client Invalid parameter value - ToolNo outside of the allowed range -1..254 Commands using the parameter "ToolNo" |
-| 16#8413 | **ERR_TOOLNO_UNAVAILABLE** | Client Invalid parameter value - ToolNo not available on RC Commands using the parameter "ToolNo" |
-| 16#8414 | **ERR_FRAMENO_RANGE** | Client Invalid parameter value - FrameNo outside of the allowed range -1..254 Commands using the parameter "FrameNo" |
-| 16#8415 | **ERR_FRAMENO_UNAVAILABLE** | Client Invalid parameter value - FrameNo not available on RC Commands using the parameter "FrameNo" |
-| 16#8416 | **ERR_ACYCLICDATA_TOO_LARGE** | Client The array specified for AcyclicData exceeds the supported maximum length of 190 bytes Command "CallSubprogram" |
-| 16#8417 | **ERR_RETURNACYCLICDATA_TRUNCATED** | Client The array length specified for ReturnAcyclicData is not sufficient for the returned data. The data has been truncated Command "CallSubprogram" |
-| 16#8418 | **ERR_LOADNO_RANGE** | Client Invalid parameter value - LoadNo outside of the allowed range -1..254 All commands |
-| 16#8419 | **ERR_EXPORTMODE_NOT_EXIST** | Invalid parameter value - the requested ExportMode does not exist |
-| 16#8420 | **ERR_EXPORTNAME_NOT_EXIST** | Invalid parameter value - the requested ExportName does not exist |
-| 16#8421 | **ERR_EXPORTNAME_ALREADY_EXISTS** | The given ExportName is already exist |
-| 16#8422 | **ERR_DATALOG_NO_MEMORY_LEFT** | No memory is left for data log |
-| 16#8425 | **ERR_DATALOG_ERROR_OCCURRED** | An Error occurred during data loging . Message encludes Error ID |
-| 16#8601 | **ERR_INTERNAL_UNDEFINED_STEP** | Internal System Error "Undefined Step" |
-| 16#8602 | **ERR_PROCESSINGMODE_NOT_DEFINED** | Client Specified ProcessingMode not defined Commands using the parameter "ProcessingMode" |
-| 16#8603 | **ERR_PROCESSINGMODE_NOT_ALLOWED** | Client Specified ProcessingMode not allowed Commands using the parameter "ProcessingMode" |
-| 16#8604 | **ERR_EMITTERID_NOT_ALLOWED** | Client Specified Emitter ID not allowed Commands using the parameter "EmitterID" |
-| 16#8605 | **ERR_LISTENERID_NOT_ALLOWED** | Client Specified Listener ID not allowed Commands using the parameter "ListenerID" |
-| 16#8609 | **ERR_PROCSEQFLAG_CHANGED** | Client ProcessingMode or SequenceFlag changed during execution Commands using the parameter "ProcessingMode" or "SequenceFlag" |
-| 16#8610 | **ERR_PRIORITY_TOO_LOW** | Specified priority to high |
-| 16#8611 | **ERR_PRIORITY_TOO_HIGH** | Specified priority to low |
-| 16#8612 | **ERR_COMMANDS_NOT_ENABLED** | Client Commands are not Enabled (First Robot must be initialized) All commands |
-| 16#8613 | **ERR_ROBOT_ERROR_NO_ID** | Client Error received from robot without error ID All commands |
-| 16#8614 | **ERR_AXESGROUP_CHANGED** | Client AxesGroup changed during execution All commands |
-| 16#8615 | **ERR_INTERNAL_ERROR_WITHOUT_ID** | Internal System Error "Error without Error ID |
-| 16#8616 | **ERR_SEQFLAG_NOT_ALLOWED** | Client Specified SEQ Flag not allowed Commands using the parameter "SequenceFlag" |
-| 16#8617 | **ERR_AXESGROUP_CLEARED** | Client AxesGroup cleared during execution All commands |
-| 16#8618 | **ERR_NO_FREE_ACR_ENTRY** | Client No free ACR entry available All commands |
-| 16#8625 | **ERR_SEQFLAG_INVALID_IN_PROC_MODE** | Client Sequence flag must be 0 in the selected ProcessingMode Commands using the parameter "ProcessingMode" or "SequenceFlag" |
-| 16#8626 | **ERR_LISTENERID_MUST_BE_GREATER_THAN_ZERO** | Client Specified Listener ID must be &gt; 0 for selected trigger based ProcessingMode Commands using the parameter "ListenerID" |
-| 16#8627 | **ERR_EMITTERID_MUST_BE_ZERO** | Client Specified Emitter ID must be 0 Commands using the parameter "EmitterID" |
-| 16#8635 | **ERR_LISTENERID_MUST_BE_POSITIVE** | Client Specified Listener ID must be a positive value (&gt;= 0) Commands using the parameter "ListenerID" |
-| 16#8C01 | **ERROR_CONTINUE_NOT_POSSIBLE_BY_NOT_ENABLED** | ------------------------------------------------------ SERVER ErrorIDs<br>• ----------------------------------------------------- Server Continue not possible - robot is not enabled Command "GroupContinue" |
-| 16#8C02 | **ERROR_CONTINUE_NOT_POSSIBLE_BY_NOT_IN_PRIMARY_POS** | Server Continue not possible - robot is not inPrimaryPosition Command "GroupContinue" |
-| 16#8C03 | **ERR_ROBOT_DISABLED** | Server Robot disabled Command "EnableRobot" |
-| 16#8C04 | **ERR_ROBOT_DISABLED_BY_ERROR** | Server Robot disabled due to an error Command "EnableRobot" |
-| 16#8C05 | **ERR_MANDATORY_CMDS_MISSING** | Server Not all mandatory commands have been called yet Command "EnableRobot" |
-| 16#8C06 | **ERR_RI_NOT_SYNCHRONIZED** | Server RI state is NOT_SYNCHRONIZED and the respective syncReaction denies enabling in this state Command "EnableRobot" |
-| 16#8C07 | **ERR_LIMIT_EXCEEDED_RETURN_POS** | Server Limit exceeded. Move closer to return position Command "ReturnToPrimary" |
-| 16#8C08 | **ERR_SET_OPMODE_T1EXT_REQUIRED** | Server Invalid parameter value - Must switch to T1Ext when changing between AutoExt and T2Ext Command "SetOperationMode" |
-| 16#8C09 | **ERR_WRITE_DYNAMIC_FRAME** | Server Cannot write to a dynamic frame (frame used by e.g. conveyor tracking) Command "WriteFrameData" |
-| 16#8C10 | **ERR_CONTINUE_NOT_POSSIBLE_BY_MANUAL_MODE** | Server Continue not possible in manual operation mode Command "GroupContinue" |
-| 16#8C12 | **ERR_FRAME_REFERENCING_INVALID** | Server It is not allowed to reference a frame which already references another frame Command "WriteFrame" |
-| 16#8C13 | **ERR_FRAME_INVALID** | Server The referenced Frame is invalid, dynamic (frame used by e.g. conveyor tracking) or does not exist Command "WriteFrame" |
-| 16#8C14 | **ERR_TOOLID_DIFFERS_TARGET** | Server Currently used tool ID differs from the tool ID of the target position Command "ReturnToPrimary" |
-| 16#8C15 | **ERR_WRITE_FRAME_DURING_MOVE** | Server Writing a Frame during an active movement is not supported by this RC Command "WriteFrame" |
-| 16#8C16 | **ERR_WRITE_TOOL_DURING_MOVE** | Server Writing a Tool during an active movement is not supported by this RC Command "WriteToolData" |
-| 16#8C17 | **ERR_WRITE_LOAD_DURING_MOVE** | Server Writing a Load during an active movement is not supported by this RC Command "WriteLoadData" |
-| 16#8C20 | **ERR_MANUAL_STEP_NOT_ALLOWED** | Server ManualStep is not allowed in Automatic External Command "EnableRobot" |
-| 16#8C21 | **ERR_MANUAL_STEP_ONLY_IN_STEP_MODE_ALLOWED** | Server ManualStep is only allowed when StepMode is active Command "EnableRobot" |
-| 16#8C22 | **ERR_TOOLDATA_DIFFERS** | Server The current ToolData has changed and differs from the one when the primary position was left. Returning is not possible. Command "ReturnToPrimary" |
-| 16#8C23 | **ERR_LOADDATA_DIFFERS** | Server The current LoadData has changed and differs from the one when the primary position was left. Returning is not possible. Command "ReturnToPrimary" |
-| 16#8C24 | **ERR_FRAMEDATA_DIFFERS** | Server The current FrameData has changed and differs from the one when the primary position was left. Returning is not possible. Command "ReturnToPrimary" |
-| 16#8C25 | **ERR_REF_FRAMEDATA_CHANGED** | Server The current reference FrameData has changed and differs from the one when the primary position was left. Returning is not possible. Command "ReturnToPrimary" |
-| 16#8C26 | **ERR_TOOLNO_DIFFERS_TARGET** | Server The ToolNo differs from the one in the return position. Returning is not possible. Command "ReturnToPrimary" |
-| 16#8C27 | **ERR_FRAMENO_DIFFERS_TARGET** | Server The FrameNo differs from the one in the return position. Returning is not possible. Command "ReturnToPrimary" |
-| 16#8C28 | **ERR_CONTINUE_WHILE_STOPPING** | Server Continue is not possible while the Robot is interrupting or stopping. Command "GroupContinue" |
-| 16#8C29 | **ERR_SOFTWARE_LIMITS_FOR_NON_EXISTING_AXIS** | Server Software limits could not be set because values were specified for non-existing axes Command "WriteSWLimits" |
-| 16#8C30 | **ERR_RI_NOT_SYNCHRONIZED_CONTINUE_DENIED** | Server RI state is NOT_SYNCHRONIZED and the respective syncReaction denies continue in this state Command "GroupContinue" |
-| 16#8C31 | **ERR_ENABLE_SWITCH_REQUIRED** | Server Enable switch must be active to enable the robot Command "EnableRobot" |
-| 16#8C32 | **ERR_MANUAL_STEP_WHILE_DISABLED** | Server Manual step sent while robot not enabled Command "EnableRobot" |
-| 16#8C33 | **ERR_JOG_NOT_ALLOWED_DURING_MOVE** | Server Jog not possible during active movement Command "GroupJog" |
-| 16#8C34 | **ERR_TARGET_POS_FOR_NON_EXISTING_AXIS** | Server Target position was commanded for an external axis which does not exist All move commands |
-| 16#8C35 | **ERR_JOG_AXIS_NOT_EXIST** | Server Jog of axis is not possible. Axis does not exist Command "GroupJog" |
-| 16#8C36 | **ERR_INC_JOG_ONE_AXIS_ONLY** | Server Incremental jog is only possible in one axis of rotation Command "GroupJog" |
-| 16#8C37 | **ERR_JOBID_NOT_EXIST** | Server A program for the supplied JobID does not exist. Commands: "CallSubprogram", "StopSubprogram" |
-| 16#8C38 | **ERR_ONLY_ALLOWED_IN_SEQ_BUFFER** | Server A program including motion commands is only allowed to be executed in a sequence buffer Command "CallSubprogram" |
-| 16#8C39 | **ERR_JOB_ALREADY_RUNNING** | Server A program with the same number is already running. Multiple instances are not supported Command "CallSubprogram" |
-| 16#8C42 | **ERR_JOBID_CHANGE_PM3_NOT_ALLOWED** | Server Changing the JobID in PM 3 during runtime of this CMD is not supported. Command "CallSubprogram" |
-| 16#8C43 | **ERR_CONTINUE_DURING_STOPPING** | Server Continue is not possible while the robot is stopping due to GroupInterrupt, GroupStop, SetSequence, or GroupJog Command "GroupContinue" |
-| 16#8C52 | **ERR_JOG_STOPPED_BY_ENABLE_RELEASED** | Server GroupJog motion was stopped due to the release of the enable switch. Command "GroupJog" |
-| 16#8C53 | **ERR_SWLIMITS_NOT_ALLOWED_ROBOT_IS_OUTSIDE** | Server Setting the limits is not possible because the current robot position is currently outside of those limits. Command "WriteSWLimits" |
-| 16#8C54 | **ERR_SWLIMITS_NOT_ALLOWED_DURING_MOVE** | Server Setting the limits is not possible while a motion is active. Command "WriteSWLimits" |
-| 16#8C55 | **ERR_POSITION_NOT_REACHABLE** | Position not reachable. |
-| 16#8C56 | **ERR_OPMODE_CHANGE_NOT_POSSIBLE_BY_PLC** | Server Change of operation mode by the PLC not possible. The RC must be in an "External" operation mode Command "SetOperationMode" |
-| 16#8C57 | **ERR_AUXPOINT_IDENTICAL_WITH_OTHER_POS** | Server Auxpoint must not be identical to start or end position of the motion Commands: "MoveCircularAbsolute", "MoveCircularRelative", "MoveCircularCam" |
-| 16#8C58 | **ERR_AUXPOINT_INVALID** | Server Auxpoint invalid Commands: "MoveCircularAbsolute", "MoveCircularRelative", "MoveCircularCam" |
-| 16#8C59 | **ERR_CALC_NOT_POSSIBLE_BY_POS** | Server Supplied positions must not be identical or at a larger distance apart Commands: "CalculateTool", "CalculateFrame" |
-| 16#8C60 | **ERR_CALC_NOT_POSSIBLE_BY_PARA** | Server Calculation not possible with the given parameters Commands: "CalculateTool", "CalculateFrame" |
-| 16#8C61 | **ERR_CALC_NOT_POSSIBLE_BY_POS_ON_LINE** | Server Positions must not be on one line Commands: "CalculateTool", "CalculateFrame" |
-| 16#8C62 | **ERR_INV_KINEMATIC_NO_SOLUTION** | Server No solution found for the given CartesianPosition Command "CalculateInverseKinematic" |
-| 16#8C63 | **ERR_INV_KINEMATIC_SOLUTION_OUTSIDE_SWLIMITS** | Server Solution is outside of the hardware limits Commands: "CalculateInverseKinematic", "CalculateForwardKinematic" |
-| 16#8C64 | **ERR_PARAM_WRITE_PROTECTED** | Server The selected parameter is write protected and can thus not be changed Command "WriteSystemVariable" |
-| 16#8C65 | **ERR_POS_INDEX_OUT_OF_RANGE** | Server Number of received positions exceeds the maximum expected number (index out of range) Commands: "CalculateTool", "CalculateFrame" |
-| 16#8C66 | **ERR_POS_INDEX_MISMATCH** | Server Number of received positions does not correspond to the required number for the selected mode Commands: "CalculateTool", "CalculateFrame" |
-| 16#8C67 | **ERR_MAXIMUM_DISTANCE_EXCEEDED** | The defined MaximumDistance to the given target JointPosition has been exceeded. Move closer to the target or increase the MaximumDistance. |
-| 16#8C68 | **ERR_INVALID_SAFEREFERENCE_POSITION** | The given JointPosition does not match the RAs safe referencing position. |
-| 16#8C69 | **ERR_SAFETY_SENSOR_NOT_TRIGGERED** | The safety sensor did not trigger |
-| 16#8C70 | **ERR_RESTART_WHILE_ROBOT_MOVING** | Restart is only possible if the robot is not moving. |
-| 16#8C71 | **ERR_UNSUPPORTED_COMBINED_JOG** | Simultaneous rotational and translational jog is not supported |
-| 16#8C72 | **ERR_GROUPRESET_PENDING_MESSAGES** | GroupReset not possible, as not all messages were transmitted yet |
-| 16#8D01 | **ERR_INVALID_PARAM_ACCELERATION_RATE** | Server Invalid parameter value - AccelerationRate Commands using the parameter "AccelerationRate" |
-| 16#8D03 | **ERR_INVALID_PARAM_BLENDING_MODE** | Server Invalid parameter value - BlendingMode Commands using the parameter "BlendingMode" |
-| 16#8D04 | **ERR_INVALID_PARAM_BLENDING_PARA** | Server Invalid parameter value - BlendingParameter Commands using the parameter "BlendingParameter" |
-| 16#8D05 | **ERR_INVALID_PARAM_CONFIGMODE_ELBOW** | Server Invalid parameter value - ConfigMode Elbow Commands using the parameter "ConfigMode" |
-| 16#8D06 | **ERR_INVALID_PARAM_DECELERATION_RATE** | Server Invalid parameter value - DecelerationRate Commands using the parameter "DecelerationRate" |
-| 16#8D07 | **ERR_INVALID_PARAM_VALUE_ZERO** | Server Invalid parameter value - No value greater than zero Commands: "WriteDefaultDynamics", "WriteReferenceDynamics" |
-| 16#8D08 | **ERR_INVALID_PARAM_FRAMENO** | Server Invalid parameter value - FrameNo Commands using the parameter "FrameNo" |
-| 16#8D09 | **ERR_INVALID_PARAM_INC_ROTATION** | Server Invalid parameter value - IncrementalRotation Command "GroupJog" |
-| 16#8D10 | **ERR_INVALID_PARAM_INC_TRANSLATION** | Server Invalid parameter value - IncrementalTranslation Command "GroupJog" |
-| 16#8D11 | **ERR_INVALID_PARAM_JERK_RATE** | Server Invalid parameter value - JerkRate Commands using the parameter "JerkRate" |
-| 16#8D12 | **ERR_INVALID_PARAM_JOG_POS_AND_JOG_NEG** | Server Invalid parameter value - Control Positive and negative jog direction was active at the same time Command "GroupJog" |
-| 16#8D13 | **ERR_INVALID_PARAM_JOINT_POS** | Server Invalid parameter value - JointPosition Commands using the parameter "JointPosition" |
-| 16#8D14 | **ERR_INVALID_PARAM_LIFE_SIGN_TIMEOUT** | Server Invalid parameter value - LifesignTimeout Command "ExchangeConfiguration" |
-| 16#8D15 | **ERR_INVALID_PARAM_SWLIMITS** | Server Invalid parameter value - SoftwareLimits all values must not be zero Command "WriteRobotSWLimits" |
-| 16#8D16 | **ERR_INVALID_PARAM_LIMITVALUES** | Server Invalid parameter value - LimitValues Command "WriteRobotSWLimits" |
-| 16#8D17 | **ERR_INVALID_PARAM_LOADNO** | Server Invalid parameter value - LoadNo Commands using the parameter "LoadNo" |
-| 16#8D18 | **ERR_INVALID_PARAM_LOG_LEVEL** | Server Invalid parameter value - LogLevel Command "ExchangeConfiguration" |
-| 16#8D21 | **ERR_INVALID_PARAM_MODE** | Server Invalid parameter value - Mode Commands using the parameter "Mode" |
-| 16#8D22 | **ERR_INVALID_PARAM_ORI_MODE** | Server Invalid parameter value - OriMode Commands using the parameter "OriMode" |
-| 16#8D23 | **ERR_INVALID_PARAM_OVERRIDE** | Server Invalid parameter value - Override Commands using the parameter "Override" |
-| 16#8D24 | **ERR_INVALID_PARAM_POSITION** | Server Invalid parameter value - Position Commands using the parameter "Position" |
-| 16#8D25 | **ERR_INVALID_PARAM_REF_DYNAMICS_LESS_THAN_ZERO** | Server Invalid parameter value - ReferenceDynamics all values less than zero Command "WriteReferenceDynamics" |
-| 16#8D26 | **ERR_INVALID_PARAM_ACCELERATION** | Server Invalid parameter value - Acceleration Commands using the parameter "Acceleration" |
-| 16#8D27 | **ERR_INVALID_PARAM_DECELERATION** | Server Invalid parameter value - Deceleration Commands using the parameter "Deceleration" |
-| 16#8D28 | **ERR_INVALID_PARAM_JERK** | Server Invalid parameter value - Jerk Commands using the parameter "Jerk" |
-| 16#8D29 | **ERR_INVALID_PARAM_VELOCITY** | Server Invalid parameter value - Velocity Commands using the parameter "Velocity" |
-| 16#8D30 | **ERR_INVALID_PARAM_RETURN_MODE** | Server Invalid parameter value - ReturnMode Command "ReturnToPrimary" |
-| 16#8D31 | **ERR_INVALID_PARAM_TARGET_SEQUENCE** | Server Invalid parameter value - TargetSequence Command "SetSequence" |
-| 16#8D32 | **ERR_INVALID_PARAM_OPERATION_MODE** | Server Invalid parameter value - OperationMode Command "SetOperationMode" |
-| 16#8D33 | **ERR_INVALID_PARAM_SYNC_REACTION** | Server Invalid parameter value - SyncReaction Command "LRob_ExchangeConfiguration" |
-| 16#8D34 | **ERR_INVALID_PARAM_TIME** | Server Invalid parameter value - Time Commands using the parameter "Time" |
-| 16#8D35 | **ERR_INVALID_PARAM_TOOLNO** | Server Invalid parameter value - ToolNo Commands using the parameter "ToolNo" |
-| 16#8D36 | **ERR_INVALID_PARAM_TRAJECTORY_MODE** | Server Invalid parameter value - TrajectoryMode Command "ReturnToPrimary" |
-| 16#8D37 | **ERR_INVALID_PARAM_TURN_MODE** | Server Invalid parameter value - TurnMode Commands using the parameter "TurnMode" |
-| 16#8D38 | **ERR_INVALID_PARAM_VELOCITY_MODE** | Server Invalid parameter value - VelocityRate Commands using the parameter "VelocityRate" |
-| 16#8D39 | **ERR_INVALID_PARAM_WAIT_FOR_NR_OF_CMD** | Server Invalid parameter value - WaitForNrOfCmd Command "LRob_ExchangeConfiguration" |
-| 16#8D40 | **ERR_INVALID_PARAM_CONFIG_MODE_SHOULDER** | Server Invalid parameter value - ConfigMode Shoulder Commands using the parameter "ConfigMode" |
-| 16#8D41 | **ERR_INVALID_PARAM_CONFIG_MODE_WRIST** | Server Invalid parameter value - ConfigMode Wrist Commands using the parameter "ConfigMode" |
-| 16#8D42 | **ERR_INVALID_PARAM_STEP_MODE** | Server Invalid parameter value - StepMode Commands using the parameter "StepMode" |
-| 16#8D43 | **ERR_STEP_MODE_NOT_VALID** | Server The supplied StopMode is not valid. Use 0, 1, or 2 Command "StopSubprogram" |
-| 16#8D44 | **ERR_STOP_MODE_2_TARGETID_NEG1** | Server When StopMode 2: (Stop all subprograms) is selected, the TargetID must be -1. Command "StopSubprogram" |
-| 16#8D45 | **ERR_STOP_MODE_0_TARGETID_NOT_NEG1** | Server When StopMode 0: (Stop via JobID) is selected, the TargetID must NOT be -1. Command "StopSubprogram" |
-| 16#8D46 | **ERR_STOP_MODE_1_TARGETID_NOT_NEG1** | Server When StopMode 1: (Stop via InstanceID) is selected, the TargetID must NOT be -1. Command "StopSubprogram" |
-| 16#8D47 | **ERR_INVALID_PARAM_INDEX_OUT_OF_RANGE** | Server Invalid parameter value - Index out of range All Commands |
-| 16#8D48 | **ERR_INVALID_PARAM_SAME_INDEX_MULTIPLE_TIMES** | Server Invalid parameter value - Same index was used multiple times Commands: "WriteDigitalOutputs", "WriteIntegers", "WriteReals", "WriteAnalogOutputs", "ReadDigitalInputs", "ReadDigitalOutputs", "ReadIntegers", "ReadReals" |
-| 16#8D49 | **ERR_INVALID_PARAM_MASS_EXCEEDS_PAYLOAD** | Server Invalid parameter value - Specified mass greater than the maximum RA payload. Command "WriteLoad" |
-| 16#8D50 | **ERR_INVALID_PARAM_AT_LEAST_ONE_INDEX_REQUIRED** | Server Invalid parameter value - At least one index must not be 0 and result in a read/write operation. Commands: "WriteDigitalOutputs", "WriteIntegers", "WriteReals", "WriteAnalogOutputs", "ReadDigitalInputs", "ReadDigitalOutputs", "ReadIntegers", "ReadReals" |
-| 16#8D51 | **ERR_INVALID_PARAM_MESSAGE_LEVEL** | Server Invalid parameter value - MessageLevel must be between 0-28 Command "ReadMessages" |
-| 16#8D61 | **ERR_INVALID_PARAM_CIRCPLANE_MISMATCH_CIRCMODE** | Server Invalid parameter value - CircPlane does not match CircMode Commands: "MoveCircularAbsolute", "MoveCircularRelative", "MoveCircularCam" |
-| 16#8D62 | **ERR_INVALID_PARAM_CIRCMODE_OUT_OF_RANGE** | Server Invalid parameter value - CircMode outside of the allowed range 0..3 Commands: "MoveCircularAbsolute", "MoveCircularRelative", "MoveCircularCam" |
-| 16#8D63 | **ERR_INVALID_PARAM_TOLERANCE_ONLY_CIRCMODE_1** | Server Invalid parameter value - Tolerance must only be used for CircMode 1 Commands: "MoveCircularAbsolute", "MoveCircularRelative", "MoveCircularCam" |
-| 16#8D64 | **ERR_INVALID_PARAM_ANGLE_ONLY_CIRCMODE_2** | Server Invalid parameter value - Angle must only be used for CircMode 2 Commands: "MoveCircularAbsolute", "MoveCircularRelative", "MoveCircularCam" |
-| 16#8D65 | **ERR_INVALID_PARAM_PATH_CHOICE_OUT_OF_RANGE** | Server Invalid parameter value - PathChoice outside of the allowed range 0..1 Commands |
-| 16#8D66 | **ERR_INVALID_PARAM_SHIFT_MODE_OUT_OF_RANGE** | Server Invalid parameter value - Mode outside of the allowed range 0..4 Command "ShiftPosition" |
-| 16#8D67 | **ERR_INVALID_PARAM_ROTATION_ANGLE_ONLY_MODE_3** | Server Invalid parameter value - RotationAngle only allowed in mode 3 Command "ShiftPosition" |
-| 16#8D68 | **ERR_INVALID_PARAM_TRANSFORMATION_PARAM_2_INVALID** | Server Invalid parameter value - TransformationParameter_2 value does not match the selected mode Command "ShiftPosition" |
-| 16#8D69 | **ERR_INVALID_PARAM_TOOLNO_OUT_OF_RANGE** | Server Invalid parameter value - ToolNo outside of the allowed range 0..254 or does not exist on the RC Commands: "CalculateTool", "CalculateFrame" |
-| 16#8D70 | **ERR_INVALID_PARAM_FRAMENO_OUT_OF_RANGE** | Server Invalid parameter value - FrameNo outside of the allowed range 0..254 or does not exist on the RC Command "CalculateCartesianPosition" |
-| 16#8D71 | **ERR_INVALID_PARAM_TARGET_TOOLNO_OUT_OF_RANGE** | Server Invalid parameter value - TargetToolNo outside of the allowed range 0..254 or does not exist on the RC Command "CalculateCartesianPosition" |
-| 16#8D72 | **ERR_INVALID_PARAM_TARGET_FRAMENO_OUT_OF_RANGE** | Server Invalid parameter value - TargetFrameNo outside of the allowed range 0..254 or does not exist on the RC Command "CalculateCartesianPosition" |
-| 16#8D73 | **ERR_INVALID_PARAM_ERR_TOOLNO_INVALID** | Server Invalid parameter value - ToolNo outside of the allowed range 0..254 or does not exist on the RC Command "CalculateCartesianPosition" |
-| 16#8D74 | **ERR_INVALID_PARAM_PARAMETER_ID_INVALID** | Server Invalid parameter value - ParameterID does not exist on the RC Commands: "ReadSystemVariable", "WriteSystemVariable" |
-| 16#8D75 | **ERR_INVALID_PARAM_SUB_PARAMETER_ID_INVALID** | Server Invalid parameter value - SubParameterID does not exist on the RC for the supplied ParameterID Commands: "ReadSystemVariable", "WriteSystemVariable" |
-| 16#8D76 | **ERR_INVALID_PARAM_SUB_PARAMETER_MUST_BE_ZERO** | Server Invalid parameter value - SubParameterID must be 0 for a parameter without subparameters Commands: "ReadSystemVariable", "WriteSystemVariable" |
-| 16#8D77 | **ERR_INVALID_PARAM_SUB_PARAMETER_MUST_NOT_BE_ZERO** | Server Invalid parameter value - SubParameterID must not be 0 for a parameter with subparameters Commands: "ReadSystemVariable", "WriteSystemVariable" |
-| 16#8D78 | **ERR_INVALID_PARAM_DATA_TYPE_OUT_OF_RANGE** | Server Invalid parameter value - DataType outside of the allowed range 1..13 Command "WriteSystemVariable" |
-| 16#8D79 | **ERR_INVALID_PARAM_DATA_TYPE_MISMATCH** | Server Invalid parameter value - DataType does not match the data type of the parameter Command "WriteSystemVariable" |
-| 16#8D80 | **ERR_INVALID_PARAM_DATA_0_INVALID** | Server Invalid parameter value - Data_0 contains invalid data for the target parameter Command "WriteSystemVariable" |
-| 16#8D81 | **ERR_INVALID_PARAM_DATA_1_INVALID** | Server Invalid parameter value - Data_1 contains invalid data for the target parameter Command "WriteSystemVariable" |
-| 16#8D82 | **ERR_INVALID_PARAM_DATA_2_INVALID** | Server Invalid parameter value - Data_2 contains invalid data for the target parameter Command "WriteSystemVariable" |
-| 16#8D83 | **ERR_INVALID_PARAM_DATA_3_INVALID** | Server Invalid parameter value - Data_3 contains invalid data for the target parameter Command "WriteSystemVariable" |
-| 16#8D84 | **ERR_INVALID_PARAM_DATA_4_INVALID** | Server Invalid parameter value - Data_4 contains invalid data for the target parameter Command "WriteSystemVariable" |
-| 16#8D85 | **ERR_INVALID_PARAM_DATA_5_INVALID** | Server Invalid parameter value - Data_5 contains invalid data for the target parameter Command "WriteSystemVariable" |
-| 16#8D86 | **ERR_INVALID_PARAM_DATA_6_INVALID** | Server Invalid parameter value - Data_6 contains invalid data for the target parameter Command "WriteSystemVariable" |
-| 16#8D87 | **ERR_INVALID_PARAM_DATA_7_INVALID** | Server Invalid parameter value - Data_7 contains invalid data for the target parameter Command "WriteSystemVariable" |
-| 16#8D88 | **ERR_INVALID_PARAM_REFERENCE_FRAME_OUT_OF_RANGE** | Server Invalid parameter value - ReferenceFrame outside of the allowed range 0..254 or does not exist on the RC Command "CalculateFrame" |
-| 16#8E03 | **ERR_OPTIONAL_PARAM_DECELERATION_RATE_NOT_SUPPORTED** | Server Optional parameter value not supported - DecelerationRate Commands using the parameter "DecelerationRate" |
-| 16#8E04 | **ERR_OPTIONAL_PARAM_JERK_RATE_NOT_SUPPORTED** | Server Optional parameter value not supported - JerkRate Commands using the parameter "JerkRate" |
-| 16#8E05 | **ERR_OPTIONAL_PARAM_BLENDING_MODE_NOT_SUPPORTED** | Server Optional parameter value not supported - BlendingMode Commands using the parameter "BlendingMode" |
-| 16#8E06 | **ERR_OPTIONAL_PARAM_TIME_NOT_SUPPORTED** | Server Optional parameter value not supported - Time Commands using the parameter "Time" |
-| 16#8E07 | **ERR_OPTIONAL_PARAM_POSITION_NOT_SUPPORTED** | Server Optional parameter value not supported - Position Commands using the parameter "Position" |
-| 16#8E08 | **ERR_OPTIONAL_PARAM_ORI_MODE_NOT_SUPPORTED** | Server Optional parameter value not supported - OriMode Commands using the parameter "OriMode" |
-| 16#8E09 | **ERR_OPTIONAL_PARAM_CONFIG_MODE_NOT_SUPPORTED** | Server Optional parameter value not supported - ConfigMode Commands using the parameter "ConfigMode" |
-| 16#8E10 | **ERR_OPTIONAL_PARAM_TURN_MODE_NOT_SUPPORTED** | Server Optional parameter value not supported - TurnMode Commands using the parameter "TurnMode" |
-| 16#8E11 | **ERR_OPTIONAL_PARAM_TRAJECTORY_MODE_NOT_SUPPORTED** | Server Optional parameter value not supported - TrajectoryMode Command "ReturnToPrimary" |
-| 16#8E12 | **ERR_OPTIONAL_PARAM_OPERATION_MODE_NOT_SUPPORTED** | Server Optional parameter value not supported - OperationMode Command "SetOperationMode" |
-| 16#8E13 | **ERR_OPTIONAL_PARAM_INC_ROTATION_NOT_SUPPORTED** | Server Optional parameter value not supported - IncrementalRotation Command "GroupJog" |
-| 16#8E14 | **ERR_OPTIONAL_PARAM_INC_TRANSLATION_NOT_SUPPORTED** | Server Optional parameter value not supported - IncrementalTranslation Command "GroupJog" |
-| 16#8E16 | **ERR_OPTIONAL_PARAM_STEP_MODE_EXACT_STOP_NOT_SUPPORTED** | Server Optional parameter value not supported - StepMode Exact Stop Command "EnableRobot" |
-| 16#8E17 | **ERR_OPTIONAL_PARAM_STEP_MODE_BLENDING_NOT_SUPPORTED** | Server Optional parameter value not supported - StepMode Blending Command "EnableRobot" |
-| 16#8E19 | **ERR_CONFIG_MODES_MUST_BE_IDENTICAL** | Only identical config modes for shoulder, elbow and wrist are supported. |
-| 16#8E20 | **ERR_OPTIONAL_PARAM_MODIFIED_CONVENTION_NOT_SUPPORTED** | Server Optional parameter value not supported - ModifiedConvention Command "ReadDHParameter" |
-| 16#8E21 | **ERR_OPTIONAL_PARAM_WAIT_AT_BLENDING_POINT_NOT_SUPPORTED** | Server Optional parameter value not supported - WaitAtBlendingPoint Command "ExchangeConfig" |
-| 16#8E23 | **ERR_OPTIONAL_PARAM_ANGLE_NOT_SUPPORTED** | Server Optional parameter not supported - Angle Commands: "MoveCircularAbsolute", "MoveCircularRelative", "MoveCircularCam" |
-| 16#8E24 | **ERR_OPTIONAL_PARAM_PATH_CHOICE_NOT_SUPPORTED** | Server Optional parameter not supported - PathChoice Commands: "MoveCircularAbsolute", "MoveCircularRelative", "MoveCircularCam" |
-| 16#8E25 | **ERR_OPTIONAL_PARAM_TOLERANCE_NOT_SUPPORTED** | Server Optional parameter not supported - Tolerance Commands: "MoveCircularAbsolute", "MoveCircularRelative", "MoveCircularCam" |
-| 16#8E26 | **ERR_OPTIONAL_PARAM_TRANSFORMATION_PARAM2_NOT_SUPPORTED** | Server Optional parameter not supported - TransformationParameter_2 Command "ShiftPosition" |
-| 16#8E27 | **ERR_OPTIONAL_PARAM_ROTATION_ANGLE_NOT_SUPPORTED** | Server Optional parameter not supported - RotationAngle Command "ShiftPosition" |
-| 16#8E28 | **ERR_OPTIONAL_PARAM_VALUE_NOT_SUPPORTED** | Server Optional parameter value not supported - Mode Commands: "CalculateTool", "CalculateFrame" |
-| 16#8E22 | **ERR_OPTIONAL_PARAM_EXTERNAL_TCP_NOT_SUPPORTED** | Server Optional parameter not supported - ExternalTCP Commands: "CalculateTool", "CalculateFrame" |
-| 16#8E30 | **ERR_OPTIONAL_PARAM_RELATIVE_POS_NOT_SUPPORTED** | Server Optional parameter not supported - RelativePosition Commands using the parameter "RelativePosition" |
-| 16#8E31 | **ERR_OPTIONAL_PARAM_MAXIMUM_DISTANCE_NOT_SUPPORTED** | Optional parameter not supported - Maximum Distance |
-| 16#8E32 | **ERR_OPTIONAL_PARAM_CIRCMODE_VALUE_NOT_SUPPORTED** | Optional parameter value not supported - CircMode |
-| 16#8E33 | **ERR_OPTIONAL_PARAM_IX_NOT_SUPPORTED** | Optional parameter not supported - IX |
-| 16#8E34 | **ERR_OPTIONAL_PARAM_IY_NOT_SUPPORTED** | Optional parameter not supported - IY |
-| 16#8E35 | **ERR_OPTIONAL_PARAM_IZ_NOT_SUPPORTED** | Optional parameter not supported - IZ |
-| 16#8E36 | **ERR_OPTIONAL_PARAM_RX_NOT_SUPPORTED** | Optional parameter not supported - RX |
-| 16#8E37 | **ERR_OPTIONAL_PARAM_RY_NOT_SUPPORTED** | Optional parameter not supported - RY |
-| 16#8E38 | **ERR_OPTIONAL_PARAM_RZ_NOT_SUPPORTED** | Optional parameter not supported - RZ |
-| 16#8E39 | **ERR_OPTIONAL_PARAM_INCREMENTAL_JOG_NOT_SUPPORTED** | Optional parameter not supported - IncrementalJog |
-| 16#8F04 | **ERR_EMITTER_ID_MUST_NOT_BE_ZERO** | Server Specified Emitter ID must not be 0 Commands using the parameter "EmitterID" |
-| 16#8F10 | **ERR_INVALID_PARAM_EXECUTION_MODE** | Server Invalid parameter value - Execution mode All Commands |
-| 16#8F11 | **ERR_CMD_NOT_IMPLEMENTED** | Server Command not implemented All Commands |
-| 16#8F12 | **ERR_CMD_ONLY_ONE_INSTANCE_ALLOWED** | Server Only one instance of this command is allowed Commands: "EnableRobot", "GroupJog", "ReturnToPrimary", "ExchangeConfig" |
-| 16#8F13 | **ERR_CMD_REQUIRES_INTERRUPT_OR_IDLE_STATE** | Server Command requires an active interrupt or idle state to be executed Commands: "GroupJog", "ReturnToPrimary" |
-| 16#8F14 | **ERR_CMD_NOT_ALLOWED_DURING_ACTIVE_INTERRUPT** | Server Command cannot be executed during active interrupt Command "ReturnToPrimary" |
-| 16#8F15 | **ERR_SECONDARY_SEQUENCE_BLOCKED_BY_CMD** | Server Secondary sequence is blocked by command (e.g. GroupJog, ReturnToPrimary). No other commands may be buffered in secondary sequence All commands processed in secondary sequence |
-| 16#8F16 | **ERR_SECONDARY_SEQUENCE_NOT_ACTIVE** | Server The secondary sequence is not active. Commands may only be buffered in this sequence if it is active Commands using the parameter "SequenceFlag" |
-| 16#8F17 | **ERR_SECONDARY_SEQUENCE_NOT_EMPTY** | Server Secondary sequence is not empty. The command requires the secondary sequence to be empty Commands: "GroupJog", "ReturnToPrimary" |
-| 16#8F18 | **ERR_TRANSACTION_NOT_POSSIBLE_IN_STATE_MACHINE** | Server Transaction not possible in the state machine All commands |
-| 16#8F19 | **ERR_CMD_NOT_POSSIBLE_BY_OP_MODE_LOCAL** | Server Cannot execute command because current operation mode is local. Commands that are not available in local modes |
-| 16#8F20 | **ERR_CMD_TYPE_OUT_OF_RANGE** | Server Command type out of range All commands |
-| 16#8F21 | **ERR_CMD_NOT_POSSIBLE_DURING_CALL_SUB_PROGRAM** | Server Execution of this CMD is not possible while CallSubprogram is in progress in the sequence Commands: "SetSequence", "GroupJog" |
-| 16#8F36 | **ERR_OPERATION_NOT_POSSIBLE_SEE_LOG** | Server Operation not possible. See MessageLog for further information All commands |
-| 16#8FFF | **ERR_INTERNAL_ERROR_DURING_CMD** | Server An RC internal error occurred during execution of this command. Check the message log for additional information All commands |
-| 16#8001 | **ERR_WRONG_TELEGRAM_STATE** | 7.2 Table "B" – RI ErrorIDs RI errors can occur on the PLC as well as on the RC. In the event of an RI error on the PLC, the corresponding ErrorID is written to the PLC message buffer independent of the function call "ReadMessages". In the event of an RI error on the RC, the ErrorID is transmitted via the function block "ReadMessages" and is also stored in PLC message buffer. In the PLC message buffer, they are dynamically arranged by the client to be displayed as follows: &lt;Origin&gt; &lt;MessageType&gt; &lt;Description&gt; More information about the general message handling mechanism can be found in 5.5.11 Diagnostics. The following table gives an overview over the existing "ErrorIDs" reported via RI errors and the corresponding description.<br>• ----------------------------------------------------- Client ErrorIDs<br>• ----------------------------------------------------- Client Wrong Telegram State (Two Sequences not in both directions active) |
-| 16#8002 | **ERR_ACYCLIC_AREA_TO_SMALL_PLC_TO_ROB** | Client Acyclic area client to server too small |
-| 16#8003 | **ERR_ACYCLIC_AREA_TO_SMALL_ROB_TO_PLC** | Client Acyclic area server to client too small |
-| 16#8004 | **ERR_LIFESIGN_TIMEOUT_0x8005** | Client Lifesign timeout |
-| 16#8005 | **ERR_TELEGRAM_SEQ_TIMEOUT_0x8005** | Client Telegram sequence timeout |
-| 16#8007 | **ERR_AXESGROUP_INVALID** | Client Assigned AxesGroup not valid |
-| 16#8008 | **ERR_PERIPHERY_INVALID** | Client Assigned periphery not valid |
-| 16#8009 | **ERR_INVALID_ROBOT_STATE** | Client Invalid state of the robot (more than 1 CMD active) |
-| 16#8013 | **ERR_TELEGRAM_NUMBER_CHANGED_AFTER_INIT** | Client Telegram Number changed after initialization. Reinitialize by disabling and enabling the RobotTask. |
-| 16#80A1 | **ERR_TELEGRAM_CONTROL_MISMATCH_TELEGRAM_STATE_0x80A1** | Client Telegram control does not match the telegram state |
-| 16#80A2 | **ERR_INIT_LOST_UNKNOWN_0x80A2** | Client Initialization lost for unknown reason. See message log after reinitializing |
-| 16#80A3 | **ERR_TELEGRAM_LENGTH_MISMATCH_0x80A3** | Client Telegram length does not match the length provided in the communication interface, or the communication interface is too small. |
-| 16#80A4 | **ERR_SRCI_MAJOR_VERSION_INCOMPATIBLE_0x80A4** | Client Incompatible major SRCI version |
-| 16#80A5 | **ERR_LIFESIGN_TIMEOUT_0x80A5** | Client Lifesign timeout |
-| 16#80A6 | **ERR_CYCLIC_DATA_TOO_LARGE_0x80A6** | Client The selected optional cyclic data does not fit in the given telegram size |
-| 16#80A7 | **ERR_INTERFACE_WAS_RESET_AFTER_INIT_0x80A7** | Client The robot interface was reset after being initialized |
-| 16#80A8 | **ERR_TELEGRAM_SEQ_TIMEOUT_0x80A8_0x80A8** | Client Telegram sequence timeout |
-| 16#80A9 | **ERR_TELEGRAM_NO_CHANGED_AFTER_INIT_0x80A9** | Client The telegram number changed after initialization |
-| 16#80AA | **ERR_AXESGROUP_ID_INVALID_0x80AA** | Client Error: Invalid AxesGroupID |
-| 16#80AB | **ERR_TELEGRAM_NUMBER_INVALID_0x80AB** | Client Telegram number is invalid. E.g. TwoSequences is only activated in one direction |
-| 16#80AC | **ERR_TELEGRAM_NUMBER_NOT_SUPPORTED_0x80AC** | Client Telegram Number is not supported |
-| 16#8A01 | **ERR_ACR_REGISER_IS_FULL** | Server The ACR is full. RA is disabled |
-| 16#8A02 | **ERR_MANDATORY_CMD_STOPPED** | Server The execution of a mandatory command has been stopped. Exchange config must run for the system to run |
-| 16#8A03 | **ERR_INCONSISTENT_DATA_RECEIVED** | Server Inconsistent data received. Make sure the complete telegram data is sent to RC in one frame. |
-| 16#8AAD | **ERR_CONNECTION_LOST** | Client Connection to the communication partner was lost |
-| 16#9001 | **ERR_FATAL_ERROR_REINIT_REQUIRED** | Client Fatal Error occurred. Reinitialization of Robot_Task is required |
-| 16#9A01 | **ERR_INTERNAL_ERROR** | ------------------------------------------------------ SERVER ErrorIDs<br>• ----------------------------------------------------- Server Internal error |
-| 16#9A02 | **ERR_DESERIALIZE_ERROR** | Server Internal error in deserialize |
-| 16#9A03 | **ERR_CMD_ID_OUT_OF_RANGE** | Server CMD ID out of range 1.ACR_Length |
-| 16#9A04 | **ERR_FRAGMENT_LENGTH_INVALID** | Server Invalid fragment length |
-| 16#9A05 | **ERR_CMD_PRIORITY_CHANGED** | Server Command priority or type changed during runtime |
-| 16#9A06 | **ERR_TRIED_TO_RESET_NONEMPTY_ACR_REGISTER** | Server Tried to reset a non-empty ACR entry |
-| 16#9A07 | **ERR_SEQUENCE_PAYLOAD_INVALID_LENGTH** | Server Error: Invalid Sequence payload length (e.g., sequence payload length is specified 999 even if telegram length is only 100.) |
-| 16#9A08 | **ERR_ACTION_BYTE_INVALID** | Server Invalid ActionByte |
-| 16#9A09 | **ERR_CMD_PAYLOAD_LENGTH_INVALID** | Server Invalid Command payload length |
-| 16#9A10 | **ERR_CMD_PAYLOAD_POINTER_INVALID** | Server Error: Invalid Command payload pointer (e.g., Out of bounds) |
-| 16#9A14 | **ERR_EXEC_MODE_CHANGE_ILLEGAL** | Server Illegal Execution Mode change |
-| 16#8D52 | **ERR_INVALID_PARAM_EMITTERID_EQUALS_LISTENERID** | ST-FIX F75: table 7-1 (missing in the library) |
-| 16#8D53 | **ERR_INVALID_PARAM_EMITTERID_INCOMPATIBLE_ACTION** | ST-FIX F75: table 7-1 (missing in the library) |
-| 16#8D54 | **ERR_INVALID_PARAM_TRIGGER_MODE_UNKNOWN** | ST-FIX F75: table 7-1 (missing in the library) |
-| 16#8D55 | **ERR_INVALID_PARAM_BIT_INDEX_OUT_OF_RANGE** | ST-FIX F75: table 7-1 (missing in the library) |
-| 16#8D56 | **ERR_INVALID_PARAM_LISTENERID_INCOMPATIBLE_TRIGGER** | ST-FIX F75: table 7-1 (missing in the library) |
-| 16#8D57 | **ERR_INVALID_PARAM_TRIGGER_PARAMETER_OUT_OF_RANGE** | ST-FIX F75: table 7-1 (missing in the library) |
-| 16#8D58 | **ERR_INVALID_PARAM_TRIGGER_START_BEHIND_END** | ST-FIX F75: table 7-1 (missing in the library) |
-| 16#8D59 | **ERR_INVALID_PARAM_TRIGGER_ERROR_MODE_UNKNOWN** | ST-FIX F75: table 7-1 (missing in the library) |
-| 16#8D60 | **ERR_INVALID_PARAM_REACTION_MODE_UNKNOWN** | ST-FIX F75: table 7-1 (missing in the library) |
-| 16#8D89 | **ERR_INVALID_PARAM_LOAD_IX_OUT_OF_RANGE** | ST-FIX F75: table 7-1 (missing in the library) |
-| 16#8D90 | **ERR_INVALID_PARAM_LOAD_IY_OUT_OF_RANGE** | ST-FIX F75: table 7-1 (missing in the library) |
-| 16#8D91 | **ERR_INVALID_PARAM_LOAD_IZ_OUT_OF_RANGE** | ST-FIX F75: table 7-1 (missing in the library) |
-| 16#8D92 | **ERR_INVALID_PARAM_LOAD_RX_OUT_OF_RANGE** | ST-FIX F75: table 7-1 (missing in the library) |
-| 16#8D93 | **ERR_INVALID_PARAM_LOAD_RY_OUT_OF_RANGE** | ST-FIX F75: table 7-1 (missing in the library) |
-| 16#8D94 | **ERR_INVALID_PARAM_LOAD_RZ_OUT_OF_RANGE** | ST-FIX F75: table 7-1 (missing in the library) |
-| 16#8D95 | **ERR_INVALID_PARAM_SERVER_LOG_ID_UNKNOWN** | ST-FIX F75: table 7-1 (missing in the library) |
-| 16#8D96 | **ERR_INVALID_PARAM_SERVER_LOG_START_LINE_UNKNOWN** | ST-FIX F75: table 7-1 (missing in the library) |
-| 16#8D97 | **ERR_INVALID_PARAM_SERVER_LOG_CONTEXT_FILTER_UNKNOWN** | ST-FIX F75: table 7-1 (missing in the library) |
-| 16#8D98 | **ERR_INVALID_PARAM_CIRCMODE_UNKNOWN** | ST-FIX F75: table 7-1 (missing in the library) |
-| 16#8004 | **ERR_LIFESIGN_TIMEOUT_0x8004** | ST-FIX F75: name with the correct value (alias) |
-| 16#80A8 | **ERR_TELEGRAM_SEQ_TIMEOUT_0x80A8** | ST-FIX F75: name with the correct value (alias) |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>NO_ERROR</b></td><td></td></tr>
+<tr><td>1</td><td><b>ERR_INVALID_STEP</b></td><td>START Program fault : Invalid step</td></tr>
+<tr><td>2</td><td><b>ERR_INVALID_LIBRARY_PARA</b></td><td>Program fault : Invalid library parameter</td></tr>
+<tr><td>3</td><td><b>ERR_INVALID_AXES_GROUP_ID</b></td><td>Program fault : Invalid axes groups ID</td></tr>
+<tr><td>5</td><td><b>ERR_FUNCTION_NOT_SUPPORTED</b></td><td>Function is not supported</td></tr>
+<tr><td>6</td><td><b>ERR_TIMEOUT_CMD</b></td><td>Program fault : Timeout during command execution</td></tr>
+<tr><td>7</td><td><b>ERR_INVALID_PAR_CMD_SYNC_REACTION</b></td><td>Parameter fault : Invalid command parameter SyncReaction</td></tr>
+<tr><td>8</td><td><b>ERR_INVALID_PAR_CMD</b></td><td>Invalid command parameter - see log file for details (LogLevel Error)</td></tr>
+<tr><td>9</td><td><b>ERR_SYNC_STATE_PROHIBITS_COMMAND</b></td><td>Synchronisation state prohibits command execution</td></tr>
+<tr><td>11</td><td><b>ERR_LOADNO_UNAVAILABLE</b></td><td>Client Invalid parameter value - LoadNo not available on RC Commands using the parameter "LoadNo"</td></tr>
+<tr><td>12</td><td><b>ERR_WORKAREANO_RANGE</b></td><td>Client Invalid parameter value - WorkAreaNo outside of the allowed range -1..254 Commands using the parameter "WorkAreaNo"</td></tr>
+<tr><td>13</td><td><b>ERR_WORKAREANO_UNAVAILABLE</b></td><td>Client Invalid parameter value - LoadNo not available on RC Commands using the parameter "LoadNo"</td></tr>
+<tr><td>14</td><td><b>ERR_TRIGGERMODE_NOT_ALLOWED</b></td><td>Client Specified TriggerMode not allowed Commands using the parameter "TriggerMode"</td></tr>
+<tr><td>15</td><td><b>ERR_FRAMECALCULATIONMODE_INVALID</b></td><td>Client Specified Frame calculation mode not valid Commands using the parameter "FrameCalculationMode"</td></tr>
+<tr><td>16</td><td><b>ERR_SYNC_TOOL_COUNT_RC_HIGHER_THAN_PLC</b></td><td>RC tool count higher than PLC tool count -&gt; Synchronization not possible</td></tr>
+<tr><td>17</td><td><b>ERR_SYNC_LOAD_COUNT_RC_HIGHER_THAN_PLC</b></td><td>RC load count higher than PLC load count -&gt; Synchronization not possible</td></tr>
+<tr><td>18</td><td><b>ERR_SYNC_FRAME_COUNT_RC_HIGHER_THAN_PLC</b></td><td>RC frame count higher than PLC frame count -&gt; Synchronization not possible</td></tr>
+<tr><td>19</td><td><b>ERR_SYNC_WORKAREA_COUNT_RC_HIGHER_THAN_PLC</b></td><td>RC workarea count higher than PLC workarea count -&gt; Synchronization not possible</td></tr>
+<tr><td>16#A1</td><td><b>ERR_TELEGRAM_CONTROL_MISMATCH_TELEGRAM_STATE_0xA1</b></td><td>END Telegram control does not match the telegram state</td></tr>
+<tr><td>16#A2</td><td><b>ERR_INIT_LOST_UNKNOWN_0xA2</b></td><td>Initialization lost for unknown reason. See message log after reinitializing</td></tr>
+<tr><td>16#A3</td><td><b>ERR_TELEGRAM_LENGTH_MISMATCH_0xA3</b></td><td>Telegram length does not match the length provided in the communication interface.</td></tr>
+<tr><td>16#A4</td><td><b>ERR_SRCI_MAJOR_VERSION_INCOMPATIBLE_0xA4</b></td><td>Incompatible major SRCI version</td></tr>
+<tr><td>16#A5</td><td><b>ERR_LIFESIGN_TIMEOUT_0xA5</b></td><td>Lifesign timeout</td></tr>
+<tr><td>16#A6</td><td><b>ERR_CYCLIC_DATA_TOO_LARGE_0xA6</b></td><td>The selected optional cyclic data does not fit in the given telegram size</td></tr>
+<tr><td>16#A7</td><td><b>ERR_INTERFACE_WAS_RESET_AFTER_INIT_0xA7</b></td><td>The robot interface was reset after being initialized</td></tr>
+<tr><td>16#A8</td><td><b>ERR_TELEGRAM_SEQ_TIMEOUT_0xA8</b></td><td>Telegram sequence timeout</td></tr>
+<tr><td>16#A9</td><td><b>ERR_TELEGRAM_NO_CHANGED_AFTER_INIT_0xA9</b></td><td>The telegram number changed after initialization</td></tr>
+<tr><td>16#AA</td><td><b>ERR_AXESGROUP_ID_INVALID_0xAA</b></td><td>Invalid AxesGroupID</td></tr>
+<tr><td>16#AB</td><td><b>ERR_TELEGRAM_NUMBER_INVALID_0xAB</b></td><td>Telegram number is invalid. E.g. TwoSequences is only activated in one direction</td></tr>
+<tr><td>16#AC</td><td><b>ERR_TELEGRAM_NUMBER_NOT_SUPPORTED_0xAC</b></td><td>Telegram Number is not supported</td></tr>
+<tr><td>16#AD</td><td><b>ERR_SERVER_CONNECTION_LOST_0xAD</b></td><td>Server Connection to the communication partner was lost</td></tr>
+<tr><td>16#8401</td><td><b>ERR_VELOCITY_INVALID</b></td><td>Table 5-96: Telegram and Initialization State Initialization may fail due to several reasons, described in the following table. T he failure is signaled using the telegram state byte. 7.1 Table "A" – Command ErrorIDs If an error related to the execution of a function block occurs, the function block returns an ErrorID to specify the error. The errors are stored in the PLC message buffer and are displayed on the function block outputs. In the PLC message buffer, they are dynamically arranged by the client to be displayed as follows: &lt;Origin&gt; &lt;MessageType&gt; &lt;Command name&gt; &lt;Description&gt; More information about the general message handling mechanism can be found in 5.5.11 Diagnostics. The following table gives an overview over the existing ErrorIDs reported by commands and the corresponding description.<br>• ----------------------------------------------------- CLIENT ErrorIDs<br>• ----------------------------------------------------- Client Specified Velocity not valid Commands using the parameter "Velocity"</td></tr>
+<tr><td>16#8402</td><td><b>ERR_ACCELERATION_INVALID</b></td><td>Client Specified Acceleration not valid Commands using the parameter "Acceleration"</td></tr>
+<tr><td>16#8403</td><td><b>ERR_DECELERATION_INVALID</b></td><td>Client Specified Deceleration not valid Commands using the parameter "Deceleration"</td></tr>
+<tr><td>16#8404</td><td><b>ERR_JERK_INVALID</b></td><td>Client Specified Jerk not valid Commands using the parameter "Jerk"</td></tr>
+<tr><td>16#8405</td><td><b>ERR_CONFIGMODE_ELBOW_INVALID</b></td><td>Client Invalid parameter value - ConfigMode Elbow Commands using the parameter "ConfigMode"</td></tr>
+<tr><td>16#8406</td><td><b>ERR_CONFIGMODE_SHOULDER_INVALID</b></td><td>Client Invalid parameter value - ConfigMode Shoulder Commands using the parameter "ConfigMode"</td></tr>
+<tr><td>16#8407</td><td><b>ERR_CONFIGMODE_WRIST_INVALID</b></td><td>Client Invalid parameter value - ConfigMode Wrist Commands using the parameter "ConfigMode"</td></tr>
+<tr><td>16#8409</td><td><b>ERR_TRAJECTORYMODE_INVALID</b></td><td>Client Invalid parameter value - TrajectoryMode Commands using the parameter "TrajectoryMode"</td></tr>
+<tr><td>16#8410</td><td><b>ERR_OVERRIDE_INVALID</b></td><td>Client Invalid parameter value - Override Commands using the parameter "Override"</td></tr>
+<tr><td>16#8411</td><td><b>ERR_ABORTINGMODE_INVALID</b></td><td>Client Invalid parameter value - AbortingMode. Only 0: Buffer / 1: Abort are valid. Commands using the parameter "AbortingMode"</td></tr>
+<tr><td>16#8412</td><td><b>ERR_TOOLNO_RANGE</b></td><td>Client Invalid parameter value - ToolNo outside of the allowed range -1..254 Commands using the parameter "ToolNo"</td></tr>
+<tr><td>16#8413</td><td><b>ERR_TOOLNO_UNAVAILABLE</b></td><td>Client Invalid parameter value - ToolNo not available on RC Commands using the parameter "ToolNo"</td></tr>
+<tr><td>16#8414</td><td><b>ERR_FRAMENO_RANGE</b></td><td>Client Invalid parameter value - FrameNo outside of the allowed range -1..254 Commands using the parameter "FrameNo"</td></tr>
+<tr><td>16#8415</td><td><b>ERR_FRAMENO_UNAVAILABLE</b></td><td>Client Invalid parameter value - FrameNo not available on RC Commands using the parameter "FrameNo"</td></tr>
+<tr><td>16#8416</td><td><b>ERR_ACYCLICDATA_TOO_LARGE</b></td><td>Client The array specified for AcyclicData exceeds the supported maximum length of 190 bytes Command "CallSubprogram"</td></tr>
+<tr><td>16#8417</td><td><b>ERR_RETURNACYCLICDATA_TRUNCATED</b></td><td>Client The array length specified for ReturnAcyclicData is not sufficient for the returned data. The data has been truncated Command "CallSubprogram"</td></tr>
+<tr><td>16#8418</td><td><b>ERR_LOADNO_RANGE</b></td><td>Client Invalid parameter value - LoadNo outside of the allowed range -1..254 All commands</td></tr>
+<tr><td>16#8419</td><td><b>ERR_EXPORTMODE_NOT_EXIST</b></td><td>Invalid parameter value - the requested ExportMode does not exist</td></tr>
+<tr><td>16#8420</td><td><b>ERR_EXPORTNAME_NOT_EXIST</b></td><td>Invalid parameter value - the requested ExportName does not exist</td></tr>
+<tr><td>16#8421</td><td><b>ERR_EXPORTNAME_ALREADY_EXISTS</b></td><td>The given ExportName is already exist</td></tr>
+<tr><td>16#8422</td><td><b>ERR_DATALOG_NO_MEMORY_LEFT</b></td><td>No memory is left for data log</td></tr>
+<tr><td>16#8425</td><td><b>ERR_DATALOG_ERROR_OCCURRED</b></td><td>An Error occurred during data loging . Message encludes Error ID</td></tr>
+<tr><td>16#8601</td><td><b>ERR_INTERNAL_UNDEFINED_STEP</b></td><td>Internal System Error "Undefined Step"</td></tr>
+<tr><td>16#8602</td><td><b>ERR_PROCESSINGMODE_NOT_DEFINED</b></td><td>Client Specified ProcessingMode not defined Commands using the parameter "ProcessingMode"</td></tr>
+<tr><td>16#8603</td><td><b>ERR_PROCESSINGMODE_NOT_ALLOWED</b></td><td>Client Specified ProcessingMode not allowed Commands using the parameter "ProcessingMode"</td></tr>
+<tr><td>16#8604</td><td><b>ERR_EMITTERID_NOT_ALLOWED</b></td><td>Client Specified Emitter ID not allowed Commands using the parameter "EmitterID"</td></tr>
+<tr><td>16#8605</td><td><b>ERR_LISTENERID_NOT_ALLOWED</b></td><td>Client Specified Listener ID not allowed Commands using the parameter "ListenerID"</td></tr>
+<tr><td>16#8609</td><td><b>ERR_PROCSEQFLAG_CHANGED</b></td><td>Client ProcessingMode or SequenceFlag changed during execution Commands using the parameter "ProcessingMode" or "SequenceFlag"</td></tr>
+<tr><td>16#8610</td><td><b>ERR_PRIORITY_TOO_LOW</b></td><td>Specified priority to high</td></tr>
+<tr><td>16#8611</td><td><b>ERR_PRIORITY_TOO_HIGH</b></td><td>Specified priority to low</td></tr>
+<tr><td>16#8612</td><td><b>ERR_COMMANDS_NOT_ENABLED</b></td><td>Client Commands are not Enabled (First Robot must be initialized) All commands</td></tr>
+<tr><td>16#8613</td><td><b>ERR_ROBOT_ERROR_NO_ID</b></td><td>Client Error received from robot without error ID All commands</td></tr>
+<tr><td>16#8614</td><td><b>ERR_AXESGROUP_CHANGED</b></td><td>Client AxesGroup changed during execution All commands</td></tr>
+<tr><td>16#8615</td><td><b>ERR_INTERNAL_ERROR_WITHOUT_ID</b></td><td>Internal System Error "Error without Error ID</td></tr>
+<tr><td>16#8616</td><td><b>ERR_SEQFLAG_NOT_ALLOWED</b></td><td>Client Specified SEQ Flag not allowed Commands using the parameter "SequenceFlag"</td></tr>
+<tr><td>16#8617</td><td><b>ERR_AXESGROUP_CLEARED</b></td><td>Client AxesGroup cleared during execution All commands</td></tr>
+<tr><td>16#8618</td><td><b>ERR_NO_FREE_ACR_ENTRY</b></td><td>Client No free ACR entry available All commands</td></tr>
+<tr><td>16#8625</td><td><b>ERR_SEQFLAG_INVALID_IN_PROC_MODE</b></td><td>Client Sequence flag must be 0 in the selected ProcessingMode Commands using the parameter "ProcessingMode" or "SequenceFlag"</td></tr>
+<tr><td>16#8626</td><td><b>ERR_LISTENERID_MUST_BE_GREATER_THAN_ZERO</b></td><td>Client Specified Listener ID must be &gt; 0 for selected trigger based ProcessingMode Commands using the parameter "ListenerID"</td></tr>
+<tr><td>16#8627</td><td><b>ERR_EMITTERID_MUST_BE_ZERO</b></td><td>Client Specified Emitter ID must be 0 Commands using the parameter "EmitterID"</td></tr>
+<tr><td>16#8635</td><td><b>ERR_LISTENERID_MUST_BE_POSITIVE</b></td><td>Client Specified Listener ID must be a positive value (&gt;= 0) Commands using the parameter "ListenerID"</td></tr>
+<tr><td>16#8C01</td><td><b>ERROR_CONTINUE_NOT_POSSIBLE_BY_NOT_ENABLED</b></td><td>------------------------------------------------------ SERVER ErrorIDs<br>• ----------------------------------------------------- Server Continue not possible - robot is not enabled Command "GroupContinue"</td></tr>
+<tr><td>16#8C02</td><td><b>ERROR_CONTINUE_NOT_POSSIBLE_BY_NOT_IN_PRIMARY_POS</b></td><td>Server Continue not possible - robot is not inPrimaryPosition Command "GroupContinue"</td></tr>
+<tr><td>16#8C03</td><td><b>ERR_ROBOT_DISABLED</b></td><td>Server Robot disabled Command "EnableRobot"</td></tr>
+<tr><td>16#8C04</td><td><b>ERR_ROBOT_DISABLED_BY_ERROR</b></td><td>Server Robot disabled due to an error Command "EnableRobot"</td></tr>
+<tr><td>16#8C05</td><td><b>ERR_MANDATORY_CMDS_MISSING</b></td><td>Server Not all mandatory commands have been called yet Command "EnableRobot"</td></tr>
+<tr><td>16#8C06</td><td><b>ERR_RI_NOT_SYNCHRONIZED</b></td><td>Server RI state is NOT_SYNCHRONIZED and the respective syncReaction denies enabling in this state Command "EnableRobot"</td></tr>
+<tr><td>16#8C07</td><td><b>ERR_LIMIT_EXCEEDED_RETURN_POS</b></td><td>Server Limit exceeded. Move closer to return position Command "ReturnToPrimary"</td></tr>
+<tr><td>16#8C08</td><td><b>ERR_SET_OPMODE_T1EXT_REQUIRED</b></td><td>Server Invalid parameter value - Must switch to T1Ext when changing between AutoExt and T2Ext Command "SetOperationMode"</td></tr>
+<tr><td>16#8C09</td><td><b>ERR_WRITE_DYNAMIC_FRAME</b></td><td>Server Cannot write to a dynamic frame (frame used by e.g. conveyor tracking) Command "WriteFrameData"</td></tr>
+<tr><td>16#8C10</td><td><b>ERR_CONTINUE_NOT_POSSIBLE_BY_MANUAL_MODE</b></td><td>Server Continue not possible in manual operation mode Command "GroupContinue"</td></tr>
+<tr><td>16#8C12</td><td><b>ERR_FRAME_REFERENCING_INVALID</b></td><td>Server It is not allowed to reference a frame which already references another frame Command "WriteFrame"</td></tr>
+<tr><td>16#8C13</td><td><b>ERR_FRAME_INVALID</b></td><td>Server The referenced Frame is invalid, dynamic (frame used by e.g. conveyor tracking) or does not exist Command "WriteFrame"</td></tr>
+<tr><td>16#8C14</td><td><b>ERR_TOOLID_DIFFERS_TARGET</b></td><td>Server Currently used tool ID differs from the tool ID of the target position Command "ReturnToPrimary"</td></tr>
+<tr><td>16#8C15</td><td><b>ERR_WRITE_FRAME_DURING_MOVE</b></td><td>Server Writing a Frame during an active movement is not supported by this RC Command "WriteFrame"</td></tr>
+<tr><td>16#8C16</td><td><b>ERR_WRITE_TOOL_DURING_MOVE</b></td><td>Server Writing a Tool during an active movement is not supported by this RC Command "WriteToolData"</td></tr>
+<tr><td>16#8C17</td><td><b>ERR_WRITE_LOAD_DURING_MOVE</b></td><td>Server Writing a Load during an active movement is not supported by this RC Command "WriteLoadData"</td></tr>
+<tr><td>16#8C20</td><td><b>ERR_MANUAL_STEP_NOT_ALLOWED</b></td><td>Server ManualStep is not allowed in Automatic External Command "EnableRobot"</td></tr>
+<tr><td>16#8C21</td><td><b>ERR_MANUAL_STEP_ONLY_IN_STEP_MODE_ALLOWED</b></td><td>Server ManualStep is only allowed when StepMode is active Command "EnableRobot"</td></tr>
+<tr><td>16#8C22</td><td><b>ERR_TOOLDATA_DIFFERS</b></td><td>Server The current ToolData has changed and differs from the one when the primary position was left. Returning is not possible. Command "ReturnToPrimary"</td></tr>
+<tr><td>16#8C23</td><td><b>ERR_LOADDATA_DIFFERS</b></td><td>Server The current LoadData has changed and differs from the one when the primary position was left. Returning is not possible. Command "ReturnToPrimary"</td></tr>
+<tr><td>16#8C24</td><td><b>ERR_FRAMEDATA_DIFFERS</b></td><td>Server The current FrameData has changed and differs from the one when the primary position was left. Returning is not possible. Command "ReturnToPrimary"</td></tr>
+<tr><td>16#8C25</td><td><b>ERR_REF_FRAMEDATA_CHANGED</b></td><td>Server The current reference FrameData has changed and differs from the one when the primary position was left. Returning is not possible. Command "ReturnToPrimary"</td></tr>
+<tr><td>16#8C26</td><td><b>ERR_TOOLNO_DIFFERS_TARGET</b></td><td>Server The ToolNo differs from the one in the return position. Returning is not possible. Command "ReturnToPrimary"</td></tr>
+<tr><td>16#8C27</td><td><b>ERR_FRAMENO_DIFFERS_TARGET</b></td><td>Server The FrameNo differs from the one in the return position. Returning is not possible. Command "ReturnToPrimary"</td></tr>
+<tr><td>16#8C28</td><td><b>ERR_CONTINUE_WHILE_STOPPING</b></td><td>Server Continue is not possible while the Robot is interrupting or stopping. Command "GroupContinue"</td></tr>
+<tr><td>16#8C29</td><td><b>ERR_SOFTWARE_LIMITS_FOR_NON_EXISTING_AXIS</b></td><td>Server Software limits could not be set because values were specified for non-existing axes Command "WriteSWLimits"</td></tr>
+<tr><td>16#8C30</td><td><b>ERR_RI_NOT_SYNCHRONIZED_CONTINUE_DENIED</b></td><td>Server RI state is NOT_SYNCHRONIZED and the respective syncReaction denies continue in this state Command "GroupContinue"</td></tr>
+<tr><td>16#8C31</td><td><b>ERR_ENABLE_SWITCH_REQUIRED</b></td><td>Server Enable switch must be active to enable the robot Command "EnableRobot"</td></tr>
+<tr><td>16#8C32</td><td><b>ERR_MANUAL_STEP_WHILE_DISABLED</b></td><td>Server Manual step sent while robot not enabled Command "EnableRobot"</td></tr>
+<tr><td>16#8C33</td><td><b>ERR_JOG_NOT_ALLOWED_DURING_MOVE</b></td><td>Server Jog not possible during active movement Command "GroupJog"</td></tr>
+<tr><td>16#8C34</td><td><b>ERR_TARGET_POS_FOR_NON_EXISTING_AXIS</b></td><td>Server Target position was commanded for an external axis which does not exist All move commands</td></tr>
+<tr><td>16#8C35</td><td><b>ERR_JOG_AXIS_NOT_EXIST</b></td><td>Server Jog of axis is not possible. Axis does not exist Command "GroupJog"</td></tr>
+<tr><td>16#8C36</td><td><b>ERR_INC_JOG_ONE_AXIS_ONLY</b></td><td>Server Incremental jog is only possible in one axis of rotation Command "GroupJog"</td></tr>
+<tr><td>16#8C37</td><td><b>ERR_JOBID_NOT_EXIST</b></td><td>Server A program for the supplied JobID does not exist. Commands: "CallSubprogram", "StopSubprogram"</td></tr>
+<tr><td>16#8C38</td><td><b>ERR_ONLY_ALLOWED_IN_SEQ_BUFFER</b></td><td>Server A program including motion commands is only allowed to be executed in a sequence buffer Command "CallSubprogram"</td></tr>
+<tr><td>16#8C39</td><td><b>ERR_JOB_ALREADY_RUNNING</b></td><td>Server A program with the same number is already running. Multiple instances are not supported Command "CallSubprogram"</td></tr>
+<tr><td>16#8C42</td><td><b>ERR_JOBID_CHANGE_PM3_NOT_ALLOWED</b></td><td>Server Changing the JobID in PM 3 during runtime of this CMD is not supported. Command "CallSubprogram"</td></tr>
+<tr><td>16#8C43</td><td><b>ERR_CONTINUE_DURING_STOPPING</b></td><td>Server Continue is not possible while the robot is stopping due to GroupInterrupt, GroupStop, SetSequence, or GroupJog Command "GroupContinue"</td></tr>
+<tr><td>16#8C52</td><td><b>ERR_JOG_STOPPED_BY_ENABLE_RELEASED</b></td><td>Server GroupJog motion was stopped due to the release of the enable switch. Command "GroupJog"</td></tr>
+<tr><td>16#8C53</td><td><b>ERR_SWLIMITS_NOT_ALLOWED_ROBOT_IS_OUTSIDE</b></td><td>Server Setting the limits is not possible because the current robot position is currently outside of those limits. Command "WriteSWLimits"</td></tr>
+<tr><td>16#8C54</td><td><b>ERR_SWLIMITS_NOT_ALLOWED_DURING_MOVE</b></td><td>Server Setting the limits is not possible while a motion is active. Command "WriteSWLimits"</td></tr>
+<tr><td>16#8C55</td><td><b>ERR_POSITION_NOT_REACHABLE</b></td><td>Position not reachable.</td></tr>
+<tr><td>16#8C56</td><td><b>ERR_OPMODE_CHANGE_NOT_POSSIBLE_BY_PLC</b></td><td>Server Change of operation mode by the PLC not possible. The RC must be in an "External" operation mode Command "SetOperationMode"</td></tr>
+<tr><td>16#8C57</td><td><b>ERR_AUXPOINT_IDENTICAL_WITH_OTHER_POS</b></td><td>Server Auxpoint must not be identical to start or end position of the motion Commands: "MoveCircularAbsolute", "MoveCircularRelative", "MoveCircularCam"</td></tr>
+<tr><td>16#8C58</td><td><b>ERR_AUXPOINT_INVALID</b></td><td>Server Auxpoint invalid Commands: "MoveCircularAbsolute", "MoveCircularRelative", "MoveCircularCam"</td></tr>
+<tr><td>16#8C59</td><td><b>ERR_CALC_NOT_POSSIBLE_BY_POS</b></td><td>Server Supplied positions must not be identical or at a larger distance apart Commands: "CalculateTool", "CalculateFrame"</td></tr>
+<tr><td>16#8C60</td><td><b>ERR_CALC_NOT_POSSIBLE_BY_PARA</b></td><td>Server Calculation not possible with the given parameters Commands: "CalculateTool", "CalculateFrame"</td></tr>
+<tr><td>16#8C61</td><td><b>ERR_CALC_NOT_POSSIBLE_BY_POS_ON_LINE</b></td><td>Server Positions must not be on one line Commands: "CalculateTool", "CalculateFrame"</td></tr>
+<tr><td>16#8C62</td><td><b>ERR_INV_KINEMATIC_NO_SOLUTION</b></td><td>Server No solution found for the given CartesianPosition Command "CalculateInverseKinematic"</td></tr>
+<tr><td>16#8C63</td><td><b>ERR_INV_KINEMATIC_SOLUTION_OUTSIDE_SWLIMITS</b></td><td>Server Solution is outside of the hardware limits Commands: "CalculateInverseKinematic", "CalculateForwardKinematic"</td></tr>
+<tr><td>16#8C64</td><td><b>ERR_PARAM_WRITE_PROTECTED</b></td><td>Server The selected parameter is write protected and can thus not be changed Command "WriteSystemVariable"</td></tr>
+<tr><td>16#8C65</td><td><b>ERR_POS_INDEX_OUT_OF_RANGE</b></td><td>Server Number of received positions exceeds the maximum expected number (index out of range) Commands: "CalculateTool", "CalculateFrame"</td></tr>
+<tr><td>16#8C66</td><td><b>ERR_POS_INDEX_MISMATCH</b></td><td>Server Number of received positions does not correspond to the required number for the selected mode Commands: "CalculateTool", "CalculateFrame"</td></tr>
+<tr><td>16#8C67</td><td><b>ERR_MAXIMUM_DISTANCE_EXCEEDED</b></td><td>The defined MaximumDistance to the given target JointPosition has been exceeded. Move closer to the target or increase the MaximumDistance.</td></tr>
+<tr><td>16#8C68</td><td><b>ERR_INVALID_SAFEREFERENCE_POSITION</b></td><td>The given JointPosition does not match the RAs safe referencing position.</td></tr>
+<tr><td>16#8C69</td><td><b>ERR_SAFETY_SENSOR_NOT_TRIGGERED</b></td><td>The safety sensor did not trigger</td></tr>
+<tr><td>16#8C70</td><td><b>ERR_RESTART_WHILE_ROBOT_MOVING</b></td><td>Restart is only possible if the robot is not moving.</td></tr>
+<tr><td>16#8C71</td><td><b>ERR_UNSUPPORTED_COMBINED_JOG</b></td><td>Simultaneous rotational and translational jog is not supported</td></tr>
+<tr><td>16#8C72</td><td><b>ERR_GROUPRESET_PENDING_MESSAGES</b></td><td>GroupReset not possible, as not all messages were transmitted yet</td></tr>
+<tr><td>16#8D01</td><td><b>ERR_INVALID_PARAM_ACCELERATION_RATE</b></td><td>Server Invalid parameter value - AccelerationRate Commands using the parameter "AccelerationRate"</td></tr>
+<tr><td>16#8D03</td><td><b>ERR_INVALID_PARAM_BLENDING_MODE</b></td><td>Server Invalid parameter value - BlendingMode Commands using the parameter "BlendingMode"</td></tr>
+<tr><td>16#8D04</td><td><b>ERR_INVALID_PARAM_BLENDING_PARA</b></td><td>Server Invalid parameter value - BlendingParameter Commands using the parameter "BlendingParameter"</td></tr>
+<tr><td>16#8D05</td><td><b>ERR_INVALID_PARAM_CONFIGMODE_ELBOW</b></td><td>Server Invalid parameter value - ConfigMode Elbow Commands using the parameter "ConfigMode"</td></tr>
+<tr><td>16#8D06</td><td><b>ERR_INVALID_PARAM_DECELERATION_RATE</b></td><td>Server Invalid parameter value - DecelerationRate Commands using the parameter "DecelerationRate"</td></tr>
+<tr><td>16#8D07</td><td><b>ERR_INVALID_PARAM_VALUE_ZERO</b></td><td>Server Invalid parameter value - No value greater than zero Commands: "WriteDefaultDynamics", "WriteReferenceDynamics"</td></tr>
+<tr><td>16#8D08</td><td><b>ERR_INVALID_PARAM_FRAMENO</b></td><td>Server Invalid parameter value - FrameNo Commands using the parameter "FrameNo"</td></tr>
+<tr><td>16#8D09</td><td><b>ERR_INVALID_PARAM_INC_ROTATION</b></td><td>Server Invalid parameter value - IncrementalRotation Command "GroupJog"</td></tr>
+<tr><td>16#8D10</td><td><b>ERR_INVALID_PARAM_INC_TRANSLATION</b></td><td>Server Invalid parameter value - IncrementalTranslation Command "GroupJog"</td></tr>
+<tr><td>16#8D11</td><td><b>ERR_INVALID_PARAM_JERK_RATE</b></td><td>Server Invalid parameter value - JerkRate Commands using the parameter "JerkRate"</td></tr>
+<tr><td>16#8D12</td><td><b>ERR_INVALID_PARAM_JOG_POS_AND_JOG_NEG</b></td><td>Server Invalid parameter value - Control Positive and negative jog direction was active at the same time Command "GroupJog"</td></tr>
+<tr><td>16#8D13</td><td><b>ERR_INVALID_PARAM_JOINT_POS</b></td><td>Server Invalid parameter value - JointPosition Commands using the parameter "JointPosition"</td></tr>
+<tr><td>16#8D14</td><td><b>ERR_INVALID_PARAM_LIFE_SIGN_TIMEOUT</b></td><td>Server Invalid parameter value - LifesignTimeout Command "ExchangeConfiguration"</td></tr>
+<tr><td>16#8D15</td><td><b>ERR_INVALID_PARAM_SWLIMITS</b></td><td>Server Invalid parameter value - SoftwareLimits all values must not be zero Command "WriteRobotSWLimits"</td></tr>
+<tr><td>16#8D16</td><td><b>ERR_INVALID_PARAM_LIMITVALUES</b></td><td>Server Invalid parameter value - LimitValues Command "WriteRobotSWLimits"</td></tr>
+<tr><td>16#8D17</td><td><b>ERR_INVALID_PARAM_LOADNO</b></td><td>Server Invalid parameter value - LoadNo Commands using the parameter "LoadNo"</td></tr>
+<tr><td>16#8D18</td><td><b>ERR_INVALID_PARAM_LOG_LEVEL</b></td><td>Server Invalid parameter value - LogLevel Command "ExchangeConfiguration"</td></tr>
+<tr><td>16#8D21</td><td><b>ERR_INVALID_PARAM_MODE</b></td><td>Server Invalid parameter value - Mode Commands using the parameter "Mode"</td></tr>
+<tr><td>16#8D22</td><td><b>ERR_INVALID_PARAM_ORI_MODE</b></td><td>Server Invalid parameter value - OriMode Commands using the parameter "OriMode"</td></tr>
+<tr><td>16#8D23</td><td><b>ERR_INVALID_PARAM_OVERRIDE</b></td><td>Server Invalid parameter value - Override Commands using the parameter "Override"</td></tr>
+<tr><td>16#8D24</td><td><b>ERR_INVALID_PARAM_POSITION</b></td><td>Server Invalid parameter value - Position Commands using the parameter "Position"</td></tr>
+<tr><td>16#8D25</td><td><b>ERR_INVALID_PARAM_REF_DYNAMICS_LESS_THAN_ZERO</b></td><td>Server Invalid parameter value - ReferenceDynamics all values less than zero Command "WriteReferenceDynamics"</td></tr>
+<tr><td>16#8D26</td><td><b>ERR_INVALID_PARAM_ACCELERATION</b></td><td>Server Invalid parameter value - Acceleration Commands using the parameter "Acceleration"</td></tr>
+<tr><td>16#8D27</td><td><b>ERR_INVALID_PARAM_DECELERATION</b></td><td>Server Invalid parameter value - Deceleration Commands using the parameter "Deceleration"</td></tr>
+<tr><td>16#8D28</td><td><b>ERR_INVALID_PARAM_JERK</b></td><td>Server Invalid parameter value - Jerk Commands using the parameter "Jerk"</td></tr>
+<tr><td>16#8D29</td><td><b>ERR_INVALID_PARAM_VELOCITY</b></td><td>Server Invalid parameter value - Velocity Commands using the parameter "Velocity"</td></tr>
+<tr><td>16#8D30</td><td><b>ERR_INVALID_PARAM_RETURN_MODE</b></td><td>Server Invalid parameter value - ReturnMode Command "ReturnToPrimary"</td></tr>
+<tr><td>16#8D31</td><td><b>ERR_INVALID_PARAM_TARGET_SEQUENCE</b></td><td>Server Invalid parameter value - TargetSequence Command "SetSequence"</td></tr>
+<tr><td>16#8D32</td><td><b>ERR_INVALID_PARAM_OPERATION_MODE</b></td><td>Server Invalid parameter value - OperationMode Command "SetOperationMode"</td></tr>
+<tr><td>16#8D33</td><td><b>ERR_INVALID_PARAM_SYNC_REACTION</b></td><td>Server Invalid parameter value - SyncReaction Command "LRob_ExchangeConfiguration"</td></tr>
+<tr><td>16#8D34</td><td><b>ERR_INVALID_PARAM_TIME</b></td><td>Server Invalid parameter value - Time Commands using the parameter "Time"</td></tr>
+<tr><td>16#8D35</td><td><b>ERR_INVALID_PARAM_TOOLNO</b></td><td>Server Invalid parameter value - ToolNo Commands using the parameter "ToolNo"</td></tr>
+<tr><td>16#8D36</td><td><b>ERR_INVALID_PARAM_TRAJECTORY_MODE</b></td><td>Server Invalid parameter value - TrajectoryMode Command "ReturnToPrimary"</td></tr>
+<tr><td>16#8D37</td><td><b>ERR_INVALID_PARAM_TURN_MODE</b></td><td>Server Invalid parameter value - TurnMode Commands using the parameter "TurnMode"</td></tr>
+<tr><td>16#8D38</td><td><b>ERR_INVALID_PARAM_VELOCITY_MODE</b></td><td>Server Invalid parameter value - VelocityRate Commands using the parameter "VelocityRate"</td></tr>
+<tr><td>16#8D39</td><td><b>ERR_INVALID_PARAM_WAIT_FOR_NR_OF_CMD</b></td><td>Server Invalid parameter value - WaitForNrOfCmd Command "LRob_ExchangeConfiguration"</td></tr>
+<tr><td>16#8D40</td><td><b>ERR_INVALID_PARAM_CONFIG_MODE_SHOULDER</b></td><td>Server Invalid parameter value - ConfigMode Shoulder Commands using the parameter "ConfigMode"</td></tr>
+<tr><td>16#8D41</td><td><b>ERR_INVALID_PARAM_CONFIG_MODE_WRIST</b></td><td>Server Invalid parameter value - ConfigMode Wrist Commands using the parameter "ConfigMode"</td></tr>
+<tr><td>16#8D42</td><td><b>ERR_INVALID_PARAM_STEP_MODE</b></td><td>Server Invalid parameter value - StepMode Commands using the parameter "StepMode"</td></tr>
+<tr><td>16#8D43</td><td><b>ERR_STEP_MODE_NOT_VALID</b></td><td>Server The supplied StopMode is not valid. Use 0, 1, or 2 Command "StopSubprogram"</td></tr>
+<tr><td>16#8D44</td><td><b>ERR_STOP_MODE_2_TARGETID_NEG1</b></td><td>Server When StopMode 2: (Stop all subprograms) is selected, the TargetID must be -1. Command "StopSubprogram"</td></tr>
+<tr><td>16#8D45</td><td><b>ERR_STOP_MODE_0_TARGETID_NOT_NEG1</b></td><td>Server When StopMode 0: (Stop via JobID) is selected, the TargetID must NOT be -1. Command "StopSubprogram"</td></tr>
+<tr><td>16#8D46</td><td><b>ERR_STOP_MODE_1_TARGETID_NOT_NEG1</b></td><td>Server When StopMode 1: (Stop via InstanceID) is selected, the TargetID must NOT be -1. Command "StopSubprogram"</td></tr>
+<tr><td>16#8D47</td><td><b>ERR_INVALID_PARAM_INDEX_OUT_OF_RANGE</b></td><td>Server Invalid parameter value - Index out of range All Commands</td></tr>
+<tr><td>16#8D48</td><td><b>ERR_INVALID_PARAM_SAME_INDEX_MULTIPLE_TIMES</b></td><td>Server Invalid parameter value - Same index was used multiple times Commands: "WriteDigitalOutputs", "WriteIntegers", "WriteReals", "WriteAnalogOutputs", "ReadDigitalInputs", "ReadDigitalOutputs", "ReadIntegers", "ReadReals"</td></tr>
+<tr><td>16#8D49</td><td><b>ERR_INVALID_PARAM_MASS_EXCEEDS_PAYLOAD</b></td><td>Server Invalid parameter value - Specified mass greater than the maximum RA payload. Command "WriteLoad"</td></tr>
+<tr><td>16#8D50</td><td><b>ERR_INVALID_PARAM_AT_LEAST_ONE_INDEX_REQUIRED</b></td><td>Server Invalid parameter value - At least one index must not be 0 and result in a read/write operation. Commands: "WriteDigitalOutputs", "WriteIntegers", "WriteReals", "WriteAnalogOutputs", "ReadDigitalInputs", "ReadDigitalOutputs", "ReadIntegers", "ReadReals"</td></tr>
+<tr><td>16#8D51</td><td><b>ERR_INVALID_PARAM_MESSAGE_LEVEL</b></td><td>Server Invalid parameter value - MessageLevel must be between 0-28 Command "ReadMessages"</td></tr>
+<tr><td>16#8D61</td><td><b>ERR_INVALID_PARAM_CIRCPLANE_MISMATCH_CIRCMODE</b></td><td>Server Invalid parameter value - CircPlane does not match CircMode Commands: "MoveCircularAbsolute", "MoveCircularRelative", "MoveCircularCam"</td></tr>
+<tr><td>16#8D62</td><td><b>ERR_INVALID_PARAM_CIRCMODE_OUT_OF_RANGE</b></td><td>Server Invalid parameter value - CircMode outside of the allowed range 0..3 Commands: "MoveCircularAbsolute", "MoveCircularRelative", "MoveCircularCam"</td></tr>
+<tr><td>16#8D63</td><td><b>ERR_INVALID_PARAM_TOLERANCE_ONLY_CIRCMODE_1</b></td><td>Server Invalid parameter value - Tolerance must only be used for CircMode 1 Commands: "MoveCircularAbsolute", "MoveCircularRelative", "MoveCircularCam"</td></tr>
+<tr><td>16#8D64</td><td><b>ERR_INVALID_PARAM_ANGLE_ONLY_CIRCMODE_2</b></td><td>Server Invalid parameter value - Angle must only be used for CircMode 2 Commands: "MoveCircularAbsolute", "MoveCircularRelative", "MoveCircularCam"</td></tr>
+<tr><td>16#8D65</td><td><b>ERR_INVALID_PARAM_PATH_CHOICE_OUT_OF_RANGE</b></td><td>Server Invalid parameter value - PathChoice outside of the allowed range 0..1 Commands</td></tr>
+<tr><td>16#8D66</td><td><b>ERR_INVALID_PARAM_SHIFT_MODE_OUT_OF_RANGE</b></td><td>Server Invalid parameter value - Mode outside of the allowed range 0..4 Command "ShiftPosition"</td></tr>
+<tr><td>16#8D67</td><td><b>ERR_INVALID_PARAM_ROTATION_ANGLE_ONLY_MODE_3</b></td><td>Server Invalid parameter value - RotationAngle only allowed in mode 3 Command "ShiftPosition"</td></tr>
+<tr><td>16#8D68</td><td><b>ERR_INVALID_PARAM_TRANSFORMATION_PARAM_2_INVALID</b></td><td>Server Invalid parameter value - TransformationParameter_2 value does not match the selected mode Command "ShiftPosition"</td></tr>
+<tr><td>16#8D69</td><td><b>ERR_INVALID_PARAM_TOOLNO_OUT_OF_RANGE</b></td><td>Server Invalid parameter value - ToolNo outside of the allowed range 0..254 or does not exist on the RC Commands: "CalculateTool", "CalculateFrame"</td></tr>
+<tr><td>16#8D70</td><td><b>ERR_INVALID_PARAM_FRAMENO_OUT_OF_RANGE</b></td><td>Server Invalid parameter value - FrameNo outside of the allowed range 0..254 or does not exist on the RC Command "CalculateCartesianPosition"</td></tr>
+<tr><td>16#8D71</td><td><b>ERR_INVALID_PARAM_TARGET_TOOLNO_OUT_OF_RANGE</b></td><td>Server Invalid parameter value - TargetToolNo outside of the allowed range 0..254 or does not exist on the RC Command "CalculateCartesianPosition"</td></tr>
+<tr><td>16#8D72</td><td><b>ERR_INVALID_PARAM_TARGET_FRAMENO_OUT_OF_RANGE</b></td><td>Server Invalid parameter value - TargetFrameNo outside of the allowed range 0..254 or does not exist on the RC Command "CalculateCartesianPosition"</td></tr>
+<tr><td>16#8D73</td><td><b>ERR_INVALID_PARAM_ERR_TOOLNO_INVALID</b></td><td>Server Invalid parameter value - ToolNo outside of the allowed range 0..254 or does not exist on the RC Command "CalculateCartesianPosition"</td></tr>
+<tr><td>16#8D74</td><td><b>ERR_INVALID_PARAM_PARAMETER_ID_INVALID</b></td><td>Server Invalid parameter value - ParameterID does not exist on the RC Commands: "ReadSystemVariable", "WriteSystemVariable"</td></tr>
+<tr><td>16#8D75</td><td><b>ERR_INVALID_PARAM_SUB_PARAMETER_ID_INVALID</b></td><td>Server Invalid parameter value - SubParameterID does not exist on the RC for the supplied ParameterID Commands: "ReadSystemVariable", "WriteSystemVariable"</td></tr>
+<tr><td>16#8D76</td><td><b>ERR_INVALID_PARAM_SUB_PARAMETER_MUST_BE_ZERO</b></td><td>Server Invalid parameter value - SubParameterID must be 0 for a parameter without subparameters Commands: "ReadSystemVariable", "WriteSystemVariable"</td></tr>
+<tr><td>16#8D77</td><td><b>ERR_INVALID_PARAM_SUB_PARAMETER_MUST_NOT_BE_ZERO</b></td><td>Server Invalid parameter value - SubParameterID must not be 0 for a parameter with subparameters Commands: "ReadSystemVariable", "WriteSystemVariable"</td></tr>
+<tr><td>16#8D78</td><td><b>ERR_INVALID_PARAM_DATA_TYPE_OUT_OF_RANGE</b></td><td>Server Invalid parameter value - DataType outside of the allowed range 1..13 Command "WriteSystemVariable"</td></tr>
+<tr><td>16#8D79</td><td><b>ERR_INVALID_PARAM_DATA_TYPE_MISMATCH</b></td><td>Server Invalid parameter value - DataType does not match the data type of the parameter Command "WriteSystemVariable"</td></tr>
+<tr><td>16#8D80</td><td><b>ERR_INVALID_PARAM_DATA_0_INVALID</b></td><td>Server Invalid parameter value - Data_0 contains invalid data for the target parameter Command "WriteSystemVariable"</td></tr>
+<tr><td>16#8D81</td><td><b>ERR_INVALID_PARAM_DATA_1_INVALID</b></td><td>Server Invalid parameter value - Data_1 contains invalid data for the target parameter Command "WriteSystemVariable"</td></tr>
+<tr><td>16#8D82</td><td><b>ERR_INVALID_PARAM_DATA_2_INVALID</b></td><td>Server Invalid parameter value - Data_2 contains invalid data for the target parameter Command "WriteSystemVariable"</td></tr>
+<tr><td>16#8D83</td><td><b>ERR_INVALID_PARAM_DATA_3_INVALID</b></td><td>Server Invalid parameter value - Data_3 contains invalid data for the target parameter Command "WriteSystemVariable"</td></tr>
+<tr><td>16#8D84</td><td><b>ERR_INVALID_PARAM_DATA_4_INVALID</b></td><td>Server Invalid parameter value - Data_4 contains invalid data for the target parameter Command "WriteSystemVariable"</td></tr>
+<tr><td>16#8D85</td><td><b>ERR_INVALID_PARAM_DATA_5_INVALID</b></td><td>Server Invalid parameter value - Data_5 contains invalid data for the target parameter Command "WriteSystemVariable"</td></tr>
+<tr><td>16#8D86</td><td><b>ERR_INVALID_PARAM_DATA_6_INVALID</b></td><td>Server Invalid parameter value - Data_6 contains invalid data for the target parameter Command "WriteSystemVariable"</td></tr>
+<tr><td>16#8D87</td><td><b>ERR_INVALID_PARAM_DATA_7_INVALID</b></td><td>Server Invalid parameter value - Data_7 contains invalid data for the target parameter Command "WriteSystemVariable"</td></tr>
+<tr><td>16#8D88</td><td><b>ERR_INVALID_PARAM_REFERENCE_FRAME_OUT_OF_RANGE</b></td><td>Server Invalid parameter value - ReferenceFrame outside of the allowed range 0..254 or does not exist on the RC Command "CalculateFrame"</td></tr>
+<tr><td>16#8E03</td><td><b>ERR_OPTIONAL_PARAM_DECELERATION_RATE_NOT_SUPPORTED</b></td><td>Server Optional parameter value not supported - DecelerationRate Commands using the parameter "DecelerationRate"</td></tr>
+<tr><td>16#8E04</td><td><b>ERR_OPTIONAL_PARAM_JERK_RATE_NOT_SUPPORTED</b></td><td>Server Optional parameter value not supported - JerkRate Commands using the parameter "JerkRate"</td></tr>
+<tr><td>16#8E05</td><td><b>ERR_OPTIONAL_PARAM_BLENDING_MODE_NOT_SUPPORTED</b></td><td>Server Optional parameter value not supported - BlendingMode Commands using the parameter "BlendingMode"</td></tr>
+<tr><td>16#8E06</td><td><b>ERR_OPTIONAL_PARAM_TIME_NOT_SUPPORTED</b></td><td>Server Optional parameter value not supported - Time Commands using the parameter "Time"</td></tr>
+<tr><td>16#8E07</td><td><b>ERR_OPTIONAL_PARAM_POSITION_NOT_SUPPORTED</b></td><td>Server Optional parameter value not supported - Position Commands using the parameter "Position"</td></tr>
+<tr><td>16#8E08</td><td><b>ERR_OPTIONAL_PARAM_ORI_MODE_NOT_SUPPORTED</b></td><td>Server Optional parameter value not supported - OriMode Commands using the parameter "OriMode"</td></tr>
+<tr><td>16#8E09</td><td><b>ERR_OPTIONAL_PARAM_CONFIG_MODE_NOT_SUPPORTED</b></td><td>Server Optional parameter value not supported - ConfigMode Commands using the parameter "ConfigMode"</td></tr>
+<tr><td>16#8E10</td><td><b>ERR_OPTIONAL_PARAM_TURN_MODE_NOT_SUPPORTED</b></td><td>Server Optional parameter value not supported - TurnMode Commands using the parameter "TurnMode"</td></tr>
+<tr><td>16#8E11</td><td><b>ERR_OPTIONAL_PARAM_TRAJECTORY_MODE_NOT_SUPPORTED</b></td><td>Server Optional parameter value not supported - TrajectoryMode Command "ReturnToPrimary"</td></tr>
+<tr><td>16#8E12</td><td><b>ERR_OPTIONAL_PARAM_OPERATION_MODE_NOT_SUPPORTED</b></td><td>Server Optional parameter value not supported - OperationMode Command "SetOperationMode"</td></tr>
+<tr><td>16#8E13</td><td><b>ERR_OPTIONAL_PARAM_INC_ROTATION_NOT_SUPPORTED</b></td><td>Server Optional parameter value not supported - IncrementalRotation Command "GroupJog"</td></tr>
+<tr><td>16#8E14</td><td><b>ERR_OPTIONAL_PARAM_INC_TRANSLATION_NOT_SUPPORTED</b></td><td>Server Optional parameter value not supported - IncrementalTranslation Command "GroupJog"</td></tr>
+<tr><td>16#8E16</td><td><b>ERR_OPTIONAL_PARAM_STEP_MODE_EXACT_STOP_NOT_SUPPORTED</b></td><td>Server Optional parameter value not supported - StepMode Exact Stop Command "EnableRobot"</td></tr>
+<tr><td>16#8E17</td><td><b>ERR_OPTIONAL_PARAM_STEP_MODE_BLENDING_NOT_SUPPORTED</b></td><td>Server Optional parameter value not supported - StepMode Blending Command "EnableRobot"</td></tr>
+<tr><td>16#8E19</td><td><b>ERR_CONFIG_MODES_MUST_BE_IDENTICAL</b></td><td>Only identical config modes for shoulder, elbow and wrist are supported.</td></tr>
+<tr><td>16#8E20</td><td><b>ERR_OPTIONAL_PARAM_MODIFIED_CONVENTION_NOT_SUPPORTED</b></td><td>Server Optional parameter value not supported - ModifiedConvention Command "ReadDHParameter"</td></tr>
+<tr><td>16#8E21</td><td><b>ERR_OPTIONAL_PARAM_WAIT_AT_BLENDING_POINT_NOT_SUPPORTED</b></td><td>Server Optional parameter value not supported - WaitAtBlendingPoint Command "ExchangeConfig"</td></tr>
+<tr><td>16#8E23</td><td><b>ERR_OPTIONAL_PARAM_ANGLE_NOT_SUPPORTED</b></td><td>Server Optional parameter not supported - Angle Commands: "MoveCircularAbsolute", "MoveCircularRelative", "MoveCircularCam"</td></tr>
+<tr><td>16#8E24</td><td><b>ERR_OPTIONAL_PARAM_PATH_CHOICE_NOT_SUPPORTED</b></td><td>Server Optional parameter not supported - PathChoice Commands: "MoveCircularAbsolute", "MoveCircularRelative", "MoveCircularCam"</td></tr>
+<tr><td>16#8E25</td><td><b>ERR_OPTIONAL_PARAM_TOLERANCE_NOT_SUPPORTED</b></td><td>Server Optional parameter not supported - Tolerance Commands: "MoveCircularAbsolute", "MoveCircularRelative", "MoveCircularCam"</td></tr>
+<tr><td>16#8E26</td><td><b>ERR_OPTIONAL_PARAM_TRANSFORMATION_PARAM2_NOT_SUPPORTED</b></td><td>Server Optional parameter not supported - TransformationParameter_2 Command "ShiftPosition"</td></tr>
+<tr><td>16#8E27</td><td><b>ERR_OPTIONAL_PARAM_ROTATION_ANGLE_NOT_SUPPORTED</b></td><td>Server Optional parameter not supported - RotationAngle Command "ShiftPosition"</td></tr>
+<tr><td>16#8E28</td><td><b>ERR_OPTIONAL_PARAM_VALUE_NOT_SUPPORTED</b></td><td>Server Optional parameter value not supported - Mode Commands: "CalculateTool", "CalculateFrame"</td></tr>
+<tr><td>16#8E22</td><td><b>ERR_OPTIONAL_PARAM_EXTERNAL_TCP_NOT_SUPPORTED</b></td><td>Server Optional parameter not supported - ExternalTCP Commands: "CalculateTool", "CalculateFrame"</td></tr>
+<tr><td>16#8E30</td><td><b>ERR_OPTIONAL_PARAM_RELATIVE_POS_NOT_SUPPORTED</b></td><td>Server Optional parameter not supported - RelativePosition Commands using the parameter "RelativePosition"</td></tr>
+<tr><td>16#8E31</td><td><b>ERR_OPTIONAL_PARAM_MAXIMUM_DISTANCE_NOT_SUPPORTED</b></td><td>Optional parameter not supported - Maximum Distance</td></tr>
+<tr><td>16#8E32</td><td><b>ERR_OPTIONAL_PARAM_CIRCMODE_VALUE_NOT_SUPPORTED</b></td><td>Optional parameter value not supported - CircMode</td></tr>
+<tr><td>16#8E33</td><td><b>ERR_OPTIONAL_PARAM_IX_NOT_SUPPORTED</b></td><td>Optional parameter not supported - IX</td></tr>
+<tr><td>16#8E34</td><td><b>ERR_OPTIONAL_PARAM_IY_NOT_SUPPORTED</b></td><td>Optional parameter not supported - IY</td></tr>
+<tr><td>16#8E35</td><td><b>ERR_OPTIONAL_PARAM_IZ_NOT_SUPPORTED</b></td><td>Optional parameter not supported - IZ</td></tr>
+<tr><td>16#8E36</td><td><b>ERR_OPTIONAL_PARAM_RX_NOT_SUPPORTED</b></td><td>Optional parameter not supported - RX</td></tr>
+<tr><td>16#8E37</td><td><b>ERR_OPTIONAL_PARAM_RY_NOT_SUPPORTED</b></td><td>Optional parameter not supported - RY</td></tr>
+<tr><td>16#8E38</td><td><b>ERR_OPTIONAL_PARAM_RZ_NOT_SUPPORTED</b></td><td>Optional parameter not supported - RZ</td></tr>
+<tr><td>16#8E39</td><td><b>ERR_OPTIONAL_PARAM_INCREMENTAL_JOG_NOT_SUPPORTED</b></td><td>Optional parameter not supported - IncrementalJog</td></tr>
+<tr><td>16#8F04</td><td><b>ERR_EMITTER_ID_MUST_NOT_BE_ZERO</b></td><td>Server Specified Emitter ID must not be 0 Commands using the parameter "EmitterID"</td></tr>
+<tr><td>16#8F10</td><td><b>ERR_INVALID_PARAM_EXECUTION_MODE</b></td><td>Server Invalid parameter value - Execution mode All Commands</td></tr>
+<tr><td>16#8F11</td><td><b>ERR_CMD_NOT_IMPLEMENTED</b></td><td>Server Command not implemented All Commands</td></tr>
+<tr><td>16#8F12</td><td><b>ERR_CMD_ONLY_ONE_INSTANCE_ALLOWED</b></td><td>Server Only one instance of this command is allowed Commands: "EnableRobot", "GroupJog", "ReturnToPrimary", "ExchangeConfig"</td></tr>
+<tr><td>16#8F13</td><td><b>ERR_CMD_REQUIRES_INTERRUPT_OR_IDLE_STATE</b></td><td>Server Command requires an active interrupt or idle state to be executed Commands: "GroupJog", "ReturnToPrimary"</td></tr>
+<tr><td>16#8F14</td><td><b>ERR_CMD_NOT_ALLOWED_DURING_ACTIVE_INTERRUPT</b></td><td>Server Command cannot be executed during active interrupt Command "ReturnToPrimary"</td></tr>
+<tr><td>16#8F15</td><td><b>ERR_SECONDARY_SEQUENCE_BLOCKED_BY_CMD</b></td><td>Server Secondary sequence is blocked by command (e.g. GroupJog, ReturnToPrimary). No other commands may be buffered in secondary sequence All commands processed in secondary sequence</td></tr>
+<tr><td>16#8F16</td><td><b>ERR_SECONDARY_SEQUENCE_NOT_ACTIVE</b></td><td>Server The secondary sequence is not active. Commands may only be buffered in this sequence if it is active Commands using the parameter "SequenceFlag"</td></tr>
+<tr><td>16#8F17</td><td><b>ERR_SECONDARY_SEQUENCE_NOT_EMPTY</b></td><td>Server Secondary sequence is not empty. The command requires the secondary sequence to be empty Commands: "GroupJog", "ReturnToPrimary"</td></tr>
+<tr><td>16#8F18</td><td><b>ERR_TRANSACTION_NOT_POSSIBLE_IN_STATE_MACHINE</b></td><td>Server Transaction not possible in the state machine All commands</td></tr>
+<tr><td>16#8F19</td><td><b>ERR_CMD_NOT_POSSIBLE_BY_OP_MODE_LOCAL</b></td><td>Server Cannot execute command because current operation mode is local. Commands that are not available in local modes</td></tr>
+<tr><td>16#8F20</td><td><b>ERR_CMD_TYPE_OUT_OF_RANGE</b></td><td>Server Command type out of range All commands</td></tr>
+<tr><td>16#8F21</td><td><b>ERR_CMD_NOT_POSSIBLE_DURING_CALL_SUB_PROGRAM</b></td><td>Server Execution of this CMD is not possible while CallSubprogram is in progress in the sequence Commands: "SetSequence", "GroupJog"</td></tr>
+<tr><td>16#8F36</td><td><b>ERR_OPERATION_NOT_POSSIBLE_SEE_LOG</b></td><td>Server Operation not possible. See MessageLog for further information All commands</td></tr>
+<tr><td>16#8FFF</td><td><b>ERR_INTERNAL_ERROR_DURING_CMD</b></td><td>Server An RC internal error occurred during execution of this command. Check the message log for additional information All commands</td></tr>
+<tr><td>16#8001</td><td><b>ERR_WRONG_TELEGRAM_STATE</b></td><td>7.2 Table "B" – RI ErrorIDs RI errors can occur on the PLC as well as on the RC. In the event of an RI error on the PLC, the corresponding ErrorID is written to the PLC message buffer independent of the function call "ReadMessages". In the event of an RI error on the RC, the ErrorID is transmitted via the function block "ReadMessages" and is also stored in PLC message buffer. In the PLC message buffer, they are dynamically arranged by the client to be displayed as follows: &lt;Origin&gt; &lt;MessageType&gt; &lt;Description&gt; More information about the general message handling mechanism can be found in 5.5.11 Diagnostics. The following table gives an overview over the existing "ErrorIDs" reported via RI errors and the corresponding description.<br>• ----------------------------------------------------- Client ErrorIDs<br>• ----------------------------------------------------- Client Wrong Telegram State (Two Sequences not in both directions active)</td></tr>
+<tr><td>16#8002</td><td><b>ERR_ACYCLIC_AREA_TO_SMALL_PLC_TO_ROB</b></td><td>Client Acyclic area client to server too small</td></tr>
+<tr><td>16#8003</td><td><b>ERR_ACYCLIC_AREA_TO_SMALL_ROB_TO_PLC</b></td><td>Client Acyclic area server to client too small</td></tr>
+<tr><td>16#8004</td><td><b>ERR_LIFESIGN_TIMEOUT_0x8005</b></td><td>Client Lifesign timeout</td></tr>
+<tr><td>16#8005</td><td><b>ERR_TELEGRAM_SEQ_TIMEOUT_0x8005</b></td><td>Client Telegram sequence timeout</td></tr>
+<tr><td>16#8007</td><td><b>ERR_AXESGROUP_INVALID</b></td><td>Client Assigned AxesGroup not valid</td></tr>
+<tr><td>16#8008</td><td><b>ERR_PERIPHERY_INVALID</b></td><td>Client Assigned periphery not valid</td></tr>
+<tr><td>16#8009</td><td><b>ERR_INVALID_ROBOT_STATE</b></td><td>Client Invalid state of the robot (more than 1 CMD active)</td></tr>
+<tr><td>16#8013</td><td><b>ERR_TELEGRAM_NUMBER_CHANGED_AFTER_INIT</b></td><td>Client Telegram Number changed after initialization. Reinitialize by disabling and enabling the RobotTask.</td></tr>
+<tr><td>16#80A1</td><td><b>ERR_TELEGRAM_CONTROL_MISMATCH_TELEGRAM_STATE_0x80A1</b></td><td>Client Telegram control does not match the telegram state</td></tr>
+<tr><td>16#80A2</td><td><b>ERR_INIT_LOST_UNKNOWN_0x80A2</b></td><td>Client Initialization lost for unknown reason. See message log after reinitializing</td></tr>
+<tr><td>16#80A3</td><td><b>ERR_TELEGRAM_LENGTH_MISMATCH_0x80A3</b></td><td>Client Telegram length does not match the length provided in the communication interface, or the communication interface is too small.</td></tr>
+<tr><td>16#80A4</td><td><b>ERR_SRCI_MAJOR_VERSION_INCOMPATIBLE_0x80A4</b></td><td>Client Incompatible major SRCI version</td></tr>
+<tr><td>16#80A5</td><td><b>ERR_LIFESIGN_TIMEOUT_0x80A5</b></td><td>Client Lifesign timeout</td></tr>
+<tr><td>16#80A6</td><td><b>ERR_CYCLIC_DATA_TOO_LARGE_0x80A6</b></td><td>Client The selected optional cyclic data does not fit in the given telegram size</td></tr>
+<tr><td>16#80A7</td><td><b>ERR_INTERFACE_WAS_RESET_AFTER_INIT_0x80A7</b></td><td>Client The robot interface was reset after being initialized</td></tr>
+<tr><td>16#80A8</td><td><b>ERR_TELEGRAM_SEQ_TIMEOUT_0x80A8_0x80A8</b></td><td>Client Telegram sequence timeout</td></tr>
+<tr><td>16#80A9</td><td><b>ERR_TELEGRAM_NO_CHANGED_AFTER_INIT_0x80A9</b></td><td>Client The telegram number changed after initialization</td></tr>
+<tr><td>16#80AA</td><td><b>ERR_AXESGROUP_ID_INVALID_0x80AA</b></td><td>Client Error: Invalid AxesGroupID</td></tr>
+<tr><td>16#80AB</td><td><b>ERR_TELEGRAM_NUMBER_INVALID_0x80AB</b></td><td>Client Telegram number is invalid. E.g. TwoSequences is only activated in one direction</td></tr>
+<tr><td>16#80AC</td><td><b>ERR_TELEGRAM_NUMBER_NOT_SUPPORTED_0x80AC</b></td><td>Client Telegram Number is not supported</td></tr>
+<tr><td>16#8A01</td><td><b>ERR_ACR_REGISER_IS_FULL</b></td><td>Server The ACR is full. RA is disabled</td></tr>
+<tr><td>16#8A02</td><td><b>ERR_MANDATORY_CMD_STOPPED</b></td><td>Server The execution of a mandatory command has been stopped. Exchange config must run for the system to run</td></tr>
+<tr><td>16#8A03</td><td><b>ERR_INCONSISTENT_DATA_RECEIVED</b></td><td>Server Inconsistent data received. Make sure the complete telegram data is sent to RC in one frame.</td></tr>
+<tr><td>16#8AAD</td><td><b>ERR_CONNECTION_LOST</b></td><td>Client Connection to the communication partner was lost</td></tr>
+<tr><td>16#9001</td><td><b>ERR_FATAL_ERROR_REINIT_REQUIRED</b></td><td>Client Fatal Error occurred. Reinitialization of Robot_Task is required</td></tr>
+<tr><td>16#9A01</td><td><b>ERR_INTERNAL_ERROR</b></td><td>------------------------------------------------------ SERVER ErrorIDs<br>• ----------------------------------------------------- Server Internal error</td></tr>
+<tr><td>16#9A02</td><td><b>ERR_DESERIALIZE_ERROR</b></td><td>Server Internal error in deserialize</td></tr>
+<tr><td>16#9A03</td><td><b>ERR_CMD_ID_OUT_OF_RANGE</b></td><td>Server CMD ID out of range 1.ACR_Length</td></tr>
+<tr><td>16#9A04</td><td><b>ERR_FRAGMENT_LENGTH_INVALID</b></td><td>Server Invalid fragment length</td></tr>
+<tr><td>16#9A05</td><td><b>ERR_CMD_PRIORITY_CHANGED</b></td><td>Server Command priority or type changed during runtime</td></tr>
+<tr><td>16#9A06</td><td><b>ERR_TRIED_TO_RESET_NONEMPTY_ACR_REGISTER</b></td><td>Server Tried to reset a non-empty ACR entry</td></tr>
+<tr><td>16#9A07</td><td><b>ERR_SEQUENCE_PAYLOAD_INVALID_LENGTH</b></td><td>Server Error: Invalid Sequence payload length (e.g., sequence payload length is specified 999 even if telegram length is only 100.)</td></tr>
+<tr><td>16#9A08</td><td><b>ERR_ACTION_BYTE_INVALID</b></td><td>Server Invalid ActionByte</td></tr>
+<tr><td>16#9A09</td><td><b>ERR_CMD_PAYLOAD_LENGTH_INVALID</b></td><td>Server Invalid Command payload length</td></tr>
+<tr><td>16#9A10</td><td><b>ERR_CMD_PAYLOAD_POINTER_INVALID</b></td><td>Server Error: Invalid Command payload pointer (e.g., Out of bounds)</td></tr>
+<tr><td>16#9A14</td><td><b>ERR_EXEC_MODE_CHANGE_ILLEGAL</b></td><td>Server Illegal Execution Mode change</td></tr>
+<tr><td>16#8D52</td><td><b>ERR_INVALID_PARAM_EMITTERID_EQUALS_LISTENERID</b></td><td>ST-FIX F75: table 7-1 (missing in the library)</td></tr>
+<tr><td>16#8D53</td><td><b>ERR_INVALID_PARAM_EMITTERID_INCOMPATIBLE_ACTION</b></td><td>ST-FIX F75: table 7-1 (missing in the library)</td></tr>
+<tr><td>16#8D54</td><td><b>ERR_INVALID_PARAM_TRIGGER_MODE_UNKNOWN</b></td><td>ST-FIX F75: table 7-1 (missing in the library)</td></tr>
+<tr><td>16#8D55</td><td><b>ERR_INVALID_PARAM_BIT_INDEX_OUT_OF_RANGE</b></td><td>ST-FIX F75: table 7-1 (missing in the library)</td></tr>
+<tr><td>16#8D56</td><td><b>ERR_INVALID_PARAM_LISTENERID_INCOMPATIBLE_TRIGGER</b></td><td>ST-FIX F75: table 7-1 (missing in the library)</td></tr>
+<tr><td>16#8D57</td><td><b>ERR_INVALID_PARAM_TRIGGER_PARAMETER_OUT_OF_RANGE</b></td><td>ST-FIX F75: table 7-1 (missing in the library)</td></tr>
+<tr><td>16#8D58</td><td><b>ERR_INVALID_PARAM_TRIGGER_START_BEHIND_END</b></td><td>ST-FIX F75: table 7-1 (missing in the library)</td></tr>
+<tr><td>16#8D59</td><td><b>ERR_INVALID_PARAM_TRIGGER_ERROR_MODE_UNKNOWN</b></td><td>ST-FIX F75: table 7-1 (missing in the library)</td></tr>
+<tr><td>16#8D60</td><td><b>ERR_INVALID_PARAM_REACTION_MODE_UNKNOWN</b></td><td>ST-FIX F75: table 7-1 (missing in the library)</td></tr>
+<tr><td>16#8D89</td><td><b>ERR_INVALID_PARAM_LOAD_IX_OUT_OF_RANGE</b></td><td>ST-FIX F75: table 7-1 (missing in the library)</td></tr>
+<tr><td>16#8D90</td><td><b>ERR_INVALID_PARAM_LOAD_IY_OUT_OF_RANGE</b></td><td>ST-FIX F75: table 7-1 (missing in the library)</td></tr>
+<tr><td>16#8D91</td><td><b>ERR_INVALID_PARAM_LOAD_IZ_OUT_OF_RANGE</b></td><td>ST-FIX F75: table 7-1 (missing in the library)</td></tr>
+<tr><td>16#8D92</td><td><b>ERR_INVALID_PARAM_LOAD_RX_OUT_OF_RANGE</b></td><td>ST-FIX F75: table 7-1 (missing in the library)</td></tr>
+<tr><td>16#8D93</td><td><b>ERR_INVALID_PARAM_LOAD_RY_OUT_OF_RANGE</b></td><td>ST-FIX F75: table 7-1 (missing in the library)</td></tr>
+<tr><td>16#8D94</td><td><b>ERR_INVALID_PARAM_LOAD_RZ_OUT_OF_RANGE</b></td><td>ST-FIX F75: table 7-1 (missing in the library)</td></tr>
+<tr><td>16#8D95</td><td><b>ERR_INVALID_PARAM_SERVER_LOG_ID_UNKNOWN</b></td><td>ST-FIX F75: table 7-1 (missing in the library)</td></tr>
+<tr><td>16#8D96</td><td><b>ERR_INVALID_PARAM_SERVER_LOG_START_LINE_UNKNOWN</b></td><td>ST-FIX F75: table 7-1 (missing in the library)</td></tr>
+<tr><td>16#8D97</td><td><b>ERR_INVALID_PARAM_SERVER_LOG_CONTEXT_FILTER_UNKNOWN</b></td><td>ST-FIX F75: table 7-1 (missing in the library)</td></tr>
+<tr><td>16#8D98</td><td><b>ERR_INVALID_PARAM_CIRCMODE_UNKNOWN</b></td><td>ST-FIX F75: table 7-1 (missing in the library)</td></tr>
+<tr><td>16#8004</td><td><b>ERR_LIFESIGN_TIMEOUT_0x8004</b></td><td>ST-FIX F75: name with the correct value (alias)</td></tr>
+<tr><td>16#80A8</td><td><b>ERR_TELEGRAM_SEQ_TIMEOUT_0x80A8</b></td><td>ST-FIX F75: name with the correct value (alias)</td></tr>
+</table>
 
 In Python: `from srci.types import RobotLibraryErrorIdEnum`, e.g. `RobotLibraryErrorIdEnum.NO_ERROR`.
 

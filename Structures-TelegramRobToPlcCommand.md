@@ -8,10 +8,11 @@
 
 ## Members
 
-| Name | Type | Description |
-|---|---|---|
-| **Header** | [TelegramRobToPlcCommandHeader](Structures-TelegramRobToPlcCommandHeader) | Header |
-| **Payload** | ARRAY[0..RESPONSE_PAYLOAD_MAX] OF<br>[BYTE](Reference-ElementaryDataTypes) | Payload |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>Header</b></td><td><a href="Structures-TelegramRobToPlcCommandHeader">TelegramRobToPlcCommandHeader</a></td><td>Header</td></tr>
+<tr><td><b>Payload</b></td><td>ARRAY[0..RESPONSE_PAYLOAD_MAX] OF<br><a href="Reference-ElementaryDataTypes">BYTE</a></td><td>Payload</td></tr>
+</table>
 
 ---
 

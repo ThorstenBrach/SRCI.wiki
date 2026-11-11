@@ -4,16 +4,17 @@
 
 [Function blocks](Reference-FunctionBlocks) › Trigger
 
-| Function block | Profile | Description |
-|---|---|---|
-| [MC_ReactAtTriggerFB](FunctionBlocks-Trigger-MC_ReactAtTriggerFB) | Extended | Lets the robot react by itself when a trigger fires: interrupt, stop, disable or abort. |
-| [MC_SetTriggerErrorFB](FunctionBlocks-Trigger-MC_SetTriggerErrorFB) | Extended | Fires a trigger when the robot reports an error or a message. |
-| [MC_SetTriggerLimitFB](FunctionBlocks-Trigger-MC_SetTriggerLimitFB) | Extended | Fires a trigger when a physical value exceeds a limit: joint current, force, following error or temperature. |
-| [MC_SetTriggerMotionFB](FunctionBlocks-Trigger-MC_SetTriggerMotionFB) | Optional | Fires a trigger at a point of a motion, defined by distance, speed or time. |
-| [MC_SetTriggerRegisterFB](FunctionBlocks-Trigger-MC_SetTriggerRegisterFB) | Extended | Fires a trigger when an input, output or register of the robot controller meets a condition. |
-| [MC_SetTriggerUserFB](FunctionBlocks-Trigger-MC_SetTriggerUserFB) | Extended | Fires a trigger on request of the PLC program. |
-| [MC_WaitForTriggerFB](FunctionBlocks-Trigger-MC_WaitForTriggerFB) | Extended | Holds the sequence of the robot until a trigger fires. |
-| [MC_WaitTimeFB](FunctionBlocks-Trigger-MC_WaitTimeFB) | Extended | Inserts a waiting time between two commands of a sequence. |
+<table>
+<tr><th width="300">Function block</th><th width="90">Profile</th><th width="399">Description</th></tr>
+<tr><td><a href="FunctionBlocks-Trigger-MC_ReactAtTriggerFB">MC_ReactAtTriggerFB</a></td><td>Extended</td><td>Lets the robot react by itself when a trigger fires: interrupt, stop, disable or abort.</td></tr>
+<tr><td><a href="FunctionBlocks-Trigger-MC_SetTriggerErrorFB">MC_SetTriggerErrorFB</a></td><td>Extended</td><td>Fires a trigger when the robot reports an error or a message.</td></tr>
+<tr><td><a href="FunctionBlocks-Trigger-MC_SetTriggerLimitFB">MC_SetTriggerLimitFB</a></td><td>Extended</td><td>Fires a trigger when a physical value exceeds a limit: joint current, force, following error or temperature.</td></tr>
+<tr><td><a href="FunctionBlocks-Trigger-MC_SetTriggerMotionFB">MC_SetTriggerMotionFB</a></td><td>Optional</td><td>Fires a trigger at a point of a motion, defined by distance, speed or time.</td></tr>
+<tr><td><a href="FunctionBlocks-Trigger-MC_SetTriggerRegisterFB">MC_SetTriggerRegisterFB</a></td><td>Extended</td><td>Fires a trigger when an input, output or register of the robot controller meets a condition.</td></tr>
+<tr><td><a href="FunctionBlocks-Trigger-MC_SetTriggerUserFB">MC_SetTriggerUserFB</a></td><td>Extended</td><td>Fires a trigger on request of the PLC program.</td></tr>
+<tr><td><a href="FunctionBlocks-Trigger-MC_WaitForTriggerFB">MC_WaitForTriggerFB</a></td><td>Extended</td><td>Holds the sequence of the robot until a trigger fires.</td></tr>
+<tr><td><a href="FunctionBlocks-Trigger-MC_WaitTimeFB">MC_WaitTimeFB</a></td><td>Extended</td><td>Inserts a waiting time between two commands of a sequence.</td></tr>
+</table>
 
 ---
 

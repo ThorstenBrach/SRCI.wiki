@@ -4,11 +4,12 @@
 
 [Enumerations](Reference-Enumerations) › Arm configuration
 
-| Enumeration | Base type | Values |
-|---|---|---|
-| [ArmConfigElbow](Enumerations-ArmConfigElbow) | `INT` | USE_CONFIG, SAME, FREE, DOWN, UP |
-| [ArmConfigShoulder](Enumerations-ArmConfigShoulder) | `INT` | USE_CONFIG, SAME, FREE, BACK, FRONT |
-| [ArmConfigWrist](Enumerations-ArmConfigWrist) | `INT` | USE_CONFIG, SAME, FREE, FLIP, NON_FLIP |
+<table>
+<tr><th width="300">Enumeration</th><th width="100">Base type</th><th width="389">Values</th></tr>
+<tr><td><a href="Enumerations-ArmConfigElbow">ArmConfigElbow</a></td><td><code>INT</code></td><td>USE_CONFIG, SAME, FREE, DOWN, UP</td></tr>
+<tr><td><a href="Enumerations-ArmConfigShoulder">ArmConfigShoulder</a></td><td><code>INT</code></td><td>USE_CONFIG, SAME, FREE, BACK, FRONT</td></tr>
+<tr><td><a href="Enumerations-ArmConfigWrist">ArmConfigWrist</a></td><td><code>INT</code></td><td>USE_CONFIG, SAME, FREE, FLIP, NON_FLIP</td></tr>
+</table>
 
 ---
 

@@ -8,14 +8,15 @@
 
 ## Members
 
-| Name | Type | Description |
-|---|---|---|
-| **J1** | [BOOL](Reference-ElementaryDataTypes) | Joint Axis 1 used |
-| **J2** | [BOOL](Reference-ElementaryDataTypes) | Joint Axis 2 used |
-| **J3** | [BOOL](Reference-ElementaryDataTypes) | Joint Axis 3 used |
-| **J4** | [BOOL](Reference-ElementaryDataTypes) | Joint Axis 4 used |
-| **J5** | [BOOL](Reference-ElementaryDataTypes) | Joint Axis 5 used |
-| **J6** | [BOOL](Reference-ElementaryDataTypes) | Joint Axis 6 used |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>J1</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Joint Axis 1 used</td></tr>
+<tr><td><b>J2</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Joint Axis 2 used</td></tr>
+<tr><td><b>J3</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Joint Axis 3 used</td></tr>
+<tr><td><b>J4</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Joint Axis 4 used</td></tr>
+<tr><td><b>J5</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Joint Axis 5 used</td></tr>
+<tr><td><b>J6</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Joint Axis 6 used</td></tr>
+</table>
 
 ---
 

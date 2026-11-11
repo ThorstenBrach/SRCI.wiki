@@ -8,12 +8,13 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **TORQUE** | Torque (default) |
-| 1 | **FORCE** | Force |
-| 2 | **ELECTRICAL_CURRENT** | Electrical current |
-| 3 | **FOLLOWING_ERROR** | Following Error |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>TORQUE</b></td><td>Torque (default)</td></tr>
+<tr><td>1</td><td><b>FORCE</b></td><td>Force</td></tr>
+<tr><td>2</td><td><b>ELECTRICAL_CURRENT</b></td><td>Electrical current</td></tr>
+<tr><td>3</td><td><b>FOLLOWING_ERROR</b></td><td>Following Error</td></tr>
+</table>
 
 In Python: `from srci.types import DetectionMode`, e.g. `DetectionMode.TORQUE`.
 

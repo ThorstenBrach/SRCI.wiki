@@ -8,13 +8,14 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **INVALID** | 0: Invalid (default) |
-| 1 | **JOINT_CURRENT** | 1: Joint current in mA |
-| 2 | **FORCE** | 2: Force in Nm |
-| 3 | **FOLLOWING_ERROR** | 3: Following error. The distance of the robot position from the path that was calculated |
-| 4 | **TEMPERATURE** | Temperature in °C |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>INVALID</b></td><td>0: Invalid (default)</td></tr>
+<tr><td>1</td><td><b>JOINT_CURRENT</b></td><td>1: Joint current in mA</td></tr>
+<tr><td>2</td><td><b>FORCE</b></td><td>2: Force in Nm</td></tr>
+<tr><td>3</td><td><b>FOLLOWING_ERROR</b></td><td>3: Following error. The distance of the robot position from the path that was calculated</td></tr>
+<tr><td>4</td><td><b>TEMPERATURE</b></td><td>Temperature in °C</td></tr>
+</table>
 
 In Python: `from srci.types import TriggerModeLimit`, e.g. `TriggerModeLimit.INVALID`.
 

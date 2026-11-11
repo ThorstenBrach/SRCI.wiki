@@ -8,12 +8,13 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 1 | **RI** | RI related messages |
-| 2 | **RC** | RC related messages |
-| 3 | **RA** | RA related messages |
-| 4 | **CMD** | Command related messages |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>1</td><td><b>RI</b></td><td>RI related messages</td></tr>
+<tr><td>2</td><td><b>RC</b></td><td>RC related messages</td></tr>
+<tr><td>3</td><td><b>RA</b></td><td>RA related messages</td></tr>
+<tr><td>4</td><td><b>CMD</b></td><td>Command related messages</td></tr>
+</table>
 
 In Python: `from srci.types import MessageType`, e.g. `MessageType.RI`.
 

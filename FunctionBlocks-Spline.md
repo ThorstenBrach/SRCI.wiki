@@ -4,12 +4,13 @@
 
 [Function blocks](Reference-FunctionBlocks) › Spline
 
-| Function block | Profile | Description |
-|---|---|---|
-| [MC_CreateSplineFB](FunctionBlocks-Spline-MC_CreateSplineFB) | Optional | Creates a spline on the robot controller from points stored in the PLC. |
-| [MC_DeleteSplineFB](FunctionBlocks-Spline-MC_DeleteSplineFB) | Optional | Deletes a spline from the robot controller. |
-| [MC_DynamicSplineFB](FunctionBlocks-Spline-MC_DynamicSplineFB) | Optional | Creates a spline and moves along it at the same time, so that points can be sent while the robot is moving. |
-| [MC_MoveSplineFB](FunctionBlocks-Spline-MC_MoveSplineFB) | Optional | Moves the robot along a spline created before. |
+<table>
+<tr><th width="300">Function block</th><th width="90">Profile</th><th width="399">Description</th></tr>
+<tr><td><a href="FunctionBlocks-Spline-MC_CreateSplineFB">MC_CreateSplineFB</a></td><td>Optional</td><td>Creates a spline on the robot controller from points stored in the PLC.</td></tr>
+<tr><td><a href="FunctionBlocks-Spline-MC_DeleteSplineFB">MC_DeleteSplineFB</a></td><td>Optional</td><td>Deletes a spline from the robot controller.</td></tr>
+<tr><td><a href="FunctionBlocks-Spline-MC_DynamicSplineFB">MC_DynamicSplineFB</a></td><td>Optional</td><td>Creates a spline and moves along it at the same time, so that points can be sent while the robot is moving.</td></tr>
+<tr><td><a href="FunctionBlocks-Spline-MC_MoveSplineFB">MC_MoveSplineFB</a></td><td>Optional</td><td>Moves the robot along a spline created before.</td></tr>
+</table>
 
 ---
 

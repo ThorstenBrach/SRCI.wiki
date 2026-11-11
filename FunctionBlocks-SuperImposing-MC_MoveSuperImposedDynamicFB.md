@@ -48,68 +48,73 @@ superimposition and the robot returns to the original path.
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_MoveSuperImposedDynamicFB().ParCmd.…`). Default: the start value of the block (¹ an enumeration without initial value starts with its value 0). <sup>M</sup> / <sup>O</sup> after the name: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text and in Python (`MC_MoveSuperImposedDynamicFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). <sup>M</sup> / <sup>O</sup> after the name: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
-| Name | Type | Default | Description |
-|---|---|---|---|
-| **Enable**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) |  | Start of the command at the rising edge |
-| **Name**&nbsp;<sup>M</sup> | [STRING(80)](Reference-ElementaryDataTypes) |  | User defined command name |
-| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode) | `SEQUENCE_PRIMARY` | Execution Mode |
-| **Priority** | [PriorityLevel](Enumerations-PriorityLevel) | `NORMAL` | Priority |
-| **ParCmd** | [MoveSuperImposedDynamicParCmd](FunctionBlocks-SuperImposing-MC_MoveSuperImposedDynamicFB#movesuperimposeddynamicparcmd) |  | Parameters of the command, see [ParCmd](#movesuperimposeddynamicparcmd) |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>Enable</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Start of the command at the rising edge</td></tr>
+<tr><td><b>Name</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">STRING(80)</a></td><td>User defined command name</td></tr>
+<tr><td><b>ExecMode</b></td><td><a href="Enumerations-ExecutionMode">ExecutionMode</a><br>= <code>SEQUENCE_PRIMARY</code></td><td>Execution Mode</td></tr>
+<tr><td><b>Priority</b></td><td><a href="Enumerations-PriorityLevel">PriorityLevel</a><br>= <code>NORMAL</code></td><td>Priority</td></tr>
+<tr><td><b>ParCmd</b></td><td><a href="FunctionBlocks-SuperImposing-MC_MoveSuperImposedDynamicFB#movesuperimposeddynamicparcmd">MoveSuperImposedDynamicParCmd</a></td><td>Parameters of the command, see <a href="#movesuperimposeddynamicparcmd">ParCmd</a></td></tr>
+</table>
 
 ### In-outs
 
-| Name | Type | Description |
-|---|---|---|
-| **AxesGroup**&nbsp;<sup>M</sup> | [AxesGroup](Structures-AxesGroup) | Robot assignment of function |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>AxesGroup</b>&nbsp;<sup>M</sup></td><td><a href="Structures-AxesGroup">AxesGroup</a></td><td>Robot assignment of function</td></tr>
+</table>
 
 ### Outputs
 
-| Name | Type | Description |
-|---|---|---|
-| **Enabled**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | TRUE, when function is enabled and continuously reads the input parameters. |
-| **Busy**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | FB is being processed |
-| **CommandBuffered**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | Command is transferred and confirmed by the RC |
-| **Active**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | The command takes control of the motion of the according axis group |
-| **ParameterAccepted**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | Receiving of input parameter values has been acknowledged by RC |
-| **OutCmd** | [MoveSuperImposedDynamicOutCmd](FunctionBlocks-SuperImposing-MC_MoveSuperImposedDynamicFB#movesuperimposeddynamicoutcmd) | Results of the command, see [OutCmd](#movesuperimposeddynamicoutcmd) |
-| **Error**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | An error occurred during the execution of the command |
-| **ErrorID** | [WORD](Reference-ElementaryDataTypes) | ErrorID reported by RC for error identification according to Table 7-1 |
-| **ErrorIdEnum** | [RobotLibraryErrorIdEnum](Enumerations-RobotLibraryErrorIdEnum) |  |
-| **ErrorAddTxt** | [STRING(40)](Reference-ElementaryDataTypes) |  |
-| **WarningID** | [WORD](Reference-ElementaryDataTypes) | WarningID for warning identification reported during execution of command according to Table 7-3 |
-| **WarningIdEnum** | [RobotLibraryWarningIdEnum](Enumerations-RobotLibraryWarningIdEnum) |  |
-| **InfoID** | [WORD](Reference-ElementaryDataTypes) | InfoID for info identification reported during execution of command according to Table 7-5 |
-| **InfoIdEnum** | [RobotLibraryInfoIdEnum](Enumerations-RobotLibraryInfoIdEnum) |  |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>Enabled</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, when function is enabled and continuously reads the input parameters.</td></tr>
+<tr><td><b>Busy</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>FB is being processed</td></tr>
+<tr><td><b>CommandBuffered</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Command is transferred and confirmed by the RC</td></tr>
+<tr><td><b>Active</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>The command takes control of the motion of the according axis group</td></tr>
+<tr><td><b>ParameterAccepted</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Receiving of input parameter values has been acknowledged by RC</td></tr>
+<tr><td><b>OutCmd</b></td><td><a href="FunctionBlocks-SuperImposing-MC_MoveSuperImposedDynamicFB#movesuperimposeddynamicoutcmd">MoveSuperImposedDynamicOutCmd</a></td><td>Results of the command, see <a href="#movesuperimposeddynamicoutcmd">OutCmd</a></td></tr>
+<tr><td><b>Error</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>An error occurred during the execution of the command</td></tr>
+<tr><td><b>ErrorID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>ErrorID reported by RC for error identification according to Table 7-1</td></tr>
+<tr><td><b>ErrorIdEnum</b></td><td><a href="Enumerations-RobotLibraryErrorIdEnum">RobotLibraryErrorIdEnum</a></td><td></td></tr>
+<tr><td><b>ErrorAddTxt</b></td><td><a href="Reference-ElementaryDataTypes">STRING(40)</a></td><td></td></tr>
+<tr><td><b>WarningID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>WarningID for warning identification reported during execution of command according to Table 7-3</td></tr>
+<tr><td><b>WarningIdEnum</b></td><td><a href="Enumerations-RobotLibraryWarningIdEnum">RobotLibraryWarningIdEnum</a></td><td></td></tr>
+<tr><td><b>InfoID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>InfoID for info identification reported during execution of command according to Table 7-5</td></tr>
+<tr><td><b>InfoIdEnum</b></td><td><a href="Enumerations-RobotLibraryInfoIdEnum">RobotLibraryInfoIdEnum</a></td><td></td></tr>
+</table>
 
 <a id="movesuperimposeddynamicparcmd"></a>
 
 ### ParCmd: MoveSuperImposedDynamicParCmd
 
-| Name | Type | Default | Description |
-|---|---|---|---|
-| **Offset**&nbsp;<sup>M</sup> | [RobotCartesianPosition](Structures-RobotCartesianPosition) |  | Additional distance and orientation for superimposed positioning |
-| **ReferenceType**&nbsp;<sup>M</sup> | [ReferenceType](Enumerations-ReferenceType) | `TOOL`¹ | Defines type of reference coordinate system of the offset position. |
-| **VelocityDiffRate**&nbsp;<sup>M</sup> | [REAL](Reference-ElementaryDataTypes) |  | Value of the maximum velocity difference of the additional motion (not necessary reached).<br>• &gt; 0% Use specified value.<br>• ≤ 0% Use the velocity defined by the move command that is superimposed. If no motion is active, use internal minimal velocity. (default) See chapter 5.5.7 Robot dynamics |
-| **AccelerationDiffRate**&nbsp;<sup>M</sup> | [REAL](Reference-ElementaryDataTypes) |  | Value of the maximum acceleration difference of the additional motion (not necessary reached).<br>• &lt;0% Use default acceleration (default)<br>• 0% Use internal minimal acceleration<br>• 100% Use maximal reference acceleration See chapter 5.5.7 Robot dynamics |
-| **DecelerationDiffRate**&nbsp;<sup>O</sup> | [REAL](Reference-ElementaryDataTypes) |  | Value of the maximum deceleration difference of the additional motion (not necessary reached).<br>• &lt;0% Use default deceleration (default)<br>• 0% Use internal minimal deceleration<br>• 100% Use maximal reference deceleration See chapter 5.5.7 Robot dynamics |
-| **JerkDiffRate**&nbsp;<sup>O</sup> | [REAL](Reference-ElementaryDataTypes) |  | Value of the maximum jerk difference of the additional motion (not necessary reached).<br>• &lt;0% Use default jerk (default)<br>• 0% Use internal minimal jerk<br>• 100% Use maximal reference jerk See chapter 5.5.7 Robot dynamics |
-| **ToolNo**&nbsp;<sup>M</sup> | [USINT](Reference-ElementaryDataTypes) |  | Index of tool<br>• 0: Flange (default)<br>• 1..254: Tool frames |
-| **FrameNo**&nbsp;<sup>M</sup> | [USINT](Reference-ElementaryDataTypes) |  | Index of frame<br>• 0: WCS (default)<br>• 1..254: User frames |
-| **InterpolationMode**&nbsp;<sup>O</sup> | [InterpolationMode](Enumerations-InterpolationMode) | `Linear_interpolation`¹ | Define the interpolation mode for the superimposed motion |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>Offset</b>&nbsp;<sup>M</sup></td><td><a href="Structures-RobotCartesianPosition">RobotCartesianPosition</a></td><td>Additional distance and orientation for superimposed positioning</td></tr>
+<tr><td><b>ReferenceType</b>&nbsp;<sup>M</sup></td><td><a href="Enumerations-ReferenceType">ReferenceType</a><br>= <code>TOOL</code>&nbsp;¹</td><td>Defines type of reference coordinate system of the offset position.</td></tr>
+<tr><td><b>VelocityDiffRate</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Value of the maximum velocity difference of the additional motion (not necessary reached).<br>• &gt; 0% Use specified value.<br>• ≤ 0% Use the velocity defined by the move command that is superimposed. If no motion is active, use internal minimal velocity. (default) See chapter 5.5.7 Robot dynamics</td></tr>
+<tr><td><b>AccelerationDiffRate</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Value of the maximum acceleration difference of the additional motion (not necessary reached).<br>• &lt;0% Use default acceleration (default)<br>• 0% Use internal minimal acceleration<br>• 100% Use maximal reference acceleration See chapter 5.5.7 Robot dynamics</td></tr>
+<tr><td><b>DecelerationDiffRate</b>&nbsp;<sup>O</sup></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Value of the maximum deceleration difference of the additional motion (not necessary reached).<br>• &lt;0% Use default deceleration (default)<br>• 0% Use internal minimal deceleration<br>• 100% Use maximal reference deceleration See chapter 5.5.7 Robot dynamics</td></tr>
+<tr><td><b>JerkDiffRate</b>&nbsp;<sup>O</sup></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Value of the maximum jerk difference of the additional motion (not necessary reached).<br>• &lt;0% Use default jerk (default)<br>• 0% Use internal minimal jerk<br>• 100% Use maximal reference jerk See chapter 5.5.7 Robot dynamics</td></tr>
+<tr><td><b>ToolNo</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Index of tool<br>• 0: Flange (default)<br>• 1..254: Tool frames</td></tr>
+<tr><td><b>FrameNo</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Index of frame<br>• 0: WCS (default)<br>• 1..254: User frames</td></tr>
+<tr><td><b>InterpolationMode</b>&nbsp;<sup>O</sup></td><td><a href="Enumerations-InterpolationMode">InterpolationMode</a><br>= <code>Linear_interpolation</code>&nbsp;¹</td><td>Define the interpolation mode for the superimposed motion</td></tr>
+</table>
 
 <a id="movesuperimposeddynamicoutcmd"></a>
 
 ### OutCmd: MoveSuperImposedDynamicOutCmd
 
-| Name | Type | Description |
-|---|---|---|
-| **RemainingDistance**&nbsp;<sup>O</sup> | [REAL](Reference-ElementaryDataTypes) | Distance-to-go \[mm] of the current job<br>• -1: No valid value because move command is not yet active (valid values are pending) or not supported by RC<br>• &gt;0: Actual distance between current and target position<br>• 0: Target position reached |
-| **Progress**&nbsp;<sup>O</sup> | [REAL](Reference-ElementaryDataTypes) | Percentage of already traversed superimposed offset. If not supported : • -1 |
-| **OffsetReached**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | TRUE if the offset for superimposed positioning is reached. |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>RemainingDistance</b>&nbsp;<sup>O</sup></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Distance-to-go &#91;mm] of the current job<br>• -1: No valid value because move command is not yet active (valid values are pending) or not supported by RC<br>• &gt;0: Actual distance between current and target position<br>• 0: Target position reached</td></tr>
+<tr><td><b>Progress</b>&nbsp;<sup>O</sup></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Percentage of already traversed superimposed offset. If not supported : • -1</td></tr>
+<tr><td><b>OffsetReached</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE if the offset for superimposed positioning is reached.</td></tr>
+</table>
 
 <details><summary>Internal interface</summary>
 

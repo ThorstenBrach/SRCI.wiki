@@ -8,14 +8,15 @@
 
 ## Members
 
-| Name | Type | Description |
-|---|---|---|
-| **E1** | [REAL](Reference-ElementaryDataTypes) | Force on the external axis 1 |
-| **E2** | [REAL](Reference-ElementaryDataTypes) | Force on the external axis 2 |
-| **E3** | [REAL](Reference-ElementaryDataTypes) | Force on the external axis 3 |
-| **E4** | [REAL](Reference-ElementaryDataTypes) | Force om the external axis 4 |
-| **E5** | [REAL](Reference-ElementaryDataTypes) | Force on the external axis 5 |
-| **E6** | [REAL](Reference-ElementaryDataTypes) | Force on the external axis 6 |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>E1</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Force on the external axis 1</td></tr>
+<tr><td><b>E2</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Force on the external axis 2</td></tr>
+<tr><td><b>E3</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Force on the external axis 3</td></tr>
+<tr><td><b>E4</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Force om the external axis 4</td></tr>
+<tr><td><b>E5</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Force on the external axis 5</td></tr>
+<tr><td><b>E6</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Force on the external axis 6</td></tr>
+</table>
 
 ---
 

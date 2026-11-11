@@ -8,12 +8,13 @@
 
 ## Members
 
-| Name | Type | Default | Description |
-|---|---|---|---|
-| **CmdType** | [CmdType](Enumerations-CmdType) | `RobotTask`¹ | Command type |
-| **Prio** | [PriorityLevel](Enumerations-PriorityLevel) | `VERY_HIGH`¹ | CMD priority level |
-| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode) | `SEQUENCE_PRIMARY`¹ | Execution Mode |
-| **ParSequence** | [BYTE](Reference-ElementaryDataTypes) |  | Parameter Sequence |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>CmdType</b></td><td><a href="Enumerations-CmdType">CmdType</a><br>= <code>RobotTask</code>&nbsp;¹</td><td>Command type</td></tr>
+<tr><td><b>Prio</b></td><td><a href="Enumerations-PriorityLevel">PriorityLevel</a><br>= <code>VERY_HIGH</code>&nbsp;¹</td><td>CMD priority level</td></tr>
+<tr><td><b>ExecMode</b></td><td><a href="Enumerations-ExecutionMode">ExecutionMode</a><br>= <code>SEQUENCE_PRIMARY</code>&nbsp;¹</td><td>Execution Mode</td></tr>
+<tr><td><b>ParSequence</b></td><td><a href="Reference-ElementaryDataTypes">BYTE</a></td><td>Parameter Sequence</td></tr>
+</table>
 
 ---
 

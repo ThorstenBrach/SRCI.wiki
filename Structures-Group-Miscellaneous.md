@@ -4,31 +4,32 @@
 
 [Structures](Reference-Structures) › Miscellaneous
 
-| Structure | Description |
-|---|---|
-| [AlarmMessage](Structures-AlarmMessage) |  |
-| [ArmConfigParameter](Structures-ArmConfigParameter) |  |
-| [AuxOffset](Structures-AuxOffset) |  |
-| [CoordinateSystem](Structures-CoordinateSystem) |  |
-| [DataEnableSync](Structures-DataEnableSync) |  |
-| [DataInSync](Structures-DataInSync) |  |
-| [DHParameter](Structures-DHParameter) |  |
-| [ExecutionModeAllowed](Structures-ExecutionModeAllowed) |  |
-| [ExternalAxesFlags](Structures-ExternalAxesFlags) |  |
-| [ForceStatus](Structures-ForceStatus) |  |
-| [FragmentAction](Structures-FragmentAction) |  |
-| [JogControl](Structures-JogControl) |  |
-| [MeasuringInputResult](Structures-MeasuringInputResult) |  |
-| [ProcessingModeAllowed](Structures-ProcessingModeAllowed) |  |
-| [RaStatusWord](Structures-RaStatusWord) |  |
-| [RCSupportedFunctions](Structures-RCSupportedFunctions) |  |
-| [RobotAxesFlags](Structures-RobotAxesFlags) |  |
-| [SWLimits](Structures-SWLimits) |  |
-| [SynchronizationModes](Structures-SynchronizationModes) |  |
-| [SyncUserInteraction](Structures-SyncUserInteraction) |  |
-| [TrackingStatus](Structures-TrackingStatus) |  |
-| [TurnNumber](Structures-TurnNumber) |  |
-| [VersionStruct](Structures-VersionStruct) |  |
+<table>
+<tr><th width="300">Structure</th><th width="516">Description</th></tr>
+<tr><td><a href="Structures-AlarmMessage">AlarmMessage</a></td><td></td></tr>
+<tr><td><a href="Structures-ArmConfigParameter">ArmConfigParameter</a></td><td></td></tr>
+<tr><td><a href="Structures-AuxOffset">AuxOffset</a></td><td></td></tr>
+<tr><td><a href="Structures-CoordinateSystem">CoordinateSystem</a></td><td></td></tr>
+<tr><td><a href="Structures-DataEnableSync">DataEnableSync</a></td><td></td></tr>
+<tr><td><a href="Structures-DataInSync">DataInSync</a></td><td></td></tr>
+<tr><td><a href="Structures-DHParameter">DHParameter</a></td><td></td></tr>
+<tr><td><a href="Structures-ExecutionModeAllowed">ExecutionModeAllowed</a></td><td></td></tr>
+<tr><td><a href="Structures-ExternalAxesFlags">ExternalAxesFlags</a></td><td></td></tr>
+<tr><td><a href="Structures-ForceStatus">ForceStatus</a></td><td></td></tr>
+<tr><td><a href="Structures-FragmentAction">FragmentAction</a></td><td></td></tr>
+<tr><td><a href="Structures-JogControl">JogControl</a></td><td></td></tr>
+<tr><td><a href="Structures-MeasuringInputResult">MeasuringInputResult</a></td><td></td></tr>
+<tr><td><a href="Structures-ProcessingModeAllowed">ProcessingModeAllowed</a></td><td></td></tr>
+<tr><td><a href="Structures-RaStatusWord">RaStatusWord</a></td><td></td></tr>
+<tr><td><a href="Structures-RCSupportedFunctions">RCSupportedFunctions</a></td><td></td></tr>
+<tr><td><a href="Structures-RobotAxesFlags">RobotAxesFlags</a></td><td></td></tr>
+<tr><td><a href="Structures-SWLimits">SWLimits</a></td><td></td></tr>
+<tr><td><a href="Structures-SynchronizationModes">SynchronizationModes</a></td><td></td></tr>
+<tr><td><a href="Structures-SyncUserInteraction">SyncUserInteraction</a></td><td></td></tr>
+<tr><td><a href="Structures-TrackingStatus">TrackingStatus</a></td><td></td></tr>
+<tr><td><a href="Structures-TurnNumber">TurnNumber</a></td><td></td></tr>
+<tr><td><a href="Structures-VersionStruct">VersionStruct</a></td><td></td></tr>
+</table>
 
 ---
 

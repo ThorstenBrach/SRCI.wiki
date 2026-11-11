@@ -8,12 +8,13 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **AXES** | 0: Axes |
-| 1 | **BOX** | 1: Box (default) |
-| 2 | **CYLINDER** | 2: Cylinder |
-| 3 | **SPHERE** | 3: Sphere (only DefinitionMode 1) |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>AXES</b></td><td>0: Axes</td></tr>
+<tr><td>1</td><td><b>BOX</b></td><td>1: Box (default)</td></tr>
+<tr><td>2</td><td><b>CYLINDER</b></td><td>2: Cylinder</td></tr>
+<tr><td>3</td><td><b>SPHERE</b></td><td>3: Sphere (only DefinitionMode 1)</td></tr>
+</table>
 
 In Python: `from srci.types import AreaType`, e.g. `AreaType.AXES`.
 

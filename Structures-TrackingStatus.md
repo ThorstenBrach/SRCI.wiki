@@ -8,16 +8,17 @@
 
 ## Members
 
-| Name | Type | Description |
-|---|---|---|
-| **ConveyorTrackingEnabled** | [BOOL](Reference-ElementaryDataTypes) | TRUE, while a "ConveyorTracking" function is enabled |
-| **WaitingForSynchronization** | [BOOL](Reference-ElementaryDataTypes) | TRUE, while robot is waiting for condition defined by "SyncInMode" after "SyncToConveyor" has been executed |
-| **Synchronizing** | [BOOL](Reference-ElementaryDataTypes) | TRUE, while robot is matching the TCP’s velocity to the conveyor’s velocity |
-| **Synchronous** | [BOOL](Reference-ElementaryDataTypes) | TRUE, while TCP is moving synchronously to conveyor |
-| **Desynchronizing** | [BOOL](Reference-ElementaryDataTypes) | TRUE, while robot is terminating synchronous movement |
-| **SyncOutZoneEntered** | [BOOL](Reference-ElementaryDataTypes) | TRUE, while assigned UCS is within "SyncOutZone" |
-| **SyncOutZoneLeft** | [BOOL](Reference-ElementaryDataTypes) | TRUE, when assigned UCS leaves "SyncOutZone" Reset, when robot’s synchronous movement has been stopped |
-| **NotUsed** | [BOOL](Reference-ElementaryDataTypes) | Not used |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>ConveyorTrackingEnabled</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, while a "ConveyorTracking" function is enabled</td></tr>
+<tr><td><b>WaitingForSynchronization</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, while robot is waiting for condition defined by "SyncInMode" after "SyncToConveyor" has been executed</td></tr>
+<tr><td><b>Synchronizing</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, while robot is matching the TCP’s velocity to the conveyor’s velocity</td></tr>
+<tr><td><b>Synchronous</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, while TCP is moving synchronously to conveyor</td></tr>
+<tr><td><b>Desynchronizing</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, while robot is terminating synchronous movement</td></tr>
+<tr><td><b>SyncOutZoneEntered</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, while assigned UCS is within "SyncOutZone"</td></tr>
+<tr><td><b>SyncOutZoneLeft</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, when assigned UCS leaves "SyncOutZone" Reset, when robot’s synchronous movement has been stopped</td></tr>
+<tr><td><b>NotUsed</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Not used</td></tr>
+</table>
 
 ---
 

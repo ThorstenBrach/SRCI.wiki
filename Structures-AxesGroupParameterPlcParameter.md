@@ -8,15 +8,16 @@
 
 ## Members
 
-| Name | Type | Description |
-|---|---|---|
-| **ManufacturedID** | [UINT](Reference-ElementaryDataTypes) | Manufactured ID |
-| **OrderID** | [STRING(20)](Reference-ElementaryDataTypes) | Order ID |
-| **SerialNumber** | [STRING(16)](Reference-ElementaryDataTypes) | Serial Number |
-| **FirmwareVersion** | [STRING(8)](Reference-ElementaryDataTypes) | Firmware Version |
-| **InterfaceVersion** | [STRING(8)](Reference-ElementaryDataTypes) | Client Interface Version |
-| **SynchronizationModes** | [SynchronizationModes](Structures-SynchronizationModes) | Synchronization Modes |
-| **SyncUserInteraction** | [SyncUserInteraction](Structures-SyncUserInteraction) | Synchronization needs user interaction |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>ManufacturedID</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td>Manufactured ID</td></tr>
+<tr><td><b>OrderID</b></td><td><a href="Reference-ElementaryDataTypes">STRING(20)</a></td><td>Order ID</td></tr>
+<tr><td><b>SerialNumber</b></td><td><a href="Reference-ElementaryDataTypes">STRING(16)</a></td><td>Serial Number</td></tr>
+<tr><td><b>FirmwareVersion</b></td><td><a href="Reference-ElementaryDataTypes">STRING(8)</a></td><td>Firmware Version</td></tr>
+<tr><td><b>InterfaceVersion</b></td><td><a href="Reference-ElementaryDataTypes">STRING(8)</a></td><td>Client Interface Version</td></tr>
+<tr><td><b>SynchronizationModes</b></td><td><a href="Structures-SynchronizationModes">SynchronizationModes</a></td><td>Synchronization Modes</td></tr>
+<tr><td><b>SyncUserInteraction</b></td><td><a href="Structures-SyncUserInteraction">SyncUserInteraction</a></td><td>Synchronization needs user interaction</td></tr>
+</table>
 
 ---
 

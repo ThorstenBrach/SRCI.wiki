@@ -8,10 +8,11 @@
 
 ## Members
 
-| Name | Type | Description |
-|---|---|---|
-| **Available** | [BOOL](Reference-ElementaryDataTypes) | Workarea is available |
-| **Data** | [RobotWorkAreaData](Structures-RobotWorkAreaData) | Workarea data |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>Available</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Workarea is available</td></tr>
+<tr><td><b>Data</b></td><td><a href="Structures-RobotWorkAreaData">RobotWorkAreaData</a></td><td>Workarea data</td></tr>
+</table>
 
 ---
 

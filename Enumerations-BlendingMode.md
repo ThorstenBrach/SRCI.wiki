@@ -38,15 +38,16 @@ depends on the mode:
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **EXACT_STOP** | Appended, buffered, no blending |
-| 2 | **DEFINED_VELOCITY** | Start blending when the defined velocity is reached |
-| 3 | **CORNER_DISTANCE** | Define blending sphere with radius |
-| 4 | **MAX_CORNER_DEVIATION** | Define blending with deviation |
-| 10 | **CORNER_DISTANCE_2R** | Define blending sphere with 2 radiuses |
-| 11 | **RAMP_OVERLAP** | Define blending with percentage of overlapping of deceleration and acceleration ramp |
-| 12 | **CORNER_DISTANCE_1R** | Define blending sphere with starting radius |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>EXACT_STOP</b></td><td>Appended, buffered, no blending</td></tr>
+<tr><td>2</td><td><b>DEFINED_VELOCITY</b></td><td>Start blending when the defined velocity is reached</td></tr>
+<tr><td>3</td><td><b>CORNER_DISTANCE</b></td><td>Define blending sphere with radius</td></tr>
+<tr><td>4</td><td><b>MAX_CORNER_DEVIATION</b></td><td>Define blending with deviation</td></tr>
+<tr><td>10</td><td><b>CORNER_DISTANCE_2R</b></td><td>Define blending sphere with 2 radiuses</td></tr>
+<tr><td>11</td><td><b>RAMP_OVERLAP</b></td><td>Define blending with percentage of overlapping of deceleration and acceleration ramp</td></tr>
+<tr><td>12</td><td><b>CORNER_DISTANCE_1R</b></td><td>Define blending sphere with starting radius</td></tr>
+</table>
 
 In Python: `from srci.types import BlendingMode`, e.g. `BlendingMode.EXACT_STOP`.
 

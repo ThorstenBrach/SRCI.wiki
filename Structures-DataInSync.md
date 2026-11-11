@@ -8,15 +8,16 @@
 
 ## Members
 
-| Name | Type | Description |
-|---|---|---|
-| **ToolsInSync** | [BOOL](Reference-ElementaryDataTypes) | TRUE, if no tool has been modified |
-| **FramesInSync** | [BOOL](Reference-ElementaryDataTypes) | TRUE, if no frame has been modified |
-| **LoadsInSync** | [BOOL](Reference-ElementaryDataTypes) | TRUE, if no load has been modified |
-| **WorkAreasInSync** | [BOOL](Reference-ElementaryDataTypes) | TRUE, if no work area has been modified |
-| **SoftwareLimitsInSync** | [BOOL](Reference-ElementaryDataTypes) | TRUE, if no software limit has been modified |
-| **DefaultDynamicsInSync** | [BOOL](Reference-ElementaryDataTypes) | TRUE, if no default dynamic parameter has been modified |
-| **ReferenceDynamicsInSync** | [BOOL](Reference-ElementaryDataTypes) | TRUE, if no reference dynamic parameter has been modified |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>ToolsInSync</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, if no tool has been modified</td></tr>
+<tr><td><b>FramesInSync</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, if no frame has been modified</td></tr>
+<tr><td><b>LoadsInSync</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, if no load has been modified</td></tr>
+<tr><td><b>WorkAreasInSync</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, if no work area has been modified</td></tr>
+<tr><td><b>SoftwareLimitsInSync</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, if no software limit has been modified</td></tr>
+<tr><td><b>DefaultDynamicsInSync</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, if no default dynamic parameter has been modified</td></tr>
+<tr><td><b>ReferenceDynamicsInSync</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, if no reference dynamic parameter has been modified</td></tr>
+</table>
 
 ---
 

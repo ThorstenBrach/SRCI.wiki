@@ -8,34 +8,35 @@
 
 ## Members
 
-| Name | Type | Default | Description |
-|---|---|---|---|
-| **Timestamp** | [IEC_TIMESTAMP](Structures-IEC_TIMESTAMP) |  | Timestamp |
-| **AreaType** | [AreaType](Enumerations-AreaType) | `AXES`¹ | Defines type of work area |
-| **AreaMode** | [BOOL](Reference-ElementaryDataTypes) | `FALSE` | Defines violation condition<br>• FALSE (default) : Robot must not leave defined area<br>• TRUE            : Robot must not enter defined area |
-| **ReactionMode** | [WorkAreaReactionMode](Enumerations-WorkAreaReactionMode) | `NO_REACTION`¹ | Defines RC’s and robot’s behavior when robot violates work area |
-| **ActiveModification** | [BOOL](Reference-ElementaryDataTypes) |  | Specifies whether an active work area can be edited by function WriteWorkArea TRUE            : Modification of active work area possible FALSE (default) : Modification of active work areas not possible |
-| **DefinitionMode** | [DefinitionMode](Enumerations-DefinitionMode) | `Center`¹ | Relates to AreaType Box, Cylinder and Sphere. |
-| **FrameNo** | [USINT](Reference-ElementaryDataTypes) |  | Relates to AreaType Box, Cylinder and Sphere. Index of reference frame<br>• 0: WCS (default)<br>• 1..254: User frames |
-| **ZeroPointX** | [REAL](Reference-ElementaryDataTypes) | `0` | Relates to AreaType Box, Cylinder and Sphere. X-value of reference point in specified frame - Default: 0 |
-| **ZeroPointY** | [REAL](Reference-ElementaryDataTypes) | `0` | Relates to AreaType Box, Cylinder and Sphere. Y-value of reference point in specified frame - Default: 0 |
-| **ZeroPointZ** | [REAL](Reference-ElementaryDataTypes) | `0` | Relates to AreaType Box, Cylinder and Sphere. Z-value of reference point in specified frame - Default: 0 |
-| **X** | [RobotWorkAreaDataLimitCartesian](Structures-RobotWorkAreaDataLimitCartesian) |  | Limit for cartesian X |
-| **Y** | [RobotWorkAreaDataLimitCartesian](Structures-RobotWorkAreaDataLimitCartesian) |  | Limit for cartesian Y |
-| **Z** | [RobotWorkAreaDataLimitCartesian](Structures-RobotWorkAreaDataLimitCartesian) |  | Limit for cartesian Z |
-| **Radius** | [REAL](Reference-ElementaryDataTypes) | `0` | Relates to AreaType Sphere. Radius of cylinder or sphere - Default 0 |
-| **J1Limit** | [RobotWorkAreaDataLimitJoint](Structures-RobotWorkAreaDataLimitJoint) |  | Limits for Joint J1 |
-| **J2Limit** | [RobotWorkAreaDataLimitJoint](Structures-RobotWorkAreaDataLimitJoint) |  | Limits for Joint J2 |
-| **J3Limit** | [RobotWorkAreaDataLimitJoint](Structures-RobotWorkAreaDataLimitJoint) |  | Limits for Joint J3 |
-| **J4Limit** | [RobotWorkAreaDataLimitJoint](Structures-RobotWorkAreaDataLimitJoint) |  | Limits for Joint J4 |
-| **J5Limit** | [RobotWorkAreaDataLimitJoint](Structures-RobotWorkAreaDataLimitJoint) |  | Limits for Joint J5 |
-| **J6Limit** | [RobotWorkAreaDataLimitJoint](Structures-RobotWorkAreaDataLimitJoint) |  | Limits for Joint J6 |
-| **E1Limit** | [RobotWorkAreaDataLimitJoint](Structures-RobotWorkAreaDataLimitJoint) |  | Limits for Joint E1 |
-| **E2Limit** | [RobotWorkAreaDataLimitJoint](Structures-RobotWorkAreaDataLimitJoint) |  | Limits for Joint E2 |
-| **E3Limit** | [RobotWorkAreaDataLimitJoint](Structures-RobotWorkAreaDataLimitJoint) |  | Limits for Joint E3 |
-| **E4Limit** | [RobotWorkAreaDataLimitJoint](Structures-RobotWorkAreaDataLimitJoint) |  | Limits for Joint E4 |
-| **E5Limit** | [RobotWorkAreaDataLimitJoint](Structures-RobotWorkAreaDataLimitJoint) |  | Limits for Joint E5 |
-| **E6Limit** | [RobotWorkAreaDataLimitJoint](Structures-RobotWorkAreaDataLimitJoint) |  | Limits for Joint E6 |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>Timestamp</b></td><td><a href="Structures-IEC_TIMESTAMP">IEC_TIMESTAMP</a></td><td>Timestamp</td></tr>
+<tr><td><b>AreaType</b></td><td><a href="Enumerations-AreaType">AreaType</a><br>= <code>AXES</code>&nbsp;¹</td><td>Defines type of work area</td></tr>
+<tr><td><b>AreaMode</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a><br>= <code>FALSE</code></td><td>Defines violation condition<br>• FALSE (default) : Robot must not leave defined area<br>• TRUE            : Robot must not enter defined area</td></tr>
+<tr><td><b>ReactionMode</b></td><td><a href="Enumerations-WorkAreaReactionMode">WorkAreaReactionMode</a><br>= <code>NO_REACTION</code>&nbsp;¹</td><td>Defines RC’s and robot’s behavior when robot violates work area</td></tr>
+<tr><td><b>ActiveModification</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Specifies whether an active work area can be edited by function WriteWorkArea TRUE            : Modification of active work area possible FALSE (default) : Modification of active work areas not possible</td></tr>
+<tr><td><b>DefinitionMode</b></td><td><a href="Enumerations-DefinitionMode">DefinitionMode</a><br>= <code>Center</code>&nbsp;¹</td><td>Relates to AreaType Box, Cylinder and Sphere.</td></tr>
+<tr><td><b>FrameNo</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Relates to AreaType Box, Cylinder and Sphere. Index of reference frame<br>• 0: WCS (default)<br>• 1..254: User frames</td></tr>
+<tr><td><b>ZeroPointX</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a><br>= <code>0</code></td><td>Relates to AreaType Box, Cylinder and Sphere. X-value of reference point in specified frame - Default: 0</td></tr>
+<tr><td><b>ZeroPointY</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a><br>= <code>0</code></td><td>Relates to AreaType Box, Cylinder and Sphere. Y-value of reference point in specified frame - Default: 0</td></tr>
+<tr><td><b>ZeroPointZ</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a><br>= <code>0</code></td><td>Relates to AreaType Box, Cylinder and Sphere. Z-value of reference point in specified frame - Default: 0</td></tr>
+<tr><td><b>X</b></td><td><a href="Structures-RobotWorkAreaDataLimitCartesian">RobotWorkAreaDataLimitCartesian</a></td><td>Limit for cartesian X</td></tr>
+<tr><td><b>Y</b></td><td><a href="Structures-RobotWorkAreaDataLimitCartesian">RobotWorkAreaDataLimitCartesian</a></td><td>Limit for cartesian Y</td></tr>
+<tr><td><b>Z</b></td><td><a href="Structures-RobotWorkAreaDataLimitCartesian">RobotWorkAreaDataLimitCartesian</a></td><td>Limit for cartesian Z</td></tr>
+<tr><td><b>Radius</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a><br>= <code>0</code></td><td>Relates to AreaType Sphere. Radius of cylinder or sphere - Default 0</td></tr>
+<tr><td><b>J1Limit</b></td><td><a href="Structures-RobotWorkAreaDataLimitJoint">RobotWorkAreaDataLimitJoint</a></td><td>Limits for Joint J1</td></tr>
+<tr><td><b>J2Limit</b></td><td><a href="Structures-RobotWorkAreaDataLimitJoint">RobotWorkAreaDataLimitJoint</a></td><td>Limits for Joint J2</td></tr>
+<tr><td><b>J3Limit</b></td><td><a href="Structures-RobotWorkAreaDataLimitJoint">RobotWorkAreaDataLimitJoint</a></td><td>Limits for Joint J3</td></tr>
+<tr><td><b>J4Limit</b></td><td><a href="Structures-RobotWorkAreaDataLimitJoint">RobotWorkAreaDataLimitJoint</a></td><td>Limits for Joint J4</td></tr>
+<tr><td><b>J5Limit</b></td><td><a href="Structures-RobotWorkAreaDataLimitJoint">RobotWorkAreaDataLimitJoint</a></td><td>Limits for Joint J5</td></tr>
+<tr><td><b>J6Limit</b></td><td><a href="Structures-RobotWorkAreaDataLimitJoint">RobotWorkAreaDataLimitJoint</a></td><td>Limits for Joint J6</td></tr>
+<tr><td><b>E1Limit</b></td><td><a href="Structures-RobotWorkAreaDataLimitJoint">RobotWorkAreaDataLimitJoint</a></td><td>Limits for Joint E1</td></tr>
+<tr><td><b>E2Limit</b></td><td><a href="Structures-RobotWorkAreaDataLimitJoint">RobotWorkAreaDataLimitJoint</a></td><td>Limits for Joint E2</td></tr>
+<tr><td><b>E3Limit</b></td><td><a href="Structures-RobotWorkAreaDataLimitJoint">RobotWorkAreaDataLimitJoint</a></td><td>Limits for Joint E3</td></tr>
+<tr><td><b>E4Limit</b></td><td><a href="Structures-RobotWorkAreaDataLimitJoint">RobotWorkAreaDataLimitJoint</a></td><td>Limits for Joint E4</td></tr>
+<tr><td><b>E5Limit</b></td><td><a href="Structures-RobotWorkAreaDataLimitJoint">RobotWorkAreaDataLimitJoint</a></td><td>Limits for Joint E5</td></tr>
+<tr><td><b>E6Limit</b></td><td><a href="Structures-RobotWorkAreaDataLimitJoint">RobotWorkAreaDataLimitJoint</a></td><td>Limits for Joint E6</td></tr>
+</table>
 
 ---
 

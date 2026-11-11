@@ -8,12 +8,13 @@
 
 ## Members
 
-| Name | Type | Description |
-|---|---|---|
-| **Tool** | [USINT](Reference-ElementaryDataTypes) | Ammount of unsynchronized tool data |
-| **Frame** | [USINT](Reference-ElementaryDataTypes) | Ammount of unsynchronized frame data |
-| **Load** | [USINT](Reference-ElementaryDataTypes) | Ammount of unsynchronized load data |
-| **WorkArea** | [USINT](Reference-ElementaryDataTypes) | Ammount of unsynchronized word areas |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>Tool</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Ammount of unsynchronized tool data</td></tr>
+<tr><td><b>Frame</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Ammount of unsynchronized frame data</td></tr>
+<tr><td><b>Load</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Ammount of unsynchronized load data</td></tr>
+<tr><td><b>WorkArea</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Ammount of unsynchronized word areas</td></tr>
+</table>
 
 ---
 

@@ -8,14 +8,15 @@
 
 ## Members
 
-| Name | Type | Description |
-|---|---|---|
-| **E2** | [REAL](Reference-ElementaryDataTypes) | Position of second external axis |
-| **E3** | [REAL](Reference-ElementaryDataTypes) | Position of third external axis |
-| **E4** | [REAL](Reference-ElementaryDataTypes) | Position of fourth external axis |
-| **E5** | [REAL](Reference-ElementaryDataTypes) | Position of fifth external axis |
-| **E6** | [REAL](Reference-ElementaryDataTypes) | Position of sixth external axis |
-| **Active** | [BOOL](Reference-ElementaryDataTypes) | indicates that this optional parameter will be used |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>E2</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Position of second external axis</td></tr>
+<tr><td><b>E3</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Position of third external axis</td></tr>
+<tr><td><b>E4</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Position of fourth external axis</td></tr>
+<tr><td><b>E5</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Position of fifth external axis</td></tr>
+<tr><td><b>E6</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Position of sixth external axis</td></tr>
+<tr><td><b>Active</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>indicates that this optional parameter will be used</td></tr>
+</table>
 
 ---
 

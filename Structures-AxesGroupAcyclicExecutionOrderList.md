@@ -8,10 +8,11 @@
 
 ## Members
 
-| Name | Type | Description |
-|---|---|---|
-| **Command** | ARRAY[1..ACTIVE_CMD_REGISTER_ENTRIES_MAX] OF<br>[UINT](Reference-ElementaryDataTypes) | Command |
-| **Response** | ARRAY[1..ACTIVE_CMD_REGISTER_ENTRIES_MAX] OF<br>[UINT](Reference-ElementaryDataTypes) | Response |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>Command</b></td><td>ARRAY[1..ACTIVE_CMD_REGISTER_ENTRIES_MAX] OF<br><a href="Reference-ElementaryDataTypes">UINT</a></td><td>Command</td></tr>
+<tr><td><b>Response</b></td><td>ARRAY[1..ACTIVE_CMD_REGISTER_ENTRIES_MAX] OF<br><a href="Reference-ElementaryDataTypes">UINT</a></td><td>Response</td></tr>
+</table>
 
 ---
 

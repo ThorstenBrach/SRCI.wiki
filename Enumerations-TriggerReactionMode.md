@@ -8,13 +8,14 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **NO_REACTION** | No reaction (default). |
-| 1 | **INTERRUPT** | Interrupt: Robot movement is paused. Movement can be continued by function GroupContinue. |
-| 2 | **GROUP_STOP** | GroupStop: Robot stops the movement and brings all axes to a halt. Movements aborted by this command cannot be continued. |
-| 3 | **DISABLE_ROBOT** | Disable robot: The robot’s drives are disabled. This leads to the robot state "Not enabled" (see chapter 5.5.3). |
-| 4 | **STOP_ACTUAL_MOTION_COMMAND** | Stop actual motion command: Robot movement is paused. Movement can be continued by the next motion command. |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>NO_REACTION</b></td><td>No reaction (default).</td></tr>
+<tr><td>1</td><td><b>INTERRUPT</b></td><td>Interrupt: Robot movement is paused. Movement can be continued by function GroupContinue.</td></tr>
+<tr><td>2</td><td><b>GROUP_STOP</b></td><td>GroupStop: Robot stops the movement and brings all axes to a halt. Movements aborted by this command cannot be continued.</td></tr>
+<tr><td>3</td><td><b>DISABLE_ROBOT</b></td><td>Disable robot: The robot’s drives are disabled. This leads to the robot state "Not enabled" (see chapter 5.5.3).</td></tr>
+<tr><td>4</td><td><b>STOP_ACTUAL_MOTION_COMMAND</b></td><td>Stop actual motion command: Robot movement is paused. Movement can be continued by the next motion command.</td></tr>
+</table>
 
 In Python: `from srci.types import TriggerReactionMode`, e.g. `TriggerReactionMode.NO_REACTION`.
 

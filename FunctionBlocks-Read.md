@@ -4,27 +4,28 @@
 
 [Function blocks](Reference-FunctionBlocks) › Read
 
-| Function block | Profile | Description |
-|---|---|---|
-| [MC_ReadActualPositionCyclicFB](FunctionBlocks-Read-MC_ReadActualPositionCyclicFB) | Core | Provides the current position of the robot in every cycle from the cyclic data of the telegram. |
-| [MC_ReadActualPositionFB](FunctionBlocks-Read-MC_ReadActualPositionFB) | Core | Reads the current position once: Cartesian with configuration and turns, and the joint values. |
-| [MC_ReadActualTCPVelocityFB](FunctionBlocks-Read-MC_ReadActualTCPVelocityFB) | Optional | Reads the current speed of the tool center point. |
-| [MC_ReadAnalogInputFB](FunctionBlocks-Read-MC_ReadAnalogInputFB) | Optional | Reads an analog input of the robot controller. |
-| [MC_ReadAnalogOutputFB](FunctionBlocks-Read-MC_ReadAnalogOutputFB) | Optional | Reads the current value of an analog output of the robot controller. |
-| [MC_ReadDHParameterFB](FunctionBlocks-Read-MC_ReadDHParameterFB) | Optional | Reads the Denavit-Hartenberg parameters that describe the kinematics of the robot. |
-| [MC_ReadDigitalInputsFB](FunctionBlocks-Read-MC_ReadDigitalInputsFB) | Extended | Reads up to 40 digital inputs (5 bytes) of the robot controller, once or continuously. |
-| [MC_ReadDigitalOutputsFB](FunctionBlocks-Read-MC_ReadDigitalOutputsFB) | Extended | Reads up to 40 digital outputs (5 bytes) of the robot controller, once or continuously. |
-| [MC_ReadFrameDataFB](FunctionBlocks-Read-MC_ReadFrameDataFB) | Core | Reads a user frame stored on the robot controller. |
-| [MC_ReadIntegersFB](FunctionBlocks-Read-MC_ReadIntegersFB) | Extended | Reads integer registers of the robot controller. |
-| [MC_ReadLoadDataFB](FunctionBlocks-Read-MC_ReadLoadDataFB) | Core | Reads a load (payload) stored on the robot controller. |
-| [MC_ReadMessagesFB](FunctionBlocks-Read-MC_ReadMessagesFB) | Core | Fetches the pending messages of the robot controller into the message buffer of the library; used by the RobotTask. |
-| [MC_ReadRealsFB](FunctionBlocks-Read-MC_ReadRealsFB) | Extended | Reads real-number registers of the robot controller. |
-| [MC_ReadRobotDataFB](FunctionBlocks-Read-MC_ReadRobotDataFB) | Core | Reads the fixed data of the robot: vendor, controller, axes, cycle time and the supported functions; used by the RobotTask. |
-| [MC_ReadRobotDefaultDynamicsFB](FunctionBlocks-Read-MC_ReadRobotDefaultDynamicsFB) | Core | Reads the default speed, acceleration and jerk that motions use when no value is given. |
-| [MC_ReadRobotReferenceDynamicsFB](FunctionBlocks-Read-MC_ReadRobotReferenceDynamicsFB) | Core | Reads the reference dynamics, the 100 % values to which the percentages of the motion commands refer. |
-| [MC_ReadRobotSWLimitsFB](FunctionBlocks-Read-MC_ReadRobotSWLimitsFB) | Core | Reads the software limits of the joints. |
-| [MC_ReadSystemVariableFB](FunctionBlocks-Read-MC_ReadSystemVariableFB) | Extended | Reads up to 8 system parameters of the robot controller, e.g. serial number or firmware version. |
-| [MC_ReadToolDataFB](FunctionBlocks-Read-MC_ReadToolDataFB) | Core | Reads a tool stored on the robot controller. |
+<table>
+<tr><th width="300">Function block</th><th width="90">Profile</th><th width="399">Description</th></tr>
+<tr><td><a href="FunctionBlocks-Read-MC_ReadActualPositionCyclicFB">MC_ReadActualPositionCyclicFB</a></td><td>Core</td><td>Provides the current position of the robot in every cycle from the cyclic data of the telegram.</td></tr>
+<tr><td><a href="FunctionBlocks-Read-MC_ReadActualPositionFB">MC_ReadActualPositionFB</a></td><td>Core</td><td>Reads the current position once: Cartesian with configuration and turns, and the joint values.</td></tr>
+<tr><td><a href="FunctionBlocks-Read-MC_ReadActualTCPVelocityFB">MC_ReadActualTCPVelocityFB</a></td><td>Optional</td><td>Reads the current speed of the tool center point.</td></tr>
+<tr><td><a href="FunctionBlocks-Read-MC_ReadAnalogInputFB">MC_ReadAnalogInputFB</a></td><td>Optional</td><td>Reads an analog input of the robot controller.</td></tr>
+<tr><td><a href="FunctionBlocks-Read-MC_ReadAnalogOutputFB">MC_ReadAnalogOutputFB</a></td><td>Optional</td><td>Reads the current value of an analog output of the robot controller.</td></tr>
+<tr><td><a href="FunctionBlocks-Read-MC_ReadDHParameterFB">MC_ReadDHParameterFB</a></td><td>Optional</td><td>Reads the Denavit-Hartenberg parameters that describe the kinematics of the robot.</td></tr>
+<tr><td><a href="FunctionBlocks-Read-MC_ReadDigitalInputsFB">MC_ReadDigitalInputsFB</a></td><td>Extended</td><td>Reads up to 40 digital inputs (5 bytes) of the robot controller, once or continuously.</td></tr>
+<tr><td><a href="FunctionBlocks-Read-MC_ReadDigitalOutputsFB">MC_ReadDigitalOutputsFB</a></td><td>Extended</td><td>Reads up to 40 digital outputs (5 bytes) of the robot controller, once or continuously.</td></tr>
+<tr><td><a href="FunctionBlocks-Read-MC_ReadFrameDataFB">MC_ReadFrameDataFB</a></td><td>Core</td><td>Reads a user frame stored on the robot controller.</td></tr>
+<tr><td><a href="FunctionBlocks-Read-MC_ReadIntegersFB">MC_ReadIntegersFB</a></td><td>Extended</td><td>Reads integer registers of the robot controller.</td></tr>
+<tr><td><a href="FunctionBlocks-Read-MC_ReadLoadDataFB">MC_ReadLoadDataFB</a></td><td>Core</td><td>Reads a load (payload) stored on the robot controller.</td></tr>
+<tr><td><a href="FunctionBlocks-Read-MC_ReadMessagesFB">MC_ReadMessagesFB</a></td><td>Core</td><td>Fetches the pending messages of the robot controller into the message buffer of the library; used by the RobotTask.</td></tr>
+<tr><td><a href="FunctionBlocks-Read-MC_ReadRealsFB">MC_ReadRealsFB</a></td><td>Extended</td><td>Reads real-number registers of the robot controller.</td></tr>
+<tr><td><a href="FunctionBlocks-Read-MC_ReadRobotDataFB">MC_ReadRobotDataFB</a></td><td>Core</td><td>Reads the fixed data of the robot: vendor, controller, axes, cycle time and the supported functions; used by the RobotTask.</td></tr>
+<tr><td><a href="FunctionBlocks-Read-MC_ReadRobotDefaultDynamicsFB">MC_ReadRobotDefaultDynamicsFB</a></td><td>Core</td><td>Reads the default speed, acceleration and jerk that motions use when no value is given.</td></tr>
+<tr><td><a href="FunctionBlocks-Read-MC_ReadRobotReferenceDynamicsFB">MC_ReadRobotReferenceDynamicsFB</a></td><td>Core</td><td>Reads the reference dynamics, the 100 % values to which the percentages of the motion commands refer.</td></tr>
+<tr><td><a href="FunctionBlocks-Read-MC_ReadRobotSWLimitsFB">MC_ReadRobotSWLimitsFB</a></td><td>Core</td><td>Reads the software limits of the joints.</td></tr>
+<tr><td><a href="FunctionBlocks-Read-MC_ReadSystemVariableFB">MC_ReadSystemVariableFB</a></td><td>Extended</td><td>Reads up to 8 system parameters of the robot controller, e.g. serial number or firmware version.</td></tr>
+<tr><td><a href="FunctionBlocks-Read-MC_ReadToolDataFB">MC_ReadToolDataFB</a></td><td>Core</td><td>Reads a tool stored on the robot controller.</td></tr>
+</table>
 
 ---
 

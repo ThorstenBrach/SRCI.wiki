@@ -4,10 +4,11 @@
 
 [Enumerations](Reference-Enumerations) › Sequence flag
 
-| Enumeration | Base type | Values |
-|---|---|---|
-| [SequenceFlag](Enumerations-SequenceFlag) | `USINT` | NO_SEQUENCE, PRIMARY_SEQUENCE, SECONDARY_SEQUENCE |
-| [SequenceFlagEnum](Enumerations-SequenceFlagEnum) | `SequenceFlag` | alias of `SequenceFlag` |
+<table>
+<tr><th width="300">Enumeration</th><th width="100">Base type</th><th width="389">Values</th></tr>
+<tr><td><a href="Enumerations-SequenceFlag">SequenceFlag</a></td><td><code>USINT</code></td><td>NO_SEQUENCE, PRIMARY_SEQUENCE, SECONDARY_SEQUENCE</td></tr>
+<tr><td><a href="Enumerations-SequenceFlagEnum">SequenceFlagEnum</a></td><td><code>SequenceFlag</code></td><td>alias of <code>SequenceFlag</code></td></tr>
+</table>
 
 ---
 

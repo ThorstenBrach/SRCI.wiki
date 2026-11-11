@@ -8,18 +8,19 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **EMPTY** | No operation or process is active |
-| 1 | **CREATED** | Created but not yet started |
-| 2 | **BUFFERED** | Buffered and awaiting execution |
-| 3 | **BUFFERED_IN_PLANNER** | Buffered in planner for future execution |
-| 4 | **ACTIVE** | Currently active and in progress |
-| 5 | **INTERRUPTED** | Interrupted and awaiting continuation |
-| 6 | **ABORT_REQUEST** | Requested for abort |
-| 10 | **DONE** | Successfully completed |
-| 14 | **ABORTED** | Aborted before completion |
-| 15 | **ERROR** | Encountered an error during execution |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>EMPTY</b></td><td>No operation or process is active</td></tr>
+<tr><td>1</td><td><b>CREATED</b></td><td>Created but not yet started</td></tr>
+<tr><td>2</td><td><b>BUFFERED</b></td><td>Buffered and awaiting execution</td></tr>
+<tr><td>3</td><td><b>BUFFERED_IN_PLANNER</b></td><td>Buffered in planner for future execution</td></tr>
+<tr><td>4</td><td><b>ACTIVE</b></td><td>Currently active and in progress</td></tr>
+<tr><td>5</td><td><b>INTERRUPTED</b></td><td>Interrupted and awaiting continuation</td></tr>
+<tr><td>6</td><td><b>ABORT_REQUEST</b></td><td>Requested for abort</td></tr>
+<tr><td>10</td><td><b>DONE</b></td><td>Successfully completed</td></tr>
+<tr><td>14</td><td><b>ABORTED</b></td><td>Aborted before completion</td></tr>
+<tr><td>15</td><td><b>ERROR</b></td><td>Encountered an error during execution</td></tr>
+</table>
 
 In Python: `from srci.types import CmdMessageState`, e.g. `CmdMessageState.EMPTY`.
 

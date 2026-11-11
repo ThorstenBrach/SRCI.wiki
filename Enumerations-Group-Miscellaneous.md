@@ -4,22 +4,23 @@
 
 [Enumerations](Reference-Enumerations) › Miscellaneous
 
-| Enumeration | Base type | Values |
-|---|---|---|
-| [AxisUnit](Enumerations-AxisUnit) | `USINT` | DEG, MM |
-| [CircPlane](Enumerations-CircPlane) | `SINT` | XZ_PLANE, YZ_PLANE, XY_PLANE |
-| [ComDirection](Enumerations-ComDirection) | `INT` | PLC_TO_ROB, ROB_TO_PLC |
-| [ControlHalfByte](Enumerations-ControlHalfByte) | `BYTE` | NONE, INITIALIZE, RESUME, RESET, ACK_ERROR, CLIENT_ERROR |
-| [ErrorReaction](Enumerations-ErrorReaction) | `USINT` | ABORT_AND_MOVE, ABORT, NO_REACTION |
-| [LoadMeasurementSteps](Enumerations-LoadMeasurementSteps) | `USINT` | RESET, FIRST_POSITION, SECOND_POSITION, THIRD_POSITION, FOURTH_POSITION, LOAD_CALCULATION |
-| [PathChoice](Enumerations-PathChoice) | `BYTE` | CLOCKWISE, COUNTERCLOCKWISE |
-| [ReferenceElement](Enumerations-ReferenceElement) | `USINT` | NOT_USED, X_AXIS, Y_AXIS, Z_AXIS, XY_PLANE, XZ_PLANE, … (7) |
-| [Severity](Enumerations-Severity) | `SINT` | DEACTIVATE, DEBUG, INFO, WARNING, ERROR, FATAL_ERROR |
-| [SyncDirection](Enumerations-SyncDirection) | `INT` | NO_SYNC, PLC_TO_ROB, ROB_TO_PLC, AUTOMATIC |
-| [SyncReaction](Enumerations-SyncReaction) | `USINT` | NO_REACTION, NO_AUTOMATIC_DISABLE, INTERRUPT_WHEN_SEQUENCE_IS_EMPTY, IMMEDIATE_INTERRUPT |
-| [SyncTime](Enumerations-SyncTime) | `DINT` | DURING_START_UP, AFTER_START_UP |
-| [TriggerCondition](Enumerations-TriggerCondition) | `SINT` | TARGET_POSITION_TIME_MS, TARGET_POSITION_TCP_VELOCITY_ABSOLUTE, TARGET_POSITION_TCP_VELOCITY_PERCENT, TARGET_POSITION_DISTANCE_ABSOLUTE, TARGET_POSITION_DISTANCE_PERCENT, UNDEFINED, … (11) |
-| [UnitLimitAxis](Enumerations-UnitLimitAxis) | `USINT` | PERCENTAGE, NEWTONMETER, MILLIAMPERE |
+<table>
+<tr><th width="300">Enumeration</th><th width="100">Base type</th><th width="389">Values</th></tr>
+<tr><td><a href="Enumerations-AxisUnit">AxisUnit</a></td><td><code>USINT</code></td><td>DEG, MM</td></tr>
+<tr><td><a href="Enumerations-CircPlane">CircPlane</a></td><td><code>SINT</code></td><td>XZ_PLANE, YZ_PLANE, XY_PLANE</td></tr>
+<tr><td><a href="Enumerations-ComDirection">ComDirection</a></td><td><code>INT</code></td><td>PLC_TO_ROB, ROB_TO_PLC</td></tr>
+<tr><td><a href="Enumerations-ControlHalfByte">ControlHalfByte</a></td><td><code>BYTE</code></td><td>NONE, INITIALIZE, RESUME, RESET, ACK_ERROR, CLIENT_ERROR</td></tr>
+<tr><td><a href="Enumerations-ErrorReaction">ErrorReaction</a></td><td><code>USINT</code></td><td>ABORT_AND_MOVE, ABORT, NO_REACTION</td></tr>
+<tr><td><a href="Enumerations-LoadMeasurementSteps">LoadMeasurementSteps</a></td><td><code>USINT</code></td><td>RESET, FIRST_POSITION, SECOND_POSITION, THIRD_POSITION, FOURTH_POSITION, LOAD_CALCULATION</td></tr>
+<tr><td><a href="Enumerations-PathChoice">PathChoice</a></td><td><code>BYTE</code></td><td>CLOCKWISE, COUNTERCLOCKWISE</td></tr>
+<tr><td><a href="Enumerations-ReferenceElement">ReferenceElement</a></td><td><code>USINT</code></td><td>NOT_USED, X_AXIS, Y_AXIS, Z_AXIS, XY_PLANE, XZ_PLANE, … (7)</td></tr>
+<tr><td><a href="Enumerations-Severity">Severity</a></td><td><code>SINT</code></td><td>DEACTIVATE, DEBUG, INFO, WARNING, ERROR, FATAL_ERROR</td></tr>
+<tr><td><a href="Enumerations-SyncDirection">SyncDirection</a></td><td><code>INT</code></td><td>NO_SYNC, PLC_TO_ROB, ROB_TO_PLC, AUTOMATIC</td></tr>
+<tr><td><a href="Enumerations-SyncReaction">SyncReaction</a></td><td><code>USINT</code></td><td>NO_REACTION, NO_AUTOMATIC_DISABLE, INTERRUPT_WHEN_SEQUENCE_IS_EMPTY, IMMEDIATE_INTERRUPT</td></tr>
+<tr><td><a href="Enumerations-SyncTime">SyncTime</a></td><td><code>DINT</code></td><td>DURING_START_UP, AFTER_START_UP</td></tr>
+<tr><td><a href="Enumerations-TriggerCondition">TriggerCondition</a></td><td><code>SINT</code></td><td>TARGET_POSITION_TIME_MS, TARGET_POSITION_TCP_VELOCITY_ABSOLUTE, TARGET_POSITION_TCP_VELOCITY_PERCENT, TARGET_POSITION_DISTANCE_ABSOLUTE, TARGET_POSITION_DISTANCE_PERCENT, UNDEFINED, … (11)</td></tr>
+<tr><td><a href="Enumerations-UnitLimitAxis">UnitLimitAxis</a></td><td><code>USINT</code></td><td>PERCENTAGE, NEWTONMETER, MILLIAMPERE</td></tr>
+</table>
 
 ---
 

@@ -8,15 +8,16 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **NOT_USED** | 0 (default): Not used |
-| 1 | **X_AXIS** | 1: X-Axis |
-| 2 | **Y_AXIS** | 2: Y-Axis |
-| 3 | **Z_AXIS** | 3: Z-Axis |
-| 4 | **XY_PLANE** | 4: XY-Plane |
-| 5 | **XZ_PLANE** | 5: XZ-Plane |
-| 6 | **YZ_PLANE** | 6: YZ-Plane |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>NOT_USED</b></td><td>0 (default): Not used</td></tr>
+<tr><td>1</td><td><b>X_AXIS</b></td><td>1: X-Axis</td></tr>
+<tr><td>2</td><td><b>Y_AXIS</b></td><td>2: Y-Axis</td></tr>
+<tr><td>3</td><td><b>Z_AXIS</b></td><td>3: Z-Axis</td></tr>
+<tr><td>4</td><td><b>XY_PLANE</b></td><td>4: XY-Plane</td></tr>
+<tr><td>5</td><td><b>XZ_PLANE</b></td><td>5: XZ-Plane</td></tr>
+<tr><td>6</td><td><b>YZ_PLANE</b></td><td>6: YZ-Plane</td></tr>
+</table>
 
 In Python: `from srci.types import ReferenceElement`, e.g. `ReferenceElement.NOT_USED`.
 

@@ -8,11 +8,12 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **IDLE** | Robot can be moved by incoming command |
-| 1 | **EXECUTING** | RC is processing command in active sequence |
-| 2 | **INTERRUPTED** | Interrupt is active. Robot is waiting for Continue |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>IDLE</b></td><td>Robot can be moved by incoming command</td></tr>
+<tr><td>1</td><td><b>EXECUTING</b></td><td>RC is processing command in active sequence</td></tr>
+<tr><td>2</td><td><b>INTERRUPTED</b></td><td>Interrupt is active. Robot is waiting for Continue</td></tr>
+</table>
 
 In Python: `from srci.types import RaSequenceState`, e.g. `RaSequenceState.IDLE`.
 

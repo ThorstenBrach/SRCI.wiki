@@ -10,13 +10,14 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **USE_CONFIG** | Use config in position |
-| 1 | **SAME** | Do not change config with this movement. (default) |
-| 2 | **FREE** | Configuration in position is not used but the Robot is free to change config |
-| 3 | **BACK** | Set shoulder configuration in position to Back |
-| 4 | **FRONT** | Set shoulder configuration in position to Front |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>USE_CONFIG</b></td><td>Use config in position</td></tr>
+<tr><td>1</td><td><b>SAME</b></td><td>Do not change config with this movement. (default)</td></tr>
+<tr><td>2</td><td><b>FREE</b></td><td>Configuration in position is not used but the Robot is free to change config</td></tr>
+<tr><td>3</td><td><b>BACK</b></td><td>Set shoulder configuration in position to Back</td></tr>
+<tr><td>4</td><td><b>FRONT</b></td><td>Set shoulder configuration in position to Front</td></tr>
+</table>
 
 In Python: `from srci.types import ArmConfigShoulder`, e.g. `ArmConfigShoulder.USE_CONFIG`.
 

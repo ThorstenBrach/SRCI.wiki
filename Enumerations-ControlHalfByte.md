@@ -8,14 +8,15 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **NONE** | Default value, no control active |
-| 1 | **INITIALIZE** | Initialization is requested by the client |
-| 2 | **RESUME** | Resume of operation is requested by the client |
-| 3 | **RESET** | Resetting of the RC is requested by the client. The RC must stop the motion, and clear all state. |
-| 4 | **ACK_ERROR** | Acknowledgement of a telegram state error |
-| 5 | **CLIENT_ERROR** | Signaling that a client error occurred. The Server must respond by setting its RI state to NOT_INITIALIZED |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>NONE</b></td><td>Default value, no control active</td></tr>
+<tr><td>1</td><td><b>INITIALIZE</b></td><td>Initialization is requested by the client</td></tr>
+<tr><td>2</td><td><b>RESUME</b></td><td>Resume of operation is requested by the client</td></tr>
+<tr><td>3</td><td><b>RESET</b></td><td>Resetting of the RC is requested by the client. The RC must stop the motion, and clear all state.</td></tr>
+<tr><td>4</td><td><b>ACK_ERROR</b></td><td>Acknowledgement of a telegram state error</td></tr>
+<tr><td>5</td><td><b>CLIENT_ERROR</b></td><td>Signaling that a client error occurred. The Server must respond by setting its RI state to NOT_INITIALIZED</td></tr>
+</table>
 
 In Python: `from srci.types import ControlHalfByte`, e.g. `ControlHalfByte.NONE`.
 

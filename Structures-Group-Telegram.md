@@ -4,48 +4,49 @@
 
 [Structures](Reference-Structures) › Telegram (internal)
 
-| Structure | Description |
-|---|---|
-| [Telegram](Structures-Telegram) |  |
-| [TelegramPlcToRob](Structures-TelegramPlcToRob) |  |
-| [TelegramPlcToRobCommand](Structures-TelegramPlcToRobCommand) |  |
-| [TelegramPlcToRobCommandHeader](Structures-TelegramPlcToRobCommandHeader) |  |
-| [TelegramPlcToRobCyclicData](Structures-TelegramPlcToRobCyclicData) |  |
-| [TelegramPlcToRobCyclicOptionalCartesianPosition](Structures-TelegramPlcToRobCyclicOptionalCartesianPosition) |  |
-| [TelegramPlcToRobCyclicOptionalCartesianPositionExt](Structures-TelegramPlcToRobCyclicOptionalCartesianPositionExt) |  |
-| [TelegramPlcToRobCyclicOptionalCurrent](Structures-TelegramPlcToRobCyclicOptionalCurrent) |  |
-| [TelegramPlcToRobCyclicOptionalCurrentExt](Structures-TelegramPlcToRobCyclicOptionalCurrentExt) |  |
-| [TelegramPlcToRobCyclicOptionalData](Structures-TelegramPlcToRobCyclicOptionalData) |  |
-| [TelegramPlcToRobCyclicOptionalForce](Structures-TelegramPlcToRobCyclicOptionalForce) |  |
-| [TelegramPlcToRobCyclicOptionalForceExt](Structures-TelegramPlcToRobCyclicOptionalForceExt) |  |
-| [TelegramPlcToRobCyclicOptionalJointPosition](Structures-TelegramPlcToRobCyclicOptionalJointPosition) |  |
-| [TelegramPlcToRobCyclicOptionalJointPositionExt](Structures-TelegramPlcToRobCyclicOptionalJointPositionExt) |  |
-| [TelegramPlcToRobCyclicOptionalSubProgramData](Structures-TelegramPlcToRobCyclicOptionalSubProgramData) |  |
-| [TelegramPlcToRobFooter](Structures-TelegramPlcToRobFooter) |  |
-| [TelegramPlcToRobFragment](Structures-TelegramPlcToRobFragment) |  |
-| [TelegramPlcToRobFragmentHeader](Structures-TelegramPlcToRobFragmentHeader) |  |
-| [TelegramPlcToRobHeader](Structures-TelegramPlcToRobHeader) |  |
-| [TelegramPlcToRobSequence](Structures-TelegramPlcToRobSequence) |  |
-| [TelegramPlcToRobSequenceHeader](Structures-TelegramPlcToRobSequenceHeader) |  |
-| [TelegramRobToPlc](Structures-TelegramRobToPlc) |  |
-| [TelegramRobToPlcCommand](Structures-TelegramRobToPlcCommand) |  |
-| [TelegramRobToPlcCommandHeader](Structures-TelegramRobToPlcCommandHeader) |  |
-| [TelegramRobToPlcCyclicOptionalCartesianPosition](Structures-TelegramRobToPlcCyclicOptionalCartesianPosition) |  |
-| [TelegramRobToPlcCyclicOptionalCartesianPositionExt](Structures-TelegramRobToPlcCyclicOptionalCartesianPositionExt) |  |
-| [TelegramRobToPlcCyclicOptionalCurrent](Structures-TelegramRobToPlcCyclicOptionalCurrent) |  |
-| [TelegramRobToPlcCyclicOptionalCurrentExt](Structures-TelegramRobToPlcCyclicOptionalCurrentExt) |  |
-| [TelegramRobToPlcCyclicOptionalData](Structures-TelegramRobToPlcCyclicOptionalData) |  |
-| [TelegramRobToPlcCyclicOptionalForce](Structures-TelegramRobToPlcCyclicOptionalForce) |  |
-| [TelegramRobToPlcCyclicOptionalForceExt](Structures-TelegramRobToPlcCyclicOptionalForceExt) |  |
-| [TelegramRobToPlcCyclicOptionalJointPosition](Structures-TelegramRobToPlcCyclicOptionalJointPosition) |  |
-| [TelegramRobToPlcCyclicOptionalJointPositionExt](Structures-TelegramRobToPlcCyclicOptionalJointPositionExt) |  |
-| [TelegramRobToPlcCyclicOptionalSubProgramData](Structures-TelegramRobToPlcCyclicOptionalSubProgramData) |  |
-| [TelegramRobToPlcFooter](Structures-TelegramRobToPlcFooter) |  |
-| [TelegramRobToPlcFragment](Structures-TelegramRobToPlcFragment) |  |
-| [TelegramRobToPlcFragmentHeader](Structures-TelegramRobToPlcFragmentHeader) |  |
-| [TelegramRobToPlcHeader](Structures-TelegramRobToPlcHeader) |  |
-| [TelegramRobToPlcSequence](Structures-TelegramRobToPlcSequence) |  |
-| [TelegramRobToPlcSequenceHeader](Structures-TelegramRobToPlcSequenceHeader) |  |
+<table>
+<tr><th width="300">Structure</th><th width="516">Description</th></tr>
+<tr><td><a href="Structures-Telegram">Telegram</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramPlcToRob">TelegramPlcToRob</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramPlcToRobCommand">TelegramPlcToRobCommand</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramPlcToRobCommandHeader">TelegramPlcToRobCommandHeader</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramPlcToRobCyclicData">TelegramPlcToRobCyclicData</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramPlcToRobCyclicOptionalCartesianPosition">TelegramPlcToRobCyclicOptionalCartesianPosition</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramPlcToRobCyclicOptionalCartesianPositionExt">TelegramPlcToRobCyclicOptionalCartesianPositionExt</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramPlcToRobCyclicOptionalCurrent">TelegramPlcToRobCyclicOptionalCurrent</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramPlcToRobCyclicOptionalCurrentExt">TelegramPlcToRobCyclicOptionalCurrentExt</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramPlcToRobCyclicOptionalData">TelegramPlcToRobCyclicOptionalData</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramPlcToRobCyclicOptionalForce">TelegramPlcToRobCyclicOptionalForce</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramPlcToRobCyclicOptionalForceExt">TelegramPlcToRobCyclicOptionalForceExt</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramPlcToRobCyclicOptionalJointPosition">TelegramPlcToRobCyclicOptionalJointPosition</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramPlcToRobCyclicOptionalJointPositionExt">TelegramPlcToRobCyclicOptionalJointPositionExt</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramPlcToRobCyclicOptionalSubProgramData">TelegramPlcToRobCyclicOptionalSubProgramData</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramPlcToRobFooter">TelegramPlcToRobFooter</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramPlcToRobFragment">TelegramPlcToRobFragment</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramPlcToRobFragmentHeader">TelegramPlcToRobFragmentHeader</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramPlcToRobHeader">TelegramPlcToRobHeader</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramPlcToRobSequence">TelegramPlcToRobSequence</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramPlcToRobSequenceHeader">TelegramPlcToRobSequenceHeader</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramRobToPlc">TelegramRobToPlc</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramRobToPlcCommand">TelegramRobToPlcCommand</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramRobToPlcCommandHeader">TelegramRobToPlcCommandHeader</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramRobToPlcCyclicOptionalCartesianPosition">TelegramRobToPlcCyclicOptionalCartesianPosition</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramRobToPlcCyclicOptionalCartesianPositionExt">TelegramRobToPlcCyclicOptionalCartesianPositionExt</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramRobToPlcCyclicOptionalCurrent">TelegramRobToPlcCyclicOptionalCurrent</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramRobToPlcCyclicOptionalCurrentExt">TelegramRobToPlcCyclicOptionalCurrentExt</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramRobToPlcCyclicOptionalData">TelegramRobToPlcCyclicOptionalData</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramRobToPlcCyclicOptionalForce">TelegramRobToPlcCyclicOptionalForce</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramRobToPlcCyclicOptionalForceExt">TelegramRobToPlcCyclicOptionalForceExt</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramRobToPlcCyclicOptionalJointPosition">TelegramRobToPlcCyclicOptionalJointPosition</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramRobToPlcCyclicOptionalJointPositionExt">TelegramRobToPlcCyclicOptionalJointPositionExt</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramRobToPlcCyclicOptionalSubProgramData">TelegramRobToPlcCyclicOptionalSubProgramData</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramRobToPlcFooter">TelegramRobToPlcFooter</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramRobToPlcFragment">TelegramRobToPlcFragment</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramRobToPlcFragmentHeader">TelegramRobToPlcFragmentHeader</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramRobToPlcHeader">TelegramRobToPlcHeader</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramRobToPlcSequence">TelegramRobToPlcSequence</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramRobToPlcSequenceHeader">TelegramRobToPlcSequenceHeader</a></td><td></td></tr>
+</table>
 
 ---
 

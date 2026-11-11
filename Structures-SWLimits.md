@@ -8,33 +8,34 @@
 
 ## Members
 
-| Name | Type | Description |
-|---|---|---|
-| **Timestamp** | [IEC_TIMESTAMP](Structures-IEC_TIMESTAMP) | Timestamp |
-| **J1LowerLimit** | [REAL](Reference-ElementaryDataTypes) | Negative software limit for Joint J1 \[mm/°] |
-| **J1UpperLimit** | [REAL](Reference-ElementaryDataTypes) | Positive software limit for Joint J1 \[mm/°] |
-| **J2LowerLimit** | [REAL](Reference-ElementaryDataTypes) | Negative software limit for Joint J2 \[mm/°] |
-| **J2UpperLimit** | [REAL](Reference-ElementaryDataTypes) | Positive software limit for Joint J2 \[mm/°] |
-| **J3LowerLimit** | [REAL](Reference-ElementaryDataTypes) | Negative software limit for Joint J3 \[mm/°] |
-| **J3UpperLimit** | [REAL](Reference-ElementaryDataTypes) | Positive software limit for Joint J3 \[mm/°] |
-| **J4LowerLimit** | [REAL](Reference-ElementaryDataTypes) | Negative software limit for Joint J4 \[mm/°] |
-| **J4UpperLimit** | [REAL](Reference-ElementaryDataTypes) | Positive software limit for Joint J4 \[mm/°] |
-| **J5LowerLimit** | [REAL](Reference-ElementaryDataTypes) | Negative software limit for Joint J5 \[mm/°] |
-| **J5UpperLimit** | [REAL](Reference-ElementaryDataTypes) | Positive software limit for Joint J5 \[mm/°] |
-| **J6LowerLimit** | [REAL](Reference-ElementaryDataTypes) | Negative software limit for Joint J6 \[mm/°] |
-| **J6UpperLimit** | [REAL](Reference-ElementaryDataTypes) | Positive software limit for Joint J6 \[mm/°] |
-| **E1LowerLimit** | [REAL](Reference-ElementaryDataTypes) | Negative software limit for axis E1 \[mm/°] |
-| **E1UpperLimit** | [REAL](Reference-ElementaryDataTypes) | Positive software limit for axis E1 \[mm/°] |
-| **E2LowerLimit** | [REAL](Reference-ElementaryDataTypes) | Negative software limit for axis E2 \[mm/°] |
-| **E2UpperLimit** | [REAL](Reference-ElementaryDataTypes) | Positive software limit for axis E2 \[mm/°] |
-| **E3LowerLimit** | [REAL](Reference-ElementaryDataTypes) | Negative software limit for axis E3 \[mm/°] |
-| **E3UpperLimit** | [REAL](Reference-ElementaryDataTypes) | Positive software limit for axis E3 \[mm/°] |
-| **E4LowerLimit** | [REAL](Reference-ElementaryDataTypes) | Negative software limit for axis E4 \[mm/°] |
-| **E4UpperLimit** | [REAL](Reference-ElementaryDataTypes) | Positive software limit for axis E4 \[mm/°] |
-| **E5LowerLimit** | [REAL](Reference-ElementaryDataTypes) | Negative software limit for axis E5 \[mm/°] |
-| **E5UpperLimit** | [REAL](Reference-ElementaryDataTypes) | Positive software limit for axis E5 \[mm/°] |
-| **E6LowerLimit** | [REAL](Reference-ElementaryDataTypes) | Negative software limit for axis E6 \[mm/°] |
-| **E6UpperLimit** | [REAL](Reference-ElementaryDataTypes) | Positive software limit for axis E6 \[mm/°] |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>Timestamp</b></td><td><a href="Structures-IEC_TIMESTAMP">IEC_TIMESTAMP</a></td><td>Timestamp</td></tr>
+<tr><td><b>J1LowerLimit</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Negative software limit for Joint J1 &#91;mm/°]</td></tr>
+<tr><td><b>J1UpperLimit</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Positive software limit for Joint J1 &#91;mm/°]</td></tr>
+<tr><td><b>J2LowerLimit</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Negative software limit for Joint J2 &#91;mm/°]</td></tr>
+<tr><td><b>J2UpperLimit</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Positive software limit for Joint J2 &#91;mm/°]</td></tr>
+<tr><td><b>J3LowerLimit</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Negative software limit for Joint J3 &#91;mm/°]</td></tr>
+<tr><td><b>J3UpperLimit</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Positive software limit for Joint J3 &#91;mm/°]</td></tr>
+<tr><td><b>J4LowerLimit</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Negative software limit for Joint J4 &#91;mm/°]</td></tr>
+<tr><td><b>J4UpperLimit</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Positive software limit for Joint J4 &#91;mm/°]</td></tr>
+<tr><td><b>J5LowerLimit</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Negative software limit for Joint J5 &#91;mm/°]</td></tr>
+<tr><td><b>J5UpperLimit</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Positive software limit for Joint J5 &#91;mm/°]</td></tr>
+<tr><td><b>J6LowerLimit</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Negative software limit for Joint J6 &#91;mm/°]</td></tr>
+<tr><td><b>J6UpperLimit</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Positive software limit for Joint J6 &#91;mm/°]</td></tr>
+<tr><td><b>E1LowerLimit</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Negative software limit for axis E1 &#91;mm/°]</td></tr>
+<tr><td><b>E1UpperLimit</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Positive software limit for axis E1 &#91;mm/°]</td></tr>
+<tr><td><b>E2LowerLimit</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Negative software limit for axis E2 &#91;mm/°]</td></tr>
+<tr><td><b>E2UpperLimit</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Positive software limit for axis E2 &#91;mm/°]</td></tr>
+<tr><td><b>E3LowerLimit</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Negative software limit for axis E3 &#91;mm/°]</td></tr>
+<tr><td><b>E3UpperLimit</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Positive software limit for axis E3 &#91;mm/°]</td></tr>
+<tr><td><b>E4LowerLimit</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Negative software limit for axis E4 &#91;mm/°]</td></tr>
+<tr><td><b>E4UpperLimit</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Positive software limit for axis E4 &#91;mm/°]</td></tr>
+<tr><td><b>E5LowerLimit</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Negative software limit for axis E5 &#91;mm/°]</td></tr>
+<tr><td><b>E5UpperLimit</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Positive software limit for axis E5 &#91;mm/°]</td></tr>
+<tr><td><b>E6LowerLimit</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Negative software limit for axis E6 &#91;mm/°]</td></tr>
+<tr><td><b>E6UpperLimit</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Positive software limit for axis E6 &#91;mm/°]</td></tr>
+</table>
 
 ## Used by
 

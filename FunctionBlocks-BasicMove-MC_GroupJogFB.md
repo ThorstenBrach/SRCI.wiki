@@ -56,66 +56,71 @@ GroupJog answers with an error. The typical pattern:
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_GroupJogFB().ParCmd.…`). Default: the start value of the block (¹ an enumeration without initial value starts with its value 0). <sup>M</sup> / <sup>O</sup> after the name: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text and in Python (`MC_GroupJogFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). <sup>M</sup> / <sup>O</sup> after the name: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
-| Name | Type | Default | Description |
-|---|---|---|---|
-| **Enable**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) |  | Set TRUE to activate / Set False to deactivate |
-| **Name**&nbsp;<sup>M</sup> | [STRING(80)](Reference-ElementaryDataTypes) |  | User defined command name |
-| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode) | `SEQUENCE_SECONDARY` | Execution Mode |
-| **Priority** | [PriorityLevel](Enumerations-PriorityLevel) | `NORMAL` | Priority |
-| **ParCmd** | [GroupJogParCmd](FunctionBlocks-BasicMove-MC_GroupJogFB#groupjogparcmd) |  | Parameters of the command, see [ParCmd](#groupjogparcmd) |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>Enable</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Set TRUE to activate / Set False to deactivate</td></tr>
+<tr><td><b>Name</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">STRING(80)</a></td><td>User defined command name</td></tr>
+<tr><td><b>ExecMode</b></td><td><a href="Enumerations-ExecutionMode">ExecutionMode</a><br>= <code>SEQUENCE_SECONDARY</code></td><td>Execution Mode</td></tr>
+<tr><td><b>Priority</b></td><td><a href="Enumerations-PriorityLevel">PriorityLevel</a><br>= <code>NORMAL</code></td><td>Priority</td></tr>
+<tr><td><b>ParCmd</b></td><td><a href="FunctionBlocks-BasicMove-MC_GroupJogFB#groupjogparcmd">GroupJogParCmd</a></td><td>Parameters of the command, see <a href="#groupjogparcmd">ParCmd</a></td></tr>
+</table>
 
 ### In-outs
 
-| Name | Type | Description |
-|---|---|---|
-| **AxesGroup**&nbsp;<sup>M</sup> | [AxesGroup](Structures-AxesGroup) | Robot assignment of function |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>AxesGroup</b>&nbsp;<sup>M</sup></td><td><a href="Structures-AxesGroup">AxesGroup</a></td><td>Robot assignment of function</td></tr>
+</table>
 
 ### Outputs
 
-| Name | Type | Description |
-|---|---|---|
-| **Enabled**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | TRUE while function is active |
-| **Busy**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | FB is being processed |
-| **CommandBuffered**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | Command is transferred and confirmed by the RC |
-| **Active**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | The command takes control of the motion of the according axis group. |
-| **CommandAborted**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | The active movement was aborted by another command |
-| **ParameterAccepted**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | Receiving of input parameter values has been acknowledged by RC |
-| **OutCmd** | [GroupJogOutCmd](FunctionBlocks-BasicMove-MC_GroupJogFB#groupjogoutcmd) | Results of the command, see [OutCmd](#groupjogoutcmd) |
-| **Error**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | An error occurred during the execution of the command |
-| **ErrorID**&nbsp;<sup>M</sup> | [WORD](Reference-ElementaryDataTypes) | ErrorID reported by RC for error identification according to Table 7-1 |
-| **ErrorIdEnum** | [RobotLibraryErrorIdEnum](Enumerations-RobotLibraryErrorIdEnum) |  |
-| **ErrorAddTxt** | [STRING(40)](Reference-ElementaryDataTypes) |  |
-| **WarningID** | [WORD](Reference-ElementaryDataTypes) | WarningID for warning identification reported during execution of command according to Table 7-3 |
-| **WarningIdEnum** | [RobotLibraryWarningIdEnum](Enumerations-RobotLibraryWarningIdEnum) |  |
-| **InfoID** | [WORD](Reference-ElementaryDataTypes) | InfoID for info identification reported during execution of command according to Table 7-5 |
-| **InfoIdEnum** | [RobotLibraryInfoIdEnum](Enumerations-RobotLibraryInfoIdEnum) |  |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>Enabled</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE while function is active</td></tr>
+<tr><td><b>Busy</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>FB is being processed</td></tr>
+<tr><td><b>CommandBuffered</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Command is transferred and confirmed by the RC</td></tr>
+<tr><td><b>Active</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>The command takes control of the motion of the according axis group.</td></tr>
+<tr><td><b>CommandAborted</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>The active movement was aborted by another command</td></tr>
+<tr><td><b>ParameterAccepted</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Receiving of input parameter values has been acknowledged by RC</td></tr>
+<tr><td><b>OutCmd</b></td><td><a href="FunctionBlocks-BasicMove-MC_GroupJogFB#groupjogoutcmd">GroupJogOutCmd</a></td><td>Results of the command, see <a href="#groupjogoutcmd">OutCmd</a></td></tr>
+<tr><td><b>Error</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>An error occurred during the execution of the command</td></tr>
+<tr><td><b>ErrorID</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>ErrorID reported by RC for error identification according to Table 7-1</td></tr>
+<tr><td><b>ErrorIdEnum</b></td><td><a href="Enumerations-RobotLibraryErrorIdEnum">RobotLibraryErrorIdEnum</a></td><td></td></tr>
+<tr><td><b>ErrorAddTxt</b></td><td><a href="Reference-ElementaryDataTypes">STRING(40)</a></td><td></td></tr>
+<tr><td><b>WarningID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>WarningID for warning identification reported during execution of command according to Table 7-3</td></tr>
+<tr><td><b>WarningIdEnum</b></td><td><a href="Enumerations-RobotLibraryWarningIdEnum">RobotLibraryWarningIdEnum</a></td><td></td></tr>
+<tr><td><b>InfoID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>InfoID for info identification reported during execution of command according to Table 7-5</td></tr>
+<tr><td><b>InfoIdEnum</b></td><td><a href="Enumerations-RobotLibraryInfoIdEnum">RobotLibraryInfoIdEnum</a></td><td></td></tr>
+</table>
 
 <a id="groupjogparcmd"></a>
 
 ### ParCmd: GroupJogParCmd
 
-| Name | Type | Default | Description |
-|---|---|---|---|
-| **Mode**&nbsp;<sup>M</sup> | [JogMode](Enumerations-JogMode) | `JOG_FRAME`¹ | Specifies in which mode the robot is jogged |
-| **Override**&nbsp;<sup>M</sup> | [UINT](Reference-ElementaryDataTypes) | `5` | Velocity in % of monitoring speed or ReferenceVelocity, depending on the currently active operation mode (T1 External/T2 External: Monitoring speed; Automatic External: ReferenceVelocity )<br>• 0%: No movement of the robot<br>• 10%: default<br>• ≤100%: use input parameter value |
-| **Control** | [JogControl](Structures-JogControl) |  | Change to jog and define direction according to Mode. See Table 6-223 |
-| **ToolNo**&nbsp;<sup>M</sup> | [USINT](Reference-ElementaryDataTypes) |  | Relates to Mode 0 (JogFrame) and 1 (JogTool) Index of tool<br>• 0: Flange (default):<br>• 1..254: Tool frames |
-| **FrameNo**&nbsp;<sup>M</sup> | [USINT](Reference-ElementaryDataTypes) |  | Relates to Mode 0 (JogFrame) Index of frame<br>• 0: WCS (default)<br>• 1..254: User frames |
-| **IncrementalTranslation** | [REAL](Reference-ElementaryDataTypes) |  | Increments for jogging translational axes for defined distance<br>• 0: Incremental mode OFF (default) - Movement is active until "Control" is reset, or error occurs.<br>• &gt;0: Incremental mode ON            - Movement is active until distance defined by input value is reached without changes to "Control", "Control" is reset, or error occurs |
-| **IncrementalRotation** | [REAL](Reference-ElementaryDataTypes) |  | Increments for jogging rotational axes for defined distance<br>• 0: Incremental mode OFF (default) - Movement is active until "Control" is reset, or error occurs.<br>• &gt;0 Incremental mode ON:           - Movement is active until distance defined by input value is reached without changes to "Control", "Control" is reset, or error occurs |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>Mode</b>&nbsp;<sup>M</sup></td><td><a href="Enumerations-JogMode">JogMode</a><br>= <code>JOG_FRAME</code>&nbsp;¹</td><td>Specifies in which mode the robot is jogged</td></tr>
+<tr><td><b>Override</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">UINT</a><br>= <code>5</code></td><td>Velocity in % of monitoring speed or ReferenceVelocity, depending on the currently active operation mode (T1 External/T2 External: Monitoring speed; Automatic External: ReferenceVelocity )<br>• 0%: No movement of the robot<br>• 10%: default<br>• ≤100%: use input parameter value</td></tr>
+<tr><td><b>Control</b></td><td><a href="Structures-JogControl">JogControl</a></td><td>Change to jog and define direction according to Mode. See Table 6-223</td></tr>
+<tr><td><b>ToolNo</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Relates to Mode 0 (JogFrame) and 1 (JogTool) Index of tool<br>• 0: Flange (default):<br>• 1..254: Tool frames</td></tr>
+<tr><td><b>FrameNo</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Relates to Mode 0 (JogFrame) Index of frame<br>• 0: WCS (default)<br>• 1..254: User frames</td></tr>
+<tr><td><b>IncrementalTranslation</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Increments for jogging translational axes for defined distance<br>• 0: Incremental mode OFF (default) - Movement is active until "Control" is reset, or error occurs.<br>• &gt;0: Incremental mode ON            - Movement is active until distance defined by input value is reached without changes to "Control", "Control" is reset, or error occurs</td></tr>
+<tr><td><b>IncrementalRotation</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Increments for jogging rotational axes for defined distance<br>• 0: Incremental mode OFF (default) - Movement is active until "Control" is reset, or error occurs.<br>• &gt;0 Incremental mode ON:           - Movement is active until distance defined by input value is reached without changes to "Control", "Control" is reset, or error occurs</td></tr>
+</table>
 
 <a id="groupjogoutcmd"></a>
 
 ### OutCmd: GroupJogOutCmd
 
-| Name | Type | Description |
-|---|---|---|
-| **DistanceReached**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | Relates to Incremental mode ON: TRUE, when robot’s TCP or axes have traversed distance of "IncrementalTranslation" or "IncrementalRotation" |
-| **MotionActive** | [BOOL](Reference-ElementaryDataTypes) | The command takes control of the motion of the according axis group |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>DistanceReached</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Relates to Incremental mode ON: TRUE, when robot’s TCP or axes have traversed distance of "IncrementalTranslation" or "IncrementalRotation"</td></tr>
+<tr><td><b>MotionActive</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>The command takes control of the motion of the according axis group</td></tr>
+</table>
 
 <details><summary>Internal interface</summary>
 

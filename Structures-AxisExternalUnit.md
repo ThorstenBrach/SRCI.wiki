@@ -8,14 +8,15 @@
 
 ## Members
 
-| Name | Type | Default | Description |
-|---|---|---|---|
-| **E1** | [AxisUnit](Enumerations-AxisUnit) | `DEG`¹ | External Axis 1 used |
-| **E2** | [AxisUnit](Enumerations-AxisUnit) | `DEG`¹ | External Axis 2 used |
-| **E3** | [AxisUnit](Enumerations-AxisUnit) | `DEG`¹ | External Axis 3 used |
-| **E4** | [AxisUnit](Enumerations-AxisUnit) | `DEG`¹ | External Axis 4 used |
-| **E5** | [AxisUnit](Enumerations-AxisUnit) | `DEG`¹ | External Axis 5 used |
-| **E6** | [AxisUnit](Enumerations-AxisUnit) | `DEG`¹ | External Axis 6 used |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>E1</b></td><td><a href="Enumerations-AxisUnit">AxisUnit</a><br>= <code>DEG</code>&nbsp;¹</td><td>External Axis 1 used</td></tr>
+<tr><td><b>E2</b></td><td><a href="Enumerations-AxisUnit">AxisUnit</a><br>= <code>DEG</code>&nbsp;¹</td><td>External Axis 2 used</td></tr>
+<tr><td><b>E3</b></td><td><a href="Enumerations-AxisUnit">AxisUnit</a><br>= <code>DEG</code>&nbsp;¹</td><td>External Axis 3 used</td></tr>
+<tr><td><b>E4</b></td><td><a href="Enumerations-AxisUnit">AxisUnit</a><br>= <code>DEG</code>&nbsp;¹</td><td>External Axis 4 used</td></tr>
+<tr><td><b>E5</b></td><td><a href="Enumerations-AxisUnit">AxisUnit</a><br>= <code>DEG</code>&nbsp;¹</td><td>External Axis 5 used</td></tr>
+<tr><td><b>E6</b></td><td><a href="Enumerations-AxisUnit">AxisUnit</a><br>= <code>DEG</code>&nbsp;¹</td><td>External Axis 6 used</td></tr>
+</table>
 
 ---
 

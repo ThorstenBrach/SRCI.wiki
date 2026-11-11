@@ -8,10 +8,11 @@
 
 ## Members
 
-| Name | Type | Description |
-|---|---|---|
-| **StatusWord** | [RaStatusWord](Structures-RaStatusWord) | Combination of various RA related states. |
-| **Override** | [UINT](Reference-ElementaryDataTypes) | Actual override in percentage multiplied by 100 (see chapter 5.6.2 for more information about the percentage encoding) |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>StatusWord</b></td><td><a href="Structures-RaStatusWord">RaStatusWord</a></td><td>Combination of various RA related states.</td></tr>
+<tr><td><b>Override</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td>Actual override in percentage multiplied by 100 (see chapter 5.6.2 for more information about the percentage encoding)</td></tr>
+</table>
 
 ---
 

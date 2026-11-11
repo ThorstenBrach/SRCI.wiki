@@ -8,9 +8,10 @@
 
 ## Members
 
-| Name | Type | Description |
-|---|---|---|
-| **ActiveCommandRegister** | `ActiveCommandRegisterFB` | Active command register |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>ActiveCommandRegister</b></td><td><code>ActiveCommandRegisterFB</code></td><td>Active command register</td></tr>
+</table>
 
 ---
 

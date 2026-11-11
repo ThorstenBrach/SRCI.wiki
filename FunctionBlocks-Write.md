@@ -4,19 +4,20 @@
 
 [Function blocks](Reference-FunctionBlocks) › Write
 
-| Function block | Profile | Description |
-|---|---|---|
-| [MC_WriteAnalogOutputFB](FunctionBlocks-Write-MC_WriteAnalogOutputFB) | Optional | Writes an analog output of the robot controller. |
-| [MC_WriteDigitalOutputsFB](FunctionBlocks-Write-MC_WriteDigitalOutputsFB) | Extended | Writes a group of digital outputs of the robot controller. |
-| [MC_WriteFrameDataFB](FunctionBlocks-Write-MC_WriteFrameDataFB) | Core | Writes a user frame to the robot controller. |
-| [MC_WriteIntegersFB](FunctionBlocks-Write-MC_WriteIntegersFB) | Extended | Writes integer registers of the robot controller. |
-| [MC_WriteLoadDataFB](FunctionBlocks-Write-MC_WriteLoadDataFB) | Core | Writes a load (payload) to the robot controller. |
-| [MC_WriteRealsFB](FunctionBlocks-Write-MC_WriteRealsFB) | Extended | Writes real-number registers of the robot controller. |
-| [MC_WriteRobotDefaultDynamicsFB](FunctionBlocks-Write-MC_WriteRobotDefaultDynamicsFB) | Core | Changes the default speed, acceleration and jerk that motions use when no value is given. |
-| [MC_WriteRobotReferenceDynamicsFB](FunctionBlocks-Write-MC_WriteRobotReferenceDynamicsFB) | Core | Changes the reference dynamics, the 100 % values to which the percentages of the motion commands refer. |
-| [MC_WriteRobotSWLimitsFB](FunctionBlocks-Write-MC_WriteRobotSWLimitsFB) | Optional | Changes the software limits of the joints. |
-| [MC_WriteSystemVariableFB](FunctionBlocks-Write-MC_WriteSystemVariableFB) | Extended | Writes up to 8 system parameters of the robot controller. |
-| [MC_WriteToolDataFB](FunctionBlocks-Write-MC_WriteToolDataFB) | Core | Writes a tool to the robot controller. |
+<table>
+<tr><th width="300">Function block</th><th width="90">Profile</th><th width="399">Description</th></tr>
+<tr><td><a href="FunctionBlocks-Write-MC_WriteAnalogOutputFB">MC_WriteAnalogOutputFB</a></td><td>Optional</td><td>Writes an analog output of the robot controller.</td></tr>
+<tr><td><a href="FunctionBlocks-Write-MC_WriteDigitalOutputsFB">MC_WriteDigitalOutputsFB</a></td><td>Extended</td><td>Writes a group of digital outputs of the robot controller.</td></tr>
+<tr><td><a href="FunctionBlocks-Write-MC_WriteFrameDataFB">MC_WriteFrameDataFB</a></td><td>Core</td><td>Writes a user frame to the robot controller.</td></tr>
+<tr><td><a href="FunctionBlocks-Write-MC_WriteIntegersFB">MC_WriteIntegersFB</a></td><td>Extended</td><td>Writes integer registers of the robot controller.</td></tr>
+<tr><td><a href="FunctionBlocks-Write-MC_WriteLoadDataFB">MC_WriteLoadDataFB</a></td><td>Core</td><td>Writes a load (payload) to the robot controller.</td></tr>
+<tr><td><a href="FunctionBlocks-Write-MC_WriteRealsFB">MC_WriteRealsFB</a></td><td>Extended</td><td>Writes real-number registers of the robot controller.</td></tr>
+<tr><td><a href="FunctionBlocks-Write-MC_WriteRobotDefaultDynamicsFB">MC_WriteRobotDefaultDynamicsFB</a></td><td>Core</td><td>Changes the default speed, acceleration and jerk that motions use when no value is given.</td></tr>
+<tr><td><a href="FunctionBlocks-Write-MC_WriteRobotReferenceDynamicsFB">MC_WriteRobotReferenceDynamicsFB</a></td><td>Core</td><td>Changes the reference dynamics, the 100 % values to which the percentages of the motion commands refer.</td></tr>
+<tr><td><a href="FunctionBlocks-Write-MC_WriteRobotSWLimitsFB">MC_WriteRobotSWLimitsFB</a></td><td>Optional</td><td>Changes the software limits of the joints.</td></tr>
+<tr><td><a href="FunctionBlocks-Write-MC_WriteSystemVariableFB">MC_WriteSystemVariableFB</a></td><td>Extended</td><td>Writes up to 8 system parameters of the robot controller.</td></tr>
+<tr><td><a href="FunctionBlocks-Write-MC_WriteToolDataFB">MC_WriteToolDataFB</a></td><td>Core</td><td>Writes a tool to the robot controller.</td></tr>
+</table>
 
 ---
 

@@ -8,10 +8,11 @@
 
 ## Members
 
-| Name | Type | Description |
-|---|---|---|
-| **ToolNo** | [USINT](Reference-ElementaryDataTypes) | Index of target tool<br>• 0: Flange (default)<br>• 1..254: Tool frames |
-| **FrameNo** | [USINT](Reference-ElementaryDataTypes) | Index of target frame<br>• 0: WCS (default)<br>• 1..254: User frames |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>ToolNo</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Index of target tool<br>• 0: Flange (default)<br>• 1..254: Tool frames</td></tr>
+<tr><td><b>FrameNo</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Index of target frame<br>• 0: WCS (default)<br>• 1..254: User frames</td></tr>
+</table>
 
 ---
 

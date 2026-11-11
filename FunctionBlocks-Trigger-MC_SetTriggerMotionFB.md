@@ -53,65 +53,70 @@ Points to watch:
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_SetTriggerMotionFB().ParCmd.…`). Default: the start value of the block (¹ an enumeration without initial value starts with its value 0). <sup>M</sup> / <sup>O</sup> after the name: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text and in Python (`MC_SetTriggerMotionFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). <sup>M</sup> / <sup>O</sup> after the name: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
-| Name | Type | Default | Description |
-|---|---|---|---|
-| **Execute**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) |  | Start of the command at the rising edge |
-| **Name**&nbsp;<sup>M</sup> | [STRING(80)](Reference-ElementaryDataTypes) |  | User defined command name |
-| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode) | `PARALLEL` | Execution Mode |
-| **Priority** | [PriorityLevel](Enumerations-PriorityLevel) | `NORMAL` | Priority |
-| **ProcessingMode**&nbsp;<sup>M</sup> | [ProcessingMode](Enumerations-ProcessingMode) | `TRIGGER_ONCE` | Processing mode |
-| **ParCmd** | [SetTriggerMotionParCmd](FunctionBlocks-Trigger-MC_SetTriggerMotionFB#settriggermotionparcmd) |  | Parameters of the command, see [ParCmd](#settriggermotionparcmd) |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>Execute</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Start of the command at the rising edge</td></tr>
+<tr><td><b>Name</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">STRING(80)</a></td><td>User defined command name</td></tr>
+<tr><td><b>ExecMode</b></td><td><a href="Enumerations-ExecutionMode">ExecutionMode</a><br>= <code>PARALLEL</code></td><td>Execution Mode</td></tr>
+<tr><td><b>Priority</b></td><td><a href="Enumerations-PriorityLevel">PriorityLevel</a><br>= <code>NORMAL</code></td><td>Priority</td></tr>
+<tr><td><b>ProcessingMode</b>&nbsp;<sup>M</sup></td><td><a href="Enumerations-ProcessingMode">ProcessingMode</a><br>= <code>TRIGGER_ONCE</code></td><td>Processing mode</td></tr>
+<tr><td><b>ParCmd</b></td><td><a href="FunctionBlocks-Trigger-MC_SetTriggerMotionFB#settriggermotionparcmd">SetTriggerMotionParCmd</a></td><td>Parameters of the command, see <a href="#settriggermotionparcmd">ParCmd</a></td></tr>
+</table>
 
 ### In-outs
 
-| Name | Type | Description |
-|---|---|---|
-| **AxesGroup**&nbsp;<sup>M</sup> | [AxesGroup](Structures-AxesGroup) | Robot assignment of function |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>AxesGroup</b>&nbsp;<sup>M</sup></td><td><a href="Structures-AxesGroup">AxesGroup</a></td><td>Robot assignment of function</td></tr>
+</table>
 
 ### Outputs
 
-| Name | Type | Description |
-|---|---|---|
-| **Done**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | The command has been completed successfully |
-| **Busy**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | FB is being processed |
-| **CommandBuffered**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | Command is transferred and confirmed by the RC |
-| **MonitoringActive**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | TRUE, when the monitoring of the input parameter values is active. |
-| **OutCmd** | [SetTriggerMotionOutCmd](FunctionBlocks-Trigger-MC_SetTriggerMotionFB#settriggermotionoutcmd) | Results of the command, see [OutCmd](#settriggermotionoutcmd) |
-| **Error**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | An error occurred during the execution of the command |
-| **ErrorID**&nbsp;<sup>M</sup> | [WORD](Reference-ElementaryDataTypes) | ErrorID reported by RC for error identification according to Table 7-1 |
-| **ErrorIdEnum** | [RobotLibraryErrorIdEnum](Enumerations-RobotLibraryErrorIdEnum) |  |
-| **ErrorAddTxt** | [STRING(40)](Reference-ElementaryDataTypes) |  |
-| **WarningID** | [WORD](Reference-ElementaryDataTypes) | WarningID for warning identification reported during execution of command according to Table 7-3 |
-| **WarningIdEnum** | [RobotLibraryWarningIdEnum](Enumerations-RobotLibraryWarningIdEnum) |  |
-| **InfoID** | [WORD](Reference-ElementaryDataTypes) | InfoID for info identification reported during execution of command according to Table 7-5 |
-| **InfoIdEnum** | [RobotLibraryInfoIdEnum](Enumerations-RobotLibraryInfoIdEnum) |  |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>Done</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>The command has been completed successfully</td></tr>
+<tr><td><b>Busy</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>FB is being processed</td></tr>
+<tr><td><b>CommandBuffered</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Command is transferred and confirmed by the RC</td></tr>
+<tr><td><b>MonitoringActive</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, when the monitoring of the input parameter values is active.</td></tr>
+<tr><td><b>OutCmd</b></td><td><a href="FunctionBlocks-Trigger-MC_SetTriggerMotionFB#settriggermotionoutcmd">SetTriggerMotionOutCmd</a></td><td>Results of the command, see <a href="#settriggermotionoutcmd">OutCmd</a></td></tr>
+<tr><td><b>Error</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>An error occurred during the execution of the command</td></tr>
+<tr><td><b>ErrorID</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>ErrorID reported by RC for error identification according to Table 7-1</td></tr>
+<tr><td><b>ErrorIdEnum</b></td><td><a href="Enumerations-RobotLibraryErrorIdEnum">RobotLibraryErrorIdEnum</a></td><td></td></tr>
+<tr><td><b>ErrorAddTxt</b></td><td><a href="Reference-ElementaryDataTypes">STRING(40)</a></td><td></td></tr>
+<tr><td><b>WarningID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>WarningID for warning identification reported during execution of command according to Table 7-3</td></tr>
+<tr><td><b>WarningIdEnum</b></td><td><a href="Enumerations-RobotLibraryWarningIdEnum">RobotLibraryWarningIdEnum</a></td><td></td></tr>
+<tr><td><b>InfoID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>InfoID for info identification reported during execution of command according to Table 7-5</td></tr>
+<tr><td><b>InfoIdEnum</b></td><td><a href="Enumerations-RobotLibraryInfoIdEnum">RobotLibraryInfoIdEnum</a></td><td></td></tr>
+</table>
 
 <a id="settriggermotionparcmd"></a>
 
 ### ParCmd: SetTriggerMotionParCmd
 
-| Name | Type | Default | Description |
-|---|---|---|---|
-| **TriggerMode_1**&nbsp;<sup>M</sup> | [TriggerCondition](Enumerations-TriggerCondition) | `UNDEFINED`¹ | Defines the trigger condition on which the related Action function will be started: |
-| **TriggerParameter_1**&nbsp;<sup>M</sup> | [REAL](Reference-ElementaryDataTypes) |  | This parameter depends on the input parameter "TriggerMode_1":<br>• 1: Distance value of trajectory in %.<br>• 2: Distance value of trajectory in mm.<br>• 3: TCP velocity value of reference velocity in %<br>• 4: TCP velocity value of reference velocity in mm.<br>• 5: Time in ms The value of the parameter must be positive |
-| **TriggerMode_2**&nbsp;<sup>M</sup> | [TriggerCondition](Enumerations-TriggerCondition) | `UNDEFINED`¹ | Defines the trigger condition on which the related Action function will be started: |
-| **TriggerParameter_2**&nbsp;<sup>M</sup> | [REAL](Reference-ElementaryDataTypes) |  | This parameter depends on the input parameter "TriggerMode_1":<br>• 1: Distance value of trajectory in %.<br>• 2: Distance value of trajectory in mm.<br>• 3: TCP velocity value of reference velocity in %<br>• 4: TCP velocity value of reference velocity in mm.<br>• 5: Time in ms The value of the parameter must be positive |
-| **ListenerID**&nbsp;<sup>M</sup> | [SINT](Reference-ElementaryDataTypes) |  | ID of associated trigger function:<br>• 0: Immediately (default) - Start executing this function immediately.<br>• &gt;0: Trigger -  Start executing, when the trigger function with the identical EmitterID is triggered. Always positive. For more information, see chapter 5.5.12 Triggers |
-| **EmitterID**&nbsp;<sup>M</sup> | ARRAY[0..3] OF<br>[SINT](Reference-ElementaryDataTypes) |  | ID of the Action function that will be executed when the trigger condition is met<br>• &gt;0: Start Action        - Start executing the Action function with the identical ListenerID.<br>• &lt;0: Stop Action         - Stop executing the Action function with the identical ListenerID.<br>• 0: Undefined (default) - If no EmitterID is defined, the function returns an error message For more information see chapter 5.5.12.4 |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>TriggerMode_1</b>&nbsp;<sup>M</sup></td><td><a href="Enumerations-TriggerCondition">TriggerCondition</a><br>= <code>UNDEFINED</code>&nbsp;¹</td><td>Defines the trigger condition on which the related Action function will be started:</td></tr>
+<tr><td><b>TriggerParameter_1</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>This parameter depends on the input parameter "TriggerMode_1":<br>• 1: Distance value of trajectory in %.<br>• 2: Distance value of trajectory in mm.<br>• 3: TCP velocity value of reference velocity in %<br>• 4: TCP velocity value of reference velocity in mm.<br>• 5: Time in ms The value of the parameter must be positive</td></tr>
+<tr><td><b>TriggerMode_2</b>&nbsp;<sup>M</sup></td><td><a href="Enumerations-TriggerCondition">TriggerCondition</a><br>= <code>UNDEFINED</code>&nbsp;¹</td><td>Defines the trigger condition on which the related Action function will be started:</td></tr>
+<tr><td><b>TriggerParameter_2</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>This parameter depends on the input parameter "TriggerMode_1":<br>• 1: Distance value of trajectory in %.<br>• 2: Distance value of trajectory in mm.<br>• 3: TCP velocity value of reference velocity in %<br>• 4: TCP velocity value of reference velocity in mm.<br>• 5: Time in ms The value of the parameter must be positive</td></tr>
+<tr><td><b>ListenerID</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">SINT</a></td><td>ID of associated trigger function:<br>• 0: Immediately (default) - Start executing this function immediately.<br>• &gt;0: Trigger -  Start executing, when the trigger function with the identical EmitterID is triggered. Always positive. For more information, see chapter 5.5.12 Triggers</td></tr>
+<tr><td><b>EmitterID</b>&nbsp;<sup>M</sup></td><td>ARRAY[0..3] OF<br><a href="Reference-ElementaryDataTypes">SINT</a></td><td>ID of the Action function that will be executed when the trigger condition is met<br>• &gt;0: Start Action        - Start executing the Action function with the identical ListenerID.<br>• &lt;0: Stop Action         - Stop executing the Action function with the identical ListenerID.<br>• 0: Undefined (default) - If no EmitterID is defined, the function returns an error message For more information see chapter 5.5.12.4</td></tr>
+</table>
 
 <a id="settriggermotionoutcmd"></a>
 
 ### OutCmd: SetTriggerMotionOutCmd
 
-| Name | Type | Description |
-|---|---|---|
-| **OriginID**&nbsp;<sup>M</sup> | [INT](Reference-ElementaryDataTypes) | Unique system-generated ID of the "Action" when the function is triggered.<br>• &gt;0: The "Action" is started by the trigger function with identical FollowID.<br>• &lt;0: The "Action" is stopped by the trigger function with identical FollowID. For more information see chapter 5.5.12.4 EmitterID, ListenerID, FollowID and OriginID |
-| **InvocationCounter**&nbsp;<sup>M</sup> | [USINT](Reference-ElementaryDataTypes) | Relates to ListenerID &gt;0 Number of successful trigger -based command invocations For more information refer to chapter 5.5.12.4. |
-| **FollowID**&nbsp;<sup>M</sup> | [DINT](Reference-ElementaryDataTypes) | Unique system-generated ID of the trigger function when the function is called by user. For more information see chapter 5.5.12.4. |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>OriginID</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">INT</a></td><td>Unique system-generated ID of the "Action" when the function is triggered.<br>• &gt;0: The "Action" is started by the trigger function with identical FollowID.<br>• &lt;0: The "Action" is stopped by the trigger function with identical FollowID. For more information see chapter 5.5.12.4 EmitterID, ListenerID, FollowID and OriginID</td></tr>
+<tr><td><b>InvocationCounter</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Relates to ListenerID &gt;0 Number of successful trigger -based command invocations For more information refer to chapter 5.5.12.4.</td></tr>
+<tr><td><b>FollowID</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">DINT</a></td><td>Unique system-generated ID of the trigger function when the function is called by user. For more information see chapter 5.5.12.4.</td></tr>
+</table>
 
 <details><summary>Internal interface</summary>
 

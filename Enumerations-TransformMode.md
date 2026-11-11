@@ -8,13 +8,14 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **MIRROR_AT_POINT** | 0 (default): Mirror at Point with mirroring of the target position’s orientation Requires for the mirror Point the "TransformationParameter_1" and the "TransformationParameter_2" set to "Not used" |
-| 1 | **MIRROR_AT_STRAIGHT_LINE** | 1: Mirror at Straight Line with mirroring of the target position’s orientation Requires for the Straight Line the "TransformationParameter_1" and the "TransformationParameter_2" set to "X-Axis", "Y-Axis" or "Z-Axis" |
-| 2 | **MIRROR_AT_PLANE** | 2: Mirror at Plane with mirroring of the target position’s orientation Requires for the Plane the "TransformationParameter_1" and the "TransformationParameter_2" set to "XY-Axis", "XZ-Axis" or "YZ-Axis" |
-| 3 | **ROTATE_AROUND_STRAIGHT_LINE** | 3: Rotate around Straight Line with rotation of the target position’s orientation Requires for the Straight Line the "TransformationParameter_1" and the "TransformationParameter_2" set to "X-Axis", "Y-Axis" or "Z-Axis" Requires for the parameter "RotationAngle" |
-| 4 | **SHIFT_BY_VECTOR** | 4: Shift by Vector Requires for the shifting Vector defined by the Point the "TransformationParameter_1" and the "TransformationParameter_2" set to "Not used" Requires for the shifting shortest Vector to the Straight Line the "TransformationParameter_1" and the "TransformationParameter_2" set to "X-Axis", "Y-Axis" or "Z-Axis" Requires for the shifting shortest Vector to the Plane the "TransformationParameter_1" and the "TransformationParameter_2" set to "XY-Axis", "XZ-Axis" or "YZ-Axis" |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>MIRROR_AT_POINT</b></td><td>0 (default): Mirror at Point with mirroring of the target position’s orientation Requires for the mirror Point the "TransformationParameter_1" and the "TransformationParameter_2" set to "Not used"</td></tr>
+<tr><td>1</td><td><b>MIRROR_AT_STRAIGHT_LINE</b></td><td>1: Mirror at Straight Line with mirroring of the target position’s orientation Requires for the Straight Line the "TransformationParameter_1" and the "TransformationParameter_2" set to "X-Axis", "Y-Axis" or "Z-Axis"</td></tr>
+<tr><td>2</td><td><b>MIRROR_AT_PLANE</b></td><td>2: Mirror at Plane with mirroring of the target position’s orientation Requires for the Plane the "TransformationParameter_1" and the "TransformationParameter_2" set to "XY-Axis", "XZ-Axis" or "YZ-Axis"</td></tr>
+<tr><td>3</td><td><b>ROTATE_AROUND_STRAIGHT_LINE</b></td><td>3: Rotate around Straight Line with rotation of the target position’s orientation Requires for the Straight Line the "TransformationParameter_1" and the "TransformationParameter_2" set to "X-Axis", "Y-Axis" or "Z-Axis" Requires for the parameter "RotationAngle"</td></tr>
+<tr><td>4</td><td><b>SHIFT_BY_VECTOR</b></td><td>4: Shift by Vector Requires for the shifting Vector defined by the Point the "TransformationParameter_1" and the "TransformationParameter_2" set to "Not used" Requires for the shifting shortest Vector to the Straight Line the "TransformationParameter_1" and the "TransformationParameter_2" set to "X-Axis", "Y-Axis" or "Z-Axis" Requires for the shifting shortest Vector to the Plane the "TransformationParameter_1" and the "TransformationParameter_2" set to "XY-Axis", "XZ-Axis" or "YZ-Axis"</td></tr>
+</table>
 
 In Python: `from srci.types import TransformMode`, e.g. `TransformMode.MIRROR_AT_POINT`.
 

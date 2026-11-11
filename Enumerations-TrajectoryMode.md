@@ -8,11 +8,12 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **INVALID** | Invalid (default) |
-| 1 | **LINEAR_MOVEMENT** | Linear movement |
-| 2 | **PTP_MOVEMENT** | PTP movement |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>INVALID</b></td><td>Invalid (default)</td></tr>
+<tr><td>1</td><td><b>LINEAR_MOVEMENT</b></td><td>Linear movement</td></tr>
+<tr><td>2</td><td><b>PTP_MOVEMENT</b></td><td>PTP movement</td></tr>
+</table>
 
 In Python: `from srci.types import TrajectoryMode`, e.g. `TrajectoryMode.INVALID`.
 

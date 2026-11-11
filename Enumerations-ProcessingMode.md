@@ -8,18 +8,19 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **BUFFERED** | Command is buffered in sequence buffer and executed once |
-| 1 | **ABORTING** | Command is buffered in sequence buffer, aborts and empties previous commands in sequence buffer, and is executed once |
-| 2 | **PARALLEL** | Command is buffered in parallel buffer and executed once |
-| 3 | **CONTINUOUS** | Command is buffered in parallel buffer and executed repeatedly until deliberate deactivation by user |
-| 9 | **DEACTIVATE** | CMD execution is stopped and/or CMD is removed from the buffer |
-| 10 | **TRIGGER_BUFFERED** | Command is buffered in sequence buffer and executed once (Trigger based) |
-| 11 | **TRIGGER_ABORTING** | Command is buffered in sequence buffer, aborts and empties previous commands in sequence buffer, and is executed once (Trigger based) |
-| 12 | **TRIGGER_ONCE** | Command is buffered in parallel buffer and executed once (Trigger based) |
-| 13 | **TRIGGER_CONTINUOUS** | Command is buffered in parallel buffer and executed repeatedly until deliberate deactivation by user (Trigger based) |
-| 14 | **TRIGGER_MULTIPLE** | Command is buffered and executed multiple times when triggered. The CMD remains in the buffer until removed by the user. |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>BUFFERED</b></td><td>Command is buffered in sequence buffer and executed once</td></tr>
+<tr><td>1</td><td><b>ABORTING</b></td><td>Command is buffered in sequence buffer, aborts and empties previous commands in sequence buffer, and is executed once</td></tr>
+<tr><td>2</td><td><b>PARALLEL</b></td><td>Command is buffered in parallel buffer and executed once</td></tr>
+<tr><td>3</td><td><b>CONTINUOUS</b></td><td>Command is buffered in parallel buffer and executed repeatedly until deliberate deactivation by user</td></tr>
+<tr><td>9</td><td><b>DEACTIVATE</b></td><td>CMD execution is stopped and/or CMD is removed from the buffer</td></tr>
+<tr><td>10</td><td><b>TRIGGER_BUFFERED</b></td><td>Command is buffered in sequence buffer and executed once (Trigger based)</td></tr>
+<tr><td>11</td><td><b>TRIGGER_ABORTING</b></td><td>Command is buffered in sequence buffer, aborts and empties previous commands in sequence buffer, and is executed once (Trigger based)</td></tr>
+<tr><td>12</td><td><b>TRIGGER_ONCE</b></td><td>Command is buffered in parallel buffer and executed once (Trigger based)</td></tr>
+<tr><td>13</td><td><b>TRIGGER_CONTINUOUS</b></td><td>Command is buffered in parallel buffer and executed repeatedly until deliberate deactivation by user (Trigger based)</td></tr>
+<tr><td>14</td><td><b>TRIGGER_MULTIPLE</b></td><td>Command is buffered and executed multiple times when triggered. The CMD remains in the buffer until removed by the user.</td></tr>
+</table>
 
 In Python: `from srci.types import ProcessingMode`, e.g. `ProcessingMode.BUFFERED`.
 

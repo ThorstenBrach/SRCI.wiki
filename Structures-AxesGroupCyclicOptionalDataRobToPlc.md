@@ -8,17 +8,18 @@
 
 ## Members
 
-| Name | Type | Description |
-|---|---|---|
-| **SubProgramData** | [AxesGroupCyclicOptionalDataSubProgram](Structures-AxesGroupCyclicOptionalDataSubProgram) | Transmit cyclic data from PLC to RC for the usage in a subprogram on the RC called via the function “CallSubprogram” |
-| **CartesianPosition** | [AxesGroupCyclicOptionalDataCartesianPosition](Structures-AxesGroupCyclicOptionalDataCartesianPosition) | short cartesian position with TCP position (X, Y,Z), rotation (RX, RY, RZ), configuration bytes (Config, TurnNumber), position of first external axis (E1) and corresponding coordinate systems (ToolNo, FrameNo) |
-| **CartesianPositionExt** | [AxesGroupCyclicOptionalDataCartesianPositionExt](Structures-AxesGroupCyclicOptionalDataCartesianPositionExt) | the external axis values for an extended cartesian position (E2, E3, E4, E5, E6) When selected, Tool and Frame will automatically cyclically be sent from client to server. |
-| **JointPosition** | [AxesGroupCyclicOptionalDataJointPosition](Structures-AxesGroupCyclicOptionalDataJointPosition) | short axes position with joint values (J1, J2, J3,J4, J5, J6) and position of first external axis (E1) |
-| **JointPositionExt** | [AxesGroupCyclicOptionalDataJointPositionExt](Structures-AxesGroupCyclicOptionalDataJointPositionExt) | the external axis values for an extended joint position (E2, E3, E4, E5, E6) |
-| **Force** | [AxesGroupCyclicOptionalDataForce](Structures-AxesGroupCyclicOptionalDataForce) | force with the divided forces in the individual directions (X, Y, Z, RX, RY, RZ) |
-| **ForceExt** | [AxesGroupCyclicOptionalDataForceExt](Structures-AxesGroupCyclicOptionalDataForceExt) | current force for the external axis (E1, E2, E3, E4, E5, E6) |
-| **Current** | [AxesGroupCyclicOptionalDataCurrent](Structures-AxesGroupCyclicOptionalDataCurrent) | ctual axes current of individual axes (J1, J2, J3, J4, J5, J6) |
-| **CurrentExt** | [AxesGroupCyclicOptionalDataCurrentExt](Structures-AxesGroupCyclicOptionalDataCurrentExt) | actual current for the external axis (E1, E2,E3, E4, E5, E6) |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>SubProgramData</b></td><td><a href="Structures-AxesGroupCyclicOptionalDataSubProgram">AxesGroupCyclicOptionalDataSubProgram</a></td><td>Transmit cyclic data from PLC to RC for the usage in a subprogram on the RC called via the function “CallSubprogram”</td></tr>
+<tr><td><b>CartesianPosition</b></td><td><a href="Structures-AxesGroupCyclicOptionalDataCartesianPosition">AxesGroupCyclicOptionalDataCartesianPosition</a></td><td>short cartesian position with TCP position (X, Y,Z), rotation (RX, RY, RZ), configuration bytes (Config, TurnNumber), position of first external axis (E1) and corresponding coordinate systems (ToolNo, FrameNo)</td></tr>
+<tr><td><b>CartesianPositionExt</b></td><td><a href="Structures-AxesGroupCyclicOptionalDataCartesianPositionExt">AxesGroupCyclicOptionalDataCartesianPositionExt</a></td><td>the external axis values for an extended cartesian position (E2, E3, E4, E5, E6) When selected, Tool and Frame will automatically cyclically be sent from client to server.</td></tr>
+<tr><td><b>JointPosition</b></td><td><a href="Structures-AxesGroupCyclicOptionalDataJointPosition">AxesGroupCyclicOptionalDataJointPosition</a></td><td>short axes position with joint values (J1, J2, J3,J4, J5, J6) and position of first external axis (E1)</td></tr>
+<tr><td><b>JointPositionExt</b></td><td><a href="Structures-AxesGroupCyclicOptionalDataJointPositionExt">AxesGroupCyclicOptionalDataJointPositionExt</a></td><td>the external axis values for an extended joint position (E2, E3, E4, E5, E6)</td></tr>
+<tr><td><b>Force</b></td><td><a href="Structures-AxesGroupCyclicOptionalDataForce">AxesGroupCyclicOptionalDataForce</a></td><td>force with the divided forces in the individual directions (X, Y, Z, RX, RY, RZ)</td></tr>
+<tr><td><b>ForceExt</b></td><td><a href="Structures-AxesGroupCyclicOptionalDataForceExt">AxesGroupCyclicOptionalDataForceExt</a></td><td>current force for the external axis (E1, E2, E3, E4, E5, E6)</td></tr>
+<tr><td><b>Current</b></td><td><a href="Structures-AxesGroupCyclicOptionalDataCurrent">AxesGroupCyclicOptionalDataCurrent</a></td><td>ctual axes current of individual axes (J1, J2, J3, J4, J5, J6)</td></tr>
+<tr><td><b>CurrentExt</b></td><td><a href="Structures-AxesGroupCyclicOptionalDataCurrentExt">AxesGroupCyclicOptionalDataCurrentExt</a></td><td>actual current for the external axis (E1, E2,E3, E4, E5, E6)</td></tr>
+</table>
 
 ---
 

@@ -8,127 +8,128 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **RobotTask** | Handles multiple mechanisms required for operation of the interface |
-| 9002 | **ReadRobotData** | Read robot-specific data from the RC |
-| 1000 | **EnableRobot** | Enable/Disable robot into RA power state "Enabled" |
-| 1001 | **GroupReset** | Acknowledgement all pending errors |
-| 5100 | **ReadActualPosition** | Read the actual position – TCP: X…RZ + config/Turn, Joint: (J1…E6) |
-| 1 | **ReadActualPositionCyclic** | Read the actual position cyclically |
-| 5101 | **ReadDHParameter** | Read D-H-parameters of robot |
-| 1101 | **RestartController** | Restart/reboot of the RC |
-| 5111 | **ReadActualTCPVelocity** | Read actual TCP velocity |
-| 1006 | **UserLogin** | Login on RC from PLC |
-| 1005 | **SwitchLanguage** | Switch language of robot teach pendant from PLC |
-| 9000 | **ExchangeConfiguration** | Reads and writes specific configuration parameters on RC that are required for the RI to work |
-| 1004 | **SetSequence** | Set active sequence |
-| 2000 | **ChangeSpeedOverride** | Change actual speed override |
-| 9001 | **ReadMessages** | Read error codes of pending errors and move them into user data block "RobotData" |
-| 5105 | **ReadRobotReferenceDynamics** | Read reference values of robot dynamics for path movement |
-| 5200 | **WriteFrameData** | Change configuration of selected user frame number |
-| 5205 | **WriteToolData** | Change configuration of selected tool number |
-| 5201 | **WriteLoadData** | Change configuration of selected payload number |
-| 5203 | **WriteRobotReferenceDynamics** | Write reference values of robot dynamics for path movement |
-| 5202 | **WriteRobotDefaultDynamics** | Write default values of dynamic parameters used by move commands |
-| 5104 | **ReadRobotDefaultDynamics** | Read default values of dynamic parameters used by move commands |
-| 5102 | **ReadFrameData** | Read content of selected user frame number |
-| 5107 | **ReadToolData** | Read content of selected tool number |
-| 5103 | **ReadLoadData** | Read content of selected payload number |
-| 5106 | **ReadRobotSWLimits** | Read actual software limits of the axes Positive and negative Limit of Joint J1…J6, E1…E6 |
-| 5204 | **WriteRobotSWLimits** | Change robot limits of robot axes (degree) |
-| 1003 | **SetOperationMode** | Switch operation mode of RC (Automatic External, T1 External, T2 External) |
-| 7502 | **ReadWorkArea** | Read configuration of defined work areas |
-| 7503 | **WriteWorkArea** | Define work area |
-| 7500 | **ActivateWorkArea** | Enable/Disable work areas of RC and check if TCP is inside/outside of active work area |
-| 7501 | **MonitorWorkArea** | Monitor enabled work areas |
-| 2100 | **GroupJog** | Jog robot manually |
-| 2103 | **MoveLinearAbsolute** | Move the TCP to an absolute cartesian position (linear interpolation) |
-| 2102 | **MoveDirectAbsolute** | Move Joints to an absolute cartesian position (Absolute cartesian PTP) (Joint interpolated movement) |
-| 2101 | **MoveAxesAbsolute** | Move all joints to an absolute joint position (Absolute Joint PTP) |
-| 2003 | **GroupStop** | Abort actual movement and delete buffer |
-| 2002 | **GroupInterrupt** | Interrupt active movement, possible to continue movement |
-| 2001 | **GroupContinue** | Continue interrupted path |
-| 2110 | **MoveLinearRelative** | Move the TCP relative to the actual cartesian position (linear interpolation) |
-| 2108 | **MoveDirectRelative** | Move Joints relative to relative cartesian position (Relative cartesian PTP) (Joint interpolated movement) |
-| 2105 | **MoveAxesRelative** | Move all joints relative to actual joint position (Relative Joint PTP) |
-| 2104 | **ReturnToPrimary** | Return to path left during active interrupt |
-| 2106 | **MoveCircularAbsolute** | Move the TCP to an absolute joint position (linear interpolation) |
-| 2107 | **MoveCircularRelative** | Move the TCP relative to the actual cartesian position (circular interpolation) |
-| 2112 | **MoveLinearOffset** | Move the TCP relative to a reference cartesian position (linear interpolation) |
-| 2111 | **MoveDirectOffset** | Move the TCP relative to a reference cartesian position (PTPT interpolation) |
-| 7005 | **WaitTime** | Set wait command between motion commands |
-| 2201 | **MoveApproachLinear** | Linear Move to target position through auxiliary position defined by offset in all dimensions (movement to target position linear) |
-| 2203 | **MoveDepartLinear** | Linear Move from actual position to destination through auxiliary position defined by offset in all dimensions (movement to target position linear) |
-| 2200 | **MoveApproachDirect** | Direct Move to target position through auxiliary position defined by offset in all dimensions (movement to target posi tion PTP) |
-| 2202 | **MoveDepartDirect** | Direct Move from actual position to destination through auxiliary position defined by offset in all dimensions (movement to the target position PTP) |
-| 2500 | **SearchHardstop** | Move robot into contact with obstruction (mechanical Limit) and hold it in this position |
-| 2501 | **SearchHardstopJ** | Move robot into contact with obstruction (mechanical Limit) and hold it in this position |
-| 2205 | **MovePickPlaceLinear** | Command several interpolated movement of robot arm on linear paths from actual position |
-| 2204 | **MovePickPlaceDirect** | Commands interpolated movement of robot arm on a partly undefined path from actual position |
-| 2300 | **ActivateConveyorTracking** | Activate conveyor tracking mode |
-| 2302 | **RedefineTrackingPos** | Redefine tracking position for conveyor tracking |
-| 2303 | **SyncToConveyor** | Synchronize robot with conveyor |
-| 2301 | **ConfigureConveyor** | Configure conveyor parameters |
-| 2502 | **MoveSuperImposed** | Activate superimposed motion of TCP to defined motion |
-| 2503 | **MoveSuperImposedDynamic** | Activate superimposed motion of TCP to defined motion |
-| 6100 | **ReadDigitalInputs** | Read digital input and output group of RC |
-| 6101 | **ReadDigitalOutputs** | Read digital output group of RC |
-| 6104 | **WriteDigitalOutputs** | Write digital output group of RC |
-| 6102 | **ReadIntegers** | Read integer values on RC |
-| 6103 | **ReadReals** | Read real values on RC |
-| 6105 | **WriteIntegers** | Write integer values on RC |
-| 6106 | **WriteReals** | Write real values on RC |
-| 2402 | **MoveLinearCam** | Set trigger in defined position of path (L = Linear Path) (cartesian) switch periphery. |
-| 2401 | **MoveDirectCam** | Set a trigger in a defined position of a path. (PTP) |
-| 2400 | **MoveCircularCam** | Set a trigger in a defined position of a circular path |
-| 6107 | **ReadAnalogInput** | Read analog input of RC |
-| 6108 | **ReadAnalogOutput** | Read analog output of RC |
-| 6109 | **WriteAnalogOutput** | Write analog output of RC |
-| 6001 | **MeasuringInput** | Capture trigger Position, measuring input |
-| 6000 | **AbortMeasuringInput** | Abort triggering of Position, measuring input |
-| 3004 | **SetTriggerRegister** | Trigger "Actions" based on I/O related events (e.g. change of DI’s state) |
-| 3002 | **SetTriggerLimit** | Trigger "Actions" based on physical events (e.g. force limit reached) |
-| 3005 | **SetTriggerUser** | Trigger "Actions" based on physical events (e.g. force limit reached) |
-| 3001 | **SetTriggerError** | Trigger "Actions" based on incoming error event |
-| 3000 | **ReactAtTrigger** | "Action" that initiates specified events when triggered |
-| 3006 | **WaitForTrigger** | Wait to process next command in sequence until trigger signal is received |
-| 5109 | **ReadSystemVariable** | Read specific parameter of the robot |
-| 5206 | **WriteSystemVariable** | Change value of specific vendor parameter |
-| 7203 | **CalculateForwardKinematic** | Calculate Forward Kinematic |
-| 7204 | **CalculateInverseKinematic** | Calculate Inverse Kinematic |
-| 7200 | **CalculateCartesianPosition** | Calculate cartesian position from existing cartesian position |
-| 7202 | **CalculateTool** | Calculate tool (TCP) with four-point method |
-| 7201 | **CalculateFrame** | Calculate frame with three-point method |
-| 7000 | **ActivateNextCommand** | Cancel currently active move command and continue with the next buffered command |
-| 7205 | **ShiftPosition** | Transform a defined position in space |
-| 3003 | **SetTriggerMotion** | Trigger an action based on a motion-related parameter (e.g. progress of trajectory) |
-| 7100 | **OpenBrake** | Release robot arm’s brakes |
-| 7001 | **CallSubprogram** | Call subprogram stored in RC from PLC |
-| 2 | **WriteCallSubprogramCyclic** | Writes cyclic data of called subprogram |
-| 3 | **ReadCallSubprogramCyclic** | Reads cyclic data of called subprogram |
-| 7008 | **StopSubprogram** | Stops an active subprogram |
-| 7401 | **PathAccuracyMode** | Switch path mode between high and low accuracy |
-| 7400 | **AvoidSingularity** | Activate/Deactivate functionality to avoid singularities |
-| 7301 | **ForceControl** | Enables the RC to apply user-defined force/torque through RA’s TCP movement |
-| 7302 | **ForceLimit** | Commands specified reaction from RA when defined force/torque detected |
-| 5110 | **ReadActualForce** | Read actual force/torque at TCP |
-| 7101 | **BrakeTest** | Activate robot cycle brake test and give feedback to PLC |
-| 7300 | **SoftSwitchTCP** | Push robot: Robot calculates opposite vector and moves slowly in that direction |
-| 2600 | **CreateSpline** | Create spline on RC from positions stored in PLC |
-| 2601 | **DeleteSpline** | Delete spline previously created on RC |
-| 2603 | **MoveSpline** | Move spline previously created on RC |
-| 2602 | **DynamicSpline** | Create and move spline on RC simultaneously |
-| 7006 | **LoadMeasurementAutomatic** | Automatic detection of load data |
-| 7007 | **LoadMeasurementSequential** | Sequential detection of load data |
-| 7003 | **CollisionDetection** | Turn on/off the collision detection |
-| 7002 | **FreeDrive** | Move the robot axes by hand |
-| 7004 | **UnitMeasurement** | Measure the length of objects in the cartesian space, execution time for specified section of a job or signal output time of a specified signal |
-| 2109 | **MoveLinearAbsoluteJ** | ST-FIX F35: spec 6.3.12 Type 2109 (missing in the library) |
-| 9003 | **CreateServerLog** | ST-FIX F108: create a server log on the RC (spec 6.2.5) |
-| 9004 | **ReadServerLog** | ST-FIX F108: read a server log from the RC (spec 6.2.6) |
-| 7009 | **ReadSafeReferencePosition** | ST-FIX F109: read the safe reference position of the RC (spec 6.5.38) |
-| 7010 | **SafeReferencing** | ST-FIX F109: execute the safe referencing process on the RC (spec 6.5.39) |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>RobotTask</b></td><td>Handles multiple mechanisms required for operation of the interface</td></tr>
+<tr><td>9002</td><td><b>ReadRobotData</b></td><td>Read robot-specific data from the RC</td></tr>
+<tr><td>1000</td><td><b>EnableRobot</b></td><td>Enable/Disable robot into RA power state "Enabled"</td></tr>
+<tr><td>1001</td><td><b>GroupReset</b></td><td>Acknowledgement all pending errors</td></tr>
+<tr><td>5100</td><td><b>ReadActualPosition</b></td><td>Read the actual position – TCP: X…RZ + config/Turn, Joint: (J1…E6)</td></tr>
+<tr><td>1</td><td><b>ReadActualPositionCyclic</b></td><td>Read the actual position cyclically</td></tr>
+<tr><td>5101</td><td><b>ReadDHParameter</b></td><td>Read D-H-parameters of robot</td></tr>
+<tr><td>1101</td><td><b>RestartController</b></td><td>Restart/reboot of the RC</td></tr>
+<tr><td>5111</td><td><b>ReadActualTCPVelocity</b></td><td>Read actual TCP velocity</td></tr>
+<tr><td>1006</td><td><b>UserLogin</b></td><td>Login on RC from PLC</td></tr>
+<tr><td>1005</td><td><b>SwitchLanguage</b></td><td>Switch language of robot teach pendant from PLC</td></tr>
+<tr><td>9000</td><td><b>ExchangeConfiguration</b></td><td>Reads and writes specific configuration parameters on RC that are required for the RI to work</td></tr>
+<tr><td>1004</td><td><b>SetSequence</b></td><td>Set active sequence</td></tr>
+<tr><td>2000</td><td><b>ChangeSpeedOverride</b></td><td>Change actual speed override</td></tr>
+<tr><td>9001</td><td><b>ReadMessages</b></td><td>Read error codes of pending errors and move them into user data block "RobotData"</td></tr>
+<tr><td>5105</td><td><b>ReadRobotReferenceDynamics</b></td><td>Read reference values of robot dynamics for path movement</td></tr>
+<tr><td>5200</td><td><b>WriteFrameData</b></td><td>Change configuration of selected user frame number</td></tr>
+<tr><td>5205</td><td><b>WriteToolData</b></td><td>Change configuration of selected tool number</td></tr>
+<tr><td>5201</td><td><b>WriteLoadData</b></td><td>Change configuration of selected payload number</td></tr>
+<tr><td>5203</td><td><b>WriteRobotReferenceDynamics</b></td><td>Write reference values of robot dynamics for path movement</td></tr>
+<tr><td>5202</td><td><b>WriteRobotDefaultDynamics</b></td><td>Write default values of dynamic parameters used by move commands</td></tr>
+<tr><td>5104</td><td><b>ReadRobotDefaultDynamics</b></td><td>Read default values of dynamic parameters used by move commands</td></tr>
+<tr><td>5102</td><td><b>ReadFrameData</b></td><td>Read content of selected user frame number</td></tr>
+<tr><td>5107</td><td><b>ReadToolData</b></td><td>Read content of selected tool number</td></tr>
+<tr><td>5103</td><td><b>ReadLoadData</b></td><td>Read content of selected payload number</td></tr>
+<tr><td>5106</td><td><b>ReadRobotSWLimits</b></td><td>Read actual software limits of the axes Positive and negative Limit of Joint J1…J6, E1…E6</td></tr>
+<tr><td>5204</td><td><b>WriteRobotSWLimits</b></td><td>Change robot limits of robot axes (degree)</td></tr>
+<tr><td>1003</td><td><b>SetOperationMode</b></td><td>Switch operation mode of RC (Automatic External, T1 External, T2 External)</td></tr>
+<tr><td>7502</td><td><b>ReadWorkArea</b></td><td>Read configuration of defined work areas</td></tr>
+<tr><td>7503</td><td><b>WriteWorkArea</b></td><td>Define work area</td></tr>
+<tr><td>7500</td><td><b>ActivateWorkArea</b></td><td>Enable/Disable work areas of RC and check if TCP is inside/outside of active work area</td></tr>
+<tr><td>7501</td><td><b>MonitorWorkArea</b></td><td>Monitor enabled work areas</td></tr>
+<tr><td>2100</td><td><b>GroupJog</b></td><td>Jog robot manually</td></tr>
+<tr><td>2103</td><td><b>MoveLinearAbsolute</b></td><td>Move the TCP to an absolute cartesian position (linear interpolation)</td></tr>
+<tr><td>2102</td><td><b>MoveDirectAbsolute</b></td><td>Move Joints to an absolute cartesian position (Absolute cartesian PTP) (Joint interpolated movement)</td></tr>
+<tr><td>2101</td><td><b>MoveAxesAbsolute</b></td><td>Move all joints to an absolute joint position (Absolute Joint PTP)</td></tr>
+<tr><td>2003</td><td><b>GroupStop</b></td><td>Abort actual movement and delete buffer</td></tr>
+<tr><td>2002</td><td><b>GroupInterrupt</b></td><td>Interrupt active movement, possible to continue movement</td></tr>
+<tr><td>2001</td><td><b>GroupContinue</b></td><td>Continue interrupted path</td></tr>
+<tr><td>2110</td><td><b>MoveLinearRelative</b></td><td>Move the TCP relative to the actual cartesian position (linear interpolation)</td></tr>
+<tr><td>2108</td><td><b>MoveDirectRelative</b></td><td>Move Joints relative to relative cartesian position (Relative cartesian PTP) (Joint interpolated movement)</td></tr>
+<tr><td>2105</td><td><b>MoveAxesRelative</b></td><td>Move all joints relative to actual joint position (Relative Joint PTP)</td></tr>
+<tr><td>2104</td><td><b>ReturnToPrimary</b></td><td>Return to path left during active interrupt</td></tr>
+<tr><td>2106</td><td><b>MoveCircularAbsolute</b></td><td>Move the TCP to an absolute joint position (linear interpolation)</td></tr>
+<tr><td>2107</td><td><b>MoveCircularRelative</b></td><td>Move the TCP relative to the actual cartesian position (circular interpolation)</td></tr>
+<tr><td>2112</td><td><b>MoveLinearOffset</b></td><td>Move the TCP relative to a reference cartesian position (linear interpolation)</td></tr>
+<tr><td>2111</td><td><b>MoveDirectOffset</b></td><td>Move the TCP relative to a reference cartesian position (PTPT interpolation)</td></tr>
+<tr><td>7005</td><td><b>WaitTime</b></td><td>Set wait command between motion commands</td></tr>
+<tr><td>2201</td><td><b>MoveApproachLinear</b></td><td>Linear Move to target position through auxiliary position defined by offset in all dimensions (movement to target position linear)</td></tr>
+<tr><td>2203</td><td><b>MoveDepartLinear</b></td><td>Linear Move from actual position to destination through auxiliary position defined by offset in all dimensions (movement to target position linear)</td></tr>
+<tr><td>2200</td><td><b>MoveApproachDirect</b></td><td>Direct Move to target position through auxiliary position defined by offset in all dimensions (movement to target posi tion PTP)</td></tr>
+<tr><td>2202</td><td><b>MoveDepartDirect</b></td><td>Direct Move from actual position to destination through auxiliary position defined by offset in all dimensions (movement to the target position PTP)</td></tr>
+<tr><td>2500</td><td><b>SearchHardstop</b></td><td>Move robot into contact with obstruction (mechanical Limit) and hold it in this position</td></tr>
+<tr><td>2501</td><td><b>SearchHardstopJ</b></td><td>Move robot into contact with obstruction (mechanical Limit) and hold it in this position</td></tr>
+<tr><td>2205</td><td><b>MovePickPlaceLinear</b></td><td>Command several interpolated movement of robot arm on linear paths from actual position</td></tr>
+<tr><td>2204</td><td><b>MovePickPlaceDirect</b></td><td>Commands interpolated movement of robot arm on a partly undefined path from actual position</td></tr>
+<tr><td>2300</td><td><b>ActivateConveyorTracking</b></td><td>Activate conveyor tracking mode</td></tr>
+<tr><td>2302</td><td><b>RedefineTrackingPos</b></td><td>Redefine tracking position for conveyor tracking</td></tr>
+<tr><td>2303</td><td><b>SyncToConveyor</b></td><td>Synchronize robot with conveyor</td></tr>
+<tr><td>2301</td><td><b>ConfigureConveyor</b></td><td>Configure conveyor parameters</td></tr>
+<tr><td>2502</td><td><b>MoveSuperImposed</b></td><td>Activate superimposed motion of TCP to defined motion</td></tr>
+<tr><td>2503</td><td><b>MoveSuperImposedDynamic</b></td><td>Activate superimposed motion of TCP to defined motion</td></tr>
+<tr><td>6100</td><td><b>ReadDigitalInputs</b></td><td>Read digital input and output group of RC</td></tr>
+<tr><td>6101</td><td><b>ReadDigitalOutputs</b></td><td>Read digital output group of RC</td></tr>
+<tr><td>6104</td><td><b>WriteDigitalOutputs</b></td><td>Write digital output group of RC</td></tr>
+<tr><td>6102</td><td><b>ReadIntegers</b></td><td>Read integer values on RC</td></tr>
+<tr><td>6103</td><td><b>ReadReals</b></td><td>Read real values on RC</td></tr>
+<tr><td>6105</td><td><b>WriteIntegers</b></td><td>Write integer values on RC</td></tr>
+<tr><td>6106</td><td><b>WriteReals</b></td><td>Write real values on RC</td></tr>
+<tr><td>2402</td><td><b>MoveLinearCam</b></td><td>Set trigger in defined position of path (L = Linear Path) (cartesian) switch periphery.</td></tr>
+<tr><td>2401</td><td><b>MoveDirectCam</b></td><td>Set a trigger in a defined position of a path. (PTP)</td></tr>
+<tr><td>2400</td><td><b>MoveCircularCam</b></td><td>Set a trigger in a defined position of a circular path</td></tr>
+<tr><td>6107</td><td><b>ReadAnalogInput</b></td><td>Read analog input of RC</td></tr>
+<tr><td>6108</td><td><b>ReadAnalogOutput</b></td><td>Read analog output of RC</td></tr>
+<tr><td>6109</td><td><b>WriteAnalogOutput</b></td><td>Write analog output of RC</td></tr>
+<tr><td>6001</td><td><b>MeasuringInput</b></td><td>Capture trigger Position, measuring input</td></tr>
+<tr><td>6000</td><td><b>AbortMeasuringInput</b></td><td>Abort triggering of Position, measuring input</td></tr>
+<tr><td>3004</td><td><b>SetTriggerRegister</b></td><td>Trigger "Actions" based on I/O related events (e.g. change of DI’s state)</td></tr>
+<tr><td>3002</td><td><b>SetTriggerLimit</b></td><td>Trigger "Actions" based on physical events (e.g. force limit reached)</td></tr>
+<tr><td>3005</td><td><b>SetTriggerUser</b></td><td>Trigger "Actions" based on physical events (e.g. force limit reached)</td></tr>
+<tr><td>3001</td><td><b>SetTriggerError</b></td><td>Trigger "Actions" based on incoming error event</td></tr>
+<tr><td>3000</td><td><b>ReactAtTrigger</b></td><td>"Action" that initiates specified events when triggered</td></tr>
+<tr><td>3006</td><td><b>WaitForTrigger</b></td><td>Wait to process next command in sequence until trigger signal is received</td></tr>
+<tr><td>5109</td><td><b>ReadSystemVariable</b></td><td>Read specific parameter of the robot</td></tr>
+<tr><td>5206</td><td><b>WriteSystemVariable</b></td><td>Change value of specific vendor parameter</td></tr>
+<tr><td>7203</td><td><b>CalculateForwardKinematic</b></td><td>Calculate Forward Kinematic</td></tr>
+<tr><td>7204</td><td><b>CalculateInverseKinematic</b></td><td>Calculate Inverse Kinematic</td></tr>
+<tr><td>7200</td><td><b>CalculateCartesianPosition</b></td><td>Calculate cartesian position from existing cartesian position</td></tr>
+<tr><td>7202</td><td><b>CalculateTool</b></td><td>Calculate tool (TCP) with four-point method</td></tr>
+<tr><td>7201</td><td><b>CalculateFrame</b></td><td>Calculate frame with three-point method</td></tr>
+<tr><td>7000</td><td><b>ActivateNextCommand</b></td><td>Cancel currently active move command and continue with the next buffered command</td></tr>
+<tr><td>7205</td><td><b>ShiftPosition</b></td><td>Transform a defined position in space</td></tr>
+<tr><td>3003</td><td><b>SetTriggerMotion</b></td><td>Trigger an action based on a motion-related parameter (e.g. progress of trajectory)</td></tr>
+<tr><td>7100</td><td><b>OpenBrake</b></td><td>Release robot arm’s brakes</td></tr>
+<tr><td>7001</td><td><b>CallSubprogram</b></td><td>Call subprogram stored in RC from PLC</td></tr>
+<tr><td>2</td><td><b>WriteCallSubprogramCyclic</b></td><td>Writes cyclic data of called subprogram</td></tr>
+<tr><td>3</td><td><b>ReadCallSubprogramCyclic</b></td><td>Reads cyclic data of called subprogram</td></tr>
+<tr><td>7008</td><td><b>StopSubprogram</b></td><td>Stops an active subprogram</td></tr>
+<tr><td>7401</td><td><b>PathAccuracyMode</b></td><td>Switch path mode between high and low accuracy</td></tr>
+<tr><td>7400</td><td><b>AvoidSingularity</b></td><td>Activate/Deactivate functionality to avoid singularities</td></tr>
+<tr><td>7301</td><td><b>ForceControl</b></td><td>Enables the RC to apply user-defined force/torque through RA’s TCP movement</td></tr>
+<tr><td>7302</td><td><b>ForceLimit</b></td><td>Commands specified reaction from RA when defined force/torque detected</td></tr>
+<tr><td>5110</td><td><b>ReadActualForce</b></td><td>Read actual force/torque at TCP</td></tr>
+<tr><td>7101</td><td><b>BrakeTest</b></td><td>Activate robot cycle brake test and give feedback to PLC</td></tr>
+<tr><td>7300</td><td><b>SoftSwitchTCP</b></td><td>Push robot: Robot calculates opposite vector and moves slowly in that direction</td></tr>
+<tr><td>2600</td><td><b>CreateSpline</b></td><td>Create spline on RC from positions stored in PLC</td></tr>
+<tr><td>2601</td><td><b>DeleteSpline</b></td><td>Delete spline previously created on RC</td></tr>
+<tr><td>2603</td><td><b>MoveSpline</b></td><td>Move spline previously created on RC</td></tr>
+<tr><td>2602</td><td><b>DynamicSpline</b></td><td>Create and move spline on RC simultaneously</td></tr>
+<tr><td>7006</td><td><b>LoadMeasurementAutomatic</b></td><td>Automatic detection of load data</td></tr>
+<tr><td>7007</td><td><b>LoadMeasurementSequential</b></td><td>Sequential detection of load data</td></tr>
+<tr><td>7003</td><td><b>CollisionDetection</b></td><td>Turn on/off the collision detection</td></tr>
+<tr><td>7002</td><td><b>FreeDrive</b></td><td>Move the robot axes by hand</td></tr>
+<tr><td>7004</td><td><b>UnitMeasurement</b></td><td>Measure the length of objects in the cartesian space, execution time for specified section of a job or signal output time of a specified signal</td></tr>
+<tr><td>2109</td><td><b>MoveLinearAbsoluteJ</b></td><td>ST-FIX F35: spec 6.3.12 Type 2109 (missing in the library)</td></tr>
+<tr><td>9003</td><td><b>CreateServerLog</b></td><td>ST-FIX F108: create a server log on the RC (spec 6.2.5)</td></tr>
+<tr><td>9004</td><td><b>ReadServerLog</b></td><td>ST-FIX F108: read a server log from the RC (spec 6.2.6)</td></tr>
+<tr><td>7009</td><td><b>ReadSafeReferencePosition</b></td><td>ST-FIX F109: read the safe reference position of the RC (spec 6.5.38)</td></tr>
+<tr><td>7010</td><td><b>SafeReferencing</b></td><td>ST-FIX F109: execute the safe referencing process on the RC (spec 6.5.39)</td></tr>
+</table>
 
 In Python: `from srci.types import CmdType`, e.g. `CmdType.RobotTask`.
 

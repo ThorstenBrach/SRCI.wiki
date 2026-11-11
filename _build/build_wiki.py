@@ -179,6 +179,39 @@ def header(title: str, width: float) -> str:
     return title.replace("<br>", " ")
 
 
+def md_html(md: str) -> str:
+    """Inline Markdown of a table cell as HTML (Markdown is not parsed inside an HTML table)."""
+    codes: list[str] = []
+
+    def keep(m: re.Match[str]) -> str:
+        codes.append(m.group(1))
+        return f"\x01{len(codes) - 1}\x01"
+
+    s = re.sub(r"`([^`]*)`", keep, md)
+    s = re.sub(r"(?<!\\)\[([^\]]*)\]\(([^)\s]+)\)", r'<a href="\2">\1</a>', s)
+    s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
+    s = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<i>\1</i>", s)
+    s = s.replace("\\|", "|").replace("\\[", "&#91;")
+    return re.sub(
+        "\x01(\\d+)\x01", lambda m: "<code>" + codes[int(m.group(1))].replace("<", "&lt;").replace(">", "&gt;") + "</code>", s
+    )
+
+
+def html_table(cols: list[tuple[str, int | None]], rows: list[list[str]]) -> list[str]:
+    """A table with fixed widths of the columns (all but the last), so that all tables of a kind
+    line up on every page. GitHub keeps the width attribute of table cells, but not CSS; the
+    last column takes the rest of the page."""
+    # the last column gets the rest of the wiki content width (881 px at a 1280 px window, minus
+    # 26 px padding per cell), so that also short tables span the whole width; on a smaller window
+    # the browser shrinks the columns
+    rest = max(160, 870 - sum(w or 0 for _, w in cols) - 27 * len(cols))
+    cols = [(t, w if w else rest) for t, w in cols]
+    head = "".join(f'<th width="{w}">{t}</th>' for t, w in cols)
+    out = ["<table>", f"<tr>{head}</tr>"]
+    out += ["<tr>" + "".join(f"<td>{md_html(c)}</td>" for c in r) + "</tr>" for r in rows]
+    return [*out, "</table>"]
+
+
 class Columns:
     """Widths of the columns of all tables of one page."""
 
@@ -394,9 +427,7 @@ class Wiki:
                 "",
                 f"## {profile}",
                 "",
-                f"| {header('Function', w['function'])} | {header('Block', w['block'])} | {header('Description', w['description'])} |",
-                "|---|---|---|",
-                *[f"| {n} | {b} | {d} |" for n, b, d in rows],
+                *html_table([("Function", 220), ("Block", 260), ("Description", None)], [list(r) for r in rows]),
                 "",
             ]
         return "\n".join(out)
@@ -415,12 +446,8 @@ class Wiki:
             cols.see("value", row["value"], cap=260)
             rows.append(row)
         w = cols.widths(["name", "type", "value", "description"])
-        out = [
-            f"| {header('Name', w['name'])} | {header('Type', w['type'])} | {header('Value', w['value'])} | {header('Description', w['description'])} |",
-            "|---|---|---|---|",
-        ]
-        out += [f"| {r['name']} | {r['type']} | {r['value']} | {r['description']} |" for r in rows]
-        return "\n".join(out)
+        head = [("Name", 260), ("Type", 150), ("Value", 150), ("Description", None)]
+        return "\n".join(html_table(head, [[r["name"], r["type"], r["value"], r["description"]] for r in rows]))
 
     def function_doc(self, f: Pou) -> str:
         if f.name in self.function_docs:
@@ -453,9 +480,7 @@ class Wiki:
             if not row["description"]:
                 self.problems.append(f"{f.name}: function without description (_src/functions.json)")
         w = cols.widths(["function", "description"])
-        out = [f"| {header('Function', w['function'])} | {header('Description', w['description'])} |", "|---|---|"]
-        out += [f"| {r['function']} | {r['description']} |" for r in rows]
-        return "\n".join(out)
+        return "\n".join(html_table([("Function", 380), ("Description", None)], [[r["function"], r["description"]] for r in rows]))
 
     ID_ENUMS = {"error": "RobotLibraryErrorIdEnum", "warning": "RobotLibraryWarningIdEnum", "info": "RobotLibraryInfoIdEnum"}
 
@@ -531,27 +556,28 @@ class Wiki:
             cols.see("code", f"`{shown}`")
             cols.see("name", f"`{name}`", cap=330)
         with_remedy = kind in ("error", "warning")
-        w = cols.widths(["code", "name"])
-        head = f"| {header('Code', w['code'])} | {header('Name and meaning', w['name'])} |"
+        head: list[tuple[str, int | None]] = [("Code", 80), ("Meaning", 340 if with_remedy else None)]
         if with_remedy:
-            head += " What to do |"
-        out = [head, "|---|---|---|" if with_remedy else "|---|---|"]
+            head.append(("What to do", None))
+        table = html_table(head, [])[:-1]  # header row only
         for _, shown, name, origin, meaning, where in rows:
-            text = f"`{name}`<br>" + cell(meaning.rstrip(".") + ".")
-            if origin:
-                text = f"`{name}`<br>*{origin}:* " + cell(meaning.rstrip(".") + ".")
+            text = (f"*{origin}:* " if origin else "") + cell(meaning.rstrip(".") + ".")
             if where:
                 text += f"<br>*{cell(where)}*"
-            line = f"| `{shown}` | {text} |"
+            cells = [text]
             if with_remedy:
                 todo = self.remedy_cell(name)
                 if not todo:
                     self.problems.append(f"{name}: no remedy in _src/remedies.json")
-                line += f" {todo} |"
-            out.append(line)
+                cells.append(todo)
+            # the names are up to 78 characters long: they get a line of their own over the text
+            # columns, so that the columns keep the same width in every table
+            table.append(f'<tr><td rowspan="2">{md_html(f"`{shown}`")}</td>'
+                         f'<td colspan="{len(cells)}">{md_html(f"`{name}`")}</td></tr>')  # fmt: skip
+            table.append("<tr>" + "".join(f"<td>{md_html(c)}</td>" for c in cells) + "</tr>")
         if not rows:
             self.problems.append(f"{{{{errors {kind} {' '.join(ranges)}}}}}: no IDs in this range")
-        return "\n".join(out)
+        return "\n".join([*table, "</table>"])
 
     # ------------------------------------------------------------ tables
 
@@ -563,43 +589,32 @@ class Wiki:
             return f"Results of the command, see [OutCmd](#{t.name.lower()})"
         return cell(v.doc)
 
-    PARAM_COLS = ["name", "type", "default", "description"]
-    PARAM_TITLES = {"name": "Name", "type": "Type", "default": "Default", "description": "Description"}
+    PARAM_COLS = ["name", "type", "description"]
+    # the same widths in every parameter and member table of the wiki (98 % of the names and types fit)
+    PARAM_HEAD = [("Name", 200), ("Type = default", 220), ("Description", None)]
 
     def param_rows(self, vs: list[Var], mo: dict[str, str], defaults: bool = True, member: bool = False) -> list[dict[str, str]]:
         rows = []
         for v in vs:
             m = mo.get(v.name, "")
+            d = self.default(v) if defaults else ""
             rows.append(
                 {
                     "name": f"**{v.name}**" + (f"&nbsp;<sup>{m}</sup>" if m else ""),
-                    "type": self.type_link(v.type),
-                    "default": (self.default(v) if defaults else "").replace("&nbsp;", ""),
+                    "type": self.type_link(v.type) + (f"<br>= {d}" if d else ""),
                     "description": cell(v.doc) if member else self.var_doc(v),
                 }
             )
         return rows
 
     def see_rows(self, cols: Columns, rows: list[dict[str, str]]) -> None:
-        for r in rows:
-            cols.see("name", r["name"])
-            cols.see("type", r["type"])
+        pass  # fixed widths, nothing to measure
 
-    def table(self, rows: list[dict[str, str]], widths: dict[str, float]) -> list[str]:
-        # the default column only where a row has a default (not for outputs)
-        cols = [c for c in self.PARAM_COLS if c != "default" or any(r["default"] for r in rows)]
-        out = [
-            "| " + " | ".join(self.PARAM_TITLES[c] for c in cols) + " |",
-            "|" + "|".join("---" for c in cols) + "|",
-        ]
-        out += ["| " + " | ".join(r[c] for c in cols) + " |" for r in rows]
-        return out
+    def table(self, rows: list[dict[str, str]], widths: dict[str, float] | None = None) -> list[str]:
+        return html_table(self.PARAM_HEAD, [[r[c] for c in self.PARAM_COLS] for r in rows])
 
     def member_table(self, t: DataType, mo: dict[str, str] | None = None) -> list[str]:
-        rows = self.param_rows(self.lib.members(t.name), mo or {}, member=True)
-        cols = Columns()
-        self.see_rows(cols, rows)
-        return self.table(rows, cols.widths(self.PARAM_COLS))
+        return self.table(self.param_rows(self.lib.members(t.name), mo or {}, member=True))
 
     # ------------------------------------------------------------ signal-time diagrams per block
 
@@ -861,7 +876,7 @@ class Wiki:
             "## Parameters",
             "",
             "The names are the same in Structured Text and in Python "
-            f"(`{name}().ParCmd.…`). Default: the start value of the block (¹ an enumeration without "
+            f"(`{name}().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without "
             "initial value starts with its value 0). <sup>M</sup> / <sup>O</sup> after the name: mandatory or "
             "optional for the robot controller according to the specification.",
             "",
@@ -959,9 +974,8 @@ class Wiki:
         lines += [
             "## Values",
             "",
-            "| Value | Name | Description |",
-            "|--:|---|---|",
-            *[f"| {e.value} | **{e.name}** | {cell(e.doc)} |" for e in t.values],
+            *html_table([("Value", 80), ("Name", 300), ("Description", None)],
+                        [[e.value, f"**{e.name}**", cell(e.doc)] for e in t.values]),  # fmt: skip
             "",
             f"In Python: `from srci.types import {t.name}`, e.g. `{t.name}.{t.values[0].name}`."
             if t.values
@@ -1027,25 +1041,25 @@ class Wiki:
 
     def type_rows(self, kind: str, types: list[DataType]) -> list[str]:
         if kind == "Structures":
-            return ["| Structure | Description |", "|---|---|"] + [
-                f"| [{t.name}]({self.type_page[t.name]}) | {cell(t.doc.splitlines()[0] if t.doc else '')} |" for t in types
-            ]
+            return html_table(
+                [("Structure", 300), ("Description", None)],
+                [[f"[{t.name}]({self.type_page[t.name]})", cell(t.doc.splitlines()[0] if t.doc else "")] for t in types],
+            )
         def values(t: DataType) -> str:
             names = [e.name for e in t.values]
             shown = ", ".join(names[:6]) + (f", … ({len(names)})" if len(names) > 6 else "")
             return shown or f"alias of `{t.base}`"
 
-        return ["| Enumeration | Base type | Values |", "|---|---|---|"] + [
-            f"| [{t.name}]({self.type_page[t.name]}) | `{t.base}` | {values(t)} |" for t in types
-        ]
+        return html_table(
+            [("Enumeration", 300), ("Base type", 100), ("Values", None)],
+            [[f"[{t.name}]({self.type_page[t.name]})", f"`{t.base}`", values(t)] for t in types],
+        )
 
     def fb_rows(self, fbs: list[Pou], group: bool) -> list[str]:
-        head = "| Function block |" + (" Group |" if group else "") + " Profile | Description |"
-        rows = [head, "|---|" + ("---|" if group else "") + "---|---|"]
-        for fb in fbs:
-            g = f" [{GROUP_TITLES.get(fb.folder[2], fb.folder[2])}]({self.fb_group_page(fb.folder[2])}) |" if group else ""
-            rows.append(f"| [{fb.name}]({self.fb_page[fb.name]}) |{g} {self.profile(fb.name)} | {cell(self.summary(fb))} |")
-        return rows
+        return html_table(
+            [("Function block", 300), ("Profile", 90), ("Description", None)],
+            [[f"[{fb.name}]({self.fb_page[fb.name]})", self.profile(fb.name), cell(self.summary(fb))] for fb in fbs],
+        )
 
     def index_pages(self) -> None:
         note = "<!-- GENERATED by _build/build_wiki.py - do not edit -->"
@@ -1124,7 +1138,8 @@ def check_links(root: Path) -> list[str]:
     problems = []
     for page in sorted(root.glob("*.md")):
         text = page.read_text(encoding="utf-8")
-        for target in re.findall(r"(?<!\\)\[[^\]]*\]\(([^)\s]+)\)", text) + re.findall(r'src="([^"]+)"', text):
+        targets = re.findall(r"(?<!\\)\[[^\]]*\]\(([^)\s]+)\)", text) + re.findall(r'src="([^"]+)"', text)
+        for target in targets + re.findall(r'href="([^"]+)"', text):
             if target.startswith(("http://", "https://", "#", "mailto:")):
                 continue
             name = target.split("#", 1)[0]

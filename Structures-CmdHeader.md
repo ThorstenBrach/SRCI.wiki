@@ -8,12 +8,13 @@
 
 ## Members
 
-| Name | Type | Default | Description |
-|---|---|---|---|
-| **CmdTyp** | [CmdType](Enumerations-CmdType) | `RobotTask`¹ | Type of command - For more information see chapter 5.6.4. |
-| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode) | `SEQUENCE_PRIMARY`¹ | Specifies target buffer and processing behavior - For more information see chapter 5.6.4.5 |
-| **ParSeq** | [BYTE](Reference-ElementaryDataTypes) |  | Parameter Sequence, used to identify sets of CMD parameter |
-| **Priority** | [PriorityLevel](Enumerations-PriorityLevel) | `VERY_HIGH`¹ | Priority of this command |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>CmdTyp</b></td><td><a href="Enumerations-CmdType">CmdType</a><br>= <code>RobotTask</code>&nbsp;¹</td><td>Type of command - For more information see chapter 5.6.4.</td></tr>
+<tr><td><b>ExecMode</b></td><td><a href="Enumerations-ExecutionMode">ExecutionMode</a><br>= <code>SEQUENCE_PRIMARY</code>&nbsp;¹</td><td>Specifies target buffer and processing behavior - For more information see chapter 5.6.4.5</td></tr>
+<tr><td><b>ParSeq</b></td><td><a href="Reference-ElementaryDataTypes">BYTE</a></td><td>Parameter Sequence, used to identify sets of CMD parameter</td></tr>
+<tr><td><b>Priority</b></td><td><a href="Enumerations-PriorityLevel">PriorityLevel</a><br>= <code>VERY_HIGH</code>&nbsp;¹</td><td>Priority of this command</td></tr>
+</table>
 
 ---
 

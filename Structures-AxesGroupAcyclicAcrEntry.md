@@ -8,13 +8,14 @@
 
 ## Members
 
-| Name | Type | Default | Description |
-|---|---|---|---|
-| **UniqueID** | [UINT](Reference-ElementaryDataTypes) |  | Unique indentifier |
-| **State** | [ActiveCommandRegisterState](Enumerations-ActiveCommandRegisterState) | `IS_FREE`¹ | State of the command entry |
-| **Command** | ARRAY[1..2] OF<br>[AxesGroupAcyclicAcrEntryCmdBuffer](Structures-AxesGroupAcyclicAcrEntryCmdBuffer) |  | Command data ( 1 = DataToSend 2 = DataInBuffer ) |
-| **Response** | ARRAY[1..2] OF<br>[AxesGroupAcyclicAcrEntryRspBuffer](Structures-AxesGroupAcyclicAcrEntryRspBuffer) |  | response data ( 1 = DataRecv 2 = DataInRecvBuffer ) |
-| **pCommandFB** | `POINTER TO RobotLibraryBaseFB` |  | Pointer to the corresponding command-FB to enable a callback mechanism |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>UniqueID</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td>Unique indentifier</td></tr>
+<tr><td><b>State</b></td><td><a href="Enumerations-ActiveCommandRegisterState">ActiveCommandRegisterState</a><br>= <code>IS_FREE</code>&nbsp;¹</td><td>State of the command entry</td></tr>
+<tr><td><b>Command</b></td><td>ARRAY[1..2] OF<br><a href="Structures-AxesGroupAcyclicAcrEntryCmdBuffer">AxesGroupAcyclicAcrEntryCmdBuffer</a></td><td>Command data ( 1 = DataToSend 2 = DataInBuffer )</td></tr>
+<tr><td><b>Response</b></td><td>ARRAY[1..2] OF<br><a href="Structures-AxesGroupAcyclicAcrEntryRspBuffer">AxesGroupAcyclicAcrEntryRspBuffer</a></td><td>response data ( 1 = DataRecv 2 = DataInRecvBuffer )</td></tr>
+<tr><td><b>pCommandFB</b></td><td><code>POINTER TO RobotLibraryBaseFB</code></td><td>Pointer to the corresponding command-FB to enable a callback mechanism</td></tr>
+</table>
 
 ---
 

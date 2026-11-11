@@ -8,11 +8,12 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **STOP_JOB_ID** | 0: Stop via JobID (default) TargetID is interpreted as JobID All instances of the defined JobID are stopped |
-| 1 | **STOP_INSTANCE_ID** | 1: Stop via InstanceID TargetID is interpreted as InstanceID The instance of the defined InstanceID is stopped |
-| 2 | **STOP_ALL_SUBPROGRAMS** | 2: Stop all subprograms All subprograms independent of the input parameter value of TargetID are stopped |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>STOP_JOB_ID</b></td><td>0: Stop via JobID (default) TargetID is interpreted as JobID All instances of the defined JobID are stopped</td></tr>
+<tr><td>1</td><td><b>STOP_INSTANCE_ID</b></td><td>1: Stop via InstanceID TargetID is interpreted as InstanceID The instance of the defined InstanceID is stopped</td></tr>
+<tr><td>2</td><td><b>STOP_ALL_SUBPROGRAMS</b></td><td>2: Stop all subprograms All subprograms independent of the input parameter value of TargetID are stopped</td></tr>
+</table>
 
 In Python: `from srci.types import StopMode`, e.g. `StopMode.STOP_JOB_ID`.
 

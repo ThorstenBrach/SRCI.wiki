@@ -8,10 +8,11 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **BUFFER** | The current movement command as well as all stored movements are executed as programmed. The new motion command is queued in the motion buffer. |
-| 1 | **ABORT** | The current movement command is aborted. All buffered motion movements are discarded. The new target position is approached, depending on the motion command. |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>BUFFER</b></td><td>The current movement command as well as all stored movements are executed as programmed. The new motion command is queued in the motion buffer.</td></tr>
+<tr><td>1</td><td><b>ABORT</b></td><td>The current movement command is aborted. All buffered motion movements are discarded. The new target position is approached, depending on the motion command.</td></tr>
+</table>
 
 In Python: `from srci.types import AbortingMode`, e.g. `AbortingMode.BUFFER`.
 

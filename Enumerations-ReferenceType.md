@@ -8,10 +8,11 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **TOOL** | Distance is applied in the Tool coordinate system. The setting of the parameter FrameNo will be ignored. |
-| 1 | **FRAME** | Distance is applied in the Frame coordinate system. The settings of the ToolNo are also effective and must be considered. |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>TOOL</b></td><td>Distance is applied in the Tool coordinate system. The setting of the parameter FrameNo will be ignored.</td></tr>
+<tr><td>1</td><td><b>FRAME</b></td><td>Distance is applied in the Frame coordinate system. The settings of the ToolNo are also effective and must be considered.</td></tr>
+</table>
 
 In Python: `from srci.types import ReferenceType`, e.g. `ReferenceType.TOOL`.
 

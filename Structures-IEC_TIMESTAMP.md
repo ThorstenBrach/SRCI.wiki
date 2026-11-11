@@ -8,10 +8,11 @@
 
 ## Members
 
-| Name | Type | Description |
-|---|---|---|
-| **IEC_DATE** | [IEC_DATE](Structures-IEC_DATE) | Date |
-| **IEC_TIME** | [IEC_TIME](Structures-IEC_TIME) | Time |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>IEC_DATE</b></td><td><a href="Structures-IEC_DATE">IEC_DATE</a></td><td>Date</td></tr>
+<tr><td><b>IEC_TIME</b></td><td><a href="Structures-IEC_TIME">IEC_TIME</a></td><td>Time</td></tr>
+</table>
 
 ---
 

@@ -8,14 +8,15 @@
 
 ## Members
 
-| Name | Type | Default | Description |
-|---|---|---|---|
-| **SRCIVersion** | [VersionStruct](Structures-VersionStruct) |  | Version of SRCI specification Bit 0-4 : Minor version = Features        (0..31) Bit 5-7 : Major version = Breaking change (0..07) |
-| **LifeSign** | [BYTE](Reference-ElementaryDataTypes) |  | Connection alive signal |
-| **Reserved** | [BYTE](Reference-ElementaryDataTypes) |  | Reserved byte |
-| **TelegramState** | [TelegramState](Enumerations-TelegramState) | `UNDEFINED`¹ | Initialization and Telegram control state |
-| **StatusRobotArm** | [RaStatusWord](Structures-RaStatusWord) |  | Combination of various RA related states. |
-| **Override** | [UINT](Reference-ElementaryDataTypes) |  | Actual override in percentage encoding |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>SRCIVersion</b></td><td><a href="Structures-VersionStruct">VersionStruct</a></td><td>Version of SRCI specification Bit 0-4 : Minor version = Features        (0..31) Bit 5-7 : Major version = Breaking change (0..07)</td></tr>
+<tr><td><b>LifeSign</b></td><td><a href="Reference-ElementaryDataTypes">BYTE</a></td><td>Connection alive signal</td></tr>
+<tr><td><b>Reserved</b></td><td><a href="Reference-ElementaryDataTypes">BYTE</a></td><td>Reserved byte</td></tr>
+<tr><td><b>TelegramState</b></td><td><a href="Enumerations-TelegramState">TelegramState</a><br>= <code>UNDEFINED</code>&nbsp;¹</td><td>Initialization and Telegram control state</td></tr>
+<tr><td><b>StatusRobotArm</b></td><td><a href="Structures-RaStatusWord">RaStatusWord</a></td><td>Combination of various RA related states.</td></tr>
+<tr><td><b>Override</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td>Actual override in percentage encoding</td></tr>
+</table>
 
 ---
 

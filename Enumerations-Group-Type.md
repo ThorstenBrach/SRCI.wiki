@@ -4,16 +4,17 @@
 
 [Enumerations](Reference-Enumerations) › Types
 
-| Enumeration | Base type | Values |
-|---|---|---|
-| [AreaType](Enumerations-AreaType) | `USINT` | AXES, BOX, CYLINDER, SPHERE |
-| [AxesGroupParameterCmdEntries](Enumerations-AxesGroupParameterCmdEntries) | `UINT` | RobotTask, ReadRobotData, EnableRobot, GroupReset, ReadActualPosition, ReadActualPositionCyclic, … (115) |
-| [CmdType](Enumerations-CmdType) | `UINT` | RobotTask, ReadRobotData, EnableRobot, GroupReset, ReadActualPosition, ReadActualPositionCyclic, … (119) |
-| [ConveyorType](Enumerations-ConveyorType) | `USINT` | LINEAR_CONVEYOR_TRACKING, CIRCULAR_CONVEYOR_TRACKING |
-| [DataType](Enumerations-DataType) | `USINT` | TYPE_BOOL, TYPE_BYTE, TYPE_WORD, TYPE_DWORD, TYPE_SINT, TYPE_USINT, … (13) |
-| [MessageType](Enumerations-MessageType) | `USINT` | RI, RC, RA, CMD |
-| [ReferenceType](Enumerations-ReferenceType) | `USINT` | TOOL, FRAME |
-| [UnitType](Enumerations-UnitType) | `USINT` | VOLT, AMPERE |
+<table>
+<tr><th width="300">Enumeration</th><th width="100">Base type</th><th width="389">Values</th></tr>
+<tr><td><a href="Enumerations-AreaType">AreaType</a></td><td><code>USINT</code></td><td>AXES, BOX, CYLINDER, SPHERE</td></tr>
+<tr><td><a href="Enumerations-AxesGroupParameterCmdEntries">AxesGroupParameterCmdEntries</a></td><td><code>UINT</code></td><td>RobotTask, ReadRobotData, EnableRobot, GroupReset, ReadActualPosition, ReadActualPositionCyclic, … (115)</td></tr>
+<tr><td><a href="Enumerations-CmdType">CmdType</a></td><td><code>UINT</code></td><td>RobotTask, ReadRobotData, EnableRobot, GroupReset, ReadActualPosition, ReadActualPositionCyclic, … (119)</td></tr>
+<tr><td><a href="Enumerations-ConveyorType">ConveyorType</a></td><td><code>USINT</code></td><td>LINEAR_CONVEYOR_TRACKING, CIRCULAR_CONVEYOR_TRACKING</td></tr>
+<tr><td><a href="Enumerations-DataType">DataType</a></td><td><code>USINT</code></td><td>TYPE_BOOL, TYPE_BYTE, TYPE_WORD, TYPE_DWORD, TYPE_SINT, TYPE_USINT, … (13)</td></tr>
+<tr><td><a href="Enumerations-MessageType">MessageType</a></td><td><code>USINT</code></td><td>RI, RC, RA, CMD</td></tr>
+<tr><td><a href="Enumerations-ReferenceType">ReferenceType</a></td><td><code>USINT</code></td><td>TOOL, FRAME</td></tr>
+<tr><td><a href="Enumerations-UnitType">UnitType</a></td><td><code>USINT</code></td><td>VOLT, AMPERE</td></tr>
+</table>
 
 ---
 

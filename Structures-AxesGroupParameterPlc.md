@@ -8,10 +8,11 @@
 
 ## Members
 
-| Name | Type | Description |
-|---|---|---|
-| **Parameter** | [AxesGroupParameterPlcParameter](Structures-AxesGroupParameterPlcParameter) | Parameter |
-| **OptionalCyclic** | [AxesGroupParameterPlcOptionalCyclic](Structures-AxesGroupParameterPlcOptionalCyclic) | Optional cyclic |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>Parameter</b></td><td><a href="Structures-AxesGroupParameterPlcParameter">AxesGroupParameterPlcParameter</a></td><td>Parameter</td></tr>
+<tr><td><b>OptionalCyclic</b></td><td><a href="Structures-AxesGroupParameterPlcOptionalCyclic">AxesGroupParameterPlcOptionalCyclic</a></td><td>Optional cyclic</td></tr>
+</table>
 
 ---
 

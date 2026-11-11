@@ -8,8 +8,9 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+</table>
 
 
 

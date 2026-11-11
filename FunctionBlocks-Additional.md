@@ -4,27 +4,28 @@
 
 [Function blocks](Reference-FunctionBlocks) › Additional
 
-| Function block | Profile | Description |
-|---|---|---|
-| [MC_AbortMeasuringInputFB](FunctionBlocks-Additional-MC_AbortMeasuringInputFB) | Optional | Stops a measuring input that was started with MC_MeasuringInputFB before it has captured a position. |
-| [MC_ActivateNextCommandFB](FunctionBlocks-Additional-MC_ActivateNextCommandFB) | Extended | Ends the active motion at once and lets the robot continue with the next command in the buffer. |
-| [MC_AvoidSingularityFB](FunctionBlocks-Additional-MC_AvoidSingularityFB) | Optional | Chooses how the robot passes singular poses while the block is enabled. |
-| [MC_BrakeTestFB](FunctionBlocks-Additional-MC_BrakeTestFB) | Optional | Runs the brake test of the robot and reports the result of every tested axis. |
-| [MC_CallSubprogramFB](FunctionBlocks-Additional-MC_CallSubprogramFB) | Extended | Starts a program of the robot vendor on the robot controller and exchanges data with it. |
-| [MC_CollisionDetectionFB](FunctionBlocks-Additional-MC_CollisionDetectionFB) | Optional | Switches the collision detection of the robot on or off and sets its sensitivity. |
-| [MC_ExchangeConfigurationFB](FunctionBlocks-Additional-MC_ExchangeConfigurationFB) | Core | Exchanges the basic configuration between PLC and robot controller during the start of the interface; used by the RobotTask. |
-| [MC_FreeDriveFB](FunctionBlocks-Additional-MC_FreeDriveFB) | Optional | Lets an operator guide the robot by hand while the block is enabled (T1 external, enabling switch pressed). |
-| [MC_MeasuringInputFB](FunctionBlocks-Additional-MC_MeasuringInputFB) | Optional | Latches the robot position at an edge of a digital input (touch probe). |
-| [MC_OpenBrakeFB](FunctionBlocks-Additional-MC_OpenBrakeFB) | Optional | Releases the brakes of selected axes while the block is enabled, e.g. to free a trapped part after a collision. |
-| [MC_PathAccuracyModeFB](FunctionBlocks-Additional-MC_PathAccuracyModeFB) | Optional | Runs the robot in a high path accuracy mode while the block is enabled. |
-| [MC_ReadCallSubprogramCyclicFB](FunctionBlocks-Additional-MC_ReadCallSubprogramCyclicFB) | Extended | Reads the cyclic data that a running subprogram sends to the PLC. |
-| [MC_ReadSafeReferencePositionFB](FunctionBlocks-Additional-MC_ReadSafeReferencePositionFB) | Optional | Reads one of the safe reference positions defined during the safety commissioning of the robot. |
-| [MC_SafeReferencingFB](FunctionBlocks-Additional-MC_SafeReferencingFB) | Optional | Moves the robot to a safe reference position so that the robot controller can validate the position. |
-| [MC_ShiftPositionFB](FunctionBlocks-Additional-MC_ShiftPositionFB) | Extended | Lets the robot controller mirror, rotate or shift a position without moving the robot. |
-| [MC_SoftSwitchTcpFB](FunctionBlocks-Additional-MC_SoftSwitchTcpFB) | Optional | Makes the standing robot compliant, so that it can be pushed by hand or by a part and stays where it is pushed. |
-| [MC_StopSubprogramFB](FunctionBlocks-Additional-MC_StopSubprogramFB) |  | Stops a running subprogram of the robot controller. |
-| [MC_UnitMeasurementFB](FunctionBlocks-Additional-MC_UnitMeasurementFB) | Optional | Measures a distance, a path length or a time on the robot controller between a start and a stop event. |
-| [MC_WriteCallSubprogramCyclicFB](FunctionBlocks-Additional-MC_WriteCallSubprogramCyclicFB) | Extended | Sends cyclic data from the PLC to a running subprogram. |
+<table>
+<tr><th width="300">Function block</th><th width="90">Profile</th><th width="399">Description</th></tr>
+<tr><td><a href="FunctionBlocks-Additional-MC_AbortMeasuringInputFB">MC_AbortMeasuringInputFB</a></td><td>Optional</td><td>Stops a measuring input that was started with MC_MeasuringInputFB before it has captured a position.</td></tr>
+<tr><td><a href="FunctionBlocks-Additional-MC_ActivateNextCommandFB">MC_ActivateNextCommandFB</a></td><td>Extended</td><td>Ends the active motion at once and lets the robot continue with the next command in the buffer.</td></tr>
+<tr><td><a href="FunctionBlocks-Additional-MC_AvoidSingularityFB">MC_AvoidSingularityFB</a></td><td>Optional</td><td>Chooses how the robot passes singular poses while the block is enabled.</td></tr>
+<tr><td><a href="FunctionBlocks-Additional-MC_BrakeTestFB">MC_BrakeTestFB</a></td><td>Optional</td><td>Runs the brake test of the robot and reports the result of every tested axis.</td></tr>
+<tr><td><a href="FunctionBlocks-Additional-MC_CallSubprogramFB">MC_CallSubprogramFB</a></td><td>Extended</td><td>Starts a program of the robot vendor on the robot controller and exchanges data with it.</td></tr>
+<tr><td><a href="FunctionBlocks-Additional-MC_CollisionDetectionFB">MC_CollisionDetectionFB</a></td><td>Optional</td><td>Switches the collision detection of the robot on or off and sets its sensitivity.</td></tr>
+<tr><td><a href="FunctionBlocks-Additional-MC_ExchangeConfigurationFB">MC_ExchangeConfigurationFB</a></td><td>Core</td><td>Exchanges the basic configuration between PLC and robot controller during the start of the interface; used by the RobotTask.</td></tr>
+<tr><td><a href="FunctionBlocks-Additional-MC_FreeDriveFB">MC_FreeDriveFB</a></td><td>Optional</td><td>Lets an operator guide the robot by hand while the block is enabled (T1 external, enabling switch pressed).</td></tr>
+<tr><td><a href="FunctionBlocks-Additional-MC_MeasuringInputFB">MC_MeasuringInputFB</a></td><td>Optional</td><td>Latches the robot position at an edge of a digital input (touch probe).</td></tr>
+<tr><td><a href="FunctionBlocks-Additional-MC_OpenBrakeFB">MC_OpenBrakeFB</a></td><td>Optional</td><td>Releases the brakes of selected axes while the block is enabled, e.g. to free a trapped part after a collision.</td></tr>
+<tr><td><a href="FunctionBlocks-Additional-MC_PathAccuracyModeFB">MC_PathAccuracyModeFB</a></td><td>Optional</td><td>Runs the robot in a high path accuracy mode while the block is enabled.</td></tr>
+<tr><td><a href="FunctionBlocks-Additional-MC_ReadCallSubprogramCyclicFB">MC_ReadCallSubprogramCyclicFB</a></td><td>Extended</td><td>Reads the cyclic data that a running subprogram sends to the PLC.</td></tr>
+<tr><td><a href="FunctionBlocks-Additional-MC_ReadSafeReferencePositionFB">MC_ReadSafeReferencePositionFB</a></td><td>Optional</td><td>Reads one of the safe reference positions defined during the safety commissioning of the robot.</td></tr>
+<tr><td><a href="FunctionBlocks-Additional-MC_SafeReferencingFB">MC_SafeReferencingFB</a></td><td>Optional</td><td>Moves the robot to a safe reference position so that the robot controller can validate the position.</td></tr>
+<tr><td><a href="FunctionBlocks-Additional-MC_ShiftPositionFB">MC_ShiftPositionFB</a></td><td>Extended</td><td>Lets the robot controller mirror, rotate or shift a position without moving the robot.</td></tr>
+<tr><td><a href="FunctionBlocks-Additional-MC_SoftSwitchTcpFB">MC_SoftSwitchTcpFB</a></td><td>Optional</td><td>Makes the standing robot compliant, so that it can be pushed by hand or by a part and stays where it is pushed.</td></tr>
+<tr><td><a href="FunctionBlocks-Additional-MC_StopSubprogramFB">MC_StopSubprogramFB</a></td><td></td><td>Stops a running subprogram of the robot controller.</td></tr>
+<tr><td><a href="FunctionBlocks-Additional-MC_UnitMeasurementFB">MC_UnitMeasurementFB</a></td><td>Optional</td><td>Measures a distance, a path length or a time on the robot controller between a start and a stop event.</td></tr>
+<tr><td><a href="FunctionBlocks-Additional-MC_WriteCallSubprogramCyclicFB">MC_WriteCallSubprogramCyclicFB</a></td><td>Extended</td><td>Sends cyclic data from the PLC to a running subprogram.</td></tr>
+</table>
 
 ---
 

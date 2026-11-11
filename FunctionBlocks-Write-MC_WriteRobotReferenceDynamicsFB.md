@@ -50,58 +50,63 @@ block sets which step, and what the start values 0.0 of the write blocks do (F12
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_WriteRobotReferenceDynamicsFB().ParCmd.…`). Default: the start value of the block (¹ an enumeration without initial value starts with its value 0). <sup>M</sup> / <sup>O</sup> after the name: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text and in Python (`MC_WriteRobotReferenceDynamicsFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). <sup>M</sup> / <sup>O</sup> after the name: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
-| Name | Type | Default | Description |
-|---|---|---|---|
-| **Execute**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) |  | Start of the command at the rising edge |
-| **Name**&nbsp;<sup>M</sup> | [STRING(80)](Reference-ElementaryDataTypes) |  | User defined command name |
-| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode) | `PARALLEL` | Execution Mode |
-| **Priority** | [PriorityLevel](Enumerations-PriorityLevel) | `NORMAL` | Priority |
-| **ParCmd** | [WriteRobotReferenceDynamicsParCmd](FunctionBlocks-Write-MC_WriteRobotReferenceDynamicsFB#writerobotreferencedynamicsparcmd) |  | Parameters of the command, see [ParCmd](#writerobotreferencedynamicsparcmd) |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>Execute</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Start of the command at the rising edge</td></tr>
+<tr><td><b>Name</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">STRING(80)</a></td><td>User defined command name</td></tr>
+<tr><td><b>ExecMode</b></td><td><a href="Enumerations-ExecutionMode">ExecutionMode</a><br>= <code>PARALLEL</code></td><td>Execution Mode</td></tr>
+<tr><td><b>Priority</b></td><td><a href="Enumerations-PriorityLevel">PriorityLevel</a><br>= <code>NORMAL</code></td><td>Priority</td></tr>
+<tr><td><b>ParCmd</b></td><td><a href="FunctionBlocks-Write-MC_WriteRobotReferenceDynamicsFB#writerobotreferencedynamicsparcmd">WriteRobotReferenceDynamicsParCmd</a></td><td>Parameters of the command, see <a href="#writerobotreferencedynamicsparcmd">ParCmd</a></td></tr>
+</table>
 
 ### In-outs
 
-| Name | Type | Description |
-|---|---|---|
-| **AxesGroup**&nbsp;<sup>M</sup> | [AxesGroup](Structures-AxesGroup) | Robot assignment of function |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>AxesGroup</b>&nbsp;<sup>M</sup></td><td><a href="Structures-AxesGroup">AxesGroup</a></td><td>Robot assignment of function</td></tr>
+</table>
 
 ### Outputs
 
-| Name | Type | Description |
-|---|---|---|
-| **Done**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | The command has been completed successfully |
-| **Busy**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | FB is being processed |
-| **CommandBuffered**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | Command is transferred and confirmed by the RC |
-| **CommandAborted** | [BOOL](Reference-ElementaryDataTypes) | The command was aborted by another command |
-| **CommandInterrupted** | [BOOL](Reference-ElementaryDataTypes) | TRUE, while command is interrupted during execution and can be continued. |
-| **OutCmd** | [WriteRobotReferenceDynamicsOutCmd](FunctionBlocks-Write-MC_WriteRobotReferenceDynamicsFB#writerobotreferencedynamicsoutcmd) | Results of the command, see [OutCmd](#writerobotreferencedynamicsoutcmd) |
-| **Error**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | An error occurred during the execution of the command |
-| **ErrorID**&nbsp;<sup>M</sup> | [WORD](Reference-ElementaryDataTypes) | ErrorID reported by RC for error identification according to Table 7-1 |
-| **ErrorIdEnum** | [RobotLibraryErrorIdEnum](Enumerations-RobotLibraryErrorIdEnum) |  |
-| **ErrorAddTxt** | [STRING(40)](Reference-ElementaryDataTypes) |  |
-| **WarningID** | [WORD](Reference-ElementaryDataTypes) | WarningID for warning identification reported during execution of command according to Table 7-3 |
-| **WarningIdEnum** | [RobotLibraryWarningIdEnum](Enumerations-RobotLibraryWarningIdEnum) |  |
-| **InfoID** | [WORD](Reference-ElementaryDataTypes) | InfoID for info identification reported during execution of command according to Table 7-5 |
-| **InfoIdEnum** | [RobotLibraryInfoIdEnum](Enumerations-RobotLibraryInfoIdEnum) |  |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>Done</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>The command has been completed successfully</td></tr>
+<tr><td><b>Busy</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>FB is being processed</td></tr>
+<tr><td><b>CommandBuffered</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Command is transferred and confirmed by the RC</td></tr>
+<tr><td><b>CommandAborted</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>The command was aborted by another command</td></tr>
+<tr><td><b>CommandInterrupted</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, while command is interrupted during execution and can be continued.</td></tr>
+<tr><td><b>OutCmd</b></td><td><a href="FunctionBlocks-Write-MC_WriteRobotReferenceDynamicsFB#writerobotreferencedynamicsoutcmd">WriteRobotReferenceDynamicsOutCmd</a></td><td>Results of the command, see <a href="#writerobotreferencedynamicsoutcmd">OutCmd</a></td></tr>
+<tr><td><b>Error</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>An error occurred during the execution of the command</td></tr>
+<tr><td><b>ErrorID</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>ErrorID reported by RC for error identification according to Table 7-1</td></tr>
+<tr><td><b>ErrorIdEnum</b></td><td><a href="Enumerations-RobotLibraryErrorIdEnum">RobotLibraryErrorIdEnum</a></td><td></td></tr>
+<tr><td><b>ErrorAddTxt</b></td><td><a href="Reference-ElementaryDataTypes">STRING(40)</a></td><td></td></tr>
+<tr><td><b>WarningID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>WarningID for warning identification reported during execution of command according to Table 7-3</td></tr>
+<tr><td><b>WarningIdEnum</b></td><td><a href="Enumerations-RobotLibraryWarningIdEnum">RobotLibraryWarningIdEnum</a></td><td></td></tr>
+<tr><td><b>InfoID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>InfoID for info identification reported during execution of command according to Table 7-5</td></tr>
+<tr><td><b>InfoIdEnum</b></td><td><a href="Enumerations-RobotLibraryInfoIdEnum">RobotLibraryInfoIdEnum</a></td><td></td></tr>
+</table>
 
 <a id="writerobotreferencedynamicsparcmd"></a>
 
 ### ParCmd: WriteRobotReferenceDynamicsParCmd
 
-| Name | Type | Description |
-|---|---|---|
-| **DynamicValues**&nbsp;<sup>M</sup> | [ReferenceDynamics](Structures-ReferenceDynamics) | Reference dynamics values according TO Table 6-134. |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>DynamicValues</b>&nbsp;<sup>M</sup></td><td><a href="Structures-ReferenceDynamics">ReferenceDynamics</a></td><td>Reference dynamics values according TO Table 6-134.</td></tr>
+</table>
 
 <a id="writerobotreferencedynamicsoutcmd"></a>
 
 ### OutCmd: WriteRobotReferenceDynamicsOutCmd
 
-| Name | Type | Description |
-|---|---|---|
-| **ReferenceDynamicValues** | [ReferenceDynamics](Structures-ReferenceDynamics) | Commanded reference dynamics values according to Table 6-134 |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>ReferenceDynamicValues</b></td><td><a href="Structures-ReferenceDynamics">ReferenceDynamics</a></td><td>Commanded reference dynamics values according to Table 6-134</td></tr>
+</table>
 
 <details><summary>Internal interface</summary>
 

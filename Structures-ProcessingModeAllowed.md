@@ -8,18 +8,19 @@
 
 ## Members
 
-| Name | Type | Description |
-|---|---|---|
-| **BUFFERED** | [BOOL](Reference-ElementaryDataTypes) | Command is buffered in sequence buffer and executed once |
-| **ABORTING** | [BOOL](Reference-ElementaryDataTypes) | Command is buffered in sequence buffer, aborts and empties previous commands in sequence buffer, and is executed once |
-| **PARALLEL** | [BOOL](Reference-ElementaryDataTypes) | Command is buffered in parallel buffer and executed once |
-| **CONTINUOUS** | [BOOL](Reference-ElementaryDataTypes) | Command is buffered in parallel buffer and executed repeatedly until deliberate deactivation by user |
-| **DEACTIVATE** | [BOOL](Reference-ElementaryDataTypes) | CMD execution is stopped and/or CMD is removed from the buffer |
-| **TRIGGER_BUFFERED** | [BOOL](Reference-ElementaryDataTypes) | Command is buffered in sequence buffer and executed once (Trigger based) |
-| **TRIGGER_ABORTING** | [BOOL](Reference-ElementaryDataTypes) | Command is buffered in sequence buffer, aborts and empties previous commands in sequence buffer, and is executed once (Trigger based) |
-| **TRIGGER_ONCE** | [BOOL](Reference-ElementaryDataTypes) | Command is buffered in parallel buffer and executed once (Trigger based) |
-| **TRIGGER_CONTINUOUS** | [BOOL](Reference-ElementaryDataTypes) | Command is buffered in parallel buffer and executed repeatedly until deliberate deactivation by user (Trigger based) |
-| **TRIGGER_MULTIPLE** | [BOOL](Reference-ElementaryDataTypes) | Command is buffered and executed multiple times when triggered. The CMD remains in the buffer until removed by the user. |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>BUFFERED</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Command is buffered in sequence buffer and executed once</td></tr>
+<tr><td><b>ABORTING</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Command is buffered in sequence buffer, aborts and empties previous commands in sequence buffer, and is executed once</td></tr>
+<tr><td><b>PARALLEL</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Command is buffered in parallel buffer and executed once</td></tr>
+<tr><td><b>CONTINUOUS</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Command is buffered in parallel buffer and executed repeatedly until deliberate deactivation by user</td></tr>
+<tr><td><b>DEACTIVATE</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>CMD execution is stopped and/or CMD is removed from the buffer</td></tr>
+<tr><td><b>TRIGGER_BUFFERED</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Command is buffered in sequence buffer and executed once (Trigger based)</td></tr>
+<tr><td><b>TRIGGER_ABORTING</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Command is buffered in sequence buffer, aborts and empties previous commands in sequence buffer, and is executed once (Trigger based)</td></tr>
+<tr><td><b>TRIGGER_ONCE</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Command is buffered in parallel buffer and executed once (Trigger based)</td></tr>
+<tr><td><b>TRIGGER_CONTINUOUS</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Command is buffered in parallel buffer and executed repeatedly until deliberate deactivation by user (Trigger based)</td></tr>
+<tr><td><b>TRIGGER_MULTIPLE</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Command is buffered and executed multiple times when triggered. The CMD remains in the buffer until removed by the user.</td></tr>
+</table>
 
 ---
 

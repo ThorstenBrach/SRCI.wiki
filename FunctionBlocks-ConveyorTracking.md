@@ -4,12 +4,13 @@
 
 [Function blocks](Reference-FunctionBlocks) › Conveyor tracking
 
-| Function block | Profile | Description |
-|---|---|---|
-| [MC_ActivateConveyorTrackingFB](FunctionBlocks-ConveyorTracking-MC_ActivateConveyorTrackingFB) | Optional | Switches conveyor tracking on while the block is enabled; the encoder is read by the robot controller or the PLC. |
-| [MC_ConfigureConveyorFB](FunctionBlocks-ConveyorTracking-MC_ConfigureConveyorFB) | Optional | Writes the configuration of a conveyor: origin, type and the zones in which the robot follows it. |
-| [MC_RedefineTrackingPosFB](FunctionBlocks-ConveyorTracking-MC_RedefineTrackingPosFB) | Optional | Tells the robot where a detected part lies on the conveyor and assigns it to a tracking frame. |
-| [MC_SyncToConveyorFB](FunctionBlocks-ConveyorTracking-MC_SyncToConveyorFB) | Optional | Synchronizes the robot with the part in a tracking frame, so that the following motions move with it. |
+<table>
+<tr><th width="300">Function block</th><th width="90">Profile</th><th width="399">Description</th></tr>
+<tr><td><a href="FunctionBlocks-ConveyorTracking-MC_ActivateConveyorTrackingFB">MC_ActivateConveyorTrackingFB</a></td><td>Optional</td><td>Switches conveyor tracking on while the block is enabled; the encoder is read by the robot controller or the PLC.</td></tr>
+<tr><td><a href="FunctionBlocks-ConveyorTracking-MC_ConfigureConveyorFB">MC_ConfigureConveyorFB</a></td><td>Optional</td><td>Writes the configuration of a conveyor: origin, type and the zones in which the robot follows it.</td></tr>
+<tr><td><a href="FunctionBlocks-ConveyorTracking-MC_RedefineTrackingPosFB">MC_RedefineTrackingPosFB</a></td><td>Optional</td><td>Tells the robot where a detected part lies on the conveyor and assigns it to a tracking frame.</td></tr>
+<tr><td><a href="FunctionBlocks-ConveyorTracking-MC_SyncToConveyorFB">MC_SyncToConveyorFB</a></td><td>Optional</td><td>Synchronizes the robot with the part in a tracking frame, so that the following motions move with it.</td></tr>
+</table>
 
 ---
 

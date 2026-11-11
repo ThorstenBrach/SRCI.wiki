@@ -49,70 +49,75 @@ F113, open).
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_SearchHardStopJFB().ParCmd.…`). Default: the start value of the block (¹ an enumeration without initial value starts with its value 0). <sup>M</sup> / <sup>O</sup> after the name: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text and in Python (`MC_SearchHardStopJFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). <sup>M</sup> / <sup>O</sup> after the name: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
-| Name | Type | Default | Description |
-|---|---|---|---|
-| **Execute**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) |  | Start of the command at the rising edge |
-| **Name**&nbsp;<sup>M</sup> | [STRING(80)](Reference-ElementaryDataTypes) |  | User defined command name |
-| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode) | `SEQUENCE_PRIMARY` | Execution Mode |
-| **Priority** | [PriorityLevel](Enumerations-PriorityLevel) | `NORMAL` | Priority |
-| **AbortingMode**&nbsp;<sup>M</sup> | [AbortingMode](Enumerations-AbortingMode) | `BUFFER`¹ | Parameter which determines the behavior towards the previously sent and still active or buffered commands |
-| **SequenceFlag**&nbsp;<sup>M</sup> | [SequenceFlag](Enumerations-SequenceFlag) | `PRIMARY_SEQUENCE` | Defines the target sequence in which the command will be executed |
-| **ParCmd** | [SearchHardStopJParCmd](FunctionBlocks-SearchHardstop-MC_SearchHardStopJFB#searchhardstopjparcmd) |  | Parameters of the command, see [ParCmd](#searchhardstopjparcmd) |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>Execute</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Start of the command at the rising edge</td></tr>
+<tr><td><b>Name</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">STRING(80)</a></td><td>User defined command name</td></tr>
+<tr><td><b>ExecMode</b></td><td><a href="Enumerations-ExecutionMode">ExecutionMode</a><br>= <code>SEQUENCE_PRIMARY</code></td><td>Execution Mode</td></tr>
+<tr><td><b>Priority</b></td><td><a href="Enumerations-PriorityLevel">PriorityLevel</a><br>= <code>NORMAL</code></td><td>Priority</td></tr>
+<tr><td><b>AbortingMode</b>&nbsp;<sup>M</sup></td><td><a href="Enumerations-AbortingMode">AbortingMode</a><br>= <code>BUFFER</code>&nbsp;¹</td><td>Parameter which determines the behavior towards the previously sent and still active or buffered commands</td></tr>
+<tr><td><b>SequenceFlag</b>&nbsp;<sup>M</sup></td><td><a href="Enumerations-SequenceFlag">SequenceFlag</a><br>= <code>PRIMARY_SEQUENCE</code></td><td>Defines the target sequence in which the command will be executed</td></tr>
+<tr><td><b>ParCmd</b></td><td><a href="FunctionBlocks-SearchHardstop-MC_SearchHardStopJFB#searchhardstopjparcmd">SearchHardStopJParCmd</a></td><td>Parameters of the command, see <a href="#searchhardstopjparcmd">ParCmd</a></td></tr>
+</table>
 
 ### In-outs
 
-| Name | Type | Description |
-|---|---|---|
-| **AxesGroup**&nbsp;<sup>M</sup> | [AxesGroup](Structures-AxesGroup) | Robot assignment of function |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>AxesGroup</b>&nbsp;<sup>M</sup></td><td><a href="Structures-AxesGroup">AxesGroup</a></td><td>Robot assignment of function</td></tr>
+</table>
 
 ### Outputs
 
-| Name | Type | Description |
-|---|---|---|
-| **Done**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | The command has been completed successfully |
-| **Busy**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | FB is being processed |
-| **CommandBuffered**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | Command is transferred and confirmed by the RC |
-| **Active**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | The command takes control of the motion of the according axis group |
-| **CommandAborted**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | The command was aborted by another command. |
-| **CommandInterrupted**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | TRUE, while command is interrupted during execution and can be continued |
-| **OutCmd** | [SearchHardStopJOutCmd](FunctionBlocks-SearchHardstop-MC_SearchHardStopJFB#searchhardstopjoutcmd) | Results of the command, see [OutCmd](#searchhardstopjoutcmd) |
-| **Error**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | An error occurred during the execution of the command |
-| **ErrorID**&nbsp;<sup>M</sup> | [WORD](Reference-ElementaryDataTypes) | ErrorID reported by RC for error identification according to Table 7-1 |
-| **ErrorIdEnum** | [RobotLibraryErrorIdEnum](Enumerations-RobotLibraryErrorIdEnum) |  |
-| **ErrorAddTxt** | [STRING(40)](Reference-ElementaryDataTypes) |  |
-| **WarningID**&nbsp;<sup>M</sup> | [WORD](Reference-ElementaryDataTypes) | WarningID for warning identification reported during execution of command according to Table 7-3 |
-| **WarningIdEnum** | [RobotLibraryWarningIdEnum](Enumerations-RobotLibraryWarningIdEnum) |  |
-| **InfoID** | [WORD](Reference-ElementaryDataTypes) | InfoID for info identification reported during execution of command according to Table 7-5 |
-| **InfoIdEnum** | [RobotLibraryInfoIdEnum](Enumerations-RobotLibraryInfoIdEnum) |  |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>Done</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>The command has been completed successfully</td></tr>
+<tr><td><b>Busy</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>FB is being processed</td></tr>
+<tr><td><b>CommandBuffered</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Command is transferred and confirmed by the RC</td></tr>
+<tr><td><b>Active</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>The command takes control of the motion of the according axis group</td></tr>
+<tr><td><b>CommandAborted</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>The command was aborted by another command.</td></tr>
+<tr><td><b>CommandInterrupted</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, while command is interrupted during execution and can be continued</td></tr>
+<tr><td><b>OutCmd</b></td><td><a href="FunctionBlocks-SearchHardstop-MC_SearchHardStopJFB#searchhardstopjoutcmd">SearchHardStopJOutCmd</a></td><td>Results of the command, see <a href="#searchhardstopjoutcmd">OutCmd</a></td></tr>
+<tr><td><b>Error</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>An error occurred during the execution of the command</td></tr>
+<tr><td><b>ErrorID</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>ErrorID reported by RC for error identification according to Table 7-1</td></tr>
+<tr><td><b>ErrorIdEnum</b></td><td><a href="Enumerations-RobotLibraryErrorIdEnum">RobotLibraryErrorIdEnum</a></td><td></td></tr>
+<tr><td><b>ErrorAddTxt</b></td><td><a href="Reference-ElementaryDataTypes">STRING(40)</a></td><td></td></tr>
+<tr><td><b>WarningID</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>WarningID for warning identification reported during execution of command according to Table 7-3</td></tr>
+<tr><td><b>WarningIdEnum</b></td><td><a href="Enumerations-RobotLibraryWarningIdEnum">RobotLibraryWarningIdEnum</a></td><td></td></tr>
+<tr><td><b>InfoID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>InfoID for info identification reported during execution of command according to Table 7-5</td></tr>
+<tr><td><b>InfoIdEnum</b></td><td><a href="Enumerations-RobotLibraryInfoIdEnum">RobotLibraryInfoIdEnum</a></td><td></td></tr>
+</table>
 
 <a id="searchhardstopjparcmd"></a>
 
 ### ParCmd: SearchHardStopJParCmd
 
-| Name | Type | Default | Description |
-|---|---|---|---|
-| **JointPosition**&nbsp;<sup>M</sup> | [RobotJointPosition](Structures-RobotJointPosition) |  | Absolute end position of the robot in Joint position. |
-| **DetectionMode**&nbsp;<sup>M</sup> | [DetectionMode](Enumerations-DetectionMode) | `TORQUE`¹ | Defines the type of collision detection, which parameter should be observed |
-| **DetectionVector**&nbsp;<sup>M</sup> | ARRAY[0..5] OF<br>[REAL](Reference-ElementaryDataTypes) |  | Additional parameter for the detection of an end position. Defines the limits for seven joints, where the robot stops when one of the limits is reached. Unit is depending on the "DetectionMode":<br>• Torque (default) \[Nm]  - Only positive values accepted<br>• Force \[N]              - Only positive values accepted<br>• Electrical current \[A] - Only positive values accepted<br>• Following Error \[mm]   - &gt;0: Robot stops when the following error reached positive limit<br>• &lt;0: Robot stops when the following error reaches the negative limit |
-| **VelocityRate**&nbsp;<sup>M</sup> | [REAL](Reference-ElementaryDataTypes) | `-1.0` | TCP velocity in % of nominal velocity<br>• &lt;0%: (default) - Use default velocity<br>• 0%:           - Use internal minimal velocity<br>• 100%:           - Use maximal reference velocity See chapter 5.5.7 Robot dynamics |
-| **AccelerationRate**&nbsp;<sup>M</sup> | [REAL](Reference-ElementaryDataTypes) | `-1.0` | Acceleration for movement in % of nominal acceleration<br>• &lt;0%: (default) - Use default acceleration<br>• 0%:           - Use internal minimal acceleration<br>• 100%:           - Use maximal reference acceleration See chapter 5.5.7 Robot dynamics |
-| **DecelerationRate**&nbsp;<sup>O</sup> | [REAL](Reference-ElementaryDataTypes) | `-1.0` | Deceleration for movement in % of nominal deceleration<br>• &lt;0%: (default) - Use default deceleration<br>• 0%:           - Use internal minimal deceleration<br>• 100%:           - Use maximal reference deceleration See chapter 5.5.7 Robot dynamics |
-| **JerkRate**&nbsp;<sup>O</sup> | [REAL](Reference-ElementaryDataTypes) | `-1.0` | Jerk of the movement in % of nominal jerk<br>• &lt;0%: (default) - Use default jerk<br>• 0%:           - Use internal minimal jerk<br>• 100%:           - Use maximal reference jerk See chapter 5.5.7 Robot dynamics |
-| **Manipulation**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) |  | Set TRUE to allow manipulation of this move command through superimposing functions. For more information see chapter 5.5.9.5 |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>JointPosition</b>&nbsp;<sup>M</sup></td><td><a href="Structures-RobotJointPosition">RobotJointPosition</a></td><td>Absolute end position of the robot in Joint position.</td></tr>
+<tr><td><b>DetectionMode</b>&nbsp;<sup>M</sup></td><td><a href="Enumerations-DetectionMode">DetectionMode</a><br>= <code>TORQUE</code>&nbsp;¹</td><td>Defines the type of collision detection, which parameter should be observed</td></tr>
+<tr><td><b>DetectionVector</b>&nbsp;<sup>M</sup></td><td>ARRAY[0..5] OF<br><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Additional parameter for the detection of an end position. Defines the limits for seven joints, where the robot stops when one of the limits is reached. Unit is depending on the "DetectionMode":<br>• Torque (default) &#91;Nm]  - Only positive values accepted<br>• Force &#91;N]              - Only positive values accepted<br>• Electrical current &#91;A] - Only positive values accepted<br>• Following Error &#91;mm]   - &gt;0: Robot stops when the following error reached positive limit<br>• &lt;0: Robot stops when the following error reaches the negative limit</td></tr>
+<tr><td><b>VelocityRate</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">REAL</a><br>= <code>-1.0</code></td><td>TCP velocity in % of nominal velocity<br>• &lt;0%: (default) - Use default velocity<br>• 0%:           - Use internal minimal velocity<br>• 100%:           - Use maximal reference velocity See chapter 5.5.7 Robot dynamics</td></tr>
+<tr><td><b>AccelerationRate</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">REAL</a><br>= <code>-1.0</code></td><td>Acceleration for movement in % of nominal acceleration<br>• &lt;0%: (default) - Use default acceleration<br>• 0%:           - Use internal minimal acceleration<br>• 100%:           - Use maximal reference acceleration See chapter 5.5.7 Robot dynamics</td></tr>
+<tr><td><b>DecelerationRate</b>&nbsp;<sup>O</sup></td><td><a href="Reference-ElementaryDataTypes">REAL</a><br>= <code>-1.0</code></td><td>Deceleration for movement in % of nominal deceleration<br>• &lt;0%: (default) - Use default deceleration<br>• 0%:           - Use internal minimal deceleration<br>• 100%:           - Use maximal reference deceleration See chapter 5.5.7 Robot dynamics</td></tr>
+<tr><td><b>JerkRate</b>&nbsp;<sup>O</sup></td><td><a href="Reference-ElementaryDataTypes">REAL</a><br>= <code>-1.0</code></td><td>Jerk of the movement in % of nominal jerk<br>• &lt;0%: (default) - Use default jerk<br>• 0%:           - Use internal minimal jerk<br>• 100%:           - Use maximal reference jerk See chapter 5.5.7 Robot dynamics</td></tr>
+<tr><td><b>Manipulation</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Set TRUE to allow manipulation of this move command through superimposing functions. For more information see chapter 5.5.9.5</td></tr>
+</table>
 
 <a id="searchhardstopjoutcmd"></a>
 
 ### OutCmd: SearchHardStopJOutCmd
 
-| Name | Type | Description |
-|---|---|---|
-| **RemainingDistance**&nbsp;<sup>O</sup> | [REAL](Reference-ElementaryDataTypes) | Distance-to-go of the current job.<br>• -1: No valid value because move command is not yet active (valid values are pending) or not supported by RC<br>• &gt;0: Actual distance between current and target position<br>• 0: Target position reached |
-| **Progress**&nbsp;<sup>O</sup> | [REAL](Reference-ElementaryDataTypes) | Percentage of already traversed distance of current job. If not supported : • -1 |
-| **InClamping**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | The robot arm has detected an obstruction and stopped the movement |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>RemainingDistance</b>&nbsp;<sup>O</sup></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Distance-to-go of the current job.<br>• -1: No valid value because move command is not yet active (valid values are pending) or not supported by RC<br>• &gt;0: Actual distance between current and target position<br>• 0: Target position reached</td></tr>
+<tr><td><b>Progress</b>&nbsp;<sup>O</sup></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Percentage of already traversed distance of current job. If not supported : • -1</td></tr>
+<tr><td><b>InClamping</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>The robot arm has detected an obstruction and stopped the movement</td></tr>
+</table>
 
 <details><summary>Internal interface</summary>
 

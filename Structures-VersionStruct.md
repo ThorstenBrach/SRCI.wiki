@@ -8,11 +8,12 @@
 
 ## Members
 
-| Name | Type | Description |
-|---|---|---|
-| **MajorVersion** | [USINT](Reference-ElementaryDataTypes) | Major version |
-| **MinorVersion** | [USINT](Reference-ElementaryDataTypes) | Minor version |
-| **PatchVersion** | [USINT](Reference-ElementaryDataTypes) | Patch version |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>MajorVersion</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Major version</td></tr>
+<tr><td><b>MinorVersion</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Minor version</td></tr>
+<tr><td><b>PatchVersion</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Patch version</td></tr>
+</table>
 
 ---
 

@@ -8,12 +8,13 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **NO_SYNCHRONIZATION** | No synchronization will be executed |
-| 1 | **CLIENT_TO_SERVER** | Server data will be overwritten immediately by client data |
-| 2 | **SERVER_TO_CLIENT** | Client data will be overwritten immediately by server data |
-| 3 | **AUTOMATIC** | Server or client data will be overwritten immediately by changed data |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>NO_SYNCHRONIZATION</b></td><td>No synchronization will be executed</td></tr>
+<tr><td>1</td><td><b>CLIENT_TO_SERVER</b></td><td>Server data will be overwritten immediately by client data</td></tr>
+<tr><td>2</td><td><b>SERVER_TO_CLIENT</b></td><td>Client data will be overwritten immediately by server data</td></tr>
+<tr><td>3</td><td><b>AUTOMATIC</b></td><td>Server or client data will be overwritten immediately by changed data</td></tr>
+</table>
 
 In Python: `from srci.types import SyncMode`, e.g. `SyncMode.NO_SYNCHRONIZATION`.
 

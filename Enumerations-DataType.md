@@ -8,21 +8,22 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 1 | **TYPE_BOOL** | BOOL |
-| 2 | **TYPE_BYTE** | BYTE |
-| 3 | **TYPE_WORD** | WORD |
-| 4 | **TYPE_DWORD** | DWORD |
-| 5 | **TYPE_SINT** | SINT |
-| 6 | **TYPE_USINT** | USINT |
-| 7 | **TYPE_INT** | INT |
-| 8 | **TYPE_UINT** | UINT |
-| 9 | **TYPE_DINT** | DINT |
-| 10 | **TYPE_UDINT** | UDINT |
-| 11 | **TYPE_REAL** | REAL |
-| 12 | **TYPE_CHAR** | CHAR |
-| 13 | **TYPE_CHAR_ARRAY** | CHAR_ARRAY |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>1</td><td><b>TYPE_BOOL</b></td><td>BOOL</td></tr>
+<tr><td>2</td><td><b>TYPE_BYTE</b></td><td>BYTE</td></tr>
+<tr><td>3</td><td><b>TYPE_WORD</b></td><td>WORD</td></tr>
+<tr><td>4</td><td><b>TYPE_DWORD</b></td><td>DWORD</td></tr>
+<tr><td>5</td><td><b>TYPE_SINT</b></td><td>SINT</td></tr>
+<tr><td>6</td><td><b>TYPE_USINT</b></td><td>USINT</td></tr>
+<tr><td>7</td><td><b>TYPE_INT</b></td><td>INT</td></tr>
+<tr><td>8</td><td><b>TYPE_UINT</b></td><td>UINT</td></tr>
+<tr><td>9</td><td><b>TYPE_DINT</b></td><td>DINT</td></tr>
+<tr><td>10</td><td><b>TYPE_UDINT</b></td><td>UDINT</td></tr>
+<tr><td>11</td><td><b>TYPE_REAL</b></td><td>REAL</td></tr>
+<tr><td>12</td><td><b>TYPE_CHAR</b></td><td>CHAR</td></tr>
+<tr><td>13</td><td><b>TYPE_CHAR_ARRAY</b></td><td>CHAR_ARRAY</td></tr>
+</table>
 
 In Python: `from srci.types import DataType`, e.g. `DataType.TYPE_BOOL`.
 

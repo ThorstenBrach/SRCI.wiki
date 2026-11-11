@@ -8,11 +8,12 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **PASSWORD_ONLY** | Password only (default) |
-| 1 | **USERNAME_AND_PASSWORD** | Username and Password |
-| 2 | **LEVEL_ID_AND_PASSWORD** | Level ID and Password |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>PASSWORD_ONLY</b></td><td>Password only (default)</td></tr>
+<tr><td>1</td><td><b>USERNAME_AND_PASSWORD</b></td><td>Username and Password</td></tr>
+<tr><td>2</td><td><b>LEVEL_ID_AND_PASSWORD</b></td><td>Level ID and Password</td></tr>
+</table>
 
 In Python: `from srci.types import LogonMode`, e.g. `LogonMode.PASSWORD_ONLY`.
 

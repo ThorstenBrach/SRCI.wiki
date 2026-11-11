@@ -8,10 +8,11 @@
 
 ## Members
 
-| Name | Type | Default | Description |
-|---|---|---|---|
-| **LowerLimit** | [REAL](Reference-ElementaryDataTypes) | `0` | Relates to AreaType Box, Cylinder and Sphere. Distance in negative Direction - Default 0 |
-| **UpperLimit** | [REAL](Reference-ElementaryDataTypes) | `0` | Relates to AreaType Box, Cylinder and Sphere. Distance in positive Direction - Default 0 |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>LowerLimit</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a><br>= <code>0</code></td><td>Relates to AreaType Box, Cylinder and Sphere. Distance in negative Direction - Default 0</td></tr>
+<tr><td><b>UpperLimit</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a><br>= <code>0</code></td><td>Relates to AreaType Box, Cylinder and Sphere. Distance in positive Direction - Default 0</td></tr>
+</table>
 
 ---
 

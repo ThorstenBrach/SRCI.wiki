@@ -4,12 +4,13 @@
 
 [Structures](Reference-Structures) › Axes
 
-| Structure | Description |
-|---|---|
-| [AxisExternalUnit](Structures-AxisExternalUnit) |  |
-| [AxisExternalUsed](Structures-AxisExternalUsed) |  |
-| [AxisJointUnit](Structures-AxisJointUnit) |  |
-| [AxisJointUsed](Structures-AxisJointUsed) |  |
+<table>
+<tr><th width="300">Structure</th><th width="516">Description</th></tr>
+<tr><td><a href="Structures-AxisExternalUnit">AxisExternalUnit</a></td><td></td></tr>
+<tr><td><a href="Structures-AxisExternalUsed">AxisExternalUsed</a></td><td></td></tr>
+<tr><td><a href="Structures-AxisJointUnit">AxisJointUnit</a></td><td></td></tr>
+<tr><td><a href="Structures-AxisJointUsed">AxisJointUsed</a></td><td></td></tr>
+</table>
 
 ---
 

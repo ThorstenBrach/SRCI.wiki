@@ -8,11 +8,12 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **NOT_INITIALIZED** | RI is not initialized |
-| 1 | **INITIALIZED** | Initialization finished successfully |
-| 2 | **SYNCHRONIZED** | Data between RC and PLC has been synchronized |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>NOT_INITIALIZED</b></td><td>RI is not initialized</td></tr>
+<tr><td>1</td><td><b>INITIALIZED</b></td><td>Initialization finished successfully</td></tr>
+<tr><td>2</td><td><b>SYNCHRONIZED</b></td><td>Data between RC and PLC has been synchronized</td></tr>
+</table>
 
 In Python: `from srci.types import RiState`, e.g. `RiState.NOT_INITIALIZED`.
 

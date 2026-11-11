@@ -8,14 +8,15 @@
 
 ## Members
 
-| Name | Type | Default | Description |
-|---|---|---|---|
-| **J1** | [AxisUnit](Enumerations-AxisUnit) | `DEG`¹ | Joint Axis 1 unit |
-| **J2** | [AxisUnit](Enumerations-AxisUnit) | `DEG`¹ | Joint Axis 2 unit |
-| **J3** | [AxisUnit](Enumerations-AxisUnit) | `DEG`¹ | Joint Axis 3 unit |
-| **J4** | [AxisUnit](Enumerations-AxisUnit) | `DEG`¹ | Joint Axis 4 unit |
-| **J5** | [AxisUnit](Enumerations-AxisUnit) | `DEG`¹ | Joint Axis 5 unit |
-| **J6** | [AxisUnit](Enumerations-AxisUnit) | `DEG`¹ | Joint Axis 6 unit |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>J1</b></td><td><a href="Enumerations-AxisUnit">AxisUnit</a><br>= <code>DEG</code>&nbsp;¹</td><td>Joint Axis 1 unit</td></tr>
+<tr><td><b>J2</b></td><td><a href="Enumerations-AxisUnit">AxisUnit</a><br>= <code>DEG</code>&nbsp;¹</td><td>Joint Axis 2 unit</td></tr>
+<tr><td><b>J3</b></td><td><a href="Enumerations-AxisUnit">AxisUnit</a><br>= <code>DEG</code>&nbsp;¹</td><td>Joint Axis 3 unit</td></tr>
+<tr><td><b>J4</b></td><td><a href="Enumerations-AxisUnit">AxisUnit</a><br>= <code>DEG</code>&nbsp;¹</td><td>Joint Axis 4 unit</td></tr>
+<tr><td><b>J5</b></td><td><a href="Enumerations-AxisUnit">AxisUnit</a><br>= <code>DEG</code>&nbsp;¹</td><td>Joint Axis 5 unit</td></tr>
+<tr><td><b>J6</b></td><td><a href="Enumerations-AxisUnit">AxisUnit</a><br>= <code>DEG</code>&nbsp;¹</td><td>Joint Axis 6 unit</td></tr>
+</table>
 
 ---
 

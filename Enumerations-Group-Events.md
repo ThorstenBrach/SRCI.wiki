@@ -4,11 +4,12 @@
 
 [Enumerations](Reference-Enumerations) › Error, warning and info IDs
 
-| Enumeration | Base type | Values |
-|---|---|---|
-| [RobotLibraryErrorIdEnum](Enumerations-RobotLibraryErrorIdEnum) | `WORD` | NO_ERROR, ERR_INVALID_STEP, ERR_INVALID_LIBRARY_PARA, ERR_INVALID_AXES_GROUP_ID, ERR_FUNCTION_NOT_SUPPORTED, ERR_TIMEOUT_CMD, … (314) |
-| [RobotLibraryInfoIdEnum](Enumerations-RobotLibraryInfoIdEnum) | `WORD` | NO_INFO, INFO_COLLISION_DETECTED, INFO_MOTION_ERROR, INFO_TARGET_POS_UNREACHABLE, INFO_SW_LIMITS_REACHED, INFO_ABORT_BY_GROUP_STOP, … (51) |
-| [RobotLibraryWarningIdEnum](Enumerations-RobotLibraryWarningIdEnum) | `WORD` | NO_WARNING, WARN_HIGHPRIORITY_IGNORED_SEQ_MODE, WARN_CYCLIC_DATA_DISABLED_STILL_ACTIVE, WARN_ACR_FREE_ENTRIES_LOW, WARN_PARAM_CHANGE_NOT_POSSIBLE_DEACTIVATE_FIRST_CTX, WARN_PARAM_CHANGE_NOT_POSSIBLE_DEACTIVATE_FIRST, … (61) |
+<table>
+<tr><th width="300">Enumeration</th><th width="100">Base type</th><th width="389">Values</th></tr>
+<tr><td><a href="Enumerations-RobotLibraryErrorIdEnum">RobotLibraryErrorIdEnum</a></td><td><code>WORD</code></td><td>NO_ERROR, ERR_INVALID_STEP, ERR_INVALID_LIBRARY_PARA, ERR_INVALID_AXES_GROUP_ID, ERR_FUNCTION_NOT_SUPPORTED, ERR_TIMEOUT_CMD, … (314)</td></tr>
+<tr><td><a href="Enumerations-RobotLibraryInfoIdEnum">RobotLibraryInfoIdEnum</a></td><td><code>WORD</code></td><td>NO_INFO, INFO_COLLISION_DETECTED, INFO_MOTION_ERROR, INFO_TARGET_POS_UNREACHABLE, INFO_SW_LIMITS_REACHED, INFO_ABORT_BY_GROUP_STOP, … (51)</td></tr>
+<tr><td><a href="Enumerations-RobotLibraryWarningIdEnum">RobotLibraryWarningIdEnum</a></td><td><code>WORD</code></td><td>NO_WARNING, WARN_HIGHPRIORITY_IGNORED_SEQ_MODE, WARN_CYCLIC_DATA_DISABLED_STILL_ACTIVE, WARN_ACR_FREE_ENTRIES_LOW, WARN_PARAM_CHANGE_NOT_POSSIBLE_DEACTIVATE_FIRST_CTX, WARN_PARAM_CHANGE_NOT_POSSIBLE_DEACTIVATE_FIRST, … (61)</td></tr>
+</table>
 
 ---
 

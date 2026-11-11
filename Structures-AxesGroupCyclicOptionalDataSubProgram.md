@@ -8,10 +8,11 @@
 
 ## Members
 
-| Name | Type | Description |
-|---|---|---|
-| **Data** | ARRAY[0..25] OF<br>[BYTE](Reference-ElementaryDataTypes) | Sub program data |
-| **Active** | [BOOL](Reference-ElementaryDataTypes) | indicates that this optional parameter will be used |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>Data</b></td><td>ARRAY[0..25] OF<br><a href="Reference-ElementaryDataTypes">BYTE</a></td><td>Sub program data</td></tr>
+<tr><td><b>Active</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>indicates that this optional parameter will be used</td></tr>
+</table>
 
 ---
 

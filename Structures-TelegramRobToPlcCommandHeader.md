@@ -8,12 +8,13 @@
 
 ## Members
 
-| Name | Type | Default | Description |
-|---|---|---|---|
-| **ParSeq** | [BYTE](Reference-ElementaryDataTypes) |  | Parameter squence |
-| **State** | [CmdMessageState](Enumerations-CmdMessageState) | `EMPTY`¹ | message Staet |
-| **AlarmMessageSeverity** | [SINT](Reference-ElementaryDataTypes) |  | Alarm Message Severity |
-| **AlarmMessageCode** | [UINT](Reference-ElementaryDataTypes) |  | Alarm Message Code |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>ParSeq</b></td><td><a href="Reference-ElementaryDataTypes">BYTE</a></td><td>Parameter squence</td></tr>
+<tr><td><b>State</b></td><td><a href="Enumerations-CmdMessageState">CmdMessageState</a><br>= <code>EMPTY</code>&nbsp;¹</td><td>message Staet</td></tr>
+<tr><td><b>AlarmMessageSeverity</b></td><td><a href="Reference-ElementaryDataTypes">SINT</a></td><td>Alarm Message Severity</td></tr>
+<tr><td><b>AlarmMessageCode</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td>Alarm Message Code</td></tr>
+</table>
 
 ---
 

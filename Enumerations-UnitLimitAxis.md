@@ -8,11 +8,12 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **PERCENTAGE** | Percentage (%) (default) |
-| 1 | **NEWTONMETER** | Newton meter (Nm) |
-| 2 | **MILLIAMPERE** | Milliampere (mA) |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>PERCENTAGE</b></td><td>Percentage (%) (default)</td></tr>
+<tr><td>1</td><td><b>NEWTONMETER</b></td><td>Newton meter (Nm)</td></tr>
+<tr><td>2</td><td><b>MILLIAMPERE</b></td><td>Milliampere (mA)</td></tr>
+</table>
 
 In Python: `from srci.types import UnitLimitAxis`, e.g. `UnitLimitAxis.PERCENTAGE`.
 

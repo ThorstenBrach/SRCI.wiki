@@ -4,11 +4,12 @@
 
 [Structures](Reference-Structures) › Dynamics
 
-| Structure | Description |
-|---|---|
-| [DefaultDynamics](Structures-DefaultDynamics) |  |
-| [ReferenceDynamics](Structures-ReferenceDynamics) |  |
-| [RobotDynamics](Structures-RobotDynamics) |  |
+<table>
+<tr><th width="300">Structure</th><th width="516">Description</th></tr>
+<tr><td><a href="Structures-DefaultDynamics">DefaultDynamics</a></td><td></td></tr>
+<tr><td><a href="Structures-ReferenceDynamics">ReferenceDynamics</a></td><td></td></tr>
+<tr><td><a href="Structures-RobotDynamics">RobotDynamics</a></td><td></td></tr>
+</table>
 
 ---
 

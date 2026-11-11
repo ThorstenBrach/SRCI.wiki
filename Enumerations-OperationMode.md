@@ -8,14 +8,15 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 1 | **T1_LOCAL** | Test mode 1:<br>• Maximum velocity of TCP is restricted to &lt;250 mm/s<br>• Robot can only be moved while enable switch is active<br>• Designed for jogging, teaching program, verification<br>• Safety door can be opened |
-| 2 | **T2_LOCAL** | Test mode 2:<br>• Maximum velocity of TCP not restricted (100%)<br>• Robot can only be moved while enable switch is active<br>• Designed for program verification (step mode)<br>• Safety door can be opened |
-| 3 | **AUTO** | Automatic mode:<br>• Maximum velocity of TCP not restricted (100%)<br>• Robot is executing user program automatically<br>• Robot will stop if safety devices report error (e.g. safety door must be closed) |
-| 4 | **AUTO_EXT** | External Automatic mode (PLC mode)<br>• Robot is operated remotely only<br>• Maximum velocity of TCP not restricted (100%)<br>• Robot is executing user program automatically<br>• Jogging possible<br>• Robot will stop if safety devices report error (e.g. safety door must be closed) |
-| 5 | **T1_EXT** | External Test mode 1 (PLC mode with T1 functionality)<br>• Robot is operated remotely only<br>• Maximum velocity of TCP is restricted to &lt;250 mm/s<br>• Robot can only be moved while enable switch is active<br>• Designed for jogging, teaching, program verification<br>• Safety door can be opened |
-| 6 | **T2_EXT** | External Test mode 2:<br>• Robot is operated remotely only<br>• Maximum velocity of TCP not restricted (100%)<br>• Robot can only be moved while enable switch is active<br>• Designed for jogging, program verification (step mode)<br>• Safety door can be opened |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>1</td><td><b>T1_LOCAL</b></td><td>Test mode 1:<br>• Maximum velocity of TCP is restricted to &lt;250 mm/s<br>• Robot can only be moved while enable switch is active<br>• Designed for jogging, teaching program, verification<br>• Safety door can be opened</td></tr>
+<tr><td>2</td><td><b>T2_LOCAL</b></td><td>Test mode 2:<br>• Maximum velocity of TCP not restricted (100%)<br>• Robot can only be moved while enable switch is active<br>• Designed for program verification (step mode)<br>• Safety door can be opened</td></tr>
+<tr><td>3</td><td><b>AUTO</b></td><td>Automatic mode:<br>• Maximum velocity of TCP not restricted (100%)<br>• Robot is executing user program automatically<br>• Robot will stop if safety devices report error (e.g. safety door must be closed)</td></tr>
+<tr><td>4</td><td><b>AUTO_EXT</b></td><td>External Automatic mode (PLC mode)<br>• Robot is operated remotely only<br>• Maximum velocity of TCP not restricted (100%)<br>• Robot is executing user program automatically<br>• Jogging possible<br>• Robot will stop if safety devices report error (e.g. safety door must be closed)</td></tr>
+<tr><td>5</td><td><b>T1_EXT</b></td><td>External Test mode 1 (PLC mode with T1 functionality)<br>• Robot is operated remotely only<br>• Maximum velocity of TCP is restricted to &lt;250 mm/s<br>• Robot can only be moved while enable switch is active<br>• Designed for jogging, teaching, program verification<br>• Safety door can be opened</td></tr>
+<tr><td>6</td><td><b>T2_EXT</b></td><td>External Test mode 2:<br>• Robot is operated remotely only<br>• Maximum velocity of TCP not restricted (100%)<br>• Robot can only be moved while enable switch is active<br>• Designed for jogging, program verification (step mode)<br>• Safety door can be opened</td></tr>
+</table>
 
 In Python: `from srci.types import OperationMode`, e.g. `OperationMode.T1_LOCAL`.
 

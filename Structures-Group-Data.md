@@ -4,22 +4,23 @@
 
 [Structures](Reference-Structures) › Tool, frame, load and other data
 
-| Structure | Description |
-|---|---|
-| [CyclicStateData](Structures-CyclicStateData) |  |
-| [Frame](Structures-Frame) |  |
-| [FrameData](Structures-FrameData) |  |
-| [Load](Structures-Load) |  |
-| [LoadData](Structures-LoadData) |  |
-| [RobotSubProgramData](Structures-RobotSubProgramData) |  |
-| [RobotWorkArea](Structures-RobotWorkArea) |  |
-| [RobotWorkAreaData](Structures-RobotWorkAreaData) |  |
-| [RobotWorkAreaDataLimitCartesian](Structures-RobotWorkAreaDataLimitCartesian) |  |
-| [RobotWorkAreaDataLimitJoint](Structures-RobotWorkAreaDataLimitJoint) |  |
-| [SplineData](Structures-SplineData) |  |
-| [Tool](Structures-Tool) |  |
-| [ToolData](Structures-ToolData) |  |
-| [UserData](Structures-UserData) |  |
+<table>
+<tr><th width="300">Structure</th><th width="516">Description</th></tr>
+<tr><td><a href="Structures-CyclicStateData">CyclicStateData</a></td><td></td></tr>
+<tr><td><a href="Structures-Frame">Frame</a></td><td></td></tr>
+<tr><td><a href="Structures-FrameData">FrameData</a></td><td></td></tr>
+<tr><td><a href="Structures-Load">Load</a></td><td></td></tr>
+<tr><td><a href="Structures-LoadData">LoadData</a></td><td></td></tr>
+<tr><td><a href="Structures-RobotSubProgramData">RobotSubProgramData</a></td><td></td></tr>
+<tr><td><a href="Structures-RobotWorkArea">RobotWorkArea</a></td><td></td></tr>
+<tr><td><a href="Structures-RobotWorkAreaData">RobotWorkAreaData</a></td><td></td></tr>
+<tr><td><a href="Structures-RobotWorkAreaDataLimitCartesian">RobotWorkAreaDataLimitCartesian</a></td><td></td></tr>
+<tr><td><a href="Structures-RobotWorkAreaDataLimitJoint">RobotWorkAreaDataLimitJoint</a></td><td></td></tr>
+<tr><td><a href="Structures-SplineData">SplineData</a></td><td></td></tr>
+<tr><td><a href="Structures-Tool">Tool</a></td><td></td></tr>
+<tr><td><a href="Structures-ToolData">ToolData</a></td><td></td></tr>
+<tr><td><a href="Structures-UserData">UserData</a></td><td></td></tr>
+</table>
 
 ---
 

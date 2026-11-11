@@ -8,16 +8,17 @@
 
 ## Members
 
-| Name | Type | Default | Description |
-|---|---|---|---|
-| **PRIMARY_SEQ** | [BOOL](Reference-ElementaryDataTypes) |  |  |
-| **PRIMARY_SEQ_ABORT** | [BOOL](Reference-ElementaryDataTypes) |  |  |
-| **SECONDARY_SEQ** | [BOOL](Reference-ElementaryDataTypes) |  |  |
-| **SECONDARY_SEQ_ABORT** | [BOOL](Reference-ElementaryDataTypes) |  |  |
-| **PAR** | [BOOL](Reference-ElementaryDataTypes) | `TRUE` |  |
-| **PAR_TASK** | [BOOL](Reference-ElementaryDataTypes) |  |  |
-| **PAR_TRIGGER** | [BOOL](Reference-ElementaryDataTypes) |  |  |
-| **PAR_TRIGGER_TASK** | [BOOL](Reference-ElementaryDataTypes) |  |  |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>PRIMARY_SEQ</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td></td></tr>
+<tr><td><b>PRIMARY_SEQ_ABORT</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td></td></tr>
+<tr><td><b>SECONDARY_SEQ</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td></td></tr>
+<tr><td><b>SECONDARY_SEQ_ABORT</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td></td></tr>
+<tr><td><b>PAR</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a><br>= <code>TRUE</code></td><td></td></tr>
+<tr><td><b>PAR_TASK</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td></td></tr>
+<tr><td><b>PAR_TRIGGER</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td></td></tr>
+<tr><td><b>PAR_TRIGGER_TASK</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td></td></tr>
+</table>
 
 ---
 

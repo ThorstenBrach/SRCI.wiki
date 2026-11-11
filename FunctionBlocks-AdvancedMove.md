@@ -4,25 +4,26 @@
 
 [Function blocks](Reference-FunctionBlocks) › Advanced move
 
-| Function block | Profile | Description |
-|---|---|---|
-| [MC_MoveApproachDirectFB](FunctionBlocks-AdvancedMove-MC_MoveApproachDirectFB) | Optional | Moves point-to-point to an auxiliary point next to the target (target plus offset) and then straight to the target, e.g. to approach a part. |
-| [MC_MoveApproachLinearFB](FunctionBlocks-AdvancedMove-MC_MoveApproachLinearFB) | Optional | Moves on straight lines to an auxiliary point next to the target (target plus offset) and then to the target, e.g. to approach a part. |
-| [MC_MoveAxesRelativeFB](FunctionBlocks-AdvancedMove-MC_MoveAxesRelativeFB) | Extended | Moves the joints by given angles relative to their current position. |
-| [MC_MoveCircularAbsoluteFB](FunctionBlocks-AdvancedMove-MC_MoveCircularAbsoluteFB) | Extended | Moves the tool on a circular arc through an auxiliary point to a Cartesian target. |
-| [MC_MoveCircularCamFB](FunctionBlocks-AdvancedMove-MC_MoveCircularCamFB) | Extended | Moves on a circular arc and switches a digital output byte at a defined point of the arc. |
-| [MC_MoveCircularRelativeFB](FunctionBlocks-AdvancedMove-MC_MoveCircularRelativeFB) | Extended | Moves the tool on a circular arc whose auxiliary point and end point are given relative to the current position. |
-| [MC_MoveDepartDirectFB](FunctionBlocks-AdvancedMove-MC_MoveDepartDirectFB) | Optional | Moves away from the current position by an offset and then point-to-point to the target, e.g. to leave a part. |
-| [MC_MoveDepartLinearFB](FunctionBlocks-AdvancedMove-MC_MoveDepartLinearFB) | Optional | Moves on straight lines away from the current position by an offset and then to the target, e.g. to leave a part. |
-| [MC_MoveDirectCamFB](FunctionBlocks-AdvancedMove-MC_MoveDirectCamFB) | Extended | Moves point to point to a Cartesian position and switches a digital output byte at a defined point of the path. |
-| [MC_MoveDirectOffsetFB](FunctionBlocks-AdvancedMove-MC_MoveDirectOffsetFB) | Extended | Moves joint-interpolated to a reference position plus an offset. |
-| [MC_MoveDirectRelativeFB](FunctionBlocks-AdvancedMove-MC_MoveDirectRelativeFB) | Extended | Moves joint-interpolated to a Cartesian position given relative to the current position. |
-| [MC_MoveLinearAbsoluteJFB](FunctionBlocks-AdvancedMove-MC_MoveLinearAbsoluteJFB) | Extended | Moves the tool on a straight line to a target that is given as joint position. |
-| [MC_MoveLinearCamFB](FunctionBlocks-AdvancedMove-MC_MoveLinearCamFB) | Extended | Moves on a straight line and switches a digital output byte at a defined point of the path. |
-| [MC_MoveLinearOffsetFB](FunctionBlocks-AdvancedMove-MC_MoveLinearOffsetFB) | Extended | Moves on a straight line to a reference position plus an offset. |
-| [MC_MoveLinearRelativeFB](FunctionBlocks-AdvancedMove-MC_MoveLinearRelativeFB) | Extended | Moves the tool on a straight line by a distance relative to the current position. |
-| [MC_MovePickPlaceDirectFB](FunctionBlocks-AdvancedMove-MC_MovePickPlaceDirectFB) | Optional | Moves away from the current position, point-to-point to an auxiliary point next to the target and straight to the target, in one command – as needed to pick or place a part. |
-| [MC_MovePickPlaceLinearFB](FunctionBlocks-AdvancedMove-MC_MovePickPlaceLinearFB) | Optional | Moves away from the current position, to an auxiliary point next to the target and to the target on straight lines, in one command – as needed to pick or place a part. |
+<table>
+<tr><th width="300">Function block</th><th width="90">Profile</th><th width="399">Description</th></tr>
+<tr><td><a href="FunctionBlocks-AdvancedMove-MC_MoveApproachDirectFB">MC_MoveApproachDirectFB</a></td><td>Optional</td><td>Moves point-to-point to an auxiliary point next to the target (target plus offset) and then straight to the target, e.g. to approach a part.</td></tr>
+<tr><td><a href="FunctionBlocks-AdvancedMove-MC_MoveApproachLinearFB">MC_MoveApproachLinearFB</a></td><td>Optional</td><td>Moves on straight lines to an auxiliary point next to the target (target plus offset) and then to the target, e.g. to approach a part.</td></tr>
+<tr><td><a href="FunctionBlocks-AdvancedMove-MC_MoveAxesRelativeFB">MC_MoveAxesRelativeFB</a></td><td>Extended</td><td>Moves the joints by given angles relative to their current position.</td></tr>
+<tr><td><a href="FunctionBlocks-AdvancedMove-MC_MoveCircularAbsoluteFB">MC_MoveCircularAbsoluteFB</a></td><td>Extended</td><td>Moves the tool on a circular arc through an auxiliary point to a Cartesian target.</td></tr>
+<tr><td><a href="FunctionBlocks-AdvancedMove-MC_MoveCircularCamFB">MC_MoveCircularCamFB</a></td><td>Extended</td><td>Moves on a circular arc and switches a digital output byte at a defined point of the arc.</td></tr>
+<tr><td><a href="FunctionBlocks-AdvancedMove-MC_MoveCircularRelativeFB">MC_MoveCircularRelativeFB</a></td><td>Extended</td><td>Moves the tool on a circular arc whose auxiliary point and end point are given relative to the current position.</td></tr>
+<tr><td><a href="FunctionBlocks-AdvancedMove-MC_MoveDepartDirectFB">MC_MoveDepartDirectFB</a></td><td>Optional</td><td>Moves away from the current position by an offset and then point-to-point to the target, e.g. to leave a part.</td></tr>
+<tr><td><a href="FunctionBlocks-AdvancedMove-MC_MoveDepartLinearFB">MC_MoveDepartLinearFB</a></td><td>Optional</td><td>Moves on straight lines away from the current position by an offset and then to the target, e.g. to leave a part.</td></tr>
+<tr><td><a href="FunctionBlocks-AdvancedMove-MC_MoveDirectCamFB">MC_MoveDirectCamFB</a></td><td>Extended</td><td>Moves point to point to a Cartesian position and switches a digital output byte at a defined point of the path.</td></tr>
+<tr><td><a href="FunctionBlocks-AdvancedMove-MC_MoveDirectOffsetFB">MC_MoveDirectOffsetFB</a></td><td>Extended</td><td>Moves joint-interpolated to a reference position plus an offset.</td></tr>
+<tr><td><a href="FunctionBlocks-AdvancedMove-MC_MoveDirectRelativeFB">MC_MoveDirectRelativeFB</a></td><td>Extended</td><td>Moves joint-interpolated to a Cartesian position given relative to the current position.</td></tr>
+<tr><td><a href="FunctionBlocks-AdvancedMove-MC_MoveLinearAbsoluteJFB">MC_MoveLinearAbsoluteJFB</a></td><td>Extended</td><td>Moves the tool on a straight line to a target that is given as joint position.</td></tr>
+<tr><td><a href="FunctionBlocks-AdvancedMove-MC_MoveLinearCamFB">MC_MoveLinearCamFB</a></td><td>Extended</td><td>Moves on a straight line and switches a digital output byte at a defined point of the path.</td></tr>
+<tr><td><a href="FunctionBlocks-AdvancedMove-MC_MoveLinearOffsetFB">MC_MoveLinearOffsetFB</a></td><td>Extended</td><td>Moves on a straight line to a reference position plus an offset.</td></tr>
+<tr><td><a href="FunctionBlocks-AdvancedMove-MC_MoveLinearRelativeFB">MC_MoveLinearRelativeFB</a></td><td>Extended</td><td>Moves the tool on a straight line by a distance relative to the current position.</td></tr>
+<tr><td><a href="FunctionBlocks-AdvancedMove-MC_MovePickPlaceDirectFB">MC_MovePickPlaceDirectFB</a></td><td>Optional</td><td>Moves away from the current position, point-to-point to an auxiliary point next to the target and straight to the target, in one command – as needed to pick or place a part.</td></tr>
+<tr><td><a href="FunctionBlocks-AdvancedMove-MC_MovePickPlaceLinearFB">MC_MovePickPlaceLinearFB</a></td><td>Optional</td><td>Moves away from the current position, to an auxiliary point next to the target and to the target on straight lines, in one command – as needed to pick or place a part.</td></tr>
+</table>
 
 ---
 

@@ -8,12 +8,13 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **BORDER** | "AuxPoint" defines a point on the circle crossed on the path from the starting to the end point. |
-| 1 | **CENTER** | "AuxPoint" defines the center point of the circle. |
-| 2 | **CENTER_WITH_ANGLE** | "AuxPoint" defines the center point of the circle, "Angle" defines the end position of the circular motion, and "CircPlane" defines the circle’s plane. |
-| 3 | **RADIUS** | "AuxPoint" defines a vector which length is the radius of the circle. The plane of the circle is defined by the rule of right thumb while the "AuxPoint" defines the spearhead point of the perpendicular. |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>BORDER</b></td><td>"AuxPoint" defines a point on the circle crossed on the path from the starting to the end point.</td></tr>
+<tr><td>1</td><td><b>CENTER</b></td><td>"AuxPoint" defines the center point of the circle.</td></tr>
+<tr><td>2</td><td><b>CENTER_WITH_ANGLE</b></td><td>"AuxPoint" defines the center point of the circle, "Angle" defines the end position of the circular motion, and "CircPlane" defines the circle’s plane.</td></tr>
+<tr><td>3</td><td><b>RADIUS</b></td><td>"AuxPoint" defines a vector which length is the radius of the circle. The plane of the circle is defined by the rule of right thumb while the "AuxPoint" defines the spearhead point of the perpendicular.</td></tr>
+</table>
 
 In Python: `from srci.types import CircMode`, e.g. `CircMode.BORDER`.
 

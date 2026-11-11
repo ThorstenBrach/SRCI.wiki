@@ -8,15 +8,16 @@
 
 ## Members
 
-| Name | Type | Description |
-|---|---|---|
-| **Tool** | [BOOL](Reference-ElementaryDataTypes) | indicates that the tooldata are synchronized |
-| **Frame** | [BOOL](Reference-ElementaryDataTypes) | indicates that the framedata are synchronized |
-| **Load** | [BOOL](Reference-ElementaryDataTypes) | indicates that the loaddata are synchronized |
-| **WorkAreas** | [BOOL](Reference-ElementaryDataTypes) | indicates that the work areas are synchronized |
-| **ReferenceDynamics** | [BOOL](Reference-ElementaryDataTypes) | indicates that the reference-dynamics are synchronized |
-| **DefaultDynamics** | [BOOL](Reference-ElementaryDataTypes) | indicates that the default-dynamics are synchronized |
-| **SwLimits** | [BOOL](Reference-ElementaryDataTypes) | indicates that the software limits are synchronized |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>Tool</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>indicates that the tooldata are synchronized</td></tr>
+<tr><td><b>Frame</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>indicates that the framedata are synchronized</td></tr>
+<tr><td><b>Load</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>indicates that the loaddata are synchronized</td></tr>
+<tr><td><b>WorkAreas</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>indicates that the work areas are synchronized</td></tr>
+<tr><td><b>ReferenceDynamics</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>indicates that the reference-dynamics are synchronized</td></tr>
+<tr><td><b>DefaultDynamics</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>indicates that the default-dynamics are synchronized</td></tr>
+<tr><td><b>SwLimits</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>indicates that the software limits are synchronized</td></tr>
+</table>
 
 ---
 

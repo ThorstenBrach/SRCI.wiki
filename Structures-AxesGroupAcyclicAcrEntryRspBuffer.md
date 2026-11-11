@@ -8,13 +8,14 @@
 
 ## Members
 
-| Name | Type | Default | Description |
-|---|---|---|---|
-| **Timestamp** | [SystemTime](Structures-SystemTime) |  | Timestamp |
-| **State** | [BufferStateRsp](Enumerations-BufferStateRsp) | `EMPTY`¹ |  |
-| **Payload** | ARRAY[0..RESPONSE_PAYLOAD_MAX] OF<br>[BYTE](Reference-ElementaryDataTypes) |  | Payload defined by type per CMD definition. Processed by Appl. Layer Task. |
-| **PayloadLen** | [UDINT](Reference-ElementaryDataTypes) |  | Payload length |
-| **PayLoadPtr** | [DWORD](Reference-ElementaryDataTypes) |  | Payload poiner |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>Timestamp</b></td><td><a href="Structures-SystemTime">SystemTime</a></td><td>Timestamp</td></tr>
+<tr><td><b>State</b></td><td><a href="Enumerations-BufferStateRsp">BufferStateRsp</a><br>= <code>EMPTY</code>&nbsp;¹</td><td></td></tr>
+<tr><td><b>Payload</b></td><td>ARRAY[0..RESPONSE_PAYLOAD_MAX] OF<br><a href="Reference-ElementaryDataTypes">BYTE</a></td><td>Payload defined by type per CMD definition. Processed by Appl. Layer Task.</td></tr>
+<tr><td><b>PayloadLen</b></td><td><a href="Reference-ElementaryDataTypes">UDINT</a></td><td>Payload length</td></tr>
+<tr><td><b>PayLoadPtr</b></td><td><a href="Reference-ElementaryDataTypes">DWORD</a></td><td>Payload poiner</td></tr>
+</table>
 
 ---
 

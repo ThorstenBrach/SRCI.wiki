@@ -8,10 +8,11 @@
 
 ## Members
 
-| Name | Type | Description |
-|---|---|---|
-| **Plc** | [AxesGroupParameterPlc](Structures-AxesGroupParameterPlc) | PLC specific data |
-| **Rob** | [AxesGroupParameterRob](Structures-AxesGroupParameterRob) | RC data read by the function "ReadRobotData" (see chapter 6.1.2) |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>Plc</b></td><td><a href="Structures-AxesGroupParameterPlc">AxesGroupParameterPlc</a></td><td>PLC specific data</td></tr>
+<tr><td><b>Rob</b></td><td><a href="Structures-AxesGroupParameterRob">AxesGroupParameterRob</a></td><td>RC data read by the function "ReadRobotData" (see chapter 6.1.2)</td></tr>
+</table>
 
 ---
 

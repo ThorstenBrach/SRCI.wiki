@@ -14,37 +14,38 @@
 
 ## Members
 
-| Name | Type | Default | Description |
-|---|---|---|---|
-| **IsMoving** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 00: TRUE, when robot’s axes values change due to physical movement of axes |
-| **PrimarySequencePaused** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 01: TRUE, when move commands buffered by the primary sequence are currently not processed |
-| **InPrimaryPos** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 02: TRUE, when robot is moving in the primary sequence, FALSE when robot leaves its position by other means Switches back to TRUE in the following two scenarios: 1. During a change to the primary sequence the current TCP position is equal to<br>• position when the primary sequence was left<br>• target position of an interrupted move command of the primary sequence (see "ReturnToPrimary": "ReturnMode" "End position" chapter 6.3.11) 2. The primary sequence is active, and the buffer is empty while a new command is buffered by the primary sequence Independent of RA state |
-| **SecondarySequenceActive** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 03: Secondary sequence is active, either by user selection or by implicit behavior |
-| **IsBlending** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 04: TRUE, when robot is currently blending between two move commands |
-| **ErrorPending** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 05: Shows that an error acknowledgement by the client is necessary |
-| **RestartInProgress** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 06: RC is restarting |
-| **Enabled** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 07: RA power state |
-| **RaSequenceState** | [RaSequenceState](Enumerations-RaSequenceState) | `IDLE`¹ | Bit 08 - 09: RA sequence states: Idle, Interrupt active, Axes controlled |
-| **OperationMode** | [OperationMode](Enumerations-OperationMode) | `T1_LOCAL`¹ | Bit 10 - Bit 12: Operation Mode: T1 Local, T2 Local, Auto, Auto Ext, T1 Ext, T2 Ext |
-| **CollisionDetectedEnabled** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 13: TRUE, while CollisionDetection is enabled (see chapter 6.5.35) |
-| **CollisionDetected** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 14: TRUE, when a collision was detected while CollisionDetection is enabled |
-| **RestartRequested** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 15: TRUE, when the RC request a restart of the RCinduced through the functions "WriteRobotSWLimits" or "WriteSystemVariable" |
-| **Accelerating** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 16: RA is currently accelerating. Support of this value is returned via exchangeConfig. |
-| **Decelerating** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 17: RA is currently decelerating. Support of this value is returned via exchangeConfig. |
-| **ConstantVelocity** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 18: RA is currently not accelerating nor decelerating. Support of this value is returned via exchangeConfig. |
-| **Bit19** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 19 |
-| **Bit20** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 20 |
-| **Bit21** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 21 |
-| **Bit22** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 22 |
-| **Bit23** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 23 |
-| **Bit24** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 24 |
-| **Bit25** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 25 |
-| **Bit26** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 26 |
-| **Bit27** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 27 |
-| **Bit28** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 28 |
-| **Bit29** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 29 |
-| **Bit30** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 30 |
-| **Bit31** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 31 |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>IsMoving</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 00: TRUE, when robot’s axes values change due to physical movement of axes</td></tr>
+<tr><td><b>PrimarySequencePaused</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 01: TRUE, when move commands buffered by the primary sequence are currently not processed</td></tr>
+<tr><td><b>InPrimaryPos</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 02: TRUE, when robot is moving in the primary sequence, FALSE when robot leaves its position by other means Switches back to TRUE in the following two scenarios: 1. During a change to the primary sequence the current TCP position is equal to<br>• position when the primary sequence was left<br>• target position of an interrupted move command of the primary sequence (see "ReturnToPrimary": "ReturnMode" "End position" chapter 6.3.11) 2. The primary sequence is active, and the buffer is empty while a new command is buffered by the primary sequence Independent of RA state</td></tr>
+<tr><td><b>SecondarySequenceActive</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 03: Secondary sequence is active, either by user selection or by implicit behavior</td></tr>
+<tr><td><b>IsBlending</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 04: TRUE, when robot is currently blending between two move commands</td></tr>
+<tr><td><b>ErrorPending</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 05: Shows that an error acknowledgement by the client is necessary</td></tr>
+<tr><td><b>RestartInProgress</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 06: RC is restarting</td></tr>
+<tr><td><b>Enabled</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 07: RA power state</td></tr>
+<tr><td><b>RaSequenceState</b></td><td><a href="Enumerations-RaSequenceState">RaSequenceState</a><br>= <code>IDLE</code>&nbsp;¹</td><td>Bit 08 - 09: RA sequence states: Idle, Interrupt active, Axes controlled</td></tr>
+<tr><td><b>OperationMode</b></td><td><a href="Enumerations-OperationMode">OperationMode</a><br>= <code>T1_LOCAL</code>&nbsp;¹</td><td>Bit 10 - Bit 12: Operation Mode: T1 Local, T2 Local, Auto, Auto Ext, T1 Ext, T2 Ext</td></tr>
+<tr><td><b>CollisionDetectedEnabled</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 13: TRUE, while CollisionDetection is enabled (see chapter 6.5.35)</td></tr>
+<tr><td><b>CollisionDetected</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 14: TRUE, when a collision was detected while CollisionDetection is enabled</td></tr>
+<tr><td><b>RestartRequested</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 15: TRUE, when the RC request a restart of the RCinduced through the functions "WriteRobotSWLimits" or "WriteSystemVariable"</td></tr>
+<tr><td><b>Accelerating</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 16: RA is currently accelerating. Support of this value is returned via exchangeConfig.</td></tr>
+<tr><td><b>Decelerating</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 17: RA is currently decelerating. Support of this value is returned via exchangeConfig.</td></tr>
+<tr><td><b>ConstantVelocity</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 18: RA is currently not accelerating nor decelerating. Support of this value is returned via exchangeConfig.</td></tr>
+<tr><td><b>Bit19</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 19</td></tr>
+<tr><td><b>Bit20</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 20</td></tr>
+<tr><td><b>Bit21</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 21</td></tr>
+<tr><td><b>Bit22</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 22</td></tr>
+<tr><td><b>Bit23</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 23</td></tr>
+<tr><td><b>Bit24</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 24</td></tr>
+<tr><td><b>Bit25</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 25</td></tr>
+<tr><td><b>Bit26</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 26</td></tr>
+<tr><td><b>Bit27</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 27</td></tr>
+<tr><td><b>Bit28</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 28</td></tr>
+<tr><td><b>Bit29</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 29</td></tr>
+<tr><td><b>Bit30</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 30</td></tr>
+<tr><td><b>Bit31</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 31</td></tr>
+</table>
 
 ---
 

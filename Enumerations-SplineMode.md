@@ -8,13 +8,14 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **DISCRETE_POINTS** | 0: Discrete Points |
-| 1 | **BEZIER_SPLINE** | 1: Bézier Spline |
-| 2 | **B_SPLINES** | 2: B-Splines |
-| 3 | **CUBIC_HERMITE_SPLINE** | 3: Cubic Hermite Spline |
-| 4 | **C_SPLINES** | 4: C-Splines |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>DISCRETE_POINTS</b></td><td>0: Discrete Points</td></tr>
+<tr><td>1</td><td><b>BEZIER_SPLINE</b></td><td>1: Bézier Spline</td></tr>
+<tr><td>2</td><td><b>B_SPLINES</b></td><td>2: B-Splines</td></tr>
+<tr><td>3</td><td><b>CUBIC_HERMITE_SPLINE</b></td><td>3: Cubic Hermite Spline</td></tr>
+<tr><td>4</td><td><b>C_SPLINES</b></td><td>4: C-Splines</td></tr>
+</table>
 
 In Python: `from srci.types import SplineMode`, e.g. `SplineMode.DISCRETE_POINTS`.
 

@@ -8,11 +8,12 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **RC_SENSOR_ALGORITHM** | RC sensor and algorithm Force-Torque-Sensor connected to RC Control algorithm in RC |
-| 1 | **PLC_SENSOR_RC_ALGORITHM** | PLC sensor and RC algorithm Force-Torque-Sensor connected to PLC Control algorithm in RC |
-| 2 | **PLC_SENSOR_ALGORITHM** | PLC sensor and algorithm Force-Torque-Sensor connected to PLC Control algorithm in PLC |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>RC_SENSOR_ALGORITHM</b></td><td>RC sensor and algorithm Force-Torque-Sensor connected to RC Control algorithm in RC</td></tr>
+<tr><td>1</td><td><b>PLC_SENSOR_RC_ALGORITHM</b></td><td>PLC sensor and RC algorithm Force-Torque-Sensor connected to PLC Control algorithm in RC</td></tr>
+<tr><td>2</td><td><b>PLC_SENSOR_ALGORITHM</b></td><td>PLC sensor and algorithm Force-Torque-Sensor connected to PLC Control algorithm in PLC</td></tr>
+</table>
 
 In Python: `from srci.types import SensorConnectionMode`, e.g. `SensorConnectionMode.RC_SENSOR_ALGORITHM`.
 

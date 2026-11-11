@@ -8,11 +8,12 @@
 
 ## Members
 
-| Name | Type | Default | Description |
-|---|---|---|---|
-| **Shoulder** | [ArmConfigShoulder](Enumerations-ArmConfigShoulder) | `USE_CONFIG`¹ | Configuration of shoulder |
-| **Elbow** | [ArmConfigElbow](Enumerations-ArmConfigElbow) | `USE_CONFIG`¹ | Configuration of elbow |
-| **Wrist** | [ArmConfigWrist](Enumerations-ArmConfigWrist) | `USE_CONFIG`¹ | Configuration of wrist |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>Shoulder</b></td><td><a href="Enumerations-ArmConfigShoulder">ArmConfigShoulder</a><br>= <code>USE_CONFIG</code>&nbsp;¹</td><td>Configuration of shoulder</td></tr>
+<tr><td><b>Elbow</b></td><td><a href="Enumerations-ArmConfigElbow">ArmConfigElbow</a><br>= <code>USE_CONFIG</code>&nbsp;¹</td><td>Configuration of elbow</td></tr>
+<tr><td><b>Wrist</b></td><td><a href="Enumerations-ArmConfigWrist">ArmConfigWrist</a><br>= <code>USE_CONFIG</code>&nbsp;¹</td><td>Configuration of wrist</td></tr>
+</table>
 
 ---
 

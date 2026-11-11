@@ -8,10 +8,11 @@
 
 ## Members
 
-| Name | Type | Description |
-|---|---|---|
-| **Available** | [BOOL](Reference-ElementaryDataTypes) | Frame is available |
-| **Data** | [FrameData](Structures-FrameData) | Frame data |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>Available</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Frame is available</td></tr>
+<tr><td><b>Data</b></td><td><a href="Structures-FrameData">FrameData</a></td><td>Frame data</td></tr>
+</table>
 
 ---
 

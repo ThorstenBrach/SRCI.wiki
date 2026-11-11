@@ -8,11 +8,12 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **THREE_POINT_METHOD** | 0: Three-Point-method (default) |
-| 1 | **FOUR_POINT_METHOD** | 1: Four-Point-method |
-| 2 | **ONE_POINT_METHOD** | 2: One-Point-method |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>THREE_POINT_METHOD</b></td><td>0: Three-Point-method (default)</td></tr>
+<tr><td>1</td><td><b>FOUR_POINT_METHOD</b></td><td>1: Four-Point-method</td></tr>
+<tr><td>2</td><td><b>ONE_POINT_METHOD</b></td><td>2: One-Point-method</td></tr>
+</table>
 
 In Python: `from srci.types import FrameCalculationMode`, e.g. `FrameCalculationMode.THREE_POINT_METHOD`.
 

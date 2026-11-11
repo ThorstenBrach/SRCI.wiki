@@ -8,10 +8,11 @@
 
 ## Members
 
-| Name | Type | Description |
-|---|---|---|
-| **Available** | [BOOL](Reference-ElementaryDataTypes) | Tool is available |
-| **Data** | [ToolData](Structures-ToolData) | Tool data |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>Available</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Tool is available</td></tr>
+<tr><td><b>Data</b></td><td><a href="Structures-ToolData">ToolData</a></td><td>Tool data</td></tr>
+</table>
 
 ---
 

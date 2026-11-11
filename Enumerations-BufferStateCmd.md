@@ -8,13 +8,14 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **EMPTY** | PDF Page 353 |
-| 1 | **CREATED** |  |
-| 2 | **UPDATE_AVAILABLE** |  |
-| 3 | **SENDING** |  |
-| 4 | **PROCESSED** |  |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>EMPTY</b></td><td>PDF Page 353</td></tr>
+<tr><td>1</td><td><b>CREATED</b></td><td></td></tr>
+<tr><td>2</td><td><b>UPDATE_AVAILABLE</b></td><td></td></tr>
+<tr><td>3</td><td><b>SENDING</b></td><td></td></tr>
+<tr><td>4</td><td><b>PROCESSED</b></td><td></td></tr>
+</table>
 
 In Python: `from srci.types import BufferStateCmd`, e.g. `BufferStateCmd.EMPTY`.
 

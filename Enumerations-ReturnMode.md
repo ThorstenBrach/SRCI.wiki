@@ -8,10 +8,11 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **INTERRUPT_POSITION** | Interrupt position |
-| 1 | **END_POSITION** | End position |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>INTERRUPT_POSITION</b></td><td>Interrupt position</td></tr>
+<tr><td>1</td><td><b>END_POSITION</b></td><td>End position</td></tr>
+</table>
 
 In Python: `from srci.types import ReturnMode`, e.g. `ReturnMode.INTERRUPT_POSITION`.
 

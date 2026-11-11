@@ -8,49 +8,50 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **INVALID** | Invalid (default) |
-| 10 | **DIGITAL_INPUT_RISING_EDGE** | Digital Input Rising Edge |
-| 11 | **DIGITAL_INPUT_FALLING_EDGE** | Digital Input Falling Edge |
-| 12 | **DIGITAL_INPUT_RISING_OR_FALLING_EDGE** | Digital Input Rising or Falling Edge |
-| 13 | **DIGITAL_INPUT_RISING_OR_FALLING_EDGE_INVERTED** | Digital Input Rising or Falling Edge (Inverted) |
-| 20 | **DIGITAL_OUTPUT_RISING_EDGE** | Digital Output Rising Edge |
-| 21 | **DIGITAL_OUTPUT_FALLING_EDGE** | Digital Output Falling Edge |
-| 22 | **DIGITAL_OUTPUT_RISING_OR_FALLING_EDGE** | Digital Output Rising or Falling Edge |
-| 23 | **DIGITAL_OUTPUT_RISING_OR_FALLING_EDGE_INVERTED** | Digital Output Rising or Falling Edge (Inverted) |
-| 30 | **ANALOG_INPUT_EXCEEDING_DEFINED_THRESHOLD** | Analog Input Exceeding Defined Threshold |
-| 31 | **ANALOG_INPUT_FALLING_BELOW_DEFINED_THRESHOLD** | Analog Input Falling Below Defined Threshold |
-| 32 | **ANALOG_INPUT_EXCEEDING_OR_FALLING_BELOW_DEFINED_THRESHOLD** | Analog Input Exceeding or Falling Below Defined Threshold |
-| 33 | **ANALOG_INPUT_EXCEEDING_OR_FALLING_BELOW_DEFINED_THRESHOLD_INVERTED** | Analog Input Exceeding or Falling Below Defined Threshold (Inverted) |
-| 34 | **ANALOG_INPUT_ENTERING_DEFINED_RANGE** | Analog Input Entering Defined Range |
-| 35 | **ANALOG_INPUT_LEAVING_DEFINED_RANGE** | Analog Input Leaving Defined Range |
-| 36 | **ANALOG_INPUT_ENTERING_OR_LEAVING_DEFINED_RANGE** | Analog Input Entering or Leaving Defined Range |
-| 37 | **ANALOG_INPUT_ENTERING_OR_LEAVING_DEFINED_RANGE_INVERTED** | Analog Input Entering or Leaving Defined Range (Inverted) |
-| 40 | **ANALOG_OUTPUT_EXCEEDING_DEFINED_THRESHOLD** | Analog Output Exceeding Defined Threshold |
-| 41 | **ANALOG_OUTPUT_FALLING_BELOW_DEFINED_THRESHOLD** | Analog Output Falling Below Defined Threshold |
-| 42 | **ANALOG_OUTPUT_EXCEEDING_OR_FALLING_BELOW_DEFINED_THRESHOLD** | Analog Output Exceeding or Falling Below Defined Threshold |
-| 43 | **ANALOG_OUTPUT_EXCEEDING_OR_FALLING_BELOW_DEFINED_THRESHOLD_INVERTED** | Analog Output Exceeding or Falling Below Defined Threshold (Inverted) |
-| 44 | **ANALOG_OUTPUT_ENTERING_DEFINED_RANGE** | Analog Output Entering Defined Range |
-| 45 | **ANALOG_OUTPUT_LEAVING_DEFINED_RANGE** | Analog Output Leaving Defined Range |
-| 46 | **ANALOG_OUTPUT_ENTERING_OR_LEAVING_DEFINED_RANGE** | Analog Output Entering or Leaving Defined Range |
-| 47 | **ANALOG_OUTPUT_ENTERING_OR_LEAVING_DEFINED_RANGE_INVERTED** | Analog Output Entering or Leaving Defined Range (Inverted) |
-| 50 | **INTEGER_REGISTER_EXCEEDING_DEFINED_THRESHOLD** | Integer Register Exceeding Defined Threshold |
-| 51 | **INTEGER_REGISTER_FALLING_BELOW_DEFINED_THRESHOLD** | Integer Register Falling Below Defined Threshold |
-| 52 | **INTEGER_REGISTER_EXCEEDING_OR_FALLING_BELOW_DEFINED_THRESHOLD** | Integer Register Exceeding or Falling Below Defined Threshold |
-| 53 | **INTEGER_REGISTER_EXCEEDING_OR_FALLING_BELOW_DEFINED_VALUE_INVERTED** | Integer Register Exceeding or Falling Below Defined Value (Inverted) |
-| 54 | **INTEGER_REGISTER_ENTERING_DEFINED_RANGE** | Integer Register Entering Defined Range |
-| 55 | **INTEGER_REGISTER_LEAVING_DEFINED_RANGE** | Integer Register Leaving Defined Range |
-| 56 | **INTEGER_REGISTER_ENTERING_OR_LEAVING_DEFINED_RANGE** | Integer Register Entering or Leaving Defined Range |
-| 57 | **INTEGER_REGISTER_ENTERING_OR_LEAVING_DEFINED_RANGE_INVERTED** | Integer Register Entering or Leaving Defined Range (Inverted) |
-| 60 | **REAL_REGISTER_EXCEEDING_DEFINED_THRESHOLD** | Real Register Exceeding Defined Threshold |
-| 61 | **REAL_REGISTER_FALLING_BELOW_DEFINED_THRESHOLD** | Real Register Falling Below Defined Threshold |
-| 62 | **REAL_REGISTER_EXCEEDING_OR_FALLING_BELOW_DEFINED_THRESHOLD** | Real Register Exceeding or Falling Below Defined Threshold |
-| 63 | **REAL_REGISTER_EXCEEDING_OR_FALLING_BELOW_DEFINED_THRESHOLD_INVERTED** | Real Register Exceeding or Falling Below Defined Threshold (Inverted) |
-| 64 | **REAL_REGISTER_ENTERING_DEFINED_RANGE** | Real Register Entering Defined Range |
-| 65 | **REAL_REGISTER_LEAVING_DEFINED_RANGE** | Real Register Leaving Defined Range |
-| 66 | **REAL_REGISTER_ENTERING_OR_LEAVING_DEFINED_RANGE** | Real Register Entering or Leaving Defined Range |
-| 67 | **REAL_REGISTER_ENTERING_OR_LEAVING_DEFINED_RANGE_INVERTED** | Real Register Entering or Leaving Defined Range (Inverted) |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>INVALID</b></td><td>Invalid (default)</td></tr>
+<tr><td>10</td><td><b>DIGITAL_INPUT_RISING_EDGE</b></td><td>Digital Input Rising Edge</td></tr>
+<tr><td>11</td><td><b>DIGITAL_INPUT_FALLING_EDGE</b></td><td>Digital Input Falling Edge</td></tr>
+<tr><td>12</td><td><b>DIGITAL_INPUT_RISING_OR_FALLING_EDGE</b></td><td>Digital Input Rising or Falling Edge</td></tr>
+<tr><td>13</td><td><b>DIGITAL_INPUT_RISING_OR_FALLING_EDGE_INVERTED</b></td><td>Digital Input Rising or Falling Edge (Inverted)</td></tr>
+<tr><td>20</td><td><b>DIGITAL_OUTPUT_RISING_EDGE</b></td><td>Digital Output Rising Edge</td></tr>
+<tr><td>21</td><td><b>DIGITAL_OUTPUT_FALLING_EDGE</b></td><td>Digital Output Falling Edge</td></tr>
+<tr><td>22</td><td><b>DIGITAL_OUTPUT_RISING_OR_FALLING_EDGE</b></td><td>Digital Output Rising or Falling Edge</td></tr>
+<tr><td>23</td><td><b>DIGITAL_OUTPUT_RISING_OR_FALLING_EDGE_INVERTED</b></td><td>Digital Output Rising or Falling Edge (Inverted)</td></tr>
+<tr><td>30</td><td><b>ANALOG_INPUT_EXCEEDING_DEFINED_THRESHOLD</b></td><td>Analog Input Exceeding Defined Threshold</td></tr>
+<tr><td>31</td><td><b>ANALOG_INPUT_FALLING_BELOW_DEFINED_THRESHOLD</b></td><td>Analog Input Falling Below Defined Threshold</td></tr>
+<tr><td>32</td><td><b>ANALOG_INPUT_EXCEEDING_OR_FALLING_BELOW_DEFINED_THRESHOLD</b></td><td>Analog Input Exceeding or Falling Below Defined Threshold</td></tr>
+<tr><td>33</td><td><b>ANALOG_INPUT_EXCEEDING_OR_FALLING_BELOW_DEFINED_THRESHOLD_INVERTED</b></td><td>Analog Input Exceeding or Falling Below Defined Threshold (Inverted)</td></tr>
+<tr><td>34</td><td><b>ANALOG_INPUT_ENTERING_DEFINED_RANGE</b></td><td>Analog Input Entering Defined Range</td></tr>
+<tr><td>35</td><td><b>ANALOG_INPUT_LEAVING_DEFINED_RANGE</b></td><td>Analog Input Leaving Defined Range</td></tr>
+<tr><td>36</td><td><b>ANALOG_INPUT_ENTERING_OR_LEAVING_DEFINED_RANGE</b></td><td>Analog Input Entering or Leaving Defined Range</td></tr>
+<tr><td>37</td><td><b>ANALOG_INPUT_ENTERING_OR_LEAVING_DEFINED_RANGE_INVERTED</b></td><td>Analog Input Entering or Leaving Defined Range (Inverted)</td></tr>
+<tr><td>40</td><td><b>ANALOG_OUTPUT_EXCEEDING_DEFINED_THRESHOLD</b></td><td>Analog Output Exceeding Defined Threshold</td></tr>
+<tr><td>41</td><td><b>ANALOG_OUTPUT_FALLING_BELOW_DEFINED_THRESHOLD</b></td><td>Analog Output Falling Below Defined Threshold</td></tr>
+<tr><td>42</td><td><b>ANALOG_OUTPUT_EXCEEDING_OR_FALLING_BELOW_DEFINED_THRESHOLD</b></td><td>Analog Output Exceeding or Falling Below Defined Threshold</td></tr>
+<tr><td>43</td><td><b>ANALOG_OUTPUT_EXCEEDING_OR_FALLING_BELOW_DEFINED_THRESHOLD_INVERTED</b></td><td>Analog Output Exceeding or Falling Below Defined Threshold (Inverted)</td></tr>
+<tr><td>44</td><td><b>ANALOG_OUTPUT_ENTERING_DEFINED_RANGE</b></td><td>Analog Output Entering Defined Range</td></tr>
+<tr><td>45</td><td><b>ANALOG_OUTPUT_LEAVING_DEFINED_RANGE</b></td><td>Analog Output Leaving Defined Range</td></tr>
+<tr><td>46</td><td><b>ANALOG_OUTPUT_ENTERING_OR_LEAVING_DEFINED_RANGE</b></td><td>Analog Output Entering or Leaving Defined Range</td></tr>
+<tr><td>47</td><td><b>ANALOG_OUTPUT_ENTERING_OR_LEAVING_DEFINED_RANGE_INVERTED</b></td><td>Analog Output Entering or Leaving Defined Range (Inverted)</td></tr>
+<tr><td>50</td><td><b>INTEGER_REGISTER_EXCEEDING_DEFINED_THRESHOLD</b></td><td>Integer Register Exceeding Defined Threshold</td></tr>
+<tr><td>51</td><td><b>INTEGER_REGISTER_FALLING_BELOW_DEFINED_THRESHOLD</b></td><td>Integer Register Falling Below Defined Threshold</td></tr>
+<tr><td>52</td><td><b>INTEGER_REGISTER_EXCEEDING_OR_FALLING_BELOW_DEFINED_THRESHOLD</b></td><td>Integer Register Exceeding or Falling Below Defined Threshold</td></tr>
+<tr><td>53</td><td><b>INTEGER_REGISTER_EXCEEDING_OR_FALLING_BELOW_DEFINED_VALUE_INVERTED</b></td><td>Integer Register Exceeding or Falling Below Defined Value (Inverted)</td></tr>
+<tr><td>54</td><td><b>INTEGER_REGISTER_ENTERING_DEFINED_RANGE</b></td><td>Integer Register Entering Defined Range</td></tr>
+<tr><td>55</td><td><b>INTEGER_REGISTER_LEAVING_DEFINED_RANGE</b></td><td>Integer Register Leaving Defined Range</td></tr>
+<tr><td>56</td><td><b>INTEGER_REGISTER_ENTERING_OR_LEAVING_DEFINED_RANGE</b></td><td>Integer Register Entering or Leaving Defined Range</td></tr>
+<tr><td>57</td><td><b>INTEGER_REGISTER_ENTERING_OR_LEAVING_DEFINED_RANGE_INVERTED</b></td><td>Integer Register Entering or Leaving Defined Range (Inverted)</td></tr>
+<tr><td>60</td><td><b>REAL_REGISTER_EXCEEDING_DEFINED_THRESHOLD</b></td><td>Real Register Exceeding Defined Threshold</td></tr>
+<tr><td>61</td><td><b>REAL_REGISTER_FALLING_BELOW_DEFINED_THRESHOLD</b></td><td>Real Register Falling Below Defined Threshold</td></tr>
+<tr><td>62</td><td><b>REAL_REGISTER_EXCEEDING_OR_FALLING_BELOW_DEFINED_THRESHOLD</b></td><td>Real Register Exceeding or Falling Below Defined Threshold</td></tr>
+<tr><td>63</td><td><b>REAL_REGISTER_EXCEEDING_OR_FALLING_BELOW_DEFINED_THRESHOLD_INVERTED</b></td><td>Real Register Exceeding or Falling Below Defined Threshold (Inverted)</td></tr>
+<tr><td>64</td><td><b>REAL_REGISTER_ENTERING_DEFINED_RANGE</b></td><td>Real Register Entering Defined Range</td></tr>
+<tr><td>65</td><td><b>REAL_REGISTER_LEAVING_DEFINED_RANGE</b></td><td>Real Register Leaving Defined Range</td></tr>
+<tr><td>66</td><td><b>REAL_REGISTER_ENTERING_OR_LEAVING_DEFINED_RANGE</b></td><td>Real Register Entering or Leaving Defined Range</td></tr>
+<tr><td>67</td><td><b>REAL_REGISTER_ENTERING_OR_LEAVING_DEFINED_RANGE_INVERTED</b></td><td>Real Register Entering or Leaving Defined Range (Inverted)</td></tr>
+</table>
 
 In Python: `from srci.types import TriggerModeIo`, e.g. `TriggerModeIo.INVALID`.
 

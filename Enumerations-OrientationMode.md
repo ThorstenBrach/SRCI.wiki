@@ -8,12 +8,13 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 1 | **LINEAR_INTERPOLATED** | Change orientation continuously in a linear way |
-| 2 | **JOINT_INTERPOLATED** | Change orientation continuously in a joint interpolated way of wrist joints |
-| 3 | **FIX** | No change of orientation during movement |
-| 4 | **PATH** | No change of orientation in relation to trajectory |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>1</td><td><b>LINEAR_INTERPOLATED</b></td><td>Change orientation continuously in a linear way</td></tr>
+<tr><td>2</td><td><b>JOINT_INTERPOLATED</b></td><td>Change orientation continuously in a joint interpolated way of wrist joints</td></tr>
+<tr><td>3</td><td><b>FIX</b></td><td>No change of orientation during movement</td></tr>
+<tr><td>4</td><td><b>PATH</b></td><td>No change of orientation in relation to trajectory</td></tr>
+</table>
 
 In Python: `from srci.types import OrientationMode`, e.g. `OrientationMode.LINEAR_INTERPOLATED`.
 

@@ -8,10 +8,11 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **DEG** | Axis unit is in degree \[°] |
-| 1 | **MM** | Axis unit is in milli meter \[mm] |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>DEG</b></td><td>Axis unit is in degree &#91;°]</td></tr>
+<tr><td>1</td><td><b>MM</b></td><td>Axis unit is in milli meter &#91;mm]</td></tr>
+</table>
 
 In Python: `from srci.types import AxisUnit`, e.g. `AxisUnit.DEG`.
 

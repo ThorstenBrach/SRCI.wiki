@@ -8,10 +8,11 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **NOT_ENABLED** | Robot drives disabled. Robot cannot be moved |
-| 1 | **ENABLED** | Robot drives powered on. Robot can be moved according to sequence state |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>NOT_ENABLED</b></td><td>Robot drives disabled. Robot cannot be moved</td></tr>
+<tr><td>1</td><td><b>ENABLED</b></td><td>Robot drives powered on. Robot can be moved according to sequence state</td></tr>
+</table>
 
 In Python: `from srci.types import RaPowerState`, e.g. `RaPowerState.NOT_ENABLED`.
 

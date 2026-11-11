@@ -4,12 +4,13 @@
 
 [Structures](Reference-Structures) › Date and time
 
-| Structure | Description |
-|---|---|
-| [IEC_DATE](Structures-IEC_DATE) | Date in the format days since 1990.01.01 |
-| [IEC_TIME](Structures-IEC_TIME) | Time in the clients time zone in the format milliseconds since start of day |
-| [IEC_TIMESTAMP](Structures-IEC_TIMESTAMP) |  |
-| [SystemTime](Structures-SystemTime) |  |
+<table>
+<tr><th width="300">Structure</th><th width="516">Description</th></tr>
+<tr><td><a href="Structures-IEC_DATE">IEC_DATE</a></td><td>Date in the format days since 1990.01.01</td></tr>
+<tr><td><a href="Structures-IEC_TIME">IEC_TIME</a></td><td>Time in the clients time zone in the format milliseconds since start of day</td></tr>
+<tr><td><a href="Structures-IEC_TIMESTAMP">IEC_TIMESTAMP</a></td><td></td></tr>
+<tr><td><a href="Structures-SystemTime">SystemTime</a></td><td></td></tr>
+</table>
 
 ---
 

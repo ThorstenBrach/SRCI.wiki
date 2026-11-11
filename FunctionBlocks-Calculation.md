@@ -4,15 +4,16 @@
 
 [Function blocks](Reference-FunctionBlocks) › Calculation
 
-| Function block | Profile | Description |
-|---|---|---|
-| [MC_CalculateCartesianPositionFB](FunctionBlocks-Calculation-MC_CalculateCartesianPositionFB) | Extended | Converts a Cartesian position from one frame into another without moving the robot. |
-| [MC_CalculateForwardKinematicFB](FunctionBlocks-Calculation-MC_CalculateForwardKinematicFB) | Extended | Calculates the Cartesian position that belongs to a joint position. |
-| [MC_CalculateFrameFB](FunctionBlocks-Calculation-MC_CalculateFrameFB) | Extended | Calculates a user frame from taught points. |
-| [MC_CalculateInverseKinematicFB](FunctionBlocks-Calculation-MC_CalculateInverseKinematicFB) | Extended | Calculates the joint position that belongs to a Cartesian position. |
-| [MC_CalculateToolFB](FunctionBlocks-Calculation-MC_CalculateToolFB) | Extended | Calculates the tool data (TCP) from poses taught at a fixed point. |
-| [MC_LoadMeasurementAutomaticFB](FunctionBlocks-Calculation-MC_LoadMeasurementAutomaticFB) | Optional | Lets the robot measure mass, centre of gravity and inertia of its load with a short measurement motion. |
-| [MC_LoadMeasurementSequentialFB](FunctionBlocks-Calculation-MC_LoadMeasurementSequentialFB) | Optional | Measures the load step by step in four poses chosen by the user. |
+<table>
+<tr><th width="300">Function block</th><th width="90">Profile</th><th width="399">Description</th></tr>
+<tr><td><a href="FunctionBlocks-Calculation-MC_CalculateCartesianPositionFB">MC_CalculateCartesianPositionFB</a></td><td>Extended</td><td>Converts a Cartesian position from one frame into another without moving the robot.</td></tr>
+<tr><td><a href="FunctionBlocks-Calculation-MC_CalculateForwardKinematicFB">MC_CalculateForwardKinematicFB</a></td><td>Extended</td><td>Calculates the Cartesian position that belongs to a joint position.</td></tr>
+<tr><td><a href="FunctionBlocks-Calculation-MC_CalculateFrameFB">MC_CalculateFrameFB</a></td><td>Extended</td><td>Calculates a user frame from taught points.</td></tr>
+<tr><td><a href="FunctionBlocks-Calculation-MC_CalculateInverseKinematicFB">MC_CalculateInverseKinematicFB</a></td><td>Extended</td><td>Calculates the joint position that belongs to a Cartesian position.</td></tr>
+<tr><td><a href="FunctionBlocks-Calculation-MC_CalculateToolFB">MC_CalculateToolFB</a></td><td>Extended</td><td>Calculates the tool data (TCP) from poses taught at a fixed point.</td></tr>
+<tr><td><a href="FunctionBlocks-Calculation-MC_LoadMeasurementAutomaticFB">MC_LoadMeasurementAutomaticFB</a></td><td>Optional</td><td>Lets the robot measure mass, centre of gravity and inertia of its load with a short measurement motion.</td></tr>
+<tr><td><a href="FunctionBlocks-Calculation-MC_LoadMeasurementSequentialFB">MC_LoadMeasurementSequentialFB</a></td><td>Optional</td><td>Measures the load step by step in four poses chosen by the user.</td></tr>
+</table>
 
 ---
 

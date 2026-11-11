@@ -8,24 +8,25 @@
 
 ## Members
 
-| Name | Type | Description |
-|---|---|---|
-| **Tool** | [BOOL](Reference-ElementaryDataTypes) | Bit 00: Tool |
-| **Frame** | [BOOL](Reference-ElementaryDataTypes) | Bit 01: Frame |
-| **Load** | [BOOL](Reference-ElementaryDataTypes) | Bit 02: Load |
-| **WorkArea** | [BOOL](Reference-ElementaryDataTypes) | Bit 03: WorkArea |
-| **SwLimits** | [BOOL](Reference-ElementaryDataTypes) | Bit 04: SwLimits |
-| **DefaultDynamics** | [BOOL](Reference-ElementaryDataTypes) | Bit 05: DefaultDynamics |
-| **ReferenceDynamics** | [BOOL](Reference-ElementaryDataTypes) | Bit 06: ReferenceDynamics |
-| **Bit07** | [BOOL](Reference-ElementaryDataTypes) | Bit 07: |
-| **Bit08** | [BOOL](Reference-ElementaryDataTypes) | Bit 08: |
-| **Bit09** | [BOOL](Reference-ElementaryDataTypes) | Bit 09: |
-| **Bit10** | [BOOL](Reference-ElementaryDataTypes) | Bit 10: |
-| **Bit11** | [BOOL](Reference-ElementaryDataTypes) | Bit 11: |
-| **Bit12** | [BOOL](Reference-ElementaryDataTypes) | Bit 12: |
-| **Bit13** | [BOOL](Reference-ElementaryDataTypes) | Bit 13: |
-| **Bit14** | [BOOL](Reference-ElementaryDataTypes) | Bit 14: |
-| **Bit15** | [BOOL](Reference-ElementaryDataTypes) | Bit 15: |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>Tool</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 00: Tool</td></tr>
+<tr><td><b>Frame</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 01: Frame</td></tr>
+<tr><td><b>Load</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 02: Load</td></tr>
+<tr><td><b>WorkArea</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 03: WorkArea</td></tr>
+<tr><td><b>SwLimits</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 04: SwLimits</td></tr>
+<tr><td><b>DefaultDynamics</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 05: DefaultDynamics</td></tr>
+<tr><td><b>ReferenceDynamics</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 06: ReferenceDynamics</td></tr>
+<tr><td><b>Bit07</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 07:</td></tr>
+<tr><td><b>Bit08</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 08:</td></tr>
+<tr><td><b>Bit09</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 09:</td></tr>
+<tr><td><b>Bit10</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 10:</td></tr>
+<tr><td><b>Bit11</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 11:</td></tr>
+<tr><td><b>Bit12</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 12:</td></tr>
+<tr><td><b>Bit13</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 13:</td></tr>
+<tr><td><b>Bit14</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 14:</td></tr>
+<tr><td><b>Bit15</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 15:</td></tr>
+</table>
 
 ---
 

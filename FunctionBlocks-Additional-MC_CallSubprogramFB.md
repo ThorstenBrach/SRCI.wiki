@@ -52,70 +52,75 @@ The figure shows which data travel when, together with the cyclic data of the tw
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_CallSubprogramFB().ParCmd.…`). Default: the start value of the block (¹ an enumeration without initial value starts with its value 0). <sup>M</sup> / <sup>O</sup> after the name: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text and in Python (`MC_CallSubprogramFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). <sup>M</sup> / <sup>O</sup> after the name: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
-| Name | Type | Default | Description |
-|---|---|---|---|
-| **Execute**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) |  | Start of the command at the rising edge |
-| **Name**&nbsp;<sup>M</sup> | [STRING(80)](Reference-ElementaryDataTypes) |  | User defined command name |
-| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode) | `PARALLEL` | Execution Mode |
-| **Priority** | [PriorityLevel](Enumerations-PriorityLevel) | `NORMAL` | Priority |
-| **ProcessingMode**&nbsp;<sup>M</sup> | [ProcessingMode](Enumerations-ProcessingMode) | `PARALLEL` | Processing mode |
-| **SequenceFlag**&nbsp;<sup>M</sup> | [SequenceFlag](Enumerations-SequenceFlag) | `NO_SEQUENCE` | Defines the target sequence in which the command will be executed |
-| **ParCmd** | [CallSubprogramParCmd](FunctionBlocks-Additional-MC_CallSubprogramFB#callsubprogramparcmd) |  | Parameters of the command, see [ParCmd](#callsubprogramparcmd) |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>Execute</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Start of the command at the rising edge</td></tr>
+<tr><td><b>Name</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">STRING(80)</a></td><td>User defined command name</td></tr>
+<tr><td><b>ExecMode</b></td><td><a href="Enumerations-ExecutionMode">ExecutionMode</a><br>= <code>PARALLEL</code></td><td>Execution Mode</td></tr>
+<tr><td><b>Priority</b></td><td><a href="Enumerations-PriorityLevel">PriorityLevel</a><br>= <code>NORMAL</code></td><td>Priority</td></tr>
+<tr><td><b>ProcessingMode</b>&nbsp;<sup>M</sup></td><td><a href="Enumerations-ProcessingMode">ProcessingMode</a><br>= <code>PARALLEL</code></td><td>Processing mode</td></tr>
+<tr><td><b>SequenceFlag</b>&nbsp;<sup>M</sup></td><td><a href="Enumerations-SequenceFlag">SequenceFlag</a><br>= <code>NO_SEQUENCE</code></td><td>Defines the target sequence in which the command will be executed</td></tr>
+<tr><td><b>ParCmd</b></td><td><a href="FunctionBlocks-Additional-MC_CallSubprogramFB#callsubprogramparcmd">CallSubprogramParCmd</a></td><td>Parameters of the command, see <a href="#callsubprogramparcmd">ParCmd</a></td></tr>
+</table>
 
 ### In-outs
 
-| Name | Type | Description |
-|---|---|---|
-| **AxesGroup**&nbsp;<sup>M</sup> | [AxesGroup](Structures-AxesGroup) | Robot assignment of function |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>AxesGroup</b>&nbsp;<sup>M</sup></td><td><a href="Structures-AxesGroup">AxesGroup</a></td><td>Robot assignment of function</td></tr>
+</table>
 
 ### Outputs
 
-| Name | Type | Description |
-|---|---|---|
-| **Done**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | The command has been completed successfully |
-| **Valid**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | TRUE while the output ReturnData returns valid data according to the user defined subprogram |
-| **Busy**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | FB is being processed |
-| **CommandBuffered**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | Command is transferred and confirmed by the RC |
-| **CommandAborted**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | The command was aborted by another command |
-| **CommandInterrupted**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | TRUE, while command is interrupted during execution and can be continued. |
-| **InProgress**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | The requested subprogram on the RC is in progress. Movement of the axes trough this subprogram is possible. |
-| **ParameterAccepted**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | Receiving of input parameter values has been acknowledged by RC |
-| **OutCmd** | [CallSubprogramOutCmd](FunctionBlocks-Additional-MC_CallSubprogramFB#callsubprogramoutcmd) | Results of the command, see [OutCmd](#callsubprogramoutcmd) |
-| **Error**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | An error occurred during the execution of the command |
-| **ErrorID** | [WORD](Reference-ElementaryDataTypes) | ErrorID reported by RC for error identification according to Table 7-1 |
-| **ErrorIdEnum** | [RobotLibraryErrorIdEnum](Enumerations-RobotLibraryErrorIdEnum) |  |
-| **ErrorAddTxt** | [STRING(40)](Reference-ElementaryDataTypes) |  |
-| **WarningID** | [WORD](Reference-ElementaryDataTypes) | WarningID for warning identification reported during execution of command according to Table 7-3 |
-| **WarningIdEnum** | [RobotLibraryWarningIdEnum](Enumerations-RobotLibraryWarningIdEnum) |  |
-| **InfoID** | [WORD](Reference-ElementaryDataTypes) | InfoID for info identification reported during execution of command according to Table 7-5 |
-| **InfoIdEnum** | [RobotLibraryInfoIdEnum](Enumerations-RobotLibraryInfoIdEnum) |  |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>Done</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>The command has been completed successfully</td></tr>
+<tr><td><b>Valid</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE while the output ReturnData returns valid data according to the user defined subprogram</td></tr>
+<tr><td><b>Busy</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>FB is being processed</td></tr>
+<tr><td><b>CommandBuffered</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Command is transferred and confirmed by the RC</td></tr>
+<tr><td><b>CommandAborted</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>The command was aborted by another command</td></tr>
+<tr><td><b>CommandInterrupted</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, while command is interrupted during execution and can be continued.</td></tr>
+<tr><td><b>InProgress</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>The requested subprogram on the RC is in progress. Movement of the axes trough this subprogram is possible.</td></tr>
+<tr><td><b>ParameterAccepted</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Receiving of input parameter values has been acknowledged by RC</td></tr>
+<tr><td><b>OutCmd</b></td><td><a href="FunctionBlocks-Additional-MC_CallSubprogramFB#callsubprogramoutcmd">CallSubprogramOutCmd</a></td><td>Results of the command, see <a href="#callsubprogramoutcmd">OutCmd</a></td></tr>
+<tr><td><b>Error</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>An error occurred during the execution of the command</td></tr>
+<tr><td><b>ErrorID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>ErrorID reported by RC for error identification according to Table 7-1</td></tr>
+<tr><td><b>ErrorIdEnum</b></td><td><a href="Enumerations-RobotLibraryErrorIdEnum">RobotLibraryErrorIdEnum</a></td><td></td></tr>
+<tr><td><b>ErrorAddTxt</b></td><td><a href="Reference-ElementaryDataTypes">STRING(40)</a></td><td></td></tr>
+<tr><td><b>WarningID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>WarningID for warning identification reported during execution of command according to Table 7-3</td></tr>
+<tr><td><b>WarningIdEnum</b></td><td><a href="Enumerations-RobotLibraryWarningIdEnum">RobotLibraryWarningIdEnum</a></td><td></td></tr>
+<tr><td><b>InfoID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>InfoID for info identification reported during execution of command according to Table 7-5</td></tr>
+<tr><td><b>InfoIdEnum</b></td><td><a href="Enumerations-RobotLibraryInfoIdEnum">RobotLibraryInfoIdEnum</a></td><td></td></tr>
+</table>
 
 <a id="callsubprogramparcmd"></a>
 
 ### ParCmd: CallSubprogramParCmd
 
-| Name | Type | Description |
-|---|---|---|
-| **JobID**&nbsp;<sup>M</sup> | [UINT](Reference-ElementaryDataTypes) | Program number of the subprogram in the RC |
-| **ListenerID**&nbsp;<sup>M</sup> | [SINT](Reference-ElementaryDataTypes) | ID of associated trigger function:<br>• 0: No Trigger (default) - No trigger related behavior<br>• &gt;0: Triggero - Start executing when the trigger function with the identical EmitterID is triggered. Always positive. For more information, see chapter 5.5.12 Triggers |
-| **Data**&nbsp;<sup>M</sup> | ARRAY[0..SUB_PROGRAM_DATA_MAX] OF<br>[BYTE](Reference-ElementaryDataTypes) | Acyclic input parameters of the subprogram Array length adjusts to transmitted data (max 190 bytes) |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>JobID</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td>Program number of the subprogram in the RC</td></tr>
+<tr><td><b>ListenerID</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">SINT</a></td><td>ID of associated trigger function:<br>• 0: No Trigger (default) - No trigger related behavior<br>• &gt;0: Triggero - Start executing when the trigger function with the identical EmitterID is triggered. Always positive. For more information, see chapter 5.5.12 Triggers</td></tr>
+<tr><td><b>Data</b>&nbsp;<sup>M</sup></td><td>ARRAY[0..SUB_PROGRAM_DATA_MAX] OF<br><a href="Reference-ElementaryDataTypes">BYTE</a></td><td>Acyclic input parameters of the subprogram Array length adjusts to transmitted data (max 190 bytes)</td></tr>
+</table>
 
 <a id="callsubprogramoutcmd"></a>
 
 ### OutCmd: CallSubprogramOutCmd
 
-| Name | Type | Description |
-|---|---|---|
-| **InstanceID**&nbsp;<sup>M</sup> | [DINT](Reference-ElementaryDataTypes) | Unique, system-generated ID of the instance of CallSubprogram. Can be used to specifically stop instance of a subprogram via the function Stop Subprogram (chapter 6.5.21) if multiinstancing  is supported by RC |
-| **OriginID**&nbsp;<sup>M</sup> | [INT](Reference-ElementaryDataTypes) | Unique system-generated ID of the "Action" when the function is triggered.<br>• &gt;0: The "Action" is started by the trigger function with identical FollowID.<br>• &lt;0: The "Action" is stopped by the trigger function with identical FollowID. For more information see chapter 5.5.12.4 EmitterID, ListenerID, FollowID and OriginID |
-| **InvocationCounter**&nbsp;<sup>M</sup> | [USINT](Reference-ElementaryDataTypes) | Relates to ListenerID &gt;0 Number of successful trigger -based command invocations For more information refer to chapter 5.5.12.4. |
-| **InProgress**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | The requested subprogram on the RC is in progress. Movement of the axes trough this subprogram is possible. |
-| **ReturnData** | ARRAY[0..SUB_PROGRAM_DATA_MAX] OF<br>[BYTE](Reference-ElementaryDataTypes) | Acyclic output parameters of the subprogram Array length adjusts to transmitted data (max 190 bytes) |
-| **Progress**&nbsp;<sup>M</sup> | [UINT](Reference-ElementaryDataTypes) | Progress of the subprogram \[%] (spec output Progress) (ST-FIX F45) |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>InstanceID</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">DINT</a></td><td>Unique, system-generated ID of the instance of CallSubprogram. Can be used to specifically stop instance of a subprogram via the function Stop Subprogram (chapter 6.5.21) if multiinstancing  is supported by RC</td></tr>
+<tr><td><b>OriginID</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">INT</a></td><td>Unique system-generated ID of the "Action" when the function is triggered.<br>• &gt;0: The "Action" is started by the trigger function with identical FollowID.<br>• &lt;0: The "Action" is stopped by the trigger function with identical FollowID. For more information see chapter 5.5.12.4 EmitterID, ListenerID, FollowID and OriginID</td></tr>
+<tr><td><b>InvocationCounter</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Relates to ListenerID &gt;0 Number of successful trigger -based command invocations For more information refer to chapter 5.5.12.4.</td></tr>
+<tr><td><b>InProgress</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>The requested subprogram on the RC is in progress. Movement of the axes trough this subprogram is possible.</td></tr>
+<tr><td><b>ReturnData</b></td><td>ARRAY[0..SUB_PROGRAM_DATA_MAX] OF<br><a href="Reference-ElementaryDataTypes">BYTE</a></td><td>Acyclic output parameters of the subprogram Array length adjusts to transmitted data (max 190 bytes)</td></tr>
+<tr><td><b>Progress</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td>Progress of the subprogram &#91;%] (spec output Progress) (ST-FIX F45)</td></tr>
+</table>
 
 <details><summary>Internal interface</summary>
 

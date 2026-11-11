@@ -8,14 +8,15 @@
 
 ## Members
 
-| Name | Type | Default | Description |
-|---|---|---|---|
-| **SystemLogEntries** | [UINT](Reference-ElementaryDataTypes) | `DINT_TO_UINT(RobotLibraryParameter.SYSTEM_LOG_MAX)` | Amount of system log entries |
-| **MessagesEntries** | [UINT](Reference-ElementaryDataTypes) | `DINT_TO_UINT(RobotLibraryParameter.MESSAGE_LOG_MAX)` | Amount of message log entries |
-| **LogLevel** | [LogLevel](Enumerations-LogLevel) |  | Logging level |
-| **SystemLog** | ARRAY[0..SYSTEM_LOG_MAX] OF<br>[STRING(MESSAGE_TEXT_LEN)](Reference-ElementaryDataTypes) |  | System log |
-| **Messages** | ARRAY[0..MESSAGE_LOG_MAX] OF<br>[AlarmMessage](Structures-AlarmMessage) |  | Message Log |
-| **ExternalLogger** | `IMessageLogger` |  | Interface to an external logger |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>SystemLogEntries</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a><br>= <code>DINT_TO_UINT(RobotLibraryParameter.SYSTEM_LOG_MAX)</code></td><td>Amount of system log entries</td></tr>
+<tr><td><b>MessagesEntries</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a><br>= <code>DINT_TO_UINT(RobotLibraryParameter.MESSAGE_LOG_MAX)</code></td><td>Amount of message log entries</td></tr>
+<tr><td><b>LogLevel</b></td><td><a href="Enumerations-LogLevel">LogLevel</a></td><td>Logging level</td></tr>
+<tr><td><b>SystemLog</b></td><td>ARRAY[0..SYSTEM_LOG_MAX] OF<br><a href="Reference-ElementaryDataTypes">STRING(MESSAGE_TEXT_LEN)</a></td><td>System log</td></tr>
+<tr><td><b>Messages</b></td><td>ARRAY[0..MESSAGE_LOG_MAX] OF<br><a href="Structures-AlarmMessage">AlarmMessage</a></td><td>Message Log</td></tr>
+<tr><td><b>ExternalLogger</b></td><td><code>IMessageLogger</code></td><td>Interface to an external logger</td></tr>
+</table>
 
 ---
 

@@ -8,10 +8,11 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **DURING_START_UP** | Synchronization during startup |
-| 1 | **AFTER_START_UP** | Synchronization after startup |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>DURING_START_UP</b></td><td>Synchronization during startup</td></tr>
+<tr><td>1</td><td><b>AFTER_START_UP</b></td><td>Synchronization after startup</td></tr>
+</table>
 
 In Python: `from srci.types import SyncTime`, e.g. `SyncTime.DURING_START_UP`.
 

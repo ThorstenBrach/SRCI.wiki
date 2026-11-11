@@ -4,13 +4,14 @@
 
 [Enumerations](Reference-Enumerations) › Levels
 
-| Enumeration | Base type | Values |
-|---|---|---|
-| [LogLevel](Enumerations-LogLevel) | `Severity` | alias of `Severity` |
-| [LogLevelEnum](Enumerations-LogLevelEnum) | `LogLevel` | alias of `LogLevel` |
-| [MessageLevel](Enumerations-MessageLevel) | `USINT` | DEBUG, INFO, WARNING, ERROR |
-| [MessageLevelEnum](Enumerations-MessageLevelEnum) | `MessageLevel` | alias of `MessageLevel` |
-| [PriorityLevel](Enumerations-PriorityLevel) | `BYTE` | VERY_HIGH, HIGH, NORMAL, LOW |
+<table>
+<tr><th width="300">Enumeration</th><th width="100">Base type</th><th width="389">Values</th></tr>
+<tr><td><a href="Enumerations-LogLevel">LogLevel</a></td><td><code>Severity</code></td><td>alias of <code>Severity</code></td></tr>
+<tr><td><a href="Enumerations-LogLevelEnum">LogLevelEnum</a></td><td><code>LogLevel</code></td><td>alias of <code>LogLevel</code></td></tr>
+<tr><td><a href="Enumerations-MessageLevel">MessageLevel</a></td><td><code>USINT</code></td><td>DEBUG, INFO, WARNING, ERROR</td></tr>
+<tr><td><a href="Enumerations-MessageLevelEnum">MessageLevelEnum</a></td><td><code>MessageLevel</code></td><td>alias of <code>MessageLevel</code></td></tr>
+<tr><td><a href="Enumerations-PriorityLevel">PriorityLevel</a></td><td><code>BYTE</code></td><td>VERY_HIGH, HIGH, NORMAL, LOW</td></tr>
+</table>
 
 ---
 

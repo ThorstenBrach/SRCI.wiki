@@ -8,11 +8,12 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **ABORT_AND_MOVE** | Abort and move Abort active move command and delete commands buffered in sequence Move robot by specified ErrorVector |
-| 1 | **ABORT** | 1: Abort Abort active move command and delete commands buffered in sequence No additional movements |
-| 2 | **NO_REACTION** | 2: No reaction Error event is ignored by active move command |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>ABORT_AND_MOVE</b></td><td>Abort and move Abort active move command and delete commands buffered in sequence Move robot by specified ErrorVector</td></tr>
+<tr><td>1</td><td><b>ABORT</b></td><td>1: Abort Abort active move command and delete commands buffered in sequence No additional movements</td></tr>
+<tr><td>2</td><td><b>NO_REACTION</b></td><td>2: No reaction Error event is ignored by active move command</td></tr>
+</table>
 
 In Python: `from srci.types import ErrorReaction`, e.g. `ErrorReaction.ABORT_AND_MOVE`.
 

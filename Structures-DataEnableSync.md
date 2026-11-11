@@ -8,15 +8,16 @@
 
 ## Members
 
-| Name | Type | Default | Description |
-|---|---|---|---|
-| **EnableSyncTool** | [BOOL](Reference-ElementaryDataTypes) | `TRUE` | Set TRUE (default), to activate the synchronizationrelated comparison mechanism for tool data |
-| **EnableSyncFrame** | [BOOL](Reference-ElementaryDataTypes) | `TRUE` | Set TRUE (default), to activate the synchronizationrelated comparison mechanism for frame data |
-| **EnableSyncLoad** | [BOOL](Reference-ElementaryDataTypes) | `TRUE` | Set TRUE (default), to activate the synchronizationrelated comparison mechanism for load data |
-| **EnableSyncWorkArea** | [BOOL](Reference-ElementaryDataTypes) | `TRUE` | Set TRUE (default), to activate the synchronizationrelated comparison mechanism for work area data |
-| **EnableSyncSWLimits** | [BOOL](Reference-ElementaryDataTypes) | `TRUE` | Set TRUE (default), to activate the synchronizationrelated comparison mechanism for software limits |
-| **EnableSyncDefaultDynamics** | [BOOL](Reference-ElementaryDataTypes) | `TRUE` | Set TRUE (default), to activate the synchronizationrelated comparison mechanism for default dynamics |
-| **EnableSyncReferenceDynamics** | [BOOL](Reference-ElementaryDataTypes) | `TRUE` | Set TRUE (default), to activate the synchronizationrelated comparison mechanism for reference dynamics |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>EnableSyncTool</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a><br>= <code>TRUE</code></td><td>Set TRUE (default), to activate the synchronizationrelated comparison mechanism for tool data</td></tr>
+<tr><td><b>EnableSyncFrame</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a><br>= <code>TRUE</code></td><td>Set TRUE (default), to activate the synchronizationrelated comparison mechanism for frame data</td></tr>
+<tr><td><b>EnableSyncLoad</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a><br>= <code>TRUE</code></td><td>Set TRUE (default), to activate the synchronizationrelated comparison mechanism for load data</td></tr>
+<tr><td><b>EnableSyncWorkArea</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a><br>= <code>TRUE</code></td><td>Set TRUE (default), to activate the synchronizationrelated comparison mechanism for work area data</td></tr>
+<tr><td><b>EnableSyncSWLimits</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a><br>= <code>TRUE</code></td><td>Set TRUE (default), to activate the synchronizationrelated comparison mechanism for software limits</td></tr>
+<tr><td><b>EnableSyncDefaultDynamics</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a><br>= <code>TRUE</code></td><td>Set TRUE (default), to activate the synchronizationrelated comparison mechanism for default dynamics</td></tr>
+<tr><td><b>EnableSyncReferenceDynamics</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a><br>= <code>TRUE</code></td><td>Set TRUE (default), to activate the synchronizationrelated comparison mechanism for reference dynamics</td></tr>
+</table>
 
 ---
 

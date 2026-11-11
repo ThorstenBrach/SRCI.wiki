@@ -4,10 +4,11 @@
 
 [Function blocks](Reference-FunctionBlocks) › Superimposing
 
-| Function block | Profile | Description |
-|---|---|---|
-| [MC_MoveSuperImposedDynamicFB](FunctionBlocks-SuperImposing-MC_MoveSuperImposedDynamicFB) | Optional | Superimposes an offset on the running motion that follows every change while the block is enabled, e.g. for seam tracking. |
-| [MC_MoveSuperImposedFB](FunctionBlocks-SuperImposing-MC_MoveSuperImposedFB) | Optional | Adds an offset to a running motion without interrupting it, e.g. a correction measured by a sensor. |
+<table>
+<tr><th width="300">Function block</th><th width="90">Profile</th><th width="399">Description</th></tr>
+<tr><td><a href="FunctionBlocks-SuperImposing-MC_MoveSuperImposedDynamicFB">MC_MoveSuperImposedDynamicFB</a></td><td>Optional</td><td>Superimposes an offset on the running motion that follows every change while the block is enabled, e.g. for seam tracking.</td></tr>
+<tr><td><a href="FunctionBlocks-SuperImposing-MC_MoveSuperImposedFB">MC_MoveSuperImposedFB</a></td><td>Optional</td><td>Adds an offset to a running motion without interrupting it, e.g. a correction measured by a sensor.</td></tr>
+</table>
 
 ---
 

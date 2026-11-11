@@ -8,59 +8,60 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **NO_INFO** |  |
-| 16#6C01 | **INFO_COLLISION_DETECTED** | /7.5 Table "E" – Command InfoIDs If an info event related to the execution of a function block occurs, the function block returns an InfoID to specify the event. The info events are stored in the PLC message buffer and are displayed on the function block outputs. In the PLC message buffer, they are dynamically arranged by the client to be displayed as follows: &lt;Origin&gt; &lt;MessageType&gt; &lt;Command name&gt; &lt;Description&gt; More information about the general message handling mechanism can be found in 5.5.11 Diagnostics. The following table gives an overview over the existing InfoIDs reported by commands and the corresponding description. Server Collision detected Motion commands |
-| 16#6C02 | **INFO_MOTION_ERROR** | Server Error occurred during motion. Check the message buffer for more information Motion commands |
-| 16#6C03 | **INFO_TARGET_POS_UNREACHABLE** | Server Target position not reachable Motion commands |
-| 16#6C04 | **INFO_SW_LIMITS_REACHED** | Server Software limits reached Motion commands |
-| 16#6C05 | **INFO_ABORT_BY_GROUP_STOP** | Server Abortion of this command was requested by a GroupStop All sequence related commands |
-| 16#6C06 | **INFO_ABORT_BY_MOTION_CMD** | Server Abortion of this command was requested by another motion command All sequence related commands |
-| 16#6C07 | **INFO_READ_SW_LIMITS** | Server Reading the currently used software limits. Updated software limits are active after restart. Command "ReadRobotSWLimits" |
-| 16#6C09 | **INFO_NO_ACTIVE_SUBPROGRAM** | Server No SubProgram was stopped because none was active Command "StopSubprogram" |
-| 16#6C11 | **INFO_JOBID_NOT_RUNNING** | Server A program for the supplied JobID is not running or does not exist. Command "StopSubprogram" |
-| 16#6C12 | **INFO_INSTANCEID_NOT_RUNNING** | Server A program for the supplied InstanceID is not running or does not exist. Command "StopSubprogram" |
-| 16#6C13 | **INFO_WAITING_AT_BLEND_ZONE** | Server The robot is waiting at the blending zone. Motion commands |
-| 16#6C14 | **INFO_JOG_INTERRUPTED_BY_GROUP_STOP** | Server Jog motion was interrupted by GroupStop Command "GroupJog" |
-| 16#6C15 | **INFO_JOG_INTERRUPTED_BY_RA_STATE** | Server Jog motion was interrupted by RA sequence state INTERRUPTED Command "GroupJog" |
-| 16#6C19 | **INFO_MANUAL_START_IGNORED_DURING_EMPTY_SEQ** | Server Manual start is ignored when the sequence is empty Command "EnableRobot" |
-| 16#6D51 | **INFO_PARAM_INDEX_ZERO_NOT_WRITEABLE** | Server Invalid parameter value - A value was given for index 0. Index 0 is not writeable. Remove the value or change the index. Commands: "WriteIntegers", "WriteReals", "WriteAnalogOutputs", "ReadDigitalInputs", "ReadDigitalOutputs", "ReadIntegers", "ReadReals" |
-| 16#6D52 | **INFO_PARAM_OUTPUT_BITMASK_INVALID_FOR_NON_ZERO_INDEX** | Server Invalid parameter value OutputBitmask - No bitmask was given for a non zero index. Set the index to zero, or set a valid bitmask. Command "WriteDigitalOutputs" |
-| 16#6D53 | **INFO_PARAM_OUTPUT_BITMASK_INVALID_FOR_ZERO_INDEX** | Server Invalid parameter value OutputBitmask - A bitmask was given for a zero index. Set the bitmask to zero, or set a non zero index. Command "WriteDigitalOutputs" |
-| 16#6F01 | **INFO_CMD_INTERRUPTED_BY_RA_STATE** | Server Command interrupted due to RA sequence state INTERRUPTED All sequence related commands |
-| 16#6F02 | **INFO_CMD_INTERRUPTED_BY_RA_NOT_ENABLED** | Server Command interrupted due to RA power state NOT_ENABLED All sequence related commands |
-| 16#6F03 | **INFO_CMD_INTERRUPTED_BY_RA_SEQ_STATE_DURING_STEP_MODE** | Server Command interrupted due to RA sequence state INTERRUPTED while single step mode is active All sequence related commands |
-| 16#FF | **INFO_RESET_WARNINGS_BY_INTERNAL_CODE** | Server Internal code used to reset warnings All commands |
-| 16#6001 | **INFO_LIFESIGN_TIMEOUT_TO_SMALL_AND_SET_TO_10MS** | 7.6 Table "F" – RI InfoIDs RI info events can occur on the PLC as well as on the RC. In the event of an RI info on the PLC, the corresponding InfoID is written to the PLC message buffer independent of the function call "ReadMessages". In the event of an RI info on the RC, the InfoID is transmitted via the function block "ReadMessages" and is also stored in PLC message buffer. In the PLC message buffer, they are dynamically arranged by the client to be displayed as follows: &lt;Origin&gt; &lt;MessageType&gt; &lt;Description&gt; More information about the general message handling mechanism can be found in 5.5.11 Diagnostics. The following table gives an overview over the existing InfoIDs reported via RI info events and the corresponding description. Client Lifesign smaller than lower limit. It has been increased to 10ms. |
-| 16#6002 | **INFO_RECV_EXT_CART_POS_NOT_USABLE_WITH_RECV_CART_POS** | Client ReceiveExtendedCartesianPosition cannot be used without ReceiveCartesianPos. RecCarPos is automatically activated. |
-| 16#6003 | **INFO_RECV_EXT_JOINT_POS_NOT_USABLE_WITH_RECV_JOINT_POS** | Client ReceiveExtendedJointPosition cannot be used without ReceiveJointPosition. RecJointPos is automatically activated. |
-| 16#6014 | **INFO_SYNC_TOOL_DATA_DISABLED** | Client Synchronization of tool data is disabled, and the data is different on the RC. Tool = "NUMBER" (Please Enter a valid SyncMode) |
-| 16#6015 | **INFO_CHANGE_TOOL_SYNC_MODE_TO_NEGATIVE_ONLY_AT_PLC_START_ALLOWED** | Client Change the Syncmode to Negative only works on Startup with PLC (TOOL) |
-| 16#6020 | **INFO_SYNC_FRAME_DATA_DISABLED** | Client Synchronization of frame data is disabled, and the data is different on the RC. Frame = "NUMBER" (Please Enter a valid SyncMode) |
-| 16#6021 | **INFO_CHANGE_FRAME_SYNC_MODE_TO_NEGATIVE_ONLY_AT_PLC_START_ALLOWED** | Client Change the Syncmode to Negative only works on Startup with PLC (FRAME) |
-| 16#6026 | **INFO_SYNC_LOAD_DATA_DISABLED** | Client Synchronization of load data is disabled, and the data is different on the RC. Load = "NUMBER" (Please Enter a valid SyncMode) |
-| 16#6027 | **INFO_CHANGE_LOAD_SYNC_MODE_TO_NEGATIVE_ONLY_AT_PLC_START_ALLOWED** | Client Change the Syncmode to Negative only works on Startup with PLC (LOAD) |
-| 16#6032 | **INFO_SYNC_WORK_AREA_DISABLED** | Client Synchronization of work area data is disabled, and the data is different on the RC. WorkArea = "NUMBER" (Please Enter a valid SyncMode) |
-| 16#6033 | **INFO_CHANGE_WORK_AREA_SYNC_MODE_TO_NEGATIVE_ONLY_AT_PLC_START_ALLOWED** | Client Change the Syncmode to Negative only works on Startup with PLC (WORKAREA) |
-| 16#6036 | **INFO_SYNC_SWLIMIT_DISABLED** | Client Synchronization of Software Limits data is disabled, and the data is different on the RC. |
-| 16#6037 | **INFO_CHANGE_SWLIMITS_SYNC_MODE_TO_NEGATIVE_ONLY_AT_PLC_START_ALLOWED** | Client Change the Syncmode to Negative only works on Startup with PLC (SW LIMITS) |
-| 16#6040 | **INFO_SYNC_DEFAULT_DYNAMICS_DISABLED** | Client Synchronization of default dynamics data is disabled, and the data is different on the RC. |
-| 16#6041 | **INFO_CHANGE_DEFAULT_DYNAMICS_SYNC_MODE_TO_NEGATIVE_ONLY_AT_PLC_START_ALLOWED** | Client Change the Syncmode to Negative only works on Startup with PLC (DEFAULT DYNAMICS) |
-| 16#6044 | **INFO_SYNC_REFERENCE_DYNAMICS_DISABLED** | Client Synchronization of reference dynamics data is disabled, and the data is different on the RC. |
-| 16#6045 | **INFO_CHANGE_REFERENCE_DYNAMICS_SYNC_MODE_TO_NEGATIVE_ONLY_AT_PLC_START_ALLOWED** | Client Change the Syncmode to Negative only works on Startup with PLC (REFERENCE DYNAMICS) |
-| 16#6650 | **INFO_CONTINUOUS_UPDATE_NOT_POSSIBLE** | Continuous updating of parameters relevant to the execution context (e.g. ProcessingMode, SequenceFlag) is not possible |
-| 16#6651 | **INFO_CMD_BOUND_TO_INSTANCE_CONTINUOUS_MODE** | ommand is bound to instance on RC while executed in continuous processing mode. Reexecution is not possible before deactivating |
-| 16#6652 | **INFO_CMD_BOUND_TO_INSTANCE_TRIGGER_MODE** | Command is bound to instance on RC while executed in trigger-based processing mode. Reexecution is not possible before deactivating |
-| 16#6A01 | **INFO_RA_DISABLED_BY_OPMODE_CHANGE** | Server RA disabled due to operation mode change |
-| 16#6A02 | **INFO_OPERATION_MODE_CHANGED** | Server Operation mode changed |
-| 16#6A03 | **INFO_SERVER_STATE_RESET_BY_CLIENT_REQUEST** | Server The server state has been reset on client request. Client restart may be a cause. |
-| 16#6A07 | **INFO_OVERRIDE_DECREASED_TO_PREVENT_EXEEDING_MONITORING_VELOCITY** | Server The actual override has been decreased to not exceed a movement's monitoring velocity. |
-| 16#6A13 | **INFO_EXCESSIVE_LOGGING** | Server Excessive logging may degrade system performance. |
-| 16#6C08 | **INFO_FIRST_MOTION_REDUCED_VELOCITY** | Server The first motion is executed with reduced velocity. |
-| 16#8FFF | **INFO_INTERNAL_ERROR_DURING_CMD** | Server An RC internal error occurred during execution of this command. Check the message log for additional information |
-| 16#6C70 | **INFO_SERVER_LOG_OLDEST_OVERWRITTEN** | ST-FIX F75: table 7-4 |
-| 16#6D54 | **INFO_TRIGGER_PARAMETERS_NOT_USED** | ST-FIX F75: table 7-4 |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>NO_INFO</b></td><td></td></tr>
+<tr><td>16#6C01</td><td><b>INFO_COLLISION_DETECTED</b></td><td>/7.5 Table "E" – Command InfoIDs If an info event related to the execution of a function block occurs, the function block returns an InfoID to specify the event. The info events are stored in the PLC message buffer and are displayed on the function block outputs. In the PLC message buffer, they are dynamically arranged by the client to be displayed as follows: &lt;Origin&gt; &lt;MessageType&gt; &lt;Command name&gt; &lt;Description&gt; More information about the general message handling mechanism can be found in 5.5.11 Diagnostics. The following table gives an overview over the existing InfoIDs reported by commands and the corresponding description. Server Collision detected Motion commands</td></tr>
+<tr><td>16#6C02</td><td><b>INFO_MOTION_ERROR</b></td><td>Server Error occurred during motion. Check the message buffer for more information Motion commands</td></tr>
+<tr><td>16#6C03</td><td><b>INFO_TARGET_POS_UNREACHABLE</b></td><td>Server Target position not reachable Motion commands</td></tr>
+<tr><td>16#6C04</td><td><b>INFO_SW_LIMITS_REACHED</b></td><td>Server Software limits reached Motion commands</td></tr>
+<tr><td>16#6C05</td><td><b>INFO_ABORT_BY_GROUP_STOP</b></td><td>Server Abortion of this command was requested by a GroupStop All sequence related commands</td></tr>
+<tr><td>16#6C06</td><td><b>INFO_ABORT_BY_MOTION_CMD</b></td><td>Server Abortion of this command was requested by another motion command All sequence related commands</td></tr>
+<tr><td>16#6C07</td><td><b>INFO_READ_SW_LIMITS</b></td><td>Server Reading the currently used software limits. Updated software limits are active after restart. Command "ReadRobotSWLimits"</td></tr>
+<tr><td>16#6C09</td><td><b>INFO_NO_ACTIVE_SUBPROGRAM</b></td><td>Server No SubProgram was stopped because none was active Command "StopSubprogram"</td></tr>
+<tr><td>16#6C11</td><td><b>INFO_JOBID_NOT_RUNNING</b></td><td>Server A program for the supplied JobID is not running or does not exist. Command "StopSubprogram"</td></tr>
+<tr><td>16#6C12</td><td><b>INFO_INSTANCEID_NOT_RUNNING</b></td><td>Server A program for the supplied InstanceID is not running or does not exist. Command "StopSubprogram"</td></tr>
+<tr><td>16#6C13</td><td><b>INFO_WAITING_AT_BLEND_ZONE</b></td><td>Server The robot is waiting at the blending zone. Motion commands</td></tr>
+<tr><td>16#6C14</td><td><b>INFO_JOG_INTERRUPTED_BY_GROUP_STOP</b></td><td>Server Jog motion was interrupted by GroupStop Command "GroupJog"</td></tr>
+<tr><td>16#6C15</td><td><b>INFO_JOG_INTERRUPTED_BY_RA_STATE</b></td><td>Server Jog motion was interrupted by RA sequence state INTERRUPTED Command "GroupJog"</td></tr>
+<tr><td>16#6C19</td><td><b>INFO_MANUAL_START_IGNORED_DURING_EMPTY_SEQ</b></td><td>Server Manual start is ignored when the sequence is empty Command "EnableRobot"</td></tr>
+<tr><td>16#6D51</td><td><b>INFO_PARAM_INDEX_ZERO_NOT_WRITEABLE</b></td><td>Server Invalid parameter value - A value was given for index 0. Index 0 is not writeable. Remove the value or change the index. Commands: "WriteIntegers", "WriteReals", "WriteAnalogOutputs", "ReadDigitalInputs", "ReadDigitalOutputs", "ReadIntegers", "ReadReals"</td></tr>
+<tr><td>16#6D52</td><td><b>INFO_PARAM_OUTPUT_BITMASK_INVALID_FOR_NON_ZERO_INDEX</b></td><td>Server Invalid parameter value OutputBitmask - No bitmask was given for a non zero index. Set the index to zero, or set a valid bitmask. Command "WriteDigitalOutputs"</td></tr>
+<tr><td>16#6D53</td><td><b>INFO_PARAM_OUTPUT_BITMASK_INVALID_FOR_ZERO_INDEX</b></td><td>Server Invalid parameter value OutputBitmask - A bitmask was given for a zero index. Set the bitmask to zero, or set a non zero index. Command "WriteDigitalOutputs"</td></tr>
+<tr><td>16#6F01</td><td><b>INFO_CMD_INTERRUPTED_BY_RA_STATE</b></td><td>Server Command interrupted due to RA sequence state INTERRUPTED All sequence related commands</td></tr>
+<tr><td>16#6F02</td><td><b>INFO_CMD_INTERRUPTED_BY_RA_NOT_ENABLED</b></td><td>Server Command interrupted due to RA power state NOT_ENABLED All sequence related commands</td></tr>
+<tr><td>16#6F03</td><td><b>INFO_CMD_INTERRUPTED_BY_RA_SEQ_STATE_DURING_STEP_MODE</b></td><td>Server Command interrupted due to RA sequence state INTERRUPTED while single step mode is active All sequence related commands</td></tr>
+<tr><td>16#FF</td><td><b>INFO_RESET_WARNINGS_BY_INTERNAL_CODE</b></td><td>Server Internal code used to reset warnings All commands</td></tr>
+<tr><td>16#6001</td><td><b>INFO_LIFESIGN_TIMEOUT_TO_SMALL_AND_SET_TO_10MS</b></td><td>7.6 Table "F" – RI InfoIDs RI info events can occur on the PLC as well as on the RC. In the event of an RI info on the PLC, the corresponding InfoID is written to the PLC message buffer independent of the function call "ReadMessages". In the event of an RI info on the RC, the InfoID is transmitted via the function block "ReadMessages" and is also stored in PLC message buffer. In the PLC message buffer, they are dynamically arranged by the client to be displayed as follows: &lt;Origin&gt; &lt;MessageType&gt; &lt;Description&gt; More information about the general message handling mechanism can be found in 5.5.11 Diagnostics. The following table gives an overview over the existing InfoIDs reported via RI info events and the corresponding description. Client Lifesign smaller than lower limit. It has been increased to 10ms.</td></tr>
+<tr><td>16#6002</td><td><b>INFO_RECV_EXT_CART_POS_NOT_USABLE_WITH_RECV_CART_POS</b></td><td>Client ReceiveExtendedCartesianPosition cannot be used without ReceiveCartesianPos. RecCarPos is automatically activated.</td></tr>
+<tr><td>16#6003</td><td><b>INFO_RECV_EXT_JOINT_POS_NOT_USABLE_WITH_RECV_JOINT_POS</b></td><td>Client ReceiveExtendedJointPosition cannot be used without ReceiveJointPosition. RecJointPos is automatically activated.</td></tr>
+<tr><td>16#6014</td><td><b>INFO_SYNC_TOOL_DATA_DISABLED</b></td><td>Client Synchronization of tool data is disabled, and the data is different on the RC. Tool = "NUMBER" (Please Enter a valid SyncMode)</td></tr>
+<tr><td>16#6015</td><td><b>INFO_CHANGE_TOOL_SYNC_MODE_TO_NEGATIVE_ONLY_AT_PLC_START_ALLOWED</b></td><td>Client Change the Syncmode to Negative only works on Startup with PLC (TOOL)</td></tr>
+<tr><td>16#6020</td><td><b>INFO_SYNC_FRAME_DATA_DISABLED</b></td><td>Client Synchronization of frame data is disabled, and the data is different on the RC. Frame = "NUMBER" (Please Enter a valid SyncMode)</td></tr>
+<tr><td>16#6021</td><td><b>INFO_CHANGE_FRAME_SYNC_MODE_TO_NEGATIVE_ONLY_AT_PLC_START_ALLOWED</b></td><td>Client Change the Syncmode to Negative only works on Startup with PLC (FRAME)</td></tr>
+<tr><td>16#6026</td><td><b>INFO_SYNC_LOAD_DATA_DISABLED</b></td><td>Client Synchronization of load data is disabled, and the data is different on the RC. Load = "NUMBER" (Please Enter a valid SyncMode)</td></tr>
+<tr><td>16#6027</td><td><b>INFO_CHANGE_LOAD_SYNC_MODE_TO_NEGATIVE_ONLY_AT_PLC_START_ALLOWED</b></td><td>Client Change the Syncmode to Negative only works on Startup with PLC (LOAD)</td></tr>
+<tr><td>16#6032</td><td><b>INFO_SYNC_WORK_AREA_DISABLED</b></td><td>Client Synchronization of work area data is disabled, and the data is different on the RC. WorkArea = "NUMBER" (Please Enter a valid SyncMode)</td></tr>
+<tr><td>16#6033</td><td><b>INFO_CHANGE_WORK_AREA_SYNC_MODE_TO_NEGATIVE_ONLY_AT_PLC_START_ALLOWED</b></td><td>Client Change the Syncmode to Negative only works on Startup with PLC (WORKAREA)</td></tr>
+<tr><td>16#6036</td><td><b>INFO_SYNC_SWLIMIT_DISABLED</b></td><td>Client Synchronization of Software Limits data is disabled, and the data is different on the RC.</td></tr>
+<tr><td>16#6037</td><td><b>INFO_CHANGE_SWLIMITS_SYNC_MODE_TO_NEGATIVE_ONLY_AT_PLC_START_ALLOWED</b></td><td>Client Change the Syncmode to Negative only works on Startup with PLC (SW LIMITS)</td></tr>
+<tr><td>16#6040</td><td><b>INFO_SYNC_DEFAULT_DYNAMICS_DISABLED</b></td><td>Client Synchronization of default dynamics data is disabled, and the data is different on the RC.</td></tr>
+<tr><td>16#6041</td><td><b>INFO_CHANGE_DEFAULT_DYNAMICS_SYNC_MODE_TO_NEGATIVE_ONLY_AT_PLC_START_ALLOWED</b></td><td>Client Change the Syncmode to Negative only works on Startup with PLC (DEFAULT DYNAMICS)</td></tr>
+<tr><td>16#6044</td><td><b>INFO_SYNC_REFERENCE_DYNAMICS_DISABLED</b></td><td>Client Synchronization of reference dynamics data is disabled, and the data is different on the RC.</td></tr>
+<tr><td>16#6045</td><td><b>INFO_CHANGE_REFERENCE_DYNAMICS_SYNC_MODE_TO_NEGATIVE_ONLY_AT_PLC_START_ALLOWED</b></td><td>Client Change the Syncmode to Negative only works on Startup with PLC (REFERENCE DYNAMICS)</td></tr>
+<tr><td>16#6650</td><td><b>INFO_CONTINUOUS_UPDATE_NOT_POSSIBLE</b></td><td>Continuous updating of parameters relevant to the execution context (e.g. ProcessingMode, SequenceFlag) is not possible</td></tr>
+<tr><td>16#6651</td><td><b>INFO_CMD_BOUND_TO_INSTANCE_CONTINUOUS_MODE</b></td><td>ommand is bound to instance on RC while executed in continuous processing mode. Reexecution is not possible before deactivating</td></tr>
+<tr><td>16#6652</td><td><b>INFO_CMD_BOUND_TO_INSTANCE_TRIGGER_MODE</b></td><td>Command is bound to instance on RC while executed in trigger-based processing mode. Reexecution is not possible before deactivating</td></tr>
+<tr><td>16#6A01</td><td><b>INFO_RA_DISABLED_BY_OPMODE_CHANGE</b></td><td>Server RA disabled due to operation mode change</td></tr>
+<tr><td>16#6A02</td><td><b>INFO_OPERATION_MODE_CHANGED</b></td><td>Server Operation mode changed</td></tr>
+<tr><td>16#6A03</td><td><b>INFO_SERVER_STATE_RESET_BY_CLIENT_REQUEST</b></td><td>Server The server state has been reset on client request. Client restart may be a cause.</td></tr>
+<tr><td>16#6A07</td><td><b>INFO_OVERRIDE_DECREASED_TO_PREVENT_EXEEDING_MONITORING_VELOCITY</b></td><td>Server The actual override has been decreased to not exceed a movement's monitoring velocity.</td></tr>
+<tr><td>16#6A13</td><td><b>INFO_EXCESSIVE_LOGGING</b></td><td>Server Excessive logging may degrade system performance.</td></tr>
+<tr><td>16#6C08</td><td><b>INFO_FIRST_MOTION_REDUCED_VELOCITY</b></td><td>Server The first motion is executed with reduced velocity.</td></tr>
+<tr><td>16#8FFF</td><td><b>INFO_INTERNAL_ERROR_DURING_CMD</b></td><td>Server An RC internal error occurred during execution of this command. Check the message log for additional information</td></tr>
+<tr><td>16#6C70</td><td><b>INFO_SERVER_LOG_OLDEST_OVERWRITTEN</b></td><td>ST-FIX F75: table 7-4</td></tr>
+<tr><td>16#6D54</td><td><b>INFO_TRIGGER_PARAMETERS_NOT_USED</b></td><td>ST-FIX F75: table 7-4</td></tr>
+</table>
 
 In Python: `from srci.types import RobotLibraryInfoIdEnum`, e.g. `RobotLibraryInfoIdEnum.NO_INFO`.
 

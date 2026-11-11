@@ -8,10 +8,11 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 1 | **Center** | ZeroPoint describes center point of body |
-| 2 | **Face** | ZeroPoint describes point on face of body. Parameter values for X2, Y2, Z2 will be ignored |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>1</td><td><b>Center</b></td><td>ZeroPoint describes center point of body</td></tr>
+<tr><td>2</td><td><b>Face</b></td><td>ZeroPoint describes point on face of body. Parameter values for X2, Y2, Z2 will be ignored</td></tr>
+</table>
 
 In Python: `from srci.types import DefinitionMode`, e.g. `DefinitionMode.Center`.
 

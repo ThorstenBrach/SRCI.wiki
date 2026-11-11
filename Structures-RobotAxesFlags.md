@@ -8,16 +8,17 @@
 
 ## Members
 
-| Name | Type | Description |
-|---|---|---|
-| **Bit00** | [BOOL](Reference-ElementaryDataTypes) | Bit00 : Not used |
-| **AxisJ1** | [BOOL](Reference-ElementaryDataTypes) | Bit01 : Robot axis J1 - property depends of usage |
-| **AxisJ2** | [BOOL](Reference-ElementaryDataTypes) | Bit02 : Robot axis J2 - property depends of usage |
-| **AxisJ3** | [BOOL](Reference-ElementaryDataTypes) | Bit03 : Robot axis J3 - property depends of usage |
-| **AxisJ4** | [BOOL](Reference-ElementaryDataTypes) | Bit04 : Robot axis J4 - property depends of usage |
-| **AxisJ5** | [BOOL](Reference-ElementaryDataTypes) | Bit05 : Robot axis J5 - property depends of usage |
-| **AxisJ6** | [BOOL](Reference-ElementaryDataTypes) | Bit06 : Robot axis J6 - property depends of usage |
-| **Bit07** | [BOOL](Reference-ElementaryDataTypes) | Bit07 : Not used |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>Bit00</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit00 : Not used</td></tr>
+<tr><td><b>AxisJ1</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit01 : Robot axis J1 - property depends of usage</td></tr>
+<tr><td><b>AxisJ2</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit02 : Robot axis J2 - property depends of usage</td></tr>
+<tr><td><b>AxisJ3</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit03 : Robot axis J3 - property depends of usage</td></tr>
+<tr><td><b>AxisJ4</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit04 : Robot axis J4 - property depends of usage</td></tr>
+<tr><td><b>AxisJ5</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit05 : Robot axis J5 - property depends of usage</td></tr>
+<tr><td><b>AxisJ6</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit06 : Robot axis J6 - property depends of usage</td></tr>
+<tr><td><b>Bit07</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit07 : Not used</td></tr>
+</table>
 
 ---
 

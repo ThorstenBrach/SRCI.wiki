@@ -8,12 +8,13 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **IN_SYNC_IN_ZONE** | • When work piece enters "SyncInZone"<br>• Start synchronization as soon as possible within defined acceleration and velocity limits |
-| 1 | **AFTER_DISTANCE** | • Start synchronization after specific distance after execution<br>• "SynInZone" ignored |
-| 2 | **AFTER_TIME** | • Start synchronization after specific time after execution<br>• "SynInZone" ignored |
-| 3 | **IMMEDIATELY** | • As soon as possible within defined acceleration and velocity limits<br>• "SynInZone" ignored |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>IN_SYNC_IN_ZONE</b></td><td>• When work piece enters "SyncInZone"<br>• Start synchronization as soon as possible within defined acceleration and velocity limits</td></tr>
+<tr><td>1</td><td><b>AFTER_DISTANCE</b></td><td>• Start synchronization after specific distance after execution<br>• "SynInZone" ignored</td></tr>
+<tr><td>2</td><td><b>AFTER_TIME</b></td><td>• Start synchronization after specific time after execution<br>• "SynInZone" ignored</td></tr>
+<tr><td>3</td><td><b>IMMEDIATELY</b></td><td>• As soon as possible within defined acceleration and velocity limits<br>• "SynInZone" ignored</td></tr>
+</table>
 
 In Python: `from srci.types import SyncInMode`, e.g. `SyncInMode.IN_SYNC_IN_ZONE`.
 

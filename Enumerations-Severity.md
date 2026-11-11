@@ -8,14 +8,15 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **DEACTIVATE** | No events will be logged |
-| 4 | **DEBUG** | Debug message<br>• No user action required |
-| 5 | **INFO** | Informative message<br>• No user action required |
-| 20 | **WARNING** | Warning message<br>• User action will be required at some point |
-| 28 | **ERROR** | Error message<br>• User action required immediately |
-| 29 | **FATAL_ERROR** | Fatal error message<br>• User action required immediately<br>• Reinitialization OF RI required |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>DEACTIVATE</b></td><td>No events will be logged</td></tr>
+<tr><td>4</td><td><b>DEBUG</b></td><td>Debug message<br>• No user action required</td></tr>
+<tr><td>5</td><td><b>INFO</b></td><td>Informative message<br>• No user action required</td></tr>
+<tr><td>20</td><td><b>WARNING</b></td><td>Warning message<br>• User action will be required at some point</td></tr>
+<tr><td>28</td><td><b>ERROR</b></td><td>Error message<br>• User action required immediately</td></tr>
+<tr><td>29</td><td><b>FATAL_ERROR</b></td><td>Fatal error message<br>• User action required immediately<br>• Reinitialization OF RI required</td></tr>
+</table>
 
 In Python: `from srci.types import Severity`, e.g. `Severity.DEACTIVATE`.
 

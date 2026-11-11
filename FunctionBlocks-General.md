@@ -4,18 +4,19 @@
 
 [Function blocks](Reference-FunctionBlocks) › General
 
-| Function block | Profile | Description |
-|---|---|---|
-| [MC_CreateServerLogFB](FunctionBlocks-General-MC_CreateServerLogFB) | Core | Makes the robot controller store a snapshot of its event log, system states and command register as a server log and returns its ID. |
-| [MC_EnableRobotFB](FunctionBlocks-General-MC_EnableRobotFB) | Core | Switches the drives of the robot on and keeps them on while the block is enabled. |
-| [MC_GroupResetFB](FunctionBlocks-General-MC_GroupResetFB) | Core | Acknowledges the pending errors of the robot controller and of the library. |
-| [MC_ReadServerLogFB](FunctionBlocks-General-MC_ReadServerLogFB) | Core | Reads a server log of the robot controller line by line into an array of text lines. |
-| [MC_RestartControllerFB](FunctionBlocks-General-MC_RestartControllerFB) | Optional | Restarts the robot controller; the RobotTask connects again when it is back. |
-| [MC_RobotTaskFB](FunctionBlocks-General-MC_RobotTaskFB) | Core | Runs the interface: exchanges the telegrams with the robot controller, initializes and synchronizes the connection; called once per cycle. |
-| [MC_SetOperationModeFB](FunctionBlocks-General-MC_SetOperationModeFB) | Optional | Switches the robot controller between the external operation modes (automatic, T1 and T2 external). |
-| [MC_SetSequenceFB](FunctionBlocks-General-MC_SetSequenceFB) | Core | Selects the sequence (primary or secondary) to which the following commands are sent. |
-| [MC_SwitchLanguageFB](FunctionBlocks-General-MC_SwitchLanguageFB) | Optional | Changes the language of the teach pendant. |
-| [MC_UserLoginFB](FunctionBlocks-General-MC_UserLoginFB) | Optional | Logs a user in on the robot controller. |
+<table>
+<tr><th width="300">Function block</th><th width="90">Profile</th><th width="399">Description</th></tr>
+<tr><td><a href="FunctionBlocks-General-MC_CreateServerLogFB">MC_CreateServerLogFB</a></td><td>Core</td><td>Makes the robot controller store a snapshot of its event log, system states and command register as a server log and returns its ID.</td></tr>
+<tr><td><a href="FunctionBlocks-General-MC_EnableRobotFB">MC_EnableRobotFB</a></td><td>Core</td><td>Switches the drives of the robot on and keeps them on while the block is enabled.</td></tr>
+<tr><td><a href="FunctionBlocks-General-MC_GroupResetFB">MC_GroupResetFB</a></td><td>Core</td><td>Acknowledges the pending errors of the robot controller and of the library.</td></tr>
+<tr><td><a href="FunctionBlocks-General-MC_ReadServerLogFB">MC_ReadServerLogFB</a></td><td>Core</td><td>Reads a server log of the robot controller line by line into an array of text lines.</td></tr>
+<tr><td><a href="FunctionBlocks-General-MC_RestartControllerFB">MC_RestartControllerFB</a></td><td>Optional</td><td>Restarts the robot controller; the RobotTask connects again when it is back.</td></tr>
+<tr><td><a href="FunctionBlocks-General-MC_RobotTaskFB">MC_RobotTaskFB</a></td><td>Core</td><td>Runs the interface: exchanges the telegrams with the robot controller, initializes and synchronizes the connection; called once per cycle.</td></tr>
+<tr><td><a href="FunctionBlocks-General-MC_SetOperationModeFB">MC_SetOperationModeFB</a></td><td>Optional</td><td>Switches the robot controller between the external operation modes (automatic, T1 and T2 external).</td></tr>
+<tr><td><a href="FunctionBlocks-General-MC_SetSequenceFB">MC_SetSequenceFB</a></td><td>Core</td><td>Selects the sequence (primary or secondary) to which the following commands are sent.</td></tr>
+<tr><td><a href="FunctionBlocks-General-MC_SwitchLanguageFB">MC_SwitchLanguageFB</a></td><td>Optional</td><td>Changes the language of the teach pendant.</td></tr>
+<tr><td><a href="FunctionBlocks-General-MC_UserLoginFB">MC_UserLoginFB</a></td><td>Optional</td><td>Logs a user in on the robot controller.</td></tr>
+</table>
 
 ---
 

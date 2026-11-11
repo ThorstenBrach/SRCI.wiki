@@ -8,11 +8,12 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **IS_FREE** | IS_FREE denotes not used but available resources (empty slots in the ACR). |
-| 1 | **IS_PROCESSING** | IS_PROCESSING CMDs are actively being processed by client or server. In terms of CMD category, IS_PROCESSING also describes commands whose tasks are not currently being executed (not ACTIVE), but e.g. a CMD waiting in the Sequence buffer. |
-| 2 | **IS_FINAL** | IS_FINAL states are reached on CMD termination. Execution of this Task has been finished and its results can be examined. |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>IS_FREE</b></td><td>IS_FREE denotes not used but available resources (empty slots in the ACR).</td></tr>
+<tr><td>1</td><td><b>IS_PROCESSING</b></td><td>IS_PROCESSING CMDs are actively being processed by client or server. In terms of CMD category, IS_PROCESSING also describes commands whose tasks are not currently being executed (not ACTIVE), but e.g. a CMD waiting in the Sequence buffer.</td></tr>
+<tr><td>2</td><td><b>IS_FINAL</b></td><td>IS_FINAL states are reached on CMD termination. Execution of this Task has been finished and its results can be examined.</td></tr>
+</table>
 
 In Python: `from srci.types import ActiveCommandRegisterState`, e.g. `ActiveCommandRegisterState.IS_FREE`.
 

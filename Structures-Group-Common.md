@@ -4,12 +4,13 @@
 
 [Structures](Reference-Structures) › Common
 
-| Structure | Description |
-|---|---|
-| [CmdHeader](Structures-CmdHeader) |  |
-| [LogParameter](Structures-LogParameter) |  |
-| [RobotCoordinateSystemParameters](Structures-RobotCoordinateSystemParameters) |  |
-| [RspHeader](Structures-RspHeader) |  |
+<table>
+<tr><th width="300">Structure</th><th width="516">Description</th></tr>
+<tr><td><a href="Structures-CmdHeader">CmdHeader</a></td><td></td></tr>
+<tr><td><a href="Structures-LogParameter">LogParameter</a></td><td></td></tr>
+<tr><td><a href="Structures-RobotCoordinateSystemParameters">RobotCoordinateSystemParameters</a></td><td></td></tr>
+<tr><td><a href="Structures-RspHeader">RspHeader</a></td><td></td></tr>
+</table>
 
 ---
 

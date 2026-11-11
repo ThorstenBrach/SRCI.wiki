@@ -8,12 +8,13 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **NO_REACTION** | • System behavior unaffected |
-| 1 | **NO_AUTOMATIC_DISABLE** | • No automatic disable<br>• Reaction will only apply when RA is disabled<br>• RA can only be enabled if client and server are synchronized |
-| 2 | **INTERRUPT_WHEN_SEQUENCE_IS_EMPTY** | • No automatic disable<br>• RA can only be enabled if client and server are synchronized<br>• RA sequence state will change to interrupted when no command is buffered in the active sequence<br>• Continuation is only possible if client and server are synchronized |
-| 3 | **IMMEDIATE_INTERRUPT** | • No automatic disable<br>• RA can only be enabled if client and server are synchronized<br>• RA sequence state will change to interrupted<br>• Continuation is only possible if client and server are synchronized |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>NO_REACTION</b></td><td>• System behavior unaffected</td></tr>
+<tr><td>1</td><td><b>NO_AUTOMATIC_DISABLE</b></td><td>• No automatic disable<br>• Reaction will only apply when RA is disabled<br>• RA can only be enabled if client and server are synchronized</td></tr>
+<tr><td>2</td><td><b>INTERRUPT_WHEN_SEQUENCE_IS_EMPTY</b></td><td>• No automatic disable<br>• RA can only be enabled if client and server are synchronized<br>• RA sequence state will change to interrupted when no command is buffered in the active sequence<br>• Continuation is only possible if client and server are synchronized</td></tr>
+<tr><td>3</td><td><b>IMMEDIATE_INTERRUPT</b></td><td>• No automatic disable<br>• RA can only be enabled if client and server are synchronized<br>• RA sequence state will change to interrupted<br>• Continuation is only possible if client and server are synchronized</td></tr>
+</table>
 
 In Python: `from srci.types import SyncReaction`, e.g. `SyncReaction.NO_REACTION`.
 

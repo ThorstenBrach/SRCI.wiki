@@ -8,14 +8,15 @@
 
 ## Members
 
-| Name | Type | Description |
-|---|---|---|
-| **E1** | [BOOL](Reference-ElementaryDataTypes) | External Axis 1 used |
-| **E2** | [BOOL](Reference-ElementaryDataTypes) | External Axis 2 used |
-| **E3** | [BOOL](Reference-ElementaryDataTypes) | External Axis 3 used |
-| **E4** | [BOOL](Reference-ElementaryDataTypes) | External Axis 4 used |
-| **E5** | [BOOL](Reference-ElementaryDataTypes) | External Axis 5 used |
-| **E6** | [BOOL](Reference-ElementaryDataTypes) | External Axis 6 used |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>E1</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>External Axis 1 used</td></tr>
+<tr><td><b>E2</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>External Axis 2 used</td></tr>
+<tr><td><b>E3</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>External Axis 3 used</td></tr>
+<tr><td><b>E4</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>External Axis 4 used</td></tr>
+<tr><td><b>E5</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>External Axis 5 used</td></tr>
+<tr><td><b>E6</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>External Axis 6 used</td></tr>
+</table>
 
 ---
 

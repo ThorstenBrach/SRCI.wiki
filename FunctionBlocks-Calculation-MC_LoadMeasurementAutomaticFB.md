@@ -55,71 +55,76 @@ Points to watch:
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_LoadMeasurementAutomaticFB().ParCmd.…`). Default: the start value of the block (¹ an enumeration without initial value starts with its value 0). <sup>M</sup> / <sup>O</sup> after the name: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text and in Python (`MC_LoadMeasurementAutomaticFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). <sup>M</sup> / <sup>O</sup> after the name: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
-| Name | Type | Default | Description |
-|---|---|---|---|
-| **Execute**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) |  | Start of the command at the rising edge |
-| **Name**&nbsp;<sup>M</sup> | [STRING(80)](Reference-ElementaryDataTypes) |  | User defined command name |
-| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode) | `SEQUENCE_PRIMARY` | Execution Mode |
-| **Priority** | [PriorityLevel](Enumerations-PriorityLevel) | `NORMAL` | Priority |
-| **AbortingMode**&nbsp;<sup>M</sup> | [AbortingMode](Enumerations-AbortingMode) | `BUFFER` | Parameter which determines the behavior towards the previously sent and still active or buffered commands. |
-| **SequenceFlag**&nbsp;<sup>M</sup> | [SequenceFlag](Enumerations-SequenceFlag) | `PRIMARY_SEQUENCE` | Defines the target sequence in which the command will be executed |
-| **ParCmd** | [LoadMeasurementAutomaticParCmd](FunctionBlocks-Calculation-MC_LoadMeasurementAutomaticFB#loadmeasurementautomaticparcmd) |  | Parameters of the command, see [ParCmd](#loadmeasurementautomaticparcmd) |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>Execute</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Start of the command at the rising edge</td></tr>
+<tr><td><b>Name</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">STRING(80)</a></td><td>User defined command name</td></tr>
+<tr><td><b>ExecMode</b></td><td><a href="Enumerations-ExecutionMode">ExecutionMode</a><br>= <code>SEQUENCE_PRIMARY</code></td><td>Execution Mode</td></tr>
+<tr><td><b>Priority</b></td><td><a href="Enumerations-PriorityLevel">PriorityLevel</a><br>= <code>NORMAL</code></td><td>Priority</td></tr>
+<tr><td><b>AbortingMode</b>&nbsp;<sup>M</sup></td><td><a href="Enumerations-AbortingMode">AbortingMode</a><br>= <code>BUFFER</code></td><td>Parameter which determines the behavior towards the previously sent and still active or buffered commands.</td></tr>
+<tr><td><b>SequenceFlag</b>&nbsp;<sup>M</sup></td><td><a href="Enumerations-SequenceFlag">SequenceFlag</a><br>= <code>PRIMARY_SEQUENCE</code></td><td>Defines the target sequence in which the command will be executed</td></tr>
+<tr><td><b>ParCmd</b></td><td><a href="FunctionBlocks-Calculation-MC_LoadMeasurementAutomaticFB#loadmeasurementautomaticparcmd">LoadMeasurementAutomaticParCmd</a></td><td>Parameters of the command, see <a href="#loadmeasurementautomaticparcmd">ParCmd</a></td></tr>
+</table>
 
 ### In-outs
 
-| Name | Type | Description |
-|---|---|---|
-| **AxesGroup**&nbsp;<sup>M</sup> | [AxesGroup](Structures-AxesGroup) | Robot assignment of function |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>AxesGroup</b>&nbsp;<sup>M</sup></td><td><a href="Structures-AxesGroup">AxesGroup</a></td><td>Robot assignment of function</td></tr>
+</table>
 
 ### Outputs
 
-| Name | Type | Description |
-|---|---|---|
-| **Done**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | The command has been completed successfully |
-| **Busy**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | FB is being processed |
-| **CommandBuffered**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | Command is transferred and confirmed by the RC |
-| **Active**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | The command takes control of the motion of the according axis group. |
-| **CommandAborted**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | The command was aborted by another command. |
-| **CommandInterrupted**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | TRUE, while command is interrupted during execution and can be continued. |
-| **OutCmd** | [LoadMeasurementAutomaticOutCmd](FunctionBlocks-Calculation-MC_LoadMeasurementAutomaticFB#loadmeasurementautomaticoutcmd) | Results of the command, see [OutCmd](#loadmeasurementautomaticoutcmd) |
-| **Error**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | An error occurred during the execution of the command |
-| **ErrorID**&nbsp;<sup>M</sup> | [WORD](Reference-ElementaryDataTypes) | ErrorID reported by RC for error identification according to Table 7-1 |
-| **ErrorIdEnum** | [RobotLibraryErrorIdEnum](Enumerations-RobotLibraryErrorIdEnum) |  |
-| **ErrorAddTxt** | [STRING(40)](Reference-ElementaryDataTypes) |  |
-| **WarningID**&nbsp;<sup>M</sup> | [WORD](Reference-ElementaryDataTypes) | WarningID for warning identification reported during execution of command according to Table 7-3 |
-| **WarningIdEnum** | [RobotLibraryWarningIdEnum](Enumerations-RobotLibraryWarningIdEnum) |  |
-| **InfoID** | [WORD](Reference-ElementaryDataTypes) | InfoID for info identification reported during execution of command according to Table 7-5 |
-| **InfoIdEnum** | [RobotLibraryInfoIdEnum](Enumerations-RobotLibraryInfoIdEnum) |  |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>Done</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>The command has been completed successfully</td></tr>
+<tr><td><b>Busy</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>FB is being processed</td></tr>
+<tr><td><b>CommandBuffered</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Command is transferred and confirmed by the RC</td></tr>
+<tr><td><b>Active</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>The command takes control of the motion of the according axis group.</td></tr>
+<tr><td><b>CommandAborted</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>The command was aborted by another command.</td></tr>
+<tr><td><b>CommandInterrupted</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, while command is interrupted during execution and can be continued.</td></tr>
+<tr><td><b>OutCmd</b></td><td><a href="FunctionBlocks-Calculation-MC_LoadMeasurementAutomaticFB#loadmeasurementautomaticoutcmd">LoadMeasurementAutomaticOutCmd</a></td><td>Results of the command, see <a href="#loadmeasurementautomaticoutcmd">OutCmd</a></td></tr>
+<tr><td><b>Error</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>An error occurred during the execution of the command</td></tr>
+<tr><td><b>ErrorID</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>ErrorID reported by RC for error identification according to Table 7-1</td></tr>
+<tr><td><b>ErrorIdEnum</b></td><td><a href="Enumerations-RobotLibraryErrorIdEnum">RobotLibraryErrorIdEnum</a></td><td></td></tr>
+<tr><td><b>ErrorAddTxt</b></td><td><a href="Reference-ElementaryDataTypes">STRING(40)</a></td><td></td></tr>
+<tr><td><b>WarningID</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>WarningID for warning identification reported during execution of command according to Table 7-3</td></tr>
+<tr><td><b>WarningIdEnum</b></td><td><a href="Enumerations-RobotLibraryWarningIdEnum">RobotLibraryWarningIdEnum</a></td><td></td></tr>
+<tr><td><b>InfoID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>InfoID for info identification reported during execution of command according to Table 7-5</td></tr>
+<tr><td><b>InfoIdEnum</b></td><td><a href="Enumerations-RobotLibraryInfoIdEnum">RobotLibraryInfoIdEnum</a></td><td></td></tr>
+</table>
 
 <a id="loadmeasurementautomaticparcmd"></a>
 
 ### ParCmd: LoadMeasurementAutomaticParCmd
 
-| Name | Type | Default | Description |
-|---|---|---|---|
-| **Mode**&nbsp;<sup>M</sup> | [LoadMeasurementMode](Enumerations-LoadMeasurementMode) | `ONE_POSITION`¹ | Define which method should be used to measure the load data |
-| **Mass**&nbsp;<sup>O</sup> | [REAL](Reference-ElementaryDataTypes) |  | Define which mass is expected as a result of the load measurement |
-| **Area_J3**&nbsp;<sup>O</sup> | ARRAY[0..1] OF<br>[REAL](Reference-ElementaryDataTypes) |  | Define the area for the allowed motion of the Joint 3. The order of the two limit values does not matter. Only considered with "Mode" = 0, 2. |
-| **Area_J4**&nbsp;<sup>O</sup> | ARRAY[0..1] OF<br>[REAL](Reference-ElementaryDataTypes) |  | Define the area for the allowed motion of the Joint 4. The order of the two limit values does not matter. Only considered with "Mode" = 0, 2. |
-| **Area_J5**&nbsp;<sup>O</sup> | ARRAY[0..1] OF<br>[REAL](Reference-ElementaryDataTypes) |  | Define the area for the allowed motion of the Joint 5. The order of the two limit values does not matter. Only considered with "Mode" = 0, 2. |
-| **Area_J6**&nbsp;<sup>O</sup> | ARRAY[0..1] OF<br>[REAL](Reference-ElementaryDataTypes) |  | Define the area for the allowed motion of the Joint 6. The order of the two limit values does not matter. Only considered with "Mode" = 0, 2. |
-| **Position_1**&nbsp;<sup>O</sup> | [RobotJointPosition](Structures-RobotJointPosition) |  | Define the first position for the load measurement. Only considered with "Mode" = 0, 1. |
-| **Position_2**&nbsp;<sup>O</sup> | [RobotJointPosition](Structures-RobotJointPosition) |  | Define the second position for the load measurement. Only considered with "Mode" = 3. |
-| **ConfigurationAngle**&nbsp;<sup>O</sup> | [REAL](Reference-ElementaryDataTypes) |  | Define the configuration angle for the load measurement. Only considered with "Mode" = 1. |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>Mode</b>&nbsp;<sup>M</sup></td><td><a href="Enumerations-LoadMeasurementMode">LoadMeasurementMode</a><br>= <code>ONE_POSITION</code>&nbsp;¹</td><td>Define which method should be used to measure the load data</td></tr>
+<tr><td><b>Mass</b>&nbsp;<sup>O</sup></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Define which mass is expected as a result of the load measurement</td></tr>
+<tr><td><b>Area_J3</b>&nbsp;<sup>O</sup></td><td>ARRAY[0..1] OF<br><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Define the area for the allowed motion of the Joint 3. The order of the two limit values does not matter. Only considered with "Mode" = 0, 2.</td></tr>
+<tr><td><b>Area_J4</b>&nbsp;<sup>O</sup></td><td>ARRAY[0..1] OF<br><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Define the area for the allowed motion of the Joint 4. The order of the two limit values does not matter. Only considered with "Mode" = 0, 2.</td></tr>
+<tr><td><b>Area_J5</b>&nbsp;<sup>O</sup></td><td>ARRAY[0..1] OF<br><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Define the area for the allowed motion of the Joint 5. The order of the two limit values does not matter. Only considered with "Mode" = 0, 2.</td></tr>
+<tr><td><b>Area_J6</b>&nbsp;<sup>O</sup></td><td>ARRAY[0..1] OF<br><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Define the area for the allowed motion of the Joint 6. The order of the two limit values does not matter. Only considered with "Mode" = 0, 2.</td></tr>
+<tr><td><b>Position_1</b>&nbsp;<sup>O</sup></td><td><a href="Structures-RobotJointPosition">RobotJointPosition</a></td><td>Define the first position for the load measurement. Only considered with "Mode" = 0, 1.</td></tr>
+<tr><td><b>Position_2</b>&nbsp;<sup>O</sup></td><td><a href="Structures-RobotJointPosition">RobotJointPosition</a></td><td>Define the second position for the load measurement. Only considered with "Mode" = 3.</td></tr>
+<tr><td><b>ConfigurationAngle</b>&nbsp;<sup>O</sup></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Define the configuration angle for the load measurement. Only considered with "Mode" = 1.</td></tr>
+</table>
 
 <a id="loadmeasurementautomaticoutcmd"></a>
 
 ### OutCmd: LoadMeasurementAutomaticOutCmd
 
-| Name | Type | Description |
-|---|---|---|
-| **MeasuringID** | [UINT](Reference-ElementaryDataTypes) | FB is returning a unique ID for the cal led measurement. |
-| **LoadData**&nbsp;<sup>M</sup> | [LoadData](Structures-LoadData) | Measured load data (see chapter 5.5.6.4) |
-| **LoadDataAvailable** | [BOOL](Reference-ElementaryDataTypes) | Load data available |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>MeasuringID</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td>FB is returning a unique ID for the cal led measurement.</td></tr>
+<tr><td><b>LoadData</b>&nbsp;<sup>M</sup></td><td><a href="Structures-LoadData">LoadData</a></td><td>Measured load data (see chapter 5.5.6.4)</td></tr>
+<tr><td><b>LoadDataAvailable</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Load data available</td></tr>
+</table>
 
 <details><summary>Internal interface</summary>
 

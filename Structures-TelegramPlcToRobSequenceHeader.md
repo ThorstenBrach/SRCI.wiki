@@ -8,10 +8,11 @@
 
 ## Members
 
-| Name | Type | Description |
-|---|---|---|
-| **SEQ_ACK** | [UINT](Reference-ElementaryDataTypes) | Telegram Sequence and Acknowledgement number |
-| **PayloadLength** | [UINT](Reference-ElementaryDataTypes) | Length of the Telegram Sequence excluding this Telegram Sequence Header |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>SEQ_ACK</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td>Telegram Sequence and Acknowledgement number</td></tr>
+<tr><td><b>PayloadLength</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td>Length of the Telegram Sequence excluding this Telegram Sequence Header</td></tr>
+</table>
 
 ---
 

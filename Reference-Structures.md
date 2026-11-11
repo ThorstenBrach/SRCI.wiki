@@ -6,194 +6,204 @@ Grouped like the folders of the library. Groups marked *internal* are used by th
 
 ## [Cartesian positions and forces](Structures-Group-Cartesian)
 
-| Structure | Description |
-|---|---|
-| [RobotCartesianForce](Structures-RobotCartesianForce) |  |
-| [RobotCartesianForceExt](Structures-RobotCartesianForceExt) |  |
-| [RobotCartesianForceShort](Structures-RobotCartesianForceShort) |  |
-| [RobotCartesianPosition](Structures-RobotCartesianPosition) |  |
-| [RobotCartesianPositionBase](Structures-RobotCartesianPositionBase) |  |
-| [RobotCartesianPositionExt](Structures-RobotCartesianPositionExt) |  |
-| [RobotCartesianPositionShort](Structures-RobotCartesianPositionShort) |  |
+<table>
+<tr><th width="300">Structure</th><th width="516">Description</th></tr>
+<tr><td><a href="Structures-RobotCartesianForce">RobotCartesianForce</a></td><td></td></tr>
+<tr><td><a href="Structures-RobotCartesianForceExt">RobotCartesianForceExt</a></td><td></td></tr>
+<tr><td><a href="Structures-RobotCartesianForceShort">RobotCartesianForceShort</a></td><td></td></tr>
+<tr><td><a href="Structures-RobotCartesianPosition">RobotCartesianPosition</a></td><td></td></tr>
+<tr><td><a href="Structures-RobotCartesianPositionBase">RobotCartesianPositionBase</a></td><td></td></tr>
+<tr><td><a href="Structures-RobotCartesianPositionExt">RobotCartesianPositionExt</a></td><td></td></tr>
+<tr><td><a href="Structures-RobotCartesianPositionShort">RobotCartesianPositionShort</a></td><td></td></tr>
+</table>
 
 ## [Joint positions and currents](Structures-Group-Joint)
 
-| Structure | Description |
-|---|---|
-| [RobotJointCurrent](Structures-RobotJointCurrent) |  |
-| [RobotJointCurrentExt](Structures-RobotJointCurrentExt) |  |
-| [RobotJointCurrentShort](Structures-RobotJointCurrentShort) |  |
-| [RobotJointPosition](Structures-RobotJointPosition) |  |
-| [RobotJointPositionExt](Structures-RobotJointPositionExt) |  |
-| [RobotJointPositionShort](Structures-RobotJointPositionShort) |  |
+<table>
+<tr><th width="300">Structure</th><th width="516">Description</th></tr>
+<tr><td><a href="Structures-RobotJointCurrent">RobotJointCurrent</a></td><td></td></tr>
+<tr><td><a href="Structures-RobotJointCurrentExt">RobotJointCurrentExt</a></td><td></td></tr>
+<tr><td><a href="Structures-RobotJointCurrentShort">RobotJointCurrentShort</a></td><td></td></tr>
+<tr><td><a href="Structures-RobotJointPosition">RobotJointPosition</a></td><td></td></tr>
+<tr><td><a href="Structures-RobotJointPositionExt">RobotJointPositionExt</a></td><td></td></tr>
+<tr><td><a href="Structures-RobotJointPositionShort">RobotJointPositionShort</a></td><td></td></tr>
+</table>
 
 ## [Axes](Structures-Group-Axis)
 
-| Structure | Description |
-|---|---|
-| [AxisExternalUnit](Structures-AxisExternalUnit) |  |
-| [AxisExternalUsed](Structures-AxisExternalUsed) |  |
-| [AxisJointUnit](Structures-AxisJointUnit) |  |
-| [AxisJointUsed](Structures-AxisJointUsed) |  |
+<table>
+<tr><th width="300">Structure</th><th width="516">Description</th></tr>
+<tr><td><a href="Structures-AxisExternalUnit">AxisExternalUnit</a></td><td></td></tr>
+<tr><td><a href="Structures-AxisExternalUsed">AxisExternalUsed</a></td><td></td></tr>
+<tr><td><a href="Structures-AxisJointUnit">AxisJointUnit</a></td><td></td></tr>
+<tr><td><a href="Structures-AxisJointUsed">AxisJointUsed</a></td><td></td></tr>
+</table>
 
 ## [Dynamics](Structures-Group-Dynamics)
 
-| Structure | Description |
-|---|---|
-| [DefaultDynamics](Structures-DefaultDynamics) |  |
-| [ReferenceDynamics](Structures-ReferenceDynamics) |  |
-| [RobotDynamics](Structures-RobotDynamics) |  |
+<table>
+<tr><th width="300">Structure</th><th width="516">Description</th></tr>
+<tr><td><a href="Structures-DefaultDynamics">DefaultDynamics</a></td><td></td></tr>
+<tr><td><a href="Structures-ReferenceDynamics">ReferenceDynamics</a></td><td></td></tr>
+<tr><td><a href="Structures-RobotDynamics">RobotDynamics</a></td><td></td></tr>
+</table>
 
 ## [Tool, frame, load and other data](Structures-Group-Data)
 
-| Structure | Description |
-|---|---|
-| [CyclicStateData](Structures-CyclicStateData) |  |
-| [Frame](Structures-Frame) |  |
-| [FrameData](Structures-FrameData) |  |
-| [Load](Structures-Load) |  |
-| [LoadData](Structures-LoadData) |  |
-| [RobotSubProgramData](Structures-RobotSubProgramData) |  |
-| [RobotWorkArea](Structures-RobotWorkArea) |  |
-| [RobotWorkAreaData](Structures-RobotWorkAreaData) |  |
-| [RobotWorkAreaDataLimitCartesian](Structures-RobotWorkAreaDataLimitCartesian) |  |
-| [RobotWorkAreaDataLimitJoint](Structures-RobotWorkAreaDataLimitJoint) |  |
-| [SplineData](Structures-SplineData) |  |
-| [Tool](Structures-Tool) |  |
-| [ToolData](Structures-ToolData) |  |
-| [UserData](Structures-UserData) |  |
+<table>
+<tr><th width="300">Structure</th><th width="516">Description</th></tr>
+<tr><td><a href="Structures-CyclicStateData">CyclicStateData</a></td><td></td></tr>
+<tr><td><a href="Structures-Frame">Frame</a></td><td></td></tr>
+<tr><td><a href="Structures-FrameData">FrameData</a></td><td></td></tr>
+<tr><td><a href="Structures-Load">Load</a></td><td></td></tr>
+<tr><td><a href="Structures-LoadData">LoadData</a></td><td></td></tr>
+<tr><td><a href="Structures-RobotSubProgramData">RobotSubProgramData</a></td><td></td></tr>
+<tr><td><a href="Structures-RobotWorkArea">RobotWorkArea</a></td><td></td></tr>
+<tr><td><a href="Structures-RobotWorkAreaData">RobotWorkAreaData</a></td><td></td></tr>
+<tr><td><a href="Structures-RobotWorkAreaDataLimitCartesian">RobotWorkAreaDataLimitCartesian</a></td><td></td></tr>
+<tr><td><a href="Structures-RobotWorkAreaDataLimitJoint">RobotWorkAreaDataLimitJoint</a></td><td></td></tr>
+<tr><td><a href="Structures-SplineData">SplineData</a></td><td></td></tr>
+<tr><td><a href="Structures-Tool">Tool</a></td><td></td></tr>
+<tr><td><a href="Structures-ToolData">ToolData</a></td><td></td></tr>
+<tr><td><a href="Structures-UserData">UserData</a></td><td></td></tr>
+</table>
 
 ## [Common](Structures-Group-Common)
 
-| Structure | Description |
-|---|---|
-| [CmdHeader](Structures-CmdHeader) |  |
-| [LogParameter](Structures-LogParameter) |  |
-| [RobotCoordinateSystemParameters](Structures-RobotCoordinateSystemParameters) |  |
-| [RspHeader](Structures-RspHeader) |  |
+<table>
+<tr><th width="300">Structure</th><th width="516">Description</th></tr>
+<tr><td><a href="Structures-CmdHeader">CmdHeader</a></td><td></td></tr>
+<tr><td><a href="Structures-LogParameter">LogParameter</a></td><td></td></tr>
+<tr><td><a href="Structures-RobotCoordinateSystemParameters">RobotCoordinateSystemParameters</a></td><td></td></tr>
+<tr><td><a href="Structures-RspHeader">RspHeader</a></td><td></td></tr>
+</table>
 
 ## [Date and time](Structures-Group-DatenAndTime)
 
-| Structure | Description |
-|---|---|
-| [IEC_DATE](Structures-IEC_DATE) | Date in the format days since 1990.01.01 |
-| [IEC_TIME](Structures-IEC_TIME) | Time in the clients time zone in the format milliseconds since start of day |
-| [IEC_TIMESTAMP](Structures-IEC_TIMESTAMP) |  |
-| [SystemTime](Structures-SystemTime) |  |
+<table>
+<tr><th width="300">Structure</th><th width="516">Description</th></tr>
+<tr><td><a href="Structures-IEC_DATE">IEC_DATE</a></td><td>Date in the format days since 1990.01.01</td></tr>
+<tr><td><a href="Structures-IEC_TIME">IEC_TIME</a></td><td>Time in the clients time zone in the format milliseconds since start of day</td></tr>
+<tr><td><a href="Structures-IEC_TIMESTAMP">IEC_TIMESTAMP</a></td><td></td></tr>
+<tr><td><a href="Structures-SystemTime">SystemTime</a></td><td></td></tr>
+</table>
 
 ## [Miscellaneous](Structures-Group-Miscellaneous)
 
-| Structure | Description |
-|---|---|
-| [AlarmMessage](Structures-AlarmMessage) |  |
-| [ArmConfigParameter](Structures-ArmConfigParameter) |  |
-| [AuxOffset](Structures-AuxOffset) |  |
-| [CoordinateSystem](Structures-CoordinateSystem) |  |
-| [DataEnableSync](Structures-DataEnableSync) |  |
-| [DataInSync](Structures-DataInSync) |  |
-| [DHParameter](Structures-DHParameter) |  |
-| [ExecutionModeAllowed](Structures-ExecutionModeAllowed) |  |
-| [ExternalAxesFlags](Structures-ExternalAxesFlags) |  |
-| [ForceStatus](Structures-ForceStatus) |  |
-| [FragmentAction](Structures-FragmentAction) |  |
-| [JogControl](Structures-JogControl) |  |
-| [MeasuringInputResult](Structures-MeasuringInputResult) |  |
-| [ProcessingModeAllowed](Structures-ProcessingModeAllowed) |  |
-| [RaStatusWord](Structures-RaStatusWord) |  |
-| [RCSupportedFunctions](Structures-RCSupportedFunctions) |  |
-| [RobotAxesFlags](Structures-RobotAxesFlags) |  |
-| [SWLimits](Structures-SWLimits) |  |
-| [SynchronizationModes](Structures-SynchronizationModes) |  |
-| [SyncUserInteraction](Structures-SyncUserInteraction) |  |
-| [TrackingStatus](Structures-TrackingStatus) |  |
-| [TurnNumber](Structures-TurnNumber) |  |
-| [VersionStruct](Structures-VersionStruct) |  |
+<table>
+<tr><th width="300">Structure</th><th width="516">Description</th></tr>
+<tr><td><a href="Structures-AlarmMessage">AlarmMessage</a></td><td></td></tr>
+<tr><td><a href="Structures-ArmConfigParameter">ArmConfigParameter</a></td><td></td></tr>
+<tr><td><a href="Structures-AuxOffset">AuxOffset</a></td><td></td></tr>
+<tr><td><a href="Structures-CoordinateSystem">CoordinateSystem</a></td><td></td></tr>
+<tr><td><a href="Structures-DataEnableSync">DataEnableSync</a></td><td></td></tr>
+<tr><td><a href="Structures-DataInSync">DataInSync</a></td><td></td></tr>
+<tr><td><a href="Structures-DHParameter">DHParameter</a></td><td></td></tr>
+<tr><td><a href="Structures-ExecutionModeAllowed">ExecutionModeAllowed</a></td><td></td></tr>
+<tr><td><a href="Structures-ExternalAxesFlags">ExternalAxesFlags</a></td><td></td></tr>
+<tr><td><a href="Structures-ForceStatus">ForceStatus</a></td><td></td></tr>
+<tr><td><a href="Structures-FragmentAction">FragmentAction</a></td><td></td></tr>
+<tr><td><a href="Structures-JogControl">JogControl</a></td><td></td></tr>
+<tr><td><a href="Structures-MeasuringInputResult">MeasuringInputResult</a></td><td></td></tr>
+<tr><td><a href="Structures-ProcessingModeAllowed">ProcessingModeAllowed</a></td><td></td></tr>
+<tr><td><a href="Structures-RaStatusWord">RaStatusWord</a></td><td></td></tr>
+<tr><td><a href="Structures-RCSupportedFunctions">RCSupportedFunctions</a></td><td></td></tr>
+<tr><td><a href="Structures-RobotAxesFlags">RobotAxesFlags</a></td><td></td></tr>
+<tr><td><a href="Structures-SWLimits">SWLimits</a></td><td></td></tr>
+<tr><td><a href="Structures-SynchronizationModes">SynchronizationModes</a></td><td></td></tr>
+<tr><td><a href="Structures-SyncUserInteraction">SyncUserInteraction</a></td><td></td></tr>
+<tr><td><a href="Structures-TrackingStatus">TrackingStatus</a></td><td></td></tr>
+<tr><td><a href="Structures-TurnNumber">TurnNumber</a></td><td></td></tr>
+<tr><td><a href="Structures-VersionStruct">VersionStruct</a></td><td></td></tr>
+</table>
 
 ## [Axes group (internal)](Structures-Group-AxesGroup)
 
-| Structure | Description |
-|---|---|
-| [AxesGroup](Structures-AxesGroup) |  |
-| [AxesGroupAcyclic](Structures-AxesGroupAcyclic) |  |
-| [AxesGroupAcyclicAcrEntry](Structures-AxesGroupAcyclicAcrEntry) |  |
-| [AxesGroupAcyclicAcrEntryCmdBuffer](Structures-AxesGroupAcyclicAcrEntryCmdBuffer) |  |
-| [AxesGroupAcyclicAcrEntryRspBuffer](Structures-AxesGroupAcyclicAcrEntryRspBuffer) |  |
-| [AxesGroupAcyclicExecutionOrderList](Structures-AxesGroupAcyclicExecutionOrderList) |  |
-| [AxesGroupCyclic](Structures-AxesGroupCyclic) |  |
-| [AxesGroupCyclicOptionalData](Structures-AxesGroupCyclicOptionalData) |  |
-| [AxesGroupCyclicOptionalDataCartesianPosition](Structures-AxesGroupCyclicOptionalDataCartesianPosition) |  |
-| [AxesGroupCyclicOptionalDataCartesianPositionExt](Structures-AxesGroupCyclicOptionalDataCartesianPositionExt) |  |
-| [AxesGroupCyclicOptionalDataCurrent](Structures-AxesGroupCyclicOptionalDataCurrent) |  |
-| [AxesGroupCyclicOptionalDataCurrentExt](Structures-AxesGroupCyclicOptionalDataCurrentExt) |  |
-| [AxesGroupCyclicOptionalDataForce](Structures-AxesGroupCyclicOptionalDataForce) |  |
-| [AxesGroupCyclicOptionalDataForceExt](Structures-AxesGroupCyclicOptionalDataForceExt) |  |
-| [AxesGroupCyclicOptionalDataJointPosition](Structures-AxesGroupCyclicOptionalDataJointPosition) |  |
-| [AxesGroupCyclicOptionalDataJointPositionExt](Structures-AxesGroupCyclicOptionalDataJointPositionExt) |  |
-| [AxesGroupCyclicOptionalDataPlcToRob](Structures-AxesGroupCyclicOptionalDataPlcToRob) |  |
-| [AxesGroupCyclicOptionalDataRobToPlc](Structures-AxesGroupCyclicOptionalDataRobToPlc) |  |
-| [AxesGroupCyclicOptionalDataSubProgram](Structures-AxesGroupCyclicOptionalDataSubProgram) |  |
-| [AxesGroupCyclicPlcToRob](Structures-AxesGroupCyclicPlcToRob) |  |
-| [AxesGroupCyclicRobToPlc](Structures-AxesGroupCyclicRobToPlc) |  |
-| [AxesGroupMessageLog](Structures-AxesGroupMessageLog) |  |
-| [AxesGroupParameter](Structures-AxesGroupParameter) |  |
-| [AxesGroupParameterOptionalCyclic](Structures-AxesGroupParameterOptionalCyclic) |  |
-| [AxesGroupParameterOptionalCyclicPlcToRob](Structures-AxesGroupParameterOptionalCyclicPlcToRob) |  |
-| [AxesGroupParameterOptionalCyclicRobToPlc](Structures-AxesGroupParameterOptionalCyclicRobToPlc) |  |
-| [AxesGroupParameterPlc](Structures-AxesGroupParameterPlc) |  |
-| [AxesGroupParameterPlcOptionalCyclic](Structures-AxesGroupParameterPlcOptionalCyclic) |  |
-| [AxesGroupParameterPlcParameter](Structures-AxesGroupParameterPlcParameter) |  |
-| [AxesGroupParameterRob](Structures-AxesGroupParameterRob) |  |
-| [AxesGroupParameterRobOptionalCyclic](Structures-AxesGroupParameterRobOptionalCyclic) |  |
-| [AxesGroupParameterRobParameter](Structures-AxesGroupParameterRobParameter) |  |
-| [AxesGroupState](Structures-AxesGroupState) |  |
-| [AxesGroupStateDataChanged](Structures-AxesGroupStateDataChanged) |  |
-| [AxesGroupStateSynchronizing](Structures-AxesGroupStateSynchronizing) |  |
-| [AxesGroupStateSyncState](Structures-AxesGroupStateSyncState) |  |
-| [AxesGroupStateSyncStateNo](Structures-AxesGroupStateSyncStateNo) |  |
-| [AxesGroupStateSyncStatePlc](Structures-AxesGroupStateSyncStatePlc) |  |
-| [AxesGroupStateSyncStateRob](Structures-AxesGroupStateSyncStateRob) |  |
+<table>
+<tr><th width="300">Structure</th><th width="516">Description</th></tr>
+<tr><td><a href="Structures-AxesGroup">AxesGroup</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupAcyclic">AxesGroupAcyclic</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupAcyclicAcrEntry">AxesGroupAcyclicAcrEntry</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupAcyclicAcrEntryCmdBuffer">AxesGroupAcyclicAcrEntryCmdBuffer</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupAcyclicAcrEntryRspBuffer">AxesGroupAcyclicAcrEntryRspBuffer</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupAcyclicExecutionOrderList">AxesGroupAcyclicExecutionOrderList</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupCyclic">AxesGroupCyclic</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupCyclicOptionalData">AxesGroupCyclicOptionalData</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupCyclicOptionalDataCartesianPosition">AxesGroupCyclicOptionalDataCartesianPosition</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupCyclicOptionalDataCartesianPositionExt">AxesGroupCyclicOptionalDataCartesianPositionExt</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupCyclicOptionalDataCurrent">AxesGroupCyclicOptionalDataCurrent</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupCyclicOptionalDataCurrentExt">AxesGroupCyclicOptionalDataCurrentExt</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupCyclicOptionalDataForce">AxesGroupCyclicOptionalDataForce</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupCyclicOptionalDataForceExt">AxesGroupCyclicOptionalDataForceExt</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupCyclicOptionalDataJointPosition">AxesGroupCyclicOptionalDataJointPosition</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupCyclicOptionalDataJointPositionExt">AxesGroupCyclicOptionalDataJointPositionExt</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupCyclicOptionalDataPlcToRob">AxesGroupCyclicOptionalDataPlcToRob</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupCyclicOptionalDataRobToPlc">AxesGroupCyclicOptionalDataRobToPlc</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupCyclicOptionalDataSubProgram">AxesGroupCyclicOptionalDataSubProgram</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupCyclicPlcToRob">AxesGroupCyclicPlcToRob</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupCyclicRobToPlc">AxesGroupCyclicRobToPlc</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupMessageLog">AxesGroupMessageLog</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupParameter">AxesGroupParameter</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupParameterOptionalCyclic">AxesGroupParameterOptionalCyclic</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupParameterOptionalCyclicPlcToRob">AxesGroupParameterOptionalCyclicPlcToRob</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupParameterOptionalCyclicRobToPlc">AxesGroupParameterOptionalCyclicRobToPlc</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupParameterPlc">AxesGroupParameterPlc</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupParameterPlcOptionalCyclic">AxesGroupParameterPlcOptionalCyclic</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupParameterPlcParameter">AxesGroupParameterPlcParameter</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupParameterRob">AxesGroupParameterRob</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupParameterRobOptionalCyclic">AxesGroupParameterRobOptionalCyclic</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupParameterRobParameter">AxesGroupParameterRobParameter</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupState">AxesGroupState</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupStateDataChanged">AxesGroupStateDataChanged</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupStateSynchronizing">AxesGroupStateSynchronizing</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupStateSyncState">AxesGroupStateSyncState</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupStateSyncStateNo">AxesGroupStateSyncStateNo</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupStateSyncStatePlc">AxesGroupStateSyncStatePlc</a></td><td></td></tr>
+<tr><td><a href="Structures-AxesGroupStateSyncStateRob">AxesGroupStateSyncStateRob</a></td><td></td></tr>
+</table>
 
 ## [Telegram (internal)](Structures-Group-Telegram)
 
-| Structure | Description |
-|---|---|
-| [Telegram](Structures-Telegram) |  |
-| [TelegramPlcToRob](Structures-TelegramPlcToRob) |  |
-| [TelegramPlcToRobCommand](Structures-TelegramPlcToRobCommand) |  |
-| [TelegramPlcToRobCommandHeader](Structures-TelegramPlcToRobCommandHeader) |  |
-| [TelegramPlcToRobCyclicData](Structures-TelegramPlcToRobCyclicData) |  |
-| [TelegramPlcToRobCyclicOptionalCartesianPosition](Structures-TelegramPlcToRobCyclicOptionalCartesianPosition) |  |
-| [TelegramPlcToRobCyclicOptionalCartesianPositionExt](Structures-TelegramPlcToRobCyclicOptionalCartesianPositionExt) |  |
-| [TelegramPlcToRobCyclicOptionalCurrent](Structures-TelegramPlcToRobCyclicOptionalCurrent) |  |
-| [TelegramPlcToRobCyclicOptionalCurrentExt](Structures-TelegramPlcToRobCyclicOptionalCurrentExt) |  |
-| [TelegramPlcToRobCyclicOptionalData](Structures-TelegramPlcToRobCyclicOptionalData) |  |
-| [TelegramPlcToRobCyclicOptionalForce](Structures-TelegramPlcToRobCyclicOptionalForce) |  |
-| [TelegramPlcToRobCyclicOptionalForceExt](Structures-TelegramPlcToRobCyclicOptionalForceExt) |  |
-| [TelegramPlcToRobCyclicOptionalJointPosition](Structures-TelegramPlcToRobCyclicOptionalJointPosition) |  |
-| [TelegramPlcToRobCyclicOptionalJointPositionExt](Structures-TelegramPlcToRobCyclicOptionalJointPositionExt) |  |
-| [TelegramPlcToRobCyclicOptionalSubProgramData](Structures-TelegramPlcToRobCyclicOptionalSubProgramData) |  |
-| [TelegramPlcToRobFooter](Structures-TelegramPlcToRobFooter) |  |
-| [TelegramPlcToRobFragment](Structures-TelegramPlcToRobFragment) |  |
-| [TelegramPlcToRobFragmentHeader](Structures-TelegramPlcToRobFragmentHeader) |  |
-| [TelegramPlcToRobHeader](Structures-TelegramPlcToRobHeader) |  |
-| [TelegramPlcToRobSequence](Structures-TelegramPlcToRobSequence) |  |
-| [TelegramPlcToRobSequenceHeader](Structures-TelegramPlcToRobSequenceHeader) |  |
-| [TelegramRobToPlc](Structures-TelegramRobToPlc) |  |
-| [TelegramRobToPlcCommand](Structures-TelegramRobToPlcCommand) |  |
-| [TelegramRobToPlcCommandHeader](Structures-TelegramRobToPlcCommandHeader) |  |
-| [TelegramRobToPlcCyclicOptionalCartesianPosition](Structures-TelegramRobToPlcCyclicOptionalCartesianPosition) |  |
-| [TelegramRobToPlcCyclicOptionalCartesianPositionExt](Structures-TelegramRobToPlcCyclicOptionalCartesianPositionExt) |  |
-| [TelegramRobToPlcCyclicOptionalCurrent](Structures-TelegramRobToPlcCyclicOptionalCurrent) |  |
-| [TelegramRobToPlcCyclicOptionalCurrentExt](Structures-TelegramRobToPlcCyclicOptionalCurrentExt) |  |
-| [TelegramRobToPlcCyclicOptionalData](Structures-TelegramRobToPlcCyclicOptionalData) |  |
-| [TelegramRobToPlcCyclicOptionalForce](Structures-TelegramRobToPlcCyclicOptionalForce) |  |
-| [TelegramRobToPlcCyclicOptionalForceExt](Structures-TelegramRobToPlcCyclicOptionalForceExt) |  |
-| [TelegramRobToPlcCyclicOptionalJointPosition](Structures-TelegramRobToPlcCyclicOptionalJointPosition) |  |
-| [TelegramRobToPlcCyclicOptionalJointPositionExt](Structures-TelegramRobToPlcCyclicOptionalJointPositionExt) |  |
-| [TelegramRobToPlcCyclicOptionalSubProgramData](Structures-TelegramRobToPlcCyclicOptionalSubProgramData) |  |
-| [TelegramRobToPlcFooter](Structures-TelegramRobToPlcFooter) |  |
-| [TelegramRobToPlcFragment](Structures-TelegramRobToPlcFragment) |  |
-| [TelegramRobToPlcFragmentHeader](Structures-TelegramRobToPlcFragmentHeader) |  |
-| [TelegramRobToPlcHeader](Structures-TelegramRobToPlcHeader) |  |
-| [TelegramRobToPlcSequence](Structures-TelegramRobToPlcSequence) |  |
-| [TelegramRobToPlcSequenceHeader](Structures-TelegramRobToPlcSequenceHeader) |  |
+<table>
+<tr><th width="300">Structure</th><th width="516">Description</th></tr>
+<tr><td><a href="Structures-Telegram">Telegram</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramPlcToRob">TelegramPlcToRob</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramPlcToRobCommand">TelegramPlcToRobCommand</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramPlcToRobCommandHeader">TelegramPlcToRobCommandHeader</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramPlcToRobCyclicData">TelegramPlcToRobCyclicData</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramPlcToRobCyclicOptionalCartesianPosition">TelegramPlcToRobCyclicOptionalCartesianPosition</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramPlcToRobCyclicOptionalCartesianPositionExt">TelegramPlcToRobCyclicOptionalCartesianPositionExt</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramPlcToRobCyclicOptionalCurrent">TelegramPlcToRobCyclicOptionalCurrent</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramPlcToRobCyclicOptionalCurrentExt">TelegramPlcToRobCyclicOptionalCurrentExt</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramPlcToRobCyclicOptionalData">TelegramPlcToRobCyclicOptionalData</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramPlcToRobCyclicOptionalForce">TelegramPlcToRobCyclicOptionalForce</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramPlcToRobCyclicOptionalForceExt">TelegramPlcToRobCyclicOptionalForceExt</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramPlcToRobCyclicOptionalJointPosition">TelegramPlcToRobCyclicOptionalJointPosition</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramPlcToRobCyclicOptionalJointPositionExt">TelegramPlcToRobCyclicOptionalJointPositionExt</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramPlcToRobCyclicOptionalSubProgramData">TelegramPlcToRobCyclicOptionalSubProgramData</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramPlcToRobFooter">TelegramPlcToRobFooter</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramPlcToRobFragment">TelegramPlcToRobFragment</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramPlcToRobFragmentHeader">TelegramPlcToRobFragmentHeader</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramPlcToRobHeader">TelegramPlcToRobHeader</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramPlcToRobSequence">TelegramPlcToRobSequence</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramPlcToRobSequenceHeader">TelegramPlcToRobSequenceHeader</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramRobToPlc">TelegramRobToPlc</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramRobToPlcCommand">TelegramRobToPlcCommand</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramRobToPlcCommandHeader">TelegramRobToPlcCommandHeader</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramRobToPlcCyclicOptionalCartesianPosition">TelegramRobToPlcCyclicOptionalCartesianPosition</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramRobToPlcCyclicOptionalCartesianPositionExt">TelegramRobToPlcCyclicOptionalCartesianPositionExt</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramRobToPlcCyclicOptionalCurrent">TelegramRobToPlcCyclicOptionalCurrent</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramRobToPlcCyclicOptionalCurrentExt">TelegramRobToPlcCyclicOptionalCurrentExt</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramRobToPlcCyclicOptionalData">TelegramRobToPlcCyclicOptionalData</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramRobToPlcCyclicOptionalForce">TelegramRobToPlcCyclicOptionalForce</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramRobToPlcCyclicOptionalForceExt">TelegramRobToPlcCyclicOptionalForceExt</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramRobToPlcCyclicOptionalJointPosition">TelegramRobToPlcCyclicOptionalJointPosition</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramRobToPlcCyclicOptionalJointPositionExt">TelegramRobToPlcCyclicOptionalJointPositionExt</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramRobToPlcCyclicOptionalSubProgramData">TelegramRobToPlcCyclicOptionalSubProgramData</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramRobToPlcFooter">TelegramRobToPlcFooter</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramRobToPlcFragment">TelegramRobToPlcFragment</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramRobToPlcFragmentHeader">TelegramRobToPlcFragmentHeader</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramRobToPlcHeader">TelegramRobToPlcHeader</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramRobToPlcSequence">TelegramRobToPlcSequence</a></td><td></td></tr>
+<tr><td><a href="Structures-TelegramRobToPlcSequenceHeader">TelegramRobToPlcSequenceHeader</a></td><td></td></tr>
+</table>

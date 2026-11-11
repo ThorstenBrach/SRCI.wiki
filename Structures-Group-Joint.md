@@ -4,14 +4,15 @@
 
 [Structures](Reference-Structures) › Joint positions and currents
 
-| Structure | Description |
-|---|---|
-| [RobotJointCurrent](Structures-RobotJointCurrent) |  |
-| [RobotJointCurrentExt](Structures-RobotJointCurrentExt) |  |
-| [RobotJointCurrentShort](Structures-RobotJointCurrentShort) |  |
-| [RobotJointPosition](Structures-RobotJointPosition) |  |
-| [RobotJointPositionExt](Structures-RobotJointPositionExt) |  |
-| [RobotJointPositionShort](Structures-RobotJointPositionShort) |  |
+<table>
+<tr><th width="300">Structure</th><th width="516">Description</th></tr>
+<tr><td><a href="Structures-RobotJointCurrent">RobotJointCurrent</a></td><td></td></tr>
+<tr><td><a href="Structures-RobotJointCurrentExt">RobotJointCurrentExt</a></td><td></td></tr>
+<tr><td><a href="Structures-RobotJointCurrentShort">RobotJointCurrentShort</a></td><td></td></tr>
+<tr><td><a href="Structures-RobotJointPosition">RobotJointPosition</a></td><td></td></tr>
+<tr><td><a href="Structures-RobotJointPositionExt">RobotJointPositionExt</a></td><td></td></tr>
+<tr><td><a href="Structures-RobotJointPositionShort">RobotJointPositionShort</a></td><td></td></tr>
+</table>
 
 ---
 

@@ -8,12 +8,13 @@
 
 ## Members
 
-| Name | Type | Description |
-|---|---|---|
-| **Header** | [TelegramRobToPlcHeader](Structures-TelegramRobToPlcHeader) | Telegram Header |
-| **CyclicOptional** | [TelegramRobToPlcCyclicOptionalData](Structures-TelegramRobToPlcCyclicOptionalData) | Cyclic optional data |
-| **Sequence** | ARRAY[0..1] OF<br>[TelegramRobToPlcSequence](Structures-TelegramRobToPlcSequence) | Sequence Data |
-| **Footer** | [TelegramRobToPlcFooter](Structures-TelegramRobToPlcFooter) | Footer |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>Header</b></td><td><a href="Structures-TelegramRobToPlcHeader">TelegramRobToPlcHeader</a></td><td>Telegram Header</td></tr>
+<tr><td><b>CyclicOptional</b></td><td><a href="Structures-TelegramRobToPlcCyclicOptionalData">TelegramRobToPlcCyclicOptionalData</a></td><td>Cyclic optional data</td></tr>
+<tr><td><b>Sequence</b></td><td>ARRAY[0..1] OF<br><a href="Structures-TelegramRobToPlcSequence">TelegramRobToPlcSequence</a></td><td>Sequence Data</td></tr>
+<tr><td><b>Footer</b></td><td><a href="Structures-TelegramRobToPlcFooter">TelegramRobToPlcFooter</a></td><td>Footer</td></tr>
+</table>
 
 ---
 

@@ -8,47 +8,48 @@
 
 ## Members
 
-| Name | Type | Description |
-|---|---|---|
-| **FatalErrorClient** | [BOOL](Reference-ElementaryDataTypes) | Client reports a fatal error |
-| **InvalidFrames** | [UDINT](Reference-ElementaryDataTypes) | Invalid frames counter |
-| **Synchronized** | [BOOL](Reference-ElementaryDataTypes) | PLC and RC are synchronized |
-| **Synchronizing** | [AxesGroupStateSynchronizing](Structures-AxesGroupStateSynchronizing) | Synchronizing is running |
-| **AliveOk** | [BOOL](Reference-ElementaryDataTypes) | Data exchange is running ( Liftebit toggles ) |
-| **CMDsEnabled** | [BOOL](Reference-ElementaryDataTypes) | Bit that indicated that is possible to execute commands |
-| **ConfigExchanged** | [BOOL](Reference-ElementaryDataTypes) | Configuration is exchanged |
-| **UnifiedToolIndex** | [USINT](Reference-ElementaryDataTypes) | Highest available tool index of RC and PLC in combination |
-| **UnifiedFrameIndex** | [USINT](Reference-ElementaryDataTypes) | Highest available frame index of RC and PLC in combination |
-| **UnifiedLoadIndex** | [USINT](Reference-ElementaryDataTypes) | Highest available load index of RC and PLC in combination |
-| **UnifiedWorkAreaIndex** | [USINT](Reference-ElementaryDataTypes) | Highest available workarea index of RC and PLC in combination |
-| **DataEnableSync** | [DataEnableSync](Structures-DataEnableSync) | Enable datas to synchronize |
-| **DataChanged** | [AxesGroupStateDataChanged](Structures-AxesGroupStateDataChanged) | Flags that indicates which element has changed |
-| **SyncStatePlc** | [AxesGroupStateSyncStatePlc](Structures-AxesGroupStateSyncStatePlc) | Synchronization state of the PLC |
-| **SyncStateRc** | [AxesGroupStateSyncStateRob](Structures-AxesGroupStateSyncStateRob) | Synchronization state of the RC |
-| **SystemTime** | [SystemTime](Structures-SystemTime) | Current System Time |
-| **RobotData** | [ReadRobotDataOutCmd](FunctionBlocks-Read-MC_ReadRobotDataFB#readrobotdataoutcmd) | Read Robot data |
-| **StatusRobotArm** | [RaStatusWord](Structures-RaStatusWord) | Status of Robot Arm |
-| **ConfigurationData** | [ExchangeConfigurationOutCmd](FunctionBlocks-Additional-MC_ExchangeConfigurationFB#exchangeconfigurationoutcmd) | Read configuration data |
-| **ReadingCartesianPosition** | [BOOL](Reference-ElementaryDataTypes) | TRUE, while the CartesianPosition is returned cyclically |
-| **ReadingCartesianPositionExt** | [BOOL](Reference-ElementaryDataTypes) | TRUE, while the ExtCartesianPosition is returned cyclically |
-| **ReadingJointPosition** | [BOOL](Reference-ElementaryDataTypes) | TRUE, while the JointPosition is returned cyclically |
-| **ReadingJointPositionExt** | [BOOL](Reference-ElementaryDataTypes) | TRUE, while the ExtJointPosition is returned cyclically |
-| **Initialized** | [BOOL](Reference-ElementaryDataTypes) | Robot is initialized |
-| **OnlineChange** | [BOOL](Reference-ElementaryDataTypes) | Online Change detected |
-| **OnlineChange_R** | `R_TRIG` | Rising edge for Online Change detected |
-| **OnlineChange_F** | `F_TRIG` | Falling edge for Online Change detected |
-| **GroupReset** | [BOOL](Reference-ElementaryDataTypes) | GroupReset active |
-| **GroupReset_R** | `R_TRIG` | Rising edge for GroupReset |
-| **GroupReset_F** | `F_TRIG` | Falling edge for GroupReset |
-| **SequenceCountSend** | [DINT](Reference-ElementaryDataTypes) | Counter of sequences to send |
-| **SequenceCountRecv** | [DINT](Reference-ElementaryDataTypes) | Counter of sequences received |
-| **FragmentCountSend** | ARRAY[0..1] OF<br>[DINT](Reference-ElementaryDataTypes) | Counter of fragments to send |
-| **FragmentCountRecv** | ARRAY[0..1] OF<br>[DINT](Reference-ElementaryDataTypes) | Counter of fragments received |
-| **CurrentSEQ** | ARRAY[0..1] OF<br>[UINT](Reference-ElementaryDataTypes) | Current Sequence ID |
-| **CurrentACK** | ARRAY[0..1] OF<br>[UINT](Reference-ElementaryDataTypes) | Current acknowledge ID |
-| **NewSEQ** | ARRAY[0..1] OF<br>[BOOL](Reference-ElementaryDataTypes) | Current Sequence ID has changed -&gt; send new data |
-| **LastACK** | ARRAY[0..1] OF<br>[UINT](Reference-ElementaryDataTypes) | Last received acknowledge ID |
-| **RobotTaskId** | [UDINT](Reference-ElementaryDataTypes) | ST-FIX F132: instance of the RobotTask that uses this axes group (0 = none) |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>FatalErrorClient</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Client reports a fatal error</td></tr>
+<tr><td><b>InvalidFrames</b></td><td><a href="Reference-ElementaryDataTypes">UDINT</a></td><td>Invalid frames counter</td></tr>
+<tr><td><b>Synchronized</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>PLC and RC are synchronized</td></tr>
+<tr><td><b>Synchronizing</b></td><td><a href="Structures-AxesGroupStateSynchronizing">AxesGroupStateSynchronizing</a></td><td>Synchronizing is running</td></tr>
+<tr><td><b>AliveOk</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Data exchange is running ( Liftebit toggles )</td></tr>
+<tr><td><b>CMDsEnabled</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit that indicated that is possible to execute commands</td></tr>
+<tr><td><b>ConfigExchanged</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Configuration is exchanged</td></tr>
+<tr><td><b>UnifiedToolIndex</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Highest available tool index of RC and PLC in combination</td></tr>
+<tr><td><b>UnifiedFrameIndex</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Highest available frame index of RC and PLC in combination</td></tr>
+<tr><td><b>UnifiedLoadIndex</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Highest available load index of RC and PLC in combination</td></tr>
+<tr><td><b>UnifiedWorkAreaIndex</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Highest available workarea index of RC and PLC in combination</td></tr>
+<tr><td><b>DataEnableSync</b></td><td><a href="Structures-DataEnableSync">DataEnableSync</a></td><td>Enable datas to synchronize</td></tr>
+<tr><td><b>DataChanged</b></td><td><a href="Structures-AxesGroupStateDataChanged">AxesGroupStateDataChanged</a></td><td>Flags that indicates which element has changed</td></tr>
+<tr><td><b>SyncStatePlc</b></td><td><a href="Structures-AxesGroupStateSyncStatePlc">AxesGroupStateSyncStatePlc</a></td><td>Synchronization state of the PLC</td></tr>
+<tr><td><b>SyncStateRc</b></td><td><a href="Structures-AxesGroupStateSyncStateRob">AxesGroupStateSyncStateRob</a></td><td>Synchronization state of the RC</td></tr>
+<tr><td><b>SystemTime</b></td><td><a href="Structures-SystemTime">SystemTime</a></td><td>Current System Time</td></tr>
+<tr><td><b>RobotData</b></td><td><a href="FunctionBlocks-Read-MC_ReadRobotDataFB#readrobotdataoutcmd">ReadRobotDataOutCmd</a></td><td>Read Robot data</td></tr>
+<tr><td><b>StatusRobotArm</b></td><td><a href="Structures-RaStatusWord">RaStatusWord</a></td><td>Status of Robot Arm</td></tr>
+<tr><td><b>ConfigurationData</b></td><td><a href="FunctionBlocks-Additional-MC_ExchangeConfigurationFB#exchangeconfigurationoutcmd">ExchangeConfigurationOutCmd</a></td><td>Read configuration data</td></tr>
+<tr><td><b>ReadingCartesianPosition</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, while the CartesianPosition is returned cyclically</td></tr>
+<tr><td><b>ReadingCartesianPositionExt</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, while the ExtCartesianPosition is returned cyclically</td></tr>
+<tr><td><b>ReadingJointPosition</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, while the JointPosition is returned cyclically</td></tr>
+<tr><td><b>ReadingJointPositionExt</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, while the ExtJointPosition is returned cyclically</td></tr>
+<tr><td><b>Initialized</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Robot is initialized</td></tr>
+<tr><td><b>OnlineChange</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Online Change detected</td></tr>
+<tr><td><b>OnlineChange_R</b></td><td><code>R_TRIG</code></td><td>Rising edge for Online Change detected</td></tr>
+<tr><td><b>OnlineChange_F</b></td><td><code>F_TRIG</code></td><td>Falling edge for Online Change detected</td></tr>
+<tr><td><b>GroupReset</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>GroupReset active</td></tr>
+<tr><td><b>GroupReset_R</b></td><td><code>R_TRIG</code></td><td>Rising edge for GroupReset</td></tr>
+<tr><td><b>GroupReset_F</b></td><td><code>F_TRIG</code></td><td>Falling edge for GroupReset</td></tr>
+<tr><td><b>SequenceCountSend</b></td><td><a href="Reference-ElementaryDataTypes">DINT</a></td><td>Counter of sequences to send</td></tr>
+<tr><td><b>SequenceCountRecv</b></td><td><a href="Reference-ElementaryDataTypes">DINT</a></td><td>Counter of sequences received</td></tr>
+<tr><td><b>FragmentCountSend</b></td><td>ARRAY[0..1] OF<br><a href="Reference-ElementaryDataTypes">DINT</a></td><td>Counter of fragments to send</td></tr>
+<tr><td><b>FragmentCountRecv</b></td><td>ARRAY[0..1] OF<br><a href="Reference-ElementaryDataTypes">DINT</a></td><td>Counter of fragments received</td></tr>
+<tr><td><b>CurrentSEQ</b></td><td>ARRAY[0..1] OF<br><a href="Reference-ElementaryDataTypes">UINT</a></td><td>Current Sequence ID</td></tr>
+<tr><td><b>CurrentACK</b></td><td>ARRAY[0..1] OF<br><a href="Reference-ElementaryDataTypes">UINT</a></td><td>Current acknowledge ID</td></tr>
+<tr><td><b>NewSEQ</b></td><td>ARRAY[0..1] OF<br><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Current Sequence ID has changed -&gt; send new data</td></tr>
+<tr><td><b>LastACK</b></td><td>ARRAY[0..1] OF<br><a href="Reference-ElementaryDataTypes">UINT</a></td><td>Last received acknowledge ID</td></tr>
+<tr><td><b>RobotTaskId</b></td><td><a href="Reference-ElementaryDataTypes">UDINT</a></td><td>ST-FIX F132: instance of the RobotTask that uses this axes group (0 = none)</td></tr>
+</table>
 
 ---
 

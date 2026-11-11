@@ -48,65 +48,70 @@ Points to watch:
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_CalculateFrameFB().ParCmd.…`). Default: the start value of the block (¹ an enumeration without initial value starts with its value 0). <sup>M</sup> / <sup>O</sup> after the name: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text and in Python (`MC_CalculateFrameFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). <sup>M</sup> / <sup>O</sup> after the name: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
-| Name | Type | Default | Description |
-|---|---|---|---|
-| **Execute**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) |  | Start of the command at the rising edge |
-| **Name**&nbsp;<sup>M</sup> | [STRING(80)](Reference-ElementaryDataTypes) |  | User defined command name |
-| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode) | `PARALLEL` | Execution Mode |
-| **Priority** | [PriorityLevel](Enumerations-PriorityLevel) | `NORMAL` | Priority |
-| **ParCmd** | [CalculateFrameParCmd](FunctionBlocks-Calculation-MC_CalculateFrameFB#calculateframeparcmd) |  | Parameters of the command, see [ParCmd](#calculateframeparcmd) |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>Execute</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Start of the command at the rising edge</td></tr>
+<tr><td><b>Name</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">STRING(80)</a></td><td>User defined command name</td></tr>
+<tr><td><b>ExecMode</b></td><td><a href="Enumerations-ExecutionMode">ExecutionMode</a><br>= <code>PARALLEL</code></td><td>Execution Mode</td></tr>
+<tr><td><b>Priority</b></td><td><a href="Enumerations-PriorityLevel">PriorityLevel</a><br>= <code>NORMAL</code></td><td>Priority</td></tr>
+<tr><td><b>ParCmd</b></td><td><a href="FunctionBlocks-Calculation-MC_CalculateFrameFB#calculateframeparcmd">CalculateFrameParCmd</a></td><td>Parameters of the command, see <a href="#calculateframeparcmd">ParCmd</a></td></tr>
+</table>
 
 ### In-outs
 
-| Name | Type | Description |
-|---|---|---|
-| **AxesGroup**&nbsp;<sup>M</sup> | [AxesGroup](Structures-AxesGroup) | Robot assignment of function |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>AxesGroup</b>&nbsp;<sup>M</sup></td><td><a href="Structures-AxesGroup">AxesGroup</a></td><td>Robot assignment of function</td></tr>
+</table>
 
 ### Outputs
 
-| Name | Type | Description |
-|---|---|---|
-| **Done**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | The command has been completed successfully |
-| **Busy**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | FB is being processed |
-| **CommandBuffered**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | Command is transferred and confirmed by the RC |
-| **OutCmd** | [CalculateFrameOutCmd](FunctionBlocks-Calculation-MC_CalculateFrameFB#calculateframeoutcmd) | Results of the command, see [OutCmd](#calculateframeoutcmd) |
-| **Error** | [BOOL](Reference-ElementaryDataTypes) | An error occurred during the execution of the command |
-| **ErrorID** | [WORD](Reference-ElementaryDataTypes) | ErrorID reported by RC for error identification according to Table 7-1 |
-| **ErrorIdEnum** | [RobotLibraryErrorIdEnum](Enumerations-RobotLibraryErrorIdEnum) |  |
-| **ErrorAddTxt** | [STRING(40)](Reference-ElementaryDataTypes) |  |
-| **WarningID** | [WORD](Reference-ElementaryDataTypes) | WarningID for warning identification reported during execution of command according to Table 7-3 |
-| **WarningIdEnum** | [RobotLibraryWarningIdEnum](Enumerations-RobotLibraryWarningIdEnum) |  |
-| **InfoID** | [WORD](Reference-ElementaryDataTypes) | InfoID for info identification reported during execution of command according to Table 7-5 |
-| **InfoIdEnum** | [RobotLibraryInfoIdEnum](Enumerations-RobotLibraryInfoIdEnum) |  |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>Done</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>The command has been completed successfully</td></tr>
+<tr><td><b>Busy</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>FB is being processed</td></tr>
+<tr><td><b>CommandBuffered</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Command is transferred and confirmed by the RC</td></tr>
+<tr><td><b>OutCmd</b></td><td><a href="FunctionBlocks-Calculation-MC_CalculateFrameFB#calculateframeoutcmd">CalculateFrameOutCmd</a></td><td>Results of the command, see <a href="#calculateframeoutcmd">OutCmd</a></td></tr>
+<tr><td><b>Error</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>An error occurred during the execution of the command</td></tr>
+<tr><td><b>ErrorID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>ErrorID reported by RC for error identification according to Table 7-1</td></tr>
+<tr><td><b>ErrorIdEnum</b></td><td><a href="Enumerations-RobotLibraryErrorIdEnum">RobotLibraryErrorIdEnum</a></td><td></td></tr>
+<tr><td><b>ErrorAddTxt</b></td><td><a href="Reference-ElementaryDataTypes">STRING(40)</a></td><td></td></tr>
+<tr><td><b>WarningID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>WarningID for warning identification reported during execution of command according to Table 7-3</td></tr>
+<tr><td><b>WarningIdEnum</b></td><td><a href="Enumerations-RobotLibraryWarningIdEnum">RobotLibraryWarningIdEnum</a></td><td></td></tr>
+<tr><td><b>InfoID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>InfoID for info identification reported during execution of command according to Table 7-5</td></tr>
+<tr><td><b>InfoIdEnum</b></td><td><a href="Enumerations-RobotLibraryInfoIdEnum">RobotLibraryInfoIdEnum</a></td><td></td></tr>
+</table>
 
 <a id="calculateframeparcmd"></a>
 
 ### ParCmd: CalculateFrameParCmd
 
-| Name | Type | Default | Description |
-|---|---|---|---|
-| **Mode** | [FrameCalculationMode](Enumerations-FrameCalculationMode) | `THREE_POINT_METHOD`¹ | Define which method should be used to calculate the tool frame |
-| **FrameNo**&nbsp;<sup>M</sup> | [USINT](Reference-ElementaryDataTypes) |  | Index of target frame<br>• 0: WCS (default)<br>• 1..254: User frames |
-| **Position_X**&nbsp;<sup>O</sup> | [RobotCartesianPosition](Structures-RobotCartesianPosition) |  | Cartesian position in the positive direction of the  X-Axis of the calculated frame coordinate system relative to the given frame |
-| **Position_XY**&nbsp;<sup>O</sup> | [RobotCartesianPosition](Structures-RobotCartesianPosition) |  | Cartesian position in the XY-plane of the calculated frame coordinate system relative to the given frame. |
-| **Origin**&nbsp;<sup>M</sup> | [RobotCartesianPosition](Structures-RobotCartesianPosition) |  | Cartesian position of the origin of the calculated frame coordinate system relative to the given frame. |
-| **OriginShift**&nbsp;<sup>O</sup> | [RobotCartesianPosition](Structures-RobotCartesianPosition) |  | Cartesian position of the postponement of the origin of the calculated frame coordinate system relative to the given frame. Auxiliary position if the origin of the can’t be reached by the robot, i.e. because it is inside an object. |
-| **ReferenceFrame**&nbsp;<sup>M</sup> | [USINT](Reference-ElementaryDataTypes) |  | Index of frame on which the calculated frame is depending<br>• 0: WCS (default)<br>• 1..254: User frames |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>Mode</b></td><td><a href="Enumerations-FrameCalculationMode">FrameCalculationMode</a><br>= <code>THREE_POINT_METHOD</code>&nbsp;¹</td><td>Define which method should be used to calculate the tool frame</td></tr>
+<tr><td><b>FrameNo</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Index of target frame<br>• 0: WCS (default)<br>• 1..254: User frames</td></tr>
+<tr><td><b>Position_X</b>&nbsp;<sup>O</sup></td><td><a href="Structures-RobotCartesianPosition">RobotCartesianPosition</a></td><td>Cartesian position in the positive direction of the  X-Axis of the calculated frame coordinate system relative to the given frame</td></tr>
+<tr><td><b>Position_XY</b>&nbsp;<sup>O</sup></td><td><a href="Structures-RobotCartesianPosition">RobotCartesianPosition</a></td><td>Cartesian position in the XY-plane of the calculated frame coordinate system relative to the given frame.</td></tr>
+<tr><td><b>Origin</b>&nbsp;<sup>M</sup></td><td><a href="Structures-RobotCartesianPosition">RobotCartesianPosition</a></td><td>Cartesian position of the origin of the calculated frame coordinate system relative to the given frame.</td></tr>
+<tr><td><b>OriginShift</b>&nbsp;<sup>O</sup></td><td><a href="Structures-RobotCartesianPosition">RobotCartesianPosition</a></td><td>Cartesian position of the postponement of the origin of the calculated frame coordinate system relative to the given frame. Auxiliary position if the origin of the can’t be reached by the robot, i.e. because it is inside an object.</td></tr>
+<tr><td><b>ReferenceFrame</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Index of frame on which the calculated frame is depending<br>• 0: WCS (default)<br>• 1..254: User frames</td></tr>
+</table>
 
 <a id="calculateframeoutcmd"></a>
 
 ### OutCmd: CalculateFrameOutCmd
 
-| Name | Type | Description |
-|---|---|---|
-| **IEC_Date** | [IEC_DATE](Structures-IEC_DATE) | Date |
-| **IEC_TIME** | [IEC_TIME](Structures-IEC_TIME) | Time |
-| **ReferenceFrame**&nbsp;<sup>M</sup> | [USINT](Reference-ElementaryDataTypes) | Index of frame on which the calculated frame is depending<br>• 0: WCS (default)<br>• 1..254: User frames |
-| **Position** | [RobotCartesianPositionBase](Structures-RobotCartesianPositionBase) | Position |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>IEC_Date</b></td><td><a href="Structures-IEC_DATE">IEC_DATE</a></td><td>Date</td></tr>
+<tr><td><b>IEC_TIME</b></td><td><a href="Structures-IEC_TIME">IEC_TIME</a></td><td>Time</td></tr>
+<tr><td><b>ReferenceFrame</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Index of frame on which the calculated frame is depending<br>• 0: WCS (default)<br>• 1..254: User frames</td></tr>
+<tr><td><b>Position</b></td><td><a href="Structures-RobotCartesianPositionBase">RobotCartesianPositionBase</a></td><td>Position</td></tr>
+</table>
 
 <details><summary>Internal interface</summary>
 

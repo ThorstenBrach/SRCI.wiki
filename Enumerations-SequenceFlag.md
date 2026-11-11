@@ -8,11 +8,12 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **NO_SEQUENCE** | • Refers to ProcessingModes 2 to 5 and 9 (2 = Parallel, 3 = Continuous, 4 = not available, 5 = Trigger Multiple, 9 = Deactivate )<br>• Command is not handled by any sequence<br>• For more information on ProcessingModes refer to chapter 5.6.4.5 |
-| 1 | **PRIMARY_SEQUENCE** | • Command will be handled by primary sequence |
-| 2 | **SECONDARY_SEQUENCE** | • Command will be handled by secondary sequence |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>NO_SEQUENCE</b></td><td>• Refers to ProcessingModes 2 to 5 and 9 (2 = Parallel, 3 = Continuous, 4 = not available, 5 = Trigger Multiple, 9 = Deactivate )<br>• Command is not handled by any sequence<br>• For more information on ProcessingModes refer to chapter 5.6.4.5</td></tr>
+<tr><td>1</td><td><b>PRIMARY_SEQUENCE</b></td><td>• Command will be handled by primary sequence</td></tr>
+<tr><td>2</td><td><b>SECONDARY_SEQUENCE</b></td><td>• Command will be handled by secondary sequence</td></tr>
+</table>
 
 In Python: `from srci.types import SequenceFlag`, e.g. `SequenceFlag.NO_SEQUENCE`.
 

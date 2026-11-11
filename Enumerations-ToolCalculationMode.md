@@ -8,15 +8,16 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **TWO_POINT_Z_METHOD** | 0: Two Point + Z-Method (default) |
-| 1 | **THREE_POINT_METHOD** | 1: Three-Point-Method |
-| 2 | **FOUR_POINT_METHOD** | 2: Four-Point-Method |
-| 3 | **FIVE_POINT_METHOD** | 3: Five-Point-Method |
-| 4 | **SIX_POINT_METHOD** | 4: Six-Point-Method |
-| 5 | **ABC_WORLD_METHOD** | 5: ABC-World-Method |
-| 6 | **ABC_TWO_POINT_METHOD** | 6: ABC-Two-Point-Method |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>TWO_POINT_Z_METHOD</b></td><td>0: Two Point + Z-Method (default)</td></tr>
+<tr><td>1</td><td><b>THREE_POINT_METHOD</b></td><td>1: Three-Point-Method</td></tr>
+<tr><td>2</td><td><b>FOUR_POINT_METHOD</b></td><td>2: Four-Point-Method</td></tr>
+<tr><td>3</td><td><b>FIVE_POINT_METHOD</b></td><td>3: Five-Point-Method</td></tr>
+<tr><td>4</td><td><b>SIX_POINT_METHOD</b></td><td>4: Six-Point-Method</td></tr>
+<tr><td>5</td><td><b>ABC_WORLD_METHOD</b></td><td>5: ABC-World-Method</td></tr>
+<tr><td>6</td><td><b>ABC_TWO_POINT_METHOD</b></td><td>6: ABC-Two-Point-Method</td></tr>
+</table>
 
 In Python: `from srci.types import ToolCalculationMode`, e.g. `ToolCalculationMode.TWO_POINT_Z_METHOD`.
 

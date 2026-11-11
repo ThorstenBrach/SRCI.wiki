@@ -8,19 +8,20 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| -5 | **TARGET_POSITION_TIME_MS** | 5: Time in ms  - point reference is target position |
-| -4 | **TARGET_POSITION_TCP_VELOCITY_ABSOLUTE** | 4: TCP velocity in mm/s - point reference is target position |
-| -3 | **TARGET_POSITION_TCP_VELOCITY_PERCENT** | 3: TCP velocity in % of reference velocity - point reference is target position |
-| -2 | **TARGET_POSITION_DISTANCE_ABSOLUTE** | 2: Distance in mm of trajectory - point reference is target position |
-| -1 | **TARGET_POSITION_DISTANCE_PERCENT** | 1: Distance in % of trajectory - point reference is target position |
-| 0 | **UNDEFINED** | 0: Undfined |
-| 1 | **START_POSITION_DISTANCE_PERCENT** | 1: Distance in % of trajectory - point reference is start position |
-| 2 | **START_POSITION_DISTANCE_ABSOLUTE** | 2: Distance in mm of trajectory - point reference is start position |
-| 3 | **START_POSITION_TCP_VELOCITY_PERCENT** | 3: TCP velocity in % of reference velocity - point reference is start position |
-| 4 | **START_POSITION_TCP_VELOCIT_ABSOLUTE** | 4: TCP velocity in mm/s - point reference is start position |
-| 5 | **START_POSITION_TIME_MS** | 5: Time in ms - point reference is start position |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>-5</td><td><b>TARGET_POSITION_TIME_MS</b></td><td>5: Time in ms  - point reference is target position</td></tr>
+<tr><td>-4</td><td><b>TARGET_POSITION_TCP_VELOCITY_ABSOLUTE</b></td><td>4: TCP velocity in mm/s - point reference is target position</td></tr>
+<tr><td>-3</td><td><b>TARGET_POSITION_TCP_VELOCITY_PERCENT</b></td><td>3: TCP velocity in % of reference velocity - point reference is target position</td></tr>
+<tr><td>-2</td><td><b>TARGET_POSITION_DISTANCE_ABSOLUTE</b></td><td>2: Distance in mm of trajectory - point reference is target position</td></tr>
+<tr><td>-1</td><td><b>TARGET_POSITION_DISTANCE_PERCENT</b></td><td>1: Distance in % of trajectory - point reference is target position</td></tr>
+<tr><td>0</td><td><b>UNDEFINED</b></td><td>0: Undfined</td></tr>
+<tr><td>1</td><td><b>START_POSITION_DISTANCE_PERCENT</b></td><td>1: Distance in % of trajectory - point reference is start position</td></tr>
+<tr><td>2</td><td><b>START_POSITION_DISTANCE_ABSOLUTE</b></td><td>2: Distance in mm of trajectory - point reference is start position</td></tr>
+<tr><td>3</td><td><b>START_POSITION_TCP_VELOCITY_PERCENT</b></td><td>3: TCP velocity in % of reference velocity - point reference is start position</td></tr>
+<tr><td>4</td><td><b>START_POSITION_TCP_VELOCIT_ABSOLUTE</b></td><td>4: TCP velocity in mm/s - point reference is start position</td></tr>
+<tr><td>5</td><td><b>START_POSITION_TIME_MS</b></td><td>5: Time in ms - point reference is start position</td></tr>
+</table>
 
 In Python: `from srci.types import TriggerCondition`, e.g. `TriggerCondition.TARGET_POSITION_TIME_MS`.
 

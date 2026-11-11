@@ -8,10 +8,11 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **RC_CONNECTED** | Encoder is connected to RC |
-| 1 | **PLC_CONNECTED** | Encoder is connected to PLC |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>RC_CONNECTED</b></td><td>Encoder is connected to RC</td></tr>
+<tr><td>1</td><td><b>PLC_CONNECTED</b></td><td>Encoder is connected to PLC</td></tr>
+</table>
 
 In Python: `from srci.types import ConnectionMode`, e.g. `ConnectionMode.RC_CONNECTED`.
 

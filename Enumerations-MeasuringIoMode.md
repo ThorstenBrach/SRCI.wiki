@@ -8,13 +8,14 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **MEASUREMENT_AT_NEXT_RISING_EDGE** | Measurement at next rising edge<br>• Output "MeasuredPosition_1" used |
-| 1 | **MEASUREMENT_AT_NEXT_FALLING_EDGE** | Measurement at next falling edge<br>• Output "MeasuredPosition_1" used |
-| 2 | **MEASUREMENT_AT_NEXT_EDGE** | Measurement at next edges, regardless of rising or falling edges.<br>• First position stored in output "MeasuredPosition_1"<br>• Second position stored in output "MeasuredPosition_2" |
-| 3 | **MEASUREMENT_AT_TWO_EDGES_BEGIN_WITH_RISING** | Measurement at two edges, beginning with the rising edge:<br>• Rising edge = "MeasuredPosition_1 "<br>• Falling edge = "MeasuredPosition_2 " |
-| 4 | **MEASUREMENT_AT_TWO_EDGES_BEGIN_WITH_FALLING** | Measurement at two edges, beginning with the falling edge:<br>• Falling edge = " MeasuredPosition_1 "<br>• Rising edge = "MeasuredPosition_2 " |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>MEASUREMENT_AT_NEXT_RISING_EDGE</b></td><td>Measurement at next rising edge<br>• Output "MeasuredPosition_1" used</td></tr>
+<tr><td>1</td><td><b>MEASUREMENT_AT_NEXT_FALLING_EDGE</b></td><td>Measurement at next falling edge<br>• Output "MeasuredPosition_1" used</td></tr>
+<tr><td>2</td><td><b>MEASUREMENT_AT_NEXT_EDGE</b></td><td>Measurement at next edges, regardless of rising or falling edges.<br>• First position stored in output "MeasuredPosition_1"<br>• Second position stored in output "MeasuredPosition_2"</td></tr>
+<tr><td>3</td><td><b>MEASUREMENT_AT_TWO_EDGES_BEGIN_WITH_RISING</b></td><td>Measurement at two edges, beginning with the rising edge:<br>• Rising edge = "MeasuredPosition_1 "<br>• Falling edge = "MeasuredPosition_2 "</td></tr>
+<tr><td>4</td><td><b>MEASUREMENT_AT_TWO_EDGES_BEGIN_WITH_FALLING</b></td><td>Measurement at two edges, beginning with the falling edge:<br>• Falling edge = " MeasuredPosition_1 "<br>• Rising edge = "MeasuredPosition_2 "</td></tr>
+</table>
 
 In Python: `from srci.types import MeasuringIoMode`, e.g. `MeasuringIoMode.MEASUREMENT_AT_NEXT_RISING_EDGE`.
 

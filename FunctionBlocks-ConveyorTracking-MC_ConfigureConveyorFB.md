@@ -51,55 +51,59 @@ Points to watch:
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_ConfigureConveyorFB().ParCmd.…`). Default: the start value of the block (¹ an enumeration without initial value starts with its value 0). <sup>M</sup> / <sup>O</sup> after the name: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text and in Python (`MC_ConfigureConveyorFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). <sup>M</sup> / <sup>O</sup> after the name: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
-| Name | Type | Default | Description |
-|---|---|---|---|
-| **Execute**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) |  | Start of the command at the rising edge |
-| **Name**&nbsp;<sup>M</sup> | [STRING(80)](Reference-ElementaryDataTypes) |  | User defined command name |
-| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode) | `PARALLEL` | Execution Mode |
-| **Priority** | [PriorityLevel](Enumerations-PriorityLevel) | `NORMAL` | Priority |
-| **ParCmd** | [ConfigureConveyorParCmd](FunctionBlocks-ConveyorTracking-MC_ConfigureConveyorFB#configureconveyorparcmd) |  | Parameters of the command, see [ParCmd](#configureconveyorparcmd) |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>Execute</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Start of the command at the rising edge</td></tr>
+<tr><td><b>Name</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">STRING(80)</a></td><td>User defined command name</td></tr>
+<tr><td><b>ExecMode</b></td><td><a href="Enumerations-ExecutionMode">ExecutionMode</a><br>= <code>PARALLEL</code></td><td>Execution Mode</td></tr>
+<tr><td><b>Priority</b></td><td><a href="Enumerations-PriorityLevel">PriorityLevel</a><br>= <code>NORMAL</code></td><td>Priority</td></tr>
+<tr><td><b>ParCmd</b></td><td><a href="FunctionBlocks-ConveyorTracking-MC_ConfigureConveyorFB#configureconveyorparcmd">ConfigureConveyorParCmd</a></td><td>Parameters of the command, see <a href="#configureconveyorparcmd">ParCmd</a></td></tr>
+</table>
 
 ### In-outs
 
-| Name | Type | Description |
-|---|---|---|
-| **AxesGroup**&nbsp;<sup>M</sup> | [AxesGroup](Structures-AxesGroup) | Robot assignment of function |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>AxesGroup</b>&nbsp;<sup>M</sup></td><td><a href="Structures-AxesGroup">AxesGroup</a></td><td>Robot assignment of function</td></tr>
+</table>
 
 ### Outputs
 
-| Name | Type | Description |
-|---|---|---|
-| **Done**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | The command has been completed successfully |
-| **Busy**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | FB is being processed |
-| **CommandBuffered**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | Command is transferred and confirmed by the RC |
-| **OutCmd** | [ConfigureConveyorOutCmd](FunctionBlocks-ConveyorTracking-MC_ConfigureConveyorFB#configureconveyoroutcmd) | Results of the command, see [OutCmd](#configureconveyoroutcmd) |
-| **Error**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | An error occurred during the execution of the command |
-| **ErrorID**&nbsp;<sup>M</sup> | [WORD](Reference-ElementaryDataTypes) | ErrorID reported by RC for error identification according to Table 7-1 |
-| **ErrorIdEnum** | [RobotLibraryErrorIdEnum](Enumerations-RobotLibraryErrorIdEnum) |  |
-| **ErrorAddTxt** | [STRING(40)](Reference-ElementaryDataTypes) |  |
-| **WarningID** | [WORD](Reference-ElementaryDataTypes) | WarningID for warning identification reported during execution of command according to Table 7-3 |
-| **WarningIdEnum** | [RobotLibraryWarningIdEnum](Enumerations-RobotLibraryWarningIdEnum) |  |
-| **InfoID** | [WORD](Reference-ElementaryDataTypes) | InfoID for info identification reported during execution of command according to Table 7-5 |
-| **InfoIdEnum** | [RobotLibraryInfoIdEnum](Enumerations-RobotLibraryInfoIdEnum) |  |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>Done</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>The command has been completed successfully</td></tr>
+<tr><td><b>Busy</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>FB is being processed</td></tr>
+<tr><td><b>CommandBuffered</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Command is transferred and confirmed by the RC</td></tr>
+<tr><td><b>OutCmd</b></td><td><a href="FunctionBlocks-ConveyorTracking-MC_ConfigureConveyorFB#configureconveyoroutcmd">ConfigureConveyorOutCmd</a></td><td>Results of the command, see <a href="#configureconveyoroutcmd">OutCmd</a></td></tr>
+<tr><td><b>Error</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>An error occurred during the execution of the command</td></tr>
+<tr><td><b>ErrorID</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>ErrorID reported by RC for error identification according to Table 7-1</td></tr>
+<tr><td><b>ErrorIdEnum</b></td><td><a href="Enumerations-RobotLibraryErrorIdEnum">RobotLibraryErrorIdEnum</a></td><td></td></tr>
+<tr><td><b>ErrorAddTxt</b></td><td><a href="Reference-ElementaryDataTypes">STRING(40)</a></td><td></td></tr>
+<tr><td><b>WarningID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>WarningID for warning identification reported during execution of command according to Table 7-3</td></tr>
+<tr><td><b>WarningIdEnum</b></td><td><a href="Enumerations-RobotLibraryWarningIdEnum">RobotLibraryWarningIdEnum</a></td><td></td></tr>
+<tr><td><b>InfoID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>InfoID for info identification reported during execution of command according to Table 7-5</td></tr>
+<tr><td><b>InfoIdEnum</b></td><td><a href="Enumerations-RobotLibraryInfoIdEnum">RobotLibraryInfoIdEnum</a></td><td></td></tr>
+</table>
 
 <a id="configureconveyorparcmd"></a>
 
 ### ParCmd: ConfigureConveyorParCmd
 
-| Name | Type | Default | Description |
-|---|---|---|---|
-| **ConveyorNo**&nbsp;<sup>M</sup> | [USINT](Reference-ElementaryDataTypes) |  | Index of assigned conveyor |
-| **ConveyorOrigin**&nbsp;<sup>O</sup> | [FrameData](Structures-FrameData) |  | Define the origin coordinate system of the conveyor belt, with the X-Axis pointing in the direction of the movement of the conveyor belt. |
-| **ConveyorType**&nbsp;<sup>O</sup> | [ConveyorType](Enumerations-ConveyorType) | `LINEAR_CONVEYOR_TRACKING`¹ | Define the type of the conveyor |
-| **Radius**&nbsp;<sup>O</sup> | [REAL](Reference-ElementaryDataTypes) |  | Relates to "ConveyorType" "Circular Tracking": Define the radius of the circular conveyor |
-| **StartDistance**&nbsp;<sup>O</sup> | [REAL](Reference-ElementaryDataTypes) |  | Distance \[mm] from the origin of the conveyor belt to the beginning of the "SyncInZone" |
-| **EndDistance**&nbsp;<sup>O</sup> | [REAL](Reference-ElementaryDataTypes) |  | Distance \[mm] from the origin of the conveyor belt to the end of the "SyncOutZone" |
-| **SyncInLength**&nbsp;<sup>O</sup> | [REAL](Reference-ElementaryDataTypes) |  | Define the length of the "SyncInZone" |
-| **SyncOutLength**&nbsp;<sup>O</sup> | [REAL](Reference-ElementaryDataTypes) |  | Define the length of the "SyncOutZone" |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>ConveyorNo</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Index of assigned conveyor</td></tr>
+<tr><td><b>ConveyorOrigin</b>&nbsp;<sup>O</sup></td><td><a href="Structures-FrameData">FrameData</a></td><td>Define the origin coordinate system of the conveyor belt, with the X-Axis pointing in the direction of the movement of the conveyor belt.</td></tr>
+<tr><td><b>ConveyorType</b>&nbsp;<sup>O</sup></td><td><a href="Enumerations-ConveyorType">ConveyorType</a><br>= <code>LINEAR_CONVEYOR_TRACKING</code>&nbsp;¹</td><td>Define the type of the conveyor</td></tr>
+<tr><td><b>Radius</b>&nbsp;<sup>O</sup></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Relates to "ConveyorType" "Circular Tracking": Define the radius of the circular conveyor</td></tr>
+<tr><td><b>StartDistance</b>&nbsp;<sup>O</sup></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Distance &#91;mm] from the origin of the conveyor belt to the beginning of the "SyncInZone"</td></tr>
+<tr><td><b>EndDistance</b>&nbsp;<sup>O</sup></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Distance &#91;mm] from the origin of the conveyor belt to the end of the "SyncOutZone"</td></tr>
+<tr><td><b>SyncInLength</b>&nbsp;<sup>O</sup></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Define the length of the "SyncInZone"</td></tr>
+<tr><td><b>SyncOutLength</b>&nbsp;<sup>O</sup></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Define the length of the "SyncOutZone"</td></tr>
+</table>
 
 <a id="configureconveyoroutcmd"></a>
 

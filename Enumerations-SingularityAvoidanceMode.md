@@ -8,11 +8,12 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **NO_CHANGE** | 0: NoChange (default) Allow movement of one or more joints to avoid singularities without a change of the orientation |
-| 1 | **LOCK_J4** | 1: Lock J4 Lock the 4th joint to avoid singularities |
-| 2 | **TOOL_ORIENTATION** | 2: ToolOrientation Allow a small movement of the tool orientation to avoid singularities |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>NO_CHANGE</b></td><td>0: NoChange (default) Allow movement of one or more joints to avoid singularities without a change of the orientation</td></tr>
+<tr><td>1</td><td><b>LOCK_J4</b></td><td>1: Lock J4 Lock the 4th joint to avoid singularities</td></tr>
+<tr><td>2</td><td><b>TOOL_ORIENTATION</b></td><td>2: ToolOrientation Allow a small movement of the tool orientation to avoid singularities</td></tr>
+</table>
 
 In Python: `from srci.types import SingularityAvoidanceMode`, e.g. `SingularityAvoidanceMode.NO_CHANGE`.
 

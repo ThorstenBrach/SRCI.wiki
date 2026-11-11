@@ -8,14 +8,15 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **RESET** | • 0: Reset (default) Delete all positions saved on the RC |
-| 1 | **FIRST_POSITION** | • 1: First position Save the first position for the load estimation with the required data |
-| 2 | **SECOND_POSITION** | • 2: Second position Save the second position for the load estimation with the required data |
-| 3 | **THIRD_POSITION** | • 3: Third position Save the third position for the load estimation with the required data |
-| 4 | **FOURTH_POSITION** | • 4: Fourth position Save the fourth position for the load estimation with the required data |
-| 99 | **LOAD_CALCULATION** | • 99: Load calculation Start the load calculation with the data saved in the four positions |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>RESET</b></td><td>• 0: Reset (default) Delete all positions saved on the RC</td></tr>
+<tr><td>1</td><td><b>FIRST_POSITION</b></td><td>• 1: First position Save the first position for the load estimation with the required data</td></tr>
+<tr><td>2</td><td><b>SECOND_POSITION</b></td><td>• 2: Second position Save the second position for the load estimation with the required data</td></tr>
+<tr><td>3</td><td><b>THIRD_POSITION</b></td><td>• 3: Third position Save the third position for the load estimation with the required data</td></tr>
+<tr><td>4</td><td><b>FOURTH_POSITION</b></td><td>• 4: Fourth position Save the fourth position for the load estimation with the required data</td></tr>
+<tr><td>99</td><td><b>LOAD_CALCULATION</b></td><td>• 99: Load calculation Start the load calculation with the data saved in the four positions</td></tr>
+</table>
 
 In Python: `from srci.types import LoadMeasurementSteps`, e.g. `LoadMeasurementSteps.RESET`.
 

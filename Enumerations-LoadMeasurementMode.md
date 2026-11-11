@@ -8,12 +8,13 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **ONE_POSITION** | 0: One Position (default) Use one defined position and optional axes ranges |
-| 1 | **CONFIGURATION_ANGLE** | 1: Configuration Angle Use one defined position and optional axes ranges |
-| 2 | **AREA** | 2: Area Use a defined area for the measurement |
-| 3 | **TWO_POSITIONS** | 3: Two Positions Use defined positions for the measurement |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>ONE_POSITION</b></td><td>0: One Position (default) Use one defined position and optional axes ranges</td></tr>
+<tr><td>1</td><td><b>CONFIGURATION_ANGLE</b></td><td>1: Configuration Angle Use one defined position and optional axes ranges</td></tr>
+<tr><td>2</td><td><b>AREA</b></td><td>2: Area Use a defined area for the measurement</td></tr>
+<tr><td>3</td><td><b>TWO_POSITIONS</b></td><td>3: Two Positions Use defined positions for the measurement</td></tr>
+</table>
 
 In Python: `from srci.types import LoadMeasurementMode`, e.g. `LoadMeasurementMode.ONE_POSITION`.
 

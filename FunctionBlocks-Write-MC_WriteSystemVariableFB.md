@@ -47,75 +47,80 @@ the status word shows it as well (`UserData.RestartRequested`).
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_WriteSystemVariableFB().ParCmd.…`). Default: the start value of the block (¹ an enumeration without initial value starts with its value 0). <sup>M</sup> / <sup>O</sup> after the name: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text and in Python (`MC_WriteSystemVariableFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). <sup>M</sup> / <sup>O</sup> after the name: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
-| Name | Type | Default | Description |
-|---|---|---|---|
-| **Execute**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) |  | Start of the command at the rising edge |
-| **Name**&nbsp;<sup>M</sup> | [STRING(80)](Reference-ElementaryDataTypes) |  | User defined command name |
-| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode) | `PARALLEL` | Execution Mode |
-| **Priority** | [PriorityLevel](Enumerations-PriorityLevel) | `NORMAL` | Priority |
-| **ProcessingMode**&nbsp;<sup>M</sup> | [ProcessingMode](Enumerations-ProcessingMode) | `PARALLEL` | Processing Mode |
-| **SequenceFlag**&nbsp;<sup>M</sup> | [SequenceFlag](Enumerations-SequenceFlag) | `NO_SEQUENCE` | Defines the target sequence in which the command will be executed |
-| **ParCmd** | [WriteSystemVariableParCmd](FunctionBlocks-Write-MC_WriteSystemVariableFB#writesystemvariableparcmd) |  | Parameters of the command, see [ParCmd](#writesystemvariableparcmd) |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>Execute</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Start of the command at the rising edge</td></tr>
+<tr><td><b>Name</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">STRING(80)</a></td><td>User defined command name</td></tr>
+<tr><td><b>ExecMode</b></td><td><a href="Enumerations-ExecutionMode">ExecutionMode</a><br>= <code>PARALLEL</code></td><td>Execution Mode</td></tr>
+<tr><td><b>Priority</b></td><td><a href="Enumerations-PriorityLevel">PriorityLevel</a><br>= <code>NORMAL</code></td><td>Priority</td></tr>
+<tr><td><b>ProcessingMode</b>&nbsp;<sup>M</sup></td><td><a href="Enumerations-ProcessingMode">ProcessingMode</a><br>= <code>PARALLEL</code></td><td>Processing Mode</td></tr>
+<tr><td><b>SequenceFlag</b>&nbsp;<sup>M</sup></td><td><a href="Enumerations-SequenceFlag">SequenceFlag</a><br>= <code>NO_SEQUENCE</code></td><td>Defines the target sequence in which the command will be executed</td></tr>
+<tr><td><b>ParCmd</b></td><td><a href="FunctionBlocks-Write-MC_WriteSystemVariableFB#writesystemvariableparcmd">WriteSystemVariableParCmd</a></td><td>Parameters of the command, see <a href="#writesystemvariableparcmd">ParCmd</a></td></tr>
+</table>
 
 ### In-outs
 
-| Name | Type | Description |
-|---|---|---|
-| **AxesGroup**&nbsp;<sup>M</sup> | [AxesGroup](Structures-AxesGroup) | Robot assignment of function |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>AxesGroup</b>&nbsp;<sup>M</sup></td><td><a href="Structures-AxesGroup">AxesGroup</a></td><td>Robot assignment of function</td></tr>
+</table>
 
 ### Outputs
 
-| Name | Type | Description |
-|---|---|---|
-| **Done**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | The command has been completed successfully |
-| **Busy**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | FB is being processed |
-| **CommandBuffered**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | Command is transferred and confirmed by the RC |
-| **CommandAborted**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | The command was aborted by another command. |
-| **CommandInterrupted**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | TRUE, while command is interrupted during execution and can be continued |
-| **RestartRequested**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | TRUE, when parameters were overwritten but not activated on RC until a restart of the RC |
-| **OutCmd** | [WriteSystemVariableOutCmd](FunctionBlocks-Write-MC_WriteSystemVariableFB#writesystemvariableoutcmd) | Results of the command, see [OutCmd](#writesystemvariableoutcmd) |
-| **Error**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | An error occurred during the execution of the command |
-| **ErrorID** | [WORD](Reference-ElementaryDataTypes) | ErrorID reported by RC for error identification according to Table 7-1 |
-| **ErrorIdEnum** | [RobotLibraryErrorIdEnum](Enumerations-RobotLibraryErrorIdEnum) |  |
-| **ErrorAddTxt** | [STRING(40)](Reference-ElementaryDataTypes) |  |
-| **WarningID** | [WORD](Reference-ElementaryDataTypes) | WarningID for warning identification reported during execution of command according to Table 7-3 |
-| **WarningIdEnum** | [RobotLibraryWarningIdEnum](Enumerations-RobotLibraryWarningIdEnum) |  |
-| **InfoID** | [WORD](Reference-ElementaryDataTypes) | InfoID for info identification reported during execution of command according to Table 7-5 |
-| **InfoIdEnum** | [RobotLibraryInfoIdEnum](Enumerations-RobotLibraryInfoIdEnum) |  |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>Done</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>The command has been completed successfully</td></tr>
+<tr><td><b>Busy</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>FB is being processed</td></tr>
+<tr><td><b>CommandBuffered</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Command is transferred and confirmed by the RC</td></tr>
+<tr><td><b>CommandAborted</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>The command was aborted by another command.</td></tr>
+<tr><td><b>CommandInterrupted</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, while command is interrupted during execution and can be continued</td></tr>
+<tr><td><b>RestartRequested</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, when parameters were overwritten but not activated on RC until a restart of the RC</td></tr>
+<tr><td><b>OutCmd</b></td><td><a href="FunctionBlocks-Write-MC_WriteSystemVariableFB#writesystemvariableoutcmd">WriteSystemVariableOutCmd</a></td><td>Results of the command, see <a href="#writesystemvariableoutcmd">OutCmd</a></td></tr>
+<tr><td><b>Error</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>An error occurred during the execution of the command</td></tr>
+<tr><td><b>ErrorID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>ErrorID reported by RC for error identification according to Table 7-1</td></tr>
+<tr><td><b>ErrorIdEnum</b></td><td><a href="Enumerations-RobotLibraryErrorIdEnum">RobotLibraryErrorIdEnum</a></td><td></td></tr>
+<tr><td><b>ErrorAddTxt</b></td><td><a href="Reference-ElementaryDataTypes">STRING(40)</a></td><td></td></tr>
+<tr><td><b>WarningID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>WarningID for warning identification reported during execution of command according to Table 7-3</td></tr>
+<tr><td><b>WarningIdEnum</b></td><td><a href="Enumerations-RobotLibraryWarningIdEnum">RobotLibraryWarningIdEnum</a></td><td></td></tr>
+<tr><td><b>InfoID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>InfoID for info identification reported during execution of command according to Table 7-5</td></tr>
+<tr><td><b>InfoIdEnum</b></td><td><a href="Enumerations-RobotLibraryInfoIdEnum">RobotLibraryInfoIdEnum</a></td><td></td></tr>
+</table>
 
 <a id="writesystemvariableparcmd"></a>
 
 ### ParCmd: WriteSystemVariableParCmd
 
-| Name | Type | Description |
-|---|---|---|
-| **RCParameter**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | Defines the parameter list which should be used:<br>• FALSE: Standardized parameter list (default):<br>• Read parameters on the RC based on a standardized parameter list<br>• TRUE: Manufacturer specific parameter list:<br>• Read parameters on the RC based on robot manufacturers-specific parameter lists |
-| **ParameterID**&nbsp;<sup>M</sup> | ARRAY[0..7] OF<br>[UINT](Reference-ElementaryDataTypes) | Requested parameter ID in selected parameter list.<br>• 0: undefined (default)<br>• 1..65 535: Parameter ID |
-| **SubParameterID**&nbsp;<sup>M</sup> | ARRAY[0..7] OF<br>[USINT](Reference-ElementaryDataTypes) | ID of the requested sub parameter in selected parameter list.<br>• 0: ID 0 (default) (relates only to parameters without sub parameters)<br>• 1..255: Indices 1 to 255 (relates only to parameters with sub parameters) |
-| **DataType**&nbsp;<sup>M</sup> | ARRAY[0..7] OF<br>[DataType](Enumerations-DataType) | Parameter data type as specified in Table 6-621. |
-| **Data_0**&nbsp;<sup>M</sup> | ARRAY[0..3] OF<br>[BYTE](Reference-ElementaryDataTypes) | Parameter data addressed by input values of ParameterID\[0] and SubParameterID\[0] |
-| **Data_1**&nbsp;<sup>M</sup> | ARRAY[0..3] OF<br>[BYTE](Reference-ElementaryDataTypes) | Parameter data addressed by input values of ParameterID\[1] and SubParameterID\[1] |
-| **Data_2**&nbsp;<sup>M</sup> | ARRAY[0..3] OF<br>[BYTE](Reference-ElementaryDataTypes) | Parameter data addressed by input values of ParameterID\[2] and SubParameterID\[2] |
-| **Data_3**&nbsp;<sup>M</sup> | ARRAY[0..3] OF<br>[BYTE](Reference-ElementaryDataTypes) | Parameter data addressed by input values of ParameterID\[3] and SubParameterID\[3] |
-| **Data_4**&nbsp;<sup>M</sup> | ARRAY[0..3] OF<br>[BYTE](Reference-ElementaryDataTypes) | Parameter data addressed by input values of ParameterID\[4] and SubParameterID\[4] |
-| **Data_5**&nbsp;<sup>M</sup> | ARRAY[0..3] OF<br>[BYTE](Reference-ElementaryDataTypes) | Parameter data addressed by input values of ParameterID\[5] and SubParameterID\[5] |
-| **Data_6**&nbsp;<sup>M</sup> | ARRAY[0..3] OF<br>[BYTE](Reference-ElementaryDataTypes) | Parameter data addressed by input values of ParameterID\[6] and SubParameterID\[6] |
-| **Data_7**&nbsp;<sup>M</sup> | ARRAY[0..3] OF<br>[BYTE](Reference-ElementaryDataTypes) | Parameter data addressed by input values of ParameterID\[7] and SubParameterID\[7] |
-| **ListenerID**&nbsp;<sup>M</sup> | [SINT](Reference-ElementaryDataTypes) | ID of associated trigger function:<br>• 0: No Trigger (default)  No trigger related behavior<br>• &gt;0: Trigger - Start executing when the trigger function with the identical EmitterID is triggered. Always positive. For more information, see chapter 5.5.12 Triggers |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>RCParameter</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Defines the parameter list which should be used:<br>• FALSE: Standardized parameter list (default):<br>• Read parameters on the RC based on a standardized parameter list<br>• TRUE: Manufacturer specific parameter list:<br>• Read parameters on the RC based on robot manufacturers-specific parameter lists</td></tr>
+<tr><td><b>ParameterID</b>&nbsp;<sup>M</sup></td><td>ARRAY[0..7] OF<br><a href="Reference-ElementaryDataTypes">UINT</a></td><td>Requested parameter ID in selected parameter list.<br>• 0: undefined (default)<br>• 1..65 535: Parameter ID</td></tr>
+<tr><td><b>SubParameterID</b>&nbsp;<sup>M</sup></td><td>ARRAY[0..7] OF<br><a href="Reference-ElementaryDataTypes">USINT</a></td><td>ID of the requested sub parameter in selected parameter list.<br>• 0: ID 0 (default) (relates only to parameters without sub parameters)<br>• 1..255: Indices 1 to 255 (relates only to parameters with sub parameters)</td></tr>
+<tr><td><b>DataType</b>&nbsp;<sup>M</sup></td><td>ARRAY[0..7] OF<br><a href="Enumerations-DataType">DataType</a></td><td>Parameter data type as specified in Table 6-621.</td></tr>
+<tr><td><b>Data_0</b>&nbsp;<sup>M</sup></td><td>ARRAY[0..3] OF<br><a href="Reference-ElementaryDataTypes">BYTE</a></td><td>Parameter data addressed by input values of ParameterID&#91;0] and SubParameterID&#91;0]</td></tr>
+<tr><td><b>Data_1</b>&nbsp;<sup>M</sup></td><td>ARRAY[0..3] OF<br><a href="Reference-ElementaryDataTypes">BYTE</a></td><td>Parameter data addressed by input values of ParameterID&#91;1] and SubParameterID&#91;1]</td></tr>
+<tr><td><b>Data_2</b>&nbsp;<sup>M</sup></td><td>ARRAY[0..3] OF<br><a href="Reference-ElementaryDataTypes">BYTE</a></td><td>Parameter data addressed by input values of ParameterID&#91;2] and SubParameterID&#91;2]</td></tr>
+<tr><td><b>Data_3</b>&nbsp;<sup>M</sup></td><td>ARRAY[0..3] OF<br><a href="Reference-ElementaryDataTypes">BYTE</a></td><td>Parameter data addressed by input values of ParameterID&#91;3] and SubParameterID&#91;3]</td></tr>
+<tr><td><b>Data_4</b>&nbsp;<sup>M</sup></td><td>ARRAY[0..3] OF<br><a href="Reference-ElementaryDataTypes">BYTE</a></td><td>Parameter data addressed by input values of ParameterID&#91;4] and SubParameterID&#91;4]</td></tr>
+<tr><td><b>Data_5</b>&nbsp;<sup>M</sup></td><td>ARRAY[0..3] OF<br><a href="Reference-ElementaryDataTypes">BYTE</a></td><td>Parameter data addressed by input values of ParameterID&#91;5] and SubParameterID&#91;5]</td></tr>
+<tr><td><b>Data_6</b>&nbsp;<sup>M</sup></td><td>ARRAY[0..3] OF<br><a href="Reference-ElementaryDataTypes">BYTE</a></td><td>Parameter data addressed by input values of ParameterID&#91;6] and SubParameterID&#91;6]</td></tr>
+<tr><td><b>Data_7</b>&nbsp;<sup>M</sup></td><td>ARRAY[0..3] OF<br><a href="Reference-ElementaryDataTypes">BYTE</a></td><td>Parameter data addressed by input values of ParameterID&#91;7] and SubParameterID&#91;7]</td></tr>
+<tr><td><b>ListenerID</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">SINT</a></td><td>ID of associated trigger function:<br>• 0: No Trigger (default)  No trigger related behavior<br>• &gt;0: Trigger - Start executing when the trigger function with the identical EmitterID is triggered. Always positive. For more information, see chapter 5.5.12 Triggers</td></tr>
+</table>
 
 <a id="writesystemvariableoutcmd"></a>
 
 ### OutCmd: WriteSystemVariableOutCmd
 
-| Name | Type | Description |
-|---|---|---|
-| **OriginID**&nbsp;<sup>M</sup> | [INT](Reference-ElementaryDataTypes) | Unique system-generated ID of the "Action" when the function is triggered.<br>• &gt;0: The "Action" is started by the trigger function with identical FollowID.<br>• &lt;0: The "Action" is stopped by the trigger function with identical FollowID. For more information see chapter 5.5.12.4 EmitterID, ListenerID, FollowID and OriginID |
-| **InvocationCounter**&nbsp;<sup>M</sup> | [USINT](Reference-ElementaryDataTypes) | Relates to ListenerID &gt;0 Number of successful trigger -based command invocations For more information refer to chapter 5.5.12.4. |
-| **RestartRequested**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | TRUE, when Software limits were overwritten but not activated on RC until a restart of the RC |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>OriginID</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">INT</a></td><td>Unique system-generated ID of the "Action" when the function is triggered.<br>• &gt;0: The "Action" is started by the trigger function with identical FollowID.<br>• &lt;0: The "Action" is stopped by the trigger function with identical FollowID. For more information see chapter 5.5.12.4 EmitterID, ListenerID, FollowID and OriginID</td></tr>
+<tr><td><b>InvocationCounter</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Relates to ListenerID &gt;0 Number of successful trigger -based command invocations For more information refer to chapter 5.5.12.4.</td></tr>
+<tr><td><b>RestartRequested</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, when Software limits were overwritten but not activated on RC until a restart of the RC</td></tr>
+</table>
 
 <details><summary>Internal interface</summary>
 

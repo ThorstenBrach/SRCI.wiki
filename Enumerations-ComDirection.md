@@ -8,10 +8,11 @@
 
 ## Values
 
-| Value | Name | Description |
-|--:|---|---|
-| 0 | **PLC_TO_ROB** | communication direction PLC to Robot |
-| 1 | **ROB_TO_PLC** | communication direction Robot to PLC |
+<table>
+<tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>PLC_TO_ROB</b></td><td>communication direction PLC to Robot</td></tr>
+<tr><td>1</td><td><b>ROB_TO_PLC</b></td><td>communication direction Robot to PLC</td></tr>
+</table>
 
 In Python: `from srci.types import ComDirection`, e.g. `ComDirection.PLC_TO_ROB`.
 

@@ -8,13 +8,14 @@
 
 ## Members
 
-| Name | Type | Description |
-|---|---|---|
-| **CmdID** | [UINT](Reference-ElementaryDataTypes) | Command Instance Identifier used to assign the CMD payload to a specific CMD instance |
-| **Reserve** | [BYTE](Reference-ElementaryDataTypes) | Empty reserve byte |
-| **FragmentAction** | [BYTE](Reference-ElementaryDataTypes) | Fragment Action Byte |
-| **PayloadPointer** | [UINT](Reference-ElementaryDataTypes) | Append received payload in the receive buffer at this position |
-| **PayloadLength** | [UINT](Reference-ElementaryDataTypes) | Length of the CMD payload |
+<table>
+<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
+<tr><td><b>CmdID</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td>Command Instance Identifier used to assign the CMD payload to a specific CMD instance</td></tr>
+<tr><td><b>Reserve</b></td><td><a href="Reference-ElementaryDataTypes">BYTE</a></td><td>Empty reserve byte</td></tr>
+<tr><td><b>FragmentAction</b></td><td><a href="Reference-ElementaryDataTypes">BYTE</a></td><td>Fragment Action Byte</td></tr>
+<tr><td><b>PayloadPointer</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td>Append received payload in the receive buffer at this position</td></tr>
+<tr><td><b>PayloadLength</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td>Length of the CMD payload</td></tr>
+</table>
 
 ---
 
