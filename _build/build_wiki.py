@@ -72,6 +72,29 @@ GROUP_TITLES = {
     "ConveyorTracking": "Conveyor tracking",
     "ForceControl": "Force control",
 }
+# data type categories (third folder level of the library), in sidebar order; None = internal
+STRUCT_CATEGORIES = {
+    "Cartesian": "Cartesian positions and forces",
+    "Joint": "Joint positions and currents",
+    "Axis": "Axes",
+    "Dynamics": "Dynamics",
+    "Data": "Tool, frame, load and other data",
+    "Common": "Common",
+    "DatenAndTime": "Date and time",
+    "Miscellaneous": "Miscellaneous",
+    "AxesGroup": "Axes group (internal)",
+    "Telegram": "Telegram (internal)",
+}
+ENUM_CATEGORIES = {
+    "Mode": "Modes",
+    "State": "States",
+    "Type": "Types",
+    "Flag": "Sequence flag",
+    "Level": "Levels",
+    "ArmConfig": "Arm configuration",
+    "Events": "Error, warning and info IDs",
+    "Miscellaneous": "Miscellaneous",
+}
 SKIP_FB = re.compile(r"_ToDo$|[^B]$")  # placeholders and blocks without the FB suffix
 
 
@@ -202,12 +225,65 @@ class Wiki:
             for v in library.interface(fb.name):
                 if v.name in ("ParCmd", "OutCmd") and v.type in library.types:
                     self.local_types[v.type] = self.fb_page[fb.name]
+        # navigation groups: page -> (index page, index title, group page, group title, member pages)
+        self.fb_groups: dict[str, list[Pou]] = {}
+        for fb in self.fbs:
+            self.fb_groups.setdefault(fb.folder[2], []).append(fb)
+        self.type_groups: dict[tuple[str, str], list[DataType]] = {}
+        for t in sorted(library.types.values(), key=lambda t: t.name.lower()):
+            page = self.type_page.get(t.name, "")
+            if not page:
+                continue
+            kind = page.split("-")[0]
+            cats = STRUCT_CATEGORIES if kind == "Structures" else ENUM_CATEGORIES
+            cat = t.folder[2] if len(t.folder) > 2 and t.folder[2] in cats else "Miscellaneous"
+            self.type_groups.setdefault((kind, cat), []).append(t)
+        self.nav: dict[str, tuple[str, str, str, str, list[tuple[str, str]]]] = {}
+        for g, fbs in self.fb_groups.items():
+            members = [(fb.name, self.fb_page[fb.name]) for fb in fbs]
+            for _, p in members:
+                self.nav[p] = ("Reference-FunctionBlocks", "Function blocks", self.fb_group_page(g),
+                               GROUP_TITLES.get(g, g), members)  # fmt: skip
+        for (kind, cat), types in self.type_groups.items():
+            members = [(t.name, self.type_page[t.name]) for t in types]
+            cats = STRUCT_CATEGORIES if kind == "Structures" else ENUM_CATEGORIES
+            for _, p in members:
+                self.nav[p] = (f"Reference-{kind}", kind, self.type_group_page(kind, cat), cats[cat], members)
         self.written: set[Path] = set()
         self.version = library.version()
         self.summaries = json.loads((ROOT / "_src" / "summaries.json").read_text(encoding="utf-8"))
         self.remedies = json.loads((ROOT / "_src" / "remedies.json").read_text(encoding="utf-8"))
         self.function_docs = json.loads((ROOT / "_src" / "functions.json").read_text(encoding="utf-8"))
         self.problems: list[str] = [f"{fb.name}: no short description in _src/summaries.json" for fb in self.fbs if fb.name not in self.summaries]
+
+    @staticmethod
+    def fb_group_page(group: str) -> str:
+        return f"FunctionBlocks-{group}"
+
+    @staticmethod
+    def type_group_page(kind: str, cat: str) -> str:
+        return f"{kind}-Group-{cat}"
+
+    def nav_top(self, page: str) -> list[str]:
+        """Breadcrumb and previous/next page at the top of a generated page."""
+        if page not in self.nav:
+            return []
+        index, index_title, group, group_title, members = self.nav[page]
+        i = [p for _, p in members].index(page)
+        parts = [f"[{index_title}]({index}) › [{group_title}]({group})"]
+        if i > 0:
+            parts.append(f"← [{members[i - 1][0]}]({members[i - 1][1]})")
+        if i < len(members) - 1:
+            parts.append(f"[{members[i + 1][0]}]({members[i + 1][1]}) →")
+        return [" · ".join(parts), ""]
+
+    def nav_bottom(self, page: str) -> list[str]:
+        """All pages of the same group, the current one in bold."""
+        if page not in self.nav:
+            return []
+        _, _, group, group_title, members = self.nav[page]
+        links = [f"**{n}**" if p == page else f"[{n}]({p})" for n, p in members]
+        return ["---", "", f"**More in [{group_title}]({group}):** " + " · ".join(links), ""]
 
     # ------------------------------------------------------------ helpers
 
@@ -747,7 +823,7 @@ class Wiki:
             parts = self.expand(src).split("<!-- parameters -->", 1)
             above, below = parts[0].strip(), (parts[1].strip() if len(parts) > 1 else "")
 
-        facts = [f"**Group:** {GROUP_TITLES.get(group, group)}"]
+        facts = [f"**Group:** [{GROUP_TITLES.get(group, group)}]({self.fb_group_page(group)})"]
         if profile:
             facts.append(f"**Profile:** {wiki_link('Concepts-Profiles', profile, profile.lower())}")
         if behavior:
@@ -761,6 +837,7 @@ class Wiki:
             "",
             "<!-- GENERATED by _build/build_wiki.py from the PLC library and _src/ - edit _src/, not this page -->",
             "",
+            *self.nav_top(self.fb_page[name]),
             " · ".join(facts),
             "",
             f"*{self.summary(fb).rstrip('.')}.*" if self.summary(fb) else "",
@@ -818,6 +895,7 @@ class Wiki:
         lines += [self.fb_timing(fb), ""]
         if below:
             lines += [below, ""]
+        lines += self.nav_bottom(self.fb_page[name])
         return "\n".join(lines)
 
     def struct_page(self, t: DataType) -> str:
@@ -835,6 +913,7 @@ class Wiki:
             "",
             "<!-- GENERATED by _build/build_wiki.py - edit _src/types/, not this page -->",
             "",
+            *self.nav_top(self.type_page[t.name]),
             f"**Structure** · folder `{'/'.join(t.folder[1:])}`",
             "",
         ]
@@ -845,6 +924,7 @@ class Wiki:
         lines += ["## Members", "", *self.member_table(t), ""] if self.lib.members(t.name) else ["*No members.*", ""]
         if users:
             lines += ["## Used by", "", ", ".join(f"[{u.split('-')[-1]}]({u})" for u in users), ""]
+        lines += self.nav_bottom(self.type_page[t.name])
         return "\n".join(lines)
 
     def enum_page(self, t: DataType) -> str:
@@ -854,6 +934,7 @@ class Wiki:
             "",
             "<!-- GENERATED by _build/build_wiki.py - edit _src/types/, not this page -->",
             "",
+            *self.nav_top(self.type_page[t.name]),
             f"**Enumeration** of `{t.base}`",
             "",
         ]
@@ -872,6 +953,7 @@ class Wiki:
             if t.values
             else "",
             "",
+            *self.nav_bottom(self.type_page[t.name]),
         ]
         return "\n".join(lines)
 
@@ -892,19 +974,18 @@ class Wiki:
         section("Getting started", "GettingStarted-")
         section("Guides", "Guide-")
         section("Concepts", "Concepts-")
-        lines += ["**Function blocks**", ""]
-        groups: dict[str, list[Pou]] = {}
-        for fb in self.fbs:
-            groups.setdefault(fb.folder[2], []).append(fb)
-        for g in GROUP_TITLES:
-            if g not in groups:
-                continue
-            lines.append(f"<details><summary>{GROUP_TITLES[g]}</summary>\n")
-            lines += [f"- [{fb.name}]({self.fb_page[fb.name]})" for fb in groups[g]]
-            lines.append("\n</details>\n")
-        # reference: generated indexes first, then the hand-written reference pages in a fixed order
-        lines += ["**Reference**", "", "- [Function blocks](Reference-FunctionBlocks)", "- [Structures](Reference-Structures)",
-                  "- [Enumerations](Reference-Enumerations)"]  # fmt: skip
+        # function blocks and data types: one link per group (a GitHub sidebar cannot keep groups open)
+        lines += ["**[Function blocks](Reference-FunctionBlocks)**", ""]
+        lines += [f"- [{GROUP_TITLES[g]}]({self.fb_group_page(g)}) ({len(self.fb_groups[g])})"
+                  for g in GROUP_TITLES if g in self.fb_groups]  # fmt: skip
+        lines.append("")
+        for kind, cats in (("Structures", STRUCT_CATEGORIES), ("Enumerations", ENUM_CATEGORIES)):
+            lines += [f"**[{kind}](Reference-{kind})**", ""]
+            lines += [f"- [{title}]({self.type_group_page(kind, c)}) ({len(self.type_groups[(kind, c)])})"
+                      for c, title in cats.items() if (kind, c) in self.type_groups]  # fmt: skip
+            lines.append("")
+        # reference: the hand-written reference pages in a fixed order
+        lines += ["**Reference**", ""]
         order = ["Reference-ElementaryDataTypes", "Reference-Constants", "Reference-Functions", "Reference-ErrorIDs"]
         refs = [p for p in pages if p.startswith("Reference-")]
         for p in sorted(refs, key=lambda p: (order.index(p) if p in order else len(order), p)):
@@ -918,36 +999,69 @@ class Wiki:
         if helps:
             lines += ["**Help**", "", *[f"- [{p}]({p})" for p in helps], ""]
         vendors = [p for p in pages if p.startswith("RobotSpecificInformation-")]
-        lines += ["**Robot vendors**", "", "- [Overview](Introduction-RobotVendors)", "", "<details><summary>Vendor pages</summary>\n"]
-        lines += [f"- [{(ROOT / '_src' / 'pages' / f'{p}.md.tpl').read_text(encoding='utf-8').splitlines()[0].lstrip('# ')}]({p})" for p in vendors]
-        lines += ["\n</details>", ""]
+        lines += ["**Robot vendors**", "", f"- [Overview of all vendors](Introduction-RobotVendors) ({len(vendors)})", ""]
         return "\n".join(lines)
 
+    def type_rows(self, kind: str, types: list[DataType]) -> list[str]:
+        if kind == "Structures":
+            return ["| Structure | Description |", "|---|---|"] + [
+                f"| [{t.name}]({self.type_page[t.name]}) | {cell(t.doc.splitlines()[0] if t.doc else '')} |" for t in types
+            ]
+        def values(t: DataType) -> str:
+            names = [e.name for e in t.values]
+            shown = ", ".join(names[:6]) + (f", … ({len(names)})" if len(names) > 6 else "")
+            return shown or f"alias of `{t.base}`"
+
+        return ["| Enumeration | Base type | Values |", "|---|---|---|"] + [
+            f"| [{t.name}]({self.type_page[t.name]}) | `{t.base}` | {values(t)} |" for t in types
+        ]
+
+    def fb_rows(self, fbs: list[Pou], group: bool) -> list[str]:
+        head = "| Function block |" + (" Group |" if group else "") + " Profile | Description |"
+        rows = [head, "|---|" + ("---|" if group else "") + "---|---|"]
+        for fb in fbs:
+            g = f" [{GROUP_TITLES.get(fb.folder[2], fb.folder[2])}]({self.fb_group_page(fb.folder[2])}) |" if group else ""
+            rows.append(f"| [{fb.name}]({self.fb_page[fb.name]}) |{g} {self.profile(fb.name)} | {cell(self.summary(fb))} |")
+        return rows
+
     def index_pages(self) -> None:
-        structs = sorted((t for t in self.lib.types.values() if self.type_page.get(t.name, "").startswith("Structures-")), key=lambda t: t.name)
-        enums = sorted((t for t in self.lib.types.values() if self.type_page.get(t.name, "").startswith("Enumerations-")), key=lambda t: t.name)
-        self.write(
-            "Reference-Structures.md",
-            "\n".join(
-                ["# Structures", "", "| Structure | Description |", "|---|---|"]
-                + [f"| [{t.name}]({self.type_page[t.name]}) | {cell(t.doc.splitlines()[0] if t.doc else '')} |" for t in structs]
-                + [""]
-            ),
-        )
-        self.write(
-            "Reference-Enumerations.md",
-            "\n".join(
-                ["# Enumerations", "", "| Enumeration | Base type | Values |", "|---|---|--:|"]
-                + [f"| [{t.name}]({self.type_page[t.name]}) | `{t.base}` | {len(t.values)} |" for t in enums]
-                + [""]
-            ),
-        )
-        rows = ["# Function blocks", "", "| Function block | Group | Profile | Description |", "|---|---|---|---|"]
-        for fb in self.fbs:
-            rows.append(
-                f"| [{fb.name}]({self.fb_page[fb.name]}) | {GROUP_TITLES.get(fb.folder[2], fb.folder[2])} | {self.profile(fb.name)} | {cell(self.summary(fb))} |"
+        note = "<!-- GENERATED by _build/build_wiki.py - do not edit -->"
+        for kind, cats in (("Structures", STRUCT_CATEGORIES), ("Enumerations", ENUM_CATEGORIES)):
+            index = [f"# {kind}", "", note, ""]
+            index.append(
+                "Grouped like the folders of the library. Groups marked *internal* are used by the library itself "
+                "(telegram, command register); an application does not need them."
+                if kind == "Structures"
+                else "Grouped like the folders of the library. In Python all enumerations are in `srci.types`."
             )
-        self.write("Reference-FunctionBlocks.md", "\n".join(rows + [""]))
+            index.append("")
+            for cat, title in cats.items():
+                types = self.type_groups.get((kind, cat))
+                if not types:
+                    continue
+                page = self.type_group_page(kind, cat)
+                index += [f"## [{title}]({page})", "", *self.type_rows(kind, types), ""]
+                others = [f"[{t}]({self.type_group_page(kind, c)})" if c != cat else f"**{t}**"
+                          for c, t in cats.items() if (kind, c) in self.type_groups]  # fmt: skip
+                self.write(
+                    f"{page}.md",
+                    "\n".join([f"# {kind}: {title}", "", note, "", f"[{kind}](Reference-{kind}) › {title}", "",
+                               *self.type_rows(kind, types), "", "---", "", f"**All groups:** " + " · ".join(others), ""]),
+                )  # fmt: skip
+            self.write(f"Reference-{kind}.md", "\n".join(index))
+        index = ["# Function blocks", "", note, ""]
+        groups = [g for g in GROUP_TITLES if g in self.fb_groups]
+        for g in groups:
+            fbs = self.fb_groups[g]
+            index += [f"## [{GROUP_TITLES[g]}]({self.fb_group_page(g)})", "", *self.fb_rows(fbs, False), ""]
+            others = [f"[{GROUP_TITLES[o]}]({self.fb_group_page(o)})" if o != g else f"**{GROUP_TITLES[o]}**" for o in groups]
+            self.write(
+                f"{self.fb_group_page(g)}.md",
+                "\n".join([f"# Function blocks: {GROUP_TITLES[g]}", "", note, "",
+                           f"[Function blocks](Reference-FunctionBlocks) › {GROUP_TITLES[g]}", "",
+                           *self.fb_rows(fbs, False), "", "---", "", "**All groups:** " + " · ".join(others), ""]),
+            )  # fmt: skip
+        self.write("Reference-FunctionBlocks.md", "\n".join(index))
 
     # ------------------------------------------------------------ all
 
