@@ -8,15 +8,15 @@
 
 ## Members
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **Parameter** | [AxesGroupParameter](Structures-AxesGroupParameter) |  | Parameter |
-| **State** | [AxesGroupState](Structures-AxesGroupState) |  | RI state information (see chapter 5.5.3) |
-| **MessageLog** | `AxesGroupMessageLogFB` |  | RC, RA, RI, and CMD warnings and errors (see chapter 5.5.11) |
-| **Cyclic** | [AxesGroupCyclic](Structures-AxesGroupCyclic) |  | Cyclic data exchanged between server and client (see chapter 5.6.6.5) |
-| **CyclicOptional** | [AxesGroupCyclicOptionalData](Structures-AxesGroupCyclicOptionalData) |  | Optional cyclic data exchanged between server and client (see chapter 5.6.6.2) |
-| **Acyclic** | [AxesGroupAcyclic](Structures-AxesGroupAcyclic) |  | Execution order list and ACR entries (see chapter 5.6.4.2) |
-| **SystemData** | `AxesGroupSystemDataFB` |  | System data like ToolData, FrameData, LoadData etc. |
+| Name | Type | Description |
+|---|---|---|
+| **Parameter** | [AxesGroupParameter](Structures-AxesGroupParameter) | Parameter |
+| **State** | [AxesGroupState](Structures-AxesGroupState) | RI state information (see chapter 5.5.3) |
+| **MessageLog** | `AxesGroupMessageLogFB` | RC, RA, RI, and CMD warnings and errors (see chapter 5.5.11) |
+| **Cyclic** | [AxesGroupCyclic](Structures-AxesGroupCyclic) | Cyclic data exchanged between server and client (see chapter 5.6.6.5) |
+| **CyclicOptional** | [AxesGroupCyclicOptionalData](Structures-AxesGroupCyclicOptionalData) | Optional cyclic data exchanged between server and client (see chapter 5.6.6.2) |
+| **Acyclic** | [AxesGroupAcyclic](Structures-AxesGroupAcyclic) | Execution order list and ACR entries (see chapter 5.6.4.2) |
+| **SystemData** | `AxesGroupSystemDataFB` | System data like ToolData, FrameData, LoadData etc. |
 
 ## Used by
 

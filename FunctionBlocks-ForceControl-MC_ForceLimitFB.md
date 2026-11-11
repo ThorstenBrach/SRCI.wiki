@@ -54,68 +54,68 @@ Points to watch:
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_ForceLimitFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text and in Python (`MC_ForceLimitFB().ParCmd.…`). Default: the start value of the block (¹ an enumeration without initial value starts with its value 0). <sup>M</sup> / <sup>O</sup> after the name: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **Enable** | [BOOL](Reference-ElementaryDataTypes) | M | Set TRUE to activate / Set False to deactivate |
-| **Name** | [STRING(80)](Reference-ElementaryDataTypes) | M | User defined command name |
-| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode)<br>= `CONTINUOUS` |  | Execution Mode |
-| **Priority** | [PriorityLevel](Enumerations-PriorityLevel)<br>= `NORMAL` |  | Priority |
+| Name | Type | Default | Description |
+|---|---|---|---|
+| **Enable**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) |  | Set TRUE to activate / Set False to deactivate |
+| **Name**&nbsp;<sup>M</sup> | [STRING(80)](Reference-ElementaryDataTypes) |  | User defined command name |
+| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode) | `CONTINUOUS` | Execution Mode |
+| **Priority** | [PriorityLevel](Enumerations-PriorityLevel) | `NORMAL` | Priority |
 | **ParCmd** | [ForceLimitParCmd](FunctionBlocks-ForceControl-MC_ForceLimitFB#forcelimitparcmd) |  | Parameters of the command, see [ParCmd](#forcelimitparcmd) |
 
 ### In-outs
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **AxesGroup** | [AxesGroup](Structures-AxesGroup) | M | Robot assignment of function |
+| Name | Type | Description |
+|---|---|---|
+| **AxesGroup**&nbsp;<sup>M</sup> | [AxesGroup](Structures-AxesGroup) | Robot assignment of function |
 
 ### Outputs
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **Enabled** | [BOOL](Reference-ElementaryDataTypes) |  | TRUE while function is active |
-| **Valid** | [BOOL](Reference-ElementaryDataTypes) | M | TRUE, while the following outputs return valid values |
-| **Busy** | [BOOL](Reference-ElementaryDataTypes) | M | FB is being processed |
-| **CommandBuffered** | [BOOL](Reference-ElementaryDataTypes) | M | Command is transferred and confirmed by the RC |
-| **ParameterAccepted** | [BOOL](Reference-ElementaryDataTypes) | M | Receiving of input parameter values has been acknowledged by RC |
-| **OutCmd** | [ForceLimitOutCmd](FunctionBlocks-ForceControl-MC_ForceLimitFB#forcelimitoutcmd) |  | Results of the command, see [OutCmd](#forcelimitoutcmd) |
-| **Error** | [BOOL](Reference-ElementaryDataTypes) | M | An error occurred during the execution of the command |
-| **ErrorID** | [WORD](Reference-ElementaryDataTypes) | M | ErrorID reported by RC for error identification according to Table 7-1 |
-| **ErrorIdEnum** | [RobotLibraryErrorIdEnum](Enumerations-RobotLibraryErrorIdEnum) |  |  |
-| **ErrorAddTxt** | [STRING(40)](Reference-ElementaryDataTypes) |  |  |
-| **WarningID** | [WORD](Reference-ElementaryDataTypes) | M | WarningID for warning identification reported during execution of command according to Table 7-3 |
-| **WarningIdEnum** | [RobotLibraryWarningIdEnum](Enumerations-RobotLibraryWarningIdEnum) |  |  |
-| **InfoID** | [WORD](Reference-ElementaryDataTypes) | M | InfoID for info identification reported during execution of command according to Table 7-5 |
-| **InfoIdEnum** | [RobotLibraryInfoIdEnum](Enumerations-RobotLibraryInfoIdEnum) |  |  |
+| Name | Type | Description |
+|---|---|---|
+| **Enabled** | [BOOL](Reference-ElementaryDataTypes) | TRUE while function is active |
+| **Valid**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | TRUE, while the following outputs return valid values |
+| **Busy**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | FB is being processed |
+| **CommandBuffered**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | Command is transferred and confirmed by the RC |
+| **ParameterAccepted**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | Receiving of input parameter values has been acknowledged by RC |
+| **OutCmd** | [ForceLimitOutCmd](FunctionBlocks-ForceControl-MC_ForceLimitFB#forcelimitoutcmd) | Results of the command, see [OutCmd](#forcelimitoutcmd) |
+| **Error**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | An error occurred during the execution of the command |
+| **ErrorID**&nbsp;<sup>M</sup> | [WORD](Reference-ElementaryDataTypes) | ErrorID reported by RC for error identification according to Table 7-1 |
+| **ErrorIdEnum** | [RobotLibraryErrorIdEnum](Enumerations-RobotLibraryErrorIdEnum) |  |
+| **ErrorAddTxt** | [STRING(40)](Reference-ElementaryDataTypes) |  |
+| **WarningID**&nbsp;<sup>M</sup> | [WORD](Reference-ElementaryDataTypes) | WarningID for warning identification reported during execution of command according to Table 7-3 |
+| **WarningIdEnum** | [RobotLibraryWarningIdEnum](Enumerations-RobotLibraryWarningIdEnum) |  |
+| **InfoID**&nbsp;<sup>M</sup> | [WORD](Reference-ElementaryDataTypes) | InfoID for info identification reported during execution of command according to Table 7-5 |
+| **InfoIdEnum** | [RobotLibraryInfoIdEnum](Enumerations-RobotLibraryInfoIdEnum) |  |
 
 <a id="forcelimitparcmd"></a>
 
 ### ParCmd: ForceLimitParCmd
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **ReferenceType** | [ReferenceType](Enumerations-ReferenceType)<br>= `TOOL`&nbsp;¹ | M | Defines type of reference of Force and Torque (at least one option must be supported) |
-| **SensorValue** | ARRAY[0..5] OF<br>[REAL](Reference-ElementaryDataTypes) | M | Relates to ConnectionMode 1 and 2 (Sensor connected to PLC). Currently applied force and torque detected by sensor according to ReferenceType, ToolNo and FrameNo.<br>• \[0]: X-Axis<br>• \[1]: Y-Axis<br>• \[2]: Z- Axis<br>• \[3]: Rotation around X-Axis (RX)<br>• \[4]: Rotation around Y-Axis (RY)<br>• \[5]: Rotation around Z- Axis (RZ) |
+| Name | Type | Default | Description |
+|---|---|---|---|
+| **ReferenceType**&nbsp;<sup>M</sup> | [ReferenceType](Enumerations-ReferenceType) | `TOOL`¹ | Defines type of reference of Force and Torque (at least one option must be supported) |
+| **SensorValue**&nbsp;<sup>M</sup> | ARRAY[0..5] OF<br>[REAL](Reference-ElementaryDataTypes) |  | Relates to ConnectionMode 1 and 2 (Sensor connected to PLC). Currently applied force and torque detected by sensor according to ReferenceType, ToolNo and FrameNo.<br>• \[0]: X-Axis<br>• \[1]: Y-Axis<br>• \[2]: Z- Axis<br>• \[3]: Rotation around X-Axis (RX)<br>• \[4]: Rotation around Y-Axis (RY)<br>• \[5]: Rotation around Z- Axis (RZ) |
 | **ToolNo** | [USINT](Reference-ElementaryDataTypes) |  | Index of tool<br>• 0: Flange (default)<br>• 1..254: Tool frames |
 | **FrameNo** | [USINT](Reference-ElementaryDataTypes) |  | Define the index number of the UCS that will be assigned to the conveyor. For more information refer to chapter 5.5.14 |
 | **ForceLimit** | ARRAY[0..5] OF<br>[REAL](Reference-ElementaryDataTypes) |  | Maximal allowed force and torque detected by the sensor according to ReferenceType and ToolNo/FrameNo before robot reacts according to ReactionMode. Set value &lt;&gt;0 (default) to monitor coordinate axes<br>• \[0]: X-Axis<br>• \[1]: Y-Axis<br>• \[2]: Z- Axis<br>• \[3]: Rotation around X-Axis (RX)<br>• \[4]: Rotation around Y-Axis (RY)<br>• \[5]: Rotation around Z- Axis (RZ) |
-| **ConnectionMode** | [ConnectionMode](Enumerations-ConnectionMode)<br>= `RC_CONNECTED`&nbsp;¹ | M | Specifies encoder connection setup according to Table 6-713 (at least one option must be supported) |
-| **SensorFrame** | ARRAY[0..5] OF<br>[REAL](Reference-ElementaryDataTypes) | M | Position of sensor relative to flange (FixedSensor FALSE) or relative to WCS (FixedSensor TRUE)<br>• \[0]: X-Axis<br>• \[1]: Y-Axis<br>• \[2]: Z- Axis<br>• \[3]: Rotation around X-Axis (RX)<br>• \[4]: Rotation around Y-Axis (RY)<br>• \[5]: Rotation around Z- Axis (RZ) |
-| **CalibrationData** | [USINT](Reference-ElementaryDataTypes) | M | Index of payload data containing mass, center of gravity, orientation and inertia relative to SensorFrame. Required to calibrate system for setting up gravity compensation and sensor offset. |
-| **FixedSensor** | [BOOL](Reference-ElementaryDataTypes) | O | Defines sensor positioning:<br>• FALSE (default): Sensor mounted on flange<br>• TRUE: Sensor fixed |
-| **EmitterID** | [SINT](Reference-ElementaryDataTypes) | M | ID of Action that will be executed when this command is active<br>• &gt;0: Start Action        - Start executing the Action function with the identical ListenerID.<br>• &lt;0: Stop Action         - Stop executing the Action function with the identical ListenerID.<br>• 0: Undefined (default) - If no EmitterID is defined, the function returns an error message For more information see chapter 5.5.12.4 |
+| **ConnectionMode**&nbsp;<sup>M</sup> | [ConnectionMode](Enumerations-ConnectionMode) | `RC_CONNECTED`¹ | Specifies encoder connection setup according to Table 6-713 (at least one option must be supported) |
+| **SensorFrame**&nbsp;<sup>M</sup> | ARRAY[0..5] OF<br>[REAL](Reference-ElementaryDataTypes) |  | Position of sensor relative to flange (FixedSensor FALSE) or relative to WCS (FixedSensor TRUE)<br>• \[0]: X-Axis<br>• \[1]: Y-Axis<br>• \[2]: Z- Axis<br>• \[3]: Rotation around X-Axis (RX)<br>• \[4]: Rotation around Y-Axis (RY)<br>• \[5]: Rotation around Z- Axis (RZ) |
+| **CalibrationData**&nbsp;<sup>M</sup> | [USINT](Reference-ElementaryDataTypes) |  | Index of payload data containing mass, center of gravity, orientation and inertia relative to SensorFrame. Required to calibrate system for setting up gravity compensation and sensor offset. |
+| **FixedSensor**&nbsp;<sup>O</sup> | [BOOL](Reference-ElementaryDataTypes) |  | Defines sensor positioning:<br>• FALSE (default): Sensor mounted on flange<br>• TRUE: Sensor fixed |
+| **EmitterID**&nbsp;<sup>M</sup> | [SINT](Reference-ElementaryDataTypes) |  | ID of Action that will be executed when this command is active<br>• &gt;0: Start Action        - Start executing the Action function with the identical ListenerID.<br>• &lt;0: Stop Action         - Stop executing the Action function with the identical ListenerID.<br>• 0: Undefined (default) - If no EmitterID is defined, the function returns an error message For more information see chapter 5.5.12.4 |
 
 <a id="forcelimitoutcmd"></a>
 
 ### OutCmd: ForceLimitOutCmd
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **ForceStatus** | [ForceStatus](Structures-ForceStatus) | M | Current status of ForceControl and ForceLimit (chapter 6.5.25) according to Table 6-712 |
-| **FollowID** | [DINT](Reference-ElementaryDataTypes) | M | Relates to EmitterID &lt;&gt; 0: Unique system-generated ID of the trigger function when the function is called by user. For more information see chapter 5.5.12.4. |
+| Name | Type | Description |
+|---|---|---|
+| **ForceStatus**&nbsp;<sup>M</sup> | [ForceStatus](Structures-ForceStatus) | Current status of ForceControl and ForceLimit (chapter 6.5.25) according to Table 6-712 |
+| **FollowID**&nbsp;<sup>M</sup> | [DINT](Reference-ElementaryDataTypes) | Relates to EmitterID &lt;&gt; 0: Unique system-generated ID of the trigger function when the function is called by user. For more information see chapter 5.5.12.4. |
 
 <details><summary>Internal interface</summary>
 

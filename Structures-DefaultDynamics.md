@@ -8,13 +8,13 @@
 
 ## Members
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **Timestamp** | [IEC_TIMESTAMP](Structures-IEC_TIMESTAMP) |  | Timestamp |
-| **VelocityRate** | [REAL](Reference-ElementaryDataTypes) |  | Maximum velocity for the axes. Range \[%]:<br>• &lt;0% : Use default velocity given by the user<br>• 0% : Use internal minimal velocity<br>• 100% : Use the entire reference velocity, given by the user |
-| **AccelerationRate** | [REAL](Reference-ElementaryDataTypes) |  | Maximum acceleration. Range \[%]:<br>• &lt;0% : Use default acceleration given by the user<br>• 0% : Use internal minimal acceleration<br>• 100% : Use the entire reference acceleration, given by the user |
-| **DecelerationRate** | [REAL](Reference-ElementaryDataTypes) |  | Maximum deceleration. Range \[%] :<br>• &lt;0% : Use default deceleration given by the user<br>• 0% : Use internal minimal deceleration<br>• 100% : Use the entire reference deceleration, given by the user |
-| **JerkRate** | [REAL](Reference-ElementaryDataTypes) |  | Maximum jerk Range \[%] :<br>• &lt;0% : Use default jerk given by the user<br>• 0% : Use internal minimal jerk<br>• 100% : Use the entire reference jerk, given by the user (Trapezoidal if possible) |
+| Name | Type | Description |
+|---|---|---|
+| **Timestamp** | [IEC_TIMESTAMP](Structures-IEC_TIMESTAMP) | Timestamp |
+| **VelocityRate** | [REAL](Reference-ElementaryDataTypes) | Maximum velocity for the axes. Range \[%]:<br>• &lt;0% : Use default velocity given by the user<br>• 0% : Use internal minimal velocity<br>• 100% : Use the entire reference velocity, given by the user |
+| **AccelerationRate** | [REAL](Reference-ElementaryDataTypes) | Maximum acceleration. Range \[%]:<br>• &lt;0% : Use default acceleration given by the user<br>• 0% : Use internal minimal acceleration<br>• 100% : Use the entire reference acceleration, given by the user |
+| **DecelerationRate** | [REAL](Reference-ElementaryDataTypes) | Maximum deceleration. Range \[%] :<br>• &lt;0% : Use default deceleration given by the user<br>• 0% : Use internal minimal deceleration<br>• 100% : Use the entire reference deceleration, given by the user |
+| **JerkRate** | [REAL](Reference-ElementaryDataTypes) | Maximum jerk Range \[%] :<br>• &lt;0% : Use default jerk given by the user<br>• 0% : Use internal minimal jerk<br>• 100% : Use the entire reference jerk, given by the user (Trapezoidal if possible) |
 
 ## Used by
 

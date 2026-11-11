@@ -8,10 +8,10 @@
 
 ## Members
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>=&nbsp;default | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **LowerLimit** | [REAL](Reference-ElementaryDataTypes)<br>= `0` |  | Relates to AreaType Axes. Negative work area limit for Joint<br>• 0 (default) : No work area restriction of joint if lower and upper limit are set to 0<br>• 16#FFFF_FFFF: No lower work area restrictions for Joint |
-| **UpperLimit** | [REAL](Reference-ElementaryDataTypes)<br>= `0` |  | Relates to AreaType Axes. positive work area limit for Joint<br>• 0 (default) : No work area restriction of joint if lower and upper limit of are set to 0<br>• 16#FFFF_FFFF: No lower work area restrictions for Joint |
+| Name | Type | Default | Description |
+|---|---|---|---|
+| **LowerLimit** | [REAL](Reference-ElementaryDataTypes) | `0` | Relates to AreaType Axes. Negative work area limit for Joint<br>• 0 (default) : No work area restriction of joint if lower and upper limit are set to 0<br>• 16#FFFF_FFFF: No lower work area restrictions for Joint |
+| **UpperLimit** | [REAL](Reference-ElementaryDataTypes) | `0` | Relates to AreaType Axes. positive work area limit for Joint<br>• 0 (default) : No work area restriction of joint if lower and upper limit of are set to 0<br>• 16#FFFF_FFFF: No lower work area restrictions for Joint |
 
 ---
 

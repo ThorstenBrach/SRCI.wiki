@@ -38,7 +38,7 @@ The errors that occur most often when a robot is put into operation:
 Found by the library itself: program faults, the parameter checks before a command is sent, and the
 synchronization of tools, frames, loads and work areas between PLC and robot.
 
-| &nbsp;Code&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name and meaning&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | What to do |
+| Code | Name and meaning | What to do |
 |---|---|---|
 | `1` | `ERR_INVALID_STEP`<br>Invalid step. | Internal state of a block is wrong. Reset the block (Execute/Enable FALSE) and start it again; if it repeats, note the block and report it. |
 | `2` | `ERR_INVALID_LIBRARY_PARA`<br>Invalid library parameter. | A library parameter (`RobotLibraryParameter`, e.g. `TOOL_MAX`) has a value the library cannot use. Check the parameters of the library reference in the PLC project. |
@@ -81,7 +81,7 @@ connect again with a new rising edge of `Enable` of the RobotTask (see [RobotTas
 initialization](Concepts-RobotTask#when-the-connection-is-lost)). Codes `16#A1` … `16#AD` in the table above have the same
 meaning as `16#80A1` … `16#80AD`.
 
-| &nbsp;&nbsp;&nbsp;Code&nbsp;&nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name and meaning&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | What to do |
+| Code | Name and meaning | What to do |
 |---|---|---|
 | `16#8001` | `ERR_WRONG_TELEGRAM_STATE`<br>*Client:* Wrong Telegram State (Two Sequences not in both directions active). | Two sequences are not active in both directions. Configure the telegram the same way on PLC and robot. |
 | `16#8002` | `ERR_ACYCLIC_AREA_TO_SMALL_PLC_TO_ROB`<br>*Client:* Acyclic area client to server too small. | The telegram is too short for the commands (PLC to robot). Use a longer telegram on both sides. |
@@ -119,7 +119,7 @@ meaning as `16#80A1` … `16#80AD`.
 The library checks the parameters of a command before it sends it. The robot never sees such a
 command; correct the parameter named in the message and start the block again.
 
-| &nbsp;&nbsp;&nbsp;Code&nbsp;&nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name and meaning&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | What to do |
+| Code | Name and meaning | What to do |
 |---|---|---|
 | `16#8401` | `ERR_VELOCITY_INVALID`<br>*Client:* Specified Velocity not valid.<br>*blocks with "Velocity"* | The value is outside the range the library accepts (see the parameter table). A negative rate means "use the default". |
 | `16#8402` | `ERR_ACCELERATION_INVALID`<br>*Client:* Specified Acceleration not valid.<br>*blocks with "Acceleration"* | The value is outside the range the library accepts (see the parameter table). A negative rate means "use the default". |
@@ -153,7 +153,7 @@ the block was used while the interface was not ready. See [Function block
 behavior](Concepts-FunctionBlockBehavior), [Sequences](Concepts-Sequences) and
 [Triggers](Concepts-Triggers).
 
-| &nbsp;&nbsp;&nbsp;Code&nbsp;&nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name and meaning&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | What to do |
+| Code | Name and meaning | What to do |
 |---|---|---|
 | `16#8601` | `ERR_INTERNAL_UNDEFINED_STEP`<br>Internal System Error "Undefined Step". | Internal error of the library. Reset the block and report the case with the message log. |
 | `16#8602` | `ERR_PROCESSINGMODE_NOT_DEFINED`<br>*Client:* Specified ProcessingMode not defined.<br>*blocks with "ProcessingMode"* | `ProcessingMode` has an undefined value. Use a value of [ProcessingMode](Enumerations-ProcessingMode). |
@@ -183,7 +183,7 @@ The robot controller refused the command because of its current state: drives of
 pending, the wrong operation mode, the robot off its path, a position it cannot reach. Bring the
 robot into the required state and repeat the command.
 
-| &nbsp;&nbsp;&nbsp;Code&nbsp;&nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name and meaning&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | What to do |
+| Code | Name and meaning | What to do |
 |---|---|---|
 | `16#8C01` | `ERROR_CONTINUE_NOT_POSSIBLE_BY_NOT_ENABLED`<br>*Server:* Continue not possible - robot is not enabled.<br>*"GroupContinue"* | Switch the drives on with [MC_EnableRobotFB](FunctionBlocks-General-MC_EnableRobotFB) first, then continue. |
 | `16#8C02` | `ERROR_CONTINUE_NOT_POSSIBLE_BY_NOT_IN_PRIMARY_POS`<br>*Server:* Continue not possible - robot is not inPrimaryPosition.<br>*"GroupContinue"* | The robot was moved away from its path (e.g. by jogging). Run [MC_ReturnToPrimaryFB](FunctionBlocks-BasicMove-MC_ReturnToPrimaryFB) first, then [MC_GroupContinueFB](FunctionBlocks-BasicMove-MC_GroupContinueFB). |
@@ -252,7 +252,7 @@ robot into the required state and repeat the command.
 The robot controller checked a value and found it outside its range. The ranges depend on the
 robot; its documentation tells the allowed values.
 
-| &nbsp;&nbsp;&nbsp;Code&nbsp;&nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name and meaning&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | What to do |
+| Code | Name and meaning | What to do |
 |---|---|---|
 | `16#8D01` | `ERR_INVALID_PARAM_ACCELERATION_RATE`<br>*Server:* Invalid parameter value - AccelerationRate.<br>*blocks with "AccelerationRate"* | The robot does not accept this value. Check the range in the parameter table of the block and the limits of your robot (vendor page); leave optional values at their default. |
 | `16#8D03` | `ERR_INVALID_PARAM_BLENDING_MODE`<br>*Server:* Invalid parameter value - BlendingMode.<br>*blocks with "BlendingMode"* | The robot does not accept this value. Check the range in the parameter table of the block and the limits of your robot (vendor page); leave optional values at their default. |
@@ -357,7 +357,7 @@ robot; its documentation tells the allowed values.
 The value is valid in SRCI, but optional, and this robot does not support it. Use a value that the
 robot supports – typically the default of the parameter.
 
-| &nbsp;&nbsp;&nbsp;Code&nbsp;&nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name and meaning&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | What to do |
+| Code | Name and meaning | What to do |
 |---|---|---|
 | `16#8E03` | `ERR_OPTIONAL_PARAM_DECELERATION_RATE_NOT_SUPPORTED`<br>*Server:* Optional parameter value not supported - DecelerationRate.<br>*blocks with "DecelerationRate"* | This robot does not support the value. Leave the parameter at its default or use a value the robot supports (see its vendor page). |
 | `16#8E04` | `ERR_OPTIONAL_PARAM_JERK_RATE_NOT_SUPPORTED`<br>*Server:* Optional parameter value not supported - JerkRate.<br>*blocks with "JerkRate"* | This robot does not support the value. Leave the parameter at its default or use a value the robot supports (see its vendor page). |
@@ -401,7 +401,7 @@ robot supports – typically the default of the parameter.
 The command as a whole cannot be executed now: not implemented by the robot, a second instance not
 allowed, the wrong sequence, local operation mode.
 
-| &nbsp;&nbsp;&nbsp;Code&nbsp;&nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name and meaning&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | What to do |
+| Code | Name and meaning | What to do |
 |---|---|---|
 | `16#8F04` | `ERR_EMITTER_ID_MUST_NOT_BE_ZERO`<br>*Server:* Specified Emitter ID must not be 0.<br>*blocks with "EmitterID"* | A trigger function needs an `EmitterID` &gt; 0. |
 | `16#8F10` | `ERR_INVALID_PARAM_EXECUTION_MODE`<br>*Server:* Invalid parameter value - Execution mode.<br>*all blocks* | The execution mode is not allowed for this command. Check `ProcessingMode`. |
@@ -427,7 +427,7 @@ The robot interpreter could not decode or manage a command. These point to a pro
 interface (telegram content, command register) rather than in your program; note the code and the
 message log and contact the robot vendor if it repeats.
 
-| &nbsp;&nbsp;&nbsp;Code&nbsp;&nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name and meaning&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | What to do |
+| Code | Name and meaning | What to do |
 |---|---|---|
 | `16#9A01` | `ERR_INTERNAL_ERROR`<br>*Server:* Internal error. | The robot interpreter could not process the telegram. Note the code and the message log; reinitialize the RobotTask; contact the vendor if it repeats. |
 | `16#9A02` | `ERR_DESERIALIZE_ERROR`<br>*Server:* Internal error in deserialize. | The robot interpreter could not process the telegram. Note the code and the message log; reinitialize the RobotTask; contact the vendor if it repeats. |
@@ -447,7 +447,7 @@ message log and contact the robot vendor if it repeats.
 
 The command was executed, but something needs attention.
 
-| &nbsp;&nbsp;&nbsp;Code&nbsp;&nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name and meaning&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | What to do |
+| Code | Name and meaning | What to do |
 |---|---|---|
 | `16#7001` | `WARN_ACYCLIC_RANGE_PLC_TO_ROB_VERY_SMALL`<br>*Client:* Acyclic range client to server very small. | The telegram leaves little room for commands; large commands need several cycles. Consider a longer telegram. |
 | `16#7002` | `WARN_ACYCLIC_RANGE_ROB_TO_PLC_VERY_SMALL`<br>*Client:* Acyclic range server to client very small. | The telegram leaves little room for responses. Consider a longer telegram. |
@@ -517,7 +517,7 @@ The command was executed, but something needs attention.
 Events reported for information, e.g. a change of the operation mode or a command that was
 interrupted by the state of the robot.
 
-| &nbsp;&nbsp;&nbsp;Code&nbsp;&nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name and meaning&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
+| Code | Name and meaning |
 |---|---|
 | `16#FF` | `INFO_RESET_WARNINGS_BY_INTERNAL_CODE`<br>*Server:* Internal code used to reset warnings.<br>*all blocks* |
 | `16#6001` | `INFO_LIFESIGN_TIMEOUT_TO_SMALL_AND_SET_TO_10MS`<br>*Client:* Lifesign smaller than lower limit. It has been increased to 10ms. |

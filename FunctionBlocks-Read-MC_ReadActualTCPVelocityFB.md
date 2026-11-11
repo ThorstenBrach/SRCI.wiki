@@ -40,68 +40,68 @@ position with a trigger instead.
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_ReadActualTCPVelocityFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text and in Python (`MC_ReadActualTCPVelocityFB().ParCmd.…`). Default: the start value of the block (¹ an enumeration without initial value starts with its value 0). <sup>M</sup> / <sup>O</sup> after the name: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **Execute** | [BOOL](Reference-ElementaryDataTypes) | M | Start of the command at the rising edge |
-| **Name** | [STRING(80)](Reference-ElementaryDataTypes) | M | User defined command name |
-| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode)<br>= `PARALLEL` |  | Execution Mode |
-| **Priority** | [PriorityLevel](Enumerations-PriorityLevel)<br>= `NORMAL` |  | Priority |
-| **ProcessingMode** | [ProcessingMode](Enumerations-ProcessingMode)<br>= `PARALLEL` | M | Processing mode |
-| **SequenceFlag** | [SequenceFlag](Enumerations-SequenceFlag)<br>= `NO_SEQUENCE` | M | Defines the target sequence in which the command will be executed For more information about the differentiation of sequences see chapter 5.5.3.4 |
+| Name | Type | Default | Description |
+|---|---|---|---|
+| **Execute**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) |  | Start of the command at the rising edge |
+| **Name**&nbsp;<sup>M</sup> | [STRING(80)](Reference-ElementaryDataTypes) |  | User defined command name |
+| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode) | `PARALLEL` | Execution Mode |
+| **Priority** | [PriorityLevel](Enumerations-PriorityLevel) | `NORMAL` | Priority |
+| **ProcessingMode**&nbsp;<sup>M</sup> | [ProcessingMode](Enumerations-ProcessingMode) | `PARALLEL` | Processing mode |
+| **SequenceFlag**&nbsp;<sup>M</sup> | [SequenceFlag](Enumerations-SequenceFlag) | `NO_SEQUENCE` | Defines the target sequence in which the command will be executed For more information about the differentiation of sequences see chapter 5.5.3.4 |
 | **ParCmd** | [ReadActualTCPVelocityParCmd](FunctionBlocks-Read-MC_ReadActualTCPVelocityFB#readactualtcpvelocityparcmd) |  | Parameters of the command, see [ParCmd](#readactualtcpvelocityparcmd) |
 
 ### In-outs
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **AxesGroup** | [AxesGroup](Structures-AxesGroup) | M | Robot assignment of function |
+| Name | Type | Description |
+|---|---|---|
+| **AxesGroup**&nbsp;<sup>M</sup> | [AxesGroup](Structures-AxesGroup) | Robot assignment of function |
 
 ### Outputs
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **Done** | [BOOL](Reference-ElementaryDataTypes) | M | The command has been completed successfully |
-| **Valid** | [BOOL](Reference-ElementaryDataTypes) |  | TRUE, while the following outputs return valid values:<br>• ActualTCPVelocity<br>• ToolNoReturn<br>• FrameNoReturn |
-| **Busy** | [BOOL](Reference-ElementaryDataTypes) | M | FB is being processed |
-| **CommandBuffered** | [BOOL](Reference-ElementaryDataTypes) | M | Command is transferred and confirmed by the RC |
-| **CommandAborted** | [BOOL](Reference-ElementaryDataTypes) | M | The command was aborted by another command. |
-| **CommandInterrupted** | [BOOL](Reference-ElementaryDataTypes) | M | TRUE, while command is interrupted during execution and can be continued |
-| **ParameterAccepted** | [BOOL](Reference-ElementaryDataTypes) | M | Receiving of input parameter values has been acknowledged by RC |
-| **OutCmd** | [ReadActualTCPVelocityOutCmd](FunctionBlocks-Read-MC_ReadActualTCPVelocityFB#readactualtcpvelocityoutcmd) |  | Results of the command, see [OutCmd](#readactualtcpvelocityoutcmd) |
-| **Error** | [BOOL](Reference-ElementaryDataTypes) | M | An error occurred during the execution of the command |
-| **ErrorID** | [WORD](Reference-ElementaryDataTypes) |  | ErrorID reported by RC for error identification according to Table 7-1 |
-| **ErrorIdEnum** | [RobotLibraryErrorIdEnum](Enumerations-RobotLibraryErrorIdEnum) |  |  |
-| **ErrorAddTxt** | [STRING(40)](Reference-ElementaryDataTypes) |  |  |
-| **WarningID** | [WORD](Reference-ElementaryDataTypes) |  | WarningID for warning identification reported during execution of command according to Table 7-3 |
-| **WarningIdEnum** | [RobotLibraryWarningIdEnum](Enumerations-RobotLibraryWarningIdEnum) |  |  |
-| **InfoID** | [WORD](Reference-ElementaryDataTypes) |  | InfoID for info identification reported during execution of command according to Table 7-5 |
-| **InfoIdEnum** | [RobotLibraryInfoIdEnum](Enumerations-RobotLibraryInfoIdEnum) |  |  |
+| Name | Type | Description |
+|---|---|---|
+| **Done**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | The command has been completed successfully |
+| **Valid** | [BOOL](Reference-ElementaryDataTypes) | TRUE, while the following outputs return valid values:<br>• ActualTCPVelocity<br>• ToolNoReturn<br>• FrameNoReturn |
+| **Busy**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | FB is being processed |
+| **CommandBuffered**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | Command is transferred and confirmed by the RC |
+| **CommandAborted**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | The command was aborted by another command. |
+| **CommandInterrupted**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | TRUE, while command is interrupted during execution and can be continued |
+| **ParameterAccepted**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | Receiving of input parameter values has been acknowledged by RC |
+| **OutCmd** | [ReadActualTCPVelocityOutCmd](FunctionBlocks-Read-MC_ReadActualTCPVelocityFB#readactualtcpvelocityoutcmd) | Results of the command, see [OutCmd](#readactualtcpvelocityoutcmd) |
+| **Error**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | An error occurred during the execution of the command |
+| **ErrorID** | [WORD](Reference-ElementaryDataTypes) | ErrorID reported by RC for error identification according to Table 7-1 |
+| **ErrorIdEnum** | [RobotLibraryErrorIdEnum](Enumerations-RobotLibraryErrorIdEnum) |  |
+| **ErrorAddTxt** | [STRING(40)](Reference-ElementaryDataTypes) |  |
+| **WarningID** | [WORD](Reference-ElementaryDataTypes) | WarningID for warning identification reported during execution of command according to Table 7-3 |
+| **WarningIdEnum** | [RobotLibraryWarningIdEnum](Enumerations-RobotLibraryWarningIdEnum) |  |
+| **InfoID** | [WORD](Reference-ElementaryDataTypes) | InfoID for info identification reported during execution of command according to Table 7-5 |
+| **InfoIdEnum** | [RobotLibraryInfoIdEnum](Enumerations-RobotLibraryInfoIdEnum) |  |
 
 <a id="readactualtcpvelocityparcmd"></a>
 
 ### ParCmd: ReadActualTCPVelocityParCmd
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **ToolNo** | [USINT](Reference-ElementaryDataTypes) |  | Index of tool of returned velocity<br>• 0: Flange (default)<br>• 1..254: Tool frames |
-| **FrameNo** | [USINT](Reference-ElementaryDataTypes) |  | Index of frame<br>• 0: WCS (default)<br>• 1..254: User frames |
-| **ListenerID** | [SINT](Reference-ElementaryDataTypes) | M | ID of associated trigger function<br>• 0: No Trigger (default) -&gt; No trigger related behavior<br>• &gt;0: Trigger              -&gt; Start executing when the trigger function with the identical EmitterID is triggered. Always positive. For more information, see chapter 5.5.12 Triggers |
+| Name | Type | Description |
+|---|---|---|
+| **ToolNo** | [USINT](Reference-ElementaryDataTypes) | Index of tool of returned velocity<br>• 0: Flange (default)<br>• 1..254: Tool frames |
+| **FrameNo** | [USINT](Reference-ElementaryDataTypes) | Index of frame<br>• 0: WCS (default)<br>• 1..254: User frames |
+| **ListenerID**&nbsp;<sup>M</sup> | [SINT](Reference-ElementaryDataTypes) | ID of associated trigger function<br>• 0: No Trigger (default) -&gt; No trigger related behavior<br>• &gt;0: Trigger              -&gt; Start executing when the trigger function with the identical EmitterID is triggered. Always positive. For more information, see chapter 5.5.12 Triggers |
 
 <a id="readactualtcpvelocityoutcmd"></a>
 
 ### OutCmd: ReadActualTCPVelocityOutCmd
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **ActualTCPVelocity** | [REAL](Reference-ElementaryDataTypes) | M | Absolute actual velocity of the robot’s TCP. \[mm/s] |
-| **ToolNoReturn** | [USINT](Reference-ElementaryDataTypes) |  | Index of tool of returned velocity<br>• 0: Flange<br>• 1..254: Tool frames |
-| **FrameNoReturn** | [USINT](Reference-ElementaryDataTypes) |  | Index of frame of returned position<br>• 0: WCS<br>• 1..254: User frames |
-| **OriginID** | [INT](Reference-ElementaryDataTypes) | M | Unique system-generated ID of the "Action" when the function is triggered<br>• &gt;0: The "Action" is started by the trigger function with identical FollowID.<br>• &lt;0: The "Action" is stopped by the trigger function with identical FollowID. For more information see chapter 5.5.12.4 |
-| **InvocationCounter** | [USINT](Reference-ElementaryDataTypes) | M | Relates to ListenerID &gt;0 Number of successful trigger -based command invocations For more information refer to chapter 5.5.12.4 |
+| Name | Type | Description |
+|---|---|---|
+| **ActualTCPVelocity**&nbsp;<sup>M</sup> | [REAL](Reference-ElementaryDataTypes) | Absolute actual velocity of the robot’s TCP. \[mm/s] |
+| **ToolNoReturn** | [USINT](Reference-ElementaryDataTypes) | Index of tool of returned velocity<br>• 0: Flange<br>• 1..254: Tool frames |
+| **FrameNoReturn** | [USINT](Reference-ElementaryDataTypes) | Index of frame of returned position<br>• 0: WCS<br>• 1..254: User frames |
+| **OriginID**&nbsp;<sup>M</sup> | [INT](Reference-ElementaryDataTypes) | Unique system-generated ID of the "Action" when the function is triggered<br>• &gt;0: The "Action" is started by the trigger function with identical FollowID.<br>• &lt;0: The "Action" is stopped by the trigger function with identical FollowID. For more information see chapter 5.5.12.4 |
+| **InvocationCounter**&nbsp;<sup>M</sup> | [USINT](Reference-ElementaryDataTypes) | Relates to ListenerID &gt;0 Number of successful trigger -based command invocations For more information refer to chapter 5.5.12.4 |
 
 <details><summary>Internal interface</summary>
 

@@ -8,15 +8,15 @@
 
 ## Members
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **Tool** | ARRAY[0..(TOOL_MAX - 1)] OF<br>[BOOL](Reference-ElementaryDataTypes) |  | indicates that tool data has changed |
-| **Frame** | ARRAY[0..(FRAME_MAX - 1)] OF<br>[BOOL](Reference-ElementaryDataTypes) |  | indicates that frame data has changed |
-| **Load** | ARRAY[0..(LOAD_MAX - 1)] OF<br>[BOOL](Reference-ElementaryDataTypes) |  | indicates that load data has changed |
-| **WorkArea** | ARRAY[0..(WORK_AREAS_MAX - 1)] OF<br>[BOOL](Reference-ElementaryDataTypes) |  | indicates that work area has changed |
-| **DefaultDynamics** | [BOOL](Reference-ElementaryDataTypes) |  | indicates that default dynamic has changed |
-| **ReferenceDynamics** | [BOOL](Reference-ElementaryDataTypes) |  | indicates that reference dynamic has changed |
-| **SwLimits** | [BOOL](Reference-ElementaryDataTypes) |  | indicates that software limits has changed |
+| Name | Type | Description |
+|---|---|---|
+| **Tool** | ARRAY[0..(TOOL_MAX - 1)] OF<br>[BOOL](Reference-ElementaryDataTypes) | indicates that tool data has changed |
+| **Frame** | ARRAY[0..(FRAME_MAX - 1)] OF<br>[BOOL](Reference-ElementaryDataTypes) | indicates that frame data has changed |
+| **Load** | ARRAY[0..(LOAD_MAX - 1)] OF<br>[BOOL](Reference-ElementaryDataTypes) | indicates that load data has changed |
+| **WorkArea** | ARRAY[0..(WORK_AREAS_MAX - 1)] OF<br>[BOOL](Reference-ElementaryDataTypes) | indicates that work area has changed |
+| **DefaultDynamics** | [BOOL](Reference-ElementaryDataTypes) | indicates that default dynamic has changed |
+| **ReferenceDynamics** | [BOOL](Reference-ElementaryDataTypes) | indicates that reference dynamic has changed |
+| **SwLimits** | [BOOL](Reference-ElementaryDataTypes) | indicates that software limits has changed |
 
 ---
 

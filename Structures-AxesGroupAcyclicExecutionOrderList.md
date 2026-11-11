@@ -8,10 +8,10 @@
 
 ## Members
 
-| &nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **Command** | ARRAY[1..ACTIVE_CMD_REGISTER_ENTRIES_MAX] OF<br>[UINT](Reference-ElementaryDataTypes) |  | Command |
-| **Response** | ARRAY[1..ACTIVE_CMD_REGISTER_ENTRIES_MAX] OF<br>[UINT](Reference-ElementaryDataTypes) |  | Response |
+| Name | Type | Description |
+|---|---|---|
+| **Command** | ARRAY[1..ACTIVE_CMD_REGISTER_ENTRIES_MAX] OF<br>[UINT](Reference-ElementaryDataTypes) | Command |
+| **Response** | ARRAY[1..ACTIVE_CMD_REGISTER_ENTRIES_MAX] OF<br>[UINT](Reference-ElementaryDataTypes) | Response |
 
 ---
 

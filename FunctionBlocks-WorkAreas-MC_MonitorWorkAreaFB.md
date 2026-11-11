@@ -35,58 +35,58 @@ robot does not stop. Work areas are **not a safety function**.
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_MonitorWorkAreaFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text and in Python (`MC_MonitorWorkAreaFB().ParCmd.…`). Default: the start value of the block (¹ an enumeration without initial value starts with its value 0). <sup>M</sup> / <sup>O</sup> after the name: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **Enable** | [BOOL](Reference-ElementaryDataTypes) | M | Set TRUE to activate monitoring of work areas |
-| **Name** | [STRING(80)](Reference-ElementaryDataTypes) | M | User defined command name |
-| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode)<br>= `PARALLEL` |  | Execution Mode |
-| **Priority** | [PriorityLevel](Enumerations-PriorityLevel)<br>= `NORMAL` |  | Priority |
+| Name | Type | Default | Description |
+|---|---|---|---|
+| **Enable**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) |  | Set TRUE to activate monitoring of work areas |
+| **Name**&nbsp;<sup>M</sup> | [STRING(80)](Reference-ElementaryDataTypes) |  | User defined command name |
+| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode) | `PARALLEL` | Execution Mode |
+| **Priority** | [PriorityLevel](Enumerations-PriorityLevel) | `NORMAL` | Priority |
 | **ParCmd** | [MonitorWorkAreaParCmd](FunctionBlocks-WorkAreas-MC_MonitorWorkAreaFB#monitorworkareaparcmd) |  | Parameters of the command, see [ParCmd](#monitorworkareaparcmd) |
 
 ### In-outs
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **AxesGroup** | [AxesGroup](Structures-AxesGroup) | M | Robot assignment of function |
+| Name | Type | Description |
+|---|---|---|
+| **AxesGroup**&nbsp;<sup>M</sup> | [AxesGroup](Structures-AxesGroup) | Robot assignment of function |
 
 ### Outputs
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **Valid** | [BOOL](Reference-ElementaryDataTypes) |  | TRUE, while the following outputs return valid values ActivationState MonitoringState |
-| **Busy** | [BOOL](Reference-ElementaryDataTypes) | M | FB is being processed |
-| **CommandBuffered** | [BOOL](Reference-ElementaryDataTypes) | M | Command is transferred and confirmed by the RC |
-| **ParameterAccepted** | [BOOL](Reference-ElementaryDataTypes) | M | Receiving of input parameter values has been acknowledged by RC |
-| **OutCmd** | [MonitorWorkAreaOutCmd](FunctionBlocks-WorkAreas-MC_MonitorWorkAreaFB#monitorworkareaoutcmd) |  | Results of the command, see [OutCmd](#monitorworkareaoutcmd) |
-| **Error** | [BOOL](Reference-ElementaryDataTypes) | M | An error occurred during the execution of the command |
-| **ErrorID** | [WORD](Reference-ElementaryDataTypes) | M | ErrorID reported by RC for error identification according to Table 7-1 |
-| **ErrorIdEnum** | [RobotLibraryErrorIdEnum](Enumerations-RobotLibraryErrorIdEnum) |  |  |
-| **ErrorAddTxt** | [STRING(40)](Reference-ElementaryDataTypes) |  |  |
-| **WarningID** | [WORD](Reference-ElementaryDataTypes) |  | WarningID for warning identification reported during execution of command according to Table 7-3 |
-| **WarningIdEnum** | [RobotLibraryWarningIdEnum](Enumerations-RobotLibraryWarningIdEnum) |  |  |
-| **InfoID** | [WORD](Reference-ElementaryDataTypes) |  | InfoID for info identification reported during execution of command according to Table 7-5 |
-| **InfoIdEnum** | [RobotLibraryInfoIdEnum](Enumerations-RobotLibraryInfoIdEnum) |  |  |
+| Name | Type | Description |
+|---|---|---|
+| **Valid** | [BOOL](Reference-ElementaryDataTypes) | TRUE, while the following outputs return valid values ActivationState MonitoringState |
+| **Busy**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | FB is being processed |
+| **CommandBuffered**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | Command is transferred and confirmed by the RC |
+| **ParameterAccepted**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | Receiving of input parameter values has been acknowledged by RC |
+| **OutCmd** | [MonitorWorkAreaOutCmd](FunctionBlocks-WorkAreas-MC_MonitorWorkAreaFB#monitorworkareaoutcmd) | Results of the command, see [OutCmd](#monitorworkareaoutcmd) |
+| **Error**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | An error occurred during the execution of the command |
+| **ErrorID**&nbsp;<sup>M</sup> | [WORD](Reference-ElementaryDataTypes) | ErrorID reported by RC for error identification according to Table 7-1 |
+| **ErrorIdEnum** | [RobotLibraryErrorIdEnum](Enumerations-RobotLibraryErrorIdEnum) |  |
+| **ErrorAddTxt** | [STRING(40)](Reference-ElementaryDataTypes) |  |
+| **WarningID** | [WORD](Reference-ElementaryDataTypes) | WarningID for warning identification reported during execution of command according to Table 7-3 |
+| **WarningIdEnum** | [RobotLibraryWarningIdEnum](Enumerations-RobotLibraryWarningIdEnum) |  |
+| **InfoID** | [WORD](Reference-ElementaryDataTypes) | InfoID for info identification reported during execution of command according to Table 7-5 |
+| **InfoIdEnum** | [RobotLibraryInfoIdEnum](Enumerations-RobotLibraryInfoIdEnum) |  |
 
 <a id="monitorworkareaparcmd"></a>
 
 ### ParCmd: MonitorWorkAreaParCmd
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **WorkAreaNo** | [USINT](Reference-ElementaryDataTypes) | M | Index of robot work area to be monitored<br>• 0 (default)..254 |
+| Name | Type | Description |
+|---|---|---|
+| **WorkAreaNo**&nbsp;<sup>M</sup> | [USINT](Reference-ElementaryDataTypes) | Index of robot work area to be monitored<br>• 0 (default)..254 |
 
 <a id="monitorworkareaoutcmd"></a>
 
 ### OutCmd: MonitorWorkAreaOutCmd
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **ActivationState** | [WORD](Reference-ElementaryDataTypes) | M | Bits return TRUE when work area defined by Index is active |
-| **MonitoringState** | [WORD](Reference-ElementaryDataTypes) | M | Bits return TRUE when violation is reported. |
+| Name | Type | Description |
+|---|---|---|
+| **ActivationState**&nbsp;<sup>M</sup> | [WORD](Reference-ElementaryDataTypes) | Bits return TRUE when work area defined by Index is active |
+| **MonitoringState**&nbsp;<sup>M</sup> | [WORD](Reference-ElementaryDataTypes) | Bits return TRUE when violation is reported. |
 
 <details><summary>Internal interface</summary>
 

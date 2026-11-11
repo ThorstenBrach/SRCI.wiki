@@ -8,11 +8,11 @@
 
 ## Members
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
+| Name | Type | Default | Description |
+|---|---|---|---|
 | **Timestamp** | [SystemTime](Structures-SystemTime) |  | Timestamp |
-| **MessageType** | [MessageType](Enumerations-MessageType)<br>= `RI`&nbsp;¹ |  | Type of message according to Table 5-46: |
-| **Severity** | [Severity](Enumerations-Severity)<br>= `DEACTIVATE`&nbsp;¹ |  | Severity of message according to Table 5-47: Debug, Info, Warning, Error, Fatal error |
+| **MessageType** | [MessageType](Enumerations-MessageType) | `RI`¹ | Type of message according to Table 5-46: |
+| **Severity** | [Severity](Enumerations-Severity) | `DEACTIVATE`¹ | Severity of message according to Table 5-47: Debug, Info, Warning, Error, Fatal error |
 | **MessageCode** | [DWORD](Reference-ElementaryDataTypes) |  | Code of messages |
 | **AcrID** | [UINT](Reference-ElementaryDataTypes) |  | Entry in the ACR of the command from which the message originated (0: no command) (ST-FIX F74: spec 5.5.11 Fig. 5-137) |
 | **CmdType** | [UINT](Reference-ElementaryDataTypes) |  | Type of the command from which the message originated (0: no command) (ST-FIX F74: spec 5.5.11 Fig. 5-137) |

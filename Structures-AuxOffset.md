@@ -8,14 +8,14 @@
 
 ## Members
 
-| Name | Type<br>=&nbsp;default | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **X** | [REAL](Reference-ElementaryDataTypes) |  | Offset in X-Direction |
-| **Y** | [REAL](Reference-ElementaryDataTypes) |  | Offset in Y-direction |
-| **Z** | [REAL](Reference-ElementaryDataTypes) |  | Offset in Z-direction |
-| **Rx** | [REAL](Reference-ElementaryDataTypes) |  | Offset in Rx-Direction |
-| **Ry** | [REAL](Reference-ElementaryDataTypes) |  | Offset in Ry-direction |
-| **Rz** | [REAL](Reference-ElementaryDataTypes) |  | Offset in Rz-direction |
+| Name | Type | Description |
+|---|---|---|
+| **X** | [REAL](Reference-ElementaryDataTypes) | Offset in X-Direction |
+| **Y** | [REAL](Reference-ElementaryDataTypes) | Offset in Y-direction |
+| **Z** | [REAL](Reference-ElementaryDataTypes) | Offset in Z-direction |
+| **Rx** | [REAL](Reference-ElementaryDataTypes) | Offset in Rx-Direction |
+| **Ry** | [REAL](Reference-ElementaryDataTypes) | Offset in Ry-direction |
+| **Rz** | [REAL](Reference-ElementaryDataTypes) | Offset in Rz-direction |
 
 ---
 

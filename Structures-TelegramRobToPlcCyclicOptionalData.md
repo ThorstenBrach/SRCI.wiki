@@ -8,18 +8,18 @@
 
 ## Members
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **SubProgramData** | [TelegramRobToPlcCyclicOptionalSubProgramData](Structures-TelegramRobToPlcCyclicOptionalSubProgramData) |  | Transmit cyclic data from PLC to RC for the usage in a subprogram on the RC called via the function “CallSubprogram” |
-| **CartesianPosition** | [TelegramRobToPlcCyclicOptionalCartesianPosition](Structures-TelegramRobToPlcCyclicOptionalCartesianPosition) |  | cartesian position with TCP position (X, Y,Z), rotation (RX, RY, RZ), configuration bytes (Config, TurnNumber), position of first external axis (E1) and corresponding coordinate systems (ToolNo, FrameNo) |
-| **JointPosition** | [TelegramRobToPlcCyclicOptionalJointPosition](Structures-TelegramRobToPlcCyclicOptionalJointPosition) |  | axes position with joint values (J1, J2, J3,J4, J5, J6) and position of first external axis (E1) |
-| **Force** | [TelegramRobToPlcCyclicOptionalForce](Structures-TelegramRobToPlcCyclicOptionalForce) |  | force with the divided forces in the individual directions (X, Y, Z, RX, RY, RZ) |
-| **Current** | [TelegramRobToPlcCyclicOptionalCurrent](Structures-TelegramRobToPlcCyclicOptionalCurrent) |  | Transmit actual axes current of individual axes (J1, J2, J3, J4, J5, J6) |
-| **TwoSequences** | [BYTE](Reference-ElementaryDataTypes) |  | Set to 1 to define two Sequences in one Telegram. If activated, 2 sequences also has to be activated in the ClientServer direction. |
-| **CartesianPositionExt** | [TelegramRobToPlcCyclicOptionalCartesianPositionExt](Structures-TelegramRobToPlcCyclicOptionalCartesianPositionExt) |  | Transmit the external axis values for an extended cartesian position (E2, E3, E4, E5, E6) When selected, Tool and Frame will automatically cyclically be sent from client to server. |
-| **JointPositionExt** | [TelegramRobToPlcCyclicOptionalJointPositionExt](Structures-TelegramRobToPlcCyclicOptionalJointPositionExt) |  | Transmit the external axis values for an extended joint position (E2, E3, E4, E5, E6) |
-| **ForceExt** | [TelegramRobToPlcCyclicOptionalCurrentExt](Structures-TelegramRobToPlcCyclicOptionalCurrentExt) |  | Transmit actual axes force of individual axes (E1, E2, E3, E4, E5, E6) |
-| **CurrentExt** | [TelegramRobToPlcCyclicOptionalCurrentExt](Structures-TelegramRobToPlcCyclicOptionalCurrentExt) |  | Transmit actual axes current of individual axes (E1, E2, E3, E4, E5, E6) |
+| Name | Type | Description |
+|---|---|---|
+| **SubProgramData** | [TelegramRobToPlcCyclicOptionalSubProgramData](Structures-TelegramRobToPlcCyclicOptionalSubProgramData) | Transmit cyclic data from PLC to RC for the usage in a subprogram on the RC called via the function “CallSubprogram” |
+| **CartesianPosition** | [TelegramRobToPlcCyclicOptionalCartesianPosition](Structures-TelegramRobToPlcCyclicOptionalCartesianPosition) | cartesian position with TCP position (X, Y,Z), rotation (RX, RY, RZ), configuration bytes (Config, TurnNumber), position of first external axis (E1) and corresponding coordinate systems (ToolNo, FrameNo) |
+| **JointPosition** | [TelegramRobToPlcCyclicOptionalJointPosition](Structures-TelegramRobToPlcCyclicOptionalJointPosition) | axes position with joint values (J1, J2, J3,J4, J5, J6) and position of first external axis (E1) |
+| **Force** | [TelegramRobToPlcCyclicOptionalForce](Structures-TelegramRobToPlcCyclicOptionalForce) | force with the divided forces in the individual directions (X, Y, Z, RX, RY, RZ) |
+| **Current** | [TelegramRobToPlcCyclicOptionalCurrent](Structures-TelegramRobToPlcCyclicOptionalCurrent) | Transmit actual axes current of individual axes (J1, J2, J3, J4, J5, J6) |
+| **TwoSequences** | [BYTE](Reference-ElementaryDataTypes) | Set to 1 to define two Sequences in one Telegram. If activated, 2 sequences also has to be activated in the ClientServer direction. |
+| **CartesianPositionExt** | [TelegramRobToPlcCyclicOptionalCartesianPositionExt](Structures-TelegramRobToPlcCyclicOptionalCartesianPositionExt) | Transmit the external axis values for an extended cartesian position (E2, E3, E4, E5, E6) When selected, Tool and Frame will automatically cyclically be sent from client to server. |
+| **JointPositionExt** | [TelegramRobToPlcCyclicOptionalJointPositionExt](Structures-TelegramRobToPlcCyclicOptionalJointPositionExt) | Transmit the external axis values for an extended joint position (E2, E3, E4, E5, E6) |
+| **ForceExt** | [TelegramRobToPlcCyclicOptionalCurrentExt](Structures-TelegramRobToPlcCyclicOptionalCurrentExt) | Transmit actual axes force of individual axes (E1, E2, E3, E4, E5, E6) |
+| **CurrentExt** | [TelegramRobToPlcCyclicOptionalCurrentExt](Structures-TelegramRobToPlcCyclicOptionalCurrentExt) | Transmit actual axes current of individual axes (E1, E2, E3, E4, E5, E6) |
 
 ---
 

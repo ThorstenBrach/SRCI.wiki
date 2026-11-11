@@ -8,16 +8,16 @@
 
 ## Members
 
-| &nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp; | Type<br>=&nbsp;default | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **Bit00** | [BOOL](Reference-ElementaryDataTypes) |  | Bit00 : Not used |
-| **AxisJ1** | [BOOL](Reference-ElementaryDataTypes) |  | Bit01 : Robot axis J1 - property depends of usage |
-| **AxisJ2** | [BOOL](Reference-ElementaryDataTypes) |  | Bit02 : Robot axis J2 - property depends of usage |
-| **AxisJ3** | [BOOL](Reference-ElementaryDataTypes) |  | Bit03 : Robot axis J3 - property depends of usage |
-| **AxisJ4** | [BOOL](Reference-ElementaryDataTypes) |  | Bit04 : Robot axis J4 - property depends of usage |
-| **AxisJ5** | [BOOL](Reference-ElementaryDataTypes) |  | Bit05 : Robot axis J5 - property depends of usage |
-| **AxisJ6** | [BOOL](Reference-ElementaryDataTypes) |  | Bit06 : Robot axis J6 - property depends of usage |
-| **Bit07** | [BOOL](Reference-ElementaryDataTypes) |  | Bit07 : Not used |
+| Name | Type | Description |
+|---|---|---|
+| **Bit00** | [BOOL](Reference-ElementaryDataTypes) | Bit00 : Not used |
+| **AxisJ1** | [BOOL](Reference-ElementaryDataTypes) | Bit01 : Robot axis J1 - property depends of usage |
+| **AxisJ2** | [BOOL](Reference-ElementaryDataTypes) | Bit02 : Robot axis J2 - property depends of usage |
+| **AxisJ3** | [BOOL](Reference-ElementaryDataTypes) | Bit03 : Robot axis J3 - property depends of usage |
+| **AxisJ4** | [BOOL](Reference-ElementaryDataTypes) | Bit04 : Robot axis J4 - property depends of usage |
+| **AxisJ5** | [BOOL](Reference-ElementaryDataTypes) | Bit05 : Robot axis J5 - property depends of usage |
+| **AxisJ6** | [BOOL](Reference-ElementaryDataTypes) | Bit06 : Robot axis J6 - property depends of usage |
+| **Bit07** | [BOOL](Reference-ElementaryDataTypes) | Bit07 : Not used |
 
 ---
 

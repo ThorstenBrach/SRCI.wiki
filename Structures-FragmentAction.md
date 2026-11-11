@@ -8,16 +8,16 @@
 
 ## Members
 
-| &nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>=&nbsp;default | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **Complete** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 00 : Command Message is completely received – Flag to trigger processing of the payload |
-| **Reset** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 01 :(only client-&gt;server): The first message fragment of a new CMD resets (set all ACR values of this CMD ID to 0) the ACR entry |
-| **Clear** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 02: Clears the receiving buffer by setting all of its Bytes to 0. |
-| **BIT03** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 03 |
-| **BIT04** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 04 |
-| **BIT05** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 05 |
-| **BIT06** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 06 |
-| **BIT07** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 07 |
+| Name | Type | Description |
+|---|---|---|
+| **Complete** | [BOOL](Reference-ElementaryDataTypes) | Bit 00 : Command Message is completely received – Flag to trigger processing of the payload |
+| **Reset** | [BOOL](Reference-ElementaryDataTypes) | Bit 01 :(only client-&gt;server): The first message fragment of a new CMD resets (set all ACR values of this CMD ID to 0) the ACR entry |
+| **Clear** | [BOOL](Reference-ElementaryDataTypes) | Bit 02: Clears the receiving buffer by setting all of its Bytes to 0. |
+| **BIT03** | [BOOL](Reference-ElementaryDataTypes) | Bit 03 |
+| **BIT04** | [BOOL](Reference-ElementaryDataTypes) | Bit 04 |
+| **BIT05** | [BOOL](Reference-ElementaryDataTypes) | Bit 05 |
+| **BIT06** | [BOOL](Reference-ElementaryDataTypes) | Bit 06 |
+| **BIT07** | [BOOL](Reference-ElementaryDataTypes) | Bit 07 |
 
 ---
 

@@ -64,52 +64,52 @@ in [RobotTask and initialization](Concepts-RobotTask).
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_RobotTaskFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text and in Python (`MC_RobotTaskFB().ParCmd.…`). Default: the start value of the block (¹ an enumeration without initial value starts with its value 0). <sup>M</sup> / <sup>O</sup> after the name: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **Enable** | [BOOL](Reference-ElementaryDataTypes) | M | Set TRUE (default) to initialize the interface |
-| **RobotName** | [STRING(20)](Reference-ElementaryDataTypes) | M | User defined robot name |
+| Name | Type | Default | Description |
+|---|---|---|---|
+| **Enable**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) |  | Set TRUE (default) to initialize the interface |
+| **RobotName**&nbsp;<sup>M</sup> | [STRING(20)](Reference-ElementaryDataTypes) |  | User defined robot name |
 | **SystemTime** | [SystemTime](Structures-SystemTime) |  | Current System Time |
 | **OnlineChange** | [BOOL](Reference-ElementaryDataTypes) |  | Online Change detected |
-| **AxesGroupID** | [BYTE](Reference-ElementaryDataTypes)<br>= `0` |  | Axes Group ID -&gt; is used to uniquely identify each RA on a per RC basis. The IDs start with 0: an RC with only one RA uses ID 0. ST-FIX F138: spec V1.5.9 says 1 (one RA) and 1-15 (several RAs); this is an error of the spec (confirmed by PI), the SDK uses 0 too. |
+| **AxesGroupID** | [BYTE](Reference-ElementaryDataTypes) | `0` | Axes Group ID -&gt; is used to uniquely identify each RA on a per RC basis. The IDs start with 0: an RC with only one RA uses ID 0. ST-FIX F138: spec V1.5.9 says 1 (one RA) and 1-15 (several RAs); this is an error of the spec (confirmed by PI), the SDK uses 0 too. |
 | **ParCfg** | `RobotTaskParCfg` |  | Configuration parameter |
 
 ### In-outs
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **RobotInData** | ARRAY[*] OF<br>[BYTE](Reference-ElementaryDataTypes) | M | Inputs of PLC for communication from RC |
-| **RobotOutData** | ARRAY[*] OF<br>[BYTE](Reference-ElementaryDataTypes) | M | Outputs of PLC for communication to RC |
-| **UserData** | [UserData](Structures-UserData) | M | User data stored on the PLC according to Table 6-10 |
-| **ToolData** | ARRAY[*] OF<br>[Tool](Structures-Tool) | M | ToolData stored on PLC. For more information refer to 5.5.6.3 |
-| **FrameData** | ARRAY[*] OF<br>[Frame](Structures-Frame) | M | LoadData stored on PLC.For more information refer to 5.5.6.4 |
-| **LoadData** | ARRAY[*] OF<br>[Load](Structures-Load) | M | LoadData stored on PLC.For more information refer to 5.5.6.4 |
-| **WorkAreas** | ARRAY[*] OF<br>[RobotWorkArea](Structures-RobotWorkArea) | M | Work areas stored on PLC. For more information refer to 5.5.8 |
-| **SWLimits** | [SWLimits](Structures-SWLimits) |  | Software limits stored on PLC |
-| **DefaultDynamics** | [DefaultDynamics](Structures-DefaultDynamics) | M | Default dynamics stored on PLC. For more information refer to 5.5.7 |
-| **ReferenceDynamics** | [ReferenceDynamics](Structures-ReferenceDynamics) | M | Reference dynamics stored on PLC. For more information refer to 5.5.7 |
-| **SystemLog** | ARRAY[0..SYSTEM_LOG_MAX] OF<br>[STRING(MESSAGE_TEXT_LEN)](Reference-ElementaryDataTypes) | M | System log on PLC |
-| **MessageLog** | ARRAY[0..MESSAGE_LOG_MAX] OF<br>[AlarmMessage](Structures-AlarmMessage) | M | Message buffer on the PLC - For more information refer to 5.5.11 |
-| **AxesGroup** | [AxesGroup](Structures-AxesGroup) | M | Robot assignment of function |
+| Name | Type | Description |
+|---|---|---|
+| **RobotInData**&nbsp;<sup>M</sup> | ARRAY[*] OF<br>[BYTE](Reference-ElementaryDataTypes) | Inputs of PLC for communication from RC |
+| **RobotOutData**&nbsp;<sup>M</sup> | ARRAY[*] OF<br>[BYTE](Reference-ElementaryDataTypes) | Outputs of PLC for communication to RC |
+| **UserData**&nbsp;<sup>M</sup> | [UserData](Structures-UserData) | User data stored on the PLC according to Table 6-10 |
+| **ToolData**&nbsp;<sup>M</sup> | ARRAY[*] OF<br>[Tool](Structures-Tool) | ToolData stored on PLC. For more information refer to 5.5.6.3 |
+| **FrameData**&nbsp;<sup>M</sup> | ARRAY[*] OF<br>[Frame](Structures-Frame) | LoadData stored on PLC.For more information refer to 5.5.6.4 |
+| **LoadData**&nbsp;<sup>M</sup> | ARRAY[*] OF<br>[Load](Structures-Load) | LoadData stored on PLC.For more information refer to 5.5.6.4 |
+| **WorkAreas**&nbsp;<sup>M</sup> | ARRAY[*] OF<br>[RobotWorkArea](Structures-RobotWorkArea) | Work areas stored on PLC. For more information refer to 5.5.8 |
+| **SWLimits** | [SWLimits](Structures-SWLimits) | Software limits stored on PLC |
+| **DefaultDynamics**&nbsp;<sup>M</sup> | [DefaultDynamics](Structures-DefaultDynamics) | Default dynamics stored on PLC. For more information refer to 5.5.7 |
+| **ReferenceDynamics**&nbsp;<sup>M</sup> | [ReferenceDynamics](Structures-ReferenceDynamics) | Reference dynamics stored on PLC. For more information refer to 5.5.7 |
+| **SystemLog**&nbsp;<sup>M</sup> | ARRAY[0..SYSTEM_LOG_MAX] OF<br>[STRING(MESSAGE_TEXT_LEN)](Reference-ElementaryDataTypes) | System log on PLC |
+| **MessageLog**&nbsp;<sup>M</sup> | ARRAY[0..MESSAGE_LOG_MAX] OF<br>[AlarmMessage](Structures-AlarmMessage) | Message buffer on the PLC - For more information refer to 5.5.11 |
+| **AxesGroup**&nbsp;<sup>M</sup> | [AxesGroup](Structures-AxesGroup) | Robot assignment of function |
 
 ### Outputs
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **Busy** | [BOOL](Reference-ElementaryDataTypes) | M | FB is being processed |
-| **Initialized** | [BOOL](Reference-ElementaryDataTypes) | M | Interface is initialized (RI state: "Initialized"). For more information on RI states refer to chapter 5.5.3.1. |
-| **Synchronized** | [BOOL](Reference-ElementaryDataTypes) |  | Server and client were successfully synchronized (RI state: "Synchronized"). For more information on the synchronization mechanism refer to chapter 5.6.7. |
-| **Error** | [BOOL](Reference-ElementaryDataTypes) | M | An error occurred |
-| **ErrorID** | [WORD](Reference-ElementaryDataTypes) |  | ErrorID reported by RC for error identification according to Table 7-1 |
-| **ErrorIdEnum** | [RobotLibraryErrorIdEnum](Enumerations-RobotLibraryErrorIdEnum) |  |  |
-| **ErrorAddTxt** | [STRING(40)](Reference-ElementaryDataTypes) |  |  |
-| **WarningID** | [WORD](Reference-ElementaryDataTypes) |  | WarningID for warning identification reported during execution of command according to Table 7-3 |
-| **WarningIdEnum** | [RobotLibraryWarningIdEnum](Enumerations-RobotLibraryWarningIdEnum) |  |  |
-| **InfoID** | [WORD](Reference-ElementaryDataTypes) |  | InfoID for info identification reported during execution of command according to Table 7-5 |
-| **InfoIdEnum** | [RobotLibraryInfoIdEnum](Enumerations-RobotLibraryInfoIdEnum) |  |  |
+| Name | Type | Description |
+|---|---|---|
+| **Busy**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | FB is being processed |
+| **Initialized**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | Interface is initialized (RI state: "Initialized"). For more information on RI states refer to chapter 5.5.3.1. |
+| **Synchronized** | [BOOL](Reference-ElementaryDataTypes) | Server and client were successfully synchronized (RI state: "Synchronized"). For more information on the synchronization mechanism refer to chapter 5.6.7. |
+| **Error**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | An error occurred |
+| **ErrorID** | [WORD](Reference-ElementaryDataTypes) | ErrorID reported by RC for error identification according to Table 7-1 |
+| **ErrorIdEnum** | [RobotLibraryErrorIdEnum](Enumerations-RobotLibraryErrorIdEnum) |  |
+| **ErrorAddTxt** | [STRING(40)](Reference-ElementaryDataTypes) |  |
+| **WarningID** | [WORD](Reference-ElementaryDataTypes) | WarningID for warning identification reported during execution of command according to Table 7-3 |
+| **WarningIdEnum** | [RobotLibraryWarningIdEnum](Enumerations-RobotLibraryWarningIdEnum) |  |
+| **InfoID** | [WORD](Reference-ElementaryDataTypes) | InfoID for info identification reported during execution of command according to Table 7-5 |
+| **InfoIdEnum** | [RobotLibraryInfoIdEnum](Enumerations-RobotLibraryInfoIdEnum) |  |
 
 <details><summary>Internal interface</summary>
 

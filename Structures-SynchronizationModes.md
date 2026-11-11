@@ -8,15 +8,15 @@
 
 ## Members
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **Tool** | ARRAY[0..SyncTime.AFTER_START_UP] OF<br>[SyncMode](Enumerations-SyncMode) |  | synchronization direction for tool |
-| **Frame** | ARRAY[0..SyncTime.AFTER_START_UP] OF<br>[SyncMode](Enumerations-SyncMode) |  | synchronization direction for frame |
-| **Load** | ARRAY[0..SyncTime.AFTER_START_UP] OF<br>[SyncMode](Enumerations-SyncMode) |  | synchronization direction for load |
-| **WorkAreas** | ARRAY[0..SyncTime.AFTER_START_UP] OF<br>[SyncMode](Enumerations-SyncMode) |  | synchronization direction for work areas |
-| **SWLimits** | ARRAY[0..SyncTime.AFTER_START_UP] OF<br>[SyncMode](Enumerations-SyncMode) |  | synchronization direction for SW limits |
-| **DefaultDynamics** | ARRAY[0..SyncTime.AFTER_START_UP] OF<br>[SyncMode](Enumerations-SyncMode) |  | synchronization direction for defaul dynamics |
-| **ReferenceDynamics** | ARRAY[0..SyncTime.AFTER_START_UP] OF<br>[SyncMode](Enumerations-SyncMode) |  | synchronization direction for reference dynamics |
+| Name | Type | Description |
+|---|---|---|
+| **Tool** | ARRAY[0..SyncTime.AFTER_START_UP] OF<br>[SyncMode](Enumerations-SyncMode) | synchronization direction for tool |
+| **Frame** | ARRAY[0..SyncTime.AFTER_START_UP] OF<br>[SyncMode](Enumerations-SyncMode) | synchronization direction for frame |
+| **Load** | ARRAY[0..SyncTime.AFTER_START_UP] OF<br>[SyncMode](Enumerations-SyncMode) | synchronization direction for load |
+| **WorkAreas** | ARRAY[0..SyncTime.AFTER_START_UP] OF<br>[SyncMode](Enumerations-SyncMode) | synchronization direction for work areas |
+| **SWLimits** | ARRAY[0..SyncTime.AFTER_START_UP] OF<br>[SyncMode](Enumerations-SyncMode) | synchronization direction for SW limits |
+| **DefaultDynamics** | ARRAY[0..SyncTime.AFTER_START_UP] OF<br>[SyncMode](Enumerations-SyncMode) | synchronization direction for defaul dynamics |
+| **ReferenceDynamics** | ARRAY[0..SyncTime.AFTER_START_UP] OF<br>[SyncMode](Enumerations-SyncMode) | synchronization direction for reference dynamics |
 
 ---
 

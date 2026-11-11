@@ -51,68 +51,68 @@ vendor pages.
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_SoftSwitchTcpFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text and in Python (`MC_SoftSwitchTcpFB().ParCmd.…`). Default: the start value of the block (¹ an enumeration without initial value starts with its value 0). <sup>M</sup> / <sup>O</sup> after the name: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **Execute** | [BOOL](Reference-ElementaryDataTypes) | M | Start of the command at the rising edge |
-| **Name** | [STRING(80)](Reference-ElementaryDataTypes) | M | User defined command name |
-| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode)<br>= `SEQUENCE_PRIMARY` |  | Execution Mode |
-| **Priority** | [PriorityLevel](Enumerations-PriorityLevel)<br>= `NORMAL` |  | Priority |
-| **AbortingMode** | [AbortingMode](Enumerations-AbortingMode)<br>= `BUFFER` | M | Parameter which determines the behavior towards the previously sent and still active or buffered commands |
-| **SequenceFlag** | [SequenceFlag](Enumerations-SequenceFlag)<br>= `PRIMARY_SEQUENCE` | M | Defines the target sequence in which the command will be executed |
+| Name | Type | Default | Description |
+|---|---|---|---|
+| **Execute**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) |  | Start of the command at the rising edge |
+| **Name**&nbsp;<sup>M</sup> | [STRING(80)](Reference-ElementaryDataTypes) |  | User defined command name |
+| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode) | `SEQUENCE_PRIMARY` | Execution Mode |
+| **Priority** | [PriorityLevel](Enumerations-PriorityLevel) | `NORMAL` | Priority |
+| **AbortingMode**&nbsp;<sup>M</sup> | [AbortingMode](Enumerations-AbortingMode) | `BUFFER` | Parameter which determines the behavior towards the previously sent and still active or buffered commands |
+| **SequenceFlag**&nbsp;<sup>M</sup> | [SequenceFlag](Enumerations-SequenceFlag) | `PRIMARY_SEQUENCE` | Defines the target sequence in which the command will be executed |
 | **ParCmd** | [SoftSwitchTcpParCmd](FunctionBlocks-Additional-MC_SoftSwitchTcpFB#softswitchtcpparcmd) |  | Parameters of the command, see [ParCmd](#softswitchtcpparcmd) |
 
 ### In-outs
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **AxesGroup** | [AxesGroup](Structures-AxesGroup) | M | Robot assignment of function |
+| Name | Type | Description |
+|---|---|---|
+| **AxesGroup**&nbsp;<sup>M</sup> | [AxesGroup](Structures-AxesGroup) | Robot assignment of function |
 
 ### Outputs
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **Done** | [BOOL](Reference-ElementaryDataTypes) | M | The command has been completed successfully |
-| **Busy** | [BOOL](Reference-ElementaryDataTypes) | M | FB is being processed |
-| **CommandBuffered** | [BOOL](Reference-ElementaryDataTypes) | M | Command is transferred and confirmed by the RC |
-| **Active** | [BOOL](Reference-ElementaryDataTypes) | M | The command "SoftSwitchTCP" takes control of the according axis group. |
-| **CommandAborted** | [BOOL](Reference-ElementaryDataTypes) | M | The command was aborted by another command |
-| **CommandInterrupted** | [BOOL](Reference-ElementaryDataTypes) | M | TRUE, while command is interrupted during execution and can be continued |
-| **OutCmd** | [SoftSwitchTcpOutCmd](FunctionBlocks-Additional-MC_SoftSwitchTcpFB#softswitchtcpoutcmd) |  | Results of the command, see [OutCmd](#softswitchtcpoutcmd) |
-| **Error** | [BOOL](Reference-ElementaryDataTypes) | M | An error occurred during the execution of the command |
-| **ErrorID** | [WORD](Reference-ElementaryDataTypes) | M | ErrorID reported by RC for error identification according to Table 7-1 |
-| **ErrorIdEnum** | [RobotLibraryErrorIdEnum](Enumerations-RobotLibraryErrorIdEnum) |  |  |
-| **ErrorAddTxt** | [STRING(40)](Reference-ElementaryDataTypes) |  |  |
-| **WarningID** | [WORD](Reference-ElementaryDataTypes) |  | WarningID for warning identification reported during execution of command according to Table 7-3 |
-| **WarningIdEnum** | [RobotLibraryWarningIdEnum](Enumerations-RobotLibraryWarningIdEnum) |  |  |
-| **InfoID** | [WORD](Reference-ElementaryDataTypes) |  | InfoID for info identification reported during execution of command according to Table 7-5 |
-| **InfoIdEnum** | [RobotLibraryInfoIdEnum](Enumerations-RobotLibraryInfoIdEnum) |  |  |
+| Name | Type | Description |
+|---|---|---|
+| **Done**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | The command has been completed successfully |
+| **Busy**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | FB is being processed |
+| **CommandBuffered**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | Command is transferred and confirmed by the RC |
+| **Active**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | The command "SoftSwitchTCP" takes control of the according axis group. |
+| **CommandAborted**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | The command was aborted by another command |
+| **CommandInterrupted**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | TRUE, while command is interrupted during execution and can be continued |
+| **OutCmd** | [SoftSwitchTcpOutCmd](FunctionBlocks-Additional-MC_SoftSwitchTcpFB#softswitchtcpoutcmd) | Results of the command, see [OutCmd](#softswitchtcpoutcmd) |
+| **Error**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | An error occurred during the execution of the command |
+| **ErrorID**&nbsp;<sup>M</sup> | [WORD](Reference-ElementaryDataTypes) | ErrorID reported by RC for error identification according to Table 7-1 |
+| **ErrorIdEnum** | [RobotLibraryErrorIdEnum](Enumerations-RobotLibraryErrorIdEnum) |  |
+| **ErrorAddTxt** | [STRING(40)](Reference-ElementaryDataTypes) |  |
+| **WarningID** | [WORD](Reference-ElementaryDataTypes) | WarningID for warning identification reported during execution of command according to Table 7-3 |
+| **WarningIdEnum** | [RobotLibraryWarningIdEnum](Enumerations-RobotLibraryWarningIdEnum) |  |
+| **InfoID** | [WORD](Reference-ElementaryDataTypes) | InfoID for info identification reported during execution of command according to Table 7-5 |
+| **InfoIdEnum** | [RobotLibraryInfoIdEnum](Enumerations-RobotLibraryInfoIdEnum) |  |
 
 <a id="softswitchtcpparcmd"></a>
 
 ### ParCmd: SoftSwitchTcpParCmd
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **ReferenceType** | [ReferenceType](Enumerations-ReferenceType)<br>= `TOOL`&nbsp;¹ | M | Defines type of reference coordinate system at which the robot can be moved in a compliant manner. |
-| **ReferenceNo** | [USINT](Reference-ElementaryDataTypes) | M | Index of tool or frame according to ReferenceType.<br>• 0 (default): Flange/WS<br>• 1..254: Tool/User frames |
-| **CompliantAxes** | [BYTE](Reference-ElementaryDataTypes) | M | Relates to "LimitMode" with the setting "No limit defined". Defines for which cartesian axes the compliant motion is allowed. If TRUE, the direction is enabled. Default value is FALSE. See Table 6-744 for bit assignment. |
-| **LimitMode** | [LimitMode](Enumerations-LimitMode)<br>= `NO_LIMIT_DEFINED`&nbsp;¹ | M | Defines which parameters will limit the space, where the robot complies (at least one option must be supported) |
-| **ResistanceForceMode** | [ResistanceForceMode](Enumerations-ResistanceForceMode)<br>= `RESISTANCE_FORCE_TCP`&nbsp;¹ | O | Defines the type of the resistance force applied at the RA against the external force |
-| **ResistanceForceTCP** | [REAL](Reference-ElementaryDataTypes) | O | Relates to "ResistanceForceMode" with the setting "ResistanceForceTCP". Defines the resistance force level applied at the RA against the external force.<br>• 0..99: Resistance is lower than robot vendor default. The lower the value, the easier the robot can be pushed away.<br>• 100 (default): The value is aligned with the robot vendor-specific default value.<br>• 101..200: Resistance is higher than robot vendor default. At maximum value "200" highest possible resistance against external force |
-| **ResistanceForceAxis** | ARRAY[0..5] OF<br>[REAL](Reference-ElementaryDataTypes) | O | Relates to "ResistanceForceMode" with the setting "ResistanceForceAxis". Defines the resistance force level of the RA at the respective cartesian axis. 0..99: Resistance is lower than robot vendor default. The lower the value, the easier the robot can be pushed away.<br>• 100 (default): The value is aligned with the robot vendor-specific default value.<br>• 101..200: Resistance is higher than robot vendor default. At maximum value "200" highest possible resistance against external force. Index:<br>• \[0]: X-Axis O<br>• \[1]: Y-axis O<br>• \[2]: Z-axis O<br>• \[3]: RX-Direction O<br>• \[4]: RY-direction O<br>• \[5]: RZ-direction |
-| **VectorData** | ARRAY[0..5] OF<br>[REAL](Reference-ElementaryDataTypes) | O | Relates to "LimitMode" with the setting "Limit defined". Limit values in the selected cartesian coordinate system (see input parameters ReferenceType and ReferenceNo). "0" is (default) the origin of the vector, the TCP position, at the start position of the robot. See Table 6-742 for the parameter index assignment. |
+| Name | Type | Default | Description |
+|---|---|---|---|
+| **ReferenceType**&nbsp;<sup>M</sup> | [ReferenceType](Enumerations-ReferenceType) | `TOOL`¹ | Defines type of reference coordinate system at which the robot can be moved in a compliant manner. |
+| **ReferenceNo**&nbsp;<sup>M</sup> | [USINT](Reference-ElementaryDataTypes) |  | Index of tool or frame according to ReferenceType.<br>• 0 (default): Flange/WS<br>• 1..254: Tool/User frames |
+| **CompliantAxes**&nbsp;<sup>M</sup> | [BYTE](Reference-ElementaryDataTypes) |  | Relates to "LimitMode" with the setting "No limit defined". Defines for which cartesian axes the compliant motion is allowed. If TRUE, the direction is enabled. Default value is FALSE. See Table 6-744 for bit assignment. |
+| **LimitMode**&nbsp;<sup>M</sup> | [LimitMode](Enumerations-LimitMode) | `NO_LIMIT_DEFINED`¹ | Defines which parameters will limit the space, where the robot complies (at least one option must be supported) |
+| **ResistanceForceMode**&nbsp;<sup>O</sup> | [ResistanceForceMode](Enumerations-ResistanceForceMode) | `RESISTANCE_FORCE_TCP`¹ | Defines the type of the resistance force applied at the RA against the external force |
+| **ResistanceForceTCP**&nbsp;<sup>O</sup> | [REAL](Reference-ElementaryDataTypes) |  | Relates to "ResistanceForceMode" with the setting "ResistanceForceTCP". Defines the resistance force level applied at the RA against the external force.<br>• 0..99: Resistance is lower than robot vendor default. The lower the value, the easier the robot can be pushed away.<br>• 100 (default): The value is aligned with the robot vendor-specific default value.<br>• 101..200: Resistance is higher than robot vendor default. At maximum value "200" highest possible resistance against external force |
+| **ResistanceForceAxis**&nbsp;<sup>O</sup> | ARRAY[0..5] OF<br>[REAL](Reference-ElementaryDataTypes) |  | Relates to "ResistanceForceMode" with the setting "ResistanceForceAxis". Defines the resistance force level of the RA at the respective cartesian axis. 0..99: Resistance is lower than robot vendor default. The lower the value, the easier the robot can be pushed away.<br>• 100 (default): The value is aligned with the robot vendor-specific default value.<br>• 101..200: Resistance is higher than robot vendor default. At maximum value "200" highest possible resistance against external force. Index:<br>• \[0]: X-Axis O<br>• \[1]: Y-axis O<br>• \[2]: Z-axis O<br>• \[3]: RX-Direction O<br>• \[4]: RY-direction O<br>• \[5]: RZ-direction |
+| **VectorData**&nbsp;<sup>O</sup> | ARRAY[0..5] OF<br>[REAL](Reference-ElementaryDataTypes) |  | Relates to "LimitMode" with the setting "Limit defined". Limit values in the selected cartesian coordinate system (see input parameters ReferenceType and ReferenceNo). "0" is (default) the origin of the vector, the TCP position, at the start position of the robot. See Table 6-742 for the parameter index assignment. |
 
 <a id="softswitchtcpoutcmd"></a>
 
 ### OutCmd: SoftSwitchTcpOutCmd
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **SoftMovement** | [BOOL](Reference-ElementaryDataTypes) | M | If TRUE, the RA is in a compliant movement. |
+| Name | Type | Description |
+|---|---|---|
+| **SoftMovement**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | If TRUE, the RA is in a compliant movement. |
 
 <details><summary>Internal interface</summary>
 

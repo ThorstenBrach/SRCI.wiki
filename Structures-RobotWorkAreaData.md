@@ -8,22 +8,22 @@
 
 ## Members
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
+| Name | Type | Default | Description |
+|---|---|---|---|
 | **Timestamp** | [IEC_TIMESTAMP](Structures-IEC_TIMESTAMP) |  | Timestamp |
-| **AreaType** | [AreaType](Enumerations-AreaType)<br>= `AXES`&nbsp;¹ |  | Defines type of work area |
-| **AreaMode** | [BOOL](Reference-ElementaryDataTypes)<br>= `FALSE` |  | Defines violation condition<br>• FALSE (default) : Robot must not leave defined area<br>• TRUE            : Robot must not enter defined area |
-| **ReactionMode** | [WorkAreaReactionMode](Enumerations-WorkAreaReactionMode)<br>= `NO_REACTION`&nbsp;¹ |  | Defines RC’s and robot’s behavior when robot violates work area |
+| **AreaType** | [AreaType](Enumerations-AreaType) | `AXES`¹ | Defines type of work area |
+| **AreaMode** | [BOOL](Reference-ElementaryDataTypes) | `FALSE` | Defines violation condition<br>• FALSE (default) : Robot must not leave defined area<br>• TRUE            : Robot must not enter defined area |
+| **ReactionMode** | [WorkAreaReactionMode](Enumerations-WorkAreaReactionMode) | `NO_REACTION`¹ | Defines RC’s and robot’s behavior when robot violates work area |
 | **ActiveModification** | [BOOL](Reference-ElementaryDataTypes) |  | Specifies whether an active work area can be edited by function WriteWorkArea TRUE            : Modification of active work area possible FALSE (default) : Modification of active work areas not possible |
-| **DefinitionMode** | [DefinitionMode](Enumerations-DefinitionMode)<br>= `Center`&nbsp;¹ |  | Relates to AreaType Box, Cylinder and Sphere. |
+| **DefinitionMode** | [DefinitionMode](Enumerations-DefinitionMode) | `Center`¹ | Relates to AreaType Box, Cylinder and Sphere. |
 | **FrameNo** | [USINT](Reference-ElementaryDataTypes) |  | Relates to AreaType Box, Cylinder and Sphere. Index of reference frame<br>• 0: WCS (default)<br>• 1..254: User frames |
-| **ZeroPointX** | [REAL](Reference-ElementaryDataTypes)<br>= `0` |  | Relates to AreaType Box, Cylinder and Sphere. X-value of reference point in specified frame - Default: 0 |
-| **ZeroPointY** | [REAL](Reference-ElementaryDataTypes)<br>= `0` |  | Relates to AreaType Box, Cylinder and Sphere. Y-value of reference point in specified frame - Default: 0 |
-| **ZeroPointZ** | [REAL](Reference-ElementaryDataTypes)<br>= `0` |  | Relates to AreaType Box, Cylinder and Sphere. Z-value of reference point in specified frame - Default: 0 |
+| **ZeroPointX** | [REAL](Reference-ElementaryDataTypes) | `0` | Relates to AreaType Box, Cylinder and Sphere. X-value of reference point in specified frame - Default: 0 |
+| **ZeroPointY** | [REAL](Reference-ElementaryDataTypes) | `0` | Relates to AreaType Box, Cylinder and Sphere. Y-value of reference point in specified frame - Default: 0 |
+| **ZeroPointZ** | [REAL](Reference-ElementaryDataTypes) | `0` | Relates to AreaType Box, Cylinder and Sphere. Z-value of reference point in specified frame - Default: 0 |
 | **X** | [RobotWorkAreaDataLimitCartesian](Structures-RobotWorkAreaDataLimitCartesian) |  | Limit for cartesian X |
 | **Y** | [RobotWorkAreaDataLimitCartesian](Structures-RobotWorkAreaDataLimitCartesian) |  | Limit for cartesian Y |
 | **Z** | [RobotWorkAreaDataLimitCartesian](Structures-RobotWorkAreaDataLimitCartesian) |  | Limit for cartesian Z |
-| **Radius** | [REAL](Reference-ElementaryDataTypes)<br>= `0` |  | Relates to AreaType Sphere. Radius of cylinder or sphere - Default 0 |
+| **Radius** | [REAL](Reference-ElementaryDataTypes) | `0` | Relates to AreaType Sphere. Radius of cylinder or sphere - Default 0 |
 | **J1Limit** | [RobotWorkAreaDataLimitJoint](Structures-RobotWorkAreaDataLimitJoint) |  | Limits for Joint J1 |
 | **J2Limit** | [RobotWorkAreaDataLimitJoint](Structures-RobotWorkAreaDataLimitJoint) |  | Limits for Joint J2 |
 | **J3Limit** | [RobotWorkAreaDataLimitJoint](Structures-RobotWorkAreaDataLimitJoint) |  | Limits for Joint J3 |

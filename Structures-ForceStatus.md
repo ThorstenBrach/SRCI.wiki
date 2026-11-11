@@ -8,16 +8,16 @@
 
 ## Members
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>=&nbsp;default | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **ForceControlEnabled** | [BOOL](Reference-ElementaryDataTypes) |  | TRUE, while a "ForceControl" function is enabled |
-| **ForceLimitEnabled** | [BOOL](Reference-ElementaryDataTypes) |  | TRUE, while a "ForceLimit" function is enabled |
-| **ApplyingForce** | [BOOL](Reference-ElementaryDataTypes) |  | TRUE, while robot is adjusting its movement to apply specified force |
-| **MaxDeviationReached** | [BOOL](Reference-ElementaryDataTypes) |  | TRUE, while maximum deviation according to input parameter "MaxDeviation" is reached |
-| **SpecifiedForceTorqueReached** | [BOOL](Reference-ElementaryDataTypes) |  | TRUE, while currently applied force/torque is identical to specified force/torque |
-| **SpecifiedForceLimitReached** | [BOOL](Reference-ElementaryDataTypes) |  | TRUE, while currently detected force is identical to specified force limit |
-| **Bit06** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 06 Reserve |
-| **Bit07** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 07 Reserve |
+| Name | Type | Description |
+|---|---|---|
+| **ForceControlEnabled** | [BOOL](Reference-ElementaryDataTypes) | TRUE, while a "ForceControl" function is enabled |
+| **ForceLimitEnabled** | [BOOL](Reference-ElementaryDataTypes) | TRUE, while a "ForceLimit" function is enabled |
+| **ApplyingForce** | [BOOL](Reference-ElementaryDataTypes) | TRUE, while robot is adjusting its movement to apply specified force |
+| **MaxDeviationReached** | [BOOL](Reference-ElementaryDataTypes) | TRUE, while maximum deviation according to input parameter "MaxDeviation" is reached |
+| **SpecifiedForceTorqueReached** | [BOOL](Reference-ElementaryDataTypes) | TRUE, while currently applied force/torque is identical to specified force/torque |
+| **SpecifiedForceLimitReached** | [BOOL](Reference-ElementaryDataTypes) | TRUE, while currently detected force is identical to specified force limit |
+| **Bit06** | [BOOL](Reference-ElementaryDataTypes) | Bit 06 Reserve |
+| **Bit07** | [BOOL](Reference-ElementaryDataTypes) | Bit 07 Reserve |
 
 ---
 

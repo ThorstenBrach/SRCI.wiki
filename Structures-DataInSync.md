@@ -8,15 +8,15 @@
 
 ## Members
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>=&nbsp;default | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **ToolsInSync** | [BOOL](Reference-ElementaryDataTypes) |  | TRUE, if no tool has been modified |
-| **FramesInSync** | [BOOL](Reference-ElementaryDataTypes) |  | TRUE, if no frame has been modified |
-| **LoadsInSync** | [BOOL](Reference-ElementaryDataTypes) |  | TRUE, if no load has been modified |
-| **WorkAreasInSync** | [BOOL](Reference-ElementaryDataTypes) |  | TRUE, if no work area has been modified |
-| **SoftwareLimitsInSync** | [BOOL](Reference-ElementaryDataTypes) |  | TRUE, if no software limit has been modified |
-| **DefaultDynamicsInSync** | [BOOL](Reference-ElementaryDataTypes) |  | TRUE, if no default dynamic parameter has been modified |
-| **ReferenceDynamicsInSync** | [BOOL](Reference-ElementaryDataTypes) |  | TRUE, if no reference dynamic parameter has been modified |
+| Name | Type | Description |
+|---|---|---|
+| **ToolsInSync** | [BOOL](Reference-ElementaryDataTypes) | TRUE, if no tool has been modified |
+| **FramesInSync** | [BOOL](Reference-ElementaryDataTypes) | TRUE, if no frame has been modified |
+| **LoadsInSync** | [BOOL](Reference-ElementaryDataTypes) | TRUE, if no load has been modified |
+| **WorkAreasInSync** | [BOOL](Reference-ElementaryDataTypes) | TRUE, if no work area has been modified |
+| **SoftwareLimitsInSync** | [BOOL](Reference-ElementaryDataTypes) | TRUE, if no software limit has been modified |
+| **DefaultDynamicsInSync** | [BOOL](Reference-ElementaryDataTypes) | TRUE, if no default dynamic parameter has been modified |
+| **ReferenceDynamicsInSync** | [BOOL](Reference-ElementaryDataTypes) | TRUE, if no reference dynamic parameter has been modified |
 
 ---
 

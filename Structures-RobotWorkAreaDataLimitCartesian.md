@@ -8,10 +8,10 @@
 
 ## Members
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>=&nbsp;default | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **LowerLimit** | [REAL](Reference-ElementaryDataTypes)<br>= `0` |  | Relates to AreaType Box, Cylinder and Sphere. Distance in negative Direction - Default 0 |
-| **UpperLimit** | [REAL](Reference-ElementaryDataTypes)<br>= `0` |  | Relates to AreaType Box, Cylinder and Sphere. Distance in positive Direction - Default 0 |
+| Name | Type | Default | Description |
+|---|---|---|---|
+| **LowerLimit** | [REAL](Reference-ElementaryDataTypes) | `0` | Relates to AreaType Box, Cylinder and Sphere. Distance in negative Direction - Default 0 |
+| **UpperLimit** | [REAL](Reference-ElementaryDataTypes) | `0` | Relates to AreaType Box, Cylinder and Sphere. Distance in positive Direction - Default 0 |
 
 ---
 

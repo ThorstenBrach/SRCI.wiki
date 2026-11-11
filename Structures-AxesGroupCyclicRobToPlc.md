@@ -8,12 +8,12 @@
 
 ## Members
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
+| Name | Type | Default | Description |
+|---|---|---|---|
 | **SRCIVersion** | [VersionStruct](Structures-VersionStruct) |  | Version of SRCI specification Bit 0-4 : Minor version = Features        (0..31) Bit 5-7 : Major version = Breaking change (0..07) |
 | **LifeSign** | [BYTE](Reference-ElementaryDataTypes) |  | Connection alive signal |
 | **Reserved** | [BYTE](Reference-ElementaryDataTypes) |  | Reserved byte |
-| **TelegramState** | [TelegramState](Enumerations-TelegramState)<br>= `UNDEFINED`&nbsp;¹ |  | Initialization and Telegram control state |
+| **TelegramState** | [TelegramState](Enumerations-TelegramState) | `UNDEFINED`¹ | Initialization and Telegram control state |
 | **StatusRobotArm** | [RaStatusWord](Structures-RaStatusWord) |  | Combination of various RA related states. |
 | **Override** | [UINT](Reference-ElementaryDataTypes) |  | Actual override in percentage encoding |
 

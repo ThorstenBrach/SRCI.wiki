@@ -8,14 +8,14 @@
 
 ## Members
 
-| Name | Type<br>=&nbsp;default | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **J1** | [REAL](Reference-ElementaryDataTypes) |  | Current of first joint of the robot |
-| **J2** | [REAL](Reference-ElementaryDataTypes) |  | Current of second joint of the robot |
-| **J3** | [REAL](Reference-ElementaryDataTypes) |  | Current of third joint of the robot |
-| **J4** | [REAL](Reference-ElementaryDataTypes) |  | Current of fourth joint of the robot |
-| **J5** | [REAL](Reference-ElementaryDataTypes) |  | Current of fifth joint of the robot |
-| **J6** | [REAL](Reference-ElementaryDataTypes) |  | Current of sixth joint of the robot |
+| Name | Type | Description |
+|---|---|---|
+| **J1** | [REAL](Reference-ElementaryDataTypes) | Current of first joint of the robot |
+| **J2** | [REAL](Reference-ElementaryDataTypes) | Current of second joint of the robot |
+| **J3** | [REAL](Reference-ElementaryDataTypes) | Current of third joint of the robot |
+| **J4** | [REAL](Reference-ElementaryDataTypes) | Current of fourth joint of the robot |
+| **J5** | [REAL](Reference-ElementaryDataTypes) | Current of fifth joint of the robot |
+| **J6** | [REAL](Reference-ElementaryDataTypes) | Current of sixth joint of the robot |
 
 ---
 

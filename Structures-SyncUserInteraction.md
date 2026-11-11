@@ -8,15 +8,15 @@
 
 ## Members
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>=&nbsp;default | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **Tool** | [BOOL](Reference-ElementaryDataTypes) |  | synchronization of tool needs user interaction |
-| **Frame** | [BOOL](Reference-ElementaryDataTypes) |  | synchronization of frame needs user interaction |
-| **Load** | [BOOL](Reference-ElementaryDataTypes) |  | synchronization of load needs user interaction |
-| **WorkAreas** | [BOOL](Reference-ElementaryDataTypes) |  | synchronization of work areas needs user interaction |
-| **SWLimits** | [BOOL](Reference-ElementaryDataTypes) |  | synchronization of SW limits needs user interaction |
-| **DefaultDynamics** | [BOOL](Reference-ElementaryDataTypes) |  | synchronization of defaul dynamics needs user interaction |
-| **ReferenceDynamics** | [BOOL](Reference-ElementaryDataTypes) |  | synchronization of reference dynamics needs user interaction |
+| Name | Type | Description |
+|---|---|---|
+| **Tool** | [BOOL](Reference-ElementaryDataTypes) | synchronization of tool needs user interaction |
+| **Frame** | [BOOL](Reference-ElementaryDataTypes) | synchronization of frame needs user interaction |
+| **Load** | [BOOL](Reference-ElementaryDataTypes) | synchronization of load needs user interaction |
+| **WorkAreas** | [BOOL](Reference-ElementaryDataTypes) | synchronization of work areas needs user interaction |
+| **SWLimits** | [BOOL](Reference-ElementaryDataTypes) | synchronization of SW limits needs user interaction |
+| **DefaultDynamics** | [BOOL](Reference-ElementaryDataTypes) | synchronization of defaul dynamics needs user interaction |
+| **ReferenceDynamics** | [BOOL](Reference-ElementaryDataTypes) | synchronization of reference dynamics needs user interaction |
 
 ---
 

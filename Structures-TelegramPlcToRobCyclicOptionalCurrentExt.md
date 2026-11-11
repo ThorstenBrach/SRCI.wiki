@@ -8,14 +8,14 @@
 
 ## Members
 
-| Name | Type<br>=&nbsp;default | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **E1** | [REAL](Reference-ElementaryDataTypes) |  | Current of first external joint of the robot |
-| **E2** | [REAL](Reference-ElementaryDataTypes) |  | Current of second external axis |
-| **E3** | [REAL](Reference-ElementaryDataTypes) |  | Current of third external axis |
-| **E4** | [REAL](Reference-ElementaryDataTypes) |  | Current of fourth external axis |
-| **E5** | [REAL](Reference-ElementaryDataTypes) |  | Current of fifth external axis |
-| **E6** | [REAL](Reference-ElementaryDataTypes) |  | Current of sixth external axis |
+| Name | Type | Description |
+|---|---|---|
+| **E1** | [REAL](Reference-ElementaryDataTypes) | Current of first external joint of the robot |
+| **E2** | [REAL](Reference-ElementaryDataTypes) | Current of second external axis |
+| **E3** | [REAL](Reference-ElementaryDataTypes) | Current of third external axis |
+| **E4** | [REAL](Reference-ElementaryDataTypes) | Current of fourth external axis |
+| **E5** | [REAL](Reference-ElementaryDataTypes) | Current of fifth external axis |
+| **E6** | [REAL](Reference-ElementaryDataTypes) | Current of sixth external axis |
 
 ---
 

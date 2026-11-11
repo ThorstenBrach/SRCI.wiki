@@ -8,13 +8,13 @@
 
 ## Members
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>=&nbsp;default | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
+| Name | Type | Default | Description |
+|---|---|---|---|
 | **PRIMARY_SEQ** | [BOOL](Reference-ElementaryDataTypes) |  |  |
 | **PRIMARY_SEQ_ABORT** | [BOOL](Reference-ElementaryDataTypes) |  |  |
 | **SECONDARY_SEQ** | [BOOL](Reference-ElementaryDataTypes) |  |  |
 | **SECONDARY_SEQ_ABORT** | [BOOL](Reference-ElementaryDataTypes) |  |  |
-| **PAR** | [BOOL](Reference-ElementaryDataTypes)<br>= `TRUE` |  |  |
+| **PAR** | [BOOL](Reference-ElementaryDataTypes) | `TRUE` |  |
 | **PAR_TASK** | [BOOL](Reference-ElementaryDataTypes) |  |  |
 | **PAR_TRIGGER** | [BOOL](Reference-ElementaryDataTypes) |  |  |
 | **PAR_TRIGGER_TASK** | [BOOL](Reference-ElementaryDataTypes) |  |  |

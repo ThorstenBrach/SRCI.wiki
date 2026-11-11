@@ -8,18 +8,18 @@
 
 ## Members
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **Timestamp** | [IEC_TIMESTAMP](Structures-IEC_TIMESTAMP) |  | Timestamp |
-| **ID** | [USINT](Reference-ElementaryDataTypes) |  | Identification of physical tool Default: 0 |
-| **ExternalTCP** | [BOOL](Reference-ElementaryDataTypes) |  | True: Tool fixed False: Tool on flange |
-| **X** | [REAL](Reference-ElementaryDataTypes) |  | Origin of the tool coordinate system relative to the flange coordinate system. X value \[mm] |
-| **Y** | [REAL](Reference-ElementaryDataTypes) |  | Origin of the tool coordinate system relative to the flange coordinate system. Y value \[mm] |
-| **Z** | [REAL](Reference-ElementaryDataTypes) |  | Origin of the tool coordinate system relative to the flange coordinate system. Z value \[mm] |
-| **Rx** | [REAL](Reference-ElementaryDataTypes) |  | Orientation of the tool coordinate system relative to the flange coordinate system RX value\[°] |
-| **Ry** | [REAL](Reference-ElementaryDataTypes) |  | Orientation of the tool coordinate system relative to the flange coordinate system RX value\[°] |
-| **Rz** | [REAL](Reference-ElementaryDataTypes) |  | Orientation of the tool coordinate system relative to the flange coordinate system RX value\[°] |
-| **LoadNo** | [USINT](Reference-ElementaryDataTypes) |  | Index of the payload Information of tool and workpiece weight, center of gravity and inertia |
+| Name | Type | Description |
+|---|---|---|
+| **Timestamp** | [IEC_TIMESTAMP](Structures-IEC_TIMESTAMP) | Timestamp |
+| **ID** | [USINT](Reference-ElementaryDataTypes) | Identification of physical tool Default: 0 |
+| **ExternalTCP** | [BOOL](Reference-ElementaryDataTypes) | True: Tool fixed False: Tool on flange |
+| **X** | [REAL](Reference-ElementaryDataTypes) | Origin of the tool coordinate system relative to the flange coordinate system. X value \[mm] |
+| **Y** | [REAL](Reference-ElementaryDataTypes) | Origin of the tool coordinate system relative to the flange coordinate system. Y value \[mm] |
+| **Z** | [REAL](Reference-ElementaryDataTypes) | Origin of the tool coordinate system relative to the flange coordinate system. Z value \[mm] |
+| **Rx** | [REAL](Reference-ElementaryDataTypes) | Orientation of the tool coordinate system relative to the flange coordinate system RX value\[°] |
+| **Ry** | [REAL](Reference-ElementaryDataTypes) | Orientation of the tool coordinate system relative to the flange coordinate system RX value\[°] |
+| **Rz** | [REAL](Reference-ElementaryDataTypes) | Orientation of the tool coordinate system relative to the flange coordinate system RX value\[°] |
+| **LoadNo** | [USINT](Reference-ElementaryDataTypes) | Index of the payload Information of tool and workpiece weight, center of gravity and inertia |
 
 ---
 

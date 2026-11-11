@@ -8,20 +8,20 @@
 
 ## Members
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **X** | [REAL](Reference-ElementaryDataTypes) |  | TCP Position on the X-Axis |
-| **Y** | [REAL](Reference-ElementaryDataTypes) |  | TCP Position on the Y-Axis |
-| **Z** | [REAL](Reference-ElementaryDataTypes) |  | TCP Position on the Z-Axis |
-| **Rx** | [REAL](Reference-ElementaryDataTypes) |  | Rotation around the X-Axis (RX) |
-| **Ry** | [REAL](Reference-ElementaryDataTypes) |  | Rotation around the Y-Axis (RY) |
-| **Rz** | [REAL](Reference-ElementaryDataTypes) |  | Rotation around the Z-Axis (RZ) |
-| **Config** | [ArmConfigParameter](Structures-ArmConfigParameter) |  | Configuration data of the robot (Config) |
-| **TurnNumber** | [TurnNumber](Structures-TurnNumber) |  | Turn number of the axes (TurnNumber) |
-| **E1** | [REAL](Reference-ElementaryDataTypes) |  | Position of first external axis |
-| **Active** | [BOOL](Reference-ElementaryDataTypes) |  | indicates that this optional parameter will be used |
-| **CoordinateSystem** | [RobotCoordinateSystemParameters](Structures-RobotCoordinateSystemParameters) |  | corresponding coordinate systems |
-| **CurrentCoordinateSystem** | [RobotCoordinateSystemParameters](Structures-RobotCoordinateSystemParameters) |  | Tool and frame currently used by the RC (bytes 36..37 of the optional cyclic Cartesian position) (ST-FIX F59: CoordinateSystem is the tool/frame of the returned position (bytes 34..35), the currently used tool/frame needs an own field (spec table 5-89, 6.1.6)) |
+| Name | Type | Description |
+|---|---|---|
+| **X** | [REAL](Reference-ElementaryDataTypes) | TCP Position on the X-Axis |
+| **Y** | [REAL](Reference-ElementaryDataTypes) | TCP Position on the Y-Axis |
+| **Z** | [REAL](Reference-ElementaryDataTypes) | TCP Position on the Z-Axis |
+| **Rx** | [REAL](Reference-ElementaryDataTypes) | Rotation around the X-Axis (RX) |
+| **Ry** | [REAL](Reference-ElementaryDataTypes) | Rotation around the Y-Axis (RY) |
+| **Rz** | [REAL](Reference-ElementaryDataTypes) | Rotation around the Z-Axis (RZ) |
+| **Config** | [ArmConfigParameter](Structures-ArmConfigParameter) | Configuration data of the robot (Config) |
+| **TurnNumber** | [TurnNumber](Structures-TurnNumber) | Turn number of the axes (TurnNumber) |
+| **E1** | [REAL](Reference-ElementaryDataTypes) | Position of first external axis |
+| **Active** | [BOOL](Reference-ElementaryDataTypes) | indicates that this optional parameter will be used |
+| **CoordinateSystem** | [RobotCoordinateSystemParameters](Structures-RobotCoordinateSystemParameters) | corresponding coordinate systems |
+| **CurrentCoordinateSystem** | [RobotCoordinateSystemParameters](Structures-RobotCoordinateSystemParameters) | Tool and frame currently used by the RC (bytes 36..37 of the optional cyclic Cartesian position) (ST-FIX F59: CoordinateSystem is the tool/frame of the returned position (bytes 34..35), the currently used tool/frame needs an own field (spec table 5-89, 6.1.6)) |
 
 ---
 

@@ -8,14 +8,14 @@
 
 ## Members
 
-| Name | Type<br>=&nbsp;default | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **X** | [REAL](Reference-ElementaryDataTypes) |  | TCP Position on the X-Axis |
-| **Y** | [REAL](Reference-ElementaryDataTypes) |  | TCP Position on the Y-Axis |
-| **Z** | [REAL](Reference-ElementaryDataTypes) |  | TCP Position on the Z-Axis |
-| **Rx** | [REAL](Reference-ElementaryDataTypes) |  | Rotation around the X-Axis (RX) |
-| **Ry** | [REAL](Reference-ElementaryDataTypes) |  | Rotation around the Y-Axis (RY) |
-| **Rz** | [REAL](Reference-ElementaryDataTypes) |  | Rotation around the Z-Axis (RZ) |
+| Name | Type | Description |
+|---|---|---|
+| **X** | [REAL](Reference-ElementaryDataTypes) | TCP Position on the X-Axis |
+| **Y** | [REAL](Reference-ElementaryDataTypes) | TCP Position on the Y-Axis |
+| **Z** | [REAL](Reference-ElementaryDataTypes) | TCP Position on the Z-Axis |
+| **Rx** | [REAL](Reference-ElementaryDataTypes) | Rotation around the X-Axis (RX) |
+| **Ry** | [REAL](Reference-ElementaryDataTypes) | Rotation around the Y-Axis (RY) |
+| **Rz** | [REAL](Reference-ElementaryDataTypes) | Rotation around the Z-Axis (RZ) |
 
 ---
 

@@ -8,13 +8,13 @@
 
 ## Members
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **Timestamp** | [IEC_TIMESTAMP](Structures-IEC_TIMESTAMP) |  | Timestamp |
-| **VelocityReference** | [REAL](Reference-ElementaryDataTypes) |  | Path velocity \[mm/s](tangent) at 100%<br>• &lt;0: (default) - Do not change values<br>• ≥0: Change values according to input value |
-| **AccelerationReference** | [REAL](Reference-ElementaryDataTypes) |  | Path acceleration \[mm/s2] at 100%<br>• &lt;0: (default) - Do not change values<br>• ≥0: Change values according to input value |
-| **DecelerationReference** | [REAL](Reference-ElementaryDataTypes) |  | Path deceleration \[mm/s2] at 100%<br>• &lt;0: (default) - Do not change values<br>• ≥0: Change values according to input value |
-| **JerkReference** | [REAL](Reference-ElementaryDataTypes) |  | Jerk \[mm/s3] at 100%<br>• &lt;0: (default) - Do not change values<br>• ≥0: Change values according to input value |
+| Name | Type | Description |
+|---|---|---|
+| **Timestamp** | [IEC_TIMESTAMP](Structures-IEC_TIMESTAMP) | Timestamp |
+| **VelocityReference** | [REAL](Reference-ElementaryDataTypes) | Path velocity \[mm/s](tangent) at 100%<br>• &lt;0: (default) - Do not change values<br>• ≥0: Change values according to input value |
+| **AccelerationReference** | [REAL](Reference-ElementaryDataTypes) | Path acceleration \[mm/s2] at 100%<br>• &lt;0: (default) - Do not change values<br>• ≥0: Change values according to input value |
+| **DecelerationReference** | [REAL](Reference-ElementaryDataTypes) | Path deceleration \[mm/s2] at 100%<br>• &lt;0: (default) - Do not change values<br>• ≥0: Change values according to input value |
+| **JerkReference** | [REAL](Reference-ElementaryDataTypes) | Jerk \[mm/s3] at 100%<br>• &lt;0: (default) - Do not change values<br>• ≥0: Change values according to input value |
 
 ## Used by
 

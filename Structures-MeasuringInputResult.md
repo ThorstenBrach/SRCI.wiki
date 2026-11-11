@@ -8,12 +8,12 @@
 
 ## Members
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **MeasuredCartesianPosition** | [RobotCartesianPosition](Structures-RobotCartesianPosition) |  | Measured robot position value at the rising edge of the digital input in selected coordinate systems (see input parameters ToolNo and FrameNo). |
-| **ToolNo** | [USINT](Reference-ElementaryDataTypes) |  | Index of tool of returned position<br>• 0: Flange<br>• 1..254: Tool frames |
-| **FrameNo** | [USINT](Reference-ElementaryDataTypes) |  | Index of frame of returned position<br>• 0: WCS<br>• 1..254: User frames |
-| **MeasuredJointPosition** | [RobotJointPosition](Structures-RobotJointPosition) |  | Measured robot position value at the rising edge of the digital input in Joint position. |
+| Name | Type | Description |
+|---|---|---|
+| **MeasuredCartesianPosition** | [RobotCartesianPosition](Structures-RobotCartesianPosition) | Measured robot position value at the rising edge of the digital input in selected coordinate systems (see input parameters ToolNo and FrameNo). |
+| **ToolNo** | [USINT](Reference-ElementaryDataTypes) | Index of tool of returned position<br>• 0: Flange<br>• 1..254: Tool frames |
+| **FrameNo** | [USINT](Reference-ElementaryDataTypes) | Index of frame of returned position<br>• 0: WCS<br>• 1..254: User frames |
+| **MeasuredJointPosition** | [RobotJointPosition](Structures-RobotJointPosition) | Measured robot position value at the rising edge of the digital input in Joint position. |
 
 ---
 

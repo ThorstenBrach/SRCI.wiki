@@ -8,12 +8,12 @@
 
 ## Members
 
-| &nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>=&nbsp;default | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **Tool** | [USINT](Reference-ElementaryDataTypes) |  | Ammount of unsynchronized tool data |
-| **Frame** | [USINT](Reference-ElementaryDataTypes) |  | Ammount of unsynchronized frame data |
-| **Load** | [USINT](Reference-ElementaryDataTypes) |  | Ammount of unsynchronized load data |
-| **WorkArea** | [USINT](Reference-ElementaryDataTypes) |  | Ammount of unsynchronized word areas |
+| Name | Type | Description |
+|---|---|---|
+| **Tool** | [USINT](Reference-ElementaryDataTypes) | Ammount of unsynchronized tool data |
+| **Frame** | [USINT](Reference-ElementaryDataTypes) | Ammount of unsynchronized frame data |
+| **Load** | [USINT](Reference-ElementaryDataTypes) | Ammount of unsynchronized load data |
+| **WorkArea** | [USINT](Reference-ElementaryDataTypes) | Ammount of unsynchronized word areas |
 
 ---
 

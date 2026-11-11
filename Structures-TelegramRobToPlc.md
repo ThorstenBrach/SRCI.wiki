@@ -8,12 +8,12 @@
 
 ## Members
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **Header** | [TelegramRobToPlcHeader](Structures-TelegramRobToPlcHeader) |  | Telegram Header |
-| **CyclicOptional** | [TelegramRobToPlcCyclicOptionalData](Structures-TelegramRobToPlcCyclicOptionalData) |  | Cyclic optional data |
-| **Sequence** | ARRAY[0..1] OF<br>[TelegramRobToPlcSequence](Structures-TelegramRobToPlcSequence) |  | Sequence Data |
-| **Footer** | [TelegramRobToPlcFooter](Structures-TelegramRobToPlcFooter) |  | Footer |
+| Name | Type | Description |
+|---|---|---|
+| **Header** | [TelegramRobToPlcHeader](Structures-TelegramRobToPlcHeader) | Telegram Header |
+| **CyclicOptional** | [TelegramRobToPlcCyclicOptionalData](Structures-TelegramRobToPlcCyclicOptionalData) | Cyclic optional data |
+| **Sequence** | ARRAY[0..1] OF<br>[TelegramRobToPlcSequence](Structures-TelegramRobToPlcSequence) | Sequence Data |
+| **Footer** | [TelegramRobToPlcFooter](Structures-TelegramRobToPlcFooter) | Footer |
 
 ---
 

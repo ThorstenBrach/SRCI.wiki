@@ -8,11 +8,11 @@
 
 ## Members
 
-| &nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **Shoulder** | [ArmConfigShoulder](Enumerations-ArmConfigShoulder)<br>= `USE_CONFIG`&nbsp;¹ |  | Configuration of shoulder |
-| **Elbow** | [ArmConfigElbow](Enumerations-ArmConfigElbow)<br>= `USE_CONFIG`&nbsp;¹ |  | Configuration of elbow |
-| **Wrist** | [ArmConfigWrist](Enumerations-ArmConfigWrist)<br>= `USE_CONFIG`&nbsp;¹ |  | Configuration of wrist |
+| Name | Type | Default | Description |
+|---|---|---|---|
+| **Shoulder** | [ArmConfigShoulder](Enumerations-ArmConfigShoulder) | `USE_CONFIG`¹ | Configuration of shoulder |
+| **Elbow** | [ArmConfigElbow](Enumerations-ArmConfigElbow) | `USE_CONFIG`¹ | Configuration of elbow |
+| **Wrist** | [ArmConfigWrist](Enumerations-ArmConfigWrist) | `USE_CONFIG`¹ | Configuration of wrist |
 
 ---
 

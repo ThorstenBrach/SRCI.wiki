@@ -14,8 +14,8 @@
 
 ## Members
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
+| Name | Type | Default | Description |
+|---|---|---|---|
 | **IsMoving** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 00: TRUE, when robot’s axes values change due to physical movement of axes |
 | **PrimarySequencePaused** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 01: TRUE, when move commands buffered by the primary sequence are currently not processed |
 | **InPrimaryPos** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 02: TRUE, when robot is moving in the primary sequence, FALSE when robot leaves its position by other means Switches back to TRUE in the following two scenarios: 1. During a change to the primary sequence the current TCP position is equal to<br>• position when the primary sequence was left<br>• target position of an interrupted move command of the primary sequence (see "ReturnToPrimary": "ReturnMode" "End position" chapter 6.3.11) 2. The primary sequence is active, and the buffer is empty while a new command is buffered by the primary sequence Independent of RA state |
@@ -24,8 +24,8 @@
 | **ErrorPending** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 05: Shows that an error acknowledgement by the client is necessary |
 | **RestartInProgress** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 06: RC is restarting |
 | **Enabled** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 07: RA power state |
-| **RaSequenceState** | [RaSequenceState](Enumerations-RaSequenceState)<br>= `IDLE`&nbsp;¹ |  | Bit 08 - 09: RA sequence states: Idle, Interrupt active, Axes controlled |
-| **OperationMode** | [OperationMode](Enumerations-OperationMode)<br>= `T1_LOCAL`&nbsp;¹ |  | Bit 10 - Bit 12: Operation Mode: T1 Local, T2 Local, Auto, Auto Ext, T1 Ext, T2 Ext |
+| **RaSequenceState** | [RaSequenceState](Enumerations-RaSequenceState) | `IDLE`¹ | Bit 08 - 09: RA sequence states: Idle, Interrupt active, Axes controlled |
+| **OperationMode** | [OperationMode](Enumerations-OperationMode) | `T1_LOCAL`¹ | Bit 10 - Bit 12: Operation Mode: T1 Local, T2 Local, Auto, Auto Ext, T1 Ext, T2 Ext |
 | **CollisionDetectedEnabled** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 13: TRUE, while CollisionDetection is enabled (see chapter 6.5.35) |
 | **CollisionDetected** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 14: TRUE, when a collision was detected while CollisionDetection is enabled |
 | **RestartRequested** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 15: TRUE, when the RC request a restart of the RCinduced through the functions "WriteRobotSWLimits" or "WriteSystemVariable" |

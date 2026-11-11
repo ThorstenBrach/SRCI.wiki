@@ -8,10 +8,10 @@
 
 ## Members
 
-| &nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **PlcToRob** | [AxesGroupCyclicOptionalDataPlcToRob](Structures-AxesGroupCyclicOptionalDataPlcToRob) |  | Optional cyclic data from PLC to Robot |
-| **RobToPlc** | [AxesGroupCyclicOptionalDataRobToPlc](Structures-AxesGroupCyclicOptionalDataRobToPlc) |  | Optional cyclic data from Robot to PLC |
+| Name | Type | Description |
+|---|---|---|
+| **PlcToRob** | [AxesGroupCyclicOptionalDataPlcToRob](Structures-AxesGroupCyclicOptionalDataPlcToRob) | Optional cyclic data from PLC to Robot |
+| **RobToPlc** | [AxesGroupCyclicOptionalDataRobToPlc](Structures-AxesGroupCyclicOptionalDataRobToPlc) | Optional cyclic data from Robot to PLC |
 
 ---
 

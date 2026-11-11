@@ -8,16 +8,16 @@
 
 ## Members
 
-| &nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp; | Type<br>=&nbsp;default | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **Bit00** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 00 : Not used |
-| **AxisE1** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 01 : External axis E1 - property depends of usage |
-| **AxisE2** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 02 : External axis E2 - property depends of usage |
-| **AxisE3** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 03 : External axis E3 - property depends of usage |
-| **AxisE4** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 04 : External axis E4 - property depends of usage |
-| **AxisE5** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 05 : External axis E5 - property depends of usage |
-| **AxisE6** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 06 : External axis E6 - property depends of usage |
-| **Bit07** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 00 : Not used |
+| Name | Type | Description |
+|---|---|---|
+| **Bit00** | [BOOL](Reference-ElementaryDataTypes) | Bit 00 : Not used |
+| **AxisE1** | [BOOL](Reference-ElementaryDataTypes) | Bit 01 : External axis E1 - property depends of usage |
+| **AxisE2** | [BOOL](Reference-ElementaryDataTypes) | Bit 02 : External axis E2 - property depends of usage |
+| **AxisE3** | [BOOL](Reference-ElementaryDataTypes) | Bit 03 : External axis E3 - property depends of usage |
+| **AxisE4** | [BOOL](Reference-ElementaryDataTypes) | Bit 04 : External axis E4 - property depends of usage |
+| **AxisE5** | [BOOL](Reference-ElementaryDataTypes) | Bit 05 : External axis E5 - property depends of usage |
+| **AxisE6** | [BOOL](Reference-ElementaryDataTypes) | Bit 06 : External axis E6 - property depends of usage |
+| **Bit07** | [BOOL](Reference-ElementaryDataTypes) | Bit 00 : Not used |
 
 ---
 

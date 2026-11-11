@@ -8,10 +8,10 @@
 
 ## Members
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
+| Name | Type | Default | Description |
+|---|---|---|---|
 | **UniqueID** | [UINT](Reference-ElementaryDataTypes) |  | Unique indentifier |
-| **State** | [ActiveCommandRegisterState](Enumerations-ActiveCommandRegisterState)<br>= `IS_FREE`&nbsp;¹ |  | State of the command entry |
+| **State** | [ActiveCommandRegisterState](Enumerations-ActiveCommandRegisterState) | `IS_FREE`¹ | State of the command entry |
 | **Command** | ARRAY[1..2] OF<br>[AxesGroupAcyclicAcrEntryCmdBuffer](Structures-AxesGroupAcyclicAcrEntryCmdBuffer) |  | Command data ( 1 = DataToSend 2 = DataInBuffer ) |
 | **Response** | ARRAY[1..2] OF<br>[AxesGroupAcyclicAcrEntryRspBuffer](Structures-AxesGroupAcyclicAcrEntryRspBuffer) |  | response data ( 1 = DataRecv 2 = DataInRecvBuffer ) |
 | **pCommandFB** | `POINTER TO RobotLibraryBaseFB` |  | Pointer to the corresponding command-FB to enable a callback mechanism |

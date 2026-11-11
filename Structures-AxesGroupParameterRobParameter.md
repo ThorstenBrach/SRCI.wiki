@@ -8,10 +8,10 @@
 
 ## Members
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>=&nbsp;default | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
+| Name | Type | Default | Description |
+|---|---|---|---|
 | **RobotName** | [STRING(20)](Reference-ElementaryDataTypes) |  | User defined robot name |
-| **LengthACR** | [UINT](Reference-ElementaryDataTypes)<br>= `50` |  | Returns a metric of how many CMDs it can receive and manage at the same time must be initialized with a value &gt; 3, because during the interface initialization at least 3 commands are executed after ReadRobotData command the value is set to the correct ACR length wich is supported by the RC. |
+| **LengthACR** | [UINT](Reference-ElementaryDataTypes) | `50` | Returns a metric of how many CMDs it can receive and manage at the same time must be initialized with a value &gt; 3, because during the interface initialization at least 3 commands are executed after ReadRobotData command the value is set to the correct ACR length wich is supported by the RC. |
 | **HighestToolIndex** | [USINT](Reference-ElementaryDataTypes) |  | Highest index of available tools on the RC. |
 | **HighestFrameIndex** | [USINT](Reference-ElementaryDataTypes) |  | Highest index of available frames on the RC. |
 | **HighestLoadIndex** | [USINT](Reference-ElementaryDataTypes) |  | Highest index of available loads on the RC. |

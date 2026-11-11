@@ -8,19 +8,19 @@
 
 ## Members
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
+| Name | Type | Default | Description |
+|---|---|---|---|
 | **Timestamp** | [IEC_TIMESTAMP](Structures-IEC_TIMESTAMP) |  | Timestamp |
-| **X** | [REAL](Reference-ElementaryDataTypes)<br>= `0` |  | Position of the center of gravity relative to the flange. X value \[mm] |
-| **Y** | [REAL](Reference-ElementaryDataTypes)<br>= `0` |  | Position of the center of gravity relative to the flange. Y value \[mm] |
-| **Z** | [REAL](Reference-ElementaryDataTypes)<br>= `0` |  | Position of the center of gravity relative to the flange. Z value \[mm] |
-| **Rx** | [REAL](Reference-ElementaryDataTypes)<br>= `0` |  | Orientation of the principal inertia axes relative to the flange. O Rx value \[°] |
-| **Ry** | [REAL](Reference-ElementaryDataTypes)<br>= `0` |  | Ry value \[°] |
-| **Rz** | [REAL](Reference-ElementaryDataTypes)<br>= `0` |  | Rz value \[°] |
-| **Mass** | [REAL](Reference-ElementaryDataTypes)<br>= `0` |  | The mass of the tool and workpiece being gripped. \[kg] |
-| **Ix** | [REAL](Reference-ElementaryDataTypes)<br>= `0` |  | The moment of inertia of the load around the resulting inertia X-Axis \[kg/m²] |
-| **Iy** | [REAL](Reference-ElementaryDataTypes)<br>= `0` |  | The moment of inertia of the load around the resulting inertia y-axis \[kg/m²] |
-| **Iz** | [REAL](Reference-ElementaryDataTypes)<br>= `0` |  | The moment of inertia of the load around the resulting inertia z-axis \[kg/m²] |
+| **X** | [REAL](Reference-ElementaryDataTypes) | `0` | Position of the center of gravity relative to the flange. X value \[mm] |
+| **Y** | [REAL](Reference-ElementaryDataTypes) | `0` | Position of the center of gravity relative to the flange. Y value \[mm] |
+| **Z** | [REAL](Reference-ElementaryDataTypes) | `0` | Position of the center of gravity relative to the flange. Z value \[mm] |
+| **Rx** | [REAL](Reference-ElementaryDataTypes) | `0` | Orientation of the principal inertia axes relative to the flange. O Rx value \[°] |
+| **Ry** | [REAL](Reference-ElementaryDataTypes) | `0` | Ry value \[°] |
+| **Rz** | [REAL](Reference-ElementaryDataTypes) | `0` | Rz value \[°] |
+| **Mass** | [REAL](Reference-ElementaryDataTypes) | `0` | The mass of the tool and workpiece being gripped. \[kg] |
+| **Ix** | [REAL](Reference-ElementaryDataTypes) | `0` | The moment of inertia of the load around the resulting inertia X-Axis \[kg/m²] |
+| **Iy** | [REAL](Reference-ElementaryDataTypes) | `0` | The moment of inertia of the load around the resulting inertia y-axis \[kg/m²] |
+| **Iz** | [REAL](Reference-ElementaryDataTypes) | `0` | The moment of inertia of the load around the resulting inertia z-axis \[kg/m²] |
 
 ---
 

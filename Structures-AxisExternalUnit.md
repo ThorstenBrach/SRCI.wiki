@@ -8,14 +8,14 @@
 
 ## Members
 
-| Name | Type<br>=&nbsp;default | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **E1** | [AxisUnit](Enumerations-AxisUnit)<br>= `DEG`&nbsp;¹ |  | External Axis 1 used |
-| **E2** | [AxisUnit](Enumerations-AxisUnit)<br>= `DEG`&nbsp;¹ |  | External Axis 2 used |
-| **E3** | [AxisUnit](Enumerations-AxisUnit)<br>= `DEG`&nbsp;¹ |  | External Axis 3 used |
-| **E4** | [AxisUnit](Enumerations-AxisUnit)<br>= `DEG`&nbsp;¹ |  | External Axis 4 used |
-| **E5** | [AxisUnit](Enumerations-AxisUnit)<br>= `DEG`&nbsp;¹ |  | External Axis 5 used |
-| **E6** | [AxisUnit](Enumerations-AxisUnit)<br>= `DEG`&nbsp;¹ |  | External Axis 6 used |
+| Name | Type | Default | Description |
+|---|---|---|---|
+| **E1** | [AxisUnit](Enumerations-AxisUnit) | `DEG`¹ | External Axis 1 used |
+| **E2** | [AxisUnit](Enumerations-AxisUnit) | `DEG`¹ | External Axis 2 used |
+| **E3** | [AxisUnit](Enumerations-AxisUnit) | `DEG`¹ | External Axis 3 used |
+| **E4** | [AxisUnit](Enumerations-AxisUnit) | `DEG`¹ | External Axis 4 used |
+| **E5** | [AxisUnit](Enumerations-AxisUnit) | `DEG`¹ | External Axis 5 used |
+| **E6** | [AxisUnit](Enumerations-AxisUnit) | `DEG`¹ | External Axis 6 used |
 
 ---
 

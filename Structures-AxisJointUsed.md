@@ -8,14 +8,14 @@
 
 ## Members
 
-| Name | Type<br>=&nbsp;default | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **J1** | [BOOL](Reference-ElementaryDataTypes) |  | Joint Axis 1 used |
-| **J2** | [BOOL](Reference-ElementaryDataTypes) |  | Joint Axis 2 used |
-| **J3** | [BOOL](Reference-ElementaryDataTypes) |  | Joint Axis 3 used |
-| **J4** | [BOOL](Reference-ElementaryDataTypes) |  | Joint Axis 4 used |
-| **J5** | [BOOL](Reference-ElementaryDataTypes) |  | Joint Axis 5 used |
-| **J6** | [BOOL](Reference-ElementaryDataTypes) |  | Joint Axis 6 used |
+| Name | Type | Description |
+|---|---|---|
+| **J1** | [BOOL](Reference-ElementaryDataTypes) | Joint Axis 1 used |
+| **J2** | [BOOL](Reference-ElementaryDataTypes) | Joint Axis 2 used |
+| **J3** | [BOOL](Reference-ElementaryDataTypes) | Joint Axis 3 used |
+| **J4** | [BOOL](Reference-ElementaryDataTypes) | Joint Axis 4 used |
+| **J5** | [BOOL](Reference-ElementaryDataTypes) | Joint Axis 5 used |
+| **J6** | [BOOL](Reference-ElementaryDataTypes) | Joint Axis 6 used |
 
 ---
 

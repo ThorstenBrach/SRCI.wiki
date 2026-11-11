@@ -8,10 +8,10 @@
 
 ## Members
 
-| Name | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **Plc** | [AxesGroupParameterPlc](Structures-AxesGroupParameterPlc) |  | PLC specific data |
-| **Rob** | [AxesGroupParameterRob](Structures-AxesGroupParameterRob) |  | RC data read by the function "ReadRobotData" (see chapter 6.1.2) |
+| Name | Type | Description |
+|---|---|---|
+| **Plc** | [AxesGroupParameterPlc](Structures-AxesGroupParameterPlc) | PLC specific data |
+| **Rob** | [AxesGroupParameterRob](Structures-AxesGroupParameterRob) | RC data read by the function "ReadRobotData" (see chapter 6.1.2) |
 
 ---
 

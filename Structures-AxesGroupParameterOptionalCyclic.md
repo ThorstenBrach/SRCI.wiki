@@ -8,10 +8,10 @@
 
 ## Members
 
-| &nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **PlcToRob** | [AxesGroupParameterOptionalCyclicPlcToRob](Structures-AxesGroupParameterOptionalCyclicPlcToRob) |  | Configuration of optional cyclic data send to the Robot |
-| **RobToPlc** | [AxesGroupParameterOptionalCyclicRobToPlc](Structures-AxesGroupParameterOptionalCyclicRobToPlc) |  | Configuration of optional cyclic data received from the Robot |
+| Name | Type | Description |
+|---|---|---|
+| **PlcToRob** | [AxesGroupParameterOptionalCyclicPlcToRob](Structures-AxesGroupParameterOptionalCyclicPlcToRob) | Configuration of optional cyclic data send to the Robot |
+| **RobToPlc** | [AxesGroupParameterOptionalCyclicRobToPlc](Structures-AxesGroupParameterOptionalCyclicRobToPlc) | Configuration of optional cyclic data received from the Robot |
 
 ---
 

@@ -49,71 +49,71 @@ a trigger action was started.
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_MoveSuperImposedFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text and in Python (`MC_MoveSuperImposedFB().ParCmd.…`). Default: the start value of the block (¹ an enumeration without initial value starts with its value 0). <sup>M</sup> / <sup>O</sup> after the name: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **Execute** | [BOOL](Reference-ElementaryDataTypes) | M | Start of the command at the rising edge |
-| **Name** | [STRING(80)](Reference-ElementaryDataTypes) | M | User defined command name |
-| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode)<br>= `SEQUENCE_PRIMARY` |  | Execution Mode |
-| **Priority** | [PriorityLevel](Enumerations-PriorityLevel)<br>= `NORMAL` |  | Priority |
-| **ProcessingMode** | [ProcessingMode](Enumerations-ProcessingMode)<br>= `PARALLEL` | M | Processing Mode |
+| Name | Type | Default | Description |
+|---|---|---|---|
+| **Execute**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) |  | Start of the command at the rising edge |
+| **Name**&nbsp;<sup>M</sup> | [STRING(80)](Reference-ElementaryDataTypes) |  | User defined command name |
+| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode) | `SEQUENCE_PRIMARY` | Execution Mode |
+| **Priority** | [PriorityLevel](Enumerations-PriorityLevel) | `NORMAL` | Priority |
+| **ProcessingMode**&nbsp;<sup>M</sup> | [ProcessingMode](Enumerations-ProcessingMode) | `PARALLEL` | Processing Mode |
 | **ParCmd** | [MoveSuperImposedParCmd](FunctionBlocks-SuperImposing-MC_MoveSuperImposedFB#movesuperimposedparcmd) |  | Parameters of the command, see [ParCmd](#movesuperimposedparcmd) |
 
 ### In-outs
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **AxesGroup** | [AxesGroup](Structures-AxesGroup) | M | Robot assignment of function |
+| Name | Type | Description |
+|---|---|---|
+| **AxesGroup**&nbsp;<sup>M</sup> | [AxesGroup](Structures-AxesGroup) | Robot assignment of function |
 
 ### Outputs
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **Done** | [BOOL](Reference-ElementaryDataTypes) |  | The command has been completed successfully |
-| **Busy** | [BOOL](Reference-ElementaryDataTypes) | M | FB is being processed |
-| **CommandBuffered** | [BOOL](Reference-ElementaryDataTypes) | M | Command is transferred and confirmed by the RC |
-| **Active** | [BOOL](Reference-ElementaryDataTypes) | M | The command takes control of the motion of the according axis group |
-| **ParameterAccepted** | [BOOL](Reference-ElementaryDataTypes) | M | Receiving of input parameter values has been acknowledged by RC |
-| **OutCmd** | [MoveSuperImposedOutCmd](FunctionBlocks-SuperImposing-MC_MoveSuperImposedFB#movesuperimposedoutcmd) |  | Results of the command, see [OutCmd](#movesuperimposedoutcmd) |
-| **Error** | [BOOL](Reference-ElementaryDataTypes) | M | An error occurred during the execution of the command |
-| **ErrorID** | [WORD](Reference-ElementaryDataTypes) |  | ErrorID reported by RC for error identification according to Table 7-1 |
-| **ErrorIdEnum** | [RobotLibraryErrorIdEnum](Enumerations-RobotLibraryErrorIdEnum) |  |  |
-| **ErrorAddTxt** | [STRING(40)](Reference-ElementaryDataTypes) |  |  |
-| **WarningID** | [WORD](Reference-ElementaryDataTypes) |  | WarningID for warning identification reported during execution of command according to Table 7-3 |
-| **WarningIdEnum** | [RobotLibraryWarningIdEnum](Enumerations-RobotLibraryWarningIdEnum) |  |  |
-| **InfoID** | [WORD](Reference-ElementaryDataTypes) |  | InfoID for info identification reported during execution of command according to Table 7-5 |
-| **InfoIdEnum** | [RobotLibraryInfoIdEnum](Enumerations-RobotLibraryInfoIdEnum) |  |  |
+| Name | Type | Description |
+|---|---|---|
+| **Done** | [BOOL](Reference-ElementaryDataTypes) | The command has been completed successfully |
+| **Busy**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | FB is being processed |
+| **CommandBuffered**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | Command is transferred and confirmed by the RC |
+| **Active**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | The command takes control of the motion of the according axis group |
+| **ParameterAccepted**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | Receiving of input parameter values has been acknowledged by RC |
+| **OutCmd** | [MoveSuperImposedOutCmd](FunctionBlocks-SuperImposing-MC_MoveSuperImposedFB#movesuperimposedoutcmd) | Results of the command, see [OutCmd](#movesuperimposedoutcmd) |
+| **Error**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | An error occurred during the execution of the command |
+| **ErrorID** | [WORD](Reference-ElementaryDataTypes) | ErrorID reported by RC for error identification according to Table 7-1 |
+| **ErrorIdEnum** | [RobotLibraryErrorIdEnum](Enumerations-RobotLibraryErrorIdEnum) |  |
+| **ErrorAddTxt** | [STRING(40)](Reference-ElementaryDataTypes) |  |
+| **WarningID** | [WORD](Reference-ElementaryDataTypes) | WarningID for warning identification reported during execution of command according to Table 7-3 |
+| **WarningIdEnum** | [RobotLibraryWarningIdEnum](Enumerations-RobotLibraryWarningIdEnum) |  |
+| **InfoID** | [WORD](Reference-ElementaryDataTypes) | InfoID for info identification reported during execution of command according to Table 7-5 |
+| **InfoIdEnum** | [RobotLibraryInfoIdEnum](Enumerations-RobotLibraryInfoIdEnum) |  |
 
 <a id="movesuperimposedparcmd"></a>
 
 ### ParCmd: MoveSuperImposedParCmd
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **Offset** | [RobotCartesianPosition](Structures-RobotCartesianPosition) | M | Additional distance and orientation for superimposed positioning: |
-| **ReferenceType** | [ReferenceType](Enumerations-ReferenceType)<br>= `TOOL`&nbsp;¹ | M | Defines type of reference coordinate system of the offset position. |
-| **VelocityDiffRate** | [REAL](Reference-ElementaryDataTypes) | M | Value of the maximum velocity difference of the additional motion (not necessary reached).<br>• &gt; 0% Use specified value.<br>• ≤ 0% Use the velocity defined by the move command that is superimposed. If no motion is active, use internal minimal velocity. (default) See chapter 5.5.7 Robot dynamics |
-| **AccelerationDiffRate** | [REAL](Reference-ElementaryDataTypes) | M | Value of the maximum acceleration difference of the additional motion (not necessary reached).<br>• &lt;0% Use default acceleration (default)<br>• 0% Use internal minimal acceleration<br>• 100% Use maximal reference acceleration See chapter 5.5.7 Robot dynamics |
-| **DecelerationDiffRate** | [REAL](Reference-ElementaryDataTypes) | O | Value of the maximum deceleration difference of the additional motion (not necessary reached).<br>• &lt;0% Use default deceleration (default)<br>• 0% Use internal minimal deceleration<br>• 100% Use maximal reference deceleration See chapter 5.5.7 Robot dynamics |
-| **JerkDiffRate** | [REAL](Reference-ElementaryDataTypes) | O | Value of the maximum jerk difference of the additional motion (not necessary reached).<br>• &lt;0% Use default jerk (default)<br>• 0% Use internal minimal jerk<br>• 100% Use maximal reference jerk See chapter 5.5.7 Robot dynamics |
-| **ToolNo** | [USINT](Reference-ElementaryDataTypes) | M | Index of tool<br>• 0: Flange (default)<br>• 1..254: Tool frames |
-| **FrameNo** | [USINT](Reference-ElementaryDataTypes) | M | Index of frame<br>• 0: WCS (default)<br>• 1..254: User frames |
-| **ListenerID** | [SINT](Reference-ElementaryDataTypes) | M | ID of the trigger function that may be triggered:<br>• 0: Immediately (default) - Start executing this function immediately.<br>• &gt;0: Trigger               - Start executing when the trigger function with the identical positive EmitterID is called<br>• Stop executing when the trigger function with the identical negative EmitterID is called. For more information see chapter 5.5.12.4. |
+| Name | Type | Default | Description |
+|---|---|---|---|
+| **Offset**&nbsp;<sup>M</sup> | [RobotCartesianPosition](Structures-RobotCartesianPosition) |  | Additional distance and orientation for superimposed positioning: |
+| **ReferenceType**&nbsp;<sup>M</sup> | [ReferenceType](Enumerations-ReferenceType) | `TOOL`¹ | Defines type of reference coordinate system of the offset position. |
+| **VelocityDiffRate**&nbsp;<sup>M</sup> | [REAL](Reference-ElementaryDataTypes) |  | Value of the maximum velocity difference of the additional motion (not necessary reached).<br>• &gt; 0% Use specified value.<br>• ≤ 0% Use the velocity defined by the move command that is superimposed. If no motion is active, use internal minimal velocity. (default) See chapter 5.5.7 Robot dynamics |
+| **AccelerationDiffRate**&nbsp;<sup>M</sup> | [REAL](Reference-ElementaryDataTypes) |  | Value of the maximum acceleration difference of the additional motion (not necessary reached).<br>• &lt;0% Use default acceleration (default)<br>• 0% Use internal minimal acceleration<br>• 100% Use maximal reference acceleration See chapter 5.5.7 Robot dynamics |
+| **DecelerationDiffRate**&nbsp;<sup>O</sup> | [REAL](Reference-ElementaryDataTypes) |  | Value of the maximum deceleration difference of the additional motion (not necessary reached).<br>• &lt;0% Use default deceleration (default)<br>• 0% Use internal minimal deceleration<br>• 100% Use maximal reference deceleration See chapter 5.5.7 Robot dynamics |
+| **JerkDiffRate**&nbsp;<sup>O</sup> | [REAL](Reference-ElementaryDataTypes) |  | Value of the maximum jerk difference of the additional motion (not necessary reached).<br>• &lt;0% Use default jerk (default)<br>• 0% Use internal minimal jerk<br>• 100% Use maximal reference jerk See chapter 5.5.7 Robot dynamics |
+| **ToolNo**&nbsp;<sup>M</sup> | [USINT](Reference-ElementaryDataTypes) |  | Index of tool<br>• 0: Flange (default)<br>• 1..254: Tool frames |
+| **FrameNo**&nbsp;<sup>M</sup> | [USINT](Reference-ElementaryDataTypes) |  | Index of frame<br>• 0: WCS (default)<br>• 1..254: User frames |
+| **ListenerID**&nbsp;<sup>M</sup> | [SINT](Reference-ElementaryDataTypes) |  | ID of the trigger function that may be triggered:<br>• 0: Immediately (default) - Start executing this function immediately.<br>• &gt;0: Trigger               - Start executing when the trigger function with the identical positive EmitterID is called<br>• Stop executing when the trigger function with the identical negative EmitterID is called. For more information see chapter 5.5.12.4. |
 | **EmitterID** | ARRAY[0..3] OF<br>[SINT](Reference-ElementaryDataTypes) |  | ID of Action that will be executed when this command is active<br>• &gt;0: Start Action - Start executing the Action function with the identical ListenerID.<br>• &lt;0: Stop Action  -  Stop executing the Action function with the identical ListenerID.<br>• 0: No trigger (default)-  If no EmitterID is defined, the function will not trigger any Action during its execution For more information see section Triggers of this chapter or chapter 5.5.12.4. |
 
 <a id="movesuperimposedoutcmd"></a>
 
 ### OutCmd: MoveSuperImposedOutCmd
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **RemainingDistance** | [REAL](Reference-ElementaryDataTypes) | O | Distance-to-go of the current job.<br>• -1: No valid value because move command is not yet active (valid values are pending) or not supported by RC<br>• &gt;0: Actual distance between current and target position<br>• 0: Target position reached |
-| **Progress** | [REAL](Reference-ElementaryDataTypes) | O | Percentage of already traversed distance of current job. If not supported : • -1 |
-| **OriginID** | [DINT](Reference-ElementaryDataTypes) | M | Unique system-generated ID of the "Action" when the function is triggered.<br>• &gt;0: The "Action" is started by the trigger function with identical FollowID.<br>• &lt;0: The "Action" is stopped by the trigger function with identical FollowID. For more information see chapter 5.5.12.4 EmitterID, ListenerID, FollowID and OriginID |
-| **InvocationCounter** | [USINT](Reference-ElementaryDataTypes) | M | Relates to ListenerID &gt;0 Number of successful trigger -based command invocations For more information refer to chapter 5.5.12.4. |
+| Name | Type | Description |
+|---|---|---|
+| **RemainingDistance**&nbsp;<sup>O</sup> | [REAL](Reference-ElementaryDataTypes) | Distance-to-go of the current job.<br>• -1: No valid value because move command is not yet active (valid values are pending) or not supported by RC<br>• &gt;0: Actual distance between current and target position<br>• 0: Target position reached |
+| **Progress**&nbsp;<sup>O</sup> | [REAL](Reference-ElementaryDataTypes) | Percentage of already traversed distance of current job. If not supported : • -1 |
+| **OriginID**&nbsp;<sup>M</sup> | [DINT](Reference-ElementaryDataTypes) | Unique system-generated ID of the "Action" when the function is triggered.<br>• &gt;0: The "Action" is started by the trigger function with identical FollowID.<br>• &lt;0: The "Action" is stopped by the trigger function with identical FollowID. For more information see chapter 5.5.12.4 EmitterID, ListenerID, FollowID and OriginID |
+| **InvocationCounter**&nbsp;<sup>M</sup> | [USINT](Reference-ElementaryDataTypes) | Relates to ListenerID &gt;0 Number of successful trigger -based command invocations For more information refer to chapter 5.5.12.4. |
 
 <details><summary>Internal interface</summary>
 

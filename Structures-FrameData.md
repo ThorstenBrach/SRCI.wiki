@@ -8,16 +8,16 @@
 
 ## Members
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
+| Name | Type | Default | Description |
+|---|---|---|---|
 | **Timestamp** | [IEC_TIMESTAMP](Structures-IEC_TIMESTAMP) |  | Timestamp |
 | **ReferenceFrame** | [USINT](Reference-ElementaryDataTypes) |  | Frame to which the shifting and rotation is relative M |
-| **X** | [REAL](Reference-ElementaryDataTypes)<br>= `0` |  | Origin of the coordinate system relative to the BCS/WCS/UCS X value \[mm] |
-| **Y** | [REAL](Reference-ElementaryDataTypes)<br>= `0` |  | Origin of the coordinate system relative to the BCS/WCS/UCS Y value \[mm] |
-| **Z** | [REAL](Reference-ElementaryDataTypes)<br>= `0` |  | Origin of the coordinate system relative to the BCS/WCS/UCS Z value \[mm] |
-| **Rx** | [REAL](Reference-ElementaryDataTypes)<br>= `0` |  | Orientation of the coordinate system relative to the BCS/WCS/UCS Rx value \[°] |
-| **Ry** | [REAL](Reference-ElementaryDataTypes)<br>= `0` |  | Rx value \[°] |
-| **Rz** | [REAL](Reference-ElementaryDataTypes)<br>= `0` |  | Rx value \[°] |
+| **X** | [REAL](Reference-ElementaryDataTypes) | `0` | Origin of the coordinate system relative to the BCS/WCS/UCS X value \[mm] |
+| **Y** | [REAL](Reference-ElementaryDataTypes) | `0` | Origin of the coordinate system relative to the BCS/WCS/UCS Y value \[mm] |
+| **Z** | [REAL](Reference-ElementaryDataTypes) | `0` | Origin of the coordinate system relative to the BCS/WCS/UCS Z value \[mm] |
+| **Rx** | [REAL](Reference-ElementaryDataTypes) | `0` | Orientation of the coordinate system relative to the BCS/WCS/UCS Rx value \[°] |
+| **Ry** | [REAL](Reference-ElementaryDataTypes) | `0` | Rx value \[°] |
+| **Rz** | [REAL](Reference-ElementaryDataTypes) | `0` | Rx value \[°] |
 
 ---
 

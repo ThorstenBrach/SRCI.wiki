@@ -8,14 +8,14 @@
 
 ## Members
 
-| Name | Type<br>=&nbsp;default | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **E1** | [BOOL](Reference-ElementaryDataTypes) |  | External Axis 1 used |
-| **E2** | [BOOL](Reference-ElementaryDataTypes) |  | External Axis 2 used |
-| **E3** | [BOOL](Reference-ElementaryDataTypes) |  | External Axis 3 used |
-| **E4** | [BOOL](Reference-ElementaryDataTypes) |  | External Axis 4 used |
-| **E5** | [BOOL](Reference-ElementaryDataTypes) |  | External Axis 5 used |
-| **E6** | [BOOL](Reference-ElementaryDataTypes) |  | External Axis 6 used |
+| Name | Type | Description |
+|---|---|---|
+| **E1** | [BOOL](Reference-ElementaryDataTypes) | External Axis 1 used |
+| **E2** | [BOOL](Reference-ElementaryDataTypes) | External Axis 2 used |
+| **E3** | [BOOL](Reference-ElementaryDataTypes) | External Axis 3 used |
+| **E4** | [BOOL](Reference-ElementaryDataTypes) | External Axis 4 used |
+| **E5** | [BOOL](Reference-ElementaryDataTypes) | External Axis 5 used |
+| **E6** | [BOOL](Reference-ElementaryDataTypes) | External Axis 6 used |
 
 ---
 

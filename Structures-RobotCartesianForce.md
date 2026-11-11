@@ -8,20 +8,20 @@
 
 ## Members
 
-| Name | Type<br>=&nbsp;default | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **X** | [REAL](Reference-ElementaryDataTypes) |  | Force on the X-Axis |
-| **Y** | [REAL](Reference-ElementaryDataTypes) |  | Force on the Y-Axis |
-| **Z** | [REAL](Reference-ElementaryDataTypes) |  | Force on the Z-Axis |
-| **Rx** | [REAL](Reference-ElementaryDataTypes) |  | Force around the X-Axis (RX) |
-| **Ry** | [REAL](Reference-ElementaryDataTypes) |  | Force around the Y-Axis (RY) |
-| **Rz** | [REAL](Reference-ElementaryDataTypes) |  | Force around the Z-Axis (RZ) |
-| **E1** | [REAL](Reference-ElementaryDataTypes) |  | Force of first external axis |
-| **E2** | [REAL](Reference-ElementaryDataTypes) |  | Force of second external axis |
-| **E3** | [REAL](Reference-ElementaryDataTypes) |  | Force of third external axis |
-| **E4** | [REAL](Reference-ElementaryDataTypes) |  | Force of fourth external axis |
-| **E5** | [REAL](Reference-ElementaryDataTypes) |  | Force of fifth external axis |
-| **E6** | [REAL](Reference-ElementaryDataTypes) |  | Force of sixth external axis |
+| Name | Type | Description |
+|---|---|---|
+| **X** | [REAL](Reference-ElementaryDataTypes) | Force on the X-Axis |
+| **Y** | [REAL](Reference-ElementaryDataTypes) | Force on the Y-Axis |
+| **Z** | [REAL](Reference-ElementaryDataTypes) | Force on the Z-Axis |
+| **Rx** | [REAL](Reference-ElementaryDataTypes) | Force around the X-Axis (RX) |
+| **Ry** | [REAL](Reference-ElementaryDataTypes) | Force around the Y-Axis (RY) |
+| **Rz** | [REAL](Reference-ElementaryDataTypes) | Force around the Z-Axis (RZ) |
+| **E1** | [REAL](Reference-ElementaryDataTypes) | Force of first external axis |
+| **E2** | [REAL](Reference-ElementaryDataTypes) | Force of second external axis |
+| **E3** | [REAL](Reference-ElementaryDataTypes) | Force of third external axis |
+| **E4** | [REAL](Reference-ElementaryDataTypes) | Force of fourth external axis |
+| **E5** | [REAL](Reference-ElementaryDataTypes) | Force of fifth external axis |
+| **E6** | [REAL](Reference-ElementaryDataTypes) | Force of sixth external axis |
 
 ---
 

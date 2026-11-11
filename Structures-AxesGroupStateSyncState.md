@@ -8,24 +8,24 @@
 
 ## Members
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>=&nbsp;default | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **Tool** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 00: Tool |
-| **Frame** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 01: Frame |
-| **Load** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 02: Load |
-| **WorkArea** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 03: WorkArea |
-| **SwLimits** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 04: SwLimits |
-| **DefaultDynamics** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 05: DefaultDynamics |
-| **ReferenceDynamics** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 06: ReferenceDynamics |
-| **Bit07** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 07: |
-| **Bit08** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 08: |
-| **Bit09** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 09: |
-| **Bit10** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 10: |
-| **Bit11** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 11: |
-| **Bit12** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 12: |
-| **Bit13** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 13: |
-| **Bit14** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 14: |
-| **Bit15** | [BOOL](Reference-ElementaryDataTypes) |  | Bit 15: |
+| Name | Type | Description |
+|---|---|---|
+| **Tool** | [BOOL](Reference-ElementaryDataTypes) | Bit 00: Tool |
+| **Frame** | [BOOL](Reference-ElementaryDataTypes) | Bit 01: Frame |
+| **Load** | [BOOL](Reference-ElementaryDataTypes) | Bit 02: Load |
+| **WorkArea** | [BOOL](Reference-ElementaryDataTypes) | Bit 03: WorkArea |
+| **SwLimits** | [BOOL](Reference-ElementaryDataTypes) | Bit 04: SwLimits |
+| **DefaultDynamics** | [BOOL](Reference-ElementaryDataTypes) | Bit 05: DefaultDynamics |
+| **ReferenceDynamics** | [BOOL](Reference-ElementaryDataTypes) | Bit 06: ReferenceDynamics |
+| **Bit07** | [BOOL](Reference-ElementaryDataTypes) | Bit 07: |
+| **Bit08** | [BOOL](Reference-ElementaryDataTypes) | Bit 08: |
+| **Bit09** | [BOOL](Reference-ElementaryDataTypes) | Bit 09: |
+| **Bit10** | [BOOL](Reference-ElementaryDataTypes) | Bit 10: |
+| **Bit11** | [BOOL](Reference-ElementaryDataTypes) | Bit 11: |
+| **Bit12** | [BOOL](Reference-ElementaryDataTypes) | Bit 12: |
+| **Bit13** | [BOOL](Reference-ElementaryDataTypes) | Bit 13: |
+| **Bit14** | [BOOL](Reference-ElementaryDataTypes) | Bit 14: |
+| **Bit15** | [BOOL](Reference-ElementaryDataTypes) | Bit 15: |
 
 ---
 

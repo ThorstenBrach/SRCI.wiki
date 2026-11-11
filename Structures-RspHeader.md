@@ -8,11 +8,11 @@
 
 ## Members
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
+| Name | Type | Default | Description |
+|---|---|---|---|
 | **ParSeq** | [USINT](Reference-ElementaryDataTypes) |  | Parameter Sequence, used to identify sets of CMD parameter - For more information see chapter 5.6.4 |
-| **State** | [CmdMessageState](Enumerations-CmdMessageState)<br>= `EMPTY`&nbsp;¹ |  | Actual state of the command - For more information and examples, see chapter 5.6.3.2 |
-| **AlarmMessageSeverity** | [Severity](Enumerations-Severity)<br>= `DEACTIVATE`&nbsp;¹ |  | Severity of returned message according to .Table 5-47. |
+| **State** | [CmdMessageState](Enumerations-CmdMessageState) | `EMPTY`¹ | Actual state of the command - For more information and examples, see chapter 5.6.3.2 |
+| **AlarmMessageSeverity** | [Severity](Enumerations-Severity) | `DEACTIVATE`¹ | Severity of returned message according to .Table 5-47. |
 | **AlarmMessageCode** | [UINT](Reference-ElementaryDataTypes) |  | Message code for error/warning/info identification reported during execution of command according to<br>• Error: Table 7-1<br>• Warning: Table 7-3<br>• Info: Table 7-5 |
 
 ---

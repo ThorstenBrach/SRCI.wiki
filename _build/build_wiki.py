@@ -173,12 +173,10 @@ def plain(md: str) -> str:
 def header(title: str, width: float) -> str:
     """Column title padded with non-breaking spaces on both sides of its longest line, so that the
     column gets its width without an extra (empty) header line."""
-    lines = title.split("<br>")
-    longest = max(range(len(lines)), key=lambda i: text_px(f"**{lines[i]}**"))
-    pad = max(0, round((width - text_px(f"**{lines[longest]}**")) / NBSP_PX))
-    left = pad // 2
-    lines[longest] = "&nbsp;" * left + lines[longest] + "&nbsp;" * (pad - left)
-    return "<br>".join(lines)
+    # The padding made the columns too wide in the narrow wiki content area (next to the sidebar),
+    # so the description got squeezed. The browser's own table layout does better: one-line titles
+    # without padding.
+    return title.replace("<br>", " ")
 
 
 class Columns:
@@ -565,17 +563,18 @@ class Wiki:
             return f"Results of the command, see [OutCmd](#{t.name.lower()})"
         return cell(v.doc)
 
-    PARAM_COLS = ["name", "type", "mo", "description"]
-    PARAM_TITLES = {"name": "Name", "type": "Type<br>=&nbsp;default", "mo": "M/O", "description": "Description"}
+    PARAM_COLS = ["name", "type", "default", "description"]
+    PARAM_TITLES = {"name": "Name", "type": "Type", "default": "Default", "description": "Description"}
 
     def param_rows(self, vs: list[Var], mo: dict[str, str], defaults: bool = True, member: bool = False) -> list[dict[str, str]]:
         rows = []
         for v in vs:
+            m = mo.get(v.name, "")
             rows.append(
                 {
-                    "name": f"**{v.name}**",
-                    "type": self.type_link(v.type) + (f"<br>= {d}" if defaults and (d := self.default(v)) else ""),
-                    "mo": mo.get(v.name, ""),
+                    "name": f"**{v.name}**" + (f"&nbsp;<sup>{m}</sup>" if m else ""),
+                    "type": self.type_link(v.type),
+                    "default": (self.default(v) if defaults else "").replace("&nbsp;", ""),
                     "description": cell(v.doc) if member else self.var_doc(v),
                 }
             )
@@ -587,11 +586,11 @@ class Wiki:
             cols.see("type", r["type"])
 
     def table(self, rows: list[dict[str, str]], widths: dict[str, float]) -> list[str]:
-        cols = self.PARAM_COLS
-        align = {"mo": ":-:"}
+        # the default column only where a row has a default (not for outputs)
+        cols = [c for c in self.PARAM_COLS if c != "default" or any(r["default"] for r in rows)]
         out = [
-            "| " + " | ".join(header(self.PARAM_TITLES[c], widths[c]) for c in cols) + " |",
-            "|" + "|".join(align.get(c, "---") for c in cols) + "|",
+            "| " + " | ".join(self.PARAM_TITLES[c] for c in cols) + " |",
+            "|" + "|".join("---" for c in cols) + "|",
         ]
         out += ["| " + " | ".join(r[c] for c in cols) + " |" for r in rows]
         return out
@@ -862,9 +861,9 @@ class Wiki:
             "## Parameters",
             "",
             "The names are the same in Structured Text and in Python "
-            f"(`{name}().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration "
-            "without initial value). M/O: mandatory or optional for the robot controller according to the "
-            "specification.",
+            f"(`{name}().ParCmd.…`). Default: the start value of the block (¹ an enumeration without "
+            "initial value starts with its value 0). <sup>M</sup> / <sup>O</sup> after the name: mandatory or "
+            "optional for the robot controller according to the specification.",
             "",
         ]
         tables: list[tuple[str, list[dict[str, str]], str]] = []  # title, rows, anchor

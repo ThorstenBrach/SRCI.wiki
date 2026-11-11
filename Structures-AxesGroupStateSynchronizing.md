@@ -8,15 +8,15 @@
 
 ## Members
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>=&nbsp;default | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **Tool** | [BOOL](Reference-ElementaryDataTypes) |  | indicates that the tooldata are synchronized |
-| **Frame** | [BOOL](Reference-ElementaryDataTypes) |  | indicates that the framedata are synchronized |
-| **Load** | [BOOL](Reference-ElementaryDataTypes) |  | indicates that the loaddata are synchronized |
-| **WorkAreas** | [BOOL](Reference-ElementaryDataTypes) |  | indicates that the work areas are synchronized |
-| **ReferenceDynamics** | [BOOL](Reference-ElementaryDataTypes) |  | indicates that the reference-dynamics are synchronized |
-| **DefaultDynamics** | [BOOL](Reference-ElementaryDataTypes) |  | indicates that the default-dynamics are synchronized |
-| **SwLimits** | [BOOL](Reference-ElementaryDataTypes) |  | indicates that the software limits are synchronized |
+| Name | Type | Description |
+|---|---|---|
+| **Tool** | [BOOL](Reference-ElementaryDataTypes) | indicates that the tooldata are synchronized |
+| **Frame** | [BOOL](Reference-ElementaryDataTypes) | indicates that the framedata are synchronized |
+| **Load** | [BOOL](Reference-ElementaryDataTypes) | indicates that the loaddata are synchronized |
+| **WorkAreas** | [BOOL](Reference-ElementaryDataTypes) | indicates that the work areas are synchronized |
+| **ReferenceDynamics** | [BOOL](Reference-ElementaryDataTypes) | indicates that the reference-dynamics are synchronized |
+| **DefaultDynamics** | [BOOL](Reference-ElementaryDataTypes) | indicates that the default-dynamics are synchronized |
+| **SwLimits** | [BOOL](Reference-ElementaryDataTypes) | indicates that the software limits are synchronized |
 
 ---
 

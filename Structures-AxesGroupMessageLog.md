@@ -8,10 +8,10 @@
 
 ## Members
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **SystemLogEntries** | [UINT](Reference-ElementaryDataTypes)<br>= `DINT_TO_UINT(RobotLibraryParameter.SYSTEM_LOG_MAX)` |  | Amount of system log entries |
-| **MessagesEntries** | [UINT](Reference-ElementaryDataTypes)<br>= `DINT_TO_UINT(RobotLibraryParameter.MESSAGE_LOG_MAX)` |  | Amount of message log entries |
+| Name | Type | Default | Description |
+|---|---|---|---|
+| **SystemLogEntries** | [UINT](Reference-ElementaryDataTypes) | `DINT_TO_UINT(RobotLibraryParameter.SYSTEM_LOG_MAX)` | Amount of system log entries |
+| **MessagesEntries** | [UINT](Reference-ElementaryDataTypes) | `DINT_TO_UINT(RobotLibraryParameter.MESSAGE_LOG_MAX)` | Amount of message log entries |
 | **LogLevel** | [LogLevel](Enumerations-LogLevel) |  | Logging level |
 | **SystemLog** | ARRAY[0..SYSTEM_LOG_MAX] OF<br>[STRING(MESSAGE_TEXT_LEN)](Reference-ElementaryDataTypes) |  | System log |
 | **Messages** | ARRAY[0..MESSAGE_LOG_MAX] OF<br>[AlarmMessage](Structures-AlarmMessage) |  | Message Log |

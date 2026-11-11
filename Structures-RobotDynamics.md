@@ -8,12 +8,12 @@
 
 ## Members
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>=&nbsp;default | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **VelocityRate** | [REAL](Reference-ElementaryDataTypes) |  | TCP velocity in % of nominal velocity<br>• &lt;0% (default) o Use default velocity<br>• 0%           o Use internal minimal velocity<br>• 100%           o Use maximal reference velocity See chapter 5.5.7 Robot dynamics |
-| **AccelerationRate** | [REAL](Reference-ElementaryDataTypes) |  | Acceleration for movement in % of nominal acceleration<br>• &lt;0% (default) o Use default acceleration<br>• 0%           o Use internal minimal acceleration<br>• 100%:          o Use maximal reference acceleration See chapter 5.5.7 Robot dynamics |
-| **DecelerationRate** | [REAL](Reference-ElementaryDataTypes) |  | Deceleration for movement in % of nominal deceleration<br>• &lt;0% (default) o Use default deceleration<br>• 0%           o Use internal minimal deceleration<br>• 100%           o Use maximal reference deceleration See chapter 5.5.7 Robot dynamics |
-| **JerkRate** | [REAL](Reference-ElementaryDataTypes) |  | Jerk of the movement in % of nominal jerk<br>• &lt;0% (default) o Use default jerk<br>• 0%           o Use internal minimal jerk<br>• 100%           o Use maximal reference jerk See chapter 5.5.7 Robot dynamics |
+| Name | Type | Description |
+|---|---|---|
+| **VelocityRate** | [REAL](Reference-ElementaryDataTypes) | TCP velocity in % of nominal velocity<br>• &lt;0% (default) o Use default velocity<br>• 0%           o Use internal minimal velocity<br>• 100%           o Use maximal reference velocity See chapter 5.5.7 Robot dynamics |
+| **AccelerationRate** | [REAL](Reference-ElementaryDataTypes) | Acceleration for movement in % of nominal acceleration<br>• &lt;0% (default) o Use default acceleration<br>• 0%           o Use internal minimal acceleration<br>• 100%:          o Use maximal reference acceleration See chapter 5.5.7 Robot dynamics |
+| **DecelerationRate** | [REAL](Reference-ElementaryDataTypes) | Deceleration for movement in % of nominal deceleration<br>• &lt;0% (default) o Use default deceleration<br>• 0%           o Use internal minimal deceleration<br>• 100%           o Use maximal reference deceleration See chapter 5.5.7 Robot dynamics |
+| **JerkRate** | [REAL](Reference-ElementaryDataTypes) | Jerk of the movement in % of nominal jerk<br>• &lt;0% (default) o Use default jerk<br>• 0%           o Use internal minimal jerk<br>• 100%           o Use maximal reference jerk See chapter 5.5.7 Robot dynamics |
 
 ---
 

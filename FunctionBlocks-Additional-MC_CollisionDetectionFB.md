@@ -56,60 +56,60 @@ a wrong load – set the tool and load data correctly first. The current state i
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_CollisionDetectionFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text and in Python (`MC_CollisionDetectionFB().ParCmd.…`). Default: the start value of the block (¹ an enumeration without initial value starts with its value 0). <sup>M</sup> / <sup>O</sup> after the name: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **Execute** | [BOOL](Reference-ElementaryDataTypes) | M | Start of the command at the rising edge |
-| **Name** | [STRING(80)](Reference-ElementaryDataTypes) | M | User defined command name |
-| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode)<br>= `PARALLEL` |  | Execution Mode |
-| **Priority** | [PriorityLevel](Enumerations-PriorityLevel)<br>= `NORMAL` |  | Priority |
-| **ProcessingMode** | [ProcessingMode](Enumerations-ProcessingMode)<br>= `PARALLEL` | M | Processing mode |
-| **SequenceFlag** | [SequenceFlag](Enumerations-SequenceFlag)<br>= `NO_SEQUENCE` | M | Defines the target sequence in which the command will be executed |
+| Name | Type | Default | Description |
+|---|---|---|---|
+| **Execute**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) |  | Start of the command at the rising edge |
+| **Name**&nbsp;<sup>M</sup> | [STRING(80)](Reference-ElementaryDataTypes) |  | User defined command name |
+| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode) | `PARALLEL` | Execution Mode |
+| **Priority** | [PriorityLevel](Enumerations-PriorityLevel) | `NORMAL` | Priority |
+| **ProcessingMode**&nbsp;<sup>M</sup> | [ProcessingMode](Enumerations-ProcessingMode) | `PARALLEL` | Processing mode |
+| **SequenceFlag**&nbsp;<sup>M</sup> | [SequenceFlag](Enumerations-SequenceFlag) | `NO_SEQUENCE` | Defines the target sequence in which the command will be executed |
 | **ParCmd** | [CollisionDetectionParCmd](FunctionBlocks-Additional-MC_CollisionDetectionFB#collisiondetectionparcmd) |  | Parameters of the command, see [ParCmd](#collisiondetectionparcmd) |
 
 ### In-outs
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **AxesGroup** | [AxesGroup](Structures-AxesGroup) | M | Robot assignment of function |
+| Name | Type | Description |
+|---|---|---|
+| **AxesGroup**&nbsp;<sup>M</sup> | [AxesGroup](Structures-AxesGroup) | Robot assignment of function |
 
 ### Outputs
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **Done** | [BOOL](Reference-ElementaryDataTypes) | M | The command has been completed successfully |
-| **Busy** | [BOOL](Reference-ElementaryDataTypes) | M | FB is being processed |
-| **CommandBuffered** | [BOOL](Reference-ElementaryDataTypes) | M | Command is transferred and confirmed by the RC |
-| **CommandAborted** | [BOOL](Reference-ElementaryDataTypes) | M | The command was aborted by another command. |
-| **CommandInterrupted** | [BOOL](Reference-ElementaryDataTypes) | M | TRUE, while command is interrupted during execution and can be continued |
-| **OutCmd** | [CollisionDetectionOutCmd](FunctionBlocks-Additional-MC_CollisionDetectionFB#collisiondetectionoutcmd) |  | Results of the command, see [OutCmd](#collisiondetectionoutcmd) |
-| **Error** | [BOOL](Reference-ElementaryDataTypes) | M | An error occurred during the execution of the command |
-| **ErrorID** | [WORD](Reference-ElementaryDataTypes) |  | ErrorID reported by RC for error identification according to Table 7-1 |
-| **ErrorIdEnum** | [RobotLibraryErrorIdEnum](Enumerations-RobotLibraryErrorIdEnum) |  |  |
-| **ErrorAddTxt** | [STRING(40)](Reference-ElementaryDataTypes) |  |  |
-| **WarningID** | [WORD](Reference-ElementaryDataTypes) |  | WarningID for warning identification reported during execution of command according to Table 7-3 |
-| **WarningIdEnum** | [RobotLibraryWarningIdEnum](Enumerations-RobotLibraryWarningIdEnum) |  |  |
-| **InfoID** | [WORD](Reference-ElementaryDataTypes) |  | InfoID for info identification reported during execution of command according to Table 7-5 |
-| **InfoIdEnum** | [RobotLibraryInfoIdEnum](Enumerations-RobotLibraryInfoIdEnum) |  |  |
+| Name | Type | Description |
+|---|---|---|
+| **Done**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | The command has been completed successfully |
+| **Busy**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | FB is being processed |
+| **CommandBuffered**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | Command is transferred and confirmed by the RC |
+| **CommandAborted**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | The command was aborted by another command. |
+| **CommandInterrupted**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | TRUE, while command is interrupted during execution and can be continued |
+| **OutCmd** | [CollisionDetectionOutCmd](FunctionBlocks-Additional-MC_CollisionDetectionFB#collisiondetectionoutcmd) | Results of the command, see [OutCmd](#collisiondetectionoutcmd) |
+| **Error**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | An error occurred during the execution of the command |
+| **ErrorID** | [WORD](Reference-ElementaryDataTypes) | ErrorID reported by RC for error identification according to Table 7-1 |
+| **ErrorIdEnum** | [RobotLibraryErrorIdEnum](Enumerations-RobotLibraryErrorIdEnum) |  |
+| **ErrorAddTxt** | [STRING(40)](Reference-ElementaryDataTypes) |  |
+| **WarningID** | [WORD](Reference-ElementaryDataTypes) | WarningID for warning identification reported during execution of command according to Table 7-3 |
+| **WarningIdEnum** | [RobotLibraryWarningIdEnum](Enumerations-RobotLibraryWarningIdEnum) |  |
+| **InfoID** | [WORD](Reference-ElementaryDataTypes) | InfoID for info identification reported during execution of command according to Table 7-5 |
+| **InfoIdEnum** | [RobotLibraryInfoIdEnum](Enumerations-RobotLibraryInfoIdEnum) |  |
 
 <a id="collisiondetectionparcmd"></a>
 
 ### ParCmd: CollisionDetectionParCmd
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **ProcessingMode** | [ProcessingMode](Enumerations-ProcessingMode)<br>= `BUFFERED`&nbsp;¹ | M | Processing mode |
-| **ReactionMode** | [CollisionReactionMode](Enumerations-CollisionReactionMode)<br>= `STANDING_STILL`&nbsp;¹ | M | Defines the robot behavior after detecting the collision (at least one option must be supported): |
-| **ActivateMonitoring** | [BOOL](Reference-ElementaryDataTypes) | M | Set TRUE to activate and FALSE to deactivate "CollisionDetection". Default: TRUE |
-| **ThresholdMode** | [ThresholdMode](Enumerations-ThresholdMode)<br>= `AUTOMATIC`&nbsp;¹ | M | Defines the type of threshold setting (at least one option must be supported) |
-| **Sensitivity** | [REAL](Reference-ElementaryDataTypes) | O | Defines the level of sensitivity of all axes.<br>• 0..99: Sensitivity lower than robot vendor default. At minimum value "0" there is no sensitivity. The lower the value, the lower the sensitivity at the collision detection.<br>• 100 (default): The value is aligned with the robot vendor-specific default value.<br>• 101..200: Sensitivity higher than robot vendor default. At maximum value "200" highest possible sensitivity at the collision detection. |
-| **SensitivityAxis** | ARRAY[0..6] OF<br>[REAL](Reference-ElementaryDataTypes) | O | Defines the level of sensitivity of the respective axis. Values:<br>• 0..99: Sensitivity lower than robot vendor default. At minimum value "0" there is no sensitivity and collision detection for the respective axis. The lower the value, the lower the sensitivity at the collision detection.<br>• 100 (default): The value is aligned with the robot vendor-specific default value.<br>• 101..200: Sensitivity higher than robot vendor default. At maximum value "200" highest possible sensitivity at the collision detection. Index:<br>• \[0]: J1 First joint of the robot.<br>• \[1]: J2 Second joint of the robot.<br>• \[2] J3 Third joint of the robot.<br>• \[3] J4 Forth joint of the robot.<br>• \[4] J5 Fifth joint of the robot.<br>• \[5] J6 Six joint of the robot.<br>• \[6] J7 Seventh joint of the robot, if willbe used. |
-| **LimitAxis** | ARRAY[0..6] OF<br>[REAL](Reference-ElementaryDataTypes) | O | Relates to "ThresholdMode" Manual. Defines the threshold of the torque for each robot axis. If the threshold is exceeded, the RA stops. Index:<br>• \[0] J1 First joint of the robot.<br>• \[1] J2 Second joint of the robot.<br>• \[2] J3 Third joint of the robot.<br>• \[3] J4 Forth joint of the robot.<br>• \[4] J5 Fifth joint of the robot.<br>• \[5] J6 Six joint of the robot.<br>• \[6] J7 Seventh joint of the robot, if will be used |
-| **UnitLimitAxis** | [USINT](Reference-ElementaryDataTypes) | O | Relates to "LimitAxis". Defines the unit of the threshold.<br>• \[0]: Percentage (%) (default) O<br>• \[1]: Newton meter (Nm). O<br>• \[2] Milliampere (mA). |
-| **SequenceFlag** | [SequenceFlag](Enumerations-SequenceFlag)<br>= `NO_SEQUENCE`&nbsp;¹ | M | Defines the target sequence in which the command will be executed |
+| Name | Type | Default | Description |
+|---|---|---|---|
+| **ProcessingMode**&nbsp;<sup>M</sup> | [ProcessingMode](Enumerations-ProcessingMode) | `BUFFERED`¹ | Processing mode |
+| **ReactionMode**&nbsp;<sup>M</sup> | [CollisionReactionMode](Enumerations-CollisionReactionMode) | `STANDING_STILL`¹ | Defines the robot behavior after detecting the collision (at least one option must be supported): |
+| **ActivateMonitoring**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) |  | Set TRUE to activate and FALSE to deactivate "CollisionDetection". Default: TRUE |
+| **ThresholdMode**&nbsp;<sup>M</sup> | [ThresholdMode](Enumerations-ThresholdMode) | `AUTOMATIC`¹ | Defines the type of threshold setting (at least one option must be supported) |
+| **Sensitivity**&nbsp;<sup>O</sup> | [REAL](Reference-ElementaryDataTypes) |  | Defines the level of sensitivity of all axes.<br>• 0..99: Sensitivity lower than robot vendor default. At minimum value "0" there is no sensitivity. The lower the value, the lower the sensitivity at the collision detection.<br>• 100 (default): The value is aligned with the robot vendor-specific default value.<br>• 101..200: Sensitivity higher than robot vendor default. At maximum value "200" highest possible sensitivity at the collision detection. |
+| **SensitivityAxis**&nbsp;<sup>O</sup> | ARRAY[0..6] OF<br>[REAL](Reference-ElementaryDataTypes) |  | Defines the level of sensitivity of the respective axis. Values:<br>• 0..99: Sensitivity lower than robot vendor default. At minimum value "0" there is no sensitivity and collision detection for the respective axis. The lower the value, the lower the sensitivity at the collision detection.<br>• 100 (default): The value is aligned with the robot vendor-specific default value.<br>• 101..200: Sensitivity higher than robot vendor default. At maximum value "200" highest possible sensitivity at the collision detection. Index:<br>• \[0]: J1 First joint of the robot.<br>• \[1]: J2 Second joint of the robot.<br>• \[2] J3 Third joint of the robot.<br>• \[3] J4 Forth joint of the robot.<br>• \[4] J5 Fifth joint of the robot.<br>• \[5] J6 Six joint of the robot.<br>• \[6] J7 Seventh joint of the robot, if willbe used. |
+| **LimitAxis**&nbsp;<sup>O</sup> | ARRAY[0..6] OF<br>[REAL](Reference-ElementaryDataTypes) |  | Relates to "ThresholdMode" Manual. Defines the threshold of the torque for each robot axis. If the threshold is exceeded, the RA stops. Index:<br>• \[0] J1 First joint of the robot.<br>• \[1] J2 Second joint of the robot.<br>• \[2] J3 Third joint of the robot.<br>• \[3] J4 Forth joint of the robot.<br>• \[4] J5 Fifth joint of the robot.<br>• \[5] J6 Six joint of the robot.<br>• \[6] J7 Seventh joint of the robot, if will be used |
+| **UnitLimitAxis**&nbsp;<sup>O</sup> | [USINT](Reference-ElementaryDataTypes) |  | Relates to "LimitAxis". Defines the unit of the threshold.<br>• \[0]: Percentage (%) (default) O<br>• \[1]: Newton meter (Nm). O<br>• \[2] Milliampere (mA). |
+| **SequenceFlag**&nbsp;<sup>M</sup> | [SequenceFlag](Enumerations-SequenceFlag) | `NO_SEQUENCE`¹ | Defines the target sequence in which the command will be executed |
 
 <a id="collisiondetectionoutcmd"></a>
 

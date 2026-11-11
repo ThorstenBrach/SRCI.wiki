@@ -8,13 +8,13 @@
 
 ## Members
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>=&nbsp;default | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **CmdID** | [UINT](Reference-ElementaryDataTypes) |  | Command Instance Identifier used to assign the CMD payload to a specific CMD instance |
-| **Reserve** | [BYTE](Reference-ElementaryDataTypes) |  | Empty reserve byte |
-| **FragmentAction** | [BYTE](Reference-ElementaryDataTypes) |  | Fragment Action Byte |
-| **PayloadPointer** | [UINT](Reference-ElementaryDataTypes) |  | Append received payload in the receive buffer at this position |
-| **PayloadLength** | [UINT](Reference-ElementaryDataTypes) |  | Length of the CMD payload |
+| Name | Type | Description |
+|---|---|---|
+| **CmdID** | [UINT](Reference-ElementaryDataTypes) | Command Instance Identifier used to assign the CMD payload to a specific CMD instance |
+| **Reserve** | [BYTE](Reference-ElementaryDataTypes) | Empty reserve byte |
+| **FragmentAction** | [BYTE](Reference-ElementaryDataTypes) | Fragment Action Byte |
+| **PayloadPointer** | [UINT](Reference-ElementaryDataTypes) | Append received payload in the receive buffer at this position |
+| **PayloadLength** | [UINT](Reference-ElementaryDataTypes) | Length of the CMD payload |
 
 ---
 

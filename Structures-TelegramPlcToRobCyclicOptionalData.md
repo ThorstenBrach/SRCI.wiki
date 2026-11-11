@@ -8,17 +8,17 @@
 
 ## Members
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **SubProgramData** | [TelegramPlcToRobCyclicOptionalSubProgramData](Structures-TelegramPlcToRobCyclicOptionalSubProgramData) |  | Transmit cyclic data from PLC to RC for the usage in a subprogram on the RC called via the function “CallSubprogram” |
-| **CartesianPosition** | [TelegramPlcToRobCyclicOptionalCartesianPosition](Structures-TelegramPlcToRobCyclicOptionalCartesianPosition) |  | short cartesian position with TCP position (X, Y,Z), rotation (RX, RY, RZ), configuration bytes (Config, TurnNumber), position of first external axis (E1) and corresponding coordinate systems (ToolNo, FrameNo) |
-| **CartesianPositionExt** | [TelegramPlcToRobCyclicOptionalCartesianPositionExt](Structures-TelegramPlcToRobCyclicOptionalCartesianPositionExt) |  | the external axis values for an extended cartesian position (E2, E3, E4, E5, E6) When selected, Tool and Frame will automatically cyclically be sent from client to server. |
-| **JointPosition** | [TelegramPlcToRobCyclicOptionalJointPosition](Structures-TelegramPlcToRobCyclicOptionalJointPosition) |  | short axes position with joint values (J1, J2, J3,J4, J5, J6) and position of first external axis (E1) |
-| **JointPositionExt** | [TelegramPlcToRobCyclicOptionalJointPositionExt](Structures-TelegramPlcToRobCyclicOptionalJointPositionExt) |  | the external axis values for an extended joint position (E2, E3, E4, E5, E6) |
-| **Force** | [TelegramPlcToRobCyclicOptionalForce](Structures-TelegramPlcToRobCyclicOptionalForce) |  | force with the divided forces in the individual directions (X, Y, Z, RX, RY, RZ) |
-| **ForceExt** | [TelegramPlcToRobCyclicOptionalForceExt](Structures-TelegramPlcToRobCyclicOptionalForceExt) |  | current force for the external axis (E1, E2, E3, E4, E5, E6) |
-| **Current** | [TelegramPlcToRobCyclicOptionalCurrent](Structures-TelegramPlcToRobCyclicOptionalCurrent) |  | ctual axes current of individual axes (J1, J2, J3, J4, J5, J6) |
-| **CurrentExt** | [TelegramPlcToRobCyclicOptionalCurrentExt](Structures-TelegramPlcToRobCyclicOptionalCurrentExt) |  | actual current for the external axis (E1, E2,E3, E4, E5, E6) |
+| Name | Type | Description |
+|---|---|---|
+| **SubProgramData** | [TelegramPlcToRobCyclicOptionalSubProgramData](Structures-TelegramPlcToRobCyclicOptionalSubProgramData) | Transmit cyclic data from PLC to RC for the usage in a subprogram on the RC called via the function “CallSubprogram” |
+| **CartesianPosition** | [TelegramPlcToRobCyclicOptionalCartesianPosition](Structures-TelegramPlcToRobCyclicOptionalCartesianPosition) | short cartesian position with TCP position (X, Y,Z), rotation (RX, RY, RZ), configuration bytes (Config, TurnNumber), position of first external axis (E1) and corresponding coordinate systems (ToolNo, FrameNo) |
+| **CartesianPositionExt** | [TelegramPlcToRobCyclicOptionalCartesianPositionExt](Structures-TelegramPlcToRobCyclicOptionalCartesianPositionExt) | the external axis values for an extended cartesian position (E2, E3, E4, E5, E6) When selected, Tool and Frame will automatically cyclically be sent from client to server. |
+| **JointPosition** | [TelegramPlcToRobCyclicOptionalJointPosition](Structures-TelegramPlcToRobCyclicOptionalJointPosition) | short axes position with joint values (J1, J2, J3,J4, J5, J6) and position of first external axis (E1) |
+| **JointPositionExt** | [TelegramPlcToRobCyclicOptionalJointPositionExt](Structures-TelegramPlcToRobCyclicOptionalJointPositionExt) | the external axis values for an extended joint position (E2, E3, E4, E5, E6) |
+| **Force** | [TelegramPlcToRobCyclicOptionalForce](Structures-TelegramPlcToRobCyclicOptionalForce) | force with the divided forces in the individual directions (X, Y, Z, RX, RY, RZ) |
+| **ForceExt** | [TelegramPlcToRobCyclicOptionalForceExt](Structures-TelegramPlcToRobCyclicOptionalForceExt) | current force for the external axis (E1, E2, E3, E4, E5, E6) |
+| **Current** | [TelegramPlcToRobCyclicOptionalCurrent](Structures-TelegramPlcToRobCyclicOptionalCurrent) | ctual axes current of individual axes (J1, J2, J3, J4, J5, J6) |
+| **CurrentExt** | [TelegramPlcToRobCyclicOptionalCurrentExt](Structures-TelegramPlcToRobCyclicOptionalCurrentExt) | actual current for the external axis (E1, E2,E3, E4, E5, E6) |
 
 ---
 

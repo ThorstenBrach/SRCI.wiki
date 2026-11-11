@@ -8,14 +8,14 @@
 
 ## Members
 
-| Name | Type<br>=&nbsp;default | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **J1** | [AxisUnit](Enumerations-AxisUnit)<br>= `DEG`&nbsp;¹ |  | Joint Axis 1 unit |
-| **J2** | [AxisUnit](Enumerations-AxisUnit)<br>= `DEG`&nbsp;¹ |  | Joint Axis 2 unit |
-| **J3** | [AxisUnit](Enumerations-AxisUnit)<br>= `DEG`&nbsp;¹ |  | Joint Axis 3 unit |
-| **J4** | [AxisUnit](Enumerations-AxisUnit)<br>= `DEG`&nbsp;¹ |  | Joint Axis 4 unit |
-| **J5** | [AxisUnit](Enumerations-AxisUnit)<br>= `DEG`&nbsp;¹ |  | Joint Axis 5 unit |
-| **J6** | [AxisUnit](Enumerations-AxisUnit)<br>= `DEG`&nbsp;¹ |  | Joint Axis 6 unit |
+| Name | Type | Default | Description |
+|---|---|---|---|
+| **J1** | [AxisUnit](Enumerations-AxisUnit) | `DEG`¹ | Joint Axis 1 unit |
+| **J2** | [AxisUnit](Enumerations-AxisUnit) | `DEG`¹ | Joint Axis 2 unit |
+| **J3** | [AxisUnit](Enumerations-AxisUnit) | `DEG`¹ | Joint Axis 3 unit |
+| **J4** | [AxisUnit](Enumerations-AxisUnit) | `DEG`¹ | Joint Axis 4 unit |
+| **J5** | [AxisUnit](Enumerations-AxisUnit) | `DEG`¹ | Joint Axis 5 unit |
+| **J6** | [AxisUnit](Enumerations-AxisUnit) | `DEG`¹ | Joint Axis 6 unit |
 
 ---
 

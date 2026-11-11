@@ -8,16 +8,16 @@
 
 ## Members
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>=&nbsp;default | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **ConveyorTrackingEnabled** | [BOOL](Reference-ElementaryDataTypes) |  | TRUE, while a "ConveyorTracking" function is enabled |
-| **WaitingForSynchronization** | [BOOL](Reference-ElementaryDataTypes) |  | TRUE, while robot is waiting for condition defined by "SyncInMode" after "SyncToConveyor" has been executed |
-| **Synchronizing** | [BOOL](Reference-ElementaryDataTypes) |  | TRUE, while robot is matching the TCP’s velocity to the conveyor’s velocity |
-| **Synchronous** | [BOOL](Reference-ElementaryDataTypes) |  | TRUE, while TCP is moving synchronously to conveyor |
-| **Desynchronizing** | [BOOL](Reference-ElementaryDataTypes) |  | TRUE, while robot is terminating synchronous movement |
-| **SyncOutZoneEntered** | [BOOL](Reference-ElementaryDataTypes) |  | TRUE, while assigned UCS is within "SyncOutZone" |
-| **SyncOutZoneLeft** | [BOOL](Reference-ElementaryDataTypes) |  | TRUE, when assigned UCS leaves "SyncOutZone" Reset, when robot’s synchronous movement has been stopped |
-| **NotUsed** | [BOOL](Reference-ElementaryDataTypes) |  | Not used |
+| Name | Type | Description |
+|---|---|---|
+| **ConveyorTrackingEnabled** | [BOOL](Reference-ElementaryDataTypes) | TRUE, while a "ConveyorTracking" function is enabled |
+| **WaitingForSynchronization** | [BOOL](Reference-ElementaryDataTypes) | TRUE, while robot is waiting for condition defined by "SyncInMode" after "SyncToConveyor" has been executed |
+| **Synchronizing** | [BOOL](Reference-ElementaryDataTypes) | TRUE, while robot is matching the TCP’s velocity to the conveyor’s velocity |
+| **Synchronous** | [BOOL](Reference-ElementaryDataTypes) | TRUE, while TCP is moving synchronously to conveyor |
+| **Desynchronizing** | [BOOL](Reference-ElementaryDataTypes) | TRUE, while robot is terminating synchronous movement |
+| **SyncOutZoneEntered** | [BOOL](Reference-ElementaryDataTypes) | TRUE, while assigned UCS is within "SyncOutZone" |
+| **SyncOutZoneLeft** | [BOOL](Reference-ElementaryDataTypes) | TRUE, when assigned UCS leaves "SyncOutZone" Reset, when robot’s synchronous movement has been stopped |
+| **NotUsed** | [BOOL](Reference-ElementaryDataTypes) | Not used |
 
 ---
 

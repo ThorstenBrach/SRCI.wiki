@@ -8,15 +8,15 @@
 
 ## Members
 
-| &nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp; | Type<br>=&nbsp;default | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **J1** | [REAL](Reference-ElementaryDataTypes) |  | Current of first joint of the robot |
-| **J2** | [REAL](Reference-ElementaryDataTypes) |  | Current of second joint of the robot |
-| **J3** | [REAL](Reference-ElementaryDataTypes) |  | Current of third joint of the robot |
-| **J4** | [REAL](Reference-ElementaryDataTypes) |  | Current of fourth joint of the robot |
-| **J5** | [REAL](Reference-ElementaryDataTypes) |  | Current of fifth joint of the robot |
-| **J6** | [REAL](Reference-ElementaryDataTypes) |  | Current of sixth joint of the robot |
-| **Active** | [BOOL](Reference-ElementaryDataTypes) |  | indicates that this optional parameter will be used |
+| Name | Type | Description |
+|---|---|---|
+| **J1** | [REAL](Reference-ElementaryDataTypes) | Current of first joint of the robot |
+| **J2** | [REAL](Reference-ElementaryDataTypes) | Current of second joint of the robot |
+| **J3** | [REAL](Reference-ElementaryDataTypes) | Current of third joint of the robot |
+| **J4** | [REAL](Reference-ElementaryDataTypes) | Current of fourth joint of the robot |
+| **J5** | [REAL](Reference-ElementaryDataTypes) | Current of fifth joint of the robot |
+| **J6** | [REAL](Reference-ElementaryDataTypes) | Current of sixth joint of the robot |
+| **Active** | [BOOL](Reference-ElementaryDataTypes) | indicates that this optional parameter will be used |
 
 ---
 

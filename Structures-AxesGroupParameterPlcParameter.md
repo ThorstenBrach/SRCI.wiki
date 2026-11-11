@@ -8,15 +8,15 @@
 
 ## Members
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **ManufacturedID** | [UINT](Reference-ElementaryDataTypes) |  | Manufactured ID |
-| **OrderID** | [STRING(20)](Reference-ElementaryDataTypes) |  | Order ID |
-| **SerialNumber** | [STRING(16)](Reference-ElementaryDataTypes) |  | Serial Number |
-| **FirmwareVersion** | [STRING(8)](Reference-ElementaryDataTypes) |  | Firmware Version |
-| **InterfaceVersion** | [STRING(8)](Reference-ElementaryDataTypes) |  | Client Interface Version |
-| **SynchronizationModes** | [SynchronizationModes](Structures-SynchronizationModes) |  | Synchronization Modes |
-| **SyncUserInteraction** | [SyncUserInteraction](Structures-SyncUserInteraction) |  | Synchronization needs user interaction |
+| Name | Type | Description |
+|---|---|---|
+| **ManufacturedID** | [UINT](Reference-ElementaryDataTypes) | Manufactured ID |
+| **OrderID** | [STRING(20)](Reference-ElementaryDataTypes) | Order ID |
+| **SerialNumber** | [STRING(16)](Reference-ElementaryDataTypes) | Serial Number |
+| **FirmwareVersion** | [STRING(8)](Reference-ElementaryDataTypes) | Firmware Version |
+| **InterfaceVersion** | [STRING(8)](Reference-ElementaryDataTypes) | Client Interface Version |
+| **SynchronizationModes** | [SynchronizationModes](Structures-SynchronizationModes) | Synchronization Modes |
+| **SyncUserInteraction** | [SyncUserInteraction](Structures-SyncUserInteraction) | Synchronization needs user interaction |
 
 ---
 

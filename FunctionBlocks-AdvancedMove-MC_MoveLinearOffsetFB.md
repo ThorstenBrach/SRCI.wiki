@@ -47,79 +47,79 @@ axis points into the part, "above" is a negative Z. Check the direction once at 
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_MoveLinearOffsetFB().ParCmd.…`). Below the type: the default value (¹ start value of an enumeration without initial value). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text and in Python (`MC_MoveLinearOffsetFB().ParCmd.…`). Default: the start value of the block (¹ an enumeration without initial value starts with its value 0). <sup>M</sup> / <sup>O</sup> after the name: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **Execute** | [BOOL](Reference-ElementaryDataTypes) | M | Start of the command at the rising edge |
-| **Name** | [STRING(80)](Reference-ElementaryDataTypes) | M | User defined command name |
-| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode)<br>= `SEQUENCE_PRIMARY` |  | Execution Mode |
-| **Priority** | [PriorityLevel](Enumerations-PriorityLevel)<br>= `NORMAL` |  | Priority |
-| **AbortingMode** | [AbortingMode](Enumerations-AbortingMode)<br>= `BUFFER` | M | Parameter which determines the behavior towards the previously sent and still active or buffered commands |
-| **SequenceFlag** | [SequenceFlag](Enumerations-SequenceFlag)<br>= `PRIMARY_SEQUENCE` | M | Defines the target sequence in which the command will be executed |
+| Name | Type | Default | Description |
+|---|---|---|---|
+| **Execute**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) |  | Start of the command at the rising edge |
+| **Name**&nbsp;<sup>M</sup> | [STRING(80)](Reference-ElementaryDataTypes) |  | User defined command name |
+| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode) | `SEQUENCE_PRIMARY` | Execution Mode |
+| **Priority** | [PriorityLevel](Enumerations-PriorityLevel) | `NORMAL` | Priority |
+| **AbortingMode**&nbsp;<sup>M</sup> | [AbortingMode](Enumerations-AbortingMode) | `BUFFER` | Parameter which determines the behavior towards the previously sent and still active or buffered commands |
+| **SequenceFlag**&nbsp;<sup>M</sup> | [SequenceFlag](Enumerations-SequenceFlag) | `PRIMARY_SEQUENCE` | Defines the target sequence in which the command will be executed |
 | **ParCmd** | [MoveLinearOffsetParCmd](FunctionBlocks-AdvancedMove-MC_MoveLinearOffsetFB#movelinearoffsetparcmd) |  | Parameters of the command, see [ParCmd](#movelinearoffsetparcmd) |
 
 ### In-outs
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **AxesGroup** | [AxesGroup](Structures-AxesGroup) | M | Robot assignment of function |
+| Name | Type | Description |
+|---|---|---|
+| **AxesGroup**&nbsp;<sup>M</sup> | [AxesGroup](Structures-AxesGroup) | Robot assignment of function |
 
 ### Outputs
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **Done** | [BOOL](Reference-ElementaryDataTypes) | M | The command has been completed successfully |
-| **Busy** | [BOOL](Reference-ElementaryDataTypes) | M | FB is being processed |
-| **CommandBuffered** | [BOOL](Reference-ElementaryDataTypes) | M | Command is transferred and confirmed by the RC |
-| **Active** | [BOOL](Reference-ElementaryDataTypes) | M | The command takes control of the motion of the according axis group |
-| **CommandAborted** | [BOOL](Reference-ElementaryDataTypes) | M | The command was aborted by another command. |
-| **CommandInterrupted** | [BOOL](Reference-ElementaryDataTypes) | M | TRUE, while command is interrupted during execution and can be continued |
-| **OutCmd** | [MoveLinearOffsetOutCmd](FunctionBlocks-AdvancedMove-MC_MoveLinearOffsetFB#movelinearoffsetoutcmd) |  | Results of the command, see [OutCmd](#movelinearoffsetoutcmd) |
-| **Error** | [BOOL](Reference-ElementaryDataTypes) | M | An error occurred during the execution of the command |
-| **ErrorID** | [WORD](Reference-ElementaryDataTypes) | M | ErrorID reported by RC for error identification according to Table 7-1 |
-| **ErrorIdEnum** | [RobotLibraryErrorIdEnum](Enumerations-RobotLibraryErrorIdEnum) |  |  |
-| **ErrorAddTxt** | [STRING(40)](Reference-ElementaryDataTypes) |  |  |
-| **WarningID** | [WORD](Reference-ElementaryDataTypes) | M | WarningID for warning identification reported during execution of command according to Table 7-3 |
-| **WarningIdEnum** | [RobotLibraryWarningIdEnum](Enumerations-RobotLibraryWarningIdEnum) |  |  |
-| **InfoID** | [WORD](Reference-ElementaryDataTypes) |  | InfoID for info identification reported during execution of command according to Table 7-5 |
-| **InfoIdEnum** | [RobotLibraryInfoIdEnum](Enumerations-RobotLibraryInfoIdEnum) |  |  |
+| Name | Type | Description |
+|---|---|---|
+| **Done**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | The command has been completed successfully |
+| **Busy**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | FB is being processed |
+| **CommandBuffered**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | Command is transferred and confirmed by the RC |
+| **Active**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | The command takes control of the motion of the according axis group |
+| **CommandAborted**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | The command was aborted by another command. |
+| **CommandInterrupted**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | TRUE, while command is interrupted during execution and can be continued |
+| **OutCmd** | [MoveLinearOffsetOutCmd](FunctionBlocks-AdvancedMove-MC_MoveLinearOffsetFB#movelinearoffsetoutcmd) | Results of the command, see [OutCmd](#movelinearoffsetoutcmd) |
+| **Error**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) | An error occurred during the execution of the command |
+| **ErrorID**&nbsp;<sup>M</sup> | [WORD](Reference-ElementaryDataTypes) | ErrorID reported by RC for error identification according to Table 7-1 |
+| **ErrorIdEnum** | [RobotLibraryErrorIdEnum](Enumerations-RobotLibraryErrorIdEnum) |  |
+| **ErrorAddTxt** | [STRING(40)](Reference-ElementaryDataTypes) |  |
+| **WarningID**&nbsp;<sup>M</sup> | [WORD](Reference-ElementaryDataTypes) | WarningID for warning identification reported during execution of command according to Table 7-3 |
+| **WarningIdEnum** | [RobotLibraryWarningIdEnum](Enumerations-RobotLibraryWarningIdEnum) |  |
+| **InfoID** | [WORD](Reference-ElementaryDataTypes) | InfoID for info identification reported during execution of command according to Table 7-5 |
+| **InfoIdEnum** | [RobotLibraryInfoIdEnum](Enumerations-RobotLibraryInfoIdEnum) |  |
 
 <a id="movelinearoffsetparcmd"></a>
 
 ### ParCmd: MoveLinearOffsetParCmd
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **ReferencePosition** | [RobotCartesianPosition](Structures-RobotCartesianPosition) | M | Absolute reference coordinates in the selected coordinate system (see input parameters ToolNo and FrameNo). |
-| **Offset** | [RobotCartesianPosition](Structures-RobotCartesianPosition) | M | Relative distance and rotation from ReferencePosition. |
-| **ReferenceType** | [ReferenceType](Enumerations-ReferenceType)<br>= `TOOL`&nbsp;¹ | M | Defines type of reference coordinate system of the offset position. |
-| **VelocityRate** | [REAL](Reference-ElementaryDataTypes)<br>= `-1.0` | M | TCP velocity in % of nominal velocity<br>• &lt;0%: (default) - Use default velocity<br>• 0%:           - Use internal minimal velocity<br>• 100%:           - Use maximal reference velocity See chapter 5.5.7 Robot dynamics |
-| **AccelerationRate** | [REAL](Reference-ElementaryDataTypes)<br>= `-1.0` | M | Acceleration for movement in % of nominal acceleration<br>• &lt;0%: (default) - Use default acceleration<br>• 0%:           - Use internal minimal acceleration<br>• 100%:           - Use maximal reference acceleration See chapter 5.5.7 Robot dynamics |
-| **DecelerationRate** | [REAL](Reference-ElementaryDataTypes)<br>= `-1.0` | O | Deceleration for movement in % of nominal deceleration<br>• &lt;0%: (default) - Use default deceleration<br>• 0%:           - Use internal minimal deceleration<br>• 100%:           - Use maximal reference deceleration See chapter 5.5.7 Robot dynamics |
-| **JerkRate** | [REAL](Reference-ElementaryDataTypes)<br>= `-1.0` | O | Jerk of the movement in % of nominal jerk<br>• &lt;0%: (default) - Use default jerk<br>• 0%:           - Use internal minimal jerk<br>• 100%:           - Use maximal reference jerk See chapter 5.5.7 Robot dynamics |
-| **ToolNo** | [USINT](Reference-ElementaryDataTypes) | M | Index of tool<br>• 0: Flange (default)<br>• 1..254: Tool frames |
-| **FrameNo** | [USINT](Reference-ElementaryDataTypes) | M | Index of frame<br>• 0: WCS (default)<br>• 1..254: User frames |
-| **BlendingMode** | [BlendingMode](Enumerations-BlendingMode)<br>= `EXACT_STOP`&nbsp;¹ | M | Parameter which determines the transition behavior at the end of the movement to be sent to the next command. The user can choose a transition type between exact stop and different blend possibilities |
-| **BlendingParameter** | ARRAY[0..1] OF<br>[REAL](Reference-ElementaryDataTypes)<br>= `[10, 0]` | M | Additional parameter for the blending mode, to define i.e. velocity limit (%) or blending radius |
+| Name | Type | Default | Description |
+|---|---|---|---|
+| **ReferencePosition**&nbsp;<sup>M</sup> | [RobotCartesianPosition](Structures-RobotCartesianPosition) |  | Absolute reference coordinates in the selected coordinate system (see input parameters ToolNo and FrameNo). |
+| **Offset**&nbsp;<sup>M</sup> | [RobotCartesianPosition](Structures-RobotCartesianPosition) |  | Relative distance and rotation from ReferencePosition. |
+| **ReferenceType**&nbsp;<sup>M</sup> | [ReferenceType](Enumerations-ReferenceType) | `TOOL`¹ | Defines type of reference coordinate system of the offset position. |
+| **VelocityRate**&nbsp;<sup>M</sup> | [REAL](Reference-ElementaryDataTypes) | `-1.0` | TCP velocity in % of nominal velocity<br>• &lt;0%: (default) - Use default velocity<br>• 0%:           - Use internal minimal velocity<br>• 100%:           - Use maximal reference velocity See chapter 5.5.7 Robot dynamics |
+| **AccelerationRate**&nbsp;<sup>M</sup> | [REAL](Reference-ElementaryDataTypes) | `-1.0` | Acceleration for movement in % of nominal acceleration<br>• &lt;0%: (default) - Use default acceleration<br>• 0%:           - Use internal minimal acceleration<br>• 100%:           - Use maximal reference acceleration See chapter 5.5.7 Robot dynamics |
+| **DecelerationRate**&nbsp;<sup>O</sup> | [REAL](Reference-ElementaryDataTypes) | `-1.0` | Deceleration for movement in % of nominal deceleration<br>• &lt;0%: (default) - Use default deceleration<br>• 0%:           - Use internal minimal deceleration<br>• 100%:           - Use maximal reference deceleration See chapter 5.5.7 Robot dynamics |
+| **JerkRate**&nbsp;<sup>O</sup> | [REAL](Reference-ElementaryDataTypes) | `-1.0` | Jerk of the movement in % of nominal jerk<br>• &lt;0%: (default) - Use default jerk<br>• 0%:           - Use internal minimal jerk<br>• 100%:           - Use maximal reference jerk See chapter 5.5.7 Robot dynamics |
+| **ToolNo**&nbsp;<sup>M</sup> | [USINT](Reference-ElementaryDataTypes) |  | Index of tool<br>• 0: Flange (default)<br>• 1..254: Tool frames |
+| **FrameNo**&nbsp;<sup>M</sup> | [USINT](Reference-ElementaryDataTypes) |  | Index of frame<br>• 0: WCS (default)<br>• 1..254: User frames |
+| **BlendingMode**&nbsp;<sup>M</sup> | [BlendingMode](Enumerations-BlendingMode) | `EXACT_STOP`¹ | Parameter which determines the transition behavior at the end of the movement to be sent to the next command. The user can choose a transition type between exact stop and different blend possibilities |
+| **BlendingParameter**&nbsp;<sup>M</sup> | ARRAY[0..1] OF<br>[REAL](Reference-ElementaryDataTypes) | `[10, 0]` | Additional parameter for the blending mode, to define i.e. velocity limit (%) or blending radius |
 | **MoveTime** | [TIME](Reference-ElementaryDataTypes) |  | Parameter is used if it is greater than 0 (default)<br>• Velocity input is ignored<br>• Parameter defines the time for the movement to reach the target position Error is sent by the RC if the time cannot be kept |
-| **OriMode** | [OriMode](Enumerations-OriMode)<br>= `LINEAR_INTERPOLATED`&nbsp;¹ | M | Parameter to describe how the orientation axes (RX, RY, RZ) will be interpolated during the movement |
-| **ConfigMode** | [ArmConfigParameter](Structures-ArmConfigParameter) | M | Defines the usage of the config byte inside the position according to Table 6-238 |
-| **TurnMode** | [TurnMode](Enumerations-TurnMode)<br>= `USE_TURN_NUMBER`&nbsp;¹ | M | Defines the usage of the TurnNumber byte inside the position. |
-| **Manipulation** | [BOOL](Reference-ElementaryDataTypes) | M | Set TRUE to allow manipulation of this move command through superimposing functions. For more information see chapter 5.5.9.5 |
-| **EmitterID** | ARRAY[0..3] OF<br>[SINT](Reference-ElementaryDataTypes) | M | ID of Action that will be executed when this command is active<br>• &gt;0: Start Action - Start executing the Action function with the identical ListenerID.<br>• &lt;0: Stop Action  -  Stop executing the Action function with the identical ListenerID.<br>• 0: No trigger (default)-  If no EmitterID is defined, the function will not trigger any Action during its execution For more information see section Triggers of this chapter or chapter 5.5.12.4. |
+| **OriMode**&nbsp;<sup>M</sup> | [OriMode](Enumerations-OriMode) | `LINEAR_INTERPOLATED`¹ | Parameter to describe how the orientation axes (RX, RY, RZ) will be interpolated during the movement |
+| **ConfigMode**&nbsp;<sup>M</sup> | [ArmConfigParameter](Structures-ArmConfigParameter) |  | Defines the usage of the config byte inside the position according to Table 6-238 |
+| **TurnMode**&nbsp;<sup>M</sup> | [TurnMode](Enumerations-TurnMode) | `USE_TURN_NUMBER`¹ | Defines the usage of the TurnNumber byte inside the position. |
+| **Manipulation**&nbsp;<sup>M</sup> | [BOOL](Reference-ElementaryDataTypes) |  | Set TRUE to allow manipulation of this move command through superimposing functions. For more information see chapter 5.5.9.5 |
+| **EmitterID**&nbsp;<sup>M</sup> | ARRAY[0..3] OF<br>[SINT](Reference-ElementaryDataTypes) |  | ID of Action that will be executed when this command is active<br>• &gt;0: Start Action - Start executing the Action function with the identical ListenerID.<br>• &lt;0: Stop Action  -  Stop executing the Action function with the identical ListenerID.<br>• 0: No trigger (default)-  If no EmitterID is defined, the function will not trigger any Action during its execution For more information see section Triggers of this chapter or chapter 5.5.12.4. |
 
 <a id="movelinearoffsetoutcmd"></a>
 
 ### OutCmd: MoveLinearOffsetOutCmd
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **Progress** | [REAL](Reference-ElementaryDataTypes) | O | Percentage of already traversed distance of current job. If not supported : • -1 |
-| **RemainingDistance** | [REAL](Reference-ElementaryDataTypes) | O | Distance-to-go of the current job.<br>• -1: No valid value because move command is not yet active (valid values are pending) or not supported by RC<br>• &gt;0: Actual distance between current and target position<br>• 0: Target position reached |
-| **FollowID** | [DINT](Reference-ElementaryDataTypes) | M | Unique system-generated ID of the trigger function when the function is called by the user. For more information see chapter 5.5.12.4. |
+| Name | Type | Description |
+|---|---|---|
+| **Progress**&nbsp;<sup>O</sup> | [REAL](Reference-ElementaryDataTypes) | Percentage of already traversed distance of current job. If not supported : • -1 |
+| **RemainingDistance**&nbsp;<sup>O</sup> | [REAL](Reference-ElementaryDataTypes) | Distance-to-go of the current job.<br>• -1: No valid value because move command is not yet active (valid values are pending) or not supported by RC<br>• &gt;0: Actual distance between current and target position<br>• 0: Target position reached |
+| **FollowID**&nbsp;<sup>M</sup> | [DINT](Reference-ElementaryDataTypes) | Unique system-generated ID of the trigger function when the function is called by the user. For more information see chapter 5.5.12.4. |
 
 <details><summary>Internal interface</summary>
 

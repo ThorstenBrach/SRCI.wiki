@@ -8,15 +8,15 @@
 
 ## Members
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
+| Name | Type | Default | Description |
+|---|---|---|---|
 | **SRCIVersion** | [VersionStruct](Structures-VersionStruct) |  | Version of SRCI specification Bit 0-4 : Minor version = Features        (0..31) Bit 5-7 : Major version = Breaking change (0..07) |
 | **FastStop** | [BYTE](Reference-ElementaryDataTypes) |  | Fast stop trigger |
 | **LifeSign** | [BYTE](Reference-ElementaryDataTypes) |  | Connection alive signal |
 | **TelegramLengthPlcToRob** | [UINT](Reference-ElementaryDataTypes) |  | Number of Bytes of the frame to be used for the telegram of the given Axisgroup. Direction client to server |
 | **TelegramLengthRobToPlc** | [UINT](Reference-ElementaryDataTypes) |  | Number of Bytes of the frame to be used for the telegram of the given Axisgroup. Direction server to client |
 | **AxesGroupID** | [BYTE](Reference-ElementaryDataTypes) |  | Control AxesGroupID Telegtam state control |
-| **Control** | [ControlHalfByte](Enumerations-ControlHalfByte)<br>= `NONE`&nbsp;¹ |  | Telegram state control |
+| **Control** | [ControlHalfByte](Enumerations-ControlHalfByte) | `NONE`¹ | Telegram state control |
 | **Reserved** | [BYTE](Reference-ElementaryDataTypes) |  | Reserved for later versions |
 | **TelegramNumberPlcToRob** | [UINT](Reference-ElementaryDataTypes) |  | Configuration of the optional cyclic data. Direction client to server |
 | **TelegramNumberRobToPlc** | [UINT](Reference-ElementaryDataTypes) |  | Configuration of the optional cyclic data. Direction server to client |

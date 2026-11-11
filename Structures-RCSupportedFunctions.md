@@ -8,18 +8,18 @@
 
 ## Members
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>=&nbsp;default | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
+| Name | Type | Default | Description |
+|---|---|---|---|
 | **Reserved** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 00 - Bit 0 |
-| **ReadRobotData** | [BOOL](Reference-ElementaryDataTypes)<br>= `TRUE` |  | Byte 00 - Bit 1 -&gt; must be initialized with true, because this command is part of the interface initialization |
+| **ReadRobotData** | [BOOL](Reference-ElementaryDataTypes) | `TRUE` | Byte 00 - Bit 1 -&gt; must be initialized with true, because this command is part of the interface initialization |
 | **EnableRobot** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 00 - Bit 2 |
 | **GroupReset** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 00 - Bit 3 |
 | **ReadActualPosition** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 00 - Bit 4 |
 | **ReadActualPositionCyclic** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 00 - Bit 5 |
-| **ExchangeConfiguration** | [BOOL](Reference-ElementaryDataTypes)<br>= `TRUE` |  | Byte 00 - Bit 6  -&gt; must be initialized with true, because this command is part of the interface initialization |
+| **ExchangeConfiguration** | [BOOL](Reference-ElementaryDataTypes) | `TRUE` | Byte 00 - Bit 6  -&gt; must be initialized with true, because this command is part of the interface initialization |
 | **SetSequence** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 00 - Bit 7 |
 | **ChangeSpeedOverride** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 01 - Bit 0 |
-| **ReadMessages** | [BOOL](Reference-ElementaryDataTypes)<br>= `TRUE` |  | Byte 01 - Bit 1  -&gt;  must be initialized with true, because this command is part of the interface initialization |
+| **ReadMessages** | [BOOL](Reference-ElementaryDataTypes) | `TRUE` | Byte 01 - Bit 1  -&gt;  must be initialized with true, because this command is part of the interface initialization |
 | **ReadRobotReferenceDynamics** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 01 - Bit 2 |
 | **WriteFrameData** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 01 - Bit 3 |
 | **WriteToolData** | [BOOL](Reference-ElementaryDataTypes) |  | Byte 01 - Bit 4 |

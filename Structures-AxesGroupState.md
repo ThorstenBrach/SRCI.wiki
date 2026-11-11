@@ -8,47 +8,47 @@
 
 ## Members
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **FatalErrorClient** | [BOOL](Reference-ElementaryDataTypes) |  | Client reports a fatal error |
-| **InvalidFrames** | [UDINT](Reference-ElementaryDataTypes) |  | Invalid frames counter |
-| **Synchronized** | [BOOL](Reference-ElementaryDataTypes) |  | PLC and RC are synchronized |
-| **Synchronizing** | [AxesGroupStateSynchronizing](Structures-AxesGroupStateSynchronizing) |  | Synchronizing is running |
-| **AliveOk** | [BOOL](Reference-ElementaryDataTypes) |  | Data exchange is running ( Liftebit toggles ) |
-| **CMDsEnabled** | [BOOL](Reference-ElementaryDataTypes) |  | Bit that indicated that is possible to execute commands |
-| **ConfigExchanged** | [BOOL](Reference-ElementaryDataTypes) |  | Configuration is exchanged |
-| **UnifiedToolIndex** | [USINT](Reference-ElementaryDataTypes) |  | Highest available tool index of RC and PLC in combination |
-| **UnifiedFrameIndex** | [USINT](Reference-ElementaryDataTypes) |  | Highest available frame index of RC and PLC in combination |
-| **UnifiedLoadIndex** | [USINT](Reference-ElementaryDataTypes) |  | Highest available load index of RC and PLC in combination |
-| **UnifiedWorkAreaIndex** | [USINT](Reference-ElementaryDataTypes) |  | Highest available workarea index of RC and PLC in combination |
-| **DataEnableSync** | [DataEnableSync](Structures-DataEnableSync) |  | Enable datas to synchronize |
-| **DataChanged** | [AxesGroupStateDataChanged](Structures-AxesGroupStateDataChanged) |  | Flags that indicates which element has changed |
-| **SyncStatePlc** | [AxesGroupStateSyncStatePlc](Structures-AxesGroupStateSyncStatePlc) |  | Synchronization state of the PLC |
-| **SyncStateRc** | [AxesGroupStateSyncStateRob](Structures-AxesGroupStateSyncStateRob) |  | Synchronization state of the RC |
-| **SystemTime** | [SystemTime](Structures-SystemTime) |  | Current System Time |
-| **RobotData** | [ReadRobotDataOutCmd](FunctionBlocks-Read-MC_ReadRobotDataFB#readrobotdataoutcmd) |  | Read Robot data |
-| **StatusRobotArm** | [RaStatusWord](Structures-RaStatusWord) |  | Status of Robot Arm |
-| **ConfigurationData** | [ExchangeConfigurationOutCmd](FunctionBlocks-Additional-MC_ExchangeConfigurationFB#exchangeconfigurationoutcmd) |  | Read configuration data |
-| **ReadingCartesianPosition** | [BOOL](Reference-ElementaryDataTypes) |  | TRUE, while the CartesianPosition is returned cyclically |
-| **ReadingCartesianPositionExt** | [BOOL](Reference-ElementaryDataTypes) |  | TRUE, while the ExtCartesianPosition is returned cyclically |
-| **ReadingJointPosition** | [BOOL](Reference-ElementaryDataTypes) |  | TRUE, while the JointPosition is returned cyclically |
-| **ReadingJointPositionExt** | [BOOL](Reference-ElementaryDataTypes) |  | TRUE, while the ExtJointPosition is returned cyclically |
-| **Initialized** | [BOOL](Reference-ElementaryDataTypes) |  | Robot is initialized |
-| **OnlineChange** | [BOOL](Reference-ElementaryDataTypes) |  | Online Change detected |
-| **OnlineChange_R** | `R_TRIG` |  | Rising edge for Online Change detected |
-| **OnlineChange_F** | `F_TRIG` |  | Falling edge for Online Change detected |
-| **GroupReset** | [BOOL](Reference-ElementaryDataTypes) |  | GroupReset active |
-| **GroupReset_R** | `R_TRIG` |  | Rising edge for GroupReset |
-| **GroupReset_F** | `F_TRIG` |  | Falling edge for GroupReset |
-| **SequenceCountSend** | [DINT](Reference-ElementaryDataTypes) |  | Counter of sequences to send |
-| **SequenceCountRecv** | [DINT](Reference-ElementaryDataTypes) |  | Counter of sequences received |
-| **FragmentCountSend** | ARRAY[0..1] OF<br>[DINT](Reference-ElementaryDataTypes) |  | Counter of fragments to send |
-| **FragmentCountRecv** | ARRAY[0..1] OF<br>[DINT](Reference-ElementaryDataTypes) |  | Counter of fragments received |
-| **CurrentSEQ** | ARRAY[0..1] OF<br>[UINT](Reference-ElementaryDataTypes) |  | Current Sequence ID |
-| **CurrentACK** | ARRAY[0..1] OF<br>[UINT](Reference-ElementaryDataTypes) |  | Current acknowledge ID |
-| **NewSEQ** | ARRAY[0..1] OF<br>[BOOL](Reference-ElementaryDataTypes) |  | Current Sequence ID has changed -&gt; send new data |
-| **LastACK** | ARRAY[0..1] OF<br>[UINT](Reference-ElementaryDataTypes) |  | Last received acknowledge ID |
-| **RobotTaskId** | [UDINT](Reference-ElementaryDataTypes) |  | ST-FIX F132: instance of the RobotTask that uses this axes group (0 = none) |
+| Name | Type | Description |
+|---|---|---|
+| **FatalErrorClient** | [BOOL](Reference-ElementaryDataTypes) | Client reports a fatal error |
+| **InvalidFrames** | [UDINT](Reference-ElementaryDataTypes) | Invalid frames counter |
+| **Synchronized** | [BOOL](Reference-ElementaryDataTypes) | PLC and RC are synchronized |
+| **Synchronizing** | [AxesGroupStateSynchronizing](Structures-AxesGroupStateSynchronizing) | Synchronizing is running |
+| **AliveOk** | [BOOL](Reference-ElementaryDataTypes) | Data exchange is running ( Liftebit toggles ) |
+| **CMDsEnabled** | [BOOL](Reference-ElementaryDataTypes) | Bit that indicated that is possible to execute commands |
+| **ConfigExchanged** | [BOOL](Reference-ElementaryDataTypes) | Configuration is exchanged |
+| **UnifiedToolIndex** | [USINT](Reference-ElementaryDataTypes) | Highest available tool index of RC and PLC in combination |
+| **UnifiedFrameIndex** | [USINT](Reference-ElementaryDataTypes) | Highest available frame index of RC and PLC in combination |
+| **UnifiedLoadIndex** | [USINT](Reference-ElementaryDataTypes) | Highest available load index of RC and PLC in combination |
+| **UnifiedWorkAreaIndex** | [USINT](Reference-ElementaryDataTypes) | Highest available workarea index of RC and PLC in combination |
+| **DataEnableSync** | [DataEnableSync](Structures-DataEnableSync) | Enable datas to synchronize |
+| **DataChanged** | [AxesGroupStateDataChanged](Structures-AxesGroupStateDataChanged) | Flags that indicates which element has changed |
+| **SyncStatePlc** | [AxesGroupStateSyncStatePlc](Structures-AxesGroupStateSyncStatePlc) | Synchronization state of the PLC |
+| **SyncStateRc** | [AxesGroupStateSyncStateRob](Structures-AxesGroupStateSyncStateRob) | Synchronization state of the RC |
+| **SystemTime** | [SystemTime](Structures-SystemTime) | Current System Time |
+| **RobotData** | [ReadRobotDataOutCmd](FunctionBlocks-Read-MC_ReadRobotDataFB#readrobotdataoutcmd) | Read Robot data |
+| **StatusRobotArm** | [RaStatusWord](Structures-RaStatusWord) | Status of Robot Arm |
+| **ConfigurationData** | [ExchangeConfigurationOutCmd](FunctionBlocks-Additional-MC_ExchangeConfigurationFB#exchangeconfigurationoutcmd) | Read configuration data |
+| **ReadingCartesianPosition** | [BOOL](Reference-ElementaryDataTypes) | TRUE, while the CartesianPosition is returned cyclically |
+| **ReadingCartesianPositionExt** | [BOOL](Reference-ElementaryDataTypes) | TRUE, while the ExtCartesianPosition is returned cyclically |
+| **ReadingJointPosition** | [BOOL](Reference-ElementaryDataTypes) | TRUE, while the JointPosition is returned cyclically |
+| **ReadingJointPositionExt** | [BOOL](Reference-ElementaryDataTypes) | TRUE, while the ExtJointPosition is returned cyclically |
+| **Initialized** | [BOOL](Reference-ElementaryDataTypes) | Robot is initialized |
+| **OnlineChange** | [BOOL](Reference-ElementaryDataTypes) | Online Change detected |
+| **OnlineChange_R** | `R_TRIG` | Rising edge for Online Change detected |
+| **OnlineChange_F** | `F_TRIG` | Falling edge for Online Change detected |
+| **GroupReset** | [BOOL](Reference-ElementaryDataTypes) | GroupReset active |
+| **GroupReset_R** | `R_TRIG` | Rising edge for GroupReset |
+| **GroupReset_F** | `F_TRIG` | Falling edge for GroupReset |
+| **SequenceCountSend** | [DINT](Reference-ElementaryDataTypes) | Counter of sequences to send |
+| **SequenceCountRecv** | [DINT](Reference-ElementaryDataTypes) | Counter of sequences received |
+| **FragmentCountSend** | ARRAY[0..1] OF<br>[DINT](Reference-ElementaryDataTypes) | Counter of fragments to send |
+| **FragmentCountRecv** | ARRAY[0..1] OF<br>[DINT](Reference-ElementaryDataTypes) | Counter of fragments received |
+| **CurrentSEQ** | ARRAY[0..1] OF<br>[UINT](Reference-ElementaryDataTypes) | Current Sequence ID |
+| **CurrentACK** | ARRAY[0..1] OF<br>[UINT](Reference-ElementaryDataTypes) | Current acknowledge ID |
+| **NewSEQ** | ARRAY[0..1] OF<br>[BOOL](Reference-ElementaryDataTypes) | Current Sequence ID has changed -&gt; send new data |
+| **LastACK** | ARRAY[0..1] OF<br>[UINT](Reference-ElementaryDataTypes) | Last received acknowledge ID |
+| **RobotTaskId** | [UDINT](Reference-ElementaryDataTypes) | ST-FIX F132: instance of the RobotTask that uses this axes group (0 = none) |
 
 ---
 

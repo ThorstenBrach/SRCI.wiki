@@ -8,8 +8,8 @@
 
 ## Members
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
+| Name | Type | Default | Description |
+|---|---|---|---|
 | **EnableSync** | [DataEnableSync](Structures-DataEnableSync) |  | state of the synchronizationrelated comparison mechanism |
 | **ActivateTwoSequences** | [BOOL](Reference-ElementaryDataTypes) |  | TRUE if two sequences in one Telegram are active |
 | **SynchronizationModes** | [SynchronizationModes](Structures-SynchronizationModes) |  | Synchronisation modes |
@@ -22,7 +22,7 @@
 | **SyncReaction** | [USINT](Reference-ElementaryDataTypes) |  | Specifies system reaction in case inconsistency of synchronization data is detected according to Table 6-81. For more information refer to chapter 5.6.7.2 |
 | **SyncDelay** | [UINT](Reference-ElementaryDataTypes) |  | Defines a delay time \[ms] between detecting an inconsistency of configuration data between server and client an executing the defined SyncReaction. Always positive.<br>• Default: 0 ms |
 | **LogLevel** | [LogLevel](Enumerations-LogLevel) |  | Defines up to which level of severity messages will be logged in the RC's server log |
-| **MessageLevel** | [MessageLevel](Enumerations-MessageLevel)<br>= `DEBUG`&nbsp;¹ |  | Defines up to which level of severity messages will be transmitted to the PLC’s message buffer |
+| **MessageLevel** | [MessageLevel](Enumerations-MessageLevel) | `DEBUG`¹ | Defines up to which level of severity messages will be transmitted to the PLC’s message buffer |
 | **PLCManufacturedID** | [UINT](Reference-ElementaryDataTypes) |  | Manufactured ID |
 | **PLCOrderID** | [STRING(20)](Reference-ElementaryDataTypes) |  | Order ID |
 | **PLCSerialNumber** | [STRING(16)](Reference-ElementaryDataTypes) |  | Serial Number |
@@ -61,7 +61,7 @@
 | **Executing** | [BOOL](Reference-ElementaryDataTypes) |  | TRUE, while RA sequence states returns Executing. Default: FALSE |
 | **Interrupted** | [BOOL](Reference-ElementaryDataTypes) |  | TRUE, while RA sequence states returns Interrupted. Default: FALSE |
 | **IsBlending** | [BOOL](Reference-ElementaryDataTypes) |  | TRUE, when robot is currently blending between to move commands. Can only be TRUE in sequence state "Executing". Default: FALSE |
-| **OperationMode** | [OperationMode](Enumerations-OperationMode)<br>= `T1_LOCAL`&nbsp;¹ |  | Operation Mode (see chapter 5.5.1) |
+| **OperationMode** | [OperationMode](Enumerations-OperationMode) | `T1_LOCAL`¹ | Operation Mode (see chapter 5.5.1) |
 | **PathAccuracyMode** | [BOOL](Reference-ElementaryDataTypes) |  | PathAccuracyMode is active (see chapter 6.5.22) |
 | **AvoidSingularity** | [BOOL](Reference-ElementaryDataTypes) |  | AvoidSingularity is active (see chapter 6.5.23) |
 | **CollisionDetectionEnabled** | [BOOL](Reference-ElementaryDataTypes) |  | TRUE, while CollisionDetection is enabled (see chapter 6.5.35) Default: FALSE |

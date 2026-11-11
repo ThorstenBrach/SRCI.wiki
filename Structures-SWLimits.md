@@ -8,33 +8,33 @@
 
 ## Members
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type<br>&nbsp;&nbsp;&nbsp;=&nbsp;default&nbsp;&nbsp;&nbsp;&nbsp; | M/O&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
-|---|---|:-:|---|
-| **Timestamp** | [IEC_TIMESTAMP](Structures-IEC_TIMESTAMP) |  | Timestamp |
-| **J1LowerLimit** | [REAL](Reference-ElementaryDataTypes) |  | Negative software limit for Joint J1 \[mm/°] |
-| **J1UpperLimit** | [REAL](Reference-ElementaryDataTypes) |  | Positive software limit for Joint J1 \[mm/°] |
-| **J2LowerLimit** | [REAL](Reference-ElementaryDataTypes) |  | Negative software limit for Joint J2 \[mm/°] |
-| **J2UpperLimit** | [REAL](Reference-ElementaryDataTypes) |  | Positive software limit for Joint J2 \[mm/°] |
-| **J3LowerLimit** | [REAL](Reference-ElementaryDataTypes) |  | Negative software limit for Joint J3 \[mm/°] |
-| **J3UpperLimit** | [REAL](Reference-ElementaryDataTypes) |  | Positive software limit for Joint J3 \[mm/°] |
-| **J4LowerLimit** | [REAL](Reference-ElementaryDataTypes) |  | Negative software limit for Joint J4 \[mm/°] |
-| **J4UpperLimit** | [REAL](Reference-ElementaryDataTypes) |  | Positive software limit for Joint J4 \[mm/°] |
-| **J5LowerLimit** | [REAL](Reference-ElementaryDataTypes) |  | Negative software limit for Joint J5 \[mm/°] |
-| **J5UpperLimit** | [REAL](Reference-ElementaryDataTypes) |  | Positive software limit for Joint J5 \[mm/°] |
-| **J6LowerLimit** | [REAL](Reference-ElementaryDataTypes) |  | Negative software limit for Joint J6 \[mm/°] |
-| **J6UpperLimit** | [REAL](Reference-ElementaryDataTypes) |  | Positive software limit for Joint J6 \[mm/°] |
-| **E1LowerLimit** | [REAL](Reference-ElementaryDataTypes) |  | Negative software limit for axis E1 \[mm/°] |
-| **E1UpperLimit** | [REAL](Reference-ElementaryDataTypes) |  | Positive software limit for axis E1 \[mm/°] |
-| **E2LowerLimit** | [REAL](Reference-ElementaryDataTypes) |  | Negative software limit for axis E2 \[mm/°] |
-| **E2UpperLimit** | [REAL](Reference-ElementaryDataTypes) |  | Positive software limit for axis E2 \[mm/°] |
-| **E3LowerLimit** | [REAL](Reference-ElementaryDataTypes) |  | Negative software limit for axis E3 \[mm/°] |
-| **E3UpperLimit** | [REAL](Reference-ElementaryDataTypes) |  | Positive software limit for axis E3 \[mm/°] |
-| **E4LowerLimit** | [REAL](Reference-ElementaryDataTypes) |  | Negative software limit for axis E4 \[mm/°] |
-| **E4UpperLimit** | [REAL](Reference-ElementaryDataTypes) |  | Positive software limit for axis E4 \[mm/°] |
-| **E5LowerLimit** | [REAL](Reference-ElementaryDataTypes) |  | Negative software limit for axis E5 \[mm/°] |
-| **E5UpperLimit** | [REAL](Reference-ElementaryDataTypes) |  | Positive software limit for axis E5 \[mm/°] |
-| **E6LowerLimit** | [REAL](Reference-ElementaryDataTypes) |  | Negative software limit for axis E6 \[mm/°] |
-| **E6UpperLimit** | [REAL](Reference-ElementaryDataTypes) |  | Positive software limit for axis E6 \[mm/°] |
+| Name | Type | Description |
+|---|---|---|
+| **Timestamp** | [IEC_TIMESTAMP](Structures-IEC_TIMESTAMP) | Timestamp |
+| **J1LowerLimit** | [REAL](Reference-ElementaryDataTypes) | Negative software limit for Joint J1 \[mm/°] |
+| **J1UpperLimit** | [REAL](Reference-ElementaryDataTypes) | Positive software limit for Joint J1 \[mm/°] |
+| **J2LowerLimit** | [REAL](Reference-ElementaryDataTypes) | Negative software limit for Joint J2 \[mm/°] |
+| **J2UpperLimit** | [REAL](Reference-ElementaryDataTypes) | Positive software limit for Joint J2 \[mm/°] |
+| **J3LowerLimit** | [REAL](Reference-ElementaryDataTypes) | Negative software limit for Joint J3 \[mm/°] |
+| **J3UpperLimit** | [REAL](Reference-ElementaryDataTypes) | Positive software limit for Joint J3 \[mm/°] |
+| **J4LowerLimit** | [REAL](Reference-ElementaryDataTypes) | Negative software limit for Joint J4 \[mm/°] |
+| **J4UpperLimit** | [REAL](Reference-ElementaryDataTypes) | Positive software limit for Joint J4 \[mm/°] |
+| **J5LowerLimit** | [REAL](Reference-ElementaryDataTypes) | Negative software limit for Joint J5 \[mm/°] |
+| **J5UpperLimit** | [REAL](Reference-ElementaryDataTypes) | Positive software limit for Joint J5 \[mm/°] |
+| **J6LowerLimit** | [REAL](Reference-ElementaryDataTypes) | Negative software limit for Joint J6 \[mm/°] |
+| **J6UpperLimit** | [REAL](Reference-ElementaryDataTypes) | Positive software limit for Joint J6 \[mm/°] |
+| **E1LowerLimit** | [REAL](Reference-ElementaryDataTypes) | Negative software limit for axis E1 \[mm/°] |
+| **E1UpperLimit** | [REAL](Reference-ElementaryDataTypes) | Positive software limit for axis E1 \[mm/°] |
+| **E2LowerLimit** | [REAL](Reference-ElementaryDataTypes) | Negative software limit for axis E2 \[mm/°] |
+| **E2UpperLimit** | [REAL](Reference-ElementaryDataTypes) | Positive software limit for axis E2 \[mm/°] |
+| **E3LowerLimit** | [REAL](Reference-ElementaryDataTypes) | Negative software limit for axis E3 \[mm/°] |
+| **E3UpperLimit** | [REAL](Reference-ElementaryDataTypes) | Positive software limit for axis E3 \[mm/°] |
+| **E4LowerLimit** | [REAL](Reference-ElementaryDataTypes) | Negative software limit for axis E4 \[mm/°] |
+| **E4UpperLimit** | [REAL](Reference-ElementaryDataTypes) | Positive software limit for axis E4 \[mm/°] |
+| **E5LowerLimit** | [REAL](Reference-ElementaryDataTypes) | Negative software limit for axis E5 \[mm/°] |
+| **E5UpperLimit** | [REAL](Reference-ElementaryDataTypes) | Positive software limit for axis E5 \[mm/°] |
+| **E6LowerLimit** | [REAL](Reference-ElementaryDataTypes) | Negative software limit for axis E6 \[mm/°] |
+| **E6UpperLimit** | [REAL](Reference-ElementaryDataTypes) | Positive software limit for axis E6 \[mm/°] |
 
 ## Used by
 
