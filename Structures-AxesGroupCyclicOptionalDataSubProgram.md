@@ -9,9 +9,9 @@
 ## Members
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>Data</b></td><td>ARRAY[0..25] OF<br><a href="Reference-ElementaryDataTypes">BYTE</a></td><td>Sub program data</td></tr>
-<tr><td><b>Active</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>indicates that this optional parameter will be used</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>Data</b></td><td>ARRAY[0..25] OF<br><a href="Reference-ElementaryDataTypes">BYTE</a></td><td align="center"></td><td>Sub program data</td></tr>
+<tr><td><b>Active</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>indicates that this optional parameter will be used</td></tr>
 </table>
 
 ---

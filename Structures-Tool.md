@@ -9,9 +9,9 @@
 ## Members
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>Available</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Tool is available</td></tr>
-<tr><td><b>Data</b></td><td><a href="Structures-ToolData">ToolData</a></td><td>Tool data</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>Available</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Tool is available</td></tr>
+<tr><td><b>Data</b></td><td><a href="Structures-ToolData">ToolData</a></td><td align="center"></td><td>Tool data</td></tr>
 </table>
 
 ---

@@ -9,14 +9,14 @@
 ## Members
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>E1</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Force on the first external axis</td></tr>
-<tr><td><b>E2</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Force of second external axis</td></tr>
-<tr><td><b>E3</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Force of third external axis</td></tr>
-<tr><td><b>E4</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Force of fourth external axis</td></tr>
-<tr><td><b>E5</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Force of fifth external axis</td></tr>
-<tr><td><b>E6</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Force of sixth external axis</td></tr>
-<tr><td><b>Active</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>indicates that this optional parameter will be used</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>E1</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Force on the first external axis</td></tr>
+<tr><td><b>E2</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Force of second external axis</td></tr>
+<tr><td><b>E3</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Force of third external axis</td></tr>
+<tr><td><b>E4</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Force of fourth external axis</td></tr>
+<tr><td><b>E5</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Force of fifth external axis</td></tr>
+<tr><td><b>E6</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Force of sixth external axis</td></tr>
+<tr><td><b>Active</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>indicates that this optional parameter will be used</td></tr>
 </table>
 
 ---

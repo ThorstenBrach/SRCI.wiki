@@ -9,9 +9,9 @@
 ## Members
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>Header</b></td><td><a href="Structures-TelegramPlcToRobFragmentHeader">TelegramPlcToRobFragmentHeader</a></td><td>Header</td></tr>
-<tr><td><b>Command</b></td><td><a href="Structures-TelegramPlcToRobCommand">TelegramPlcToRobCommand</a></td><td>Command</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>Header</b></td><td><a href="Structures-TelegramPlcToRobFragmentHeader">TelegramPlcToRobFragmentHeader</a></td><td align="center"></td><td>Header</td></tr>
+<tr><td><b>Command</b></td><td><a href="Structures-TelegramPlcToRobCommand">TelegramPlcToRobCommand</a></td><td align="center"></td><td>Command</td></tr>
 </table>
 
 ---

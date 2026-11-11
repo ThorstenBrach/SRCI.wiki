@@ -9,14 +9,14 @@
 ## Members
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>ManufacturedID</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td>Manufactured ID</td></tr>
-<tr><td><b>OrderID</b></td><td><a href="Reference-ElementaryDataTypes">STRING(20)</a></td><td>Order ID</td></tr>
-<tr><td><b>SerialNumber</b></td><td><a href="Reference-ElementaryDataTypes">STRING(16)</a></td><td>Serial Number</td></tr>
-<tr><td><b>FirmwareVersion</b></td><td><a href="Reference-ElementaryDataTypes">STRING(8)</a></td><td>Firmware Version</td></tr>
-<tr><td><b>InterfaceVersion</b></td><td><a href="Reference-ElementaryDataTypes">STRING(8)</a></td><td>Client Interface Version</td></tr>
-<tr><td><b>SynchronizationModes</b></td><td><a href="Structures-SynchronizationModes">SynchronizationModes</a></td><td>Synchronization Modes</td></tr>
-<tr><td><b>SyncUserInteraction</b></td><td><a href="Structures-SyncUserInteraction">SyncUserInteraction</a></td><td>Synchronization needs user interaction</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>ManufacturedID</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td align="center"></td><td>Manufactured ID</td></tr>
+<tr><td><b>OrderID</b></td><td><a href="Reference-ElementaryDataTypes">STRING(20)</a></td><td align="center"></td><td>Order ID</td></tr>
+<tr><td><b>SerialNumber</b></td><td><a href="Reference-ElementaryDataTypes">STRING(16)</a></td><td align="center"></td><td>Serial Number</td></tr>
+<tr><td><b>FirmwareVersion</b></td><td><a href="Reference-ElementaryDataTypes">STRING(8)</a></td><td align="center"></td><td>Firmware Version</td></tr>
+<tr><td><b>InterfaceVersion</b></td><td><a href="Reference-ElementaryDataTypes">STRING(8)</a></td><td align="center"></td><td>Client Interface Version</td></tr>
+<tr><td><b>SynchronizationModes</b></td><td><a href="Structures-SynchronizationModes">SynchronizationModes</a></td><td align="center"></td><td>Synchronization Modes</td></tr>
+<tr><td><b>SyncUserInteraction</b></td><td><a href="Structures-SyncUserInteraction">SyncUserInteraction</a></td><td align="center"></td><td>Synchronization needs user interaction</td></tr>
 </table>
 
 ---

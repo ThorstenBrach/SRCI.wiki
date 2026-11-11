@@ -47,43 +47,43 @@ communication errors – leave a margin of several cycles.
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_ExchangeConfigurationFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). <sup>M</sup> / <sup>O</sup> after the name: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text and in Python (`MC_ExchangeConfigurationFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>Enable</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Set TRUE to activate / Set False to deactivate</td></tr>
-<tr><td><b>Name</b></td><td><a href="Reference-ElementaryDataTypes">STRING(80)</a></td><td>User defined command name</td></tr>
-<tr><td><b>ExecMode</b></td><td><a href="Enumerations-ExecutionMode">ExecutionMode</a><br>= <code>PARALLEL</code></td><td>Execution Mode</td></tr>
-<tr><td><b>Priority</b></td><td><a href="Enumerations-PriorityLevel">PriorityLevel</a><br>= <code>NORMAL</code></td><td>Priority</td></tr>
-<tr><td><b>ParCmd</b></td><td><a href="FunctionBlocks-Additional-MC_ExchangeConfigurationFB#exchangeconfigurationparcmd">ExchangeConfigurationParCmd</a></td><td>Parameters of the command, see <a href="#exchangeconfigurationparcmd">ParCmd</a></td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>Enable</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Set TRUE to activate / Set False to deactivate</td></tr>
+<tr><td><b>Name</b></td><td><a href="Reference-ElementaryDataTypes">STRING(80)</a></td><td align="center"></td><td>User defined command name</td></tr>
+<tr><td><b>ExecMode</b></td><td><a href="Enumerations-ExecutionMode">ExecutionMode</a><br>= <code>PARALLEL</code></td><td align="center"></td><td>Execution Mode</td></tr>
+<tr><td><b>Priority</b></td><td><a href="Enumerations-PriorityLevel">PriorityLevel</a><br>= <code>NORMAL</code></td><td align="center"></td><td>Priority</td></tr>
+<tr><td><b>ParCmd</b></td><td><a href="FunctionBlocks-Additional-MC_ExchangeConfigurationFB#exchangeconfigurationparcmd">ExchangeConfigurationParCmd</a></td><td align="center"></td><td>Parameters of the command, see <a href="#exchangeconfigurationparcmd">ParCmd</a></td></tr>
 </table>
 
 ### In-outs
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>AxesGroup</b></td><td><a href="Structures-AxesGroup">AxesGroup</a></td><td>Robot assignment of function</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>AxesGroup</b></td><td><a href="Structures-AxesGroup">AxesGroup</a></td><td align="center"></td><td>Robot assignment of function</td></tr>
 </table>
 
 ### Outputs
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>Enabled</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE while function is active</td></tr>
-<tr><td><b>Busy</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>FB is being processed</td></tr>
-<tr><td><b>CommandBuffered</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Command is transferred and confirmed by the RC</td></tr>
-<tr><td><b>ParameterAccepted</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Receiving of input parameter values has been acknowledged by RC</td></tr>
-<tr><td><b>OutCmd</b></td><td><a href="FunctionBlocks-Additional-MC_ExchangeConfigurationFB#exchangeconfigurationoutcmd">ExchangeConfigurationOutCmd</a></td><td>Results of the command, see <a href="#exchangeconfigurationoutcmd">OutCmd</a></td></tr>
-<tr><td><b>Error</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>An error occurred during the execution of the command</td></tr>
-<tr><td><b>ErrorID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>ErrorID reported by RC for error identification according to Table 7-1</td></tr>
-<tr><td><b>ErrorIdEnum</b></td><td><a href="Enumerations-RobotLibraryErrorIdEnum">RobotLibraryErrorIdEnum</a></td><td></td></tr>
-<tr><td><b>ErrorAddTxt</b></td><td><a href="Reference-ElementaryDataTypes">STRING(40)</a></td><td></td></tr>
-<tr><td><b>WarningID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>WarningID for warning identification reported during execution of command according to Table 7-3</td></tr>
-<tr><td><b>WarningIdEnum</b></td><td><a href="Enumerations-RobotLibraryWarningIdEnum">RobotLibraryWarningIdEnum</a></td><td></td></tr>
-<tr><td><b>InfoID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>InfoID for info identification reported during execution of command according to Table 7-5</td></tr>
-<tr><td><b>InfoIdEnum</b></td><td><a href="Enumerations-RobotLibraryInfoIdEnum">RobotLibraryInfoIdEnum</a></td><td></td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>Enabled</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE while function is active</td></tr>
+<tr><td><b>Busy</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>FB is being processed</td></tr>
+<tr><td><b>CommandBuffered</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Command is transferred and confirmed by the RC</td></tr>
+<tr><td><b>ParameterAccepted</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Receiving of input parameter values has been acknowledged by RC</td></tr>
+<tr><td><b>OutCmd</b></td><td><a href="FunctionBlocks-Additional-MC_ExchangeConfigurationFB#exchangeconfigurationoutcmd">ExchangeConfigurationOutCmd</a></td><td align="center"></td><td>Results of the command, see <a href="#exchangeconfigurationoutcmd">OutCmd</a></td></tr>
+<tr><td><b>Error</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>An error occurred during the execution of the command</td></tr>
+<tr><td><b>ErrorID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td align="center"></td><td>ErrorID reported by RC for error identification according to Table 7-1</td></tr>
+<tr><td><b>ErrorIdEnum</b></td><td><a href="Enumerations-RobotLibraryErrorIdEnum">RobotLibraryErrorIdEnum</a></td><td align="center"></td><td></td></tr>
+<tr><td><b>ErrorAddTxt</b></td><td><a href="Reference-ElementaryDataTypes">STRING(40)</a></td><td align="center"></td><td></td></tr>
+<tr><td><b>WarningID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td align="center"></td><td>WarningID for warning identification reported during execution of command according to Table 7-3</td></tr>
+<tr><td><b>WarningIdEnum</b></td><td><a href="Enumerations-RobotLibraryWarningIdEnum">RobotLibraryWarningIdEnum</a></td><td align="center"></td><td></td></tr>
+<tr><td><b>InfoID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td align="center"></td><td>InfoID for info identification reported during execution of command according to Table 7-5</td></tr>
+<tr><td><b>InfoIdEnum</b></td><td><a href="Enumerations-RobotLibraryInfoIdEnum">RobotLibraryInfoIdEnum</a></td><td align="center"></td><td></td></tr>
 </table>
 
 <a id="exchangeconfigurationparcmd"></a>
@@ -91,18 +91,18 @@ The names are the same in Structured Text and in Python (`MC_ExchangeConfigurati
 ### ParCmd: ExchangeConfigurationParCmd
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>LogLevel</b></td><td><a href="Enumerations-LogLevel">LogLevel</a></td><td>Defines up to which level of severity messages will be logged in the RC's server log</td></tr>
-<tr><td><b>WaitAtBlendingZone</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Defines blending behavior for single move commands. One of the optional modes must be supported.<br>• 0 (default): Move to end position Robot moves exactly the target position independently of the selected "BlendingMode"<br>• 1: Wait at blending parameter Robot stops its movement when the specified blending parameter is reached</td></tr>
-<tr><td><b>AllowSecSeqWhileSubprogram</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Allow a sequence switch from primary to secondary while a subprogram called via CallSubprogram (6.5.18) in the sequence is in progress</td></tr>
-<tr><td><b>AllowDynamicBlending</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Allows blending when CallSubprogram is called in sequence and removed afterwards. For more information see chapter 6.5.21.<br>• 0 (default): Dynamic blending is prevented<br>• 1: Dynamic blending is allowed</td></tr>
-<tr><td><b>DelayTime</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td>Defines waiting time of RC between receiving a first move command when motion queue is empty and starting the first movement. See also chapter 5.6.8.</td></tr>
-<tr><td><b>WaitForNrOfCmd</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td>Define number of points required to calculate the blending. See also chapter 5.6.8.</td></tr>
-<tr><td><b>LifeSignTimeOut</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a><br>= <code>50</code></td><td>Maximum allowed time between incrementation of LifeSign before communication error.<br>• &lt;10 ms: Invalid<br>• 50 ms: default See also chapter 5.6.6.2.</td></tr>
-<tr><td><b>SyncDelay</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td>Defines a delay time between detecting an inconsistency of configuration data between server and client and executing the defined SyncReaction. Always positive. Default: 0 ms</td></tr>
-<tr><td><b>SyncReaction</b></td><td><a href="Enumerations-SyncReaction">SyncReaction</a><br>= <code>NO_REACTION</code>&nbsp;¹</td><td>Specifies system reaction in case inconsistency of synchronization data is detected according to Table 6-81. For more information refer to chapter 5.6.7.2</td></tr>
-<tr><td><b>DataInSync</b></td><td><a href="Structures-DataInSync">DataInSync</a></td><td>Datas which are synchronized</td></tr>
-<tr><td><b>DataEnableSync</b></td><td><a href="Structures-DataEnableSync">DataEnableSync</a></td><td>Enable datas to synchronize</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>LogLevel</b></td><td><a href="Enumerations-LogLevel">LogLevel</a></td><td align="center"></td><td>Defines up to which level of severity messages will be logged in the RC's server log</td></tr>
+<tr><td><b>WaitAtBlendingZone</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Defines blending behavior for single move commands. One of the optional modes must be supported.<br>• 0 (default): Move to end position Robot moves exactly the target position independently of the selected "BlendingMode"<br>• 1: Wait at blending parameter Robot stops its movement when the specified blending parameter is reached</td></tr>
+<tr><td><b>AllowSecSeqWhileSubprogram</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Allow a sequence switch from primary to secondary while a subprogram called via CallSubprogram (6.5.18) in the sequence is in progress</td></tr>
+<tr><td><b>AllowDynamicBlending</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Allows blending when CallSubprogram is called in sequence and removed afterwards. For more information see chapter 6.5.21.<br>• 0 (default): Dynamic blending is prevented<br>• 1: Dynamic blending is allowed</td></tr>
+<tr><td><b>DelayTime</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td align="center"></td><td>Defines waiting time of RC between receiving a first move command when motion queue is empty and starting the first movement. See also chapter 5.6.8.</td></tr>
+<tr><td><b>WaitForNrOfCmd</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td align="center"></td><td>Define number of points required to calculate the blending. See also chapter 5.6.8.</td></tr>
+<tr><td><b>LifeSignTimeOut</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a><br>= <code>50</code></td><td align="center"></td><td>Maximum allowed time between incrementation of LifeSign before communication error.<br>• &lt;10 ms: Invalid<br>• 50 ms: default See also chapter 5.6.6.2.</td></tr>
+<tr><td><b>SyncDelay</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td align="center"></td><td>Defines a delay time between detecting an inconsistency of configuration data between server and client and executing the defined SyncReaction. Always positive. Default: 0 ms</td></tr>
+<tr><td><b>SyncReaction</b></td><td><a href="Enumerations-SyncReaction">SyncReaction</a><br>= <code>NO_REACTION</code>&nbsp;¹</td><td align="center"></td><td>Specifies system reaction in case inconsistency of synchronization data is detected according to Table 6-81. For more information refer to chapter 5.6.7.2</td></tr>
+<tr><td><b>DataInSync</b></td><td><a href="Structures-DataInSync">DataInSync</a></td><td align="center"></td><td>Datas which are synchronized</td></tr>
+<tr><td><b>DataEnableSync</b></td><td><a href="Structures-DataEnableSync">DataEnableSync</a></td><td align="center"></td><td>Enable datas to synchronize</td></tr>
 </table>
 
 <a id="exchangeconfigurationoutcmd"></a>
@@ -110,29 +110,29 @@ The names are the same in Structured Text and in Python (`MC_ExchangeConfigurati
 ### OutCmd: ExchangeConfigurationOutCmd
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>LengthACR</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td>Returns a metric of how many CMDs it can receive and manage at the same time</td></tr>
-<tr><td><b>HighestToolIndex</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Highest index of available tools on the RC.</td></tr>
-<tr><td><b>HighestFrameIndex</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Highest index of available frames on the RC.</td></tr>
-<tr><td><b>HighestLoadIndex</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Highest index of available loads on the RC.</td></tr>
-<tr><td><b>HighestWorkAreaIndex</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Highest index of available work areas on the RC.</td></tr>
-<tr><td><b>DataInSync</b></td><td><a href="Structures-DataInSync">DataInSync</a></td><td>Datas which are synchronized</td></tr>
-<tr><td><b>ChangeIndexTool</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Index of tool changed on RC</td></tr>
-<tr><td><b>ChangeIndexFrame</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Index of frame changed on RC</td></tr>
-<tr><td><b>ChangeIndexLoad</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Index of load changed on RC</td></tr>
-<tr><td><b>ChangeIndexWorkArea</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Index of work area changed on RC</td></tr>
-<tr><td><b>RAWorkingHours</b></td><td><a href="Reference-ElementaryDataTypes">UDINT</a></td><td>Working hours of an RA connected to the RC</td></tr>
-<tr><td><b>BrakeTestRequired</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Signals that a brake test is required in the defined monitoring time (see chapter 6.5.27)</td></tr>
-<tr><td><b>StepModeExactStopActive</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>StepMode is active and set to ExactStop (see chapter 6.1.3)</td></tr>
-<tr><td><b>StepModeBlendingActive</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>StepMode is active and set to Blending (see chapter 6.1.3)</td></tr>
-<tr><td><b>PathAccuracyMode</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>PathAccuracyMode is active (see chapter 6.5.22)</td></tr>
-<tr><td><b>AvoidSingularity</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>AvoidSingularity is active (see chapter 6.5.23)</td></tr>
-<tr><td><b>CollisionDetectionEnabled</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>CollisionDetection is active (see chapter 6.5.35)</td></tr>
-<tr><td><b>AcceleratingSupported</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Cyclic dynamics status bit Accelerating is supported by RC (see chapter 5.5.3.2)</td></tr>
-<tr><td><b>DecceleratingSupported</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Cyclic dynamics status bit Decelerating is supported by RC (see chapter 5.5.3.2)</td></tr>
-<tr><td><b>ConstantVelocitySupported</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Cyclic dynamics status bit ConstantVelocity is supported by RC (see chapter 5.5.3.2)</td></tr>
-<tr><td><b>RCWorkingHours</b></td><td><a href="Reference-ElementaryDataTypes">UDINT</a></td><td>Total system hours of an RA connected to the RC. Must not be modifiable by the user.<br>• 0: Invalid<br>• &gt;1: Total system hours</td></tr>
-<tr><td><b>NumberOfServerLogs</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td>Number of server log entries (ST-FIX F32)</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>LengthACR</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td align="center"></td><td>Returns a metric of how many CMDs it can receive and manage at the same time</td></tr>
+<tr><td><b>HighestToolIndex</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center"></td><td>Highest index of available tools on the RC.</td></tr>
+<tr><td><b>HighestFrameIndex</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center"></td><td>Highest index of available frames on the RC.</td></tr>
+<tr><td><b>HighestLoadIndex</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center"></td><td>Highest index of available loads on the RC.</td></tr>
+<tr><td><b>HighestWorkAreaIndex</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center"></td><td>Highest index of available work areas on the RC.</td></tr>
+<tr><td><b>DataInSync</b></td><td><a href="Structures-DataInSync">DataInSync</a></td><td align="center"></td><td>Datas which are synchronized</td></tr>
+<tr><td><b>ChangeIndexTool</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center"></td><td>Index of tool changed on RC</td></tr>
+<tr><td><b>ChangeIndexFrame</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center"></td><td>Index of frame changed on RC</td></tr>
+<tr><td><b>ChangeIndexLoad</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center"></td><td>Index of load changed on RC</td></tr>
+<tr><td><b>ChangeIndexWorkArea</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center"></td><td>Index of work area changed on RC</td></tr>
+<tr><td><b>RAWorkingHours</b></td><td><a href="Reference-ElementaryDataTypes">UDINT</a></td><td align="center"></td><td>Working hours of an RA connected to the RC</td></tr>
+<tr><td><b>BrakeTestRequired</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Signals that a brake test is required in the defined monitoring time (see chapter 6.5.27)</td></tr>
+<tr><td><b>StepModeExactStopActive</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>StepMode is active and set to ExactStop (see chapter 6.1.3)</td></tr>
+<tr><td><b>StepModeBlendingActive</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>StepMode is active and set to Blending (see chapter 6.1.3)</td></tr>
+<tr><td><b>PathAccuracyMode</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>PathAccuracyMode is active (see chapter 6.5.22)</td></tr>
+<tr><td><b>AvoidSingularity</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>AvoidSingularity is active (see chapter 6.5.23)</td></tr>
+<tr><td><b>CollisionDetectionEnabled</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>CollisionDetection is active (see chapter 6.5.35)</td></tr>
+<tr><td><b>AcceleratingSupported</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Cyclic dynamics status bit Accelerating is supported by RC (see chapter 5.5.3.2)</td></tr>
+<tr><td><b>DecceleratingSupported</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Cyclic dynamics status bit Decelerating is supported by RC (see chapter 5.5.3.2)</td></tr>
+<tr><td><b>ConstantVelocitySupported</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Cyclic dynamics status bit ConstantVelocity is supported by RC (see chapter 5.5.3.2)</td></tr>
+<tr><td><b>RCWorkingHours</b></td><td><a href="Reference-ElementaryDataTypes">UDINT</a></td><td align="center"></td><td>Total system hours of an RA connected to the RC. Must not be modifiable by the user.<br>• 0: Invalid<br>• &gt;1: Total system hours</td></tr>
+<tr><td><b>NumberOfServerLogs</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td align="center"></td><td>Number of server log entries (ST-FIX F32)</td></tr>
 </table>
 
 <details><summary>Internal interface</summary>

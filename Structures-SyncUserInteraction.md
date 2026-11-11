@@ -9,14 +9,14 @@
 ## Members
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>Tool</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>synchronization of tool needs user interaction</td></tr>
-<tr><td><b>Frame</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>synchronization of frame needs user interaction</td></tr>
-<tr><td><b>Load</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>synchronization of load needs user interaction</td></tr>
-<tr><td><b>WorkAreas</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>synchronization of work areas needs user interaction</td></tr>
-<tr><td><b>SWLimits</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>synchronization of SW limits needs user interaction</td></tr>
-<tr><td><b>DefaultDynamics</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>synchronization of defaul dynamics needs user interaction</td></tr>
-<tr><td><b>ReferenceDynamics</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>synchronization of reference dynamics needs user interaction</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>Tool</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>synchronization of tool needs user interaction</td></tr>
+<tr><td><b>Frame</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>synchronization of frame needs user interaction</td></tr>
+<tr><td><b>Load</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>synchronization of load needs user interaction</td></tr>
+<tr><td><b>WorkAreas</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>synchronization of work areas needs user interaction</td></tr>
+<tr><td><b>SWLimits</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>synchronization of SW limits needs user interaction</td></tr>
+<tr><td><b>DefaultDynamics</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>synchronization of defaul dynamics needs user interaction</td></tr>
+<tr><td><b>ReferenceDynamics</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>synchronization of reference dynamics needs user interaction</td></tr>
 </table>
 
 ---

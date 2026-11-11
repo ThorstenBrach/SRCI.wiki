@@ -9,11 +9,11 @@
 ## Members
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>ParSeq</b></td><td><a href="Reference-ElementaryDataTypes">BYTE</a></td><td>Parameter squence</td></tr>
-<tr><td><b>State</b></td><td><a href="Enumerations-CmdMessageState">CmdMessageState</a><br>= <code>EMPTY</code>&nbsp;¹</td><td>message Staet</td></tr>
-<tr><td><b>AlarmMessageSeverity</b></td><td><a href="Reference-ElementaryDataTypes">SINT</a></td><td>Alarm Message Severity</td></tr>
-<tr><td><b>AlarmMessageCode</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td>Alarm Message Code</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>ParSeq</b></td><td><a href="Reference-ElementaryDataTypes">BYTE</a></td><td align="center"></td><td>Parameter squence</td></tr>
+<tr><td><b>State</b></td><td><a href="Enumerations-CmdMessageState">CmdMessageState</a><br>= <code>EMPTY</code>&nbsp;¹</td><td align="center"></td><td>message Staet</td></tr>
+<tr><td><b>AlarmMessageSeverity</b></td><td><a href="Reference-ElementaryDataTypes">SINT</a></td><td align="center"></td><td>Alarm Message Severity</td></tr>
+<tr><td><b>AlarmMessageCode</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td align="center"></td><td>Alarm Message Code</td></tr>
 </table>
 
 ---

@@ -64,54 +64,54 @@ in [RobotTask and initialization](Concepts-RobotTask).
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_RobotTaskFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). <sup>M</sup> / <sup>O</sup> after the name: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text and in Python (`MC_RobotTaskFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>Enable</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Set TRUE (default) to initialize the interface</td></tr>
-<tr><td><b>RobotName</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">STRING(20)</a></td><td>User defined robot name</td></tr>
-<tr><td><b>SystemTime</b></td><td><a href="Structures-SystemTime">SystemTime</a></td><td>Current System Time</td></tr>
-<tr><td><b>OnlineChange</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Online Change detected</td></tr>
-<tr><td><b>AxesGroupID</b></td><td><a href="Reference-ElementaryDataTypes">BYTE</a><br>= <code>0</code></td><td>Axes Group ID -&gt; is used to uniquely identify each RA on a per RC basis. The IDs start with 0: an RC with only one RA uses ID 0. ST-FIX F138: spec V1.5.9 says 1 (one RA) and 1-15 (several RAs); this is an error of the spec (confirmed by PI), the SDK uses 0 too.</td></tr>
-<tr><td><b>ParCfg</b></td><td><code>RobotTaskParCfg</code></td><td>Configuration parameter</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>Enable</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>Set TRUE (default) to initialize the interface</td></tr>
+<tr><td><b>RobotName</b></td><td><a href="Reference-ElementaryDataTypes">STRING(20)</a></td><td align="center">M</td><td>User defined robot name</td></tr>
+<tr><td><b>SystemTime</b></td><td><a href="Structures-SystemTime">SystemTime</a></td><td align="center"></td><td>Current System Time</td></tr>
+<tr><td><b>OnlineChange</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Online Change detected</td></tr>
+<tr><td><b>AxesGroupID</b></td><td><a href="Reference-ElementaryDataTypes">BYTE</a><br>= <code>0</code></td><td align="center"></td><td>Axes Group ID -&gt; is used to uniquely identify each RA on a per RC basis. The IDs start with 0: an RC with only one RA uses ID 0. ST-FIX F138: spec V1.5.9 says 1 (one RA) and 1-15 (several RAs); this is an error of the spec (confirmed by PI), the SDK uses 0 too.</td></tr>
+<tr><td><b>ParCfg</b></td><td><code>RobotTaskParCfg</code></td><td align="center"></td><td>Configuration parameter</td></tr>
 </table>
 
 ### In-outs
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>RobotInData</b>&nbsp;<sup>M</sup></td><td>ARRAY[*] OF<br><a href="Reference-ElementaryDataTypes">BYTE</a></td><td>Inputs of PLC for communication from RC</td></tr>
-<tr><td><b>RobotOutData</b>&nbsp;<sup>M</sup></td><td>ARRAY[*] OF<br><a href="Reference-ElementaryDataTypes">BYTE</a></td><td>Outputs of PLC for communication to RC</td></tr>
-<tr><td><b>UserData</b>&nbsp;<sup>M</sup></td><td><a href="Structures-UserData">UserData</a></td><td>User data stored on the PLC according to Table 6-10</td></tr>
-<tr><td><b>ToolData</b>&nbsp;<sup>M</sup></td><td>ARRAY[*] OF<br><a href="Structures-Tool">Tool</a></td><td>ToolData stored on PLC. For more information refer to 5.5.6.3</td></tr>
-<tr><td><b>FrameData</b>&nbsp;<sup>M</sup></td><td>ARRAY[*] OF<br><a href="Structures-Frame">Frame</a></td><td>LoadData stored on PLC.For more information refer to 5.5.6.4</td></tr>
-<tr><td><b>LoadData</b>&nbsp;<sup>M</sup></td><td>ARRAY[*] OF<br><a href="Structures-Load">Load</a></td><td>LoadData stored on PLC.For more information refer to 5.5.6.4</td></tr>
-<tr><td><b>WorkAreas</b>&nbsp;<sup>M</sup></td><td>ARRAY[*] OF<br><a href="Structures-RobotWorkArea">RobotWorkArea</a></td><td>Work areas stored on PLC. For more information refer to 5.5.8</td></tr>
-<tr><td><b>SWLimits</b></td><td><a href="Structures-SWLimits">SWLimits</a></td><td>Software limits stored on PLC</td></tr>
-<tr><td><b>DefaultDynamics</b>&nbsp;<sup>M</sup></td><td><a href="Structures-DefaultDynamics">DefaultDynamics</a></td><td>Default dynamics stored on PLC. For more information refer to 5.5.7</td></tr>
-<tr><td><b>ReferenceDynamics</b>&nbsp;<sup>M</sup></td><td><a href="Structures-ReferenceDynamics">ReferenceDynamics</a></td><td>Reference dynamics stored on PLC. For more information refer to 5.5.7</td></tr>
-<tr><td><b>SystemLog</b>&nbsp;<sup>M</sup></td><td>ARRAY[0..SYSTEM_LOG_MAX] OF<br><a href="Reference-ElementaryDataTypes">STRING(MESSAGE_TEXT_LEN)</a></td><td>System log on PLC</td></tr>
-<tr><td><b>MessageLog</b>&nbsp;<sup>M</sup></td><td>ARRAY[0..MESSAGE_LOG_MAX] OF<br><a href="Structures-AlarmMessage">AlarmMessage</a></td><td>Message buffer on the PLC - For more information refer to 5.5.11</td></tr>
-<tr><td><b>AxesGroup</b>&nbsp;<sup>M</sup></td><td><a href="Structures-AxesGroup">AxesGroup</a></td><td>Robot assignment of function</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>RobotInData</b></td><td>ARRAY[*] OF<br><a href="Reference-ElementaryDataTypes">BYTE</a></td><td align="center">M</td><td>Inputs of PLC for communication from RC</td></tr>
+<tr><td><b>RobotOutData</b></td><td>ARRAY[*] OF<br><a href="Reference-ElementaryDataTypes">BYTE</a></td><td align="center">M</td><td>Outputs of PLC for communication to RC</td></tr>
+<tr><td><b>UserData</b></td><td><a href="Structures-UserData">UserData</a></td><td align="center">M</td><td>User data stored on the PLC according to Table 6-10</td></tr>
+<tr><td><b>ToolData</b></td><td>ARRAY[*] OF<br><a href="Structures-Tool">Tool</a></td><td align="center">M</td><td>ToolData stored on PLC. For more information refer to 5.5.6.3</td></tr>
+<tr><td><b>FrameData</b></td><td>ARRAY[*] OF<br><a href="Structures-Frame">Frame</a></td><td align="center">M</td><td>LoadData stored on PLC.For more information refer to 5.5.6.4</td></tr>
+<tr><td><b>LoadData</b></td><td>ARRAY[*] OF<br><a href="Structures-Load">Load</a></td><td align="center">M</td><td>LoadData stored on PLC.For more information refer to 5.5.6.4</td></tr>
+<tr><td><b>WorkAreas</b></td><td>ARRAY[*] OF<br><a href="Structures-RobotWorkArea">RobotWorkArea</a></td><td align="center">M</td><td>Work areas stored on PLC. For more information refer to 5.5.8</td></tr>
+<tr><td><b>SWLimits</b></td><td><a href="Structures-SWLimits">SWLimits</a></td><td align="center"></td><td>Software limits stored on PLC</td></tr>
+<tr><td><b>DefaultDynamics</b></td><td><a href="Structures-DefaultDynamics">DefaultDynamics</a></td><td align="center">M</td><td>Default dynamics stored on PLC. For more information refer to 5.5.7</td></tr>
+<tr><td><b>ReferenceDynamics</b></td><td><a href="Structures-ReferenceDynamics">ReferenceDynamics</a></td><td align="center">M</td><td>Reference dynamics stored on PLC. For more information refer to 5.5.7</td></tr>
+<tr><td><b>SystemLog</b></td><td>ARRAY[0..SYSTEM_LOG_MAX] OF<br><a href="Reference-ElementaryDataTypes">STRING(MESSAGE_TEXT_LEN)</a></td><td align="center">M</td><td>System log on PLC</td></tr>
+<tr><td><b>MessageLog</b></td><td>ARRAY[0..MESSAGE_LOG_MAX] OF<br><a href="Structures-AlarmMessage">AlarmMessage</a></td><td align="center">M</td><td>Message buffer on the PLC - For more information refer to 5.5.11</td></tr>
+<tr><td><b>AxesGroup</b></td><td><a href="Structures-AxesGroup">AxesGroup</a></td><td align="center">M</td><td>Robot assignment of function</td></tr>
 </table>
 
 ### Outputs
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>Busy</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>FB is being processed</td></tr>
-<tr><td><b>Initialized</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Interface is initialized (RI state: "Initialized"). For more information on RI states refer to chapter 5.5.3.1.</td></tr>
-<tr><td><b>Synchronized</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Server and client were successfully synchronized (RI state: "Synchronized"). For more information on the synchronization mechanism refer to chapter 5.6.7.</td></tr>
-<tr><td><b>Error</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>An error occurred</td></tr>
-<tr><td><b>ErrorID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>ErrorID reported by RC for error identification according to Table 7-1</td></tr>
-<tr><td><b>ErrorIdEnum</b></td><td><a href="Enumerations-RobotLibraryErrorIdEnum">RobotLibraryErrorIdEnum</a></td><td></td></tr>
-<tr><td><b>ErrorAddTxt</b></td><td><a href="Reference-ElementaryDataTypes">STRING(40)</a></td><td></td></tr>
-<tr><td><b>WarningID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>WarningID for warning identification reported during execution of command according to Table 7-3</td></tr>
-<tr><td><b>WarningIdEnum</b></td><td><a href="Enumerations-RobotLibraryWarningIdEnum">RobotLibraryWarningIdEnum</a></td><td></td></tr>
-<tr><td><b>InfoID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>InfoID for info identification reported during execution of command according to Table 7-5</td></tr>
-<tr><td><b>InfoIdEnum</b></td><td><a href="Enumerations-RobotLibraryInfoIdEnum">RobotLibraryInfoIdEnum</a></td><td></td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>Busy</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>FB is being processed</td></tr>
+<tr><td><b>Initialized</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>Interface is initialized (RI state: "Initialized"). For more information on RI states refer to chapter 5.5.3.1.</td></tr>
+<tr><td><b>Synchronized</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Server and client were successfully synchronized (RI state: "Synchronized"). For more information on the synchronization mechanism refer to chapter 5.6.7.</td></tr>
+<tr><td><b>Error</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>An error occurred</td></tr>
+<tr><td><b>ErrorID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td align="center"></td><td>ErrorID reported by RC for error identification according to Table 7-1</td></tr>
+<tr><td><b>ErrorIdEnum</b></td><td><a href="Enumerations-RobotLibraryErrorIdEnum">RobotLibraryErrorIdEnum</a></td><td align="center"></td><td></td></tr>
+<tr><td><b>ErrorAddTxt</b></td><td><a href="Reference-ElementaryDataTypes">STRING(40)</a></td><td align="center"></td><td></td></tr>
+<tr><td><b>WarningID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td align="center"></td><td>WarningID for warning identification reported during execution of command according to Table 7-3</td></tr>
+<tr><td><b>WarningIdEnum</b></td><td><a href="Enumerations-RobotLibraryWarningIdEnum">RobotLibraryWarningIdEnum</a></td><td align="center"></td><td></td></tr>
+<tr><td><b>InfoID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td align="center"></td><td>InfoID for info identification reported during execution of command according to Table 7-5</td></tr>
+<tr><td><b>InfoIdEnum</b></td><td><a href="Enumerations-RobotLibraryInfoIdEnum">RobotLibraryInfoIdEnum</a></td><td align="center"></td><td></td></tr>
 </table>
 
 <details><summary>Internal interface</summary>

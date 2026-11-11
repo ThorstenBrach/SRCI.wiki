@@ -9,11 +9,11 @@
 ## Members
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>MeasuredCartesianPosition</b></td><td><a href="Structures-RobotCartesianPosition">RobotCartesianPosition</a></td><td>Measured robot position value at the rising edge of the digital input in selected coordinate systems (see input parameters ToolNo and FrameNo).</td></tr>
-<tr><td><b>ToolNo</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Index of tool of returned position<br>• 0: Flange<br>• 1..254: Tool frames</td></tr>
-<tr><td><b>FrameNo</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Index of frame of returned position<br>• 0: WCS<br>• 1..254: User frames</td></tr>
-<tr><td><b>MeasuredJointPosition</b></td><td><a href="Structures-RobotJointPosition">RobotJointPosition</a></td><td>Measured robot position value at the rising edge of the digital input in Joint position.</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>MeasuredCartesianPosition</b></td><td><a href="Structures-RobotCartesianPosition">RobotCartesianPosition</a></td><td align="center"></td><td>Measured robot position value at the rising edge of the digital input in selected coordinate systems (see input parameters ToolNo and FrameNo).</td></tr>
+<tr><td><b>ToolNo</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center"></td><td>Index of tool of returned position<br>• 0: Flange<br>• 1..254: Tool frames</td></tr>
+<tr><td><b>FrameNo</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center"></td><td>Index of frame of returned position<br>• 0: WCS<br>• 1..254: User frames</td></tr>
+<tr><td><b>MeasuredJointPosition</b></td><td><a href="Structures-RobotJointPosition">RobotJointPosition</a></td><td align="center"></td><td>Measured robot position value at the rising edge of the digital input in Joint position.</td></tr>
 </table>
 
 ---

@@ -9,9 +9,9 @@
 ## Members
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>PlcToRob</b></td><td><a href="Structures-AxesGroupParameterOptionalCyclicPlcToRob">AxesGroupParameterOptionalCyclicPlcToRob</a></td><td>Configuration of optional cyclic data send to the Robot</td></tr>
-<tr><td><b>RobToPlc</b></td><td><a href="Structures-AxesGroupParameterOptionalCyclicRobToPlc">AxesGroupParameterOptionalCyclicRobToPlc</a></td><td>Configuration of optional cyclic data received from the Robot</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>PlcToRob</b></td><td><a href="Structures-AxesGroupParameterOptionalCyclicPlcToRob">AxesGroupParameterOptionalCyclicPlcToRob</a></td><td align="center"></td><td>Configuration of optional cyclic data send to the Robot</td></tr>
+<tr><td><b>RobToPlc</b></td><td><a href="Structures-AxesGroupParameterOptionalCyclicRobToPlc">AxesGroupParameterOptionalCyclicRobToPlc</a></td><td align="center"></td><td>Configuration of optional cyclic data received from the Robot</td></tr>
 </table>
 
 ---

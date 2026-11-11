@@ -9,9 +9,9 @@
 ## Members
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>IEC_DATE</b></td><td><a href="Structures-IEC_DATE">IEC_DATE</a></td><td>Date</td></tr>
-<tr><td><b>IEC_TIME</b></td><td><a href="Structures-IEC_TIME">IEC_TIME</a></td><td>Time</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>IEC_DATE</b></td><td><a href="Structures-IEC_DATE">IEC_DATE</a></td><td align="center"></td><td>Date</td></tr>
+<tr><td><b>IEC_TIME</b></td><td><a href="Structures-IEC_TIME">IEC_TIME</a></td><td align="center"></td><td>Time</td></tr>
 </table>
 
 ---

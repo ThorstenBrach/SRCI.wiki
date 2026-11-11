@@ -9,13 +9,13 @@
 ## Members
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>J1</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Current of first joint of the robot</td></tr>
-<tr><td><b>J2</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Current of second joint of the robot</td></tr>
-<tr><td><b>J3</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Current of third joint of the robot</td></tr>
-<tr><td><b>J4</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Current of fourth joint of the robot</td></tr>
-<tr><td><b>J5</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Current of fifth joint of the robot</td></tr>
-<tr><td><b>J6</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Current of sixth joint of the robot</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>J1</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Current of first joint of the robot</td></tr>
+<tr><td><b>J2</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Current of second joint of the robot</td></tr>
+<tr><td><b>J3</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Current of third joint of the robot</td></tr>
+<tr><td><b>J4</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Current of fourth joint of the robot</td></tr>
+<tr><td><b>J5</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Current of fifth joint of the robot</td></tr>
+<tr><td><b>J6</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Current of sixth joint of the robot</td></tr>
 </table>
 
 ---

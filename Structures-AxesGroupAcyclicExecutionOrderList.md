@@ -9,9 +9,9 @@
 ## Members
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>Command</b></td><td>ARRAY[1..ACTIVE_CMD_REGISTER_ENTRIES_MAX] OF<br><a href="Reference-ElementaryDataTypes">UINT</a></td><td>Command</td></tr>
-<tr><td><b>Response</b></td><td>ARRAY[1..ACTIVE_CMD_REGISTER_ENTRIES_MAX] OF<br><a href="Reference-ElementaryDataTypes">UINT</a></td><td>Response</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>Command</b></td><td>ARRAY[1..ACTIVE_CMD_REGISTER_ENTRIES_MAX] OF<br><a href="Reference-ElementaryDataTypes">UINT</a></td><td align="center"></td><td>Command</td></tr>
+<tr><td><b>Response</b></td><td>ARRAY[1..ACTIVE_CMD_REGISTER_ENTRIES_MAX] OF<br><a href="Reference-ElementaryDataTypes">UINT</a></td><td align="center"></td><td>Response</td></tr>
 </table>
 
 ---

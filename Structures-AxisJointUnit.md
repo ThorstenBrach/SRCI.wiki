@@ -9,13 +9,13 @@
 ## Members
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>J1</b></td><td><a href="Enumerations-AxisUnit">AxisUnit</a><br>= <code>DEG</code>&nbsp;¹</td><td>Joint Axis 1 unit</td></tr>
-<tr><td><b>J2</b></td><td><a href="Enumerations-AxisUnit">AxisUnit</a><br>= <code>DEG</code>&nbsp;¹</td><td>Joint Axis 2 unit</td></tr>
-<tr><td><b>J3</b></td><td><a href="Enumerations-AxisUnit">AxisUnit</a><br>= <code>DEG</code>&nbsp;¹</td><td>Joint Axis 3 unit</td></tr>
-<tr><td><b>J4</b></td><td><a href="Enumerations-AxisUnit">AxisUnit</a><br>= <code>DEG</code>&nbsp;¹</td><td>Joint Axis 4 unit</td></tr>
-<tr><td><b>J5</b></td><td><a href="Enumerations-AxisUnit">AxisUnit</a><br>= <code>DEG</code>&nbsp;¹</td><td>Joint Axis 5 unit</td></tr>
-<tr><td><b>J6</b></td><td><a href="Enumerations-AxisUnit">AxisUnit</a><br>= <code>DEG</code>&nbsp;¹</td><td>Joint Axis 6 unit</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>J1</b></td><td><a href="Enumerations-AxisUnit">AxisUnit</a><br>= <code>DEG</code>&nbsp;¹</td><td align="center"></td><td>Joint Axis 1 unit</td></tr>
+<tr><td><b>J2</b></td><td><a href="Enumerations-AxisUnit">AxisUnit</a><br>= <code>DEG</code>&nbsp;¹</td><td align="center"></td><td>Joint Axis 2 unit</td></tr>
+<tr><td><b>J3</b></td><td><a href="Enumerations-AxisUnit">AxisUnit</a><br>= <code>DEG</code>&nbsp;¹</td><td align="center"></td><td>Joint Axis 3 unit</td></tr>
+<tr><td><b>J4</b></td><td><a href="Enumerations-AxisUnit">AxisUnit</a><br>= <code>DEG</code>&nbsp;¹</td><td align="center"></td><td>Joint Axis 4 unit</td></tr>
+<tr><td><b>J5</b></td><td><a href="Enumerations-AxisUnit">AxisUnit</a><br>= <code>DEG</code>&nbsp;¹</td><td align="center"></td><td>Joint Axis 5 unit</td></tr>
+<tr><td><b>J6</b></td><td><a href="Enumerations-AxisUnit">AxisUnit</a><br>= <code>DEG</code>&nbsp;¹</td><td align="center"></td><td>Joint Axis 6 unit</td></tr>
 </table>
 
 ---

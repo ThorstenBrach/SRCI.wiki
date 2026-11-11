@@ -9,12 +9,12 @@
 ## Members
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>Timestamp</b></td><td><a href="Structures-IEC_TIMESTAMP">IEC_TIMESTAMP</a></td><td>Timestamp</td></tr>
-<tr><td><b>VelocityReference</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Path velocity &#91;mm/s](tangent) at 100%<br>• &lt;0: (default) - Do not change values<br>• ≥0: Change values according to input value</td></tr>
-<tr><td><b>AccelerationReference</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Path acceleration &#91;mm/s2] at 100%<br>• &lt;0: (default) - Do not change values<br>• ≥0: Change values according to input value</td></tr>
-<tr><td><b>DecelerationReference</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Path deceleration &#91;mm/s2] at 100%<br>• &lt;0: (default) - Do not change values<br>• ≥0: Change values according to input value</td></tr>
-<tr><td><b>JerkReference</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Jerk &#91;mm/s3] at 100%<br>• &lt;0: (default) - Do not change values<br>• ≥0: Change values according to input value</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>Timestamp</b></td><td><a href="Structures-IEC_TIMESTAMP">IEC_TIMESTAMP</a></td><td align="center"></td><td>Timestamp</td></tr>
+<tr><td><b>VelocityReference</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Path velocity &#91;mm/s](tangent) at 100%<br>• &lt;0: (default) - Do not change values<br>• ≥0: Change values according to input value</td></tr>
+<tr><td><b>AccelerationReference</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Path acceleration &#91;mm/s2] at 100%<br>• &lt;0: (default) - Do not change values<br>• ≥0: Change values according to input value</td></tr>
+<tr><td><b>DecelerationReference</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Path deceleration &#91;mm/s2] at 100%<br>• &lt;0: (default) - Do not change values<br>• ≥0: Change values according to input value</td></tr>
+<tr><td><b>JerkReference</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Jerk &#91;mm/s3] at 100%<br>• &lt;0: (default) - Do not change values<br>• ≥0: Change values according to input value</td></tr>
 </table>
 
 ## Used by

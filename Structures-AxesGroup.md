@@ -9,14 +9,14 @@
 ## Members
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>Parameter</b></td><td><a href="Structures-AxesGroupParameter">AxesGroupParameter</a></td><td>Parameter</td></tr>
-<tr><td><b>State</b></td><td><a href="Structures-AxesGroupState">AxesGroupState</a></td><td>RI state information (see chapter 5.5.3)</td></tr>
-<tr><td><b>MessageLog</b></td><td><code>AxesGroupMessageLogFB</code></td><td>RC, RA, RI, and CMD warnings and errors (see chapter 5.5.11)</td></tr>
-<tr><td><b>Cyclic</b></td><td><a href="Structures-AxesGroupCyclic">AxesGroupCyclic</a></td><td>Cyclic data exchanged between server and client (see chapter 5.6.6.5)</td></tr>
-<tr><td><b>CyclicOptional</b></td><td><a href="Structures-AxesGroupCyclicOptionalData">AxesGroupCyclicOptionalData</a></td><td>Optional cyclic data exchanged between server and client (see chapter 5.6.6.2)</td></tr>
-<tr><td><b>Acyclic</b></td><td><a href="Structures-AxesGroupAcyclic">AxesGroupAcyclic</a></td><td>Execution order list and ACR entries (see chapter 5.6.4.2)</td></tr>
-<tr><td><b>SystemData</b></td><td><code>AxesGroupSystemDataFB</code></td><td>System data like ToolData, FrameData, LoadData etc.</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>Parameter</b></td><td><a href="Structures-AxesGroupParameter">AxesGroupParameter</a></td><td align="center"></td><td>Parameter</td></tr>
+<tr><td><b>State</b></td><td><a href="Structures-AxesGroupState">AxesGroupState</a></td><td align="center"></td><td>RI state information (see chapter 5.5.3)</td></tr>
+<tr><td><b>MessageLog</b></td><td><code>AxesGroupMessageLogFB</code></td><td align="center"></td><td>RC, RA, RI, and CMD warnings and errors (see chapter 5.5.11)</td></tr>
+<tr><td><b>Cyclic</b></td><td><a href="Structures-AxesGroupCyclic">AxesGroupCyclic</a></td><td align="center"></td><td>Cyclic data exchanged between server and client (see chapter 5.6.6.5)</td></tr>
+<tr><td><b>CyclicOptional</b></td><td><a href="Structures-AxesGroupCyclicOptionalData">AxesGroupCyclicOptionalData</a></td><td align="center"></td><td>Optional cyclic data exchanged between server and client (see chapter 5.6.6.2)</td></tr>
+<tr><td><b>Acyclic</b></td><td><a href="Structures-AxesGroupAcyclic">AxesGroupAcyclic</a></td><td align="center"></td><td>Execution order list and ACR entries (see chapter 5.6.4.2)</td></tr>
+<tr><td><b>SystemData</b></td><td><code>AxesGroupSystemDataFB</code></td><td align="center"></td><td>System data like ToolData, FrameData, LoadData etc.</td></tr>
 </table>
 
 ## Used by

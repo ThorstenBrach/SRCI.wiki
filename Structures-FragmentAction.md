@@ -9,15 +9,15 @@
 ## Members
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>Complete</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 00 : Command Message is completely received – Flag to trigger processing of the payload</td></tr>
-<tr><td><b>Reset</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 01 :(only client-&gt;server): The first message fragment of a new CMD resets (set all ACR values of this CMD ID to 0) the ACR entry</td></tr>
-<tr><td><b>Clear</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 02: Clears the receiving buffer by setting all of its Bytes to 0.</td></tr>
-<tr><td><b>BIT03</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 03</td></tr>
-<tr><td><b>BIT04</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 04</td></tr>
-<tr><td><b>BIT05</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 05</td></tr>
-<tr><td><b>BIT06</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 06</td></tr>
-<tr><td><b>BIT07</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 07</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>Complete</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 00 : Command Message is completely received – Flag to trigger processing of the payload</td></tr>
+<tr><td><b>Reset</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 01 :(only client-&gt;server): The first message fragment of a new CMD resets (set all ACR values of this CMD ID to 0) the ACR entry</td></tr>
+<tr><td><b>Clear</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 02: Clears the receiving buffer by setting all of its Bytes to 0.</td></tr>
+<tr><td><b>BIT03</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 03</td></tr>
+<tr><td><b>BIT04</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 04</td></tr>
+<tr><td><b>BIT05</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 05</td></tr>
+<tr><td><b>BIT06</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 06</td></tr>
+<tr><td><b>BIT07</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 07</td></tr>
 </table>
 
 ---

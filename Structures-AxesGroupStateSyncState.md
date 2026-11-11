@@ -9,23 +9,23 @@
 ## Members
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>Tool</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 00: Tool</td></tr>
-<tr><td><b>Frame</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 01: Frame</td></tr>
-<tr><td><b>Load</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 02: Load</td></tr>
-<tr><td><b>WorkArea</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 03: WorkArea</td></tr>
-<tr><td><b>SwLimits</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 04: SwLimits</td></tr>
-<tr><td><b>DefaultDynamics</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 05: DefaultDynamics</td></tr>
-<tr><td><b>ReferenceDynamics</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 06: ReferenceDynamics</td></tr>
-<tr><td><b>Bit07</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 07:</td></tr>
-<tr><td><b>Bit08</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 08:</td></tr>
-<tr><td><b>Bit09</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 09:</td></tr>
-<tr><td><b>Bit10</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 10:</td></tr>
-<tr><td><b>Bit11</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 11:</td></tr>
-<tr><td><b>Bit12</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 12:</td></tr>
-<tr><td><b>Bit13</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 13:</td></tr>
-<tr><td><b>Bit14</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 14:</td></tr>
-<tr><td><b>Bit15</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 15:</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>Tool</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 00: Tool</td></tr>
+<tr><td><b>Frame</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 01: Frame</td></tr>
+<tr><td><b>Load</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 02: Load</td></tr>
+<tr><td><b>WorkArea</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 03: WorkArea</td></tr>
+<tr><td><b>SwLimits</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 04: SwLimits</td></tr>
+<tr><td><b>DefaultDynamics</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 05: DefaultDynamics</td></tr>
+<tr><td><b>ReferenceDynamics</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 06: ReferenceDynamics</td></tr>
+<tr><td><b>Bit07</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 07:</td></tr>
+<tr><td><b>Bit08</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 08:</td></tr>
+<tr><td><b>Bit09</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 09:</td></tr>
+<tr><td><b>Bit10</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 10:</td></tr>
+<tr><td><b>Bit11</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 11:</td></tr>
+<tr><td><b>Bit12</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 12:</td></tr>
+<tr><td><b>Bit13</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 13:</td></tr>
+<tr><td><b>Bit14</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 14:</td></tr>
+<tr><td><b>Bit15</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 15:</td></tr>
 </table>
 
 ---

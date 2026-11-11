@@ -9,13 +9,13 @@
 ## Members
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>SystemLogEntries</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a><br>= <code>DINT_TO_UINT(RobotLibraryParameter.SYSTEM_LOG_MAX)</code></td><td>Amount of system log entries</td></tr>
-<tr><td><b>MessagesEntries</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a><br>= <code>DINT_TO_UINT(RobotLibraryParameter.MESSAGE_LOG_MAX)</code></td><td>Amount of message log entries</td></tr>
-<tr><td><b>LogLevel</b></td><td><a href="Enumerations-LogLevel">LogLevel</a></td><td>Logging level</td></tr>
-<tr><td><b>SystemLog</b></td><td>ARRAY[0..SYSTEM_LOG_MAX] OF<br><a href="Reference-ElementaryDataTypes">STRING(MESSAGE_TEXT_LEN)</a></td><td>System log</td></tr>
-<tr><td><b>Messages</b></td><td>ARRAY[0..MESSAGE_LOG_MAX] OF<br><a href="Structures-AlarmMessage">AlarmMessage</a></td><td>Message Log</td></tr>
-<tr><td><b>ExternalLogger</b></td><td><code>IMessageLogger</code></td><td>Interface to an external logger</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>SystemLogEntries</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a><br>= <code>DINT_TO_UINT(RobotLibraryParameter.SYSTEM_LOG_MAX)</code></td><td align="center"></td><td>Amount of system log entries</td></tr>
+<tr><td><b>MessagesEntries</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a><br>= <code>DINT_TO_UINT(RobotLibraryParameter.MESSAGE_LOG_MAX)</code></td><td align="center"></td><td>Amount of message log entries</td></tr>
+<tr><td><b>LogLevel</b></td><td><a href="Enumerations-LogLevel">LogLevel</a></td><td align="center"></td><td>Logging level</td></tr>
+<tr><td><b>SystemLog</b></td><td>ARRAY[0..SYSTEM_LOG_MAX] OF<br><a href="Reference-ElementaryDataTypes">STRING(MESSAGE_TEXT_LEN)</a></td><td align="center"></td><td>System log</td></tr>
+<tr><td><b>Messages</b></td><td>ARRAY[0..MESSAGE_LOG_MAX] OF<br><a href="Structures-AlarmMessage">AlarmMessage</a></td><td align="center"></td><td>Message Log</td></tr>
+<tr><td><b>ExternalLogger</b></td><td><code>IMessageLogger</code></td><td align="center"></td><td>Interface to an external logger</td></tr>
 </table>
 
 ---

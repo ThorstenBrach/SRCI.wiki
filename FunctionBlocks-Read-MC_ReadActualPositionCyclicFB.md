@@ -46,41 +46,41 @@ warning `WARN_CYCLIC_DATA_DISABLED_STILL_ACTIVE` (16#7303) in this case.
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_ReadActualPositionCyclicFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). <sup>M</sup> / <sup>O</sup> after the name: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text and in Python (`MC_ReadActualPositionCyclicFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>Enable</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Set TRUE to activate / Set False to deactivate</td></tr>
-<tr><td><b>Name</b></td><td><a href="Reference-ElementaryDataTypes">STRING(80)</a></td><td>User defined command name</td></tr>
-<tr><td><b>ExecMode</b></td><td><a href="Enumerations-ExecutionMode">ExecutionMode</a><br>= <code>PARALLEL</code></td><td>Execution Mode</td></tr>
-<tr><td><b>Priority</b></td><td><a href="Enumerations-PriorityLevel">PriorityLevel</a><br>= <code>NORMAL</code></td><td>Priority</td></tr>
-<tr><td><b>ParCmd</b></td><td><a href="FunctionBlocks-Read-MC_ReadActualPositionCyclicFB#readactualpositioncyclicparcmd">ReadActualPositionCyclicParCmd</a></td><td>Parameters of the command, see <a href="#readactualpositioncyclicparcmd">ParCmd</a></td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>Enable</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Set TRUE to activate / Set False to deactivate</td></tr>
+<tr><td><b>Name</b></td><td><a href="Reference-ElementaryDataTypes">STRING(80)</a></td><td align="center"></td><td>User defined command name</td></tr>
+<tr><td><b>ExecMode</b></td><td><a href="Enumerations-ExecutionMode">ExecutionMode</a><br>= <code>PARALLEL</code></td><td align="center"></td><td>Execution Mode</td></tr>
+<tr><td><b>Priority</b></td><td><a href="Enumerations-PriorityLevel">PriorityLevel</a><br>= <code>NORMAL</code></td><td align="center"></td><td>Priority</td></tr>
+<tr><td><b>ParCmd</b></td><td><a href="FunctionBlocks-Read-MC_ReadActualPositionCyclicFB#readactualpositioncyclicparcmd">ReadActualPositionCyclicParCmd</a></td><td align="center"></td><td>Parameters of the command, see <a href="#readactualpositioncyclicparcmd">ParCmd</a></td></tr>
 </table>
 
 ### In-outs
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>AxesGroup</b></td><td><a href="Structures-AxesGroup">AxesGroup</a></td><td>Robot assignment of function</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>AxesGroup</b></td><td><a href="Structures-AxesGroup">AxesGroup</a></td><td align="center"></td><td>Robot assignment of function</td></tr>
 </table>
 
 ### Outputs
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>Enabled</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE while function is active</td></tr>
-<tr><td><b>Busy</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>FB is being processed</td></tr>
-<tr><td><b>OutCmd</b></td><td><a href="FunctionBlocks-Read-MC_ReadActualPositionCyclicFB#readactualpositioncyclicoutcmd">ReadActualPositionCyclicOutCmd</a></td><td>Results of the command, see <a href="#readactualpositioncyclicoutcmd">OutCmd</a></td></tr>
-<tr><td><b>Error</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>An error occurred during the execution of the command</td></tr>
-<tr><td><b>ErrorID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>ErrorID reported by RC for error identification according to Table 7-1</td></tr>
-<tr><td><b>ErrorIdEnum</b></td><td><a href="Enumerations-RobotLibraryErrorIdEnum">RobotLibraryErrorIdEnum</a></td><td></td></tr>
-<tr><td><b>ErrorAddTxt</b></td><td><a href="Reference-ElementaryDataTypes">STRING(40)</a></td><td></td></tr>
-<tr><td><b>WarningID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>WarningID for warning identification reported during execution of command according to Table 7-3</td></tr>
-<tr><td><b>WarningIdEnum</b></td><td><a href="Enumerations-RobotLibraryWarningIdEnum">RobotLibraryWarningIdEnum</a></td><td></td></tr>
-<tr><td><b>InfoID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>InfoID for info identification reported during execution of command according to Table 7-5</td></tr>
-<tr><td><b>InfoIdEnum</b></td><td><a href="Enumerations-RobotLibraryInfoIdEnum">RobotLibraryInfoIdEnum</a></td><td></td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>Enabled</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>TRUE while function is active</td></tr>
+<tr><td><b>Busy</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>FB is being processed</td></tr>
+<tr><td><b>OutCmd</b></td><td><a href="FunctionBlocks-Read-MC_ReadActualPositionCyclicFB#readactualpositioncyclicoutcmd">ReadActualPositionCyclicOutCmd</a></td><td align="center"></td><td>Results of the command, see <a href="#readactualpositioncyclicoutcmd">OutCmd</a></td></tr>
+<tr><td><b>Error</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>An error occurred during the execution of the command</td></tr>
+<tr><td><b>ErrorID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td align="center"></td><td>ErrorID reported by RC for error identification according to Table 7-1</td></tr>
+<tr><td><b>ErrorIdEnum</b></td><td><a href="Enumerations-RobotLibraryErrorIdEnum">RobotLibraryErrorIdEnum</a></td><td align="center"></td><td></td></tr>
+<tr><td><b>ErrorAddTxt</b></td><td><a href="Reference-ElementaryDataTypes">STRING(40)</a></td><td align="center"></td><td></td></tr>
+<tr><td><b>WarningID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td align="center"></td><td>WarningID for warning identification reported during execution of command according to Table 7-3</td></tr>
+<tr><td><b>WarningIdEnum</b></td><td><a href="Enumerations-RobotLibraryWarningIdEnum">RobotLibraryWarningIdEnum</a></td><td align="center"></td><td></td></tr>
+<tr><td><b>InfoID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td align="center"></td><td>InfoID for info identification reported during execution of command according to Table 7-5</td></tr>
+<tr><td><b>InfoIdEnum</b></td><td><a href="Enumerations-RobotLibraryInfoIdEnum">RobotLibraryInfoIdEnum</a></td><td align="center"></td><td></td></tr>
 </table>
 
 <a id="readactualpositioncyclicparcmd"></a>
@@ -88,13 +88,13 @@ The names are the same in Structured Text and in Python (`MC_ReadActualPositionC
 ### ParCmd: ReadActualPositionCyclicParCmd
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>ReadCartesianPosition</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Set TRUE (default) to activate cyclic transmission of cartesian position without external axes</td></tr>
-<tr><td><b>ReadCartesianPositionExt</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Set TRUE to activate cyclic transmission of external axes values of cartesian position -  Default: False</td></tr>
-<tr><td><b>ToolNo</b></td><td><a href="Reference-ElementaryDataTypes">INT</a></td><td>Index of tool of returned position<br>• -1: Currently used tool on RC<br>• 0: Flange (default)<br>• 1..254: Tool frames</td></tr>
-<tr><td><b>FrameNo</b></td><td><a href="Reference-ElementaryDataTypes">INT</a></td><td>Index of frame of returned position<br>• -1: Currently used frame on RC<br>• 0: WCS (default)<br>• 1..254: User frames</td></tr>
-<tr><td><b>ReadJointPosition</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Set TRUE (default) to activate cyclic transmission of joint position without external axes</td></tr>
-<tr><td><b>ReadJointPositionExt</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Set TRUE to activate cyclic transmission of external axes values of joint position - Default: False</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>ReadCartesianPosition</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Set TRUE (default) to activate cyclic transmission of cartesian position without external axes</td></tr>
+<tr><td><b>ReadCartesianPositionExt</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Set TRUE to activate cyclic transmission of external axes values of cartesian position -  Default: False</td></tr>
+<tr><td><b>ToolNo</b></td><td><a href="Reference-ElementaryDataTypes">INT</a></td><td align="center"></td><td>Index of tool of returned position<br>• -1: Currently used tool on RC<br>• 0: Flange (default)<br>• 1..254: Tool frames</td></tr>
+<tr><td><b>FrameNo</b></td><td><a href="Reference-ElementaryDataTypes">INT</a></td><td align="center"></td><td>Index of frame of returned position<br>• -1: Currently used frame on RC<br>• 0: WCS (default)<br>• 1..254: User frames</td></tr>
+<tr><td><b>ReadJointPosition</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Set TRUE (default) to activate cyclic transmission of joint position without external axes</td></tr>
+<tr><td><b>ReadJointPositionExt</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Set TRUE to activate cyclic transmission of external axes values of joint position - Default: False</td></tr>
 </table>
 
 <a id="readactualpositioncyclicoutcmd"></a>
@@ -102,19 +102,19 @@ The names are the same in Structured Text and in Python (`MC_ReadActualPositionC
 ### OutCmd: ReadActualPositionCyclicOutCmd
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>ReadingCartesianPosition</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, while the output CartesianPosition returns valid values</td></tr>
-<tr><td><b>ReadingCartesianPositionExt</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, while the output ExtCartesianPosition returns valid values</td></tr>
-<tr><td><b>ReadingJointPosition</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, while the output JointPosition returns valid values</td></tr>
-<tr><td><b>ReadingJointPositionExt</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, while the output ExtJointPosition returns valid values</td></tr>
-<tr><td><b>CurrentCoordinateSystem</b></td><td><a href="Structures-CoordinateSystem">CoordinateSystem</a></td><td>Tool and frame index of currently used tool and frame according to Table 6-40</td></tr>
-<tr><td><b>CartesianPosition</b>&nbsp;<sup>M</sup></td><td><a href="Structures-RobotCartesianPosition">RobotCartesianPosition</a></td><td>Cyclically returned, absolute coordinates of current position in selected coordinate systems (see input parameters ToolNo and FrameNo)</td></tr>
-<tr><td><b>CartesianPositionShort</b></td><td><a href="Structures-RobotCartesianPositionShort">RobotCartesianPositionShort</a></td><td>Cyclically returned, absolute coordinates of current position in selected coordinate systems (see input parameters ToolNo and FrameNo)</td></tr>
-<tr><td><b>CartesianPositionExt</b></td><td><a href="Structures-RobotCartesianPositionExt">RobotCartesianPositionExt</a></td><td>Cyclically returned, absolute cartesian position of the external axes of the robot</td></tr>
-<tr><td><b>CoordinateSystem</b></td><td><a href="Structures-CoordinateSystem">CoordinateSystem</a></td><td>Tool and frame index of returned position according to Table 6-40</td></tr>
-<tr><td><b>JointPosition</b>&nbsp;<sup>M</sup></td><td><a href="Structures-RobotJointPosition">RobotJointPosition</a></td><td>Cyclically returned, absolute joint position of the robot in Joint position</td></tr>
-<tr><td><b>JointPositionShort</b></td><td><a href="Structures-RobotJointPositionShort">RobotJointPositionShort</a></td><td>Cyclically returned, absolute short joint position of the robot in Joint position</td></tr>
-<tr><td><b>JointPositionExt</b></td><td><a href="Structures-RobotJointPositionExt">RobotJointPositionExt</a></td><td>Cyclically returned, absolute extended joint position of the external axes of the robot</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>ReadingCartesianPosition</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE, while the output CartesianPosition returns valid values</td></tr>
+<tr><td><b>ReadingCartesianPositionExt</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE, while the output ExtCartesianPosition returns valid values</td></tr>
+<tr><td><b>ReadingJointPosition</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE, while the output JointPosition returns valid values</td></tr>
+<tr><td><b>ReadingJointPositionExt</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE, while the output ExtJointPosition returns valid values</td></tr>
+<tr><td><b>CurrentCoordinateSystem</b></td><td><a href="Structures-CoordinateSystem">CoordinateSystem</a></td><td align="center"></td><td>Tool and frame index of currently used tool and frame according to Table 6-40</td></tr>
+<tr><td><b>CartesianPosition</b></td><td><a href="Structures-RobotCartesianPosition">RobotCartesianPosition</a></td><td align="center">M</td><td>Cyclically returned, absolute coordinates of current position in selected coordinate systems (see input parameters ToolNo and FrameNo)</td></tr>
+<tr><td><b>CartesianPositionShort</b></td><td><a href="Structures-RobotCartesianPositionShort">RobotCartesianPositionShort</a></td><td align="center"></td><td>Cyclically returned, absolute coordinates of current position in selected coordinate systems (see input parameters ToolNo and FrameNo)</td></tr>
+<tr><td><b>CartesianPositionExt</b></td><td><a href="Structures-RobotCartesianPositionExt">RobotCartesianPositionExt</a></td><td align="center"></td><td>Cyclically returned, absolute cartesian position of the external axes of the robot</td></tr>
+<tr><td><b>CoordinateSystem</b></td><td><a href="Structures-CoordinateSystem">CoordinateSystem</a></td><td align="center"></td><td>Tool and frame index of returned position according to Table 6-40</td></tr>
+<tr><td><b>JointPosition</b></td><td><a href="Structures-RobotJointPosition">RobotJointPosition</a></td><td align="center">M</td><td>Cyclically returned, absolute joint position of the robot in Joint position</td></tr>
+<tr><td><b>JointPositionShort</b></td><td><a href="Structures-RobotJointPositionShort">RobotJointPositionShort</a></td><td align="center"></td><td>Cyclically returned, absolute short joint position of the robot in Joint position</td></tr>
+<tr><td><b>JointPositionExt</b></td><td><a href="Structures-RobotJointPositionExt">RobotJointPositionExt</a></td><td align="center"></td><td>Cyclically returned, absolute extended joint position of the external axes of the robot</td></tr>
 </table>
 
 <details><summary>Internal interface</summary>

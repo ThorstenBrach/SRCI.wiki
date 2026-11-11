@@ -9,17 +9,17 @@
 ## Members
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>SRCIVersion</b></td><td><a href="Reference-ElementaryDataTypes">BYTE</a></td><td>Version of SRCI specification Bit 0-4 : Minor version = Features        (0..31) Bit 5-7 : Major version = Breaking change (0..07)</td></tr>
-<tr><td><b>FastStop_LifeSign</b></td><td><a href="Reference-ElementaryDataTypes">BYTE</a></td><td>Fast stop trigger | LifeSign</td></tr>
-<tr><td><b>TelegramLengthPlcToRob</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td>Number of Bytes of the frame to be used for the telegram of the given Axisgroup. Direction client to server</td></tr>
-<tr><td><b>TelegramLengthRobToPlc</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td>Number of Bytes of the frame to be used for the telegram of the given Axisgroup. Direction server to client</td></tr>
-<tr><td><b>AxesGroupID_Control</b></td><td><a href="Reference-ElementaryDataTypes">BYTE</a></td><td>Control AxesGroupID | Telegtam state control</td></tr>
-<tr><td><b>Reserved</b></td><td><a href="Reference-ElementaryDataTypes">BYTE</a></td><td>Reserved for later versions</td></tr>
-<tr><td><b>TelegramNumberPlcToRob</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td>Configuration of the optional cyclic data. Direction client to server</td></tr>
-<tr><td><b>TelegramNumberRobToPlc</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td>Configuration of the optional cyclic data. Direction server to client</td></tr>
-<tr><td><b>ClientDate</b></td><td><a href="Structures-IEC_DATE">IEC_DATE</a></td><td>Date of the client in the format days since 1990.01.01</td></tr>
-<tr><td><b>ClientTime</b></td><td><a href="Structures-IEC_TIME">IEC_TIME</a></td><td>Time in the clients time zone in the format milliseconds since start of day</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>SRCIVersion</b></td><td><a href="Reference-ElementaryDataTypes">BYTE</a></td><td align="center"></td><td>Version of SRCI specification Bit 0-4 : Minor version = Features        (0..31) Bit 5-7 : Major version = Breaking change (0..07)</td></tr>
+<tr><td><b>FastStop_LifeSign</b></td><td><a href="Reference-ElementaryDataTypes">BYTE</a></td><td align="center"></td><td>Fast stop trigger | LifeSign</td></tr>
+<tr><td><b>TelegramLengthPlcToRob</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td align="center"></td><td>Number of Bytes of the frame to be used for the telegram of the given Axisgroup. Direction client to server</td></tr>
+<tr><td><b>TelegramLengthRobToPlc</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td align="center"></td><td>Number of Bytes of the frame to be used for the telegram of the given Axisgroup. Direction server to client</td></tr>
+<tr><td><b>AxesGroupID_Control</b></td><td><a href="Reference-ElementaryDataTypes">BYTE</a></td><td align="center"></td><td>Control AxesGroupID | Telegtam state control</td></tr>
+<tr><td><b>Reserved</b></td><td><a href="Reference-ElementaryDataTypes">BYTE</a></td><td align="center"></td><td>Reserved for later versions</td></tr>
+<tr><td><b>TelegramNumberPlcToRob</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td align="center"></td><td>Configuration of the optional cyclic data. Direction client to server</td></tr>
+<tr><td><b>TelegramNumberRobToPlc</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td align="center"></td><td>Configuration of the optional cyclic data. Direction server to client</td></tr>
+<tr><td><b>ClientDate</b></td><td><a href="Structures-IEC_DATE">IEC_DATE</a></td><td align="center"></td><td>Date of the client in the format days since 1990.01.01</td></tr>
+<tr><td><b>ClientTime</b></td><td><a href="Structures-IEC_TIME">IEC_TIME</a></td><td align="center"></td><td>Time in the clients time zone in the format milliseconds since start of day</td></tr>
 </table>
 
 ---

@@ -9,11 +9,11 @@
 ## Members
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>Header</b></td><td><a href="Structures-TelegramRobToPlcHeader">TelegramRobToPlcHeader</a></td><td>Telegram Header</td></tr>
-<tr><td><b>CyclicOptional</b></td><td><a href="Structures-TelegramRobToPlcCyclicOptionalData">TelegramRobToPlcCyclicOptionalData</a></td><td>Cyclic optional data</td></tr>
-<tr><td><b>Sequence</b></td><td>ARRAY[0..1] OF<br><a href="Structures-TelegramRobToPlcSequence">TelegramRobToPlcSequence</a></td><td>Sequence Data</td></tr>
-<tr><td><b>Footer</b></td><td><a href="Structures-TelegramRobToPlcFooter">TelegramRobToPlcFooter</a></td><td>Footer</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>Header</b></td><td><a href="Structures-TelegramRobToPlcHeader">TelegramRobToPlcHeader</a></td><td align="center"></td><td>Telegram Header</td></tr>
+<tr><td><b>CyclicOptional</b></td><td><a href="Structures-TelegramRobToPlcCyclicOptionalData">TelegramRobToPlcCyclicOptionalData</a></td><td align="center"></td><td>Cyclic optional data</td></tr>
+<tr><td><b>Sequence</b></td><td>ARRAY[0..1] OF<br><a href="Structures-TelegramRobToPlcSequence">TelegramRobToPlcSequence</a></td><td align="center"></td><td>Sequence Data</td></tr>
+<tr><td><b>Footer</b></td><td><a href="Structures-TelegramRobToPlcFooter">TelegramRobToPlcFooter</a></td><td align="center"></td><td>Footer</td></tr>
 </table>
 
 ---

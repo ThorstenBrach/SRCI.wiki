@@ -47,43 +47,43 @@ In the animation the log has 12 lines and `LogFile` has room for 8: the block en
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_ReadServerLogFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). <sup>M</sup> / <sup>O</sup> after the name: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text and in Python (`MC_ReadServerLogFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>Execute</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Start of the command at the rising edge</td></tr>
-<tr><td><b>Name</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">STRING(80)</a></td><td>User defined command name</td></tr>
-<tr><td><b>ExecMode</b></td><td><a href="Enumerations-ExecutionMode">ExecutionMode</a><br>= <code>PARALLEL</code></td><td>Execution Mode</td></tr>
-<tr><td><b>Priority</b></td><td><a href="Enumerations-PriorityLevel">PriorityLevel</a><br>= <code>LOW</code></td><td>Priority</td></tr>
-<tr><td><b>ParCmd</b></td><td><a href="FunctionBlocks-General-MC_ReadServerLogFB#readserverlogparcmd">ReadServerLogParCmd</a></td><td>Parameters of the command, see <a href="#readserverlogparcmd">ParCmd</a></td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>Execute</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>Start of the command at the rising edge</td></tr>
+<tr><td><b>Name</b></td><td><a href="Reference-ElementaryDataTypes">STRING(80)</a></td><td align="center">M</td><td>User defined command name</td></tr>
+<tr><td><b>ExecMode</b></td><td><a href="Enumerations-ExecutionMode">ExecutionMode</a><br>= <code>PARALLEL</code></td><td align="center"></td><td>Execution Mode</td></tr>
+<tr><td><b>Priority</b></td><td><a href="Enumerations-PriorityLevel">PriorityLevel</a><br>= <code>LOW</code></td><td align="center"></td><td>Priority</td></tr>
+<tr><td><b>ParCmd</b></td><td><a href="FunctionBlocks-General-MC_ReadServerLogFB#readserverlogparcmd">ReadServerLogParCmd</a></td><td align="center"></td><td>Parameters of the command, see <a href="#readserverlogparcmd">ParCmd</a></td></tr>
 </table>
 
 ### In-outs
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>AxesGroup</b>&nbsp;<sup>M</sup></td><td><a href="Structures-AxesGroup">AxesGroup</a></td><td>Robot assignment of function</td></tr>
-<tr><td><b>LogFile</b></td><td>ARRAY[*] OF<br><a href="Reference-ElementaryDataTypes">STRING(LOG_LINE_LEN)</a></td><td>Requested log file: one log line per element</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>AxesGroup</b></td><td><a href="Structures-AxesGroup">AxesGroup</a></td><td align="center">M</td><td>Robot assignment of function</td></tr>
+<tr><td><b>LogFile</b></td><td>ARRAY[*] OF<br><a href="Reference-ElementaryDataTypes">STRING(LOG_LINE_LEN)</a></td><td align="center"></td><td>Requested log file: one log line per element</td></tr>
 </table>
 
 ### Outputs
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>Done</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>The command has been completed successfully</td></tr>
-<tr><td><b>Busy</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>FB is being processed</td></tr>
-<tr><td><b>CommandBuffered</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Command is transferred and confirmed by the RC</td></tr>
-<tr><td><b>OutCmd</b></td><td><a href="FunctionBlocks-General-MC_ReadServerLogFB#readserverlogoutcmd">ReadServerLogOutCmd</a></td><td>Results of the command, see <a href="#readserverlogoutcmd">OutCmd</a></td></tr>
-<tr><td><b>Error</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>An error occurred during the execution of the command</td></tr>
-<tr><td><b>ErrorID</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>ErrorID reported by RC for error identification according to Table 7-1</td></tr>
-<tr><td><b>ErrorIdEnum</b></td><td><a href="Enumerations-RobotLibraryErrorIdEnum">RobotLibraryErrorIdEnum</a></td><td></td></tr>
-<tr><td><b>ErrorAddTxt</b></td><td><a href="Reference-ElementaryDataTypes">STRING(40)</a></td><td></td></tr>
-<tr><td><b>WarningID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>WarningID for warning identification reported during execution of command according to Table 7-3</td></tr>
-<tr><td><b>WarningIdEnum</b></td><td><a href="Enumerations-RobotLibraryWarningIdEnum">RobotLibraryWarningIdEnum</a></td><td></td></tr>
-<tr><td><b>InfoID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>InfoID for info identification reported during execution of command according to Table 7-5</td></tr>
-<tr><td><b>InfoIdEnum</b></td><td><a href="Enumerations-RobotLibraryInfoIdEnum">RobotLibraryInfoIdEnum</a></td><td></td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>Done</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>The command has been completed successfully</td></tr>
+<tr><td><b>Busy</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>FB is being processed</td></tr>
+<tr><td><b>CommandBuffered</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>Command is transferred and confirmed by the RC</td></tr>
+<tr><td><b>OutCmd</b></td><td><a href="FunctionBlocks-General-MC_ReadServerLogFB#readserverlogoutcmd">ReadServerLogOutCmd</a></td><td align="center"></td><td>Results of the command, see <a href="#readserverlogoutcmd">OutCmd</a></td></tr>
+<tr><td><b>Error</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>An error occurred during the execution of the command</td></tr>
+<tr><td><b>ErrorID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td align="center">M</td><td>ErrorID reported by RC for error identification according to Table 7-1</td></tr>
+<tr><td><b>ErrorIdEnum</b></td><td><a href="Enumerations-RobotLibraryErrorIdEnum">RobotLibraryErrorIdEnum</a></td><td align="center"></td><td></td></tr>
+<tr><td><b>ErrorAddTxt</b></td><td><a href="Reference-ElementaryDataTypes">STRING(40)</a></td><td align="center"></td><td></td></tr>
+<tr><td><b>WarningID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td align="center"></td><td>WarningID for warning identification reported during execution of command according to Table 7-3</td></tr>
+<tr><td><b>WarningIdEnum</b></td><td><a href="Enumerations-RobotLibraryWarningIdEnum">RobotLibraryWarningIdEnum</a></td><td align="center"></td><td></td></tr>
+<tr><td><b>InfoID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td align="center"></td><td>InfoID for info identification reported during execution of command according to Table 7-5</td></tr>
+<tr><td><b>InfoIdEnum</b></td><td><a href="Enumerations-RobotLibraryInfoIdEnum">RobotLibraryInfoIdEnum</a></td><td align="center"></td><td></td></tr>
 </table>
 
 <a id="readserverlogparcmd"></a>
@@ -91,12 +91,12 @@ The names are the same in Structured Text and in Python (`MC_ReadServerLogFB().P
 ### ParCmd: ReadServerLogParCmd
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>ServerLogID</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">INT</a><br>= <code>-1</code></td><td>ID of the requested server log<br>• -1 (default): latest server log<br>• 0: oldest server log (SRCI SDK 1.1; spec table 6-119: 1)<br>• &gt;0: server log with this ID (OutCmd.ServerLogID of CreateServerLog)</td></tr>
-<tr><td><b>StartLine</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">UDINT</a><br>= <code>1</code></td><td>First log line of the requested log that is transferred to the PLC (1: log header)</td></tr>
-<tr><td><b>ContextFilter</b>&nbsp;<sup>M</sup></td><td>ARRAY[0..9] OF<br><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Only log lines of these contexts (spec table 6-118); all 0: no filter</td></tr>
-<tr><td><b>ExportMode</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Target of the log: 0 = output LogFile (default), 1 = export to a file (not supported)</td></tr>
-<tr><td><b>ExportName</b></td><td><a href="Reference-ElementaryDataTypes">STRING(20)</a></td><td>File name of the export (ExportMode 1)</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>ServerLogID</b></td><td><a href="Reference-ElementaryDataTypes">INT</a><br>= <code>-1</code></td><td align="center">M</td><td>ID of the requested server log<br>• -1 (default): latest server log<br>• 0: oldest server log (SRCI SDK 1.1; spec table 6-119: 1)<br>• &gt;0: server log with this ID (OutCmd.ServerLogID of CreateServerLog)</td></tr>
+<tr><td><b>StartLine</b></td><td><a href="Reference-ElementaryDataTypes">UDINT</a><br>= <code>1</code></td><td align="center">M</td><td>First log line of the requested log that is transferred to the PLC (1: log header)</td></tr>
+<tr><td><b>ContextFilter</b></td><td>ARRAY[0..9] OF<br><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center">M</td><td>Only log lines of these contexts (spec table 6-118); all 0: no filter</td></tr>
+<tr><td><b>ExportMode</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center">M</td><td>Target of the log: 0 = output LogFile (default), 1 = export to a file (not supported)</td></tr>
+<tr><td><b>ExportName</b></td><td><a href="Reference-ElementaryDataTypes">STRING(20)</a></td><td align="center"></td><td>File name of the export (ExportMode 1)</td></tr>
 </table>
 
 <a id="readserverlogoutcmd"></a>
@@ -104,13 +104,13 @@ The names are the same in Structured Text and in Python (`MC_ReadServerLogFB().P
 ### OutCmd: ReadServerLogOutCmd
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>AvailableLogLines</b></td><td><a href="Reference-ElementaryDataTypes">UDINT</a></td><td>Total number of log lines in the requested log</td></tr>
-<tr><td><b>AvailableFilteredLogLines</b></td><td><a href="Reference-ElementaryDataTypes">UDINT</a></td><td>Number of log lines in the requested log after the ContextFilter</td></tr>
-<tr><td><b>ReceivedLogLines</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">UDINT</a></td><td>Number of log lines received and stored in LogFile (spec table 6-120: USINT)</td></tr>
-<tr><td><b>Progress</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Received log lines compared to AvailableFilteredLogLines &#91;%]</td></tr>
-<tr><td><b>EndOfLogReached</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>The last log line of the requested log was transmitted</td></tr>
-<tr><td><b>LogLine</b></td><td><a href="Reference-ElementaryDataTypes">UDINT</a></td><td>Number of the log line received last</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>AvailableLogLines</b></td><td><a href="Reference-ElementaryDataTypes">UDINT</a></td><td align="center"></td><td>Total number of log lines in the requested log</td></tr>
+<tr><td><b>AvailableFilteredLogLines</b></td><td><a href="Reference-ElementaryDataTypes">UDINT</a></td><td align="center"></td><td>Number of log lines in the requested log after the ContextFilter</td></tr>
+<tr><td><b>ReceivedLogLines</b></td><td><a href="Reference-ElementaryDataTypes">UDINT</a></td><td align="center">M</td><td>Number of log lines received and stored in LogFile (spec table 6-120: USINT)</td></tr>
+<tr><td><b>Progress</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Received log lines compared to AvailableFilteredLogLines &#91;%]</td></tr>
+<tr><td><b>EndOfLogReached</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>The last log line of the requested log was transmitted</td></tr>
+<tr><td><b>LogLine</b></td><td><a href="Reference-ElementaryDataTypes">UDINT</a></td><td align="center"></td><td>Number of the log line received last</td></tr>
 </table>
 
 <details><summary>Internal interface</summary>

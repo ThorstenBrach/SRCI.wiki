@@ -9,15 +9,15 @@
 ## Members
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>ForceControlEnabled</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, while a "ForceControl" function is enabled</td></tr>
-<tr><td><b>ForceLimitEnabled</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, while a "ForceLimit" function is enabled</td></tr>
-<tr><td><b>ApplyingForce</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, while robot is adjusting its movement to apply specified force</td></tr>
-<tr><td><b>MaxDeviationReached</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, while maximum deviation according to input parameter "MaxDeviation" is reached</td></tr>
-<tr><td><b>SpecifiedForceTorqueReached</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, while currently applied force/torque is identical to specified force/torque</td></tr>
-<tr><td><b>SpecifiedForceLimitReached</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, while currently detected force is identical to specified force limit</td></tr>
-<tr><td><b>Bit06</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 06 Reserve</td></tr>
-<tr><td><b>Bit07</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 07 Reserve</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>ForceControlEnabled</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE, while a "ForceControl" function is enabled</td></tr>
+<tr><td><b>ForceLimitEnabled</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE, while a "ForceLimit" function is enabled</td></tr>
+<tr><td><b>ApplyingForce</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE, while robot is adjusting its movement to apply specified force</td></tr>
+<tr><td><b>MaxDeviationReached</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE, while maximum deviation according to input parameter "MaxDeviation" is reached</td></tr>
+<tr><td><b>SpecifiedForceTorqueReached</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE, while currently applied force/torque is identical to specified force/torque</td></tr>
+<tr><td><b>SpecifiedForceLimitReached</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE, while currently detected force is identical to specified force limit</td></tr>
+<tr><td><b>Bit06</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 06 Reserve</td></tr>
+<tr><td><b>Bit07</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 07 Reserve</td></tr>
 </table>
 
 ---

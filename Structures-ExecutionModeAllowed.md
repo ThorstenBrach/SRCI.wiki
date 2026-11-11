@@ -9,15 +9,15 @@
 ## Members
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>PRIMARY_SEQ</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td></td></tr>
-<tr><td><b>PRIMARY_SEQ_ABORT</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td></td></tr>
-<tr><td><b>SECONDARY_SEQ</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td></td></tr>
-<tr><td><b>SECONDARY_SEQ_ABORT</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td></td></tr>
-<tr><td><b>PAR</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a><br>= <code>TRUE</code></td><td></td></tr>
-<tr><td><b>PAR_TASK</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td></td></tr>
-<tr><td><b>PAR_TRIGGER</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td></td></tr>
-<tr><td><b>PAR_TRIGGER_TASK</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td></td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>PRIMARY_SEQ</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td></td></tr>
+<tr><td><b>PRIMARY_SEQ_ABORT</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td></td></tr>
+<tr><td><b>SECONDARY_SEQ</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td></td></tr>
+<tr><td><b>SECONDARY_SEQ_ABORT</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td></td></tr>
+<tr><td><b>PAR</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a><br>= <code>TRUE</code></td><td align="center"></td><td></td></tr>
+<tr><td><b>PAR_TASK</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td></td></tr>
+<tr><td><b>PAR_TRIGGER</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td></td></tr>
+<tr><td><b>PAR_TRIGGER_TASK</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td></td></tr>
 </table>
 
 ---

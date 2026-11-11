@@ -9,9 +9,9 @@
 ## Members
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>Parameter</b></td><td><a href="Structures-AxesGroupParameterRobParameter">AxesGroupParameterRobParameter</a></td><td>Parameter</td></tr>
-<tr><td><b>OptionalCyclic</b></td><td><a href="Structures-AxesGroupParameterRobOptionalCyclic">AxesGroupParameterRobOptionalCyclic</a></td><td>Optional cyclic</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>Parameter</b></td><td><a href="Structures-AxesGroupParameterRobParameter">AxesGroupParameterRobParameter</a></td><td align="center"></td><td>Parameter</td></tr>
+<tr><td><b>OptionalCyclic</b></td><td><a href="Structures-AxesGroupParameterRobOptionalCyclic">AxesGroupParameterRobOptionalCyclic</a></td><td align="center"></td><td>Optional cyclic</td></tr>
 </table>
 
 ---

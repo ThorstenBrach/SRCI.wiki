@@ -52,45 +52,45 @@ Points to watch:
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_SyncToConveyorFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). <sup>M</sup> / <sup>O</sup> after the name: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text and in Python (`MC_SyncToConveyorFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>Enable</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Set TRUE to activate / Set False to deactivate</td></tr>
-<tr><td><b>Name</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">STRING(80)</a></td><td>User defined command name</td></tr>
-<tr><td><b>ExecMode</b></td><td><a href="Enumerations-ExecutionMode">ExecutionMode</a><br>= <code>SEQUENCE_PRIMARY</code></td><td>Execution Mode</td></tr>
-<tr><td><b>Priority</b></td><td><a href="Enumerations-PriorityLevel">PriorityLevel</a><br>= <code>NORMAL</code></td><td>Priority</td></tr>
-<tr><td><b>ParCmd</b></td><td><a href="FunctionBlocks-ConveyorTracking-MC_SyncToConveyorFB#synctoconveyorparcmd">SyncToConveyorParCmd</a></td><td>Parameters of the command, see <a href="#synctoconveyorparcmd">ParCmd</a></td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>Enable</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>Set TRUE to activate / Set False to deactivate</td></tr>
+<tr><td><b>Name</b></td><td><a href="Reference-ElementaryDataTypes">STRING(80)</a></td><td align="center">M</td><td>User defined command name</td></tr>
+<tr><td><b>ExecMode</b></td><td><a href="Enumerations-ExecutionMode">ExecutionMode</a><br>= <code>SEQUENCE_PRIMARY</code></td><td align="center"></td><td>Execution Mode</td></tr>
+<tr><td><b>Priority</b></td><td><a href="Enumerations-PriorityLevel">PriorityLevel</a><br>= <code>NORMAL</code></td><td align="center"></td><td>Priority</td></tr>
+<tr><td><b>ParCmd</b></td><td><a href="FunctionBlocks-ConveyorTracking-MC_SyncToConveyorFB#synctoconveyorparcmd">SyncToConveyorParCmd</a></td><td align="center"></td><td>Parameters of the command, see <a href="#synctoconveyorparcmd">ParCmd</a></td></tr>
 </table>
 
 ### In-outs
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>AxesGroup</b>&nbsp;<sup>M</sup></td><td><a href="Structures-AxesGroup">AxesGroup</a></td><td>Robot assignment of function</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>AxesGroup</b></td><td><a href="Structures-AxesGroup">AxesGroup</a></td><td align="center">M</td><td>Robot assignment of function</td></tr>
 </table>
 
 ### Outputs
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>Enabled</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE while function is active</td></tr>
-<tr><td><b>Busy</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>FB is being processed</td></tr>
-<tr><td><b>CommandBuffered</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Command is transferred and confirmed by the RC</td></tr>
-<tr><td><b>Active</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>The command takes control of the motion of the according axis group</td></tr>
-<tr><td><b>CommandAborted</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>The command was aborted by another command.</td></tr>
-<tr><td><b>ParameterAccepted</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Receiving of input parameter values has been acknowledged by RC</td></tr>
-<tr><td><b>OutCmd</b></td><td><a href="FunctionBlocks-ConveyorTracking-MC_SyncToConveyorFB#synctoconveyoroutcmd">SyncToConveyorOutCmd</a></td><td>Results of the command, see <a href="#synctoconveyoroutcmd">OutCmd</a></td></tr>
-<tr><td><b>Error</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>An error occurred during the execution of the command</td></tr>
-<tr><td><b>ErrorID</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>ErrorID reported by RC for error identification according to Table 7-1</td></tr>
-<tr><td><b>ErrorIdEnum</b></td><td><a href="Enumerations-RobotLibraryErrorIdEnum">RobotLibraryErrorIdEnum</a></td><td></td></tr>
-<tr><td><b>ErrorAddTxt</b></td><td><a href="Reference-ElementaryDataTypes">STRING(40)</a></td><td></td></tr>
-<tr><td><b>WarningID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>WarningID for warning identification reported during execution of command according to Table 7-3</td></tr>
-<tr><td><b>WarningIdEnum</b></td><td><a href="Enumerations-RobotLibraryWarningIdEnum">RobotLibraryWarningIdEnum</a></td><td></td></tr>
-<tr><td><b>InfoID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>InfoID for info identification reported during execution of command according to Table 7-5</td></tr>
-<tr><td><b>InfoIdEnum</b></td><td><a href="Enumerations-RobotLibraryInfoIdEnum">RobotLibraryInfoIdEnum</a></td><td></td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>Enabled</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>TRUE while function is active</td></tr>
+<tr><td><b>Busy</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>FB is being processed</td></tr>
+<tr><td><b>CommandBuffered</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>Command is transferred and confirmed by the RC</td></tr>
+<tr><td><b>Active</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>The command takes control of the motion of the according axis group</td></tr>
+<tr><td><b>CommandAborted</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>The command was aborted by another command.</td></tr>
+<tr><td><b>ParameterAccepted</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>Receiving of input parameter values has been acknowledged by RC</td></tr>
+<tr><td><b>OutCmd</b></td><td><a href="FunctionBlocks-ConveyorTracking-MC_SyncToConveyorFB#synctoconveyoroutcmd">SyncToConveyorOutCmd</a></td><td align="center"></td><td>Results of the command, see <a href="#synctoconveyoroutcmd">OutCmd</a></td></tr>
+<tr><td><b>Error</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>An error occurred during the execution of the command</td></tr>
+<tr><td><b>ErrorID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td align="center">M</td><td>ErrorID reported by RC for error identification according to Table 7-1</td></tr>
+<tr><td><b>ErrorIdEnum</b></td><td><a href="Enumerations-RobotLibraryErrorIdEnum">RobotLibraryErrorIdEnum</a></td><td align="center"></td><td></td></tr>
+<tr><td><b>ErrorAddTxt</b></td><td><a href="Reference-ElementaryDataTypes">STRING(40)</a></td><td align="center"></td><td></td></tr>
+<tr><td><b>WarningID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td align="center"></td><td>WarningID for warning identification reported during execution of command according to Table 7-3</td></tr>
+<tr><td><b>WarningIdEnum</b></td><td><a href="Enumerations-RobotLibraryWarningIdEnum">RobotLibraryWarningIdEnum</a></td><td align="center"></td><td></td></tr>
+<tr><td><b>InfoID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td align="center"></td><td>InfoID for info identification reported during execution of command according to Table 7-5</td></tr>
+<tr><td><b>InfoIdEnum</b></td><td><a href="Enumerations-RobotLibraryInfoIdEnum">RobotLibraryInfoIdEnum</a></td><td align="center"></td><td></td></tr>
 </table>
 
 <a id="synctoconveyorparcmd"></a>
@@ -98,14 +98,14 @@ The names are the same in Structured Text and in Python (`MC_SyncToConveyorFB().
 ### ParCmd: SyncToConveyorParCmd
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>ConveyorNo</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Index of assigned conveyor</td></tr>
-<tr><td><b>FrameNo</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Define the index number of the UCS that will be assigned to the conveyor. For more information refer to chapter 5.5.14</td></tr>
-<tr><td><b>SyncInMode</b>&nbsp;<sup>O</sup></td><td><a href="Enumerations-SyncInMode">SyncInMode</a><br>= <code>IN_SYNC_IN_ZONE</code>&nbsp;¹</td><td>Defines when synchronization starts.</td></tr>
-<tr><td><b>SyncInParameter</b>&nbsp;<sup>O</sup></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Relates to "SyncInMode" "After distance" (1) and "After time" (2): Parameter for the synchronization<br>• "After distance" (1)<br>• Distance in mm<br>• "After time" (2) /   • Time in ms</td></tr>
-<tr><td><b>MaxVelocity</b>&nbsp;<sup>O</sup></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Define the maximum adjustment velocity for the robot to catch up to the conveyor belt. The velocity must be greater than the velocity of the conveyor belt.<br>• 0 (default): no limit o No conveyor tracking specific limit o RC internal limit applies<br>• &gt;0: use limit o Conveyor tracking specific limit applies</td></tr>
-<tr><td><b>MaxAcceleration</b>&nbsp;<sup>O</sup></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Define the maximum adjustment acceleration for the robot to catch up to the conveyor belt.<br>• 0 (default): no limit o No conveyor tracking specific limit o RC internal limit applies<br>• &gt;0: use limit o Conveyor tracking specific limit applies</td></tr>
-<tr><td><b>ListenerID</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">SINT</a></td><td>ID of associated trigger function:<br>• 0: No Trigger (default): o No trigger related behavior<br>• &gt;0: Trigger: o Start executing, when the trigger function with the identical EmitterID is triggered. Always positive. For more information, see chapter 5.5.12 Triggers</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>ConveyorNo</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center">M</td><td>Index of assigned conveyor</td></tr>
+<tr><td><b>FrameNo</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center">M</td><td>Define the index number of the UCS that will be assigned to the conveyor. For more information refer to chapter 5.5.14</td></tr>
+<tr><td><b>SyncInMode</b></td><td><a href="Enumerations-SyncInMode">SyncInMode</a><br>= <code>IN_SYNC_IN_ZONE</code>&nbsp;¹</td><td align="center">O</td><td>Defines when synchronization starts.</td></tr>
+<tr><td><b>SyncInParameter</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center">O</td><td>Relates to "SyncInMode" "After distance" (1) and "After time" (2): Parameter for the synchronization<br>• "After distance" (1)<br>• Distance in mm<br>• "After time" (2) /   • Time in ms</td></tr>
+<tr><td><b>MaxVelocity</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center">O</td><td>Define the maximum adjustment velocity for the robot to catch up to the conveyor belt. The velocity must be greater than the velocity of the conveyor belt.<br>• 0 (default): no limit o No conveyor tracking specific limit o RC internal limit applies<br>• &gt;0: use limit o Conveyor tracking specific limit applies</td></tr>
+<tr><td><b>MaxAcceleration</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center">O</td><td>Define the maximum adjustment acceleration for the robot to catch up to the conveyor belt.<br>• 0 (default): no limit o No conveyor tracking specific limit o RC internal limit applies<br>• &gt;0: use limit o Conveyor tracking specific limit applies</td></tr>
+<tr><td><b>ListenerID</b></td><td><a href="Reference-ElementaryDataTypes">SINT</a></td><td align="center">M</td><td>ID of associated trigger function:<br>• 0: No Trigger (default): o No trigger related behavior<br>• &gt;0: Trigger: o Start executing, when the trigger function with the identical EmitterID is triggered. Always positive. For more information, see chapter 5.5.12 Triggers</td></tr>
 </table>
 
 <a id="synctoconveyoroutcmd"></a>
@@ -113,11 +113,11 @@ The names are the same in Structured Text and in Python (`MC_SyncToConveyorFB().
 ### OutCmd: SyncToConveyorOutCmd
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>InvocationCounter</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Relates to ListenerID &gt;0 Number of successful trigger-based command invocations - For more information refer TO chapter 5.5.12.4</td></tr>
-<tr><td><b>Reserve</b></td><td><a href="Reference-ElementaryDataTypes">BYTE</a></td><td>Reserve</td></tr>
-<tr><td><b>OriginID</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">INT</a></td><td>Unique system-generated ID of the "Action" when the function is triggered.<br>• &gt;0: The "Action" is started by the trigger funcrion with identical FollowID.<br>• &lt;0: The "Action" is stopped by the trigger function with identical FollowID. For more information see chapter 5.5.12.4 EmitterID, ListenerID, FollowID and OriginID</td></tr>
-<tr><td><b>InSync</b>&nbsp;<sup>M</sup></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>The TCP is in synchronization with the object on the conveyor belt.</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>InvocationCounter</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center">M</td><td>Relates to ListenerID &gt;0 Number of successful trigger-based command invocations - For more information refer TO chapter 5.5.12.4</td></tr>
+<tr><td><b>Reserve</b></td><td><a href="Reference-ElementaryDataTypes">BYTE</a></td><td align="center"></td><td>Reserve</td></tr>
+<tr><td><b>OriginID</b></td><td><a href="Reference-ElementaryDataTypes">INT</a></td><td align="center">M</td><td>Unique system-generated ID of the "Action" when the function is triggered.<br>• &gt;0: The "Action" is started by the trigger funcrion with identical FollowID.<br>• &lt;0: The "Action" is stopped by the trigger function with identical FollowID. For more information see chapter 5.5.12.4 EmitterID, ListenerID, FollowID and OriginID</td></tr>
+<tr><td><b>InSync</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>The TCP is in synchronization with the object on the conveyor belt.</td></tr>
 </table>
 
 <details><summary>Internal interface</summary>

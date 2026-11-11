@@ -9,9 +9,9 @@
 ## Members
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>LowerLimit</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a><br>= <code>0</code></td><td>Relates to AreaType Box, Cylinder and Sphere. Distance in negative Direction - Default 0</td></tr>
-<tr><td><b>UpperLimit</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a><br>= <code>0</code></td><td>Relates to AreaType Box, Cylinder and Sphere. Distance in positive Direction - Default 0</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>LowerLimit</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a><br>= <code>0</code></td><td align="center"></td><td>Relates to AreaType Box, Cylinder and Sphere. Distance in negative Direction - Default 0</td></tr>
+<tr><td><b>UpperLimit</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a><br>= <code>0</code></td><td align="center"></td><td>Relates to AreaType Box, Cylinder and Sphere. Distance in positive Direction - Default 0</td></tr>
 </table>
 
 ---

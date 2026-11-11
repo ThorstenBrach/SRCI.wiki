@@ -9,19 +9,19 @@
 ## Members
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>X</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Force on the X-Axis</td></tr>
-<tr><td><b>Y</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Force on the Y-Axis</td></tr>
-<tr><td><b>Z</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Force on the Z-Axis</td></tr>
-<tr><td><b>Rx</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Force around the X-Axis (RX)</td></tr>
-<tr><td><b>Ry</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Force around the Y-Axis (RY)</td></tr>
-<tr><td><b>Rz</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Force around the Z-Axis (RZ)</td></tr>
-<tr><td><b>E1</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Force of first external axis</td></tr>
-<tr><td><b>E2</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Force of second external axis</td></tr>
-<tr><td><b>E3</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Force of third external axis</td></tr>
-<tr><td><b>E4</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Force of fourth external axis</td></tr>
-<tr><td><b>E5</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Force of fifth external axis</td></tr>
-<tr><td><b>E6</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Force of sixth external axis</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>X</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Force on the X-Axis</td></tr>
+<tr><td><b>Y</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Force on the Y-Axis</td></tr>
+<tr><td><b>Z</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Force on the Z-Axis</td></tr>
+<tr><td><b>Rx</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Force around the X-Axis (RX)</td></tr>
+<tr><td><b>Ry</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Force around the Y-Axis (RY)</td></tr>
+<tr><td><b>Rz</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Force around the Z-Axis (RZ)</td></tr>
+<tr><td><b>E1</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Force of first external axis</td></tr>
+<tr><td><b>E2</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Force of second external axis</td></tr>
+<tr><td><b>E3</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Force of third external axis</td></tr>
+<tr><td><b>E4</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Force of fourth external axis</td></tr>
+<tr><td><b>E5</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Force of fifth external axis</td></tr>
+<tr><td><b>E6</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Force of sixth external axis</td></tr>
 </table>
 
 ---

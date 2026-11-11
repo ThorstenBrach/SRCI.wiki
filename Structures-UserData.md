@@ -9,82 +9,82 @@
 ## Members
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>EnableSync</b></td><td><a href="Structures-DataEnableSync">DataEnableSync</a></td><td>state of the synchronizationrelated comparison mechanism</td></tr>
-<tr><td><b>ActivateTwoSequences</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE if two sequences in one Telegram are active</td></tr>
-<tr><td><b>SynchronizationModes</b></td><td><a href="Structures-SynchronizationModes">SynchronizationModes</a></td><td>Synchronisation modes</td></tr>
-<tr><td><b>DelayTime</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td>Defines waiting time &#91;ms] of RC between receiving a first move command when motion queue is empty and starting the first movement. See also chapter 5.6.8.</td></tr>
-<tr><td><b>WaitForNrOfCmd</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td>Define number of points required to calculate the blending. See also chapter 5.6.8</td></tr>
-<tr><td><b>WaitAtBlendingZone</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Defines blending behavior for single move commands<br>• 0 (default): Move to end position : Robot moves exactly the target position independently of the selected "BlendingMode"<br>• 1: Wait at blending parameter : Robot stops its movement when the specified blending parameter is reached</td></tr>
-<tr><td><b>AllowSecSeqWhileSubprogram</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Allow a sequence switch from primary to secondary while a subprogram called via CallSubprogram (6.5.18) in the sequence is in progress</td></tr>
-<tr><td><b>AllowDynamicBlending</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Allows blending when CallSubprogram is called in sequence and removed afterwards. For more information see chapter 6.5.21.<br>• 0 (default): Dynamic blending is prevented<br>• 1: Dynamic blending is allowed</td></tr>
-<tr><td><b>LifeSignTimeOut</b></td><td><a href="Reference-ElementaryDataTypes">TIME</a></td><td>Maximum allowed time &#91;ms] between incrementation of LifeSign before communication error.<br>• &lt;10 ms: Invalid<br>• 50 ms: default See also chapter 5.6.6.2.</td></tr>
-<tr><td><b>SyncReaction</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Specifies system reaction in case inconsistency of synchronization data is detected according to Table 6-81. For more information refer to chapter 5.6.7.2</td></tr>
-<tr><td><b>SyncDelay</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td>Defines a delay time &#91;ms] between detecting an inconsistency of configuration data between server and client an executing the defined SyncReaction. Always positive.<br>• Default: 0 ms</td></tr>
-<tr><td><b>LogLevel</b></td><td><a href="Enumerations-LogLevel">LogLevel</a></td><td>Defines up to which level of severity messages will be logged in the RC's server log</td></tr>
-<tr><td><b>MessageLevel</b></td><td><a href="Enumerations-MessageLevel">MessageLevel</a><br>= <code>DEBUG</code>&nbsp;¹</td><td>Defines up to which level of severity messages will be transmitted to the PLC’s message buffer</td></tr>
-<tr><td><b>PLCManufacturedID</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td>Manufactured ID</td></tr>
-<tr><td><b>PLCOrderID</b></td><td><a href="Reference-ElementaryDataTypes">STRING(20)</a></td><td>Order ID</td></tr>
-<tr><td><b>PLCSerialNumber</b></td><td><a href="Reference-ElementaryDataTypes">STRING(16)</a></td><td>Serial Number</td></tr>
-<tr><td><b>PLCFirmwareVersion</b></td><td><a href="Reference-ElementaryDataTypes">STRING(8)</a></td><td>Firmware Version</td></tr>
-<tr><td><b>PLCInterfaceVersion</b></td><td><a href="Reference-ElementaryDataTypes">STRING(8)</a></td><td>Client Interface Version</td></tr>
-<tr><td><b>PLCLibraryVersion</b></td><td><a href="Structures-VersionStruct">VersionStruct</a></td><td>Version of client implementation in format (X.X.X)</td></tr>
-<tr><td><b>RCManufacturer</b></td><td><a href="Reference-ElementaryDataTypes">STRING(20)</a></td><td>RC manufacturer name</td></tr>
-<tr><td><b>RCOrderID</b></td><td><a href="Reference-ElementaryDataTypes">STRING(20)</a></td><td>RC part number</td></tr>
-<tr><td><b>RCSerialNumber</b></td><td><a href="Reference-ElementaryDataTypes">STRING(16)</a></td><td>RC serial number</td></tr>
-<tr><td><b>RASerialNumber</b></td><td><a href="Reference-ElementaryDataTypes">STRING(16)</a></td><td>RA serial number</td></tr>
-<tr><td><b>RCFirmwareVersion</b></td><td><a href="Reference-ElementaryDataTypes">STRING(12)</a></td><td>Robot firmware version in manufacturer-specific format</td></tr>
-<tr><td><b>RCInterpreterVersion</b></td><td><a href="Structures-VersionStruct">VersionStruct</a></td><td>Version of server implementation in format (X.X.X)</td></tr>
-<tr><td><b>RCSRCIVersion</b></td><td><a href="Structures-VersionStruct">VersionStruct</a></td><td>Version of SRCI specification on which server implementation is based in format (X.X.X)</td></tr>
-<tr><td><b>AxisJointUsed</b></td><td><a href="Structures-AxisJointUsed">AxisJointUsed</a></td><td>TRUE  = Axis used in Robot, FALSE = Axis NOT used. See Table 6-13 for bit assignment.</td></tr>
-<tr><td><b>AxisExternalUsed</b></td><td><a href="Structures-AxisExternalUsed">AxisExternalUsed</a></td><td>TRUE = Axis used by Robot, FALSE = Axis NOT used. See Table 6-13 for bit assignment.</td></tr>
-<tr><td><b>AxisJointUnit</b></td><td><a href="Structures-AxisJointUnit">AxisJointUnit</a></td><td>TRUE = mm, FALSE = °. See Table 6-13 for bit assignment.</td></tr>
-<tr><td><b>AxisExternalUnit</b></td><td><a href="Structures-AxisExternalUnit">AxisExternalUnit</a></td><td>TRUE = mm, FALSE = °. See Table 6-13 for bit assignment.</td></tr>
-<tr><td><b>Initialized</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Interface is initialized and ready to process commands.</td></tr>
-<tr><td><b>Synchronized</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>All synchronization-related configuration data between client and server is synchronized.</td></tr>
-<tr><td><b>ToolDataSynchronizing</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>ToolData synchronization is activated.</td></tr>
-<tr><td><b>FrameDataSynchronizing</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>FrameData synchronization is activated.</td></tr>
-<tr><td><b>LoadDataSynchronizing</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>LoadData synchronization is activated.</td></tr>
-<tr><td><b>WorkAreaDataSynchronizing</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>WorkAreaData synchronization is activated.</td></tr>
-<tr><td><b>SWLimitsSynchronizing</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>SWLimits synchronization is activated.</td></tr>
-<tr><td><b>DefaultDynamicsSynchronizing</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>DefaultDynamics synchronization is activated.</td></tr>
-<tr><td><b>ReferenceDynamicsSynchronizing</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>ReferenceDynamics synchronization is activated.</td></tr>
-<tr><td><b>IsMoving</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, when robot’s axes values change due to physical movement of axes. Can only be TRUE in sequence state "Executing". Default: FALSE</td></tr>
-<tr><td><b>PrimarySequencePaused</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, when move commands buffered by the primary sequence are currently not processed. Default: FALSE</td></tr>
-<tr><td><b>InPrimaryPos</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, when robot is moving in the primary sequence. FALSE, when robot leaves its position by other means than move commands in the primary sequence. Default: FALSE</td></tr>
-<tr><td><b>SecondarySequenceActive</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, when secondary sequence is active. Default: FALSE</td></tr>
-<tr><td><b>ErrorPending</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Shows that an error acknowledgement by the client is necessary. Default: FALSE</td></tr>
-<tr><td><b>RestartInProgress</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, when RC is restarting. Default: FALSE</td></tr>
-<tr><td><b>BrakeTestRequired</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Signals that a brake test is required in the defined monitoring time (see chapter 6.5.27).</td></tr>
-<tr><td><b>Enabled</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>RA power state. Default: FALSE</td></tr>
-<tr><td><b>Idle</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, while RA sequence states returns Idle. Default: FALSE</td></tr>
-<tr><td><b>Executing</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, while RA sequence states returns Executing. Default: FALSE</td></tr>
-<tr><td><b>Interrupted</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, while RA sequence states returns Interrupted. Default: FALSE</td></tr>
-<tr><td><b>IsBlending</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, when robot is currently blending between to move commands. Can only be TRUE in sequence state "Executing". Default: FALSE</td></tr>
-<tr><td><b>OperationMode</b></td><td><a href="Enumerations-OperationMode">OperationMode</a><br>= <code>T1_LOCAL</code>&nbsp;¹</td><td>Operation Mode (see chapter 5.5.1)</td></tr>
-<tr><td><b>PathAccuracyMode</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>PathAccuracyMode is active (see chapter 6.5.22)</td></tr>
-<tr><td><b>AvoidSingularity</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>AvoidSingularity is active (see chapter 6.5.23)</td></tr>
-<tr><td><b>CollisionDetectionEnabled</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, while CollisionDetection is enabled (see chapter 6.5.35) Default: FALSE</td></tr>
-<tr><td><b>CollisionDetected</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, when a collision was detected while CollisionDetection is enabled (see chapter 6.5.35) Default: FALSE</td></tr>
-<tr><td><b>RestartRequested</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, when the RC requests a restart of the RC induced through the functions "WriteRobotSWLimits" (chapter 6.2.16) or "WriteSystemVariable" (chapter 6.5.8) Default: FALSE</td></tr>
-<tr><td><b>ActualOverride</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Actual override</td></tr>
-<tr><td><b>StepModeExactStopActive</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>StepMode is active and set to ExactStop (see chapter 6.1.3)</td></tr>
-<tr><td><b>StepModeBlendingActive</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>StepMode is active and set to Blending (see chapter 6.1.3)</td></tr>
-<tr><td><b>AcceleratingSupported</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Cyclic dynamics status bit Accelerating is supported by RC (see chapter 5.5.3.2)</td></tr>
-<tr><td><b>Accelerating</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, when the robot is currently accelerating Default: FALSE</td></tr>
-<tr><td><b>DeceleratingSupported</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Cyclic dynamics status bit Decelerating is supported by RC (see chapter 5.5.3.2)</td></tr>
-<tr><td><b>Decelerating</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, when the robot is currently decelerating Default: FALSE</td></tr>
-<tr><td><b>ConstantVelocitySupported</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Cyclic dynamics status bit ConstantVelocity is supported by RC (see chapter 5.5.3.2)</td></tr>
-<tr><td><b>ConstantVelocity</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, while the robot velocity is constant Default: FALSE</td></tr>
-<tr><td><b>ReadingCartesianPosition</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, while the CartesianPosition is returned cyclically</td></tr>
-<tr><td><b>ReadingExtCartesianPosition</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, while the ExtCartesianPosition is returned cyclically</td></tr>
-<tr><td><b>ReadingJointPosition</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, while the JointPosition is returned cyclically</td></tr>
-<tr><td><b>ReadingExtJointPosition</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, while the ExtJointPosition is returned cyclically</td></tr>
-<tr><td><b>CartesianPosition</b></td><td><a href="Structures-RobotCartesianPositionShort">RobotCartesianPositionShort</a></td><td>Cyclically returned, absolute coordinates of current position in selected coordinate systems (see input parameters ToolNo and FrameNo of function ReadActualPositionCyclic 6.1.6)</td></tr>
-<tr><td><b>ExtCartesianPosition</b></td><td><a href="Structures-RobotCartesianPositionExt">RobotCartesianPositionExt</a></td><td>Cyclically returned, absolute cartesian position of the external axes of the robot in selected coordinate systems (see input parameters ToolNo and FrameNo of function ReadActualPositionCyclic 6.1.6)</td></tr>
-<tr><td><b>JointPosition</b></td><td><a href="Structures-RobotJointPositionShort">RobotJointPositionShort</a></td><td>Cyclically returned, absolute position of the robot in Joint position</td></tr>
-<tr><td><b>ExtJointPosition</b></td><td><a href="Structures-RobotJointPositionExt">RobotJointPositionExt</a></td><td>Cyclically returned, absolute joint position of the external axes of the robot</td></tr>
-<tr><td><b>RCSupportedFunctions</b></td><td><a href="Structures-RCSupportedFunctions">RCSupportedFunctions</a></td><td>TRUE: Function is supported by RC FALSE: Function is not supported by RC See Table 6-14 for bit assignment.</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>EnableSync</b></td><td><a href="Structures-DataEnableSync">DataEnableSync</a></td><td align="center"></td><td>state of the synchronizationrelated comparison mechanism</td></tr>
+<tr><td><b>ActivateTwoSequences</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE if two sequences in one Telegram are active</td></tr>
+<tr><td><b>SynchronizationModes</b></td><td><a href="Structures-SynchronizationModes">SynchronizationModes</a></td><td align="center"></td><td>Synchronisation modes</td></tr>
+<tr><td><b>DelayTime</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td align="center"></td><td>Defines waiting time &#91;ms] of RC between receiving a first move command when motion queue is empty and starting the first movement. See also chapter 5.6.8.</td></tr>
+<tr><td><b>WaitForNrOfCmd</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td align="center"></td><td>Define number of points required to calculate the blending. See also chapter 5.6.8</td></tr>
+<tr><td><b>WaitAtBlendingZone</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Defines blending behavior for single move commands<br>• 0 (default): Move to end position : Robot moves exactly the target position independently of the selected "BlendingMode"<br>• 1: Wait at blending parameter : Robot stops its movement when the specified blending parameter is reached</td></tr>
+<tr><td><b>AllowSecSeqWhileSubprogram</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Allow a sequence switch from primary to secondary while a subprogram called via CallSubprogram (6.5.18) in the sequence is in progress</td></tr>
+<tr><td><b>AllowDynamicBlending</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Allows blending when CallSubprogram is called in sequence and removed afterwards. For more information see chapter 6.5.21.<br>• 0 (default): Dynamic blending is prevented<br>• 1: Dynamic blending is allowed</td></tr>
+<tr><td><b>LifeSignTimeOut</b></td><td><a href="Reference-ElementaryDataTypes">TIME</a></td><td align="center"></td><td>Maximum allowed time &#91;ms] between incrementation of LifeSign before communication error.<br>• &lt;10 ms: Invalid<br>• 50 ms: default See also chapter 5.6.6.2.</td></tr>
+<tr><td><b>SyncReaction</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center"></td><td>Specifies system reaction in case inconsistency of synchronization data is detected according to Table 6-81. For more information refer to chapter 5.6.7.2</td></tr>
+<tr><td><b>SyncDelay</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td align="center"></td><td>Defines a delay time &#91;ms] between detecting an inconsistency of configuration data between server and client an executing the defined SyncReaction. Always positive.<br>• Default: 0 ms</td></tr>
+<tr><td><b>LogLevel</b></td><td><a href="Enumerations-LogLevel">LogLevel</a></td><td align="center"></td><td>Defines up to which level of severity messages will be logged in the RC's server log</td></tr>
+<tr><td><b>MessageLevel</b></td><td><a href="Enumerations-MessageLevel">MessageLevel</a><br>= <code>DEBUG</code>&nbsp;¹</td><td align="center"></td><td>Defines up to which level of severity messages will be transmitted to the PLC’s message buffer</td></tr>
+<tr><td><b>PLCManufacturedID</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td align="center"></td><td>Manufactured ID</td></tr>
+<tr><td><b>PLCOrderID</b></td><td><a href="Reference-ElementaryDataTypes">STRING(20)</a></td><td align="center"></td><td>Order ID</td></tr>
+<tr><td><b>PLCSerialNumber</b></td><td><a href="Reference-ElementaryDataTypes">STRING(16)</a></td><td align="center"></td><td>Serial Number</td></tr>
+<tr><td><b>PLCFirmwareVersion</b></td><td><a href="Reference-ElementaryDataTypes">STRING(8)</a></td><td align="center"></td><td>Firmware Version</td></tr>
+<tr><td><b>PLCInterfaceVersion</b></td><td><a href="Reference-ElementaryDataTypes">STRING(8)</a></td><td align="center"></td><td>Client Interface Version</td></tr>
+<tr><td><b>PLCLibraryVersion</b></td><td><a href="Structures-VersionStruct">VersionStruct</a></td><td align="center"></td><td>Version of client implementation in format (X.X.X)</td></tr>
+<tr><td><b>RCManufacturer</b></td><td><a href="Reference-ElementaryDataTypes">STRING(20)</a></td><td align="center"></td><td>RC manufacturer name</td></tr>
+<tr><td><b>RCOrderID</b></td><td><a href="Reference-ElementaryDataTypes">STRING(20)</a></td><td align="center"></td><td>RC part number</td></tr>
+<tr><td><b>RCSerialNumber</b></td><td><a href="Reference-ElementaryDataTypes">STRING(16)</a></td><td align="center"></td><td>RC serial number</td></tr>
+<tr><td><b>RASerialNumber</b></td><td><a href="Reference-ElementaryDataTypes">STRING(16)</a></td><td align="center"></td><td>RA serial number</td></tr>
+<tr><td><b>RCFirmwareVersion</b></td><td><a href="Reference-ElementaryDataTypes">STRING(12)</a></td><td align="center"></td><td>Robot firmware version in manufacturer-specific format</td></tr>
+<tr><td><b>RCInterpreterVersion</b></td><td><a href="Structures-VersionStruct">VersionStruct</a></td><td align="center"></td><td>Version of server implementation in format (X.X.X)</td></tr>
+<tr><td><b>RCSRCIVersion</b></td><td><a href="Structures-VersionStruct">VersionStruct</a></td><td align="center"></td><td>Version of SRCI specification on which server implementation is based in format (X.X.X)</td></tr>
+<tr><td><b>AxisJointUsed</b></td><td><a href="Structures-AxisJointUsed">AxisJointUsed</a></td><td align="center"></td><td>TRUE  = Axis used in Robot, FALSE = Axis NOT used. See Table 6-13 for bit assignment.</td></tr>
+<tr><td><b>AxisExternalUsed</b></td><td><a href="Structures-AxisExternalUsed">AxisExternalUsed</a></td><td align="center"></td><td>TRUE = Axis used by Robot, FALSE = Axis NOT used. See Table 6-13 for bit assignment.</td></tr>
+<tr><td><b>AxisJointUnit</b></td><td><a href="Structures-AxisJointUnit">AxisJointUnit</a></td><td align="center"></td><td>TRUE = mm, FALSE = °. See Table 6-13 for bit assignment.</td></tr>
+<tr><td><b>AxisExternalUnit</b></td><td><a href="Structures-AxisExternalUnit">AxisExternalUnit</a></td><td align="center"></td><td>TRUE = mm, FALSE = °. See Table 6-13 for bit assignment.</td></tr>
+<tr><td><b>Initialized</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Interface is initialized and ready to process commands.</td></tr>
+<tr><td><b>Synchronized</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>All synchronization-related configuration data between client and server is synchronized.</td></tr>
+<tr><td><b>ToolDataSynchronizing</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>ToolData synchronization is activated.</td></tr>
+<tr><td><b>FrameDataSynchronizing</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>FrameData synchronization is activated.</td></tr>
+<tr><td><b>LoadDataSynchronizing</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>LoadData synchronization is activated.</td></tr>
+<tr><td><b>WorkAreaDataSynchronizing</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>WorkAreaData synchronization is activated.</td></tr>
+<tr><td><b>SWLimitsSynchronizing</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>SWLimits synchronization is activated.</td></tr>
+<tr><td><b>DefaultDynamicsSynchronizing</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>DefaultDynamics synchronization is activated.</td></tr>
+<tr><td><b>ReferenceDynamicsSynchronizing</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>ReferenceDynamics synchronization is activated.</td></tr>
+<tr><td><b>IsMoving</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE, when robot’s axes values change due to physical movement of axes. Can only be TRUE in sequence state "Executing". Default: FALSE</td></tr>
+<tr><td><b>PrimarySequencePaused</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE, when move commands buffered by the primary sequence are currently not processed. Default: FALSE</td></tr>
+<tr><td><b>InPrimaryPos</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE, when robot is moving in the primary sequence. FALSE, when robot leaves its position by other means than move commands in the primary sequence. Default: FALSE</td></tr>
+<tr><td><b>SecondarySequenceActive</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE, when secondary sequence is active. Default: FALSE</td></tr>
+<tr><td><b>ErrorPending</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Shows that an error acknowledgement by the client is necessary. Default: FALSE</td></tr>
+<tr><td><b>RestartInProgress</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE, when RC is restarting. Default: FALSE</td></tr>
+<tr><td><b>BrakeTestRequired</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Signals that a brake test is required in the defined monitoring time (see chapter 6.5.27).</td></tr>
+<tr><td><b>Enabled</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>RA power state. Default: FALSE</td></tr>
+<tr><td><b>Idle</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE, while RA sequence states returns Idle. Default: FALSE</td></tr>
+<tr><td><b>Executing</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE, while RA sequence states returns Executing. Default: FALSE</td></tr>
+<tr><td><b>Interrupted</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE, while RA sequence states returns Interrupted. Default: FALSE</td></tr>
+<tr><td><b>IsBlending</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE, when robot is currently blending between to move commands. Can only be TRUE in sequence state "Executing". Default: FALSE</td></tr>
+<tr><td><b>OperationMode</b></td><td><a href="Enumerations-OperationMode">OperationMode</a><br>= <code>T1_LOCAL</code>&nbsp;¹</td><td align="center"></td><td>Operation Mode (see chapter 5.5.1)</td></tr>
+<tr><td><b>PathAccuracyMode</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>PathAccuracyMode is active (see chapter 6.5.22)</td></tr>
+<tr><td><b>AvoidSingularity</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>AvoidSingularity is active (see chapter 6.5.23)</td></tr>
+<tr><td><b>CollisionDetectionEnabled</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE, while CollisionDetection is enabled (see chapter 6.5.35) Default: FALSE</td></tr>
+<tr><td><b>CollisionDetected</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE, when a collision was detected while CollisionDetection is enabled (see chapter 6.5.35) Default: FALSE</td></tr>
+<tr><td><b>RestartRequested</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE, when the RC requests a restart of the RC induced through the functions "WriteRobotSWLimits" (chapter 6.2.16) or "WriteSystemVariable" (chapter 6.5.8) Default: FALSE</td></tr>
+<tr><td><b>ActualOverride</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Actual override</td></tr>
+<tr><td><b>StepModeExactStopActive</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>StepMode is active and set to ExactStop (see chapter 6.1.3)</td></tr>
+<tr><td><b>StepModeBlendingActive</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>StepMode is active and set to Blending (see chapter 6.1.3)</td></tr>
+<tr><td><b>AcceleratingSupported</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Cyclic dynamics status bit Accelerating is supported by RC (see chapter 5.5.3.2)</td></tr>
+<tr><td><b>Accelerating</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE, when the robot is currently accelerating Default: FALSE</td></tr>
+<tr><td><b>DeceleratingSupported</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Cyclic dynamics status bit Decelerating is supported by RC (see chapter 5.5.3.2)</td></tr>
+<tr><td><b>Decelerating</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE, when the robot is currently decelerating Default: FALSE</td></tr>
+<tr><td><b>ConstantVelocitySupported</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Cyclic dynamics status bit ConstantVelocity is supported by RC (see chapter 5.5.3.2)</td></tr>
+<tr><td><b>ConstantVelocity</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE, while the robot velocity is constant Default: FALSE</td></tr>
+<tr><td><b>ReadingCartesianPosition</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE, while the CartesianPosition is returned cyclically</td></tr>
+<tr><td><b>ReadingExtCartesianPosition</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE, while the ExtCartesianPosition is returned cyclically</td></tr>
+<tr><td><b>ReadingJointPosition</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE, while the JointPosition is returned cyclically</td></tr>
+<tr><td><b>ReadingExtJointPosition</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE, while the ExtJointPosition is returned cyclically</td></tr>
+<tr><td><b>CartesianPosition</b></td><td><a href="Structures-RobotCartesianPositionShort">RobotCartesianPositionShort</a></td><td align="center"></td><td>Cyclically returned, absolute coordinates of current position in selected coordinate systems (see input parameters ToolNo and FrameNo of function ReadActualPositionCyclic 6.1.6)</td></tr>
+<tr><td><b>ExtCartesianPosition</b></td><td><a href="Structures-RobotCartesianPositionExt">RobotCartesianPositionExt</a></td><td align="center"></td><td>Cyclically returned, absolute cartesian position of the external axes of the robot in selected coordinate systems (see input parameters ToolNo and FrameNo of function ReadActualPositionCyclic 6.1.6)</td></tr>
+<tr><td><b>JointPosition</b></td><td><a href="Structures-RobotJointPositionShort">RobotJointPositionShort</a></td><td align="center"></td><td>Cyclically returned, absolute position of the robot in Joint position</td></tr>
+<tr><td><b>ExtJointPosition</b></td><td><a href="Structures-RobotJointPositionExt">RobotJointPositionExt</a></td><td align="center"></td><td>Cyclically returned, absolute joint position of the external axes of the robot</td></tr>
+<tr><td><b>RCSupportedFunctions</b></td><td><a href="Structures-RCSupportedFunctions">RCSupportedFunctions</a></td><td align="center"></td><td>TRUE: Function is supported by RC FALSE: Function is not supported by RC See Table 6-14 for bit assignment.</td></tr>
 </table>
 
 ## Used by

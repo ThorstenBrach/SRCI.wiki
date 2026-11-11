@@ -44,43 +44,43 @@ the same buffer; see [Diagnostics](Concepts-Diagnostics#the-message-buffer).
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_ReadMessagesFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). <sup>M</sup> / <sup>O</sup> after the name: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text and in Python (`MC_ReadMessagesFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>Enable</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Set TRUE to activate / Set False to deactivate</td></tr>
-<tr><td><b>Name</b></td><td><a href="Reference-ElementaryDataTypes">STRING(80)</a></td><td>User defined command name</td></tr>
-<tr><td><b>ExecMode</b></td><td><a href="Enumerations-ExecutionMode">ExecutionMode</a><br>= <code>PARALLEL</code></td><td>Execution Mode</td></tr>
-<tr><td><b>Priority</b></td><td><a href="Enumerations-PriorityLevel">PriorityLevel</a><br>= <code>NORMAL</code></td><td>Priority</td></tr>
-<tr><td><b>ParCmd</b></td><td><a href="FunctionBlocks-Read-MC_ReadMessagesFB#readmessagesparcmd">ReadMessagesParCmd</a></td><td>Parameters of the command, see <a href="#readmessagesparcmd">ParCmd</a></td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>Enable</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Set TRUE to activate / Set False to deactivate</td></tr>
+<tr><td><b>Name</b></td><td><a href="Reference-ElementaryDataTypes">STRING(80)</a></td><td align="center"></td><td>User defined command name</td></tr>
+<tr><td><b>ExecMode</b></td><td><a href="Enumerations-ExecutionMode">ExecutionMode</a><br>= <code>PARALLEL</code></td><td align="center"></td><td>Execution Mode</td></tr>
+<tr><td><b>Priority</b></td><td><a href="Enumerations-PriorityLevel">PriorityLevel</a><br>= <code>NORMAL</code></td><td align="center"></td><td>Priority</td></tr>
+<tr><td><b>ParCmd</b></td><td><a href="FunctionBlocks-Read-MC_ReadMessagesFB#readmessagesparcmd">ReadMessagesParCmd</a></td><td align="center"></td><td>Parameters of the command, see <a href="#readmessagesparcmd">ParCmd</a></td></tr>
 </table>
 
 ### In-outs
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>AxesGroup</b></td><td><a href="Structures-AxesGroup">AxesGroup</a></td><td>Robot assignment of function</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>AxesGroup</b></td><td><a href="Structures-AxesGroup">AxesGroup</a></td><td align="center"></td><td>Robot assignment of function</td></tr>
 </table>
 
 ### Outputs
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>Enabled</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE while function is active</td></tr>
-<tr><td><b>Valid</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, while the following outputs return valid values:<br>• Values</td></tr>
-<tr><td><b>Busy</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>FB is being processed</td></tr>
-<tr><td><b>CommandBuffered</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Command is transferred and confirmed by the RC</td></tr>
-<tr><td><b>OutCmd</b></td><td><a href="FunctionBlocks-Read-MC_ReadMessagesFB#readmessagesoutcmd">ReadMessagesOutCmd</a></td><td>Results of the command, see <a href="#readmessagesoutcmd">OutCmd</a></td></tr>
-<tr><td><b>Error</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>An error occurred during the execution of the command</td></tr>
-<tr><td><b>ErrorID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>ErrorID reported by RC for error identification according to Table 7-1</td></tr>
-<tr><td><b>ErrorIdEnum</b></td><td><a href="Enumerations-RobotLibraryErrorIdEnum">RobotLibraryErrorIdEnum</a></td><td></td></tr>
-<tr><td><b>ErrorAddTxt</b></td><td><a href="Reference-ElementaryDataTypes">STRING(40)</a></td><td></td></tr>
-<tr><td><b>WarningID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>WarningID for warning identification reported during execution of command according to Table 7-3</td></tr>
-<tr><td><b>WarningIdEnum</b></td><td><a href="Enumerations-RobotLibraryWarningIdEnum">RobotLibraryWarningIdEnum</a></td><td></td></tr>
-<tr><td><b>InfoID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>InfoID for info identification reported during execution of command according to Table 7-5</td></tr>
-<tr><td><b>InfoIdEnum</b></td><td><a href="Enumerations-RobotLibraryInfoIdEnum">RobotLibraryInfoIdEnum</a></td><td></td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>Enabled</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE while function is active</td></tr>
+<tr><td><b>Valid</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE, while the following outputs return valid values:<br>• Values</td></tr>
+<tr><td><b>Busy</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>FB is being processed</td></tr>
+<tr><td><b>CommandBuffered</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Command is transferred and confirmed by the RC</td></tr>
+<tr><td><b>OutCmd</b></td><td><a href="FunctionBlocks-Read-MC_ReadMessagesFB#readmessagesoutcmd">ReadMessagesOutCmd</a></td><td align="center"></td><td>Results of the command, see <a href="#readmessagesoutcmd">OutCmd</a></td></tr>
+<tr><td><b>Error</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>An error occurred during the execution of the command</td></tr>
+<tr><td><b>ErrorID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td align="center"></td><td>ErrorID reported by RC for error identification according to Table 7-1</td></tr>
+<tr><td><b>ErrorIdEnum</b></td><td><a href="Enumerations-RobotLibraryErrorIdEnum">RobotLibraryErrorIdEnum</a></td><td align="center"></td><td></td></tr>
+<tr><td><b>ErrorAddTxt</b></td><td><a href="Reference-ElementaryDataTypes">STRING(40)</a></td><td align="center"></td><td></td></tr>
+<tr><td><b>WarningID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td align="center"></td><td>WarningID for warning identification reported during execution of command according to Table 7-3</td></tr>
+<tr><td><b>WarningIdEnum</b></td><td><a href="Enumerations-RobotLibraryWarningIdEnum">RobotLibraryWarningIdEnum</a></td><td align="center"></td><td></td></tr>
+<tr><td><b>InfoID</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td align="center"></td><td>InfoID for info identification reported during execution of command according to Table 7-5</td></tr>
+<tr><td><b>InfoIdEnum</b></td><td><a href="Enumerations-RobotLibraryInfoIdEnum">RobotLibraryInfoIdEnum</a></td><td align="center"></td><td></td></tr>
 </table>
 
 <a id="readmessagesparcmd"></a>
@@ -88,9 +88,9 @@ The names are the same in Structured Text and in Python (`MC_ReadMessagesFB().Pa
 ### ParCmd: ReadMessagesParCmd
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>MsgID</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>ID for function specific acknowledgement mechanism</td></tr>
-<tr><td><b>MessageLevel</b></td><td><a href="Enumerations-MessageLevel">MessageLevel</a><br>= <code>DEBUG</code>&nbsp;¹</td><td>Defines up to which level of severity messages will be transmitted to the PLC’s message buffer</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>MsgID</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center"></td><td>ID for function specific acknowledgement mechanism</td></tr>
+<tr><td><b>MessageLevel</b></td><td><a href="Enumerations-MessageLevel">MessageLevel</a><br>= <code>DEBUG</code>&nbsp;¹</td><td align="center"></td><td>Defines up to which level of severity messages will be transmitted to the PLC’s message buffer</td></tr>
 </table>
 
 <a id="readmessagesoutcmd"></a>
@@ -98,15 +98,15 @@ The names are the same in Structured Text and in Python (`MC_ReadMessagesFB().Pa
 ### OutCmd: ReadMessagesOutCmd
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>MsgId</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>ID for function specific acknowledgement mechanism</td></tr>
-<tr><td><b>NumberOfActiveErrors</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Number of pending errors on RC</td></tr>
-<tr><td><b>NumberOfActiveWarnings</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Number if pending warnings in RC</td></tr>
-<tr><td><b>Timestamp</b></td><td><a href="Structures-IEC_TIMESTAMP">IEC_TIMESTAMP</a></td><td>Timestamp</td></tr>
-<tr><td><b>MsgType</b></td><td><a href="Enumerations-MessageType">MessageType</a></td><td>Message Type</td></tr>
-<tr><td><b>Severity</b></td><td><a href="Enumerations-Severity">Severity</a></td><td>Severity of returned message according to .Table 5-47.</td></tr>
-<tr><td><b>ErrorCode</b></td><td><a href="Reference-ElementaryDataTypes">DWORD</a></td><td>ErrorCode</td></tr>
-<tr><td><b>Text</b></td><td><a href="Reference-ElementaryDataTypes">STRING(255)</a></td><td>Test</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>MsgId</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center"></td><td>ID for function specific acknowledgement mechanism</td></tr>
+<tr><td><b>NumberOfActiveErrors</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center"></td><td>Number of pending errors on RC</td></tr>
+<tr><td><b>NumberOfActiveWarnings</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center"></td><td>Number if pending warnings in RC</td></tr>
+<tr><td><b>Timestamp</b></td><td><a href="Structures-IEC_TIMESTAMP">IEC_TIMESTAMP</a></td><td align="center"></td><td>Timestamp</td></tr>
+<tr><td><b>MsgType</b></td><td><a href="Enumerations-MessageType">MessageType</a></td><td align="center"></td><td>Message Type</td></tr>
+<tr><td><b>Severity</b></td><td><a href="Enumerations-Severity">Severity</a></td><td align="center"></td><td>Severity of returned message according to .Table 5-47.</td></tr>
+<tr><td><b>ErrorCode</b></td><td><a href="Reference-ElementaryDataTypes">DWORD</a></td><td align="center"></td><td>ErrorCode</td></tr>
+<tr><td><b>Text</b></td><td><a href="Reference-ElementaryDataTypes">STRING(255)</a></td><td align="center"></td><td>Test</td></tr>
 </table>
 
 <details><summary>Internal interface</summary>

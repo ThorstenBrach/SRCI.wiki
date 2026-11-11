@@ -9,15 +9,15 @@
 ## Members
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>J1</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Position of first joint of the robot</td></tr>
-<tr><td><b>J2</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Position of second joint of the robot</td></tr>
-<tr><td><b>J3</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Position of third joint of the robot</td></tr>
-<tr><td><b>J4</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Position of fourth joint of the robot</td></tr>
-<tr><td><b>J5</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Position of fifth joint of the robot</td></tr>
-<tr><td><b>J6</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Position of sixth joint of the robot</td></tr>
-<tr><td><b>E1</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Position of first external axis</td></tr>
-<tr><td><b>Active</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>indicates that this optional parameter will be used</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>J1</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Position of first joint of the robot</td></tr>
+<tr><td><b>J2</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Position of second joint of the robot</td></tr>
+<tr><td><b>J3</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Position of third joint of the robot</td></tr>
+<tr><td><b>J4</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Position of fourth joint of the robot</td></tr>
+<tr><td><b>J5</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Position of fifth joint of the robot</td></tr>
+<tr><td><b>J6</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Position of sixth joint of the robot</td></tr>
+<tr><td><b>E1</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Position of first external axis</td></tr>
+<tr><td><b>Active</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>indicates that this optional parameter will be used</td></tr>
 </table>
 
 ---

@@ -9,9 +9,9 @@
 ## Members
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>PlcToRob</b></td><td><a href="Structures-TelegramPlcToRob">TelegramPlcToRob</a></td><td>PLC to Robot</td></tr>
-<tr><td><b>RobToPlc</b></td><td><a href="Structures-TelegramRobToPlc">TelegramRobToPlc</a></td><td>Robot to PLC</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>PlcToRob</b></td><td><a href="Structures-TelegramPlcToRob">TelegramPlcToRob</a></td><td align="center"></td><td>PLC to Robot</td></tr>
+<tr><td><b>RobToPlc</b></td><td><a href="Structures-TelegramRobToPlc">TelegramRobToPlc</a></td><td align="center"></td><td>Robot to PLC</td></tr>
 </table>
 
 ---

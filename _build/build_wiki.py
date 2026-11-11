@@ -208,7 +208,11 @@ def html_table(cols: list[tuple[str, int | None]], rows: list[list[str]]) -> lis
     cols = [(t, w if w else rest) for t, w in cols]
     head = "".join(f'<th width="{w}">{t}</th>' for t, w in cols)
     out = ["<table>", f"<tr>{head}</tr>"]
-    out += ["<tr>" + "".join(f"<td>{md_html(c)}</td>" for c in r) + "</tr>" for r in rows]
+    narrow = [w <= 50 for _, w in cols]  # short columns (M/O) centered
+    out += [
+        "<tr>" + "".join(f'<td align="center">{md_html(c)}</td>' if n else f"<td>{md_html(c)}</td>" for c, n in zip(r, narrow)) + "</tr>"
+        for r in rows
+    ]
     return [*out, "</table>"]
 
 
@@ -589,9 +593,9 @@ class Wiki:
             return f"Results of the command, see [OutCmd](#{t.name.lower()})"
         return cell(v.doc)
 
-    PARAM_COLS = ["name", "type", "description"]
+    PARAM_COLS = ["name", "type", "mo", "description"]
     # the same widths in every parameter and member table of the wiki (98 % of the names and types fit)
-    PARAM_HEAD = [("Name", 200), ("Type = default", 220), ("Description", None)]
+    PARAM_HEAD = [("Name", 190), ("Type = default", 210), ("M/O", 40), ("Description", None)]
 
     def param_rows(self, vs: list[Var], mo: dict[str, str], defaults: bool = True, member: bool = False) -> list[dict[str, str]]:
         rows = []
@@ -600,7 +604,8 @@ class Wiki:
             d = self.default(v) if defaults else ""
             rows.append(
                 {
-                    "name": f"**{v.name}**" + (f"&nbsp;<sup>{m}</sup>" if m else ""),
+                    "name": f"**{v.name}**",
+                    "mo": m,
                     "type": self.type_link(v.type) + (f"<br>= {d}" if d else ""),
                     "description": cell(v.doc) if member else self.var_doc(v),
                 }
@@ -877,8 +882,8 @@ class Wiki:
             "",
             "The names are the same in Structured Text and in Python "
             f"(`{name}().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without "
-            "initial value starts with its value 0). <sup>M</sup> / <sup>O</sup> after the name: mandatory or "
-            "optional for the robot controller according to the specification.",
+            "initial value starts with its value 0). M/O: mandatory or optional for the robot controller "
+            "according to the specification.",
             "",
         ]
         tables: list[tuple[str, list[dict[str, str]], str]] = []  # title, rows, anchor

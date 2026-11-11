@@ -9,19 +9,19 @@
 ## Members
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>J1</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Current of first joint of the robot</td></tr>
-<tr><td><b>J2</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Current of second joint of the robot</td></tr>
-<tr><td><b>J3</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Current of third joint of the robot</td></tr>
-<tr><td><b>J4</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Current of fourth joint of the robot</td></tr>
-<tr><td><b>J5</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Current of fifth joint of the robot</td></tr>
-<tr><td><b>J6</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Current of sixth joint of the robot</td></tr>
-<tr><td><b>E1</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Current of first external joint of the robot</td></tr>
-<tr><td><b>E2</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Current of second external axis</td></tr>
-<tr><td><b>E3</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Current of third external axis</td></tr>
-<tr><td><b>E4</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Current of fourth external axis</td></tr>
-<tr><td><b>E5</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Current of fifth external axis</td></tr>
-<tr><td><b>E6</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Current of sixth external axis</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>J1</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Current of first joint of the robot</td></tr>
+<tr><td><b>J2</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Current of second joint of the robot</td></tr>
+<tr><td><b>J3</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Current of third joint of the robot</td></tr>
+<tr><td><b>J4</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Current of fourth joint of the robot</td></tr>
+<tr><td><b>J5</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Current of fifth joint of the robot</td></tr>
+<tr><td><b>J6</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Current of sixth joint of the robot</td></tr>
+<tr><td><b>E1</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Current of first external joint of the robot</td></tr>
+<tr><td><b>E2</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Current of second external axis</td></tr>
+<tr><td><b>E3</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Current of third external axis</td></tr>
+<tr><td><b>E4</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Current of fourth external axis</td></tr>
+<tr><td><b>E5</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Current of fifth external axis</td></tr>
+<tr><td><b>E6</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Current of sixth external axis</td></tr>
 </table>
 
 ---

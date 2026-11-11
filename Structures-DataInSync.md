@@ -9,14 +9,14 @@
 ## Members
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>ToolsInSync</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, if no tool has been modified</td></tr>
-<tr><td><b>FramesInSync</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, if no frame has been modified</td></tr>
-<tr><td><b>LoadsInSync</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, if no load has been modified</td></tr>
-<tr><td><b>WorkAreasInSync</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, if no work area has been modified</td></tr>
-<tr><td><b>SoftwareLimitsInSync</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, if no software limit has been modified</td></tr>
-<tr><td><b>DefaultDynamicsInSync</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, if no default dynamic parameter has been modified</td></tr>
-<tr><td><b>ReferenceDynamicsInSync</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>TRUE, if no reference dynamic parameter has been modified</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>ToolsInSync</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE, if no tool has been modified</td></tr>
+<tr><td><b>FramesInSync</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE, if no frame has been modified</td></tr>
+<tr><td><b>LoadsInSync</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE, if no load has been modified</td></tr>
+<tr><td><b>WorkAreasInSync</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE, if no work area has been modified</td></tr>
+<tr><td><b>SoftwareLimitsInSync</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE, if no software limit has been modified</td></tr>
+<tr><td><b>DefaultDynamicsInSync</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE, if no default dynamic parameter has been modified</td></tr>
+<tr><td><b>ReferenceDynamicsInSync</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE, if no reference dynamic parameter has been modified</td></tr>
 </table>
 
 ---

@@ -9,23 +9,23 @@
 ## Members
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>UseCallSubprogram</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 00: Transmit cyclic data from PLC to RC for the usage in a subprogram on the RC called via the function “CallSubprogram”</td></tr>
-<tr><td><b>UseCartesianPosition</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 01: Send a short cartesian position with TCP position (X, Y,Z), rotation (RX, RY, RZ), configuration bytes (Config, TurnNumber), position of first external axis (E1) and corresponding coordinate systems (ToolNo, FrameNo)</td></tr>
-<tr><td><b>UseJointPosition</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 02: Send a short axes position with joint values (J1, J2, J3, J4, J5, J6) and position of first external axis (E1)</td></tr>
-<tr><td><b>UseForce</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 03: Send the force with the divided forces in the individual directions (X, Y, Z, RX, RY, RZ)</td></tr>
-<tr><td><b>Bit04</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 04:</td></tr>
-<tr><td><b>Bit05</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 05:</td></tr>
-<tr><td><b>Bit06</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 06:</td></tr>
-<tr><td><b>Bit07</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 07:</td></tr>
-<tr><td><b>UseTwoSequences</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 08: Set to 1 to define two Sequences in one Telegram. If activated, 2 sequences also has to be activated in the ServerClient direction</td></tr>
-<tr><td><b>UseCartesianPositionExt</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 09: Send the external axis values for an extended cartesian position (E2, E3, E4, E5, E6)</td></tr>
-<tr><td><b>UseJointPositionExt</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 10: Send the external axis values for an extended joint position (E2, E3, E4, E5, E6)</td></tr>
-<tr><td><b>Bit11</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 11:</td></tr>
-<tr><td><b>Bit12</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 12:</td></tr>
-<tr><td><b>Bit13</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 13:</td></tr>
-<tr><td><b>Bit14</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 14:</td></tr>
-<tr><td><b>Bit15</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 15:</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>UseCallSubprogram</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 00: Transmit cyclic data from PLC to RC for the usage in a subprogram on the RC called via the function “CallSubprogram”</td></tr>
+<tr><td><b>UseCartesianPosition</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 01: Send a short cartesian position with TCP position (X, Y,Z), rotation (RX, RY, RZ), configuration bytes (Config, TurnNumber), position of first external axis (E1) and corresponding coordinate systems (ToolNo, FrameNo)</td></tr>
+<tr><td><b>UseJointPosition</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 02: Send a short axes position with joint values (J1, J2, J3, J4, J5, J6) and position of first external axis (E1)</td></tr>
+<tr><td><b>UseForce</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 03: Send the force with the divided forces in the individual directions (X, Y, Z, RX, RY, RZ)</td></tr>
+<tr><td><b>Bit04</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 04:</td></tr>
+<tr><td><b>Bit05</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 05:</td></tr>
+<tr><td><b>Bit06</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 06:</td></tr>
+<tr><td><b>Bit07</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 07:</td></tr>
+<tr><td><b>UseTwoSequences</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 08: Set to 1 to define two Sequences in one Telegram. If activated, 2 sequences also has to be activated in the ServerClient direction</td></tr>
+<tr><td><b>UseCartesianPositionExt</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 09: Send the external axis values for an extended cartesian position (E2, E3, E4, E5, E6)</td></tr>
+<tr><td><b>UseJointPositionExt</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 10: Send the external axis values for an extended joint position (E2, E3, E4, E5, E6)</td></tr>
+<tr><td><b>Bit11</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 11:</td></tr>
+<tr><td><b>Bit12</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 12:</td></tr>
+<tr><td><b>Bit13</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 13:</td></tr>
+<tr><td><b>Bit14</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 14:</td></tr>
+<tr><td><b>Bit15</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 15:</td></tr>
 </table>
 
 ---

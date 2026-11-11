@@ -9,14 +9,14 @@
 ## Members
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>J1Turns</b></td><td><a href="Reference-ElementaryDataTypes">SINT</a></td><td>Turn number of J1</td></tr>
-<tr><td><b>J2Turns</b></td><td><a href="Reference-ElementaryDataTypes">SINT</a></td><td>Turn number of J2</td></tr>
-<tr><td><b>J3Turns</b></td><td><a href="Reference-ElementaryDataTypes">SINT</a></td><td>Turn number of J3</td></tr>
-<tr><td><b>J4Turns</b></td><td><a href="Reference-ElementaryDataTypes">SINT</a></td><td>Turn number of J4</td></tr>
-<tr><td><b>J5Turns</b></td><td><a href="Reference-ElementaryDataTypes">SINT</a></td><td>Turn number of J5</td></tr>
-<tr><td><b>J6Turns</b></td><td><a href="Reference-ElementaryDataTypes">SINT</a></td><td>Turn number of J6</td></tr>
-<tr><td><b>E1Turns</b></td><td><a href="Reference-ElementaryDataTypes">SINT</a></td><td>Turn number of E1</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>J1Turns</b></td><td><a href="Reference-ElementaryDataTypes">SINT</a></td><td align="center"></td><td>Turn number of J1</td></tr>
+<tr><td><b>J2Turns</b></td><td><a href="Reference-ElementaryDataTypes">SINT</a></td><td align="center"></td><td>Turn number of J2</td></tr>
+<tr><td><b>J3Turns</b></td><td><a href="Reference-ElementaryDataTypes">SINT</a></td><td align="center"></td><td>Turn number of J3</td></tr>
+<tr><td><b>J4Turns</b></td><td><a href="Reference-ElementaryDataTypes">SINT</a></td><td align="center"></td><td>Turn number of J4</td></tr>
+<tr><td><b>J5Turns</b></td><td><a href="Reference-ElementaryDataTypes">SINT</a></td><td align="center"></td><td>Turn number of J5</td></tr>
+<tr><td><b>J6Turns</b></td><td><a href="Reference-ElementaryDataTypes">SINT</a></td><td align="center"></td><td>Turn number of J6</td></tr>
+<tr><td><b>E1Turns</b></td><td><a href="Reference-ElementaryDataTypes">SINT</a></td><td align="center"></td><td>Turn number of E1</td></tr>
 </table>
 
 ---

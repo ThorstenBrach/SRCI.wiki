@@ -9,11 +9,11 @@
 ## Members
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>ParSeq</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Parameter Sequence, used to identify sets of CMD parameter - For more information see chapter 5.6.4</td></tr>
-<tr><td><b>State</b></td><td><a href="Enumerations-CmdMessageState">CmdMessageState</a><br>= <code>EMPTY</code>&nbsp;¹</td><td>Actual state of the command - For more information and examples, see chapter 5.6.3.2</td></tr>
-<tr><td><b>AlarmMessageSeverity</b></td><td><a href="Enumerations-Severity">Severity</a><br>= <code>DEACTIVATE</code>&nbsp;¹</td><td>Severity of returned message according to .Table 5-47.</td></tr>
-<tr><td><b>AlarmMessageCode</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td>Message code for error/warning/info identification reported during execution of command according to<br>• Error: Table 7-1<br>• Warning: Table 7-3<br>• Info: Table 7-5</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>ParSeq</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center"></td><td>Parameter Sequence, used to identify sets of CMD parameter - For more information see chapter 5.6.4</td></tr>
+<tr><td><b>State</b></td><td><a href="Enumerations-CmdMessageState">CmdMessageState</a><br>= <code>EMPTY</code>&nbsp;¹</td><td align="center"></td><td>Actual state of the command - For more information and examples, see chapter 5.6.3.2</td></tr>
+<tr><td><b>AlarmMessageSeverity</b></td><td><a href="Enumerations-Severity">Severity</a><br>= <code>DEACTIVATE</code>&nbsp;¹</td><td align="center"></td><td>Severity of returned message according to .Table 5-47.</td></tr>
+<tr><td><b>AlarmMessageCode</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td align="center"></td><td>Message code for error/warning/info identification reported during execution of command according to<br>• Error: Table 7-1<br>• Warning: Table 7-3<br>• Info: Table 7-5</td></tr>
 </table>
 
 ---

@@ -9,13 +9,13 @@
 ## Members
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>X</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>TCP Position on the X-Axis</td></tr>
-<tr><td><b>Y</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>TCP Position on the Y-Axis</td></tr>
-<tr><td><b>Z</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>TCP Position on the Z-Axis</td></tr>
-<tr><td><b>Rx</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Rotation around the X-Axis (RX)</td></tr>
-<tr><td><b>Ry</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Rotation around the Y-Axis (RY)</td></tr>
-<tr><td><b>Rz</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Rotation around the Z-Axis (RZ)</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>X</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>TCP Position on the X-Axis</td></tr>
+<tr><td><b>Y</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>TCP Position on the Y-Axis</td></tr>
+<tr><td><b>Z</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>TCP Position on the Z-Axis</td></tr>
+<tr><td><b>Rx</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Rotation around the X-Axis (RX)</td></tr>
+<tr><td><b>Ry</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Rotation around the Y-Axis (RY)</td></tr>
+<tr><td><b>Rz</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Rotation around the Z-Axis (RZ)</td></tr>
 </table>
 
 ---

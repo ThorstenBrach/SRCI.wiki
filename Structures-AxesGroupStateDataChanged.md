@@ -9,14 +9,14 @@
 ## Members
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>Tool</b></td><td>ARRAY[0..(TOOL_MAX - 1)] OF<br><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>indicates that tool data has changed</td></tr>
-<tr><td><b>Frame</b></td><td>ARRAY[0..(FRAME_MAX - 1)] OF<br><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>indicates that frame data has changed</td></tr>
-<tr><td><b>Load</b></td><td>ARRAY[0..(LOAD_MAX - 1)] OF<br><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>indicates that load data has changed</td></tr>
-<tr><td><b>WorkArea</b></td><td>ARRAY[0..(WORK_AREAS_MAX - 1)] OF<br><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>indicates that work area has changed</td></tr>
-<tr><td><b>DefaultDynamics</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>indicates that default dynamic has changed</td></tr>
-<tr><td><b>ReferenceDynamics</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>indicates that reference dynamic has changed</td></tr>
-<tr><td><b>SwLimits</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>indicates that software limits has changed</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>Tool</b></td><td>ARRAY[0..(TOOL_MAX - 1)] OF<br><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>indicates that tool data has changed</td></tr>
+<tr><td><b>Frame</b></td><td>ARRAY[0..(FRAME_MAX - 1)] OF<br><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>indicates that frame data has changed</td></tr>
+<tr><td><b>Load</b></td><td>ARRAY[0..(LOAD_MAX - 1)] OF<br><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>indicates that load data has changed</td></tr>
+<tr><td><b>WorkArea</b></td><td>ARRAY[0..(WORK_AREAS_MAX - 1)] OF<br><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>indicates that work area has changed</td></tr>
+<tr><td><b>DefaultDynamics</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>indicates that default dynamic has changed</td></tr>
+<tr><td><b>ReferenceDynamics</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>indicates that reference dynamic has changed</td></tr>
+<tr><td><b>SwLimits</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>indicates that software limits has changed</td></tr>
 </table>
 
 ---

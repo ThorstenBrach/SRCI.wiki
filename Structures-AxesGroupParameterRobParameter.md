@@ -9,29 +9,29 @@
 ## Members
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>RobotName</b></td><td><a href="Reference-ElementaryDataTypes">STRING(20)</a></td><td>User defined robot name</td></tr>
-<tr><td><b>LengthACR</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a><br>= <code>50</code></td><td>Returns a metric of how many CMDs it can receive and manage at the same time must be initialized with a value &gt; 3, because during the interface initialization at least 3 commands are executed after ReadRobotData command the value is set to the correct ACR length wich is supported by the RC.</td></tr>
-<tr><td><b>HighestToolIndex</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Highest index of available tools on the RC.</td></tr>
-<tr><td><b>HighestFrameIndex</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Highest index of available frames on the RC.</td></tr>
-<tr><td><b>HighestLoadIndex</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Highest index of available loads on the RC.</td></tr>
-<tr><td><b>HighestWorkAreaIndex</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Highest index of available work areas on the RC.</td></tr>
-<tr><td><b>DataInSync</b></td><td><a href="Structures-DataInSync">DataInSync</a></td><td>Datas which are synchronized</td></tr>
-<tr><td><b>ChangeIndexTool</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Index of tool changed on RC</td></tr>
-<tr><td><b>ChangeIndexFrame</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Index of frame changed on RC</td></tr>
-<tr><td><b>ChangeIndexLoad</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Index of load changed on RC</td></tr>
-<tr><td><b>ChangeIndexWorkArea</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Index of work area changed on RC</td></tr>
-<tr><td><b>RAWorkingHours</b></td><td><a href="Reference-ElementaryDataTypes">UDINT</a></td><td>Working hours of an RA connected to the RC</td></tr>
-<tr><td><b>BrakeTestRequired</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Signals that a brake test is required in the defined monitoring time (see chapter 6.5.27)</td></tr>
-<tr><td><b>StepModeExactStopActive</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>StepMode is active and set to ExactStop (see chapter 6.1.3)</td></tr>
-<tr><td><b>StepModeBlendingActive</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>StepMode is active and set to Blending (see chapter 6.1.3)</td></tr>
-<tr><td><b>PathAccuracyMode</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>PathAccuracyMode is active (see chapter 6.5.22)</td></tr>
-<tr><td><b>AvoidSingularity</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>AvoidSingularity is active (see chapter 6.5.23)</td></tr>
-<tr><td><b>CollisionDetectionEnabled</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>CollisionDetection is active (see chapter 6.5.35)</td></tr>
-<tr><td><b>AcceleratingSupported</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Cyclic dynamics status bit Accelerating is supported by RC (see chapter 5.5.3.2)</td></tr>
-<tr><td><b>DecceleratingSupported</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Cyclic dynamics status bit Decelerating is supported by RC (see chapter 5.5.3.2)</td></tr>
-<tr><td><b>ConstantVelocitySupported</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Cyclic dynamics status bit ConstantVelocity is supported by RC (see chapter 5.5.3.2)</td></tr>
-<tr><td><b>RCWorkingHours</b></td><td><a href="Reference-ElementaryDataTypes">UDINT</a></td><td>Total system hours of an RA connected to the RC. Must not be modifiable by the user.<br>• 0: Invalid<br>• &gt;1: Total system hours</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>RobotName</b></td><td><a href="Reference-ElementaryDataTypes">STRING(20)</a></td><td align="center"></td><td>User defined robot name</td></tr>
+<tr><td><b>LengthACR</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a><br>= <code>50</code></td><td align="center"></td><td>Returns a metric of how many CMDs it can receive and manage at the same time must be initialized with a value &gt; 3, because during the interface initialization at least 3 commands are executed after ReadRobotData command the value is set to the correct ACR length wich is supported by the RC.</td></tr>
+<tr><td><b>HighestToolIndex</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center"></td><td>Highest index of available tools on the RC.</td></tr>
+<tr><td><b>HighestFrameIndex</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center"></td><td>Highest index of available frames on the RC.</td></tr>
+<tr><td><b>HighestLoadIndex</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center"></td><td>Highest index of available loads on the RC.</td></tr>
+<tr><td><b>HighestWorkAreaIndex</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center"></td><td>Highest index of available work areas on the RC.</td></tr>
+<tr><td><b>DataInSync</b></td><td><a href="Structures-DataInSync">DataInSync</a></td><td align="center"></td><td>Datas which are synchronized</td></tr>
+<tr><td><b>ChangeIndexTool</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center"></td><td>Index of tool changed on RC</td></tr>
+<tr><td><b>ChangeIndexFrame</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center"></td><td>Index of frame changed on RC</td></tr>
+<tr><td><b>ChangeIndexLoad</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center"></td><td>Index of load changed on RC</td></tr>
+<tr><td><b>ChangeIndexWorkArea</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center"></td><td>Index of work area changed on RC</td></tr>
+<tr><td><b>RAWorkingHours</b></td><td><a href="Reference-ElementaryDataTypes">UDINT</a></td><td align="center"></td><td>Working hours of an RA connected to the RC</td></tr>
+<tr><td><b>BrakeTestRequired</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Signals that a brake test is required in the defined monitoring time (see chapter 6.5.27)</td></tr>
+<tr><td><b>StepModeExactStopActive</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>StepMode is active and set to ExactStop (see chapter 6.1.3)</td></tr>
+<tr><td><b>StepModeBlendingActive</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>StepMode is active and set to Blending (see chapter 6.1.3)</td></tr>
+<tr><td><b>PathAccuracyMode</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>PathAccuracyMode is active (see chapter 6.5.22)</td></tr>
+<tr><td><b>AvoidSingularity</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>AvoidSingularity is active (see chapter 6.5.23)</td></tr>
+<tr><td><b>CollisionDetectionEnabled</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>CollisionDetection is active (see chapter 6.5.35)</td></tr>
+<tr><td><b>AcceleratingSupported</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Cyclic dynamics status bit Accelerating is supported by RC (see chapter 5.5.3.2)</td></tr>
+<tr><td><b>DecceleratingSupported</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Cyclic dynamics status bit Decelerating is supported by RC (see chapter 5.5.3.2)</td></tr>
+<tr><td><b>ConstantVelocitySupported</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Cyclic dynamics status bit ConstantVelocity is supported by RC (see chapter 5.5.3.2)</td></tr>
+<tr><td><b>RCWorkingHours</b></td><td><a href="Reference-ElementaryDataTypes">UDINT</a></td><td align="center"></td><td>Total system hours of an RA connected to the RC. Must not be modifiable by the user.<br>• 0: Invalid<br>• &gt;1: Total system hours</td></tr>
 </table>
 
 ---

@@ -9,12 +9,12 @@
 ## Members
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>Timestamp</b></td><td><a href="Structures-IEC_TIMESTAMP">IEC_TIMESTAMP</a></td><td>Timestamp</td></tr>
-<tr><td><b>VelocityRate</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Maximum velocity for the axes. Range &#91;%]:<br>• &lt;0% : Use default velocity given by the user<br>• 0% : Use internal minimal velocity<br>• 100% : Use the entire reference velocity, given by the user</td></tr>
-<tr><td><b>AccelerationRate</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Maximum acceleration. Range &#91;%]:<br>• &lt;0% : Use default acceleration given by the user<br>• 0% : Use internal minimal acceleration<br>• 100% : Use the entire reference acceleration, given by the user</td></tr>
-<tr><td><b>DecelerationRate</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Maximum deceleration. Range &#91;%] :<br>• &lt;0% : Use default deceleration given by the user<br>• 0% : Use internal minimal deceleration<br>• 100% : Use the entire reference deceleration, given by the user</td></tr>
-<tr><td><b>JerkRate</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Maximum jerk Range &#91;%] :<br>• &lt;0% : Use default jerk given by the user<br>• 0% : Use internal minimal jerk<br>• 100% : Use the entire reference jerk, given by the user (Trapezoidal if possible)</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>Timestamp</b></td><td><a href="Structures-IEC_TIMESTAMP">IEC_TIMESTAMP</a></td><td align="center"></td><td>Timestamp</td></tr>
+<tr><td><b>VelocityRate</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Maximum velocity for the axes. Range &#91;%]:<br>• &lt;0% : Use default velocity given by the user<br>• 0% : Use internal minimal velocity<br>• 100% : Use the entire reference velocity, given by the user</td></tr>
+<tr><td><b>AccelerationRate</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Maximum acceleration. Range &#91;%]:<br>• &lt;0% : Use default acceleration given by the user<br>• 0% : Use internal minimal acceleration<br>• 100% : Use the entire reference acceleration, given by the user</td></tr>
+<tr><td><b>DecelerationRate</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Maximum deceleration. Range &#91;%] :<br>• &lt;0% : Use default deceleration given by the user<br>• 0% : Use internal minimal deceleration<br>• 100% : Use the entire reference deceleration, given by the user</td></tr>
+<tr><td><b>JerkRate</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Maximum jerk Range &#91;%] :<br>• &lt;0% : Use default jerk given by the user<br>• 0% : Use internal minimal jerk<br>• 100% : Use the entire reference jerk, given by the user (Trapezoidal if possible)</td></tr>
 </table>
 
 ## Used by

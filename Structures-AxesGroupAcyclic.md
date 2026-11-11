@@ -9,8 +9,8 @@
 ## Members
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>ActiveCommandRegister</b></td><td><code>ActiveCommandRegisterFB</code></td><td>Active command register</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>ActiveCommandRegister</b></td><td><code>ActiveCommandRegisterFB</code></td><td align="center"></td><td>Active command register</td></tr>
 </table>
 
 ---

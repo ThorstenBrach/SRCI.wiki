@@ -9,17 +9,17 @@
 ## Members
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>Timestamp</b></td><td><a href="Structures-IEC_TIMESTAMP">IEC_TIMESTAMP</a></td><td>Timestamp</td></tr>
-<tr><td><b>ID</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Identification of physical tool Default: 0</td></tr>
-<tr><td><b>ExternalTCP</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>True: Tool fixed False: Tool on flange</td></tr>
-<tr><td><b>X</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Origin of the tool coordinate system relative to the flange coordinate system. X value &#91;mm]</td></tr>
-<tr><td><b>Y</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Origin of the tool coordinate system relative to the flange coordinate system. Y value &#91;mm]</td></tr>
-<tr><td><b>Z</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Origin of the tool coordinate system relative to the flange coordinate system. Z value &#91;mm]</td></tr>
-<tr><td><b>Rx</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Orientation of the tool coordinate system relative to the flange coordinate system RX value&#91;°]</td></tr>
-<tr><td><b>Ry</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Orientation of the tool coordinate system relative to the flange coordinate system RX value&#91;°]</td></tr>
-<tr><td><b>Rz</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Orientation of the tool coordinate system relative to the flange coordinate system RX value&#91;°]</td></tr>
-<tr><td><b>LoadNo</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Index of the payload Information of tool and workpiece weight, center of gravity and inertia</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>Timestamp</b></td><td><a href="Structures-IEC_TIMESTAMP">IEC_TIMESTAMP</a></td><td align="center"></td><td>Timestamp</td></tr>
+<tr><td><b>ID</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center"></td><td>Identification of physical tool Default: 0</td></tr>
+<tr><td><b>ExternalTCP</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>True: Tool fixed False: Tool on flange</td></tr>
+<tr><td><b>X</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Origin of the tool coordinate system relative to the flange coordinate system. X value &#91;mm]</td></tr>
+<tr><td><b>Y</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Origin of the tool coordinate system relative to the flange coordinate system. Y value &#91;mm]</td></tr>
+<tr><td><b>Z</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Origin of the tool coordinate system relative to the flange coordinate system. Z value &#91;mm]</td></tr>
+<tr><td><b>Rx</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Orientation of the tool coordinate system relative to the flange coordinate system RX value&#91;°]</td></tr>
+<tr><td><b>Ry</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Orientation of the tool coordinate system relative to the flange coordinate system RX value&#91;°]</td></tr>
+<tr><td><b>Rz</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Orientation of the tool coordinate system relative to the flange coordinate system RX value&#91;°]</td></tr>
+<tr><td><b>LoadNo</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center"></td><td>Index of the payload Information of tool and workpiece weight, center of gravity and inertia</td></tr>
 </table>
 
 ---

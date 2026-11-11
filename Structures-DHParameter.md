@@ -9,13 +9,13 @@
 ## Members
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>Alpha</b></td><td>ARRAY[0..6] OF<br><a href="Reference-ElementaryDataTypes">REAL</a></td><td>DH parameter α for each joint - 0 If not supported</td></tr>
-<tr><td><b>A</b></td><td>ARRAY[0..6] OF<br><a href="Reference-ElementaryDataTypes">REAL</a></td><td>DH parameters A for each joint - 0 If not supported</td></tr>
-<tr><td><b>D</b></td><td>ARRAY[0..6] OF<br><a href="Reference-ElementaryDataTypes">REAL</a></td><td>DH parameters D for each joint - 0 If not supported</td></tr>
-<tr><td><b>Theta</b></td><td>ARRAY[0..6] OF<br><a href="Reference-ElementaryDataTypes">REAL</a></td><td>DH parameters Theta for each joint - 0 If not supported</td></tr>
-<tr><td><b>PositiveJointDirection</b></td><td>ARRAY[0..6] OF<br><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Positive joint direction of each joint. TRUE when positive joint direction points to the right. See also Figure 6-16.</td></tr>
-<tr><td><b>JointZeroPosition</b></td><td>ARRAY[0..6] OF<br><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Offset of zero position of joint to zero position suggested by Figure 6-17.</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>Alpha</b></td><td>ARRAY[0..6] OF<br><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>DH parameter α for each joint - 0 If not supported</td></tr>
+<tr><td><b>A</b></td><td>ARRAY[0..6] OF<br><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>DH parameters A for each joint - 0 If not supported</td></tr>
+<tr><td><b>D</b></td><td>ARRAY[0..6] OF<br><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>DH parameters D for each joint - 0 If not supported</td></tr>
+<tr><td><b>Theta</b></td><td>ARRAY[0..6] OF<br><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>DH parameters Theta for each joint - 0 If not supported</td></tr>
+<tr><td><b>PositiveJointDirection</b></td><td>ARRAY[0..6] OF<br><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Positive joint direction of each joint. TRUE when positive joint direction points to the right. See also Figure 6-16.</td></tr>
+<tr><td><b>JointZeroPosition</b></td><td>ARRAY[0..6] OF<br><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Offset of zero position of joint to zero position suggested by Figure 6-17.</td></tr>
 </table>
 
 ---

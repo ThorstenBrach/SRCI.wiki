@@ -9,19 +9,19 @@
 ## Members
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>X</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>TCP Position on the X-Axis</td></tr>
-<tr><td><b>Y</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>TCP Position on the Y-Axis</td></tr>
-<tr><td><b>Z</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>TCP Position on the Z-Axis</td></tr>
-<tr><td><b>Rx</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Rotation around the X-Axis (RX)</td></tr>
-<tr><td><b>Ry</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Rotation around the Y-Axis (RY)</td></tr>
-<tr><td><b>Rz</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Rotation around the Z-Axis (RZ)</td></tr>
-<tr><td><b>Config</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td>Configuration</td></tr>
-<tr><td><b>Turns_J2_J1</b></td><td><a href="Reference-ElementaryDataTypes">BYTE</a></td><td>Turns of J1 and J2</td></tr>
-<tr><td><b>Turns_J4_J3</b></td><td><a href="Reference-ElementaryDataTypes">BYTE</a></td><td>Turns of J3 and J4</td></tr>
-<tr><td><b>Turns_J6_J5</b></td><td><a href="Reference-ElementaryDataTypes">BYTE</a></td><td>Turns of J6 and J5</td></tr>
-<tr><td><b>Turns_E1</b></td><td><a href="Reference-ElementaryDataTypes">BYTE</a></td><td>Turns of E1</td></tr>
-<tr><td><b>E1</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td>Position of first external axis</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>X</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>TCP Position on the X-Axis</td></tr>
+<tr><td><b>Y</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>TCP Position on the Y-Axis</td></tr>
+<tr><td><b>Z</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>TCP Position on the Z-Axis</td></tr>
+<tr><td><b>Rx</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Rotation around the X-Axis (RX)</td></tr>
+<tr><td><b>Ry</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Rotation around the Y-Axis (RY)</td></tr>
+<tr><td><b>Rz</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Rotation around the Z-Axis (RZ)</td></tr>
+<tr><td><b>Config</b></td><td><a href="Reference-ElementaryDataTypes">WORD</a></td><td align="center"></td><td>Configuration</td></tr>
+<tr><td><b>Turns_J2_J1</b></td><td><a href="Reference-ElementaryDataTypes">BYTE</a></td><td align="center"></td><td>Turns of J1 and J2</td></tr>
+<tr><td><b>Turns_J4_J3</b></td><td><a href="Reference-ElementaryDataTypes">BYTE</a></td><td align="center"></td><td>Turns of J3 and J4</td></tr>
+<tr><td><b>Turns_J6_J5</b></td><td><a href="Reference-ElementaryDataTypes">BYTE</a></td><td align="center"></td><td>Turns of J6 and J5</td></tr>
+<tr><td><b>Turns_E1</b></td><td><a href="Reference-ElementaryDataTypes">BYTE</a></td><td align="center"></td><td>Turns of E1</td></tr>
+<tr><td><b>E1</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Position of first external axis</td></tr>
 </table>
 
 ---

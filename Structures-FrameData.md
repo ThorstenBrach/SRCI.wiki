@@ -9,15 +9,15 @@
 ## Members
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>Timestamp</b></td><td><a href="Structures-IEC_TIMESTAMP">IEC_TIMESTAMP</a></td><td>Timestamp</td></tr>
-<tr><td><b>ReferenceFrame</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td>Frame to which the shifting and rotation is relative M</td></tr>
-<tr><td><b>X</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a><br>= <code>0</code></td><td>Origin of the coordinate system relative to the BCS/WCS/UCS X value &#91;mm]</td></tr>
-<tr><td><b>Y</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a><br>= <code>0</code></td><td>Origin of the coordinate system relative to the BCS/WCS/UCS Y value &#91;mm]</td></tr>
-<tr><td><b>Z</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a><br>= <code>0</code></td><td>Origin of the coordinate system relative to the BCS/WCS/UCS Z value &#91;mm]</td></tr>
-<tr><td><b>Rx</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a><br>= <code>0</code></td><td>Orientation of the coordinate system relative to the BCS/WCS/UCS Rx value &#91;°]</td></tr>
-<tr><td><b>Ry</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a><br>= <code>0</code></td><td>Rx value &#91;°]</td></tr>
-<tr><td><b>Rz</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a><br>= <code>0</code></td><td>Rx value &#91;°]</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>Timestamp</b></td><td><a href="Structures-IEC_TIMESTAMP">IEC_TIMESTAMP</a></td><td align="center"></td><td>Timestamp</td></tr>
+<tr><td><b>ReferenceFrame</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center"></td><td>Frame to which the shifting and rotation is relative M</td></tr>
+<tr><td><b>X</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a><br>= <code>0</code></td><td align="center"></td><td>Origin of the coordinate system relative to the BCS/WCS/UCS X value &#91;mm]</td></tr>
+<tr><td><b>Y</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a><br>= <code>0</code></td><td align="center"></td><td>Origin of the coordinate system relative to the BCS/WCS/UCS Y value &#91;mm]</td></tr>
+<tr><td><b>Z</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a><br>= <code>0</code></td><td align="center"></td><td>Origin of the coordinate system relative to the BCS/WCS/UCS Z value &#91;mm]</td></tr>
+<tr><td><b>Rx</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a><br>= <code>0</code></td><td align="center"></td><td>Orientation of the coordinate system relative to the BCS/WCS/UCS Rx value &#91;°]</td></tr>
+<tr><td><b>Ry</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a><br>= <code>0</code></td><td align="center"></td><td>Rx value &#91;°]</td></tr>
+<tr><td><b>Rz</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a><br>= <code>0</code></td><td align="center"></td><td>Rx value &#91;°]</td></tr>
 </table>
 
 ---

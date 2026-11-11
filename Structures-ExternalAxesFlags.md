@@ -9,15 +9,15 @@
 ## Members
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>Bit00</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 00 : Not used</td></tr>
-<tr><td><b>AxisE1</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 01 : External axis E1 - property depends of usage</td></tr>
-<tr><td><b>AxisE2</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 02 : External axis E2 - property depends of usage</td></tr>
-<tr><td><b>AxisE3</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 03 : External axis E3 - property depends of usage</td></tr>
-<tr><td><b>AxisE4</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 04 : External axis E4 - property depends of usage</td></tr>
-<tr><td><b>AxisE5</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 05 : External axis E5 - property depends of usage</td></tr>
-<tr><td><b>AxisE6</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 06 : External axis E6 - property depends of usage</td></tr>
-<tr><td><b>Bit07</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td>Bit 00 : Not used</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>Bit00</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 00 : Not used</td></tr>
+<tr><td><b>AxisE1</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 01 : External axis E1 - property depends of usage</td></tr>
+<tr><td><b>AxisE2</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 02 : External axis E2 - property depends of usage</td></tr>
+<tr><td><b>AxisE3</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 03 : External axis E3 - property depends of usage</td></tr>
+<tr><td><b>AxisE4</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 04 : External axis E4 - property depends of usage</td></tr>
+<tr><td><b>AxisE5</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 05 : External axis E5 - property depends of usage</td></tr>
+<tr><td><b>AxisE6</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 06 : External axis E6 - property depends of usage</td></tr>
+<tr><td><b>Bit07</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Bit 00 : Not used</td></tr>
 </table>
 
 ---

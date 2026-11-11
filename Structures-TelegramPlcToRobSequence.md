@@ -9,9 +9,9 @@
 ## Members
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>Header</b></td><td><code>TelegramPlcTorobSequenceHeader</code></td><td>Header</td></tr>
-<tr><td><b>Fragment</b></td><td>ARRAY[0..FRAGMENT_MAX] OF<br><a href="Structures-TelegramPlcToRobFragment">TelegramPlcToRobFragment</a></td><td>Fragment</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>Header</b></td><td><code>TelegramPlcTorobSequenceHeader</code></td><td align="center"></td><td>Header</td></tr>
+<tr><td><b>Fragment</b></td><td>ARRAY[0..FRAGMENT_MAX] OF<br><a href="Structures-TelegramPlcToRobFragment">TelegramPlcToRobFragment</a></td><td align="center"></td><td>Fragment</td></tr>
 </table>
 
 ---

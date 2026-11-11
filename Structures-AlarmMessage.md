@@ -9,14 +9,14 @@
 ## Members
 
 <table>
-<tr><th width="200">Name</th><th width="220">Type = default</th><th width="369">Description</th></tr>
-<tr><td><b>Timestamp</b></td><td><a href="Structures-SystemTime">SystemTime</a></td><td>Timestamp</td></tr>
-<tr><td><b>MessageType</b></td><td><a href="Enumerations-MessageType">MessageType</a><br>= <code>RI</code>&nbsp;¹</td><td>Type of message according to Table 5-46:</td></tr>
-<tr><td><b>Severity</b></td><td><a href="Enumerations-Severity">Severity</a><br>= <code>DEACTIVATE</code>&nbsp;¹</td><td>Severity of message according to Table 5-47: Debug, Info, Warning, Error, Fatal error</td></tr>
-<tr><td><b>MessageCode</b></td><td><a href="Reference-ElementaryDataTypes">DWORD</a></td><td>Code of messages</td></tr>
-<tr><td><b>AcrID</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td>Entry in the ACR of the command from which the message originated (0: no command) (ST-FIX F74: spec 5.5.11 Fig. 5-137)</td></tr>
-<tr><td><b>CmdType</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td>Type of the command from which the message originated (0: no command) (ST-FIX F74: spec 5.5.11 Fig. 5-137)</td></tr>
-<tr><td><b>MessageText</b></td><td><a href="Reference-ElementaryDataTypes">STRING(MESSAGE_TEXT_LEN)</a></td><td>Static text of message</td></tr>
+<tr><th width="190">Name</th><th width="210">Type = default</th><th width="40">M/O</th><th width="322">Description</th></tr>
+<tr><td><b>Timestamp</b></td><td><a href="Structures-SystemTime">SystemTime</a></td><td align="center"></td><td>Timestamp</td></tr>
+<tr><td><b>MessageType</b></td><td><a href="Enumerations-MessageType">MessageType</a><br>= <code>RI</code>&nbsp;¹</td><td align="center"></td><td>Type of message according to Table 5-46:</td></tr>
+<tr><td><b>Severity</b></td><td><a href="Enumerations-Severity">Severity</a><br>= <code>DEACTIVATE</code>&nbsp;¹</td><td align="center"></td><td>Severity of message according to Table 5-47: Debug, Info, Warning, Error, Fatal error</td></tr>
+<tr><td><b>MessageCode</b></td><td><a href="Reference-ElementaryDataTypes">DWORD</a></td><td align="center"></td><td>Code of messages</td></tr>
+<tr><td><b>AcrID</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td align="center"></td><td>Entry in the ACR of the command from which the message originated (0: no command) (ST-FIX F74: spec 5.5.11 Fig. 5-137)</td></tr>
+<tr><td><b>CmdType</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td align="center"></td><td>Type of the command from which the message originated (0: no command) (ST-FIX F74: spec 5.5.11 Fig. 5-137)</td></tr>
+<tr><td><b>MessageText</b></td><td><a href="Reference-ElementaryDataTypes">STRING(MESSAGE_TEXT_LEN)</a></td><td align="center"></td><td>Static text of message</td></tr>
 </table>
 
 ---
