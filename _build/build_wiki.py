@@ -148,7 +148,14 @@ def plain(md: str) -> str:
 
 
 def header(title: str, width: float) -> str:
-    return f"{title}<br>{'&nbsp;' * round(width / NBSP_PX)}"
+    """Column title padded with non-breaking spaces on both sides of its longest line, so that the
+    column gets its width without an extra (empty) header line."""
+    lines = title.split("<br>")
+    longest = max(range(len(lines)), key=lambda i: text_px(f"**{lines[i]}**"))
+    pad = max(0, round((width - text_px(f"**{lines[longest]}**")) / NBSP_PX))
+    left = pad // 2
+    lines[longest] = "&nbsp;" * left + lines[longest] + "&nbsp;" * (pad - left)
+    return "<br>".join(lines)
 
 
 class Columns:
@@ -405,6 +412,18 @@ class Wiki:
         where_text = re.sub(r"(?i)^all commands\.?$", "all blocks", where_text)
         return origin, rest, where_text
 
+    def remedy_cell(self, name: str) -> str:
+        """What to do as table cell: escape the text first, then expand the placeholders (links)."""
+        text = self.remedies["codes"].get(name)
+        if text is None:
+            text = next((r["text"] for r in self.remedies["rules"] if re.search(r["match"], name)), "")
+        if not text:
+            return ""
+        protected = re.sub(r"\{\{[^}]*\}\}", lambda m: m.group(0).replace("[", "\x00"), text)
+        out = cell(protected).replace("\x00", "[")
+        out = re.sub(r"\\\[([^\]]*)\]\(([^)]+)\)", r"[\1](\2)", out)  # Markdown links of the text stay links
+        return self.expand(out)
+
     def remedy(self, name: str) -> str:
         """What to do for an ID (_src/remedies.json): by name, else the first matching rule."""
         text = self.remedies["codes"].get(name)
@@ -431,26 +450,23 @@ class Wiki:
             cols.see("code", f"`{shown}`")
             cols.see("name", f"`{name}`", cap=330)
         with_remedy = kind in ("error", "warning")
-        w = cols.widths(["code", "name", "description", "remedy"] if with_remedy else ["code", "name", "description"])
+        w = cols.widths(["code", "name"])
+        head = f"| {header('Code', w['code'])} | {header('Name and meaning', w['name'])} |"
         if with_remedy:
-            half = (w["description"] + w["remedy"]) / 2
-            w["description"] = w["remedy"] = half
-        head = f"| {header('Code', w['code'])} | {header('Name', w['name'])} | {header('Meaning', w['description'])} |"
-        if with_remedy:
-            head += f" {header('What to do', w['remedy'])} |"
-        out = [head, "|---|---|---|---|" if with_remedy else "|---|---|---|"]
+            head += " What to do |"
+        out = [head, "|---|---|---|" if with_remedy else "|---|---|"]
         for _, shown, name, origin, meaning, where in rows:
-            text = cell(meaning.rstrip(".") + ".")
+            text = f"`{name}`<br>" + cell(meaning.rstrip(".") + ".")
             if origin:
-                text = f"*{origin}:* " + text
+                text = f"`{name}`<br>*{origin}:* " + cell(meaning.rstrip(".") + ".")
             if where:
-                text += f"<br><sub>{cell(where)}</sub>"
-            line = f"| `{shown}` | `{name}` | {text} |"
+                text += f"<br>*{cell(where)}*"
+            line = f"| `{shown}` | {text} |"
             if with_remedy:
-                todo = self.remedy(name)
+                todo = self.remedy_cell(name)
                 if not todo:
                     self.problems.append(f"{name}: no remedy in _src/remedies.json")
-                line += f" {cell(todo)} |"
+                line += f" {todo} |"
             out.append(line)
         if not rows:
             self.problems.append(f"{{{{errors {kind} {' '.join(ranges)}}}}}: no IDs in this range")
@@ -467,7 +483,7 @@ class Wiki:
         return cell(v.doc)
 
     PARAM_COLS = ["name", "type", "mo", "description"]
-    PARAM_TITLES = {"name": "Name", "type": "Type<br>= default", "mo": "M/O", "description": "Description"}
+    PARAM_TITLES = {"name": "Name", "type": "Type<br>=&nbsp;default", "mo": "M/O", "description": "Description"}
 
     def param_rows(self, vs: list[Var], mo: dict[str, str], defaults: bool = True, member: bool = False) -> list[dict[str, str]]:
         rows = []
