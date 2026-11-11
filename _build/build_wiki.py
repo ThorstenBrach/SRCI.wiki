@@ -976,14 +976,21 @@ class Wiki:
         section("Concepts", "Concepts-")
         # function blocks and data types: one link per group (a GitHub sidebar cannot keep groups open)
         lines += ["**[Function blocks](Reference-FunctionBlocks)**", ""]
-        lines += [f"- [{GROUP_TITLES[g]}]({self.fb_group_page(g)}) ({len(self.fb_groups[g])})"
-                  for g in GROUP_TITLES if g in self.fb_groups]  # fmt: skip
-        lines.append("")
+        for g in GROUP_TITLES:
+            if g not in self.fb_groups:
+                continue
+            lines.append(f"<details><summary>{GROUP_TITLES[g]} ({len(self.fb_groups[g])})</summary>\n")
+            lines += [f"- [{fb.name}]({self.fb_page[fb.name]})" for fb in self.fb_groups[g]]
+            lines.append("\n</details>\n")
         for kind, cats in (("Structures", STRUCT_CATEGORIES), ("Enumerations", ENUM_CATEGORIES)):
             lines += [f"**[{kind}](Reference-{kind})**", ""]
-            lines += [f"- [{title}]({self.type_group_page(kind, c)}) ({len(self.type_groups[(kind, c)])})"
-                      for c, title in cats.items() if (kind, c) in self.type_groups]  # fmt: skip
-            lines.append("")
+            for c, title in cats.items():
+                types = self.type_groups.get((kind, c))
+                if not types:
+                    continue
+                lines.append(f"<details><summary>{title} ({len(types)})</summary>\n")
+                lines += [f"- [{t.name}]({self.type_page[t.name]})" for t in types]
+                lines.append("\n</details>\n")
         # reference: the hand-written reference pages in a fixed order
         lines += ["**Reference**", ""]
         order = ["Reference-ElementaryDataTypes", "Reference-Constants", "Reference-Functions", "Reference-ErrorIDs"]
@@ -999,7 +1006,9 @@ class Wiki:
         if helps:
             lines += ["**Help**", "", *[f"- [{p}]({p})" for p in helps], ""]
         vendors = [p for p in pages if p.startswith("RobotSpecificInformation-")]
-        lines += ["**Robot vendors**", "", f"- [Overview of all vendors](Introduction-RobotVendors) ({len(vendors)})", ""]
+        lines += ["**Robot vendors**", "", "- [Overview](Introduction-RobotVendors)", "", "<details><summary>Vendor pages</summary>\n"]
+        lines += [f"- [{(ROOT / '_src' / 'pages' / f'{p}.md.tpl').read_text(encoding='utf-8').splitlines()[0].lstrip('# ')}]({p})" for p in vendors]
+        lines += ["\n</details>", ""]
         return "\n".join(lines)
 
     def type_rows(self, kind: str, types: list[DataType]) -> list[str]:
