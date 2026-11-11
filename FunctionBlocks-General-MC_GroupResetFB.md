@@ -36,7 +36,9 @@ resume an interrupted motion ([MC_GroupContinueFB](FunctionBlocks-BasicMove-MC_G
 
 ![GroupReset after an error](images/timing/group_reset.svg)
 
-The messages are deleted when GroupReset is `Done`. The motion block that had the error keeps its
+The PLC's message buffer and system log (`AxesGroup.MessageLog`) are emptied at once with the rising
+edge of `Execute`, also the counter `AxesGroup.State.InvalidFrames`; the errors in the robot controller
+are reset when GroupReset is `Done`. The motion block that had the error keeps its
 own `Error` output until its `Execute` falls - GroupReset does not touch the outputs of other
 blocks.
 
@@ -50,8 +52,8 @@ The names are the same in Structured Text and in Python (`MC_GroupResetFB().ParC
 |---|---|:-:|---|
 | **Execute** | [BOOL](Reference-ElementaryDataTypes) | M | Start of the command at the rising edge |
 | **Name** | [STRING(80)](Reference-ElementaryDataTypes) | M | User defined command name |
-| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode)<br>= `SEQUENCE_PRIMARY`&nbsp;¹ |  | Execution Mode |
-| **Priority** | [PriorityLevel](Enumerations-PriorityLevel)<br>= `VERY_HIGH`&nbsp;¹ |  | Priority |
+| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode)<br>= `PARALLEL` |  | Execution Mode |
+| **Priority** | [PriorityLevel](Enumerations-PriorityLevel)<br>= `NORMAL` |  | Priority |
 | **ParCmd** | [GroupResetParCmd](FunctionBlocks-General-MC_GroupResetFB#groupresetparcmd) |  | Parameters of the command, see [ParCmd](#groupresetparcmd) |
 
 ### In-outs

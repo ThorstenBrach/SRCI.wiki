@@ -24,7 +24,9 @@ resume an interrupted motion ({{fb MC_GroupContinueFB}}) and does not empty the 
 
 {{timing group_reset}}
 
-The messages are deleted when GroupReset is `Done`. The motion block that had the error keeps its
+The PLC's message buffer and system log (`AxesGroup.MessageLog`) are emptied at once with the rising
+edge of `Execute`, also the counter `AxesGroup.State.InvalidFrames`; the errors in the robot controller
+are reset when GroupReset is `Done`. The motion block that had the error keeps its
 own `Error` output until its `Execute` falls - GroupReset does not touch the outputs of other
 blocks.
 

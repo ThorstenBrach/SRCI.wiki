@@ -322,6 +322,13 @@ class Wiki:
             return f"{prefix}[{shown_base}](Reference-ElementaryDataTypes)"
         return f"`{shown}`"
 
+    def start_value(self, v: Var, value: str) -> str:
+        """A value set in FB_init; enumeration values without their type prefix like declared defaults."""
+        t = self.lib.types.get(v.type)
+        if t is not None and t.kind in ("enum", "alias") and "." in value:
+            return value.rsplit(".", 1)[1]
+        return value
+
     def default(self, v: Var) -> str:
         if v.init:
             return f"`{v.init.replace('RobotLibraryConstants.', '')}`"
@@ -801,6 +808,10 @@ class Wiki:
         name = fb.name
         group = fb.folder[2]
         iface = self.lib.interface(name)
+        start = self.lib.start_values(name)
+        for v in iface:
+            if v.name in start:
+                v.init = self.start_value(v, start[v.name])
         visible = [v for v in iface if not v.internal]
         ins = svg.order_inputs([v for v in visible if v.section == "input"])
         outs = svg.order_outputs([v for v in visible if v.section == "output"])
@@ -866,7 +877,11 @@ class Wiki:
         for v in visible:
             t = self.lib.types.get(v.type)
             if v.name in ("ParCmd", "OutCmd") and t is not None and t.kind == "struct":
-                rows = self.param_rows(self.lib.members(t.name), mo, defaults=v.name == "ParCmd", member=True)
+                members = self.lib.members(t.name)
+                for m in members:
+                    if f"{v.name}.{m.name}" in start:
+                        m.init = self.start_value(m, start[f"{v.name}.{m.name}"])
+                rows = self.param_rows(members, mo, defaults=v.name == "ParCmd", member=True)
                 tables.append((f"{v.name}: {t.name}", rows, t.name.lower()))
         cols = Columns()
         for _, rows, _ in tables:

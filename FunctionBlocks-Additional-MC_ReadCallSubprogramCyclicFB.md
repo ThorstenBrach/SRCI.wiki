@@ -39,8 +39,8 @@ The names are the same in Structured Text and in Python (`MC_ReadCallSubprogramC
 |---|---|:-:|---|
 | **Enable** | [BOOL](Reference-ElementaryDataTypes) |  | Set TRUE to activate / Set False to deactivate |
 | **Name** | [STRING(80)](Reference-ElementaryDataTypes) |  | User defined command name |
-| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode)<br>= `SEQUENCE_PRIMARY`&nbsp;¹ |  | Execution Mode |
-| **Priority** | [PriorityLevel](Enumerations-PriorityLevel)<br>= `VERY_HIGH`&nbsp;¹ |  | Priority |
+| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode)<br>= `PARALLEL` |  | Execution Mode |
+| **Priority** | [PriorityLevel](Enumerations-PriorityLevel)<br>= `NORMAL` |  | Priority |
 | **ParCmd** | [ReadCallSubprogramCyclicParCmd](FunctionBlocks-Additional-MC_ReadCallSubprogramCyclicFB#readcallsubprogramcyclicparcmd) |  | Parameters of the command, see [ParCmd](#readcallsubprogramcyclicparcmd) |
 
 ### In-outs

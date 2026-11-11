@@ -62,6 +62,7 @@ class Pou:
     extends: str = ""
     own: list[Var] = field(default_factory=list)
     return_type: str = ""
+    fb_init: dict[str, str] = field(default_factory=dict)  # plain assignments in FB_init (start values)
 
 
 @dataclass
@@ -246,6 +247,22 @@ class Library:
                 if section:
                     own += [_var(v, section) for v in sec.findall(NS + "variable")]
         ext = pou.find(f".//{NS}Inheritance/{NS}Extends")
+        fb_init: dict[str, str] = {}
+        for m in pou.iter(NS + "Method"):
+            if m.get("name") == "FB_init":
+                body = _text(m.find(f"{NS}body/{NS}ST"))
+                body = re.sub(r"\(\*.*?\*\)", "", body, flags=re.S)
+                depth = 0
+                for line in body.splitlines():
+                    line = line.split("//", 1)[0].strip()
+                    if re.match(r"(IF|FOR|WHILE|CASE|REPEAT)\b", line):
+                        depth += 1
+                    elif re.match(r"END_(IF|FOR|WHILE|CASE|REPEAT)\b", line):
+                        depth -= 1
+                    elif depth == 0:
+                        a = re.fullmatch(r"([A-Za-z_][\w.]*)\s*:=\s*([^;]+);", line)
+                        if a:
+                            fb_init[a.group(1)] = a.group(2).strip()
         self.pous[name] = Pou(
             name,
             kind,
@@ -254,6 +271,7 @@ class Library:
             (ext.text or "").strip() if ext is not None else "",
             own,
             ret,
+            fb_init,
         )
 
     # ------------------------------------------------------------ queries
@@ -276,6 +294,13 @@ class Library:
                 copy.inherited_from = pou.name if pou.name != name else ""
                 merged[v.name] = copy
         return list(merged.values())
+
+    def start_values(self, name: str) -> dict[str, str]:
+        """Assignments of FB_init along the inheritance chain (the derived block wins)."""
+        out: dict[str, str] = {}
+        for pou in self.chain(name):
+            out.update(pou.fb_init)
+        return out
 
     def members(self, name: str) -> list[Var]:
         """Members of a structure including the inherited ones (base members first)."""

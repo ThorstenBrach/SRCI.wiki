@@ -64,8 +64,8 @@ The names are the same in Structured Text and in Python (`MC_GroupJogFB().ParCmd
 |---|---|:-:|---|
 | **Enable** | [BOOL](Reference-ElementaryDataTypes) | M | Set TRUE to activate / Set False to deactivate |
 | **Name** | [STRING(80)](Reference-ElementaryDataTypes) | M | User defined command name |
-| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode)<br>= `SEQUENCE_PRIMARY`&nbsp;¹ |  | Execution Mode |
-| **Priority** | [PriorityLevel](Enumerations-PriorityLevel)<br>= `VERY_HIGH`&nbsp;¹ |  | Priority |
+| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode)<br>= `SEQUENCE_SECONDARY` |  | Execution Mode |
+| **Priority** | [PriorityLevel](Enumerations-PriorityLevel)<br>= `NORMAL` |  | Priority |
 | **ParCmd** | [GroupJogParCmd](FunctionBlocks-BasicMove-MC_GroupJogFB#groupjogparcmd) |  | Parameters of the command, see [ParCmd](#groupjogparcmd) |
 
 ### In-outs

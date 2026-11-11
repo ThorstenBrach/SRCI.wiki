@@ -55,8 +55,8 @@ The names are the same in Structured Text and in Python (`MC_CalculateInverseKin
 |---|---|:-:|---|
 | **Execute** | [BOOL](Reference-ElementaryDataTypes) | M | Start of the command at the rising edge |
 | **Name** | [STRING(80)](Reference-ElementaryDataTypes) | M | User defined command name |
-| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode)<br>= `SEQUENCE_PRIMARY`&nbsp;¹ |  | Execution Mode |
-| **Priority** | [PriorityLevel](Enumerations-PriorityLevel)<br>= `VERY_HIGH`&nbsp;¹ |  | Priority |
+| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode)<br>= `PARALLEL` |  | Execution Mode |
+| **Priority** | [PriorityLevel](Enumerations-PriorityLevel)<br>= `NORMAL` |  | Priority |
 | **ParCmd** | [CalculateInverseKinematicParCmd](FunctionBlocks-Calculation-MC_CalculateInverseKinematicFB#calculateinversekinematicparcmd) |  | Parameters of the command, see [ParCmd](#calculateinversekinematicparcmd) |
 
 ### In-outs

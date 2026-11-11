@@ -50,8 +50,8 @@ The names are the same in Structured Text and in Python (`MC_ReadServerLogFB().P
 |---|---|:-:|---|
 | **Execute** | [BOOL](Reference-ElementaryDataTypes) | M | Start of the command at the rising edge |
 | **Name** | [STRING(80)](Reference-ElementaryDataTypes) | M | User defined command name |
-| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode)<br>= `SEQUENCE_PRIMARY`&nbsp;¹ |  | Execution Mode |
-| **Priority** | [PriorityLevel](Enumerations-PriorityLevel)<br>= `VERY_HIGH`&nbsp;¹ |  | Priority |
+| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode)<br>= `PARALLEL` |  | Execution Mode |
+| **Priority** | [PriorityLevel](Enumerations-PriorityLevel)<br>= `LOW` |  | Priority |
 | **ParCmd** | [ReadServerLogParCmd](FunctionBlocks-General-MC_ReadServerLogFB#readserverlogparcmd) |  | Parameters of the command, see [ParCmd](#readserverlogparcmd) |
 
 ### In-outs

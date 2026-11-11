@@ -59,10 +59,10 @@ The names are the same in Structured Text and in Python (`MC_CollisionDetectionF
 |---|---|:-:|---|
 | **Execute** | [BOOL](Reference-ElementaryDataTypes) | M | Start of the command at the rising edge |
 | **Name** | [STRING(80)](Reference-ElementaryDataTypes) | M | User defined command name |
-| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode)<br>= `SEQUENCE_PRIMARY`&nbsp;¹ |  | Execution Mode |
-| **Priority** | [PriorityLevel](Enumerations-PriorityLevel)<br>= `VERY_HIGH`&nbsp;¹ |  | Priority |
-| **ProcessingMode** | [ProcessingMode](Enumerations-ProcessingMode)<br>= `BUFFERED`&nbsp;¹ | M | Processing mode |
-| **SequenceFlag** | [SequenceFlag](Enumerations-SequenceFlag)<br>= `NO_SEQUENCE`&nbsp;¹ | M | Defines the target sequence in which the command will be executed |
+| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode)<br>= `PARALLEL` |  | Execution Mode |
+| **Priority** | [PriorityLevel](Enumerations-PriorityLevel)<br>= `NORMAL` |  | Priority |
+| **ProcessingMode** | [ProcessingMode](Enumerations-ProcessingMode)<br>= `PARALLEL` | M | Processing mode |
+| **SequenceFlag** | [SequenceFlag](Enumerations-SequenceFlag)<br>= `NO_SEQUENCE` | M | Defines the target sequence in which the command will be executed |
 | **ParCmd** | [CollisionDetectionParCmd](FunctionBlocks-Additional-MC_CollisionDetectionFB#collisiondetectionparcmd) |  | Parameters of the command, see [ParCmd](#collisiondetectionparcmd) |
 
 ### In-outs

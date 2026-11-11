@@ -54,10 +54,10 @@ The names are the same in Structured Text and in Python (`MC_ReadActualPositionF
 |---|---|:-:|---|
 | **Execute** | [BOOL](Reference-ElementaryDataTypes) |  | Start of the command at the rising edge |
 | **Name** | [STRING(80)](Reference-ElementaryDataTypes) |  | User defined command name |
-| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode)<br>= `SEQUENCE_PRIMARY`&nbsp;¹ |  | Execution Mode |
-| **Priority** | [PriorityLevel](Enumerations-PriorityLevel)<br>= `VERY_HIGH`&nbsp;¹ |  | Priority |
-| **ProcessingMode** | [ProcessingMode](Enumerations-ProcessingMode)<br>= `BUFFERED`&nbsp;¹ |  | Processing mode - For more information see chapter 5.6.4.5. |
-| **SequenceFlag** | [SequenceFlag](Enumerations-SequenceFlag)<br>= `NO_SEQUENCE`&nbsp;¹ |  | Defines the target sequence in which the command will be executed |
+| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode)<br>= `PARALLEL` |  | Execution Mode |
+| **Priority** | [PriorityLevel](Enumerations-PriorityLevel)<br>= `NORMAL` |  | Priority |
+| **ProcessingMode** | [ProcessingMode](Enumerations-ProcessingMode)<br>= `PARALLEL` |  | Processing mode - For more information see chapter 5.6.4.5. |
+| **SequenceFlag** | [SequenceFlag](Enumerations-SequenceFlag)<br>= `NO_SEQUENCE` |  | Defines the target sequence in which the command will be executed |
 | **ParCmd** | [ReadActualPositionParCmd](FunctionBlocks-Read-MC_ReadActualPositionFB#readactualpositionparcmd) |  | Parameters of the command, see [ParCmd](#readactualpositionparcmd) |
 
 ### In-outs

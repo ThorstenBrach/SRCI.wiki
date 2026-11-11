@@ -43,8 +43,8 @@ The names are the same in Structured Text and in Python (`MC_MonitorWorkAreaFB()
 |---|---|:-:|---|
 | **Enable** | [BOOL](Reference-ElementaryDataTypes) | M | Set TRUE to activate monitoring of work areas |
 | **Name** | [STRING(80)](Reference-ElementaryDataTypes) | M | User defined command name |
-| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode)<br>= `SEQUENCE_PRIMARY`&nbsp;¹ |  | Execution Mode |
-| **Priority** | [PriorityLevel](Enumerations-PriorityLevel)<br>= `VERY_HIGH`&nbsp;¹ |  | Priority |
+| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode)<br>= `PARALLEL` |  | Execution Mode |
+| **Priority** | [PriorityLevel](Enumerations-PriorityLevel)<br>= `NORMAL` |  | Priority |
 | **ParCmd** | [MonitorWorkAreaParCmd](FunctionBlocks-WorkAreas-MC_MonitorWorkAreaFB#monitorworkareaparcmd) |  | Parameters of the command, see [ParCmd](#monitorworkareaparcmd) |
 
 ### In-outs

@@ -57,10 +57,10 @@ The names are the same in Structured Text and in Python (`MC_SearchHardStopFB().
 |---|---|:-:|---|
 | **Execute** | [BOOL](Reference-ElementaryDataTypes) | M | Start of the command at the rising edge |
 | **Name** | [STRING(80)](Reference-ElementaryDataTypes) | M | User defined command name |
-| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode)<br>= `SEQUENCE_PRIMARY`&nbsp;¹ |  | Execution Mode |
-| **Priority** | [PriorityLevel](Enumerations-PriorityLevel)<br>= `VERY_HIGH`&nbsp;¹ |  | Priority |
-| **AbortingMode** | [AbortingMode](Enumerations-AbortingMode)<br>= `BUFFER`&nbsp;¹ | M | Parameter which determines the behavior towards the previously sent and still active or buffered commands |
-| **SequenceFlag** | [SequenceFlag](Enumerations-SequenceFlag)<br>= `NO_SEQUENCE`&nbsp;¹ |  | Defines the target sequence in which the command will be executed |
+| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode)<br>= `SEQUENCE_PRIMARY` |  | Execution Mode |
+| **Priority** | [PriorityLevel](Enumerations-PriorityLevel)<br>= `NORMAL` |  | Priority |
+| **AbortingMode** | [AbortingMode](Enumerations-AbortingMode)<br>= `BUFFER` | M | Parameter which determines the behavior towards the previously sent and still active or buffered commands |
+| **SequenceFlag** | [SequenceFlag](Enumerations-SequenceFlag)<br>= `PRIMARY_SEQUENCE` |  | Defines the target sequence in which the command will be executed |
 | **ParCmd** | [SearchHardStopParCmd](FunctionBlocks-SearchHardstop-MC_SearchHardStopFB#searchhardstopparcmd) |  | Parameters of the command, see [ParCmd](#searchhardstopparcmd) |
 
 ### In-outs

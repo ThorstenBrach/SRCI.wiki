@@ -57,9 +57,9 @@ The names are the same in Structured Text and in Python (`MC_RedefineTrackingPos
 |---|---|:-:|---|
 | **Execute** | [BOOL](Reference-ElementaryDataTypes) | M | Start of the command at the rising edge |
 | **Name** | [STRING(80)](Reference-ElementaryDataTypes) | M | User defined command name |
-| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode)<br>= `SEQUENCE_PRIMARY`&nbsp;¹ |  | Execution Mode |
-| **Priority** | [PriorityLevel](Enumerations-PriorityLevel)<br>= `VERY_HIGH`&nbsp;¹ |  | Priority |
-| **ProcessingMode** | [ProcessingMode](Enumerations-ProcessingMode)<br>= `BUFFERED`&nbsp;¹ | M | Relates to ListenerID &gt;0: |
+| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode)<br>= `SEQUENCE_PRIMARY` |  | Execution Mode |
+| **Priority** | [PriorityLevel](Enumerations-PriorityLevel)<br>= `NORMAL` |  | Priority |
+| **ProcessingMode** | [ProcessingMode](Enumerations-ProcessingMode)<br>= `TRIGGER_ONCE` | M | Relates to ListenerID &gt;0: |
 | **ParCmd** | [RedefineTrackingPosParCmd](FunctionBlocks-ConveyorTracking-MC_RedefineTrackingPosFB#redefinetrackingposparcmd) |  | Parameters of the command, see [ParCmd](#redefinetrackingposparcmd) |
 
 ### In-outs

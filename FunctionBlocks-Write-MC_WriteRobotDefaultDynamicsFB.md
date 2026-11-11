@@ -54,8 +54,8 @@ The names are the same in Structured Text and in Python (`MC_WriteRobotDefaultDy
 |---|---|:-:|---|
 | **Execute** | [BOOL](Reference-ElementaryDataTypes) | M | Start of the command at the rising edge |
 | **Name** | [STRING(80)](Reference-ElementaryDataTypes) | M | User defined command name |
-| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode)<br>= `SEQUENCE_PRIMARY`&nbsp;¹ |  | Execution Mode |
-| **Priority** | [PriorityLevel](Enumerations-PriorityLevel)<br>= `VERY_HIGH`&nbsp;¹ |  | Priority |
+| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode)<br>= `PARALLEL` |  | Execution Mode |
+| **Priority** | [PriorityLevel](Enumerations-PriorityLevel)<br>= `NORMAL` |  | Priority |
 | **ParCmd** | [WriteRobotDefaultDynamicsParCmd](FunctionBlocks-Write-MC_WriteRobotDefaultDynamicsFB#writerobotdefaultdynamicsparcmd) |  | Parameters of the command, see [ParCmd](#writerobotdefaultdynamicsparcmd) |
 
 ### In-outs

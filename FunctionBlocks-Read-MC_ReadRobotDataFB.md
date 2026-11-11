@@ -44,8 +44,8 @@ The names are the same in Structured Text and in Python (`MC_ReadRobotDataFB().P
 |---|---|:-:|---|
 | **Execute** | [BOOL](Reference-ElementaryDataTypes) |  | Start of the command at the rising edge |
 | **Name** | [STRING(80)](Reference-ElementaryDataTypes) |  | User defined command name |
-| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode)<br>= `SEQUENCE_PRIMARY`&nbsp;¹ |  | Execution Mode |
-| **Priority** | [PriorityLevel](Enumerations-PriorityLevel)<br>= `VERY_HIGH`&nbsp;¹ |  | Priority |
+| **ExecMode** | [ExecutionMode](Enumerations-ExecutionMode)<br>= `PARALLEL` |  | Execution Mode |
+| **Priority** | [PriorityLevel](Enumerations-PriorityLevel)<br>= `NORMAL` |  | Priority |
 | **ParCmd** | [ReadRobotDataParCmd](FunctionBlocks-Read-MC_ReadRobotDataFB#readrobotdataparcmd) |  | Parameters of the command, see [ParCmd](#readrobotdataparcmd) |
 
 ### In-outs
