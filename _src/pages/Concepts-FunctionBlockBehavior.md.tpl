@@ -9,10 +9,32 @@ explains the common rules once; the pages of the single blocks only describe wha
 | Kind | Start input | Typical blocks | The command ... |
 |---|---|---|---|
 | **Execute behavior** | `Execute` (rising edge) | motions, read and write commands, GroupReset | is sent once and ends by itself |
-| **Enable behavior** | `Enable` (level) | EnableRobot, cyclic reads, jogging, superimposed motion | runs as long as `Enable` is TRUE |
+| **Enable behavior** | `Enable` (level) | EnableRobot, cyclic reads, jogging, force control, conveyor tracking | runs as long as `Enable` is TRUE |
 
-A few blocks have `Execute` and a `ProcessingMode` input. With `ProcessingMode` *continuous* they
-behave like Enable blocks: the parameters can be changed while the command runs.
+Many read, write and trigger blocks have `Execute` and a `ProcessingMode` input. With
+`ProcessingMode` `CONTINUOUS` they behave like Enable blocks: the command stays active and keeps
+updating until you end it (see [ProcessingMode](#processingmode-execute-blocks-that-keep-running)).
+
+## What happens to a command
+
+Behind every block is a command that travels to the robot controller and back. The robot
+controller reports the state of the command in every answer; the block turns these states into its
+outputs:
+
+{{figure cb_command_states}}
+
+| State reported by the robot | Output of the block | Meaning |
+|---|---|---|
+| (sent, no answer yet) | `Busy` | the library has put the command into the telegram |
+| `BUFFERED`, `BUFFERED_IN_PLANNER` | `CommandBuffered` | the robot has accepted the command and keeps it in its buffer |
+| `ACTIVE` | `Active` | the command has taken over the robot (for a motion: the robot moves on its path) |
+| `INTERRUPTED` | `CommandInterrupted` | paused, e.g. by GroupInterrupt or HoldToRun; can be continued |
+| `DONE` | `Done` | completed |
+| `ABORTED` | `CommandAborted` | replaced by another command or discarded by GroupStop |
+| `ERROR` | `Error`, `ErrorID` | refused or failed |
+
+`Busy` stays TRUE from the rising edge until one of the last three states arrives. How the telegram
+carries the command is explained in [Architecture](Concepts-Architecture#the-telegram).
 
 ## Execute behavior
 
@@ -31,6 +53,11 @@ behave like Enable blocks: the parameters can be changed while the command runs.
 - `Done` stays TRUE as long as `Execute` is TRUE. The **falling edge** of `Execute` resets `Done`,
   `CommandBuffered` and all other status outputs.
 
+The parameters are copied at the rising edge. Do not change `ParCmd` while the block is `Busy`: the
+library passes such a change to the robot controller as a parameter update of the running command,
+and whether and how the robot uses it depends on the command and the robot. Blocks that are meant
+for changes while they run confirm them with `ParameterAccepted` (see their pages).
+
 ### Execute shorter than the command
 
 {{timing execute_short}}
@@ -43,6 +70,9 @@ every cycle or keep `Execute` TRUE until you have seen it.
 > To stop a motion, use [GroupStop](FunctionBlocks-BasicMove-MC_GroupStopFB) or
 > [GroupInterrupt](FunctionBlocks-BasicMove-MC_GroupInterruptFB) - not the falling edge of `Execute`.
 
+While the block is `Busy`, the library holds `Execute` internally; a falling edge in this time
+neither cancels the command nor resets the outputs early.
+
 ### Several motions in a row: the buffer
 
 {{timing execute_buffered}}
@@ -52,20 +82,27 @@ running or waiting. You can start the next motion right after the previous one; 
 controller executes them in order. The second block is `Busy` and `CommandBuffered` while it
 waits, and becomes `Active` when the robot starts its path. With a
 [BlendingMode](Enumerations-BlendingMode) other than `EXACT_STOP` the robot does not stop between
-the two motions but blends the corner.
+the two motions but blends the corner (see
+[Motion parameters](Concepts-MotionParameters#blendingmode-corners-without-a-stop)).
 
 Every motion needs its **own block instance**. A new rising edge of `Execute` while a motion block
 is still `Busy` is ignored: no new command is sent and a changed target is not used (known issue
-F113, open). Wait for `Done`, `Error` or `CommandAborted`, or use a second instance. Blocks with a
-`ProcessingMode` start the command again with the current inputs.
+F113, open). Wait for `Done`, `Error` or `CommandAborted`, or use a second instance.
+
+How many motions to send ahead: enough for blending – two or three. The robot also has a limit,
+see [How many commands at once](#how-many-commands-at-once).
 
 ### Aborting a motion
 
 {{timing execute_aborted}}
 
 A motion with `AbortingMode = ABORT` replaces the motion that is running and deletes all buffered
-motions. The aborted block reports `CommandAborted` (reset like `Done`), the new block continues
-from the current position of the robot.
+motions of the same sequence. The aborted block reports `CommandAborted` (reset like `Done`), the
+new block continues from the current position of the robot. {{fb MC_GroupStopFB}} also ends all
+motions of the sequence with `CommandAborted`.
+
+Treat `CommandAborted` like "not done": the target was not reached. A step sequence should go back
+to a defined step, not continue as if the motion had ended.
 
 ### Interrupting and continuing
 
@@ -74,7 +111,12 @@ from the current position of the robot.
 [GroupInterrupt](FunctionBlocks-BasicMove-MC_GroupInterruptFB) stops the robot on its path
 without deleting anything. The interrupted block shows `CommandInterrupted` instead of `Active`,
 `Busy` stays TRUE. [GroupContinue](FunctionBlocks-BasicMove-MC_GroupContinueFB) resumes the path;
-the block becomes `Active` again and finally `Done`.
+the block becomes `Active` again and finally `Done`. The same happens in the manual operation modes
+when `HoldToRun` is released (see [Operation modes](Concepts-OperationModes)).
+
+While a block is interrupted, nothing in your program has to change: it simply waits longer for
+`Done`. A watchdog time on `Done` should therefore stop while the robot is interrupted
+(`UserData.Interrupted`).
 
 ### Errors
 
@@ -93,9 +135,34 @@ option, robot not enabled, ...). `ErrorID` carries the error code of the robot c
 `Busy` falls when the error arrives.
 
 In both cases `Error` and `ErrorID` stay until the falling edge of `Execute`. The error code is
-also written to the message buffer of the axes group (see [Diagnostics](Concepts-Diagnostics)).
-An error of the robot arm itself (for example a collision) also ends the motion with `Error`; the
-robot must then be reset with [GroupReset](FunctionBlocks-General-MC_GroupResetFB).
+also written to the message buffer of the axes group (see
+[Diagnostics](Concepts-Diagnostics#the-message-buffer)), together with the block type and its
+`Name`.
+
+Some errors of the library concern the situation, not the parameters:
+
+| `ErrorID` | Cause |
+|---|---|
+| `ERR_COMMANDS_NOT_ENABLED` (`16#8612`) | the RobotTask is not initialized yet (or the connection is lost); start commands only after `Initialized` |
+| `ERR_FUNCTION_NOT_SUPPORTED` (5) | the robot reported at start-up that it does not offer this function; `ErrorAddTxt` names the block and its `Name` |
+| `ERR_TIMEOUT_CMD` (6) | the robot did not answer the command within 5 s |
+| `ERR_NO_FREE_ACR_ENTRY` (`16#8618`) | too many commands at once, see below |
+| `ERR_SYNC_STATE_PROHIBITS_COMMAND` (9) | the synchronization of data is not finished, see [RobotTask](Concepts-RobotTask#synchronization-of-data) |
+| `ERR_PRIORITY_TOO_HIGH` / `_TOO_LOW` (`16#8611` / `16#8610`) | `Priority` outside `VERY_HIGH` … `LOW` |
+
+An error of the robot arm itself (for example a collision or an emergency stop) ends the running
+motions with `Error` and sets `ErrorPending` in the status word. The robot must then be reset with
+[GroupReset](FunctionBlocks-General-MC_GroupResetFB) and enabled again:
+
+{{timing group_reset}}
+
+`WarningID` and `InfoID` do not end a command: the block continues and reports them next to its
+normal outputs (and in the message buffer).
+
+> [!NOTE]
+> Known open issue F116: the error `ERR_AXESGROUP_CHANGED` (`16#8614`) is not reported. A block
+> whose `AxesGroup` changes while it is `Busy` keeps running and reports the result of the first
+> axes group. Use every block instance with one axes group only.
 
 ## Enable behavior
 
@@ -103,11 +170,48 @@ robot must then be reset with [GroupReset](FunctionBlocks-General-MC_GroupResetF
 
 - The rising edge of `Enable` sends the command, `Busy` becomes TRUE.
 - `Enabled`: the robot controller has started the function. While `Enabled` is TRUE, changed
-  input values are sent to the robot controller.
+  input values are sent to the robot controller; blocks that report it confirm them with
+  `ParameterAccepted`.
 - `Valid`: the outputs carry current values (for example a cyclically read position). `Valid` and
   `Error` are never TRUE at the same time.
 - The falling edge of `Enable` ends the function: `Enabled` falls in the same cycle, `Busy` and
   the other outputs return to FALSE as soon as the robot controller has confirmed.
+
+Further rules:
+
+- An Enable block is accepted only after the RobotTask is initialized; before that it ends with
+  `ERR_COMMANDS_NOT_ENABLED`.
+- If the robot ends the function by itself (an error, the drives switched off), `Enabled` falls
+  and the block usually reports `Error`. Remove the cause, then set `Enable` FALSE and TRUE again –
+  a new rising edge is needed.
+- A new rising edge of `Enable` while the previous function is still being ended starts a new
+  command; the old error is cleared.
+
+> [!NOTE]
+> Known open issue F125: when {{fb MC_ReadActualPositionCyclicFB}} is disabled but the robot keeps
+> sending the cyclic position, the warning `WARN_CYCLIC_DATA_DISABLED_STILL_ACTIVE` (`16#7303`) is
+> not reported. Check `UserData.ReadingCartesianPosition` / `ReadingJointPosition` if you need to
+> know.
+
+## ProcessingMode: Execute blocks that keep running
+
+Blocks with a `ProcessingMode` input decide with it where and how often the command runs. The
+library derives the execution mode that is sent from `ProcessingMode` and `SequenceFlag`:
+
+| `ProcessingMode` | `SequenceFlag` | The command ... |
+|---|---|---|
+| `PARALLEL` (usual start value) | `NO_SEQUENCE` | runs at once, next to the motions, and ends with `Done` |
+| `BUFFERED` | `PRIMARY_SEQUENCE` / `SECONDARY_SEQUENCE` | waits in the sequence until the motions before it are done |
+| `ABORTING` | `PRIMARY_SEQUENCE` / `SECONDARY_SEQUENCE` | like `BUFFERED`, but first discards what is waiting in that sequence |
+| `CONTINUOUS` | `NO_SEQUENCE` | stays active and delivers new results (`Valid`) until it is ended |
+| `TRIGGER_...` | depends | starts when a trigger fires, `ParCmd.ListenerID` > 0 (see [Triggers](Concepts-Triggers)) |
+| `DEACTIVATE` | any | ends a `CONTINUOUS` or trigger command of this block |
+
+- A combination of `ProcessingMode` and `SequenceFlag` that does not fit is refused by the block.
+- To end a continuous command, set `ProcessingMode := DEACTIVATE` and give a **new rising edge** of
+  `Execute` while the block is still busy. The robot ends the command, and the block reports `Done`.
+- Which modes a block offers is listed on its page; see also
+  [Sequences](Concepts-Sequences#where-other-commands-go-processingmode).
 
 ## How many commands at once
 
@@ -136,18 +240,25 @@ for blending; send the rest when the first ones are done.
 - A result (`Done`, `Error`, `CommandAborted`) is shown for at least one cycle, even if `Execute`
   was already FALSE.
 - Blocks that do not move the robot skip `Active`; they go from `Busy` straight to `Done`.
+- `Error` follows `ErrorID` in the same cycle; with `Error`, `Busy`, `Active`, `Done`,
+  `CommandInterrupted` and `CommandAborted` are FALSE.
 
 ## Inputs of every block
 
 | Input | Meaning |
 |---|---|
 | `Execute` / `Enable` | starts the command, see above |
-| `Name` | free text of the user to identify the command; the library adds it to `ErrorAddTxt`. It is not sent to the robot controller |
-| `ExecMode` | where the robot controller executes the command: in the primary sequence (default), in the secondary sequence or in parallel to the motions; see [Sequences](Concepts-Sequences) |
-| `Priority` | how urgent a command is when several are waiting to be sent |
+| `Name` | free text of the user to identify the command (up to 80 characters). It appears in the message buffer (`MC_MoveLinearAbsoluteFB [Name] : ...`) and, if the function is not supported, in `ErrorAddTxt`. It is not sent to the robot controller |
+| `ExecMode` | where the robot controller executes the command: in the primary sequence, in the secondary sequence or in parallel to the motions. For motion blocks and blocks with `ProcessingMode` the library sets the execution mode itself from `AbortingMode`, `ProcessingMode` and `SequenceFlag`; leave `ExecMode` at its start value. See [Sequences](Concepts-Sequences) |
+| `Priority` | how urgent a command is when several are waiting to be sent: `VERY_HIGH`, `HIGH`, `NORMAL` (start value), `LOW` |
 | `AxesGroup` | the robot this block commands. All blocks of one robot use the same `AxesGroup` variable, and [MC_RobotTaskFB](FunctionBlocks-General-MC_RobotTaskFB) must run in the same task |
 
-Motion blocks additionally have `AbortingMode` (buffer or abort, see above) and `SequenceFlag`.
+Motion blocks additionally have `AbortingMode` (buffer or abort, see above) and `SequenceFlag`
+(primary or secondary sequence, start value `PRIMARY_SEQUENCE`).
+
+Outputs that every block has: `Error`, `ErrorID` (with `ErrorIdEnum` – the same value as an
+enumeration, shown as text in the online view), `ErrorAddTxt`, `WarningID` / `WarningIdEnum` and
+`InfoID` / `InfoIdEnum`. See [Diagnostics](Concepts-Diagnostics).
 
 ## Using the blocks in Structured Text
 
@@ -190,6 +301,8 @@ CASE Step OF
 END_CASE
 ```
 
+Copy `ErrorID` into a variable of your own before you reset `Execute`: the falling edge clears it.
+
 To queue several motions (buffer, blending), start the next block as soon as the previous one
 reports `CommandBuffered` or `Active`, without waiting for `Done`. Every block page shows this
 pattern with its own parameters.
@@ -200,7 +313,7 @@ The Python client uses the same blocks. You can call them like in a PLC, once pe
 runner, or let `SrciClient` do the edge handling:
 
 ```python
-from srci.api import SrciClient
+from srci.api import CommandError, SrciClient
 from srci.fb import MC_MoveLinearAbsoluteFB
 
 client = SrciClient(transport)            # runs the RobotTask cyclically in the background
@@ -213,6 +326,28 @@ client.start(move)                        # rising edge only - the next motion c
 client.wait_done(move)                    # wait for Done (raises on Error), then falling edge
 ```
 
-`execute` and `wait_done` raise `srci.api.CommandError` (with the `ErrorID`) if the block ends with
-`Error` or `CommandAborted`; with `check=False` they return the block and you evaluate the outputs
-yourself.
+`execute` and `wait_done` raise `srci.api.CommandError` if the block ends with `Error` or
+`CommandAborted`, and `srci.api.WaitTimeoutError` after `timeout` seconds. The error code is in the
+exception, because `Execute` is already reset when it is raised:
+
+```python
+try:
+    client.execute(move, timeout=60.0)
+except CommandError as e:
+    print(f"{e.block.Name or 'move'} failed: ErrorID 16#{e.error_id:04X}")
+```
+
+Enable blocks are started with `client.enable(block)` (returns when `Enabled`) and ended with
+`client.disable(block)`.
+
+## Typical mistakes
+
+| Symptom | Cause | Remedy |
+|---|---|---|
+| The second motion is never sent | the same instance was started again while `Busy` (F113) | one instance per motion |
+| `Done` is missed | `Execute` was reset early, `Done` was TRUE for one cycle only | keep `Execute` TRUE until `Done` is seen, or evaluate it in every cycle |
+| The robot keeps moving after `Execute` was reset | expected: the falling edge does not stop | GroupStop or GroupInterrupt |
+| Every command ends with `16#8612` | started before the RobotTask is initialized | wait for `Initialized` |
+| `ErrorID` is 0 when the error step looks at it | `Execute` was reset first | copy `ErrorID` before resetting |
+| Blocks behave erratically | an instance is called twice per cycle, or with two axes groups | one central call per instance and cycle |
+| New commands end with `16#8618` | too many continuous or trigger commands active | deactivate the ones you no longer need |

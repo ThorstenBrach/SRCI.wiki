@@ -31,7 +31,10 @@ Without a running RobotTask no other block can send anything.
   are refused before that – wait for it.
 - `Enable` FALSE ends the connection; all open commands are dropped.
 - If the robot's LifeSign stops for longer than `ParCfg.Com.LifeSignTimeOut`, the block reports
-  `ERR_CONNECTION_LOST` and resets `Initialized` and `Synchronized`.
+  `ERR_LIFESIGN_TIMEOUT_0x80A5` (`16#80A5`) and resets `Initialized` and `Synchronized`. Other
+  connection errors: `16#80A8` (telegram sequence timeout), `16#80A7` (interface reset by the robot),
+  `16#80A2` (initialization lost) and the robot's own codes `16#A1` … `16#AD`
+  (see [RobotTask](Concepts-RobotTask#when-the-connection-is-lost)).
 
 **The in-out parameters:**
 
@@ -177,7 +180,7 @@ print(task.Initialized, task.Synchronized)
   robot per connection. Valid are 0..15; other values are refused with `16#80AA`.
 - A second RobotTask on the same `AxesGroup` or the same telegram buffers is refused
   (`ERR_AXESGROUP_INVALID` / `ERR_PERIPHERY_INVALID`).
-- If the connection is lost (`ERR_CONNECTION_LOST`), reset `Enable` and set it again.
+- If the connection is lost (e.g. `16#80A5`, `16#80A8`), reset `Enable` and set it again.
 
 ## See also
 

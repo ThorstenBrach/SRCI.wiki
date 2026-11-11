@@ -130,8 +130,9 @@ See [Triggers](Concepts-Triggers).
 
 ## The connection breaks during operation
 
-`ERR_LIFESIGN_TIMEOUT_…`, `ERR_CONNECTION_LOST`: the RobotTask resets `Initialized`, all running
-blocks end with an error.
+`ERR_LIFESIGN_TIMEOUT_0x80A5` (`16#80A5`), `16#80A8` (telegram sequence timeout), `16#80A7`
+(interface reset by the robot), `16#80A2` or a robot code `16#A1` … `16#AD`: the RobotTask resets
+`Initialized`, all running blocks end with an error.
 
 - **Cycle time.** A PLC task that sometimes takes much longer (online change, a heavy task with
   higher priority) misses LifeSigns. Check the task load; increase `LifeSignTimeOut`.

@@ -4,24 +4,70 @@ A trigger lets the robot controller start a command **at the right moment by its
 at a point of the path, when an input changes or when a force limit is reached – without the
 delay of a round trip to the PLC.
 
+## Why triggers
+
+Without triggers the PLC watches a signal, decides and sends a command. Each step costs time: the
+signal reaches the PLC with the next telegram, the program reacts in its next cycle, the command
+travels back with the following telegram, and the robot executes it in its own cycle. That is
+several cycles – at 1 m/s and 10 ms per cycle several millimetres per cycle. With a trigger the
+PLC sends everything **in advance**, and the robot controller connects the event and the reaction
+in its own cycle.
+
+Typical uses:
+
+| Task | Trigger function | Action |
+|---|---|---|
+| switch a glue valve at 30 % of the path, off 20 mm before the end | {{fb MC_SetTriggerMotionFB}} | {{fb MC_WriteDigitalOutputsFB}} |
+| read the exact position when a probe switches | {{fb MC_SetTriggerRegisterFB}} | {{fb MC_ReadActualPositionFB}} |
+| stop when a force or current limit is exceeded | {{fb MC_SetTriggerLimitFB}} | {{fb MC_ReactAtTriggerFB}} |
+| switch a warning lamp when a command of the robot fails | {{fb MC_SetTriggerErrorFB}} | {{fb MC_WriteDigitalOutputsFB}} |
+| wait in the sequence until a part sensor switches | {{fb MC_SetTriggerRegisterFB}} | {{fb MC_WaitForTriggerFB}} |
+| switch something exactly between two motions | {{fb MC_SetTriggerUserFB}} (`TRIGGER_BUFFERED`) | any action |
+
 ## Action and trigger function
 
 | | Action | Trigger function |
 |---|---|---|
-| What | an ordinary command that waits to be triggered, e.g. {{fb MC_WriteDigitalOutputsFB}} | a command that watches a condition |
-| ID | `ListenerID` > 0 | `EmitterID` > 0 |
-| Examples | write outputs, read inputs or positions, start a measurement | {{fb MC_SetTriggerMotionFB}} (path distance, velocity, time), {{fb MC_SetTriggerRegisterFB}} (I/O, registers), {{fb MC_SetTriggerLimitFB}} (current, force, temperature), {{fb MC_SetTriggerUserFB}} (signal from the PLC), {{fb MC_SetTriggerErrorFB}} (command error), motion blocks (`EmitterID`: when the motion becomes active) |
+| What | an ordinary command that waits to be triggered | a command that watches a condition and fires |
+| ID | `ListenerID` > 0 | `EmitterID` ≠ 0 |
+| Blocks | reads (inputs, outputs, registers, system variables, position, TCP velocity, force), writes (outputs, registers, system variables), {{fb MC_ReactAtTriggerFB}}, {{fb MC_WaitForTriggerFB}}, {{fb MC_CallSubprogramFB}}, {{fb MC_StopSubprogramFB}}, {{fb MC_MoveSuperImposedFB}}, {{fb MC_RedefineTrackingPosFB}}, and a few more | {{fb MC_SetTriggerMotionFB}} (path distance, velocity, time), {{fb MC_SetTriggerRegisterFB}} (I/O, registers), {{fb MC_SetTriggerLimitFB}} (current, force, following error, temperature), {{fb MC_SetTriggerUserFB}} (fired by the PLC or the sequence), {{fb MC_SetTriggerErrorFB}} (errors and messages); motion blocks (`EmitterID`: when the motion becomes active) |
 
 When the condition of a trigger function is met, the robot executes every action whose
 `ListenerID` equals the `EmitterID` of the trigger. One trigger can start several actions, and one
 action can be started by several triggers. `ListenerID = 0` means "no trigger": the command runs
 at once as usual.
 
+## The IDs
+
+The blocks are connected only by numbers; the library and the robot do not know any other link.
+
+| Parameter | Values | Meaning |
+|---|---|---|
+| `ListenerID` | 0 … 127 | 0: no trigger. > 0: the command waits for a trigger with this ID |
+| `EmitterID` | −127 … 127 | > 0: start the actions with `ListenerID` = this value. < 0: **stop** the actions with `ListenerID` = the absolute value. 0: nothing |
+
+- **Arrays.** Motion blocks, {{fb MC_SetTriggerMotionFB}} and {{fb MC_StopSubprogramFB}} have
+  `EmitterID[0..3]`: one event can start or stop up to four groups of actions, e.g. `[0] = 8` (valve
+  on) and `[1] = -9` (stop a continuous read). The other trigger functions have one `EmitterID`.
+  Unused entries stay 0.
+- **Chains.** Trigger functions have a `ListenerID` too. With `ListenerID` > 0 a trigger function
+  starts to watch only when another trigger fires – e.g. a force limit that is only watched during
+  one motion.
+- **Plan the numbers** in your program, e.g. as constants per station. The same number used for
+  two purposes connects things that should not be connected.
+- `OutCmd.FollowID` of a trigger function is a number the robot gives to this trigger. An action
+  reports in `OutCmd.OriginID` which trigger started it (positive) or stopped it (negative), and in
+  `OutCmd.InvocationCounter` how often it was triggered.
+
+The library checks the ranges before it sends a command (`ERR_LISTENERID_MUST_BE_POSITIVE`,
+`ERR_EMITTERID_NOT_ALLOWED`) and the fit to the `ProcessingMode` (see below). The robot refuses
+an `EmitterID` equal to the `ListenerID` of the same command (`16#8D52`) and IDs that do not fit the
+command (`16#8D53`, `16#8D56`).
+
 ## A chain of IDs
 
-The blocks are connected only by numbers: the **`EmitterID` of one block is the `ListenerID` of
-the next**. A typical chain has three links – the motion, the trigger function that watches it, and
-the action:
+A typical chain has three links – the motion, the trigger function that watches it, and the action.
+The **`EmitterID` of one block is the `ListenerID` of the next**:
 
 {{figure trigger_chain}}
 
@@ -34,7 +80,7 @@ the action:
 
 Because the robot controller does all of it, the output switches exactly at the point of the
 path. A PLC that watches the position and switches the output itself would always be one round trip
-(a few cycles) late – at 1 m/s that is several millimetres.
+(a few cycles) late.
 
 ```iecst
 // 1. the action: waits for ID 8
@@ -60,33 +106,105 @@ Move.Execute             := AtThirty.CommandBuffered;
 ```
 
 Send the links in this order – action, trigger function, motion – so that each one is waiting
-before the one that fires it starts. `Valve.OutCmd.InvocationCounter` becomes 1 when the output
-was switched.
+before the one that fires it starts. `CommandBuffered` of a link tells that the robot has accepted
+it. `Valve.OutCmd.InvocationCounter` becomes 1 when the output was switched; `AtThirty` ends with
+`Done` when it has fired.
+
+The same chain in Python:
+
+```python
+from srci.fb import MC_MoveLinearAbsoluteFB, MC_SetTriggerMotionFB, MC_WriteDigitalOutputsFB
+from srci.types import ProcessingMode, SequenceFlag, TriggerCondition
+
+valve = MC_WriteDigitalOutputsFB()
+valve.ProcessingMode = ProcessingMode.TRIGGER_ONCE
+valve.SequenceFlag = SequenceFlag.NO_SEQUENCE
+valve.ParCmd.ListenerID = 8
+valve.ParCmd.Index[0] = 1
+valve.ParCmd.OutputBitmask[0] = 0b0000_0001
+valve.ParCmd.Values[0] = 0b0000_0001
+client.start(valve)
+client.run_until(lambda: valve.CommandBuffered)        # waits in the robot
+
+at_thirty = MC_SetTriggerMotionFB()
+at_thirty.ParCmd.ListenerID = 3
+at_thirty.ParCmd.TriggerMode_1 = TriggerCondition.START_POSITION_DISTANCE_PERCENT
+at_thirty.ParCmd.TriggerParameter_1 = 30.0
+at_thirty.ParCmd.EmitterID[0] = 8
+client.start(at_thirty)
+client.run_until(lambda: at_thirty.CommandBuffered)
+
+move = MC_MoveLinearAbsoluteFB()
+move.ParCmd.Position = glue_end                      # a RobotCartesianPosition
+move.ParCmd.EmitterID[0] = 3
+client.execute(move)
+client.wait_done(valve)
+print(valve.OutCmd.InvocationCounter, valve.OutCmd.OriginID)   # 1, FollowID of at_thirty
+```
 
 ## Processing modes for actions
 
-| `ProcessingMode` | The action ... |
-|---|---|
-| `TRIGGER_BUFFERED` | is queued in the sequence and runs once when triggered |
-| `TRIGGER_ABORTING` | is queued; when triggered it empties the queue before it and runs once |
-| `TRIGGER_ONCE` | runs once in parallel when triggered |
-| `TRIGGER_CONTINUOUS` | is started by the trigger and then repeated until you deactivate it |
-| `TRIGGER_MULTIPLE` | runs every time the trigger fires and stays waiting until you remove it |
+The `ProcessingMode` of an action decides how often it reacts and where it waits. For an action,
+every trigger mode needs `ListenerID` > 0 (`ERR_LISTENERID_MUST_BE_GREATER_THAN_ZERO`), and the
+other modes need `ListenerID` = 0. Trigger functions are different: they use `TRIGGER_ONCE` or
+`TRIGGER_MULTIPLE` also with `ListenerID` = 0 – they then watch from the moment they are accepted.
 
-Outputs of an action: `InvocationCounter` counts how often it was triggered, `OriginID` tells by
-which trigger (the `FollowID` of the trigger function; negative when the trigger stopped it).
+| `ProcessingMode` | The action ... | `SequenceFlag` |
+|---|---|---|
+| `TRIGGER_ONCE` | waits next to the motions; runs once when triggered, then `Done` | `NO_SEQUENCE` |
+| `TRIGGER_MULTIPLE` | runs every time the trigger fires and stays waiting until you deactivate it | `NO_SEQUENCE` |
+| `TRIGGER_CONTINUOUS` | is started by the trigger and then repeated until it is stopped (negative `EmitterID` or `DEACTIVATE`) | `NO_SEQUENCE` |
+| `TRIGGER_BUFFERED` | waits in the sequence; when the sequence reaches it, it runs once when triggered | `PRIMARY_SEQUENCE` / `SECONDARY_SEQUENCE` |
+| `TRIGGER_ABORTING` | as `TRIGGER_BUFFERED`, but empties the sequence before it | `PRIMARY_SEQUENCE` / `SECONDARY_SEQUENCE` |
+
+{{figure cc_trigger_modes}}
+
+Not every block offers every mode:
+
+| Blocks | Trigger modes |
+|---|---|
+| reads and writes (I/O, registers, system variables, position, velocity, force) | `TRIGGER_ONCE`, `TRIGGER_CONTINUOUS`, `TRIGGER_MULTIPLE` |
+| {{fb MC_ReactAtTriggerFB}}, {{fb MC_RedefineTrackingPosFB}} | `TRIGGER_ONCE`, `TRIGGER_MULTIPLE` |
+| {{fb MC_WaitForTriggerFB}} | `TRIGGER_BUFFERED`, `TRIGGER_ABORTING` |
+| trigger functions {{fb MC_SetTriggerMotionFB}}, {{fb MC_SetTriggerRegisterFB}}, {{fb MC_SetTriggerLimitFB}}, {{fb MC_SetTriggerErrorFB}} | `TRIGGER_ONCE` (fire once, then `Done`), `TRIGGER_MULTIPLE` (fire every time) |
+| {{fb MC_SetTriggerUserFB}} | `TRIGGER_ONCE` (fire at once), `TRIGGER_BUFFERED` / `TRIGGER_ABORTING` (fire when the sequence reaches it) |
+
+The block pages list the details. Outputs of an action while it waits: `CommandBuffered` is TRUE;
+`InvocationCounter` counts the runs and `OriginID` names the trigger.
+
+## Ending triggers and actions
+
+Waiting actions and watching trigger functions stay in the robot controller until they are ended.
+They occupy an entry of the command register each.
+
+- **`TRIGGER_ONCE`** ends by itself after the first run (`Done`).
+- **Negative `EmitterID`**: a trigger with `EmitterID = -8` stops the running actions with
+  `ListenerID = 8` – the usual way to end a `TRIGGER_CONTINUOUS` action at a second event (e.g. a
+  continuous read that runs from 20 % to 80 % of the path).
+- **`DEACTIVATE`**: set `ProcessingMode` of the same instance to `DEACTIVATE` and give a new rising
+  edge of `Execute`; the robot removes the command (see
+  [Sequences](Concepts-Sequences#ending-a-continuous-or-waiting-command-deactivate)). Use it for
+  `TRIGGER_MULTIPLE` actions and trigger functions at the end of a program part.
+- Actions and trigger commands in the **sequence** (`TRIGGER_BUFFERED`, `TRIGGER_ABORTING`) are
+  removed like every sequence command by {{fb MC_GroupStopFB}} or an `ABORT`; they report
+  `CommandAborted`.
+- After a lost connection the waiting blocks end with an error; send the actions and trigger
+  functions again after the new start-up.
 
 ## Rules
 
 - Send the action before the trigger; a trigger without a waiting action only produces a warning
-  (`WARN_TRIGGER_EVENT_WITHOUT_ASSOCIATED_ACTION`).
+  (`WARN_TRIGGER_EVENT_WITHOUT_ASSOCIATED_ACTION`, `16#7C12`).
 - `ListenerID` must not equal the `EmitterID` of the same block, and a trigger based
   `ProcessingMode` needs `ListenerID` > 0.
-- Distance triggers in mm do not work for every motion (e.g. axis motions); use percent or time
-  there.
+- Distance triggers in mm do not work for every motion, e.g. axis motions (warning `16#7C13`); use
+  percent or time there.
+- A trigger with an edge condition does not fire if the signal is already in the new state when
+  the watching starts – set `EvaluateStartCondition` of the trigger function if that case counts.
 - Actions run in every operation mode and robot state once they are triggered – plan the safety of
-  triggered outputs like any other output of the cell.
+  triggered outputs like any other output of the cell. Triggers are **not** safety functions.
+- Without a stop condition nothing switches back: an output that an action set stays set after the
+  motion. Use a second action with the opposite value, or `TriggerMode_2` of SetTriggerMotion.
 - Trigger functions are part of the Extended profile ({{fb MC_SetTriggerMotionFB}}: Optional); check
-  `RCSupportedFunctions` of your robot.
-- To remove waiting actions, set their `ProcessingMode` to `DEACTIVATE` or stop the sequence with
-  {{fb MC_GroupStopFB}}.
+  `RCSupportedFunctions` of your robot. Robots differ in the conditions and modes they support; see
+  the vendor pages.
