@@ -9,9 +9,9 @@ differently – please report your results.
 | | |
 |---|---|
 | Robot | JAKA MiniCobo |
-| Controller firmware | 1.7.1 (tested with 1.7.1_46) |
+| Controller firmware | 1.7.1 (tested with 1.7.1_46) and 3.3.15 (see [Firmware 3.3.15](#firmware-3315)) |
 | SRCI version of the robot | 1.1 |
-| Profile | Core: the robot reports exactly the 28 functions of the Core profile, nothing beyond |
+| Profile | Core: with 1.7.1 the robot reports exactly the 28 functions of the Core profile, nothing beyond; with 3.3.15 it reports none (see below) |
 | Fieldbus | PROFINET, EL6631 in TwinCAT, PROFINET cycle 8 ms, PLC task 10 ms |
 | Telegram | 256 bytes in each direction |
 
@@ -86,8 +86,12 @@ commands work.
 
 - **External control.** Switch the robot to Automatic first, then the control source can be set to
   external. Otherwise commands are refused with `16#0070`.
-- **RCSupportedFunctions** are all 0, so the client refuses the commands. They work when the check
-  of the client is skipped.
+- **RCSupportedFunctions** are all 0 (also `RCSerialNumber` and `RobotID` keep their default
+  values), so the client refuses the commands. The commands work when the check of the client is
+  skipped: in the HMI with the connection option *Force Core functions*. Reported to JAKA
+  (November 2026).
+- **Power on first.** Until the drives were switched on once, the controller reports all joint
+  positions as 0.
 - **T1 External: HoldToRun.** Every buffered command, also a data command, waits for the rising
   edge of `HoldToRun` of [MC_EnableRobotFB](FunctionBlocks-General-MC_EnableRobotFB). The robot
   reports the waiting command only as `CommandInterrupted` (info `16#6F01`), not as
@@ -103,6 +107,10 @@ commands work.
 - **Brakes.** At every power off the arm sinks into the brakes, about 6 mm at the tool in our
   position. It adds up if the robot is switched on and off without moving back.
 - **EnableRobot right after a disable** can be refused with `16#8F12`: wait a moment.
+- **Dynamics.** `VelocityReference` 900 is refused with `16#0019` (not an SRCI code);
+  `VelocityRate` 200 % is accepted.
+- **Write software limits during a motion** is answered with `16#F003` (not an SRCI code).
+- **Jog:** an undefined jog mode is not refused.
 
 ## Your results
 
