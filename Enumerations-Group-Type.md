@@ -7,6 +7,7 @@
 <table>
 <tr><th width="300">Enumeration</th><th width="100">Base type</th><th width="389">Values</th></tr>
 <tr><td><a href="Enumerations-AreaType">AreaType</a></td><td><code>USINT</code></td><td>AXES, BOX, CYLINDER, SPHERE</td></tr>
+<tr><td><a href="Enumerations-AreaTypeEnum">AreaTypeEnum</a></td><td><code>AreaType</code></td><td>alias of <code>AreaType</code></td></tr>
 <tr><td><a href="Enumerations-AxesGroupParameterCmdEntries">AxesGroupParameterCmdEntries</a></td><td><code>UINT</code></td><td>RobotTask, ReadRobotData, EnableRobot, GroupReset, ReadActualPosition, ReadActualPositionCyclic, … (115)</td></tr>
 <tr><td><a href="Enumerations-CmdType">CmdType</a></td><td><code>UINT</code></td><td>RobotTask, ReadRobotData, EnableRobot, GroupReset, ReadActualPosition, ReadActualPositionCyclic, … (119)</td></tr>
 <tr><td><a href="Enumerations-ConveyorType">ConveyorType</a></td><td><code>USINT</code></td><td>LINEAR_CONVEYOR_TRACKING, CIRCULAR_CONVEYOR_TRACKING</td></tr>

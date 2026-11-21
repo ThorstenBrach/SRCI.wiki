@@ -18,4 +18,4 @@ In Python: `from srci.types import ConveyorType`, e.g. `ConveyorType.LINEAR_CONV
 
 ---
 
-**More in [Types](Enumerations-Group-Type):** [AreaType](Enumerations-AreaType) · [AxesGroupParameterCmdEntries](Enumerations-AxesGroupParameterCmdEntries) · [CmdType](Enumerations-CmdType) · **ConveyorType** · [DataType](Enumerations-DataType) · [MessageType](Enumerations-MessageType) · [ReferenceType](Enumerations-ReferenceType) · [UnitType](Enumerations-UnitType)
+**More in [Types](Enumerations-Group-Type):** [AreaType](Enumerations-AreaType) · [AreaTypeEnum](Enumerations-AreaTypeEnum) · [AxesGroupParameterCmdEntries](Enumerations-AxesGroupParameterCmdEntries) · [CmdType](Enumerations-CmdType) · **ConveyorType** · [DataType](Enumerations-DataType) · [MessageType](Enumerations-MessageType) · [ReferenceType](Enumerations-ReferenceType) · [UnitType](Enumerations-UnitType)

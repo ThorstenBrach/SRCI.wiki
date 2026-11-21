@@ -11,7 +11,7 @@
 <table>
 <tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Timestamp</b></td><td><a href="Structures-IEC_TIMESTAMP">IEC_TIMESTAMP</a></td><td align="center"></td><td>Timestamp</td></tr>
-<tr><td><b>AreaType</b></td><td><a href="Enumerations-AreaType">AreaType</a><br>= <code>AXES</code>&nbsp;¹</td><td align="center"></td><td>Defines type of work area</td></tr>
+<tr><td><b>AreaType</b></td><td><a href="Enumerations-AreaType">AreaType</a><br>= <code>AreaTypeEnum.BOX</code></td><td align="center"></td><td>Defines type of work area</td></tr>
 <tr><td><b>AreaMode</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a><br>= <code>FALSE</code></td><td align="center"></td><td>Defines violation condition<br>• FALSE (default) : Robot must not leave defined area<br>• TRUE            : Robot must not enter defined area</td></tr>
 <tr><td><b>ReactionMode</b></td><td><a href="Enumerations-WorkAreaReactionMode">WorkAreaReactionMode</a><br>= <code>NO_REACTION</code>&nbsp;¹</td><td align="center"></td><td>Defines RC’s and robot’s behavior when robot violates work area</td></tr>
 <tr><td><b>ActiveModification</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Specifies whether an active work area can be edited by function WriteWorkArea TRUE            : Modification of active work area possible FALSE (default) : Modification of active work areas not possible</td></tr>

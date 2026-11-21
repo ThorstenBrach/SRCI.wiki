@@ -85,7 +85,7 @@ The names are the same in Structured Text and in Python (`MC_OpenBrakeFB().ParCm
 <table>
 <tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>RobotAxesBrakeRelease</b></td><td><a href="Structures-RobotAxesFlags">RobotAxesFlags</a></td><td align="center">M</td><td>Defines which brake of the robot axes must be released.<br>• TRUE: Open the brake of the axis.<br>• FALSE (default): Close the brake of the axis.</td></tr>
-<tr><td><b>ExternalAxesBrakeRelease</b></td><td><a href="Structures-ExternalAxesFlags">ExternalAxesFlags</a></td><td align="center"></td><td>Defines which brake of the external robot axis must be released.<br>• TRUE: Open the brake of the axis.<br>• FALSE (default): Close the brake of the axis. See Table 6-676 for bit assignment.</td></tr>
+<tr><td><b>ExternalAxesBrakeRelease</b></td><td><a href="Structures-ExternalAxesFlags">ExternalAxesFlags</a></td><td align="center"></td><td>Defines which brake of the external robot axis must be released.<br>• TRUE: Open the brake of the axis.<br>• FALSE (default): Close the brake of the axis. See Table 6-698 for bit assignment.</td></tr>
 </table>
 
 <a id="openbrakeoutcmd"></a>
@@ -95,8 +95,8 @@ The names are the same in Structured Text and in Python (`MC_OpenBrakeFB().ParCm
 <table>
 <tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>Enabled</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>TRUE when "OpenBrake" is active.</td></tr>
-<tr><td><b>RobotAxesBrakeReleased</b></td><td><a href="Structures-RobotAxesFlags">RobotAxesFlags</a></td><td align="center">M</td><td>Indicates the brake release status of the main robot axes.<br>• TRUE: The brake of the axis is opened.<br>• FALSE: The brake of the axis is closed. See Table 6-735 for bit assignment</td></tr>
-<tr><td><b>ExternalAxesBrakeReleased</b></td><td><a href="Structures-ExternalAxesFlags">ExternalAxesFlags</a></td><td align="center"></td><td>Indicates the brake release status of the external robot axes.<br>• TRUE: The brake of the axis is opened.<br>• FALSE: The brake of the axis is closed/not supported See Table 6-735 for bit assignment</td></tr>
+<tr><td><b>RobotAxesBrakeReleased</b></td><td><a href="Structures-RobotAxesFlags">RobotAxesFlags</a></td><td align="center">M</td><td>Indicates the brake release status of the main robot axes.<br>• TRUE: The brake of the axis is opened.<br>• FALSE: The brake of the axis is closed. See Table 6-698 for bit assignment</td></tr>
+<tr><td><b>ExternalAxesBrakeReleased</b></td><td><a href="Structures-ExternalAxesFlags">ExternalAxesFlags</a></td><td align="center"></td><td>Indicates the brake release status of the external robot axes.<br>• TRUE: The brake of the axis is opened.<br>• FALSE: The brake of the axis is closed/not supported See Table 6-698 for bit assignment</td></tr>
 </table>
 
 <details><summary>Internal interface</summary>

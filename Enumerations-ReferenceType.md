@@ -18,4 +18,4 @@ In Python: `from srci.types import ReferenceType`, e.g. `ReferenceType.TOOL`.
 
 ---
 
-**More in [Types](Enumerations-Group-Type):** [AreaType](Enumerations-AreaType) · [AxesGroupParameterCmdEntries](Enumerations-AxesGroupParameterCmdEntries) · [CmdType](Enumerations-CmdType) · [ConveyorType](Enumerations-ConveyorType) · [DataType](Enumerations-DataType) · [MessageType](Enumerations-MessageType) · **ReferenceType** · [UnitType](Enumerations-UnitType)
+**More in [Types](Enumerations-Group-Type):** [AreaType](Enumerations-AreaType) · [AreaTypeEnum](Enumerations-AreaTypeEnum) · [AxesGroupParameterCmdEntries](Enumerations-AxesGroupParameterCmdEntries) · [CmdType](Enumerations-CmdType) · [ConveyorType](Enumerations-ConveyorType) · [DataType](Enumerations-DataType) · [MessageType](Enumerations-MessageType) · **ReferenceType** · [UnitType](Enumerations-UnitType)

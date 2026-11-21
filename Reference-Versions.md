@@ -12,7 +12,7 @@
 
 The PLC library and the Python client implement the same function blocks with the same behaviour.
 A Python client is generated from one library version and names it in its changelog; the client
-1.5.0 is generated from the library 1.5.5.0.
+1.5.0 is generated from the library 1.5.5.0, 1.5.1 from 1.5.6.0 and 1.5.2 from 1.5.7.0.
 
 Robots implement SRCI in different depths. What a robot offers is its **profile** (Core, Extended,
 Optional) plus the functions it reports in `RCSupportedFunctions` – see
@@ -23,6 +23,8 @@ robot does not report ends with `ERR_FUNCTION_NOT_SUPPORTED`.
 
 | Version | Date | Main content |
 |---|---|---|
+| 1.5.7.0 | 2026-11-15 | telegram layout of SafeReferencing and ReadSafeReferencePosition as the robot controllers send them |
+| 1.5.6.0 | 2026-11-14 | start values and behaviour checked against the specification V1.5.9 (about 30 corrections) |
 | 1.5.5.0 | 2026-11-10 | restart of the RobotTask when the robot is still initialized from an earlier connection; GroupJog reports an aborted jog as `CommandAborted` |
 | 1.5.4.0 | 2026-11-03 | four new blocks (`MC_MoveDirectCamFB`, `MC_ReadAnalogOutputFB`, `MC_ReadSafeReferencePositionFB`, `MC_SafeReferencingFB`); 40 corrections found with the validation against the SDK |
 | 1.5.3.0 | 2026-10-25 | server logs (`MC_CreateServerLogFB`, `MC_ReadServerLogFB`) |
@@ -41,6 +43,11 @@ behaviour.
 
 | Since | What changed |
 |---|---|
+| 1.5.7.0 | **SafeReferencing:** a reserved byte follows `ToolNo` (as the robot controllers expect); `ReadSafeReferencePosition` reads the external axes directly after J6, `ReadSafeReferencePositionRecvData.CartesianPositionExt` is removed. |
+| 1.5.6.0 | **Start values from the specification:** override of ChangeSpeedOverride and GroupJog 10 % (was 5 %); tool / frame / load number of the read blocks 1 (was 0); ReadActualPositionCyclic reads Cartesian and joint position by default (set the flag of an area you do not configure to FALSE); work area type BOX; superimposed dynamics and Write…Dynamics -1 (= do not change). |
+| 1.5.6.0 | **Checks:** `MoveTime` above 65.535 s, an invalid `DistanceLimit` of ReturnToPrimary and trigger modes of ReadActualTCPVelocity are refused; `ERR_AXESGROUP_CHANGED` when the `AxesGroup` changes while a block is busy. |
+| 1.5.6.0 | **RobotTask:** a refused write of the start-up synchronization is a warning, the start-up goes on; no false lifesign timeout after a short disable. |
+| 1.5.6.0 | **Renamed:** `TriggerCondition.START_POSITION_TCP_VELOCITY_ABSOLUTE` (was `…VELOCIT…`), error IDs with one name per value; `MoveAxesAbsoluteParCmd.ConfigMode` removed. |
 | 1.5.5.0 | **GroupJog:** when the robot aborts a jog, the block shows `CommandAborted` (before: nothing). |
 | 1.5.5.0 | **RobotTask:** if the robot is still initialized from an earlier connection, the RobotTask resets the interface and starts normally (before: it could hang). |
 | 1.5.4.0 | **Enable blocks:** `Enabled` falls in the same cycle as `Enable` (before: only after the answer of the robot). |
@@ -58,11 +65,8 @@ These points are known in the current version and will be corrected in a later o
 
 | | |
 |---|---|
-| F113 | A new rising edge of `Execute` while a motion block is `Busy` is ignored (no new command). |
-| F116 | `ERR_AXESGROUP_CHANGED` is not reported when the `AxesGroup` input changes while a block is busy. |
-| F117 | The default override of [MC_ChangeSpeedOverrideFB](FunctionBlocks-BasicMove-MC_ChangeSpeedOverrideFB) is 5 %; the specification names 10 %. Set it explicitly. |
-| F125 | The warning `WARN_CYCLIC_DATA_DISABLED_STILL_ACTIVE` is not reported. |
-| F126 | The default and reference dynamics start with 0.0 instead of "do not change"; set all values explicitly when you write them. |
+| F113 | A new rising edge of `Execute` while a motion block is `Busy` is ignored (no new command). This is intended: every command gets its own answer; use a second instance for a second command. |
+| F167 | [MC_FreeDriveFB](FunctionBlocks-Additional-MC_FreeDriveFB) runs in the primary sequence and aborts an interrupted motion; the specification wants the secondary sequence, which the robot controllers do not accept yet. |
 
 ## See also
 

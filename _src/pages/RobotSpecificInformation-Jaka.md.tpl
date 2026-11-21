@@ -34,7 +34,7 @@ Set `ParCfg.Com.TelegramLengthPlcToRob` and `TelegramLengthRobToPlc` to 256.
 
 | Setting | Value | Why |
 |---|---|---|
-| `ParCfg.Com.LifeSignTimeOut` | **500 ms** | after a rejected command the robot sends no LifeSign for about 200 ms; with 100 ms the connection was lost |
+| `ParCfg.Com.LifeSignTimeOut` | **500 ms** | after a rejected command the robot sends no LifeSign for about 200 ms; while the robot moves (e.g. jogging) the LifeSign pauses up to about 150 ms (firmware 3.3.15); with 100 ms the connection was lost |
 | `ParCfg.Rob.Parameter.WaitAtBlendingZone` | FALSE | required by this robot |
 | Synchronization of user data | off | needs functions outside the Core profile (e.g. reading work areas) |
 | `TurnMode` | `FREE` | `USE_TURN_NUMBER` and `SAME` are refused (`16#8E10`) |
@@ -111,6 +111,21 @@ commands work.
   `VelocityRate` 200 % is accepted.
 - **Write software limits during a motion** is answered with `16#F003` (not an SRCI code).
 - **Jog:** an undefined jog mode is not refused.
+- **Jog timing** (measured with TwinCAT Scope, PROFINET and PLC cycle 8 ms, JOG_FRAME): GroupJog is
+  `Enabled` about 200 ms after the start; the robot moves about 250 ms later. A tap shorter than about
+  200 ms moves nothing. After the jog bits are reset and GroupJog is disabled, the robot still
+  accelerates for about 100 ms and stops only about 0.5 s later: 75 mm at 50 % jog override, 25 mm at
+  20 %. Use a low jog override for positioning. To be clarified with JAKA how the jog is stopped.
+- **ChangeSpeedOverride** has no effect on GroupJog (JAKA SRCI manual); set the speed with the
+  `Override` of GroupJog.
+- **Cyclic data rate.** The robot writes new cyclic data (LifeSign, positions of
+  ReadActualPositionCyclic) every 16–24 ms at standstill and about every 40 ms while it moves, with
+  gaps of 96–104 ms and up to 152 ms when a jog ends. The positions therefore change in steps. A
+  `LifeSignTimeOut` of 100 ms leads to a LifeSign timeout (`16#80A5`) right after jogging – use
+  500 ms (see [Settings that matter](#settings-that-matter)). To be clarified with JAKA.
+- **After a restart of the PLC** the robot kept sending the telegram state `INITIALIZED` with a frozen
+  LifeSign and did not react to `RESET`; only a restart of the robot controller helped. To be clarified
+  with JAKA.
 
 ## Your results
 

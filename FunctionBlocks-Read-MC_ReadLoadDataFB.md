@@ -94,7 +94,7 @@ The names are the same in Structured Text and in Python (`MC_ReadLoadDataFB().Pa
 
 <table>
 <tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
-<tr><td><b>LoadNo</b></td><td><a href="Reference-ElementaryDataTypes">INT</a></td><td align="center">M</td><td>Load index<br>• -1: Currently used load on RC<br>• 0: Not possible to read<br>• 1 (default)..254: Load data</td></tr>
+<tr><td><b>LoadNo</b></td><td><a href="Reference-ElementaryDataTypes">INT</a><br>= <code>1</code></td><td align="center">M</td><td>Load index<br>• -1: Currently used load on RC<br>• 0: Not possible to read<br>• 1 (default)..254: Load data</td></tr>
 </table>
 
 <a id="readloaddataoutcmd"></a>

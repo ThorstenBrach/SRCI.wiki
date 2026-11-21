@@ -87,7 +87,7 @@ The names are the same in Structured Text and in Python (`MC_SetOperationModeFB(
 
 <table>
 <tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
-<tr><td><b>OperationMode</b></td><td><a href="Enumerations-OperationMode">OperationMode</a><br>= <code>T1_LOCAL</code>&nbsp;¹</td><td align="center">M</td><td>Limits for joints and external axes according to Table 6-180.</td></tr>
+<tr><td><b>OperationMode</b></td><td><a href="Enumerations-OperationMode">OperationMode</a><br>= <code>T1_LOCAL</code>&nbsp;¹</td><td align="center">M</td><td>Operation mode according to Table 6-211.</td></tr>
 </table>
 
 <a id="setoperationmodeoutcmd"></a>

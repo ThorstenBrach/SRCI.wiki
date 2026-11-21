@@ -91,7 +91,7 @@ The names are the same in Structured Text and in Python (`MC_ReadRobotDefaultDyn
 
 <table>
 <tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
-<tr><td><b>DynamicValues</b></td><td><a href="Structures-DefaultDynamics">DefaultDynamics</a></td><td align="center">M</td><td>Default dynamics values according to Table 6-148.</td></tr>
+<tr><td><b>DynamicValues</b></td><td><a href="Structures-DefaultDynamics">DefaultDynamics</a></td><td align="center">M</td><td>Default dynamics values according to Table 6-172.</td></tr>
 </table>
 
 <details><summary>Internal interface</summary>

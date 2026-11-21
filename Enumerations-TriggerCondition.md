@@ -19,7 +19,7 @@
 <tr><td>1</td><td><b>START_POSITION_DISTANCE_PERCENT</b></td><td>1: Distance in % of trajectory - point reference is start position</td></tr>
 <tr><td>2</td><td><b>START_POSITION_DISTANCE_ABSOLUTE</b></td><td>2: Distance in mm of trajectory - point reference is start position</td></tr>
 <tr><td>3</td><td><b>START_POSITION_TCP_VELOCITY_PERCENT</b></td><td>3: TCP velocity in % of reference velocity - point reference is start position</td></tr>
-<tr><td>4</td><td><b>START_POSITION_TCP_VELOCIT_ABSOLUTE</b></td><td>4: TCP velocity in mm/s - point reference is start position</td></tr>
+<tr><td>4</td><td><b>START_POSITION_TCP_VELOCITY_ABSOLUTE</b></td><td>4: TCP velocity in mm/s - point reference is start position</td></tr>
 <tr><td>5</td><td><b>START_POSITION_TIME_MS</b></td><td>5: Time in ms - point reference is start position</td></tr>
 </table>
 

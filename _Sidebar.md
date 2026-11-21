@@ -477,9 +477,10 @@
 
 </details>
 
-<details><summary>Types (8)</summary>
+<details><summary>Types (9)</summary>
 
 - [AreaType](Enumerations-AreaType)
+- [AreaTypeEnum](Enumerations-AreaTypeEnum)
 - [AxesGroupParameterCmdEntries](Enumerations-AxesGroupParameterCmdEntries)
 - [CmdType](Enumerations-CmdType)
 - [ConveyorType](Enumerations-ConveyorType)

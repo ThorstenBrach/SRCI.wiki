@@ -96,7 +96,7 @@ The names are the same in Structured Text and in Python (`MC_WriteRobotReference
 
 <table>
 <tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
-<tr><td><b>DynamicValues</b></td><td><a href="Structures-ReferenceDynamics">ReferenceDynamics</a></td><td align="center">M</td><td>Reference dynamics values according TO Table 6-134.</td></tr>
+<tr><td><b>DynamicValues</b></td><td><a href="Structures-ReferenceDynamics">ReferenceDynamics</a><br>= <code>(VelocityReference := -1.0, AccelerationReference := -1.0, DecelerationReference := -1.0, JerkReference := -1.0)</code></td><td align="center">M</td><td>Reference dynamics values according TO Table 6-158.</td></tr>
 </table>
 
 <a id="writerobotreferencedynamicsoutcmd"></a>
@@ -105,7 +105,7 @@ The names are the same in Structured Text and in Python (`MC_WriteRobotReference
 
 <table>
 <tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
-<tr><td><b>ReferenceDynamicValues</b></td><td><a href="Structures-ReferenceDynamics">ReferenceDynamics</a></td><td align="center"></td><td>Commanded reference dynamics values according to Table 6-134</td></tr>
+<tr><td><b>ReferenceDynamicValues</b></td><td><a href="Structures-ReferenceDynamics">ReferenceDynamics</a></td><td align="center"></td><td>Commanded reference dynamics values according to Table 6-158</td></tr>
 </table>
 
 <details><summary>Internal interface</summary>

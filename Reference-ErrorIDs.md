@@ -121,8 +121,6 @@ meaning as `16#80A1` … `16#80AD`.
 <tr><td rowspan="2"><code>16#8003</code></td><td colspan="2"><code>ERR_ACYCLIC_AREA_TO_SMALL_ROB_TO_PLC</code></td></tr>
 <tr><td><i>Client:</i> Acyclic area server to client too small.</td><td>The telegram is too short for the responses (robot to PLC). Use a longer telegram on both sides.</td></tr>
 <tr><td rowspan="2"><code>16#8004</code></td><td colspan="2"><code>ERR_LIFESIGN_TIMEOUT_0x8004</code></td></tr>
-<tr><td>Lifesign timeout.</td><td>No new LifeSign in time. Check the cycle time of the PLC task and increase <code>LifeSignTimeOut</code> (some robots pause it after an error); check the fieldbus.</td></tr>
-<tr><td rowspan="2"><code>16#8004</code></td><td colspan="2"><code>ERR_LIFESIGN_TIMEOUT_0x8005</code></td></tr>
 <tr><td><i>Client:</i> Lifesign timeout.</td><td>No new LifeSign in time. Check the cycle time of the PLC task and increase <code>LifeSignTimeOut</code> (some robots pause it after an error); check the fieldbus.</td></tr>
 <tr><td rowspan="2"><code>16#8005</code></td><td colspan="2"><code>ERR_TELEGRAM_SEQ_TIMEOUT_0x8005</code></td></tr>
 <tr><td><i>Client:</i> Telegram sequence timeout.</td><td>A multi-part telegram was not completed in time. Check the cycle time and the fieldbus.</td></tr>
@@ -149,8 +147,6 @@ meaning as `16#80A1` … `16#80AD`.
 <tr><td rowspan="2"><code>16#80A7</code></td><td colspan="2"><code>ERR_INTERFACE_WAS_RESET_AFTER_INIT_0x80A7</code></td></tr>
 <tr><td><i>Client:</i> The robot interface was reset after being initialized.</td><td>The interface lost its initialization (e.g. the robot was restarted). Reset <code>Enable</code> of the RobotTask and set it again; the message log may tell the reason.</td></tr>
 <tr><td rowspan="2"><code>16#80A8</code></td><td colspan="2"><code>ERR_TELEGRAM_SEQ_TIMEOUT_0x80A8</code></td></tr>
-<tr><td>Telegram seq timeout.</td><td>A multi-part telegram was not completed in time. Check the cycle time and the fieldbus.</td></tr>
-<tr><td rowspan="2"><code>16#80A8</code></td><td colspan="2"><code>ERR_TELEGRAM_SEQ_TIMEOUT_0x80A8_0x80A8</code></td></tr>
 <tr><td><i>Client:</i> Telegram sequence timeout.</td><td>A multi-part telegram was not completed in time. Check the cycle time and the fieldbus.</td></tr>
 <tr><td rowspan="2"><code>16#80A9</code></td><td colspan="2"><code>ERR_TELEGRAM_NO_CHANGED_AFTER_INIT_0x80A9</code></td></tr>
 <tr><td><i>Client:</i> The telegram number changed after initialization.</td><td>The telegram configuration (number, two sequences) is invalid or not supported by the other side. Configure both sides the same way and reinitialize.</td></tr>

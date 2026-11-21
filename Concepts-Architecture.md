@@ -208,8 +208,8 @@ their own pair. The order "blocks first, RobotTask last" lets a command started 
 out in the telegram of the same cycle; the other order costs one cycle.
 
 The specification wants a block to report `ERR_AXESGROUP_CHANGED` (`16#8614`) when one instance is
-called with a different `AxesGroup` than before. Library 1.5.5.0 does not report this (known issue
-F116, open): use one block instance per robot and never switch its `AxesGroup`.
+called with a different `AxesGroup` while it is busy. The library reports this since 1.5.6.0;
+still use one block instance per robot and never switch its `AxesGroup`.
 
 ## Typical mistakes
 

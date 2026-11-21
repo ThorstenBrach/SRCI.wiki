@@ -95,7 +95,7 @@ The names are the same in Structured Text and in Python (`MC_ReadFrameDataFB().P
 
 <table>
 <tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
-<tr><td><b>FrameNo</b></td><td><a href="Reference-ElementaryDataTypes">INT</a></td><td align="center">M</td><td>Frame index<br>• -1: Currently used frame on RC<br>• 0: WCS<br>• 1 (default)..254: UCS (User frames)</td></tr>
+<tr><td><b>FrameNo</b></td><td><a href="Reference-ElementaryDataTypes">INT</a><br>= <code>1</code></td><td align="center">M</td><td>Frame index<br>• -1: Currently used frame on RC<br>• 0: WCS<br>• 1 (default)..254: UCS (User frames)</td></tr>
 </table>
 
 <a id="readframedataoutcmd"></a>

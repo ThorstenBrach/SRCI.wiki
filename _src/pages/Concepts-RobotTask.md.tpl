@@ -294,8 +294,8 @@ not stop with an error.
   step and is not compared.
 - `Synchronized` is TRUE when no selected data set is out of step.
 - The `…Synchronizing` flags in `UserData` show that the RobotTask writes the PLC entries of this
-  data set to the robot at the start-up. In library 1.5.5.0 the flag stays TRUE after this write;
-  use `Synchronized` to know that the data are in step.
+  data set to the robot at the start-up; they are reset when this write is done (up to library
+  1.5.5.0 they stayed TRUE). Use `Synchronized` to know that the data are in step.
 
 ### Choosing the modes
 

@@ -63,7 +63,7 @@ The names are the same in Structured Text and in Python (`MC_WriteWorkAreaFB().P
 <tr><td><b>Name</b></td><td><a href="Reference-ElementaryDataTypes">STRING(80)</a></td><td align="center">M</td><td>User defined command name</td></tr>
 <tr><td><b>ExecMode</b></td><td><a href="Enumerations-ExecutionMode">ExecutionMode</a><br>= <code>PARALLEL</code></td><td align="center"></td><td>Execution Mode</td></tr>
 <tr><td><b>Priority</b></td><td><a href="Enumerations-PriorityLevel">PriorityLevel</a><br>= <code>NORMAL</code></td><td align="center"></td><td>Priority</td></tr>
-<tr><td><b>ProcessingMode</b></td><td><a href="Enumerations-ProcessingMode">ProcessingMode</a><br>= <code>BUFFERED</code>&nbsp;¹</td><td align="center"></td><td>Processing Mode</td></tr>
+<tr><td><b>ProcessingMode</b></td><td><a href="Enumerations-ProcessingMode">ProcessingMode</a><br>= <code>PARALLEL</code></td><td align="center"></td><td>Processing Mode</td></tr>
 <tr><td><b>ParCmd</b></td><td><a href="FunctionBlocks-WorkAreas-MC_WriteWorkAreaFB#writeworkareaparcmd">WriteWorkAreaParCmd</a></td><td align="center"></td><td>Parameters of the command, see <a href="#writeworkareaparcmd">ParCmd</a></td></tr>
 </table>
 

@@ -59,7 +59,7 @@ version, the return values of the internal functions and a few limits. They cann
 <table>
 <tr><th width="260">Name</th><th width="150">Type</th><th width="150">Value</th><th width="202">Description</th></tr>
 <tr><td><b>SRCIVersion</b></td><td><a href="Structures-VersionStruct">VersionStruct</a></td><td><code>(MajorVersion := 1, MinorVersion := 5, PatchVersion := 0)</code></td><td>Version of SRCI specification Bit 0-4 : Minor version = Features (0..31) Bit 5-7 : Major version = Breaking change (0..07)</td></tr>
-<tr><td><b>PLCLibraryVersion</b></td><td><a href="Structures-VersionStruct">VersionStruct</a></td><td><code>(MajorVersion := 1, MinorVersion := 5, PatchVersion := 4)</code></td><td>Version of the PLC library</td></tr>
+<tr><td><b>PLCLibraryVersion</b></td><td><a href="Structures-VersionStruct">VersionStruct</a></td><td><code>(MajorVersion := 1, MinorVersion := 5, PatchVersion := 7)</code></td><td>Version of the PLC library</td></tr>
 <tr><td><b>AXES_GROUP_ID_MIN</b></td><td><a href="Reference-ElementaryDataTypes">BYTE</a></td><td><code>0</code></td><td>Minimal axes group ID</td></tr>
 <tr><td><b>AXES_GROUP_ID_MAX</b></td><td><a href="Reference-ElementaryDataTypes">BYTE</a></td><td><code>15</code></td><td>Maximal axes groups ID</td></tr>
 <tr><td><b>OK</b></td><td><a href="Reference-ElementaryDataTypes">DINT</a></td><td><code>0</code></td><td>OK = 0</td></tr>
@@ -72,6 +72,7 @@ version, the return values of the internal functions and a few limits. They cann
 <tr><td><b>BUFFER_CMD</b></td><td><a href="Reference-ElementaryDataTypes">UDINT</a></td><td><code>2</code></td><td>Buffered command</td></tr>
 <tr><td><b>MAX_ADD_TEXT_LENGTH</b></td><td><a href="Reference-ElementaryDataTypes">DINT</a></td><td><code>40</code></td><td>Maximal length of additional text</td></tr>
 <tr><td><b>SERVER_LOG_CONTENT_MAX</b></td><td><a href="Reference-ElementaryDataTypes">DINT</a></td><td><code>179</code></td><td>spec table 6-124: 187)</td></tr>
+<tr><td><b>CYCLIC_SUB_PROGRAM_DATA_MAX</b></td><td><a href="Reference-ElementaryDataTypes">DINT</a></td><td><code>25</code></td><td>Upper index of the cyclic sub program data: 26 bytes (spec table 5-88, 6-711)</td></tr>
 </table>
 
 ## Defines

@@ -91,7 +91,7 @@ The names are the same in Structured Text and in Python (`MC_WriteRobotSWLimitsF
 
 <table>
 <tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
-<tr><td><b>LimitValues</b></td><td><a href="Structures-SWLimits">SWLimits</a></td><td align="center">M</td><td>Limits for joints and external axes according to Table 6-180.</td></tr>
+<tr><td><b>LimitValues</b></td><td><a href="Structures-SWLimits">SWLimits</a></td><td align="center">M</td><td>Limits for joints and external axes according to Table 6-204.</td></tr>
 <tr><td><b>ResetToFactoryDefaults</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Reset limits to RC specific factory settings</td></tr>
 </table>
 

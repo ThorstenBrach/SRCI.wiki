@@ -90,7 +90,7 @@ The names are the same in Structured Text and in Python (`MC_ChangeSpeedOverride
 
 <table>
 <tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
-<tr><td><b>Override</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a><br>= <code>5</code></td><td align="center">M</td><td>Set value for override<br>• 0% No movement of the robot<br>• 10% default<br>• ≤100%: use input parameter value</td></tr>
+<tr><td><b>Override</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a><br>= <code>10.0</code></td><td align="center">M</td><td>Set value for override<br>• 0% No movement of the robot<br>• 10% default<br>• ≤100%: use input parameter value</td></tr>
 </table>
 
 <a id="changespeedoverrideoutcmd"></a>

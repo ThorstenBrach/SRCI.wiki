@@ -92,7 +92,7 @@ The names are the same in Structured Text and in Python (`MC_ReadRobotSWLimitsFB
 
 <table>
 <tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
-<tr><td><b>LimitValues</b></td><td><a href="Structures-SWLimits">SWLimits</a></td><td align="center">M</td><td>DLimits for joints and external axes according to Table 6-173.</td></tr>
+<tr><td><b>LimitValues</b></td><td><a href="Structures-SWLimits">SWLimits</a></td><td align="center">M</td><td>DLimits for joints and external axes according to Table 6-197.</td></tr>
 <tr><td><b>DataChanged</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>The limits were changed on the RC since the last synchronization (ST-FIX F32: byte 106 of the response)</td></tr>
 </table>
 

@@ -104,7 +104,7 @@ The names are the same in Structured Text and in Python (`MC_ReadMessagesFB().Pa
 <tr><td><b>NumberOfActiveWarnings</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center"></td><td>Number if pending warnings in RC</td></tr>
 <tr><td><b>Timestamp</b></td><td><a href="Structures-IEC_TIMESTAMP">IEC_TIMESTAMP</a></td><td align="center"></td><td>Timestamp</td></tr>
 <tr><td><b>MsgType</b></td><td><a href="Enumerations-MessageType">MessageType</a></td><td align="center"></td><td>Message Type</td></tr>
-<tr><td><b>Severity</b></td><td><a href="Enumerations-Severity">Severity</a></td><td align="center"></td><td>Severity of returned message according to .Table 5-47.</td></tr>
+<tr><td><b>Severity</b></td><td><a href="Enumerations-Severity">Severity</a></td><td align="center"></td><td>Severity of returned message according to .Table 5-49.</td></tr>
 <tr><td><b>ErrorCode</b></td><td><a href="Reference-ElementaryDataTypes">DWORD</a></td><td align="center"></td><td>ErrorCode</td></tr>
 <tr><td><b>Text</b></td><td><a href="Reference-ElementaryDataTypes">STRING(255)</a></td><td align="center"></td><td>Test</td></tr>
 </table>

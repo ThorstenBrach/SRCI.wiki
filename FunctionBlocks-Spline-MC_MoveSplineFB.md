@@ -99,7 +99,7 @@ The names are the same in Structured Text and in Python (`MC_MoveSplineFB().ParC
 <tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>SplineID</b></td><td><a href="Reference-ElementaryDataTypes">SINT</a></td><td align="center">M</td><td>Index of the spline data set, on which the spline trajectory is based</td></tr>
 <tr><td><b>BlendingMode</b></td><td><a href="Enumerations-BlendingMode">BlendingMode</a><br>= <code>EXACT_STOP</code>&nbsp;¹</td><td align="center">M</td><td>Parameter which determines the transition behavior at the end of the movement to be sent to the next command. The user can choose a transition type between exact stop and different blend possibilities.</td></tr>
-<tr><td><b>BlendingParameter</b></td><td>ARRAY[0..1] OF<br><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Additional parameter for the blending mode, to define i.e. velocity limit (%) or blending radius<br>• &#91;0]: default 10<br>• &#91;1]: default 0</td></tr>
+<tr><td><b>BlendingParameter</b></td><td>ARRAY[0..1] OF<br><a href="Reference-ElementaryDataTypes">REAL</a><br>= <code>[10, 0]</code></td><td align="center"></td><td>Additional parameter for the blending mode, to define i.e. velocity limit (%) or blending radius<br>• &#91;0]: default 10<br>• &#91;1]: default 0</td></tr>
 <tr><td><b>MoveTime</b></td><td><a href="Reference-ElementaryDataTypes">TIME</a></td><td align="center"></td><td>Parameter is used if it is greater than 0 (default):<br>• Velocity input is ignored<br>• Parameter defines the time for the movement to reach the target position Error is sent by the RC, if the time cannot be kept.</td></tr>
 </table>
 

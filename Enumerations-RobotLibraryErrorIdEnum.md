@@ -41,7 +41,7 @@
 <tr><td>16#AB</td><td><b>ERR_TELEGRAM_NUMBER_INVALID_0xAB</b></td><td>Telegram number is invalid. E.g. TwoSequences is only activated in one direction</td></tr>
 <tr><td>16#AC</td><td><b>ERR_TELEGRAM_NUMBER_NOT_SUPPORTED_0xAC</b></td><td>Telegram Number is not supported</td></tr>
 <tr><td>16#AD</td><td><b>ERR_SERVER_CONNECTION_LOST_0xAD</b></td><td>Server Connection to the communication partner was lost</td></tr>
-<tr><td>16#8401</td><td><b>ERR_VELOCITY_INVALID</b></td><td>Table 5-96: Telegram and Initialization State Initialization may fail due to several reasons, described in the following table. T he failure is signaled using the telegram state byte. 7.1 Table "A" – Command ErrorIDs If an error related to the execution of a function block occurs, the function block returns an ErrorID to specify the error. The errors are stored in the PLC message buffer and are displayed on the function block outputs. In the PLC message buffer, they are dynamically arranged by the client to be displayed as follows: &lt;Origin&gt; &lt;MessageType&gt; &lt;Command name&gt; &lt;Description&gt; More information about the general message handling mechanism can be found in 5.5.11 Diagnostics. The following table gives an overview over the existing ErrorIDs reported by commands and the corresponding description.<br>• ----------------------------------------------------- CLIENT ErrorIDs<br>• ----------------------------------------------------- Client Specified Velocity not valid Commands using the parameter "Velocity"</td></tr>
+<tr><td>16#8401</td><td><b>ERR_VELOCITY_INVALID</b></td><td>Table 5-103: Telegram and Initialization State Initialization may fail due to several reasons, described in the following table. T he failure is signaled using the telegram state byte. 7.1 Table "A" – Command ErrorIDs If an error related to the execution of a function block occurs, the function block returns an ErrorID to specify the error. The errors are stored in the PLC message buffer and are displayed on the function block outputs. In the PLC message buffer, they are dynamically arranged by the client to be displayed as follows: &lt;Origin&gt; &lt;MessageType&gt; &lt;Command name&gt; &lt;Description&gt; More information about the general message handling mechanism can be found in 5.5.11 Diagnostics. The following table gives an overview over the existing ErrorIDs reported by commands and the corresponding description.<br>• ----------------------------------------------------- CLIENT ErrorIDs<br>• ----------------------------------------------------- Client Specified Velocity not valid Commands using the parameter "Velocity"</td></tr>
 <tr><td>16#8402</td><td><b>ERR_ACCELERATION_INVALID</b></td><td>Client Specified Acceleration not valid Commands using the parameter "Acceleration"</td></tr>
 <tr><td>16#8403</td><td><b>ERR_DECELERATION_INVALID</b></td><td>Client Specified Deceleration not valid Commands using the parameter "Deceleration"</td></tr>
 <tr><td>16#8404</td><td><b>ERR_JERK_INVALID</b></td><td>Client Specified Jerk not valid Commands using the parameter "Jerk"</td></tr>
@@ -269,7 +269,7 @@
 <tr><td>16#8001</td><td><b>ERR_WRONG_TELEGRAM_STATE</b></td><td>7.2 Table "B" – RI ErrorIDs RI errors can occur on the PLC as well as on the RC. In the event of an RI error on the PLC, the corresponding ErrorID is written to the PLC message buffer independent of the function call "ReadMessages". In the event of an RI error on the RC, the ErrorID is transmitted via the function block "ReadMessages" and is also stored in PLC message buffer. In the PLC message buffer, they are dynamically arranged by the client to be displayed as follows: &lt;Origin&gt; &lt;MessageType&gt; &lt;Description&gt; More information about the general message handling mechanism can be found in 5.5.11 Diagnostics. The following table gives an overview over the existing "ErrorIDs" reported via RI errors and the corresponding description.<br>• ----------------------------------------------------- Client ErrorIDs<br>• ----------------------------------------------------- Client Wrong Telegram State (Two Sequences not in both directions active)</td></tr>
 <tr><td>16#8002</td><td><b>ERR_ACYCLIC_AREA_TO_SMALL_PLC_TO_ROB</b></td><td>Client Acyclic area client to server too small</td></tr>
 <tr><td>16#8003</td><td><b>ERR_ACYCLIC_AREA_TO_SMALL_ROB_TO_PLC</b></td><td>Client Acyclic area server to client too small</td></tr>
-<tr><td>16#8004</td><td><b>ERR_LIFESIGN_TIMEOUT_0x8005</b></td><td>Client Lifesign timeout</td></tr>
+<tr><td>16#8004</td><td><b>ERR_LIFESIGN_TIMEOUT_0x8004</b></td><td>Client Lifesign timeout</td></tr>
 <tr><td>16#8005</td><td><b>ERR_TELEGRAM_SEQ_TIMEOUT_0x8005</b></td><td>Client Telegram sequence timeout</td></tr>
 <tr><td>16#8007</td><td><b>ERR_AXESGROUP_INVALID</b></td><td>Client Assigned AxesGroup not valid</td></tr>
 <tr><td>16#8008</td><td><b>ERR_PERIPHERY_INVALID</b></td><td>Client Assigned periphery not valid</td></tr>
@@ -282,7 +282,7 @@
 <tr><td>16#80A5</td><td><b>ERR_LIFESIGN_TIMEOUT_0x80A5</b></td><td>Client Lifesign timeout</td></tr>
 <tr><td>16#80A6</td><td><b>ERR_CYCLIC_DATA_TOO_LARGE_0x80A6</b></td><td>Client The selected optional cyclic data does not fit in the given telegram size</td></tr>
 <tr><td>16#80A7</td><td><b>ERR_INTERFACE_WAS_RESET_AFTER_INIT_0x80A7</b></td><td>Client The robot interface was reset after being initialized</td></tr>
-<tr><td>16#80A8</td><td><b>ERR_TELEGRAM_SEQ_TIMEOUT_0x80A8_0x80A8</b></td><td>Client Telegram sequence timeout</td></tr>
+<tr><td>16#80A8</td><td><b>ERR_TELEGRAM_SEQ_TIMEOUT_0x80A8</b></td><td>Client Telegram sequence timeout</td></tr>
 <tr><td>16#80A9</td><td><b>ERR_TELEGRAM_NO_CHANGED_AFTER_INIT_0x80A9</b></td><td>Client The telegram number changed after initialization</td></tr>
 <tr><td>16#80AA</td><td><b>ERR_AXESGROUP_ID_INVALID_0x80AA</b></td><td>Client Error: Invalid AxesGroupID</td></tr>
 <tr><td>16#80AB</td><td><b>ERR_TELEGRAM_NUMBER_INVALID_0x80AB</b></td><td>Client Telegram number is invalid. E.g. TwoSequences is only activated in one direction</td></tr>
@@ -322,8 +322,6 @@
 <tr><td>16#8D96</td><td><b>ERR_INVALID_PARAM_SERVER_LOG_START_LINE_UNKNOWN</b></td><td>ST-FIX F75: table 7-1 (missing in the library)</td></tr>
 <tr><td>16#8D97</td><td><b>ERR_INVALID_PARAM_SERVER_LOG_CONTEXT_FILTER_UNKNOWN</b></td><td>ST-FIX F75: table 7-1 (missing in the library)</td></tr>
 <tr><td>16#8D98</td><td><b>ERR_INVALID_PARAM_CIRCMODE_UNKNOWN</b></td><td>ST-FIX F75: table 7-1 (missing in the library)</td></tr>
-<tr><td>16#8004</td><td><b>ERR_LIFESIGN_TIMEOUT_0x8004</b></td><td>ST-FIX F75: name with the correct value (alias)</td></tr>
-<tr><td>16#80A8</td><td><b>ERR_TELEGRAM_SEQ_TIMEOUT_0x80A8</b></td><td>ST-FIX F75: name with the correct value (alias)</td></tr>
 </table>
 
 In Python: `from srci.types import RobotLibraryErrorIdEnum`, e.g. `RobotLibraryErrorIdEnum.NO_ERROR`.

@@ -95,7 +95,7 @@ The names are the same in Structured Text and in Python (`MC_ReadToolDataFB().Pa
 
 <table>
 <tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
-<tr><td><b>ToolNo</b></td><td><a href="Reference-ElementaryDataTypes">INT</a></td><td align="center">M</td><td>Tool index<br>• -1: Currently used tool on RC<br>• 0: Flange -  Not possible to change<br>• 1 (default)..254: Tool Frame</td></tr>
+<tr><td><b>ToolNo</b></td><td><a href="Reference-ElementaryDataTypes">INT</a><br>= <code>1</code></td><td align="center">M</td><td>Tool index<br>• -1: Currently used tool on RC<br>• 0: Flange -  Not possible to change<br>• 1 (default)..254: Tool Frame</td></tr>
 </table>
 
 <a id="readtooldataoutcmd"></a>

@@ -98,7 +98,7 @@ The names are the same in Structured Text and in Python (`MC_ActivateConveyorTra
 
 <table>
 <tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
-<tr><td><b>ConveyorNo</b></td><td><a href="Reference-ElementaryDataTypes">SINT</a></td><td align="center">M</td><td>Index of assigned conveyor</td></tr>
+<tr><td><b>ConveyorNo</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center">M</td><td>Index of assigned conveyor</td></tr>
 <tr><td><b>ConnectionMode</b></td><td><a href="Enumerations-ConnectionMode">ConnectionMode</a><br>= <code>RC_CONNECTED</code>&nbsp;¹</td><td align="center">M</td><td>Specifies encoder connection setup (at least one option must be supported)</td></tr>
 <tr><td><b>PLCEncoderValue</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center">M</td><td>Relates to "ConnectionMode" 1 – "PLC connected": Value of the encoder connected to the conveyor belt</td></tr>
 </table>
@@ -109,7 +109,7 @@ The names are the same in Structured Text and in Python (`MC_ActivateConveyorTra
 
 <table>
 <tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
-<tr><td><b>TrackingStatus</b></td><td><a href="Structures-TrackingStatus">TrackingStatus</a></td><td align="center"></td><td>Current status of "ConveyorTracking" according to Table 6-432</td></tr>
+<tr><td><b>TrackingStatus</b></td><td><a href="Structures-TrackingStatus">TrackingStatus</a></td><td align="center"></td><td>Current status of "ConveyorTracking" according to Table 6-454</td></tr>
 <tr><td><b>RCEncoderValue</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center">M</td><td>Relates to "ConnectionMode" 1 – "RC connected": Traveled distance of assigned conveyor since ConveyorTracking has been activated (offset)</td></tr>
 </table>
 

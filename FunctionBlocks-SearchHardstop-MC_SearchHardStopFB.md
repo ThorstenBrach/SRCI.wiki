@@ -108,7 +108,7 @@ The names are the same in Structured Text and in Python (`MC_SearchHardStopFB().
 <tr><td><b>ToolNo</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center"></td><td>Index of tool<br>• 0: Flange (default)<br>• 1..254: Tool frames</td></tr>
 <tr><td><b>FrameNo</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center"></td><td>Index of frame<br>• 0: WCS (default)<br>• 1..254: User frames</td></tr>
 <tr><td><b>OriMode</b></td><td><a href="Enumerations-OriMode">OriMode</a><br>= <code>LINEAR_INTERPOLATED</code>&nbsp;¹</td><td align="center">M</td><td>Parameter to describe how the orientation axes (RX, RY, RZ) will be interpolated during the movement</td></tr>
-<tr><td><b>ConfigMode</b></td><td><a href="Structures-ArmConfigParameter">ArmConfigParameter</a></td><td align="center"></td><td>Defines the usage of the config byte inside the position according to Table 6-238</td></tr>
+<tr><td><b>ConfigMode</b></td><td><a href="Structures-ArmConfigParameter">ArmConfigParameter</a></td><td align="center"></td><td>Defines the usage of the config byte inside the position according to Table 6-425</td></tr>
 <tr><td><b>TurnMode</b></td><td><a href="Enumerations-TurnMode">TurnMode</a><br>= <code>USE_TURN_NUMBER</code>&nbsp;¹</td><td align="center"></td><td>Defines the usage of the TurnNumber byte inside the position.</td></tr>
 <tr><td><b>Manipulation</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Set TRUE to allow manipulation of this move command through superimposing functions. For more information see chapter 5.5.9.5</td></tr>
 </table>

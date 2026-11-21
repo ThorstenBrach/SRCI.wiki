@@ -97,7 +97,7 @@ The names are the same in Structured Text and in Python (`MC_WriteRobotDefaultDy
 
 <table>
 <tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
-<tr><td><b>DynamicValues</b></td><td><a href="Structures-DefaultDynamics">DefaultDynamics</a></td><td align="center">M</td><td>Default dynamics values according to Table 6-141.</td></tr>
+<tr><td><b>DynamicValues</b></td><td><a href="Structures-DefaultDynamics">DefaultDynamics</a><br>= <code>(VelocityRate := -1.0, AccelerationRate := -1.0, DecelerationRate := -1.0, JerkRate := -1.0)</code></td><td align="center">M</td><td>Default dynamics values according to Table 6-165.</td></tr>
 </table>
 
 <a id="writerobotdefaultdynamicsoutcmd"></a>
@@ -106,7 +106,7 @@ The names are the same in Structured Text and in Python (`MC_WriteRobotDefaultDy
 
 <table>
 <tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
-<tr><td><b>DefaultDynamicValues</b></td><td><a href="Structures-DefaultDynamics">DefaultDynamics</a></td><td align="center">M</td><td>Commanded dynamics values according to Table 6-141.</td></tr>
+<tr><td><b>DefaultDynamicValues</b></td><td><a href="Structures-DefaultDynamics">DefaultDynamics</a></td><td align="center">M</td><td>Commanded dynamics values according to Table 6-165.</td></tr>
 </table>
 
 <details><summary>Internal interface</summary>

@@ -18,9 +18,9 @@
 <tr><td><b>Ry</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a><br>= <code>0</code></td><td align="center"></td><td>Ry value &#91;°]</td></tr>
 <tr><td><b>Rz</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a><br>= <code>0</code></td><td align="center"></td><td>Rz value &#91;°]</td></tr>
 <tr><td><b>Mass</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a><br>= <code>0</code></td><td align="center"></td><td>The mass of the tool and workpiece being gripped. &#91;kg]</td></tr>
-<tr><td><b>Ix</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a><br>= <code>0</code></td><td align="center"></td><td>The moment of inertia of the load around the resulting inertia X-Axis &#91;kg/m²]</td></tr>
-<tr><td><b>Iy</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a><br>= <code>0</code></td><td align="center"></td><td>The moment of inertia of the load around the resulting inertia y-axis &#91;kg/m²]</td></tr>
-<tr><td><b>Iz</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a><br>= <code>0</code></td><td align="center"></td><td>The moment of inertia of the load around the resulting inertia z-axis &#91;kg/m²]</td></tr>
+<tr><td><b>Ix</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a><br>= <code>0</code></td><td align="center"></td><td>The moment of inertia of the load around the resulting inertia X-Axis &#91;kg·m²] (ST-FIX F176: the spec writes kg/m²)</td></tr>
+<tr><td><b>Iy</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a><br>= <code>0</code></td><td align="center"></td><td>The moment of inertia of the load around the resulting inertia y-axis &#91;kg·m²] (ST-FIX F176: the spec writes kg/m²)</td></tr>
+<tr><td><b>Iz</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a><br>= <code>0</code></td><td align="center"></td><td>The moment of inertia of the load around the resulting inertia z-axis &#91;kg·m²] (ST-FIX F176: the spec writes kg/m²)</td></tr>
 </table>
 
 ---

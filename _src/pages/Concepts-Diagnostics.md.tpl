@@ -106,9 +106,9 @@ array of {{type AlarmMessage}}, **newest first**: index 0 is the latest message,
 | `ParCfg.Rob.Parameter.MessageLevel` | sent to the robot at start-up; the robot does not send messages below it. `DEBUG` can produce very many messages |
 | `LogLevel` input of the RobotTask (default `INFO`) | the library stores only messages at or above it; `DEACTIVATE` stores none. It also filters the system log, and it is sent to the robot as the level of its server log |
 
-Keep `LogLevel` at `INFO` (or `DEBUG` while you search for a problem). With `WARNING` or `ERROR`,
-library 1.5.5.0 also drops the block messages of exactly that severity: a block warning is stored
-only with `LogLevel` below `WARNING`, a block error only below `ERROR`.
+Keep `LogLevel` at `INFO` (or `DEBUG` while you search for a problem). With `WARNING` or `ERROR`
+only messages of at least that severity are stored. (Up to library 1.5.5.0 the block messages of
+exactly that severity were dropped as well.)
 
 **When the buffer is full**, a new message pushes out the oldest message with the lowest severity
 that is below the new one - so warnings make room for errors, and errors are kept longest. If all

@@ -133,10 +133,9 @@ tool for a slow test run or a "reduce speed" button.
   the test environment, for example, starts with 5 %.
 
 > [!NOTE]
-> The start value of `ParCmd.Override` of {{fb MC_ChangeSpeedOverrideFB}} is **5 %**, while the
-> specification names 10 % as the default (open finding F117). The same start value of 5 % is used
-> by `ParCmd.Override` of {{fb MC_GroupJogFB}}. Always set the value explicitly, and set the
-> override you want once the RobotTask is initialized.
+> The start value of `ParCmd.Override` of {{fb MC_ChangeSpeedOverrideFB}} and of
+> {{fb MC_GroupJogFB}} is **10 %**, the default of the specification (up to library 1.5.5.0 it was
+> 5 %). Set the override you want explicitly once the RobotTask is initialized.
 
 ## AbortingMode: append or replace
 
@@ -383,7 +382,7 @@ client.wait_done(second)
 
 | Symptom | Cause | Remedy |
 |---|---|---|
-| The robot moves very slowly | override still at its start value (5 %), or low default dynamics | set the override; read the default dynamics |
+| The robot moves very slowly | override still at its start value (10 %), or low default dynamics | set the override; read the default dynamics |
 | The robot stops at every corner | the next motion was sent too late, or `EXACT_STOP` | start the next block before `Done`; check `BlendingMode` and `WaitForNrOfCmd` |
 | Motion refused with `16#8E05`, `16#8E08`, `16#8E09`, `16#8E10` | a mode the robot does not offer | use the values listed on the vendor page |
 | Robot moves to an unexpected arm pose | `FREE`, or a calculated target with `USE_CONFIG` | taught positions with `USE_CONFIG`, else `SAME` |

@@ -18,4 +18,4 @@ In Python: `from srci.types import UnitType`, e.g. `UnitType.VOLT`.
 
 ---
 
-**More in [Types](Enumerations-Group-Type):** [AreaType](Enumerations-AreaType) · [AxesGroupParameterCmdEntries](Enumerations-AxesGroupParameterCmdEntries) · [CmdType](Enumerations-CmdType) · [ConveyorType](Enumerations-ConveyorType) · [DataType](Enumerations-DataType) · [MessageType](Enumerations-MessageType) · [ReferenceType](Enumerations-ReferenceType) · **UnitType**
+**More in [Types](Enumerations-Group-Type):** [AreaType](Enumerations-AreaType) · [AreaTypeEnum](Enumerations-AreaTypeEnum) · [AxesGroupParameterCmdEntries](Enumerations-AxesGroupParameterCmdEntries) · [CmdType](Enumerations-CmdType) · [ConveyorType](Enumerations-ConveyorType) · [DataType](Enumerations-DataType) · [MessageType](Enumerations-MessageType) · [ReferenceType](Enumerations-ReferenceType) · **UnitType**

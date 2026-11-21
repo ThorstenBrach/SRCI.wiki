@@ -73,6 +73,7 @@ Grouped like the folders of the library. In Python all enumerations are in `srci
 <table>
 <tr><th width="300">Enumeration</th><th width="100">Base type</th><th width="389">Values</th></tr>
 <tr><td><a href="Enumerations-AreaType">AreaType</a></td><td><code>USINT</code></td><td>AXES, BOX, CYLINDER, SPHERE</td></tr>
+<tr><td><a href="Enumerations-AreaTypeEnum">AreaTypeEnum</a></td><td><code>AreaType</code></td><td>alias of <code>AreaType</code></td></tr>
 <tr><td><a href="Enumerations-AxesGroupParameterCmdEntries">AxesGroupParameterCmdEntries</a></td><td><code>UINT</code></td><td>RobotTask, ReadRobotData, EnableRobot, GroupReset, ReadActualPosition, ReadActualPositionCyclic, … (115)</td></tr>
 <tr><td><a href="Enumerations-CmdType">CmdType</a></td><td><code>UINT</code></td><td>RobotTask, ReadRobotData, EnableRobot, GroupReset, ReadActualPosition, ReadActualPositionCyclic, … (119)</td></tr>
 <tr><td><a href="Enumerations-ConveyorType">ConveyorType</a></td><td><code>USINT</code></td><td>LINEAR_CONVEYOR_TRACKING, CIRCULAR_CONVEYOR_TRACKING</td></tr>
@@ -114,7 +115,7 @@ Grouped like the folders of the library. In Python all enumerations are in `srci
 
 <table>
 <tr><th width="300">Enumeration</th><th width="100">Base type</th><th width="389">Values</th></tr>
-<tr><td><a href="Enumerations-RobotLibraryErrorIdEnum">RobotLibraryErrorIdEnum</a></td><td><code>WORD</code></td><td>NO_ERROR, ERR_INVALID_STEP, ERR_INVALID_LIBRARY_PARA, ERR_INVALID_AXES_GROUP_ID, ERR_FUNCTION_NOT_SUPPORTED, ERR_TIMEOUT_CMD, … (314)</td></tr>
+<tr><td><a href="Enumerations-RobotLibraryErrorIdEnum">RobotLibraryErrorIdEnum</a></td><td><code>WORD</code></td><td>NO_ERROR, ERR_INVALID_STEP, ERR_INVALID_LIBRARY_PARA, ERR_INVALID_AXES_GROUP_ID, ERR_FUNCTION_NOT_SUPPORTED, ERR_TIMEOUT_CMD, … (312)</td></tr>
 <tr><td><a href="Enumerations-RobotLibraryInfoIdEnum">RobotLibraryInfoIdEnum</a></td><td><code>WORD</code></td><td>NO_INFO, INFO_COLLISION_DETECTED, INFO_MOTION_ERROR, INFO_TARGET_POS_UNREACHABLE, INFO_SW_LIMITS_REACHED, INFO_ABORT_BY_GROUP_STOP, … (51)</td></tr>
 <tr><td><a href="Enumerations-RobotLibraryWarningIdEnum">RobotLibraryWarningIdEnum</a></td><td><code>WORD</code></td><td>NO_WARNING, WARN_HIGHPRIORITY_IGNORED_SEQ_MODE, WARN_CYCLIC_DATA_DISABLED_STILL_ACTIVE, WARN_ACR_FREE_ENTRIES_LOW, WARN_PARAM_CHANGE_NOT_POSSIBLE_DEACTIVATE_FIRST_CTX, WARN_PARAM_CHANGE_NOT_POSSIBLE_DEACTIVATE_FIRST, … (61)</td></tr>
 </table>

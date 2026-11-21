@@ -147,9 +147,9 @@ Read by {{fb MC_ReadRobotDataFB}} during the start-up; valid from `Initialized`.
 | `AxisJointUnit`, `AxisExternalUnit` | {{type AxisJointUnit}}, {{type AxisExternalUnit}} | one bit per axis: TRUE = linear axis [mm], FALSE = rotary axis [°] |
 | `RCSupportedFunctions` | {{type RCSupportedFunctions}} | one bit per function: TRUE = the robot offers it (see [Profiles](Concepts-Profiles)) |
 
-In library 1.5.5.0 `RCInterpreterVersion` is not split correctly: the robot's version text
-(for example `1.5.0`) is decoded character by character, so `MinorVersion` and `PatchVersion` are
-wrong. Use the text `AxesGroup.State.RobotData.RCInterpreterVersion` instead.
+Since library 1.5.6.0 `RCInterpreterVersion` holds the numbers the robot sends (major, minor,
+patch). Up to 1.5.5.0 the version was decoded character by character, so `MinorVersion` and
+`PatchVersion` were wrong.
 
 ### Connection
 

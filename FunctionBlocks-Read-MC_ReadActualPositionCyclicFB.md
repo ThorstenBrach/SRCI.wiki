@@ -89,11 +89,11 @@ The names are the same in Structured Text and in Python (`MC_ReadActualPositionC
 
 <table>
 <tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
-<tr><td><b>ReadCartesianPosition</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Set TRUE (default) to activate cyclic transmission of cartesian position without external axes</td></tr>
+<tr><td><b>ReadCartesianPosition</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a><br>= <code>TRUE</code></td><td align="center"></td><td>Set TRUE (default) to activate cyclic transmission of cartesian position without external axes</td></tr>
 <tr><td><b>ReadCartesianPositionExt</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Set TRUE to activate cyclic transmission of external axes values of cartesian position -  Default: False</td></tr>
 <tr><td><b>ToolNo</b></td><td><a href="Reference-ElementaryDataTypes">INT</a></td><td align="center"></td><td>Index of tool of returned position<br>• -1: Currently used tool on RC<br>• 0: Flange (default)<br>• 1..254: Tool frames</td></tr>
 <tr><td><b>FrameNo</b></td><td><a href="Reference-ElementaryDataTypes">INT</a></td><td align="center"></td><td>Index of frame of returned position<br>• -1: Currently used frame on RC<br>• 0: WCS (default)<br>• 1..254: User frames</td></tr>
-<tr><td><b>ReadJointPosition</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Set TRUE (default) to activate cyclic transmission of joint position without external axes</td></tr>
+<tr><td><b>ReadJointPosition</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a><br>= <code>TRUE</code></td><td align="center"></td><td>Set TRUE (default) to activate cyclic transmission of joint position without external axes</td></tr>
 <tr><td><b>ReadJointPositionExt</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Set TRUE to activate cyclic transmission of external axes values of joint position - Default: False</td></tr>
 </table>
 
