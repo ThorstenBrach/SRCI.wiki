@@ -200,11 +200,11 @@ command; correct the parameter named in the message and start the block again.
 <tr><td rowspan="2"><code>16#8412</code></td><td colspan="2"><code>ERR_TOOLNO_RANGE</code></td></tr>
 <tr><td><i>Client:</i> Invalid parameter value - ToolNo outside of the allowed range -1..254.<br><i>blocks with "ToolNo"</i></td><td>The number is outside -1 … 254. Use 0 for flange / world, 1 … 254 for defined data.</td></tr>
 <tr><td rowspan="2"><code>16#8413</code></td><td colspan="2"><code>ERR_TOOLNO_UNAVAILABLE</code></td></tr>
-<tr><td><i>Client:</i> Invalid parameter value - ToolNo not available on RC.<br><i>blocks with "ToolNo"</i></td><td>This number does not exist on the robot (and not in the PLC data). Define it first or use an existing one.</td></tr>
+<tr><td><i>Client:</i> Invalid parameter value - ToolNo not available on RC.<br><i>blocks with "ToolNo"</i></td><td>This number does not exist on the robot (the robot reports its highest tool and frame numbers at the start-up). Define it on the robot first or use an existing one.</td></tr>
 <tr><td rowspan="2"><code>16#8414</code></td><td colspan="2"><code>ERR_FRAMENO_RANGE</code></td></tr>
 <tr><td><i>Client:</i> Invalid parameter value - FrameNo outside of the allowed range -1..254.<br><i>blocks with "FrameNo"</i></td><td>The number is outside -1 … 254. Use 0 for flange / world, 1 … 254 for defined data.</td></tr>
 <tr><td rowspan="2"><code>16#8415</code></td><td colspan="2"><code>ERR_FRAMENO_UNAVAILABLE</code></td></tr>
-<tr><td><i>Client:</i> Invalid parameter value - FrameNo not available on RC.<br><i>blocks with "FrameNo"</i></td><td>This number does not exist on the robot (and not in the PLC data). Define it first or use an existing one.</td></tr>
+<tr><td><i>Client:</i> Invalid parameter value - FrameNo not available on RC.<br><i>blocks with "FrameNo"</i></td><td>This number does not exist on the robot (the robot reports its highest tool and frame numbers at the start-up). Define it on the robot first or use an existing one.</td></tr>
 <tr><td rowspan="2"><code>16#8416</code></td><td colspan="2"><code>ERR_ACYCLICDATA_TOO_LARGE</code></td></tr>
 <tr><td><i>Client:</i> The array specified for AcyclicData exceeds the supported maximum length of 190 bytes.<br><i>"CallSubprogram"</i></td><td>More than 190 bytes <code>AcyclicData</code> for CallSubprogram. Send less data per call.</td></tr>
 <tr><td rowspan="2"><code>16#8417</code></td><td colspan="2"><code>ERR_RETURNACYCLICDATA_TRUNCATED</code></td></tr>

@@ -78,6 +78,11 @@ The block ends with `Error` right away.
   `ErrorAddTxt` names the parameter.
 - **`16#8Dxx`** – the robot refused a value. Typical: a dynamics rate the robot does not like (set
   rates explicitly instead of leaving 0), a tool or frame that does not exist.
+- **`ERR_TOOLNO_UNAVAILABLE` / `ERR_FRAMENO_UNAVAILABLE`** (`16#8413` / `16#8415`) – the tool or
+  frame number does not exist on the robot (it reports its highest numbers at the start-up).
+- **`ERR_PROCSEQFLAG_CHANGED`** (`16#8609`) – `ProcessingMode` or `SequenceFlag` was changed while
+  the block was busy; the robot still executes the command it received. See
+  [Sequences](Concepts-Sequences#changing-processingmode-while-a-command-runs).
 - **`16#8Exx`** – the robot does not support an optional value: `BlendingMode`, `OriMode`,
   `TurnMode`, `ConfigMode`, `DecelerationRate` / `JerkRate`. Leave such parameters at their
   default or use what the vendor page of your robot names.
@@ -131,8 +136,15 @@ See [Triggers](Concepts-Triggers).
 ## The connection breaks during operation
 
 `ERR_LIFESIGN_TIMEOUT_0x80A5` (`16#80A5`), `16#80A8` (telegram sequence timeout), `16#80A7`
-(interface reset by the robot), `16#80A2` or a robot code `16#A1` … `16#AD`: the RobotTask resets
-`Initialized`, all running blocks end with an error.
+(interface reset by the robot), `ERR_CONNECTION_LOST` (`16#8AAD`, the robot reports the lost
+connection), `16#80A2` or a robot code `16#A1` … `16#AD`: the RobotTask resets `Initialized`.
+Every block that still waits for an answer ends at once with `ERR_AXESGROUP_CLEARED` (`16#8617`) –
+this error is a consequence; look at the RobotTask for the cause.
+
+`ERR_FATAL_ERROR_REINIT_REQUIRED` (`16#9001`) is different: the interface itself is in an invalid
+state, for example because the program sent more than 15 `GroupStop` / `GroupInterrupt` in one
+cycle. The RobotTask reports the error to the robot and stays stopped until `Enable` is reset and
+set again. Check the program for a stop block that is started in every cycle.
 
 - **Cycle time.** A PLC task that sometimes takes much longer (online change, a heavy task with
   higher priority) misses LifeSigns. Check the task load; increase `LifeSignTimeOut`.

@@ -182,7 +182,7 @@
     {"match": "^ERR_CONFIGMODE_\\w+_INVALID$", "text": "`ConfigMode` has an undefined value. Use a value of {{type ArmConfigParameter}}; `FREE` lets the robot choose."},
     {"match": "^ERR_(TRAJECTORYMODE|OVERRIDE|ABORTINGMODE)_INVALID$", "text": "The value is outside the range the library accepts; see the parameter table of the block."},
     {"match": "^ERR_(TOOLNO|FRAMENO|LOADNO)_RANGE$", "text": "The number is outside -1 … 254. Use 0 for flange / world, 1 … 254 for defined data."},
-    {"match": "^ERR_(TOOLNO|FRAMENO)_UNAVAILABLE$", "text": "This number does not exist on the robot (and not in the PLC data). Define it first or use an existing one."},
+    {"match": "^ERR_(TOOLNO|FRAMENO)_UNAVAILABLE$", "text": "This number does not exist on the robot (the robot reports its highest tool and frame numbers at the start-up). Define it on the robot first or use an existing one."},
     {"match": "^ERR_INVALID_PARAM_DATA_\\d_INVALID$", "text": "The data value does not fit the system variable. Check data type and range of the variable in the robot documentation."},
     {"match": "^ERR_INVALID_PARAM_(TOOLNO|FRAMENO|TARGET_TOOLNO|TARGET_FRAMENO|REFERENCE_FRAME|ERR_TOOLNO)(_OUT_OF_RANGE|_INVALID)?$", "text": "The number is out of range or does not exist on the robot. Use a defined tool / frame."},
     {"match": "^ERR_INVALID_PARAM_LOAD_[IR][XYZ]_OUT_OF_RANGE$", "text": "A value of the load (inertia or center of mass) is outside the range of the robot. Check the load data."},
