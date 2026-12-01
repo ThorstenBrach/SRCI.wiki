@@ -149,7 +149,8 @@ start-up). See [Function block behavior](Concepts-FunctionBlockBehavior#how-many
 The size of the telegram decides how many bytes of commands fit into one cycle. With 256 bytes and
 no optional cyclic data, most commands fit into one telegram; with 64 bytes or with many optional
 cyclic data, motions are split into several fragments and take more cycles. If the optional cyclic
-data leave no room at all for the acyclic part, the RobotTask reports `16#8002` or `16#8003`.
+data leave no room for a telegram sequence, the RobotTask stops the start-up with
+`ERR_CYCLIC_DATA_TOO_LARGE_0x80A6` (`16#80A6`).
 
 `ParCfg.Com.TwoSequences = TRUE` divides the acyclic part into two telegram sequences that are
 acknowledged independently. This lets new content travel while the robot has not yet
@@ -220,4 +221,4 @@ still use one block instance per robot and never switch its `AxesGroup`.
 | telegram lengths differ between PLC and robot | the start-up stops with `16#80A3` / `16#00A3` | set the same lengths on both sides |
 | `LifeSignTimeOut` too small for the network or the PC | sporadic `16#80A5`, robot stops | increase it; check the cycle time of the task |
 | one `AxesGroup` used by two tasks | random errors, lost commands | one robot, one task |
-| many optional cyclic data in a small telegram | slow command transfer or `16#8002` / `16#8003` | larger telegram, or fewer cyclic data |
+| many optional cyclic data in a small telegram | slow command transfer, or `16#80A6` at the start-up | larger telegram, or fewer cyclic data |

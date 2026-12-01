@@ -44,8 +44,8 @@ cell, block the space of a second machine.
 - `ActiveModification`: FALSE (default) – an active work area cannot be overwritten; deactivate it
   first. TRUE allows changing it while it is active.
 
-**Over time:** an Execute block. `ProcessingMode` `BUFFERED` (start value) writes it at its place in
-the primary sequence, after the motions before it; `PARALLEL` writes it at once – set it explicitly. `WorkAreaNo` must not be
+**Over time:** an Execute block. `ProcessingMode` `PARALLEL` (start value) writes it at once;
+`BUFFERED` writes it at its place in the primary sequence, after the motions before it. `WorkAreaNo` must not be
 higher than the highest work area number the robot reports (`HighestWorkAreaIndex`) and the size of
 the work area array of the library; otherwise the block reports an error. Work areas may overlap.
 If work area synchronization is switched on, the RobotTask keeps the PLC copy and the robot equal

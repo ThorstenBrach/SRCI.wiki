@@ -1032,6 +1032,14 @@ class Wiki:
         lines += self.nav_bottom(self.type_page[t.name])
         return "\n".join(lines)
 
+    def value_doc(self, t: DataType, e: "EnumValue") -> str:
+        """Description of an enumeration value; error/warning/info IDs without the table texts of the library."""
+        if t.name not in self.ID_ENUMS.values():
+            return cell(e.doc)
+        origin, meaning, where = self.split_id_doc(e.name, e.doc)
+        text = (f"*{origin}:* " if origin else "") + cell(meaning)
+        return text + (f"<br>*{cell(where)}*" if where else "")
+
     def enum_page(self, t: DataType) -> str:
         hand = ROOT / "_src" / "types" / f"{t.name}.md.tpl"
         target = self.lib.types.get(t.base)
@@ -1075,7 +1083,7 @@ class Wiki:
             "## Values",
             "",
             *html_table([("Value", 80), ("Name", 300), ("Description", None)],
-                        [[e.value, f"**{e.name}**", cell(e.doc)] for e in t.values]),  # fmt: skip
+                        [[e.value, f"**{e.name}**", self.value_doc(t, e)] for e in t.values]),  # fmt: skip
             "",
             f"In Python: `from srci.types import {t.name}`, e.g. `{t.name}.{t.values[0].name}`."
             if t.values

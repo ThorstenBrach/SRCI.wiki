@@ -31,7 +31,7 @@ The RobotTask is not initialized. Check that it is called in every cycle, that `
 that `RobotInData` / `RobotOutData` are linked to the robot and that the telegram lengths match.
 See [RobotTask and initialization](Concepts-RobotTask).
 
-**The connection keeps getting lost (`ERR_LIFESIGN_TIMEOUT`).**
+**The connection keeps getting lost (`ERR_LIFESIGN_TIMEOUT_0x80A5`).**
 The LifeSign of one side did not change in time. Increase `ParCfg.Com.LifeSignTimeOut`
 (default 50 ms), check the cycle time of the PLC task and of the fieldbus, and with Python the
 load of the computer. Some robots stop their LifeSign for a few hundred milliseconds after an error;

@@ -26,8 +26,8 @@ Tool and load are measured from the flange, a frame from its `ReferenceFrame`:
 ![fc_tool_load_frame](images/figures/fc_tool_load_frame.svg)
 
 **LoadNo – set it.** `1 … 254` = defined loads, `-1` = the load the robot uses right now
-(`LoadNoReturn` then tells which one). `0` cannot be read – and 0 is the initial value, so a block
-without a `LoadNo` ends with `ERR_LOADNO_RANGE`. A number above the highest load index of the robot
+(`LoadNoReturn` then tells which one). The start value is 1; `0` cannot be read and ends with
+`ERR_LOADNO_RANGE`. A number above the highest load index of the robot
 ends with `ERR_LOADNO_UNAVAILABLE`.
 
 **PLC copy.** With `UpdateSystemData = TRUE` (default) a successful read also stores the values in

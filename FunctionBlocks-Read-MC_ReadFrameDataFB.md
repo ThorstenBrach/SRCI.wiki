@@ -25,7 +25,7 @@ Tool and load are measured from the flange, a frame from its `ReferenceFrame`:
 
 ![fc_tool_load_frame](images/figures/fc_tool_load_frame.svg)
 
-**FrameNo.** `1 … 254` = user frames, `0` = the world coordinate system (default), `-1` = the
+**FrameNo.** `1 … 254` = user frames (start value 1), `0` = the world coordinate system, `-1` = the
 frame the robot uses right now – `FrameNoReturn` then tells which one it is. A number above the
 highest frame index of the robot ends with `ERR_FRAMENO_UNAVAILABLE`, a number outside −1 … 254 with
 `ERR_FRAMENO_RANGE`.

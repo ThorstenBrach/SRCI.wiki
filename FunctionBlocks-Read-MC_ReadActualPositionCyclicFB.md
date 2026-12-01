@@ -27,8 +27,8 @@ basic option switches the basic one on automatically. Each enabled data block ma
 longer – configure only what you need.
 
 **What the block delivers.** `ParCmd.ReadCartesianPosition`, `ReadCartesianPositionExt`,
-`ReadJointPosition` and `ReadJointPositionExt` choose the values (all FALSE by default – set at
-least one). Asking for data that are not configured ends with `ERR_INVALID_PAR_CMD`.
+`ReadJointPosition` and `ReadJointPositionExt` choose the values (start values: Cartesian and
+joint position TRUE, the external axes FALSE). Asking for data that are not configured ends with `ERR_INVALID_PAR_CMD`.
 `OutCmd.Reading…` tell which values are valid. The values are available in two forms:
 `CartesianPosition` / `JointPosition` with all axes, and the parts `…Short` (without E2…E6) and
 `…Ext` (E2…E6 only).

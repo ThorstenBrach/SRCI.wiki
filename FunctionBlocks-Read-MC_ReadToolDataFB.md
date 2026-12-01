@@ -25,7 +25,7 @@ Tool and load are measured from the flange, a frame from its `ReferenceFrame`:
 
 ![fc_tool_load_frame](images/figures/fc_tool_load_frame.svg)
 
-**ToolNo.** `1 … 254` = defined tools, `0` = the flange itself (default; it cannot be changed),
+**ToolNo.** `1 … 254` = defined tools (start value 1), `0` = the flange itself (it cannot be changed),
 `-1` = the tool the robot uses right now – `ToolNoReturn` then tells which one it is. A number
 above the highest tool index of the robot ends with `ERR_TOOLNO_UNAVAILABLE`, a number outside
 −1 … 254 with `ERR_TOOLNO_RANGE`.

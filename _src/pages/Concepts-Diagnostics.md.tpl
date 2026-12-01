@@ -43,7 +43,7 @@ The value already tells you who found the problem:
 |---|---|---|
 | `1` … `19` | the library itself; internal codes that the specification does not define | `5` = `ERR_FUNCTION_NOT_SUPPORTED`, `6` = `ERR_TIMEOUT_CMD`, `8` = `ERR_INVALID_PAR_CMD` |
 | `16#00A1` … `16#00AD` | the robot: an error state of the interface, reported in the telegram | `16#00A5` LifeSign timeout seen by the robot |
-| `16#80A1` … `16#80AD` | the library: the same interface errors, seen by the PLC | `16#80A5` LifeSign timeout seen by the PLC |
+| `16#80A1` … `16#80AC`, `16#8AAD` | the library: the same interface errors, seen by the PLC (`16#00AD`, connection lost, becomes `16#8AAD`) | `16#80A5` LifeSign timeout seen by the PLC |
 | other `16#8xxx`, `16#7xxx`, `16#6xxx` | codes of the specification; the description of the code starts with *Client* (found by the library before or while sending) or *Server* (reported by the robot) | `16#8413` *Client* - ToolNo not available on the RC |
 
 `MESSAGE_CODE_TO_STRING(MessageCode := ...)` returns the description of a code as text, for an HMI

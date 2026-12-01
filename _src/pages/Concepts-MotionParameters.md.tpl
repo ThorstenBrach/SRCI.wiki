@@ -106,8 +106,7 @@ the time cannot be kept, for example because it would have to move faster than a
 - `MoveTime` is optional for the robot. A robot without it refuses the command
   (`ERR_OPTIONAL_PARAM_TIME_NOT_SUPPORTED` `16#8E06`).
 - The time is sent in milliseconds as a 16-bit number, so the longest time is 65.535 s. The library
-  refuses negative times but does not check the upper limit: a longer time arrives at the robot as
-  a much shorter one. Keep `MoveTime` ≤ `T#65S`.
+  refuses negative times and times above 65.535 s before sending (`ERR_INVALID_PAR_CMD`, 8).
 - Useful to move several robots or axes in step, or to keep a process time constant whatever the
   distance.
 
@@ -388,5 +387,5 @@ client.wait_done(second)
 | Motion refused with `16#8E05`, `16#8E08`, `16#8E09`, `16#8E10` | a mode the robot does not offer | use the values listed on the vendor page |
 | Robot moves to an unexpected arm pose | `FREE`, or a calculated target with `USE_CONFIG` | taught positions with `USE_CONFIG`, else `SAME` |
 | Robot goes to the wrong place | other `ToolNo` / `FrameNo` than at teaching | use the same tool and frame |
-| Motion much faster than set with `MoveTime` | `MoveTime` above 65.535 s | keep it below |
+| Motion refused with `ERR_INVALID_PAR_CMD` (8) | `MoveTime` above 65.535 s | keep it below; split a slow motion into several |
 | After writing default dynamics everything crawls | a value was written as `0` (= minimal value) | `-1` for "unchanged"; up to library 1.5.5.0 unset values were sent as 0 |

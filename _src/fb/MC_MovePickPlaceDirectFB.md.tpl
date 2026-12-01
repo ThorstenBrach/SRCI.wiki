@@ -26,8 +26,9 @@ free and cycle time counts. Related blocks:
 - `AuxCornerDistance_1` / `AuxCornerDistance_2` [mm]: round the corners at the two auxiliary
   points; 0 (default) = exact stop.
 - `VelocityCoefficient` (factor) and `ReductionRate` [%]: both define the speed of the straight
-  segments relative to `VelocityRate`. **Both default to 0, which means minimum speed** – set
-  both, e.g. `VelocityCoefficient := 1.0` and `ReductionRate := 30.0`. How the robot combines the
+  segments relative to `VelocityRate`. They start with `VelocityCoefficient` 1.0 and
+  `ReductionRate` 100 % (no reduction); lower `ReductionRate`, e.g. to 30 %, for slow vertical
+  segments. How the robot combines the
   two values can differ; check the vendor pages and test at low speed.
 - `OriMode`, `ConfigMode` / `TurnMode`, speed, `MoveTime` and blending at the end: see
   [Motion parameters](Concepts-MotionParameters).

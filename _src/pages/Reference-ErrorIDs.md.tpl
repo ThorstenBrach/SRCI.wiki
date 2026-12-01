@@ -47,8 +47,8 @@ synchronization of tools, frames, loads and work areas between PLC and robot.
 Problems of the cyclic telegram exchange: connection, telegram length, LifeSign, telegram sequence
 and version. They are reported by the RobotTask and stop all commands. When the cause is removed,
 connect again with a new rising edge of `Enable` of the RobotTask (see [RobotTask and
-initialization](Concepts-RobotTask#when-the-connection-is-lost)). Codes `16#A1` … `16#AD` in the table above have the same
-meaning as `16#80A1` … `16#80AD`.
+initialization](Concepts-RobotTask#when-the-connection-is-lost)). Codes `16#A1` … `16#AC` in the table above have the same
+meaning as `16#80A1` … `16#80AC`; `16#AD` (connection lost) is reported as `16#8AAD`.
 
 {{errors error 80 8A 90}}
 

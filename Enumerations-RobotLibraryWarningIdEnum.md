@@ -10,67 +10,67 @@
 
 <table>
 <tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
-<tr><td>0</td><td><b>NO_WARNING</b></td><td></td></tr>
-<tr><td>16#7301</td><td><b>WARN_HIGHPRIORITY_IGNORED_SEQ_MODE</b></td><td>7.3 Table "C" – Command WarningIDs If a warning related to the execution of a function block occurs, the function block returns a WarningID to specify the warning. The warnings are stored in the PLC message buffer and are displayed on the function block outputs. In the PLC message buffer, they are dynamically arranged by the client to be displayed as follows: &lt;Origin&gt; &lt;MessageType&gt; &lt;Command name&gt; &lt;Description&gt; More information about the general message handling mechanism can be found in 5.5.11 Diagnostics. The following table gives an overview over the existing WarningIDs reported by commands and the corresponding description. Client HighPriority Input is ignored when a sequential ProcessingMode is selected Commands: "WriteDigitalOutputs", "WriteIntegers", "WriteReals", "WriteAnalogOutputs"</td></tr>
-<tr><td>16#7303</td><td><b>WARN_CYCLIC_DATA_DISABLED_STILL_ACTIVE</b></td><td>Client Optional Cyclic data was disabled by the user but is still enabled until reinitialization of RobotTask Command: "ReadActualPositionCyclic"</td></tr>
-<tr><td>16#7605</td><td><b>WARN_ACR_FREE_ENTRIES_LOW</b></td><td>Client Number of free entries in the ACR is running out All commands</td></tr>
+<tr><td>0</td><td><b>NO_WARNING</b></td><td>No warning</td></tr>
+<tr><td>16#7301</td><td><b>WARN_HIGHPRIORITY_IGNORED_SEQ_MODE</b></td><td><i>Client:</i> HighPriority Input is ignored when a sequential ProcessingMode is selected<br><i>"WriteDigitalOutputs", "WriteIntegers", "WriteReals", "WriteAnalogOutputs"</i></td></tr>
+<tr><td>16#7303</td><td><b>WARN_CYCLIC_DATA_DISABLED_STILL_ACTIVE</b></td><td><i>Client:</i> Optional Cyclic data was disabled by the user but is still enabled until reinitialization of RobotTask<br><i>"ReadActualPositionCyclic"</i></td></tr>
+<tr><td>16#7605</td><td><b>WARN_ACR_FREE_ENTRIES_LOW</b></td><td><i>Client:</i> Number of free entries in the ACR is running out<br><i>all blocks</i></td></tr>
 <tr><td>16#7606</td><td><b>WARN_PARAM_CHANGE_NOT_POSSIBLE_DEACTIVATE_FIRST_CTX</b></td><td>Change of parameters relevant to the execution context (e.g. ProcessingMode, SequenceFlag) is not possible. Deactivate first.</td></tr>
 <tr><td>16#7607</td><td><b>WARN_PARAM_CHANGE_NOT_POSSIBLE_DEACTIVATE_FIRST</b></td><td>Change of parameters is not possible. Deactivate first</td></tr>
-<tr><td>16#7C03</td><td><b>WARN_FRAME_USED_IN_SEQUENCE</b></td><td>Server The Frame is currently used in the sequence Command: "WriteFrameData"</td></tr>
-<tr><td>16#7C04</td><td><b>WARN_TOOL_USED_IN_SEQUENCE</b></td><td>Server The Tool is currently used in the sequence Command: "WriteToolData"</td></tr>
-<tr><td>16#7C06</td><td><b>WARN_LOAD_USED_IN_SEQUENCE</b></td><td>Server The Load is currently used in the sequence Command: "WriteLoadData"</td></tr>
+<tr><td>16#7C03</td><td><b>WARN_FRAME_USED_IN_SEQUENCE</b></td><td><i>Server:</i> The Frame is currently used in the sequence<br><i>"WriteFrameData"</i></td></tr>
+<tr><td>16#7C04</td><td><b>WARN_TOOL_USED_IN_SEQUENCE</b></td><td><i>Server:</i> The Tool is currently used in the sequence<br><i>"WriteToolData"</i></td></tr>
+<tr><td>16#7C06</td><td><b>WARN_LOAD_USED_IN_SEQUENCE</b></td><td><i>Server:</i> The Load is currently used in the sequence<br><i>"WriteLoadData"</i></td></tr>
 <tr><td>16#7C08</td><td><b>WARN_HOLD_TO_RUN_REQUIRES_MOTION_IN_SEQUENCE</b></td><td>HoldToRun not possible. One motion command must be in the sequence when HoldToRun is activated</td></tr>
 <tr><td>16#7C12</td><td><b>WARN_TRIGGER_EVENT_WITHOUT_ASSOCIATED_ACTION</b></td><td>Trigger event was emitted but no associated Action exists for specified EmitterID</td></tr>
 <tr><td>16#7C13</td><td><b>WARN_TRIGGER_MODE2_NOT_SUPPORTED_FOR_ALL_MOVES</b></td><td>Trigger Mode 2 (Distance in mm) is not possible for all move commands (e.g. MoveAxes)</td></tr>
-<tr><td>16#7C14</td><td><b>WARN_MONITORING_DOES_NOT_APPLY_TO_BUFFERED_CMDS</b></td><td>Server The monitoring does not apply to motion CMDs which are already buffered. Command: "SetTriggerMotion"</td></tr>
+<tr><td>16#7C14</td><td><b>WARN_MONITORING_DOES_NOT_APPLY_TO_BUFFERED_CMDS</b></td><td><i>Server:</i> The monitoring does not apply to motion CMDs which are already buffered.<br><i>"SetTriggerMotion"</i></td></tr>
 <tr><td>16#7C15</td><td><b>WARN_SAFE_REFERENCING_VELOCITY_REDUCED</b></td><td>Motion velocity is reduced as Safe Referencing is required.</td></tr>
 <tr><td>16#7C16</td><td><b>WARN_SAFE_REFERENCING_ADDITIONAL_STEPS_REQUIRED</b></td><td>Additional steps are required to complete the SafeReferencing. Check the MessageLog for further information.</td></tr>
-<tr><td>16#7001</td><td><b>WARN_ACYCLIC_RANGE_PLC_TO_ROB_VERY_SMALL</b></td><td>7.4 Table "D" – RI WarningIDs RI warnings can occur on the PLC as well as on the RC. In the event of an RI warning on the PLC, the corresponding WarningID is written to the PLC message buffer independent of the function call "ReadMessages". In the event of an RI warning on the RC, the WarningID is transmitted via the function block "ReadMessages" and is also stored in PLC message buffer. In the PLC message buffer, they are dynamically arranged by the client to be displayed as follows: &lt;Origin&gt; &lt;MessageType&gt; &lt;Description&gt; More information about the general message handling mechanism can be found in 5.5.11 Diagnostics. The following table gives an overview over the existing WarningIDs reported via RI warnings and the corresponding description. Client Acyclic range client to server very small</td></tr>
-<tr><td>16#7002</td><td><b>WARN_ACYCLIC_RANGE_ROB_TO_PLC_VERY_SMALL</b></td><td>Client Acyclic range server to client very small</td></tr>
-<tr><td>16#7003</td><td><b>WARN_TELEGRAM_NO_CHANGED_DURING_OPERATION</b></td><td>Client Telegram number was changed during operation</td></tr>
-<tr><td>16#7005</td><td><b>WARN_SAVE_TOOL_FAILED</b></td><td>Client Save Tool locally failed. Index not available in user data.</td></tr>
-<tr><td>16#7006</td><td><b>WARN_SAVE_FRAME_FAILED</b></td><td>Client Save Frame locally failed. Index not available in user data.</td></tr>
-<tr><td>16#7007</td><td><b>WARN_SAVE_LOAD_FAILED</b></td><td>Client Save Load locally failed. Index not available in user data.</td></tr>
-<tr><td>16#7008</td><td><b>WARN_SAVE_WORKAREA_FAILED</b></td><td>Client Save WorkArea locally failed. Index not available in user data.</td></tr>
-<tr><td>16#7009</td><td><b>WARN_TOOL_DATA_ARRAY_NOT_START_AT_ZERO</b></td><td>Client Array of tool data supplied to RobotTask does not start at 0.</td></tr>
-<tr><td>16#7010</td><td><b>WARN_TOOL_DATA_ARRAY_TOO_SHORT</b></td><td>Client Array of tool data supplied to RobotTask must be longer than the number of tools on the RC.</td></tr>
-<tr><td>16#7011</td><td><b>WARN_TOOL_DATA_SYNC_MODE_INVALID</b></td><td>Client Tool data sync mode is invalid.</td></tr>
-<tr><td>16#7012</td><td><b>WARN_TOOL_NUMBER_SYNC_ERROR</b></td><td>Client Error Sync with Tool "NUMBER" (Please Enter a valid SyncMode)</td></tr>
-<tr><td>16#7013</td><td><b>WARN_TOOL_SYNC_BOTH_SIDES_CHANGED</b></td><td>Client Error Sync Data changed in both Sides with Tool "NUMBER" (Please Enter a valid SyncMode)</td></tr>
-<tr><td>16#7015</td><td><b>WARN_FRAME_DATA_ARRAY_NOT_START_AT_ZERO</b></td><td>Client Array of frame data supplied to RobotTask does not start at 0.</td></tr>
-<tr><td>16#7016</td><td><b>WARN_FRAME_DATA_ARRAY_TOO_SHORT</b></td><td>Client Array of frame data supplied to RobotTask must be longer than the number of frames on the RC.</td></tr>
-<tr><td>16#7017</td><td><b>WARN_FRAME_DATA_SYNC_MODE_INVALID</b></td><td>Client Frame data sync mode is invalid.</td></tr>
-<tr><td>16#7018</td><td><b>WARN_FRAME_NUMBER_SYNC_ERROR</b></td><td>Client Error Sync with Frame "NUMBER" (Please Enter a valid SyncMode)</td></tr>
-<tr><td>16#7019</td><td><b>WARN_FRAME_SYNC_BOTH_SIDES_CHANGED</b></td><td>Client Error Sync Data changed in both Sides with Frame "NUMBER" (Please Enter a valid SyncMode)</td></tr>
-<tr><td>16#7021</td><td><b>WARN_LOAD_DATA_ARRAY_NOT_START_AT_ZERO</b></td><td>Client Array of load data supplied to RobotTask does not start at 0.</td></tr>
-<tr><td>16#7022</td><td><b>WARN_LOAD_DATA_ARRAY_TOO_SHORT</b></td><td>Client Array of load data supplied to RobotTask must be longer than the number of tools on the RC.</td></tr>
-<tr><td>16#7023</td><td><b>WARN_LOAD_DATA_SYNC_MODE_INVALID</b></td><td>Client Load data sync mode is invalid.</td></tr>
-<tr><td>16#7024</td><td><b>WARN_LOAD_NUMBER_SYNC_ERROR</b></td><td>Client Error Sync with Load "NUMBER" (Please Enter a valid SyncMode)</td></tr>
-<tr><td>16#7025</td><td><b>WARN_LOAD_SYNC_BOTH_SIDES_CHANGED</b></td><td>Client Error Sync Data changed in both Sides with Load "NUMBER" (Please Enter a valid SyncMode)</td></tr>
-<tr><td>16#7027</td><td><b>WARN_WORK_AREA_ARRAY_NOT_START_AT_ZERO</b></td><td>Client Array of workarea data supplied to RobotTask does not start at 0.</td></tr>
-<tr><td>16#7028</td><td><b>WARN_WORK_AREA_ARRAY_TOO_SHORT</b></td><td>Client Array of workarea data supplied to RobotTask must be longer than the number of tools on the RC.</td></tr>
-<tr><td>16#7029</td><td><b>WARN_WORK_AREA_SYNC_MODE_INVALID</b></td><td>Client Workarea data sync mode is invalid.</td></tr>
-<tr><td>16#7030</td><td><b>WARN_WORK_AREA_NUMBER_SYNC_ERROR</b></td><td>Client Error Sync with WorkArea "NUMBER" (Please Enter a valid SyncMode)</td></tr>
-<tr><td>16#7031</td><td><b>WARN_WORK_AREA_SYNC_BOTH_SIDES_CHANGED</b></td><td>Client Error Sync Data changed in both Sides with WorkArea "NUMBER" (Please Enter a valid SyncMode)</td></tr>
-<tr><td>16#7033</td><td><b>WARN_SW_LIMITS_SYNC_MODE_INVALID</b></td><td>Client Software limits data sync mode is invalid.</td></tr>
-<tr><td>16#7034</td><td><b>WARN_SW_LIMITS_SYNC_ERROR</b></td><td>Client Error Sync with Software Limits (Please Enter a valid SyncMode)</td></tr>
-<tr><td>16#7035</td><td><b>WARN_SW_LIMITS_SYNC_BOTH_SIDES_CHANGED</b></td><td>Client Error Sync Data changed in both Sides with Software Limits (Please Enter a valid SyncMode)</td></tr>
-<tr><td>16#7037</td><td><b>WARN_DEFAULT_DYNAMICS_SYNC_MODE_INVALID</b></td><td>Client Default dynamics data sync mode is invalid.</td></tr>
-<tr><td>16#7038</td><td><b>WARN_DEFAULT_DYNAMICS_SYNC_ERROR</b></td><td>Client Error Sync with Default Dynamics (Please Enter a valid SyncMode)</td></tr>
-<tr><td>16#7039</td><td><b>WARN_DEFAULT_DYNAMICS_SYNC_BOTH_SIDES_CHANGED</b></td><td>Client Error Sync Data changed in both Sides with Default Dynamics (Please Enter a valid SyncMode)</td></tr>
-<tr><td>16#7041</td><td><b>WARN_REFERENCE_DYNAMICS_SYNC_MODE_INVALID</b></td><td>Client Reference dynamics data sync mode is invalid.</td></tr>
-<tr><td>16#7042</td><td><b>WARN_REFERENCE_DYNAMICS_SYNC_ERROR</b></td><td>Client Error Sync with Reference Dynamics (Please Enter a valid SyncMode)</td></tr>
-<tr><td>16#7043</td><td><b>WARN_REFERENCE_DYNAMICS_SYNC_BOTH_SIDES_CHANGED</b></td><td>Client Error Sync Data changed in both Sides with Reference Dynamics (Please Enter a valid SyncMode)</td></tr>
-<tr><td>16#7044</td><td><b>WARN_TOOL_SYNC_FAILED_BY_ERROR_OF_READ_OR_WRITE_CMD</b></td><td>Client Synchronization of tool is not possible due to error in the read or write tool cmd. See dedicated message log entry for more information.</td></tr>
-<tr><td>16#7045</td><td><b>WARN_FRAME_SYNC_FAILED_BY_ERROR_OF_READ_OR_WRITE_CMD</b></td><td>Client Synchronization of frame is not possible due to error in the read or write frame cmd. See dedicated message log entry for more information.</td></tr>
-<tr><td>16#7046</td><td><b>WARN_LOAD_SYNC_FAILED_BY_ERROR_OF_READ_OR_WRITE_CMD</b></td><td>Client Synchronization of load is not possible due to error in the read or write load cmd. See dedicated message log entry for more information.</td></tr>
-<tr><td>16#7047</td><td><b>WARN_SW_LIMITS_SYNC_FAILED_BY_ERROR_OF_READ_OR_WRITE_CMD</b></td><td>Client Synchronization of swLimits is not possible due to error in the read or write swLimits cmd. See dedicated message log entry for more information.</td></tr>
-<tr><td>16#7048</td><td><b>WARN_REFERENCE_DYNAMICS_SYNC_FAILED_BY_ERROR_OF_READ_OR_WRITE_CMD</b></td><td>Client Synchronization of referenceDynamics is not possible due to error in the read or write referenceDynamics cmd. See dedicated message log entry for more information.</td></tr>
-<tr><td>16#7049</td><td><b>WARN_DEFAULT_DYNAMICS_SYNC_FAILED_BY_ERROR_OF_READ_OR_WRITE_CMD</b></td><td>Client Synchronization of defaultDynamics is not possible due to error in the read or write defaultDynamics cmd. See dedicated message log entry for more information.</td></tr>
-<tr><td>16#7050</td><td><b>WARN_LEGACY_SRCI_ENCODING</b></td><td>Client Using the legacy SRCI version encoding. It will not be compatible with the newest RC interpreter versions.</td></tr>
+<tr><td>16#7001</td><td><b>WARN_ACYCLIC_RANGE_PLC_TO_ROB_VERY_SMALL</b></td><td><i>Client:</i> Acyclic range client to server very small</td></tr>
+<tr><td>16#7002</td><td><b>WARN_ACYCLIC_RANGE_ROB_TO_PLC_VERY_SMALL</b></td><td><i>Client:</i> Acyclic range server to client very small</td></tr>
+<tr><td>16#7003</td><td><b>WARN_TELEGRAM_NO_CHANGED_DURING_OPERATION</b></td><td><i>Client:</i> Telegram number was changed during operation</td></tr>
+<tr><td>16#7005</td><td><b>WARN_SAVE_TOOL_FAILED</b></td><td><i>Client:</i> Save Tool locally failed. Index not available in user data.</td></tr>
+<tr><td>16#7006</td><td><b>WARN_SAVE_FRAME_FAILED</b></td><td><i>Client:</i> Save Frame locally failed. Index not available in user data.</td></tr>
+<tr><td>16#7007</td><td><b>WARN_SAVE_LOAD_FAILED</b></td><td><i>Client:</i> Save Load locally failed. Index not available in user data.</td></tr>
+<tr><td>16#7008</td><td><b>WARN_SAVE_WORKAREA_FAILED</b></td><td><i>Client:</i> Save WorkArea locally failed. Index not available in user data.</td></tr>
+<tr><td>16#7009</td><td><b>WARN_TOOL_DATA_ARRAY_NOT_START_AT_ZERO</b></td><td><i>Client:</i> Array of tool data supplied to RobotTask does not start at 0.</td></tr>
+<tr><td>16#7010</td><td><b>WARN_TOOL_DATA_ARRAY_TOO_SHORT</b></td><td><i>Client:</i> Array of tool data supplied to RobotTask must be longer than the number of tools on the RC.</td></tr>
+<tr><td>16#7011</td><td><b>WARN_TOOL_DATA_SYNC_MODE_INVALID</b></td><td><i>Client:</i> Tool data sync mode is invalid.</td></tr>
+<tr><td>16#7012</td><td><b>WARN_TOOL_NUMBER_SYNC_ERROR</b></td><td><i>Client:</i> Error Sync with Tool "NUMBER" (Please Enter a valid SyncMode)</td></tr>
+<tr><td>16#7013</td><td><b>WARN_TOOL_SYNC_BOTH_SIDES_CHANGED</b></td><td><i>Client:</i> Error Sync Data changed in both Sides with Tool "NUMBER" (Please Enter a valid SyncMode)</td></tr>
+<tr><td>16#7015</td><td><b>WARN_FRAME_DATA_ARRAY_NOT_START_AT_ZERO</b></td><td><i>Client:</i> Array of frame data supplied to RobotTask does not start at 0.</td></tr>
+<tr><td>16#7016</td><td><b>WARN_FRAME_DATA_ARRAY_TOO_SHORT</b></td><td><i>Client:</i> Array of frame data supplied to RobotTask must be longer than the number of frames on the RC.</td></tr>
+<tr><td>16#7017</td><td><b>WARN_FRAME_DATA_SYNC_MODE_INVALID</b></td><td><i>Client:</i> Frame data sync mode is invalid.</td></tr>
+<tr><td>16#7018</td><td><b>WARN_FRAME_NUMBER_SYNC_ERROR</b></td><td><i>Client:</i> Error Sync with Frame "NUMBER" (Please Enter a valid SyncMode)</td></tr>
+<tr><td>16#7019</td><td><b>WARN_FRAME_SYNC_BOTH_SIDES_CHANGED</b></td><td><i>Client:</i> Error Sync Data changed in both Sides with Frame "NUMBER" (Please Enter a valid SyncMode)</td></tr>
+<tr><td>16#7021</td><td><b>WARN_LOAD_DATA_ARRAY_NOT_START_AT_ZERO</b></td><td><i>Client:</i> Array of load data supplied to RobotTask does not start at 0.</td></tr>
+<tr><td>16#7022</td><td><b>WARN_LOAD_DATA_ARRAY_TOO_SHORT</b></td><td><i>Client:</i> Array of load data supplied to RobotTask must be longer than the number of tools on the RC.</td></tr>
+<tr><td>16#7023</td><td><b>WARN_LOAD_DATA_SYNC_MODE_INVALID</b></td><td><i>Client:</i> Load data sync mode is invalid.</td></tr>
+<tr><td>16#7024</td><td><b>WARN_LOAD_NUMBER_SYNC_ERROR</b></td><td><i>Client:</i> Error Sync with Load "NUMBER" (Please Enter a valid SyncMode)</td></tr>
+<tr><td>16#7025</td><td><b>WARN_LOAD_SYNC_BOTH_SIDES_CHANGED</b></td><td><i>Client:</i> Error Sync Data changed in both Sides with Load "NUMBER" (Please Enter a valid SyncMode)</td></tr>
+<tr><td>16#7027</td><td><b>WARN_WORK_AREA_ARRAY_NOT_START_AT_ZERO</b></td><td><i>Client:</i> Array of workarea data supplied to RobotTask does not start at 0.</td></tr>
+<tr><td>16#7028</td><td><b>WARN_WORK_AREA_ARRAY_TOO_SHORT</b></td><td><i>Client:</i> Array of workarea data supplied to RobotTask must be longer than the number of tools on the RC.</td></tr>
+<tr><td>16#7029</td><td><b>WARN_WORK_AREA_SYNC_MODE_INVALID</b></td><td><i>Client:</i> Workarea data sync mode is invalid.</td></tr>
+<tr><td>16#7030</td><td><b>WARN_WORK_AREA_NUMBER_SYNC_ERROR</b></td><td><i>Client:</i> Error Sync with WorkArea "NUMBER" (Please Enter a valid SyncMode)</td></tr>
+<tr><td>16#7031</td><td><b>WARN_WORK_AREA_SYNC_BOTH_SIDES_CHANGED</b></td><td><i>Client:</i> Error Sync Data changed in both Sides with WorkArea "NUMBER" (Please Enter a valid SyncMode)</td></tr>
+<tr><td>16#7033</td><td><b>WARN_SW_LIMITS_SYNC_MODE_INVALID</b></td><td><i>Client:</i> Software limits data sync mode is invalid.</td></tr>
+<tr><td>16#7034</td><td><b>WARN_SW_LIMITS_SYNC_ERROR</b></td><td><i>Client:</i> Error Sync with Software Limits (Please Enter a valid SyncMode)</td></tr>
+<tr><td>16#7035</td><td><b>WARN_SW_LIMITS_SYNC_BOTH_SIDES_CHANGED</b></td><td><i>Client:</i> Error Sync Data changed in both Sides with Software Limits (Please Enter a valid SyncMode)</td></tr>
+<tr><td>16#7037</td><td><b>WARN_DEFAULT_DYNAMICS_SYNC_MODE_INVALID</b></td><td><i>Client:</i> Default dynamics data sync mode is invalid.</td></tr>
+<tr><td>16#7038</td><td><b>WARN_DEFAULT_DYNAMICS_SYNC_ERROR</b></td><td><i>Client:</i> Error Sync with Default Dynamics (Please Enter a valid SyncMode)</td></tr>
+<tr><td>16#7039</td><td><b>WARN_DEFAULT_DYNAMICS_SYNC_BOTH_SIDES_CHANGED</b></td><td><i>Client:</i> Error Sync Data changed in both Sides with Default Dynamics (Please Enter a valid SyncMode)</td></tr>
+<tr><td>16#7041</td><td><b>WARN_REFERENCE_DYNAMICS_SYNC_MODE_INVALID</b></td><td><i>Client:</i> Reference dynamics data sync mode is invalid.</td></tr>
+<tr><td>16#7042</td><td><b>WARN_REFERENCE_DYNAMICS_SYNC_ERROR</b></td><td><i>Client:</i> Error Sync with Reference Dynamics (Please Enter a valid SyncMode)</td></tr>
+<tr><td>16#7043</td><td><b>WARN_REFERENCE_DYNAMICS_SYNC_BOTH_SIDES_CHANGED</b></td><td><i>Client:</i> Error Sync Data changed in both Sides with Reference Dynamics (Please Enter a valid SyncMode)</td></tr>
+<tr><td>16#7044</td><td><b>WARN_TOOL_SYNC_FAILED_BY_ERROR_OF_READ_OR_WRITE_CMD</b></td><td><i>Client:</i> Synchronization of tool is not possible due to error in the read or write tool cmd. See dedicated message log entry for more information.</td></tr>
+<tr><td>16#7045</td><td><b>WARN_FRAME_SYNC_FAILED_BY_ERROR_OF_READ_OR_WRITE_CMD</b></td><td><i>Client:</i> Synchronization of frame is not possible due to error in the read or write frame cmd. See dedicated message log entry for more information.</td></tr>
+<tr><td>16#7046</td><td><b>WARN_LOAD_SYNC_FAILED_BY_ERROR_OF_READ_OR_WRITE_CMD</b></td><td><i>Client:</i> Synchronization of load is not possible due to error in the read or write load cmd. See dedicated message log entry for more information.</td></tr>
+<tr><td>16#7047</td><td><b>WARN_SW_LIMITS_SYNC_FAILED_BY_ERROR_OF_READ_OR_WRITE_CMD</b></td><td><i>Client:</i> Synchronization of swLimits is not possible due to error in the read or write swLimits cmd. See dedicated message log entry for more information.</td></tr>
+<tr><td>16#7048</td><td><b>WARN_REFERENCE_DYNAMICS_SYNC_FAILED_BY_ERROR_OF_READ_OR_WRITE_CMD</b></td><td><i>Client:</i> Synchronization of referenceDynamics is not possible due to error in the read or write referenceDynamics cmd. See dedicated message log entry for more information.</td></tr>
+<tr><td>16#7049</td><td><b>WARN_DEFAULT_DYNAMICS_SYNC_FAILED_BY_ERROR_OF_READ_OR_WRITE_CMD</b></td><td><i>Client:</i> Synchronization of defaultDynamics is not possible due to error in the read or write defaultDynamics cmd. See dedicated message log entry for more information.</td></tr>
+<tr><td>16#7050</td><td><b>WARN_LEGACY_SRCI_ENCODING</b></td><td><i>Client:</i> Using the legacy SRCI version encoding. It will not be compatible with the newest RC interpreter versions.</td></tr>
 <tr><td>16#7051</td><td><b>WARN_INVALID_ROBOT_STATE_MULTIPLE_CMDS_ACTIVE</b></td><td>Invalid state of the robot (more than 1 CMD active)</td></tr>
-<tr><td>16#7052</td><td><b>WARN_WORK_AREA_SYNC_FAILED_BY_ERROR_OF_READ_OR_WRITE_CMD</b></td><td>Client Synchronization of workarea is not possible due to error in the read or write load cmd. See dedicated message log entry for more information.</td></tr>
-<tr><td>16#7A01</td><td><b>WARN_ACR_ALMOST_FULL</b></td><td>Server The ACR is almost full. Filling it completely disables the robot. Make sure to limit the number of commands in the system.</td></tr>
+<tr><td>16#7052</td><td><b>WARN_WORK_AREA_SYNC_FAILED_BY_ERROR_OF_READ_OR_WRITE_CMD</b></td><td><i>Client:</i> Synchronization of workarea is not possible due to error in the read or write load cmd. See dedicated message log entry for more information.</td></tr>
+<tr><td>16#7A01</td><td><b>WARN_ACR_ALMOST_FULL</b></td><td><i>Server:</i> The ACR is almost full. Filling it completely disables the robot. Make sure to limit the number of commands in the system.</td></tr>
 </table>
 
 In Python: `from srci.types import RobotLibraryWarningIdEnum`, e.g. `RobotLibraryWarningIdEnum.NO_WARNING`.

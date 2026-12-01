@@ -223,7 +223,8 @@ entries) and on the robot controller.
   has ended and the block has taken its result.
 - **Continuous** and **trigger** commands keep their entry until they are deactivated – many of
   them at the same time fill the register.
-- When 80 % of the entries are in use, the blocks report the warning `WARN_ACR_FREE_ENTRIES_LOW`;
+- When more than 80 % of the entries are in use (`ACR_USAGE_WARNING_LIMIT`), the RobotTask reports
+  the warning `WARN_ACR_FREE_ENTRIES_LOW`;
   when none is left, a new command ends with `ERR_NO_FREE_ACR_ENTRY` and is not sent.
 - The robot controller has its own limit. It warns with `WARN_ACR_ALMOST_FULL`; when its register
   runs full, it disables the robot (`ERR_ACR_REGISER_IS_FULL`).

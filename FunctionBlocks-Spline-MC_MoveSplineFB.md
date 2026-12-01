@@ -33,8 +33,7 @@ contour – any number of times. For a path that is only known while the robot m
 - `BlendingMode` / `BlendingParameter`: the transition into the next buffered motion at the end of
   the spline, `AbortingMode` / `SequenceFlag`: append or replace – as for every motion block
   ([Function block behavior](Concepts-FunctionBlockBehavior#several-motions-in-a-row-the-buffer)).
-  Note: the start value of `BlendingParameter` is [0, 0] in this block, while the field
-  documentation names 10 for the first entry (the Move blocks start with [10, 0]). Set it when you
+  The start value of `BlendingParameter` is [10, 0], as in the Move blocks; set it when you
   use a blending mode.
 
 **Where does the motion start?** From where the robot is. If that is not the first point of the

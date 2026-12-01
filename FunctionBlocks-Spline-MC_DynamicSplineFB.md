@@ -32,9 +32,8 @@ measurement of the part, or from a contour that is streamed in pieces.
   and `MoveTime`. **Set the rates of every point** (negative = default of the robot) – the start
   value 0 means the internal minimum speed. Two equal points with a `MoveTime` give a dwell time.
 - `BlendingMode` / `BlendingParameter` decide the transition to the next motion at the end, as for
-  every motion block. Note: the start value of `BlendingParameter` is [0, 0] in this block, while
-  the field documentation names 10 for the first entry (the Move blocks start with [10, 0]). Set it
-  when you use a blending mode.
+  every motion block. The start value of `BlendingParameter` is [10, 0], as in
+  the Move blocks; set it when you use a blending mode.
 
 **Behavior over time:**
 
