@@ -111,6 +111,17 @@ How the outputs of MC_ReadRobotSWLimitsFB follow `Execute`. Each column is one c
 ![MC_ReadRobotSWLimitsFB: error](images/timing/fb/MC_ReadRobotSWLimitsFB_error.svg)
 
 
+## Errors, warnings and infos
+
+IDs that the library or the robot reports especially for this block. The IDs that every
+block can report are listed on [Error IDs](Reference-ErrorIDs).
+
+<table>
+<tr><th width="80">Code</th><th width="340">Meaning</th><th width="369">What to do</th></tr>
+<tr><td rowspan="2"><code>16#6C07</code></td><td colspan="2"><code>INFO_READ_SW_LIMITS</code></td></tr>
+<tr><td><i>Info:</i> Reading the currently used software limits. Updated software limits are active after restart.</td><td></td></tr>
+</table>
+
 ## Examples
 
 ### Structured Text

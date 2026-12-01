@@ -127,6 +127,49 @@ How the outputs of MC_CalculateToolFB follow `Execute`. Each column is one cycle
 ![MC_CalculateToolFB: error](images/timing/fb/MC_CalculateToolFB_error.svg)
 
 
+## Errors, warnings and infos
+
+IDs that the library or the robot reports especially for this block. The IDs that every
+block can report are listed on [Error IDs](Reference-ErrorIDs).
+
+<details><summary>Show the 15 IDs (15 errors)</summary>
+
+<table>
+<tr><th width="80">Code</th><th width="340">Meaning</th><th width="369">What to do</th></tr>
+<tr><td rowspan="2"><code>16#8412</code></td><td colspan="2"><code>ERR_TOOLNO_RANGE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - ToolNo outside of the allowed range -1..254.</td><td>The number is outside -1 … 254. Use 0 for flange / world, 1 … 254 for defined data.</td></tr>
+<tr><td rowspan="2"><code>16#8413</code></td><td colspan="2"><code>ERR_TOOLNO_UNAVAILABLE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - ToolNo not available on RC.</td><td>This number does not exist on the robot (the robot reports its highest tool and frame numbers at the start-up). Define it on the robot first or use an existing one.</td></tr>
+<tr><td rowspan="2"><code>16#8414</code></td><td colspan="2"><code>ERR_FRAMENO_RANGE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - FrameNo outside of the allowed range -1..254.</td><td>The number is outside -1 … 254. Use 0 for flange / world, 1 … 254 for defined data.</td></tr>
+<tr><td rowspan="2"><code>16#8415</code></td><td colspan="2"><code>ERR_FRAMENO_UNAVAILABLE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - FrameNo not available on RC.</td><td>This number does not exist on the robot (the robot reports its highest tool and frame numbers at the start-up). Define it on the robot first or use an existing one.</td></tr>
+<tr><td rowspan="2"><code>16#8C59</code></td><td colspan="2"><code>ERR_CALC_NOT_POSSIBLE_BY_POS</code></td></tr>
+<tr><td><i>Error:</i> Supplied positions must not be identical or at a larger distance apart.</td><td>The taught positions are identical or too far apart. Teach them again.</td></tr>
+<tr><td rowspan="2"><code>16#8C60</code></td><td colspan="2"><code>ERR_CALC_NOT_POSSIBLE_BY_PARA</code></td></tr>
+<tr><td><i>Error:</i> Calculation not possible with the given parameters.</td><td>The calculation is not possible with these parameters. Check the mode and the positions.</td></tr>
+<tr><td rowspan="2"><code>16#8C61</code></td><td colspan="2"><code>ERR_CALC_NOT_POSSIBLE_BY_POS_ON_LINE</code></td></tr>
+<tr><td><i>Error:</i> Positions must not be on one line.</td><td>The taught positions lie on one line. Teach points that span a plane.</td></tr>
+<tr><td rowspan="2"><code>16#8C65</code></td><td colspan="2"><code>ERR_POS_INDEX_OUT_OF_RANGE</code></td></tr>
+<tr><td><i>Error:</i> Number of received positions exceeds the maximum expected number (index out of range).</td><td>More positions than the mode needs. Send only the required positions.</td></tr>
+<tr><td rowspan="2"><code>16#8C66</code></td><td colspan="2"><code>ERR_POS_INDEX_MISMATCH</code></td></tr>
+<tr><td><i>Error:</i> Number of received positions does not correspond to the required number for the selected mode.</td><td>The number of positions does not fit the selected mode. See the block page.</td></tr>
+<tr><td rowspan="2"><code>16#8D08</code></td><td colspan="2"><code>ERR_INVALID_PARAM_FRAMENO</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - FrameNo.</td><td>The number is out of range or does not exist on the robot. Use a defined tool / frame.</td></tr>
+<tr><td rowspan="2"><code>16#8D21</code></td><td colspan="2"><code>ERR_INVALID_PARAM_MODE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - Mode.</td><td>The robot does not accept this value. Check the range in the parameter table of the block and the limits of your robot (vendor page); leave optional values at their default.</td></tr>
+<tr><td rowspan="2"><code>16#8D35</code></td><td colspan="2"><code>ERR_INVALID_PARAM_TOOLNO</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - ToolNo.</td><td>The number is out of range or does not exist on the robot. Use a defined tool / frame.</td></tr>
+<tr><td rowspan="2"><code>16#8D69</code></td><td colspan="2"><code>ERR_INVALID_PARAM_TOOLNO_OUT_OF_RANGE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - ToolNo outside of the allowed range 0..254 or does not exist on the RC.</td><td>The number is out of range or does not exist on the robot. Use a defined tool / frame.</td></tr>
+<tr><td rowspan="2"><code>16#8E22</code></td><td colspan="2"><code>ERR_OPTIONAL_PARAM_EXTERNAL_TCP_NOT_SUPPORTED</code></td></tr>
+<tr><td><i>Error:</i> Optional parameter not supported - ExternalTCP.</td><td>This robot does not support the value. Leave the parameter at its default or use a value the robot supports (see its vendor page).</td></tr>
+<tr><td rowspan="2"><code>16#8E28</code></td><td colspan="2"><code>ERR_OPTIONAL_PARAM_VALUE_NOT_SUPPORTED</code></td></tr>
+<tr><td><i>Error:</i> Optional parameter value not supported - Mode.</td><td>This robot does not support the value. Leave the parameter at its default or use a value the robot supports (see its vendor page).</td></tr>
+</table>
+
+</details>
+
 ## Examples
 
 ### Structured Text

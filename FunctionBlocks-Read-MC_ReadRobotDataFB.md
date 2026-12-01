@@ -121,6 +121,11 @@ How the outputs of MC_ReadRobotDataFB follow `Execute`. Each column is one cycle
 ![MC_ReadRobotDataFB: error](images/timing/fb/MC_ReadRobotDataFB_error.svg)
 
 
+## Errors, warnings and infos
+
+This block has no IDs of its own. The IDs that every block can report (axes group not
+ready, timeout, refused by the robot, ...) are listed on [Error IDs](Reference-ErrorIDs).
+
 ## Examples
 
 The RobotTask reads the robot data once while connecting; read them from the axes group:

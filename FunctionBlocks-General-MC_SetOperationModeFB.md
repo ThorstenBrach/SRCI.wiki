@@ -111,6 +111,23 @@ How the outputs of MC_SetOperationModeFB follow `Execute`. Each column is one cy
 ![MC_SetOperationModeFB: error](images/timing/fb/MC_SetOperationModeFB_error.svg)
 
 
+## Errors, warnings and infos
+
+IDs that the library or the robot reports especially for this block. The IDs that every
+block can report are listed on [Error IDs](Reference-ErrorIDs).
+
+<table>
+<tr><th width="80">Code</th><th width="340">Meaning</th><th width="369">What to do</th></tr>
+<tr><td rowspan="2"><code>16#8C08</code></td><td colspan="2"><code>ERR_SET_OPMODE_T1EXT_REQUIRED</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - Must switch to T1Ext when changing between AutoExt and T2Ext.</td><td>Between <i>Automatic External</i> and <i>T2 External</i> the robot must pass <i>T1 External</i>. Switch to T1 External first.</td></tr>
+<tr><td rowspan="2"><code>16#8C56</code></td><td colspan="2"><code>ERR_OPMODE_CHANGE_NOT_POSSIBLE_BY_PLC</code></td></tr>
+<tr><td><i>Error:</i> Change of operation mode by the PLC not possible. The RC must be in an "External" operation mode.</td><td>The robot is in a local operation mode. Select an <i>External</i> mode at the robot first.</td></tr>
+<tr><td rowspan="2"><code>16#8D32</code></td><td colspan="2"><code>ERR_INVALID_PARAM_OPERATION_MODE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - OperationMode.</td><td>The robot does not accept this value. Check the range in the parameter table of the block and the limits of your robot (vendor page); leave optional values at their default.</td></tr>
+<tr><td rowspan="2"><code>16#8E12</code></td><td colspan="2"><code>ERR_OPTIONAL_PARAM_OPERATION_MODE_NOT_SUPPORTED</code></td></tr>
+<tr><td><i>Error:</i> Optional parameter value not supported - OperationMode.</td><td>This robot does not support the value. Leave the parameter at its default or use a value the robot supports (see its vendor page).</td></tr>
+</table>
+
 ## Examples
 
 ### Structured Text

@@ -108,6 +108,17 @@ How the outputs of MC_ReadWorkAreaFB follow `Execute`. Each column is one cycle;
 ![MC_ReadWorkAreaFB: error](images/timing/fb/MC_ReadWorkAreaFB_error.svg)
 
 
+## Errors, warnings and infos
+
+IDs that the library or the robot reports especially for this block. The IDs that every
+block can report are listed on [Error IDs](Reference-ErrorIDs).
+
+<table>
+<tr><th width="80">Code</th><th width="340">Meaning</th><th width="369">What to do</th></tr>
+<tr><td rowspan="2"><code>12</code></td><td colspan="2"><code>ERR_WORKAREANO_RANGE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - WorkAreaNo outside of the allowed range -1..254.</td><td><code>WorkAreaNo</code> is outside -1 … 254.</td></tr>
+</table>
+
 ## Examples
 
 ### Structured Text

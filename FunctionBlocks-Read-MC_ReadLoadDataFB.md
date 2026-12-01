@@ -122,6 +122,21 @@ How the outputs of MC_ReadLoadDataFB follow `Execute`. Each column is one cycle;
 ![MC_ReadLoadDataFB: error](images/timing/fb/MC_ReadLoadDataFB_error.svg)
 
 
+## Errors, warnings and infos
+
+IDs that the library or the robot reports especially for this block. The IDs that every
+block can report are listed on [Error IDs](Reference-ErrorIDs).
+
+<table>
+<tr><th width="80">Code</th><th width="340">Meaning</th><th width="369">What to do</th></tr>
+<tr><td rowspan="2"><code>11</code></td><td colspan="2"><code>ERR_LOADNO_UNAVAILABLE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - LoadNo not available on RC.</td><td>This <code>LoadNo</code> does not exist on the robot. Use a load that exists, or write it first with <a href="FunctionBlocks-Write-MC_WriteLoadDataFB">MC_WriteLoadDataFB</a>.</td></tr>
+<tr><td rowspan="2"><code>13</code></td><td colspan="2"><code>ERR_WORKAREANO_UNAVAILABLE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - LoadNo not available on RC.</td><td>This work area does not exist on the robot. Write it first with <a href="FunctionBlocks-WorkAreas-MC_WriteWorkAreaFB">MC_WriteWorkAreaFB</a>.</td></tr>
+<tr><td rowspan="2"><code>16#8D17</code></td><td colspan="2"><code>ERR_INVALID_PARAM_LOADNO</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - LoadNo.</td><td>The robot does not accept this value. Check the range in the parameter table of the block and the limits of your robot (vendor page); leave optional values at their default.</td></tr>
+</table>
+
 ## Examples
 
 ### Structured Text

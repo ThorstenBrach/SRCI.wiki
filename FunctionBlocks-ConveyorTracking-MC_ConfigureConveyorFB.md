@@ -126,6 +126,11 @@ How the outputs of MC_ConfigureConveyorFB follow `Execute`. Each column is one c
 ![MC_ConfigureConveyorFB: error](images/timing/fb/MC_ConfigureConveyorFB_error.svg)
 
 
+## Errors, warnings and infos
+
+This block has no IDs of its own. The IDs that every block can report (axes group not
+ready, timeout, refused by the robot, ...) are listed on [Error IDs](Reference-ErrorIDs).
+
 ## Examples
 
 ### Structured Text

@@ -108,6 +108,11 @@ How the outputs of MC_GroupInterruptFB follow `Execute`. Each column is one cycl
 ![MC_GroupInterruptFB: error](images/timing/fb/MC_GroupInterruptFB_error.svg)
 
 
+## Errors, warnings and infos
+
+This block has no IDs of its own. The IDs that every block can report (axes group not
+ready, timeout, refused by the robot, ...) are listed on [Error IDs](Reference-ErrorIDs).
+
 ## Examples
 
 ### Structured Text

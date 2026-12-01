@@ -102,6 +102,11 @@ How the outputs of MC_SwitchLanguageFB follow `Execute`. Each column is one cycl
 ![MC_SwitchLanguageFB: error](images/timing/fb/MC_SwitchLanguageFB_error.svg)
 
 
+## Errors, warnings and infos
+
+This block has no IDs of its own. The IDs that every block can report (axes group not
+ready, timeout, refused by the robot, ...) are listed on [Error IDs](Reference-ErrorIDs).
+
 ## Examples
 
 ### Structured Text

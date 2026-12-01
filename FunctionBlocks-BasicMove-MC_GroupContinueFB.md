@@ -106,6 +106,27 @@ How the outputs of MC_GroupContinueFB follow `Execute`. Each column is one cycle
 ![MC_GroupContinueFB: error](images/timing/fb/MC_GroupContinueFB_error.svg)
 
 
+## Errors, warnings and infos
+
+IDs that the library or the robot reports especially for this block. The IDs that every
+block can report are listed on [Error IDs](Reference-ErrorIDs).
+
+<table>
+<tr><th width="80">Code</th><th width="340">Meaning</th><th width="369">What to do</th></tr>
+<tr><td rowspan="2"><code>16#8C01</code></td><td colspan="2"><code>ERROR_CONTINUE_NOT_POSSIBLE_BY_NOT_ENABLED</code></td></tr>
+<tr><td><i>Error:</i> Continue not possible - robot is not enabled.</td><td>Switch the drives on with <a href="FunctionBlocks-General-MC_EnableRobotFB">MC_EnableRobotFB</a> first, then continue.</td></tr>
+<tr><td rowspan="2"><code>16#8C02</code></td><td colspan="2"><code>ERROR_CONTINUE_NOT_POSSIBLE_BY_NOT_IN_PRIMARY_POS</code></td></tr>
+<tr><td><i>Error:</i> Continue not possible - robot is not inPrimaryPosition.</td><td>The robot was moved away from its path (e.g. by jogging). Run <a href="FunctionBlocks-BasicMove-MC_ReturnToPrimaryFB">MC_ReturnToPrimaryFB</a> first, then <a href="FunctionBlocks-BasicMove-MC_GroupContinueFB">MC_GroupContinueFB</a>.</td></tr>
+<tr><td rowspan="2"><code>16#8C10</code></td><td colspan="2"><code>ERR_CONTINUE_NOT_POSSIBLE_BY_MANUAL_MODE</code></td></tr>
+<tr><td><i>Error:</i> Continue not possible in manual operation mode.</td><td>This robot does not continue in a manual mode. Restart the motion, or continue in automatic mode.</td></tr>
+<tr><td rowspan="2"><code>16#8C28</code></td><td colspan="2"><code>ERR_CONTINUE_WHILE_STOPPING</code></td></tr>
+<tr><td><i>Error:</i> Continue is not possible while the Robot is interrupting or stopping.</td><td>The robot is still stopping. Wait until it stands, then continue.</td></tr>
+<tr><td rowspan="2"><code>16#8C30</code></td><td colspan="2"><code>ERR_RI_NOT_SYNCHRONIZED_CONTINUE_DENIED</code></td></tr>
+<tr><td><i>Error:</i> RI state is NOT_SYNCHRONIZED and the respective syncReaction denies continue in this state.</td><td>The user data are not synchronized and <code>SyncReaction</code> forbids continuing. Fix the synchronization first.</td></tr>
+<tr><td rowspan="2"><code>16#8C43</code></td><td colspan="2"><code>ERR_CONTINUE_DURING_STOPPING</code></td></tr>
+<tr><td><i>Error:</i> Continue is not possible while the robot is stopping due to GroupInterrupt, GroupStop, SetSequence, or GroupJog.</td><td>The robot is still stopping (GroupInterrupt, GroupStop, SetSequence or GroupJog). Wait until it stands.</td></tr>
+</table>
+
 ## Examples
 
 ### Structured Text

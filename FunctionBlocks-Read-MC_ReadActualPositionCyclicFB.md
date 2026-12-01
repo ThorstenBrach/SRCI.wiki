@@ -132,6 +132,29 @@ How the outputs of MC_ReadActualPositionCyclicFB follow `Enable`. Each column is
 ![MC_ReadActualPositionCyclicFB: error](images/timing/fb/MC_ReadActualPositionCyclicFB_error.svg)
 
 
+## Errors, warnings and infos
+
+IDs that the library or the robot reports especially for this block. The IDs that every
+block can report are listed on [Error IDs](Reference-ErrorIDs).
+
+<table>
+<tr><th width="80">Code</th><th width="340">Meaning</th><th width="369">What to do</th></tr>
+<tr><td rowspan="2"><code>16#7303</code></td><td colspan="2"><code>WARN_CYCLIC_DATA_DISABLED_STILL_ACTIVE</code></td></tr>
+<tr><td><i>Warning:</i> Optional Cyclic data was disabled by the user but is still enabled until reinitialization of RobotTask.</td><td>The optional cyclic data stay active until the RobotTask is initialized again.</td></tr>
+<tr><td rowspan="2"><code>16#8412</code></td><td colspan="2"><code>ERR_TOOLNO_RANGE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - ToolNo outside of the allowed range -1..254.</td><td>The number is outside -1 … 254. Use 0 for flange / world, 1 … 254 for defined data.</td></tr>
+<tr><td rowspan="2"><code>16#8413</code></td><td colspan="2"><code>ERR_TOOLNO_UNAVAILABLE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - ToolNo not available on RC.</td><td>This number does not exist on the robot (the robot reports its highest tool and frame numbers at the start-up). Define it on the robot first or use an existing one.</td></tr>
+<tr><td rowspan="2"><code>16#8414</code></td><td colspan="2"><code>ERR_FRAMENO_RANGE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - FrameNo outside of the allowed range -1..254.</td><td>The number is outside -1 … 254. Use 0 for flange / world, 1 … 254 for defined data.</td></tr>
+<tr><td rowspan="2"><code>16#8415</code></td><td colspan="2"><code>ERR_FRAMENO_UNAVAILABLE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - FrameNo not available on RC.</td><td>This number does not exist on the robot (the robot reports its highest tool and frame numbers at the start-up). Define it on the robot first or use an existing one.</td></tr>
+<tr><td rowspan="2"><code>16#8D08</code></td><td colspan="2"><code>ERR_INVALID_PARAM_FRAMENO</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - FrameNo.</td><td>The number is out of range or does not exist on the robot. Use a defined tool / frame.</td></tr>
+<tr><td rowspan="2"><code>16#8D35</code></td><td colspan="2"><code>ERR_INVALID_PARAM_TOOLNO</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - ToolNo.</td><td>The number is out of range or does not exist on the robot. Use a defined tool / frame.</td></tr>
+</table>
+
 ## Examples
 
 ### Structured Text

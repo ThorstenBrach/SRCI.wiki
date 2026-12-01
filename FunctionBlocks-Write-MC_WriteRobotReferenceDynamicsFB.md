@@ -123,6 +123,11 @@ How the outputs of MC_WriteRobotReferenceDynamicsFB follow `Execute`. Each colum
 ![MC_WriteRobotReferenceDynamicsFB: error](images/timing/fb/MC_WriteRobotReferenceDynamicsFB_error.svg)
 
 
+## Errors, warnings and infos
+
+This block has no IDs of its own. The IDs that every block can report (axes group not
+ready, timeout, refused by the robot, ...) are listed on [Error IDs](Reference-ErrorIDs).
+
 ## Examples
 
 ### Structured Text

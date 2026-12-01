@@ -20,7 +20,28 @@ This wiki is the **user manual of the SRCI Robot Library**. It covers both imple
 Both use the **same function blocks with the same names, parameters and data types**, so every
 page of this wiki applies to both. Where they differ, the page shows both variants.
 
-This manual is valid for the SRCI specification V1.5.9.
+This manual is valid for the SRCI specification V1.5.9, the PLC library `RobotLibrary` 1.5.8.0 and the
+Python client `srci-client` 1.5.8 (both carry the same version number, see
+[Versions](Reference-Versions)).
+
+> [!NOTE]
+> **New in 1.5.8:** motion blocks start with `ConfigMode` `SAME` and `TurnMode` `FREE` (the
+> defaults of the specification), changes of `ProcessingMode` while a command runs are reported,
+> and the safe referencing flags are in `UserData`. Check the
+> [behaviour changes](Reference-Versions#changes-of-behaviour-you-may-notice) before you update.
+
+## Reading paths
+
+Pick the path that fits your role; each step builds on the one before.
+
+| PLC programmer | Python developer | Commissioning engineer |
+|---|---|---|
+| 1. [Architecture](Concepts-Architecture) | 1. [Architecture](Concepts-Architecture) | 1. [Profiles](Concepts-Profiles) and your [robot vendor](Introduction-RobotVendors) |
+| 2. [Getting started: TwinCAT](GettingStarted-TwinCAT) or [CODESYS](GettingStarted-CODESYS) | 2. [Getting started: Python](GettingStarted-Python) | 2. [Commissioning](Guide-Commissioning) |
+| 3. [Function block behavior](Concepts-FunctionBlockBehavior) | 3. [Python API](Python-API) | 3. [RobotTask and initialization](Concepts-RobotTask) |
+| 4. [Sequences](Concepts-Sequences) and [Motion parameters](Concepts-MotionParameters) | 4. [Function block behavior](Concepts-FunctionBlockBehavior) | 4. [Operation modes](Concepts-OperationModes) and [States](Concepts-States) |
+| 5. [Application example: pick and place](Guide-PickAndPlace) | 5. [TCP/IP bridge](Bridge-TcpIp), if the robot is on a fieldbus | 5. [Teach pendant (HMI)](HMI-Introduction) |
+| 6. [Diagnostics](Concepts-Diagnostics) | 6. [Diagnostics](Concepts-Diagnostics) | 6. [Troubleshooting](Troubleshooting) |
 
 ## Where to start
 

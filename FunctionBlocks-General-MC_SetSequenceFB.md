@@ -118,6 +118,19 @@ How the outputs of MC_SetSequenceFB follow `Execute`. Each column is one cycle; 
 ![MC_SetSequenceFB: error](images/timing/fb/MC_SetSequenceFB_error.svg)
 
 
+## Errors, warnings and infos
+
+IDs that the library or the robot reports especially for this block. The IDs that every
+block can report are listed on [Error IDs](Reference-ErrorIDs).
+
+<table>
+<tr><th width="80">Code</th><th width="340">Meaning</th><th width="369">What to do</th></tr>
+<tr><td rowspan="2"><code>16#8D31</code></td><td colspan="2"><code>ERR_INVALID_PARAM_TARGET_SEQUENCE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - TargetSequence.</td><td>The robot does not accept this value. Check the range in the parameter table of the block and the limits of your robot (vendor page); leave optional values at their default.</td></tr>
+<tr><td rowspan="2"><code>16#8F21</code></td><td colspan="2"><code>ERR_CMD_NOT_POSSIBLE_DURING_CALL_SUB_PROGRAM</code></td></tr>
+<tr><td><i>Error:</i> Execution of this CMD is not possible while CallSubprogram is in progress in the sequence.</td><td>A subprogram runs in the sequence. Wait for its end before SetSequence or GroupJog.</td></tr>
+</table>
+
 ## Examples
 
 ### Structured Text

@@ -119,6 +119,19 @@ How the outputs of MC_WriteRobotSWLimitsFB follow `Execute`. Each column is one 
 ![MC_WriteRobotSWLimitsFB: error](images/timing/fb/MC_WriteRobotSWLimitsFB_error.svg)
 
 
+## Errors, warnings and infos
+
+IDs that the library or the robot reports especially for this block. The IDs that every
+block can report are listed on [Error IDs](Reference-ErrorIDs).
+
+<table>
+<tr><th width="80">Code</th><th width="340">Meaning</th><th width="369">What to do</th></tr>
+<tr><td rowspan="2"><code>16#8D15</code></td><td colspan="2"><code>ERR_INVALID_PARAM_SWLIMITS</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - SoftwareLimits all values must not be zero.</td><td>All limits are 0. Give the limits you want to set.</td></tr>
+<tr><td rowspan="2"><code>16#8D16</code></td><td colspan="2"><code>ERR_INVALID_PARAM_LIMITVALUES</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - LimitValues.</td><td>The robot does not accept this value. Check the range in the parameter table of the block and the limits of your robot (vendor page); leave optional values at their default.</td></tr>
+</table>
+
 ## Examples
 
 ### Structured Text

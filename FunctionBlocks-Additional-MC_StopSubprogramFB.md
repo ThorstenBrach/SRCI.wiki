@@ -124,6 +124,59 @@ How the outputs of MC_StopSubprogramFB follow `Execute`. Each column is one cycl
 With `ProcessingMode` *continuous* the block behaves like an Enable block while `Execute` stays TRUE: changed parameters are sent again (`ParameterAccepted`).
 
 
+## Errors, warnings and infos
+
+IDs that the library or the robot reports especially for this block. The IDs that every
+block can report are listed on [Error IDs](Reference-ErrorIDs).
+
+<details><summary>Show the 20 IDs (17 errors, 3 infos)</summary>
+
+<table>
+<tr><th width="80">Code</th><th width="340">Meaning</th><th width="369">What to do</th></tr>
+<tr><td rowspan="2"><code>16#6C09</code></td><td colspan="2"><code>INFO_NO_ACTIVE_SUBPROGRAM</code></td></tr>
+<tr><td><i>Info:</i> No SubProgram was stopped because none was active.</td><td></td></tr>
+<tr><td rowspan="2"><code>16#6C11</code></td><td colspan="2"><code>INFO_JOBID_NOT_RUNNING</code></td></tr>
+<tr><td><i>Info:</i> A program for the supplied JobID is not running or does not exist.</td><td></td></tr>
+<tr><td rowspan="2"><code>16#6C12</code></td><td colspan="2"><code>INFO_INSTANCEID_NOT_RUNNING</code></td></tr>
+<tr><td><i>Info:</i> A program for the supplied InstanceID is not running or does not exist.</td><td></td></tr>
+<tr><td rowspan="2"><code>16#8602</code></td><td colspan="2"><code>ERR_PROCESSINGMODE_NOT_DEFINED</code></td></tr>
+<tr><td><i>Error:</i> Specified ProcessingMode not defined.</td><td><code>ProcessingMode</code> has an undefined value. Use a value of <a href="Enumerations-ProcessingMode">ProcessingMode</a>.</td></tr>
+<tr><td rowspan="2"><code>16#8603</code></td><td colspan="2"><code>ERR_PROCESSINGMODE_NOT_ALLOWED</code></td></tr>
+<tr><td><i>Error:</i> Specified ProcessingMode not allowed.</td><td>The block does not support this <code>ProcessingMode</code>. The parameter table of the block lists the allowed modes.</td></tr>
+<tr><td rowspan="2"><code>16#8604</code></td><td colspan="2"><code>ERR_EMITTERID_NOT_ALLOWED</code></td></tr>
+<tr><td><i>Error:</i> Specified Emitter ID not allowed.</td><td>This block cannot emit a trigger, or the <code>EmitterID</code> is outside its range. See <a href="Concepts-Triggers">Triggers</a>.</td></tr>
+<tr><td rowspan="2"><code>16#8605</code></td><td colspan="2"><code>ERR_LISTENERID_NOT_ALLOWED</code></td></tr>
+<tr><td><i>Error:</i> Specified Listener ID not allowed.</td><td><code>ListenerID</code> &gt; 0 needs a trigger based <code>ProcessingMode</code> (trigger once / multiple).</td></tr>
+<tr><td rowspan="2"><code>16#8609</code></td><td colspan="2"><code>ERR_PROCSEQFLAG_CHANGED</code></td></tr>
+<tr><td><i>Error:</i> ProcessingMode or SequenceFlag changed during execution.</td><td><code>ProcessingMode</code> or <code>SequenceFlag</code> was changed while the command runs. Change them only while the block is idle.</td></tr>
+<tr><td rowspan="2"><code>16#8616</code></td><td colspan="2"><code>ERR_SEQFLAG_NOT_ALLOWED</code></td></tr>
+<tr><td><i>Error:</i> Specified SEQ Flag not allowed.</td><td>The block does not allow this <code>SequenceFlag</code>. See its parameter table and <a href="Concepts-Sequences">Sequences</a>.</td></tr>
+<tr><td rowspan="2"><code>16#8625</code></td><td colspan="2"><code>ERR_SEQFLAG_INVALID_IN_PROC_MODE</code></td></tr>
+<tr><td><i>Error:</i> Sequence flag must be 0 in the selected ProcessingMode.</td><td><code>SequenceFlag</code> does not fit the <code>ProcessingMode</code>: parallel and continuous commands need <code>NO_SEQUENCE</code>, buffered commands a sequence.</td></tr>
+<tr><td rowspan="2"><code>16#8626</code></td><td colspan="2"><code>ERR_LISTENERID_MUST_BE_GREATER_THAN_ZERO</code></td></tr>
+<tr><td><i>Error:</i> Specified Listener ID must be &gt; 0 for selected trigger based ProcessingMode.</td><td>A trigger based <code>ProcessingMode</code> needs <code>ListenerID</code> &gt; 0 (the <code>EmitterID</code> of the trigger).</td></tr>
+<tr><td rowspan="2"><code>16#8627</code></td><td colspan="2"><code>ERR_EMITTERID_MUST_BE_ZERO</code></td></tr>
+<tr><td><i>Error:</i> Specified Emitter ID must be 0.</td><td>This block cannot emit a trigger here; set <code>EmitterID</code> to 0.</td></tr>
+<tr><td rowspan="2"><code>16#8635</code></td><td colspan="2"><code>ERR_LISTENERID_MUST_BE_POSITIVE</code></td></tr>
+<tr><td><i>Error:</i> Specified Listener ID must be a positive value (&gt;= 0).</td><td><code>ListenerID</code> must not be negative.</td></tr>
+<tr><td rowspan="2"><code>16#8C37</code></td><td colspan="2"><code>ERR_JOBID_NOT_EXIST</code></td></tr>
+<tr><td><i>Error:</i> A program for the supplied JobID does not exist.</td><td>No program with this <code>JobID</code> exists on the robot. Check the program number in the robot.</td></tr>
+<tr><td rowspan="2"><code>16#8D43</code></td><td colspan="2"><code>ERR_STEP_MODE_NOT_VALID</code></td></tr>
+<tr><td><i>Error:</i> The supplied StopMode is not valid. Use 0, 1, or 2.</td><td><code>StopMode</code> must be 0, 1 or 2.</td></tr>
+<tr><td rowspan="2"><code>16#8D44</code></td><td colspan="2"><code>ERR_STOP_MODE_2_TARGETID_NEG1</code></td></tr>
+<tr><td><i>Error:</i> When StopMode 2: (Stop all subprograms) is selected, the TargetID must be -1.</td><td>With <code>StopMode</code> 2 (stop all) set <code>TargetID</code> to -1.</td></tr>
+<tr><td rowspan="2"><code>16#8D45</code></td><td colspan="2"><code>ERR_STOP_MODE_0_TARGETID_NOT_NEG1</code></td></tr>
+<tr><td><i>Error:</i> When StopMode 0: (Stop via JobID) is selected, the TargetID must NOT be -1.</td><td>With <code>StopMode</code> 0 (by JobID) give the JobID in <code>TargetID</code>.</td></tr>
+<tr><td rowspan="2"><code>16#8D46</code></td><td colspan="2"><code>ERR_STOP_MODE_1_TARGETID_NOT_NEG1</code></td></tr>
+<tr><td><i>Error:</i> When StopMode 1: (Stop via InstanceID) is selected, the TargetID must NOT be -1.</td><td>With <code>StopMode</code> 1 (by InstanceID) give the InstanceID in <code>TargetID</code>.</td></tr>
+<tr><td rowspan="2"><code>16#8F04</code></td><td colspan="2"><code>ERR_EMITTER_ID_MUST_NOT_BE_ZERO</code></td></tr>
+<tr><td><i>Error:</i> Specified Emitter ID must not be 0.</td><td>A trigger function needs an <code>EmitterID</code> &gt; 0.</td></tr>
+<tr><td rowspan="2"><code>16#8F16</code></td><td colspan="2"><code>ERR_SECONDARY_SEQUENCE_NOT_ACTIVE</code></td></tr>
+<tr><td><i>Error:</i> The secondary sequence is not active. Commands may only be buffered in this sequence if it is active.</td><td>Switch to the secondary sequence first (GroupInterrupt, then a command of the secondary sequence or SetSequence).</td></tr>
+</table>
+
+</details>
+
 ## Examples
 
 ### Structured Text

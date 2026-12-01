@@ -19,6 +19,8 @@ Placeholders in hand-written text
   {{fb NAME}}           link to a function block page
   {{type NAME}}         link to the page of a data type
   {{version}}           "specification V1.5.9" (the version of the SRCI specification)
+  {{libversion}}        version of the PLC library, e.g. 1.5.8.0 (from PLCLibraryVersion)
+  {{clientversion}}     version of the Python client generated from it, e.g. 1.5.8
   {{constants GVL}}     table of a global variable list of the library (constants, library parameters)
   {{functions FOLDER}}  table of the library functions of a folder (Check, Common, Convert, String, Swap)
   {{errors KIND R...}}  table of the error / warning / info IDs (KIND error|warning|info) whose code
@@ -402,6 +404,10 @@ class Wiki:
                 return self.profile_tables()
             if kind == "version":
                 return f"specification V{SPEC_VERSION}"
+            if kind == "libversion":  # RobotLibrary 1.5.8.0
+                return f"{self.lib.version()}.0"
+            if kind == "clientversion":  # srci-client 1.5.8: the version of the library it is generated from
+                return self.lib.version()
             if kind == "constants":
                 return self.constants_table(arg)
             if kind == "functions":
@@ -410,7 +416,7 @@ class Wiki:
                 return self.errors_table(*arg.split())
             raise ValueError(f"unknown placeholder {m.group(0)}")
 
-        return re.sub(r"\{\{(timing|figure|fb|type|version|profiles|constants|functions|errors)\s*([^}]*)\}\}", repl, text)
+        return re.sub(r"\{\{(timing|figure|fb|type|version|libversion|clientversion|profiles|constants|functions|errors)\s*([^}]*)\}\}", repl, text)
 
     def profile_tables(self) -> str:
         by_spec = {self.spec_name(fb.name).lower(): fb for fb in self.fbs}
@@ -543,6 +549,65 @@ class Wiki:
         if text is None:
             text = next((r["text"] for r in self.remedies["rules"] if re.search(r["match"], name)), "")
         return self.expand(text) if text else ""
+
+    KIND_TITLES = {"error": "Error", "warning": "Warning", "info": "Info"}
+
+    def fb_ids(self, fb: Pou, params: set[str]) -> list[tuple[int, str, str, str, str]]:
+        """IDs that the library names for this block: (code, kind, shown code, name, meaning).
+
+        An ID belongs to a block when its comment names the command of the block ("MoveLinear-
+        Absolute"), a parameter of its ParCmd ("blocks with ToolNo") or, for motion blocks, the
+        motion commands. IDs of all blocks are listed on the page Error IDs only.
+        """
+        cmd = self.spec_name(fb.name)
+        motion = fb.name.startswith("MC_Move")
+        found = []
+        for kind, enum_name in self.ID_ENUMS.items():
+            for e in self.lib.types[enum_name].values:
+                code = self.code_value(e.value)
+                if code == 0:
+                    continue
+                origin, meaning, where = self.split_id_doc(e.name, e.doc)
+                names = set(re.findall(r'"(\w+)"', where))
+                hit = (
+                    (where.startswith("blocks with ") and names & params)
+                    or (not where.startswith("blocks with ") and cmd in names)
+                    or (motion and where.lower().startswith("motion commands"))
+                )
+                if not hit:
+                    continue
+                hexcode = f"{code:04X}" if code > 0xFF else f"{code:02X}"
+                shown = f"16#{hexcode}" if code > 0xFF or e.value.startswith("16#") else str(code)
+                found.append((code, kind, shown, e.name, meaning))
+        return sorted(found)
+
+    def fb_ids_section(self, fb: Pou, params: set[str]) -> list[str]:
+        ids = self.fb_ids(fb, params)
+        lines = ["## Errors, warnings and infos", ""]
+        if not ids:
+            return lines + [
+                "This block has no IDs of its own. The IDs that every block can report (axes group not",
+                "ready, timeout, refused by the robot, ...) are listed on [Error IDs](Reference-ErrorIDs).",
+                "",
+            ]
+        lines += [
+            "IDs that the library or the robot reports especially for this block. The IDs that every",
+            "block can report are listed on [Error IDs](Reference-ErrorIDs).",
+            "",
+        ]
+        table = html_table([("Code", 80), ("Meaning", 340), ("What to do", None)], [])[:-1]
+        for _, kind, shown, name, meaning in ids:
+            todo = self.remedy_cell(name)
+            text = f"*{self.KIND_TITLES[kind]}:* " + cell(meaning.rstrip(".") + ".")
+            table.append(f'<tr><td rowspan="2">{md_html(f"`{shown}`")}</td>'
+                         f'<td colspan="2">{md_html(f"`{name}`")}</td></tr>')  # fmt: skip
+            table.append(f"<tr><td>{md_html(text)}</td><td>{md_html(todo)}</td></tr>")
+        if len(ids) <= 10:
+            return lines + [*table, "</table>", ""]
+        kinds = ", ".join(f"{sum(1 for i in ids if i[1] == k)} {self.KIND_TITLES[k].lower()}s"
+                          for k in self.KIND_TITLES if any(i[1] == k for i in ids))  # fmt: skip
+        return lines + [f"<details><summary>Show the {len(ids)} IDs ({kinds})</summary>", "", *table, "</table>", "",
+                        "</details>", ""]  # fmt: skip
 
     def errors_table(self, kind: str, *ranges: str) -> str:
         enum = self.lib.types[self.ID_ENUMS[kind]]
@@ -930,6 +995,9 @@ class Wiki:
                 "",
             ]
         lines += [self.fb_timing(fb), ""]
+        par = next((self.lib.types.get(v.type) for v in visible if v.name == "ParCmd"), None)
+        params = {m.name for m in self.lib.members(par.name)} if par is not None and par.kind == "struct" else set()
+        lines += self.fb_ids_section(fb, params | {v.name for v in ins})
         if below:
             lines += [below, ""]
         lines += self.nav_bottom(self.fb_page[name])
@@ -1164,17 +1232,48 @@ def generated_files(root: Path) -> set[Path]:
     return files
 
 
+def github_anchor(heading: str) -> str:
+    """Anchor that GitHub gives a heading: lower case, no punctuation, blanks as hyphens."""
+    text = re.sub(r"`|\*\*|\*|<[^>]+>", "", heading)
+    text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", text)
+    text = re.sub(r"[^\w\- ]", "", text.strip().lower())
+    return text.replace(" ", "-")
+
+
+def page_anchors(text: str) -> set[str]:
+    anchors: set[str] = set()
+    seen: dict[str, int] = {}
+    in_code = False
+    for line in text.splitlines():
+        if line.startswith("```"):
+            in_code = not in_code
+            continue
+        m = re.match(r"#{1,6}\s+(.*)", line)
+        if m and not in_code:
+            a = github_anchor(m.group(1))
+            n = seen.get(a, 0)
+            seen[a] = n + 1
+            anchors.add(a if n == 0 else f"{a}-{n}")
+    anchors |= set(re.findall(r'<a (?:id|name)="([^"]+)"', text))
+    return anchors
+
+
 def check_links(root: Path) -> list[str]:
     """Links between wiki pages and to images must point to existing files."""
     pages = {p.stem for p in root.glob("*.md")}
+    anchors = {p.stem: page_anchors(p.read_text(encoding="utf-8")) for p in root.glob("*.md")}
     problems = []
     for page in sorted(root.glob("*.md")):
         text = page.read_text(encoding="utf-8")
         targets = re.findall(r"(?<!\\)\[[^\]]*\]\(([^)\s]+)\)", text) + re.findall(r'src="([^"]+)"', text)
         for target in targets + re.findall(r'href="([^"]+)"', text):
-            if target.startswith(("http://", "https://", "#", "mailto:")):
+            if target.startswith(("http://", "https://", "mailto:")):
                 continue
-            name = target.split("#", 1)[0]
+            name, _, anchor = target.partition("#")
+            if anchor and (name or page.stem) in anchors and anchor.lower() not in anchors[name or page.stem]:
+                problems.append(f"{page.name}: link to missing anchor {target}")
+            if not name:
+                continue
             if name.startswith("images/"):
                 if not (root / name).exists():
                     problems.append(f"{page.name}: missing image {name}")

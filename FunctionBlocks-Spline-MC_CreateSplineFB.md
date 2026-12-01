@@ -114,6 +114,17 @@ How the outputs of MC_CreateSplineFB follow `Execute`. Each column is one cycle;
 ![MC_CreateSplineFB: error](images/timing/fb/MC_CreateSplineFB_error.svg)
 
 
+## Errors, warnings and infos
+
+IDs that the library or the robot reports especially for this block. The IDs that every
+block can report are listed on [Error IDs](Reference-ErrorIDs).
+
+<table>
+<tr><th width="80">Code</th><th width="340">Meaning</th><th width="369">What to do</th></tr>
+<tr><td rowspan="2"><code>16#8D21</code></td><td colspan="2"><code>ERR_INVALID_PARAM_MODE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - Mode.</td><td>The robot does not accept this value. Check the range in the parameter table of the block and the limits of your robot (vendor page); leave optional values at their default.</td></tr>
+</table>
+
 ## Examples
 
 ### Structured Text

@@ -135,6 +135,27 @@ How the outputs of MC_SyncToConveyorFB follow `Enable`. Each column is one cycle
 ![MC_SyncToConveyorFB: error](images/timing/fb/MC_SyncToConveyorFB_error.svg)
 
 
+## Errors, warnings and infos
+
+IDs that the library or the robot reports especially for this block. The IDs that every
+block can report are listed on [Error IDs](Reference-ErrorIDs).
+
+<table>
+<tr><th width="80">Code</th><th width="340">Meaning</th><th width="369">What to do</th></tr>
+<tr><td rowspan="2"><code>16#8414</code></td><td colspan="2"><code>ERR_FRAMENO_RANGE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - FrameNo outside of the allowed range -1..254.</td><td>The number is outside -1 … 254. Use 0 for flange / world, 1 … 254 for defined data.</td></tr>
+<tr><td rowspan="2"><code>16#8415</code></td><td colspan="2"><code>ERR_FRAMENO_UNAVAILABLE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - FrameNo not available on RC.</td><td>This number does not exist on the robot (the robot reports its highest tool and frame numbers at the start-up). Define it on the robot first or use an existing one.</td></tr>
+<tr><td rowspan="2"><code>16#8605</code></td><td colspan="2"><code>ERR_LISTENERID_NOT_ALLOWED</code></td></tr>
+<tr><td><i>Error:</i> Specified Listener ID not allowed.</td><td><code>ListenerID</code> &gt; 0 needs a trigger based <code>ProcessingMode</code> (trigger once / multiple).</td></tr>
+<tr><td rowspan="2"><code>16#8626</code></td><td colspan="2"><code>ERR_LISTENERID_MUST_BE_GREATER_THAN_ZERO</code></td></tr>
+<tr><td><i>Error:</i> Specified Listener ID must be &gt; 0 for selected trigger based ProcessingMode.</td><td>A trigger based <code>ProcessingMode</code> needs <code>ListenerID</code> &gt; 0 (the <code>EmitterID</code> of the trigger).</td></tr>
+<tr><td rowspan="2"><code>16#8635</code></td><td colspan="2"><code>ERR_LISTENERID_MUST_BE_POSITIVE</code></td></tr>
+<tr><td><i>Error:</i> Specified Listener ID must be a positive value (&gt;= 0).</td><td><code>ListenerID</code> must not be negative.</td></tr>
+<tr><td rowspan="2"><code>16#8D08</code></td><td colspan="2"><code>ERR_INVALID_PARAM_FRAMENO</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - FrameNo.</td><td>The number is out of range or does not exist on the robot. Use a defined tool / frame.</td></tr>
+</table>
+
 ## Examples
 
 ### Structured Text

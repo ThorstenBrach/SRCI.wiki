@@ -152,6 +152,115 @@ How the outputs of MC_MoveCircularRelativeFB follow `Execute`. Each column is on
 ![MC_MoveCircularRelativeFB: error](images/timing/fb/MC_MoveCircularRelativeFB_error.svg)
 
 
+## Errors, warnings and infos
+
+IDs that the library or the robot reports especially for this block. The IDs that every
+block can report are listed on [Error IDs](Reference-ErrorIDs).
+
+<details><summary>Show the 48 IDs (43 errors, 5 infos)</summary>
+
+<table>
+<tr><th width="80">Code</th><th width="340">Meaning</th><th width="369">What to do</th></tr>
+<tr><td rowspan="2"><code>16#6C01</code></td><td colspan="2"><code>INFO_COLLISION_DETECTED</code></td></tr>
+<tr><td><i>Info:</i> Collision detected.</td><td></td></tr>
+<tr><td rowspan="2"><code>16#6C02</code></td><td colspan="2"><code>INFO_MOTION_ERROR</code></td></tr>
+<tr><td><i>Info:</i> Error occurred during motion. Check the message buffer for more information.</td><td></td></tr>
+<tr><td rowspan="2"><code>16#6C03</code></td><td colspan="2"><code>INFO_TARGET_POS_UNREACHABLE</code></td></tr>
+<tr><td><i>Info:</i> Target position not reachable.</td><td></td></tr>
+<tr><td rowspan="2"><code>16#6C04</code></td><td colspan="2"><code>INFO_SW_LIMITS_REACHED</code></td></tr>
+<tr><td><i>Info:</i> Software limits reached.</td><td></td></tr>
+<tr><td rowspan="2"><code>16#6C13</code></td><td colspan="2"><code>INFO_WAITING_AT_BLEND_ZONE</code></td></tr>
+<tr><td><i>Info:</i> The robot is waiting at the blending zone.</td><td></td></tr>
+<tr><td rowspan="2"><code>16#8405</code></td><td colspan="2"><code>ERR_CONFIGMODE_ELBOW_INVALID</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - ConfigMode Elbow.</td><td><code>ConfigMode</code> has an undefined value. Use a value of <a href="Structures-ArmConfigParameter">ArmConfigParameter</a>; <code>FREE</code> lets the robot choose.</td></tr>
+<tr><td rowspan="2"><code>16#8406</code></td><td colspan="2"><code>ERR_CONFIGMODE_SHOULDER_INVALID</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - ConfigMode Shoulder.</td><td><code>ConfigMode</code> has an undefined value. Use a value of <a href="Structures-ArmConfigParameter">ArmConfigParameter</a>; <code>FREE</code> lets the robot choose.</td></tr>
+<tr><td rowspan="2"><code>16#8407</code></td><td colspan="2"><code>ERR_CONFIGMODE_WRIST_INVALID</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - ConfigMode Wrist.</td><td><code>ConfigMode</code> has an undefined value. Use a value of <a href="Structures-ArmConfigParameter">ArmConfigParameter</a>; <code>FREE</code> lets the robot choose.</td></tr>
+<tr><td rowspan="2"><code>16#8411</code></td><td colspan="2"><code>ERR_ABORTINGMODE_INVALID</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - AbortingMode. Only 0: Buffer / 1: Abort are valid.</td><td>The value is outside the range the library accepts; see the parameter table of the block.</td></tr>
+<tr><td rowspan="2"><code>16#8412</code></td><td colspan="2"><code>ERR_TOOLNO_RANGE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - ToolNo outside of the allowed range -1..254.</td><td>The number is outside -1 … 254. Use 0 for flange / world, 1 … 254 for defined data.</td></tr>
+<tr><td rowspan="2"><code>16#8413</code></td><td colspan="2"><code>ERR_TOOLNO_UNAVAILABLE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - ToolNo not available on RC.</td><td>This number does not exist on the robot (the robot reports its highest tool and frame numbers at the start-up). Define it on the robot first or use an existing one.</td></tr>
+<tr><td rowspan="2"><code>16#8414</code></td><td colspan="2"><code>ERR_FRAMENO_RANGE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - FrameNo outside of the allowed range -1..254.</td><td>The number is outside -1 … 254. Use 0 for flange / world, 1 … 254 for defined data.</td></tr>
+<tr><td rowspan="2"><code>16#8415</code></td><td colspan="2"><code>ERR_FRAMENO_UNAVAILABLE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - FrameNo not available on RC.</td><td>This number does not exist on the robot (the robot reports its highest tool and frame numbers at the start-up). Define it on the robot first or use an existing one.</td></tr>
+<tr><td rowspan="2"><code>16#8604</code></td><td colspan="2"><code>ERR_EMITTERID_NOT_ALLOWED</code></td></tr>
+<tr><td><i>Error:</i> Specified Emitter ID not allowed.</td><td>This block cannot emit a trigger, or the <code>EmitterID</code> is outside its range. See <a href="Concepts-Triggers">Triggers</a>.</td></tr>
+<tr><td rowspan="2"><code>16#8609</code></td><td colspan="2"><code>ERR_PROCSEQFLAG_CHANGED</code></td></tr>
+<tr><td><i>Error:</i> ProcessingMode or SequenceFlag changed during execution.</td><td><code>ProcessingMode</code> or <code>SequenceFlag</code> was changed while the command runs. Change them only while the block is idle.</td></tr>
+<tr><td rowspan="2"><code>16#8616</code></td><td colspan="2"><code>ERR_SEQFLAG_NOT_ALLOWED</code></td></tr>
+<tr><td><i>Error:</i> Specified SEQ Flag not allowed.</td><td>The block does not allow this <code>SequenceFlag</code>. See its parameter table and <a href="Concepts-Sequences">Sequences</a>.</td></tr>
+<tr><td rowspan="2"><code>16#8625</code></td><td colspan="2"><code>ERR_SEQFLAG_INVALID_IN_PROC_MODE</code></td></tr>
+<tr><td><i>Error:</i> Sequence flag must be 0 in the selected ProcessingMode.</td><td><code>SequenceFlag</code> does not fit the <code>ProcessingMode</code>: parallel and continuous commands need <code>NO_SEQUENCE</code>, buffered commands a sequence.</td></tr>
+<tr><td rowspan="2"><code>16#8627</code></td><td colspan="2"><code>ERR_EMITTERID_MUST_BE_ZERO</code></td></tr>
+<tr><td><i>Error:</i> Specified Emitter ID must be 0.</td><td>This block cannot emit a trigger here; set <code>EmitterID</code> to 0.</td></tr>
+<tr><td rowspan="2"><code>16#8C57</code></td><td colspan="2"><code>ERR_AUXPOINT_IDENTICAL_WITH_OTHER_POS</code></td></tr>
+<tr><td><i>Error:</i> Auxpoint must not be identical to start or end position of the motion.</td><td>The auxiliary point of the circle must differ from the start and the end point.</td></tr>
+<tr><td rowspan="2"><code>16#8C58</code></td><td colspan="2"><code>ERR_AUXPOINT_INVALID</code></td></tr>
+<tr><td><i>Error:</i> Auxpoint invalid.</td><td>No circle passes through these points (e.g. all on one line). Choose another auxiliary point.</td></tr>
+<tr><td rowspan="2"><code>16#8D01</code></td><td colspan="2"><code>ERR_INVALID_PARAM_ACCELERATION_RATE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - AccelerationRate.</td><td>The robot does not accept this value. Check the range in the parameter table of the block and the limits of your robot (vendor page); leave optional values at their default.</td></tr>
+<tr><td rowspan="2"><code>16#8D03</code></td><td colspan="2"><code>ERR_INVALID_PARAM_BLENDING_MODE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - BlendingMode.</td><td>The robot does not accept this value. Check the range in the parameter table of the block and the limits of your robot (vendor page); leave optional values at their default.</td></tr>
+<tr><td rowspan="2"><code>16#8D04</code></td><td colspan="2"><code>ERR_INVALID_PARAM_BLENDING_PARA</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - BlendingParameter.</td><td>The robot does not accept this value. Check the range in the parameter table of the block and the limits of your robot (vendor page); leave optional values at their default.</td></tr>
+<tr><td rowspan="2"><code>16#8D05</code></td><td colspan="2"><code>ERR_INVALID_PARAM_CONFIGMODE_ELBOW</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - ConfigMode Elbow.</td><td>The robot does not accept this value. Check the range in the parameter table of the block and the limits of your robot (vendor page); leave optional values at their default.</td></tr>
+<tr><td rowspan="2"><code>16#8D06</code></td><td colspan="2"><code>ERR_INVALID_PARAM_DECELERATION_RATE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - DecelerationRate.</td><td>The robot does not accept this value. Check the range in the parameter table of the block and the limits of your robot (vendor page); leave optional values at their default.</td></tr>
+<tr><td rowspan="2"><code>16#8D08</code></td><td colspan="2"><code>ERR_INVALID_PARAM_FRAMENO</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - FrameNo.</td><td>The number is out of range or does not exist on the robot. Use a defined tool / frame.</td></tr>
+<tr><td rowspan="2"><code>16#8D11</code></td><td colspan="2"><code>ERR_INVALID_PARAM_JERK_RATE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - JerkRate.</td><td>The robot does not accept this value. Check the range in the parameter table of the block and the limits of your robot (vendor page); leave optional values at their default.</td></tr>
+<tr><td rowspan="2"><code>16#8D22</code></td><td colspan="2"><code>ERR_INVALID_PARAM_ORI_MODE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - OriMode.</td><td>The robot does not accept this value. Check the range in the parameter table of the block and the limits of your robot (vendor page); leave optional values at their default.</td></tr>
+<tr><td rowspan="2"><code>16#8D35</code></td><td colspan="2"><code>ERR_INVALID_PARAM_TOOLNO</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - ToolNo.</td><td>The number is out of range or does not exist on the robot. Use a defined tool / frame.</td></tr>
+<tr><td rowspan="2"><code>16#8D37</code></td><td colspan="2"><code>ERR_INVALID_PARAM_TURN_MODE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - TurnMode.</td><td>The robot does not accept this value. Check the range in the parameter table of the block and the limits of your robot (vendor page); leave optional values at their default.</td></tr>
+<tr><td rowspan="2"><code>16#8D38</code></td><td colspan="2"><code>ERR_INVALID_PARAM_VELOCITY_MODE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - VelocityRate.</td><td>The robot does not accept this value. Check the range in the parameter table of the block and the limits of your robot (vendor page); leave optional values at their default.</td></tr>
+<tr><td rowspan="2"><code>16#8D40</code></td><td colspan="2"><code>ERR_INVALID_PARAM_CONFIG_MODE_SHOULDER</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - ConfigMode Shoulder.</td><td>The robot does not accept this value. Check the range in the parameter table of the block and the limits of your robot (vendor page); leave optional values at their default.</td></tr>
+<tr><td rowspan="2"><code>16#8D41</code></td><td colspan="2"><code>ERR_INVALID_PARAM_CONFIG_MODE_WRIST</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - ConfigMode Wrist.</td><td>The robot does not accept this value. Check the range in the parameter table of the block and the limits of your robot (vendor page); leave optional values at their default.</td></tr>
+<tr><td rowspan="2"><code>16#8D61</code></td><td colspan="2"><code>ERR_INVALID_PARAM_CIRCPLANE_MISMATCH_CIRCMODE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - CircPlane does not match CircMode.</td><td>The circle parameters do not fit together: <code>CircPlane</code>, <code>Tolerance</code> and <code>Angle</code> belong to certain <code>CircMode</code>s only. See <a href="Concepts-MotionParameters">Motion parameters</a> and the block page.</td></tr>
+<tr><td rowspan="2"><code>16#8D62</code></td><td colspan="2"><code>ERR_INVALID_PARAM_CIRCMODE_OUT_OF_RANGE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - CircMode outside of the allowed range 0..3.</td><td>The circle parameters do not fit together: <code>CircPlane</code>, <code>Tolerance</code> and <code>Angle</code> belong to certain <code>CircMode</code>s only. See <a href="Concepts-MotionParameters">Motion parameters</a> and the block page.</td></tr>
+<tr><td rowspan="2"><code>16#8D63</code></td><td colspan="2"><code>ERR_INVALID_PARAM_TOLERANCE_ONLY_CIRCMODE_1</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - Tolerance must only be used for CircMode 1.</td><td>The circle parameters do not fit together: <code>CircPlane</code>, <code>Tolerance</code> and <code>Angle</code> belong to certain <code>CircMode</code>s only. See <a href="Concepts-MotionParameters">Motion parameters</a> and the block page.</td></tr>
+<tr><td rowspan="2"><code>16#8D64</code></td><td colspan="2"><code>ERR_INVALID_PARAM_ANGLE_ONLY_CIRCMODE_2</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - Angle must only be used for CircMode 2.</td><td>The circle parameters do not fit together: <code>CircPlane</code>, <code>Tolerance</code> and <code>Angle</code> belong to certain <code>CircMode</code>s only. See <a href="Concepts-MotionParameters">Motion parameters</a> and the block page.</td></tr>
+<tr><td rowspan="2"><code>16#8E03</code></td><td colspan="2"><code>ERR_OPTIONAL_PARAM_DECELERATION_RATE_NOT_SUPPORTED</code></td></tr>
+<tr><td><i>Error:</i> Optional parameter value not supported - DecelerationRate.</td><td>This robot does not support the value. Leave the parameter at its default or use a value the robot supports (see its vendor page).</td></tr>
+<tr><td rowspan="2"><code>16#8E04</code></td><td colspan="2"><code>ERR_OPTIONAL_PARAM_JERK_RATE_NOT_SUPPORTED</code></td></tr>
+<tr><td><i>Error:</i> Optional parameter value not supported - JerkRate.</td><td>This robot does not support the value. Leave the parameter at its default or use a value the robot supports (see its vendor page).</td></tr>
+<tr><td rowspan="2"><code>16#8E05</code></td><td colspan="2"><code>ERR_OPTIONAL_PARAM_BLENDING_MODE_NOT_SUPPORTED</code></td></tr>
+<tr><td><i>Error:</i> Optional parameter value not supported - BlendingMode.</td><td>This robot does not support the value. Leave the parameter at its default or use a value the robot supports (see its vendor page).</td></tr>
+<tr><td rowspan="2"><code>16#8E08</code></td><td colspan="2"><code>ERR_OPTIONAL_PARAM_ORI_MODE_NOT_SUPPORTED</code></td></tr>
+<tr><td><i>Error:</i> Optional parameter value not supported - OriMode.</td><td>This robot does not support the value. Leave the parameter at its default or use a value the robot supports (see its vendor page).</td></tr>
+<tr><td rowspan="2"><code>16#8E09</code></td><td colspan="2"><code>ERR_OPTIONAL_PARAM_CONFIG_MODE_NOT_SUPPORTED</code></td></tr>
+<tr><td><i>Error:</i> Optional parameter value not supported - ConfigMode.</td><td>This robot does not support the value. Leave the parameter at its default or use a value the robot supports (see its vendor page).</td></tr>
+<tr><td rowspan="2"><code>16#8E10</code></td><td colspan="2"><code>ERR_OPTIONAL_PARAM_TURN_MODE_NOT_SUPPORTED</code></td></tr>
+<tr><td><i>Error:</i> Optional parameter value not supported - TurnMode.</td><td>This robot does not support the value. Leave the parameter at its default or use a value the robot supports (see its vendor page).</td></tr>
+<tr><td rowspan="2"><code>16#8E23</code></td><td colspan="2"><code>ERR_OPTIONAL_PARAM_ANGLE_NOT_SUPPORTED</code></td></tr>
+<tr><td><i>Error:</i> Optional parameter not supported - Angle.</td><td>This robot does not support the value. Leave the parameter at its default or use a value the robot supports (see its vendor page).</td></tr>
+<tr><td rowspan="2"><code>16#8E24</code></td><td colspan="2"><code>ERR_OPTIONAL_PARAM_PATH_CHOICE_NOT_SUPPORTED</code></td></tr>
+<tr><td><i>Error:</i> Optional parameter not supported - PathChoice.</td><td>This robot does not support the value. Leave the parameter at its default or use a value the robot supports (see its vendor page).</td></tr>
+<tr><td rowspan="2"><code>16#8E25</code></td><td colspan="2"><code>ERR_OPTIONAL_PARAM_TOLERANCE_NOT_SUPPORTED</code></td></tr>
+<tr><td><i>Error:</i> Optional parameter not supported - Tolerance.</td><td>This robot does not support the value. Leave the parameter at its default or use a value the robot supports (see its vendor page).</td></tr>
+<tr><td rowspan="2"><code>16#8F04</code></td><td colspan="2"><code>ERR_EMITTER_ID_MUST_NOT_BE_ZERO</code></td></tr>
+<tr><td><i>Error:</i> Specified Emitter ID must not be 0.</td><td>A trigger function needs an <code>EmitterID</code> &gt; 0.</td></tr>
+<tr><td rowspan="2"><code>16#8F16</code></td><td colspan="2"><code>ERR_SECONDARY_SEQUENCE_NOT_ACTIVE</code></td></tr>
+<tr><td><i>Error:</i> The secondary sequence is not active. Commands may only be buffered in this sequence if it is active.</td><td>Switch to the secondary sequence first (GroupInterrupt, then a command of the secondary sequence or SetSequence).</td></tr>
+</table>
+
+</details>
+
 ## Examples
 
 ### Structured Text

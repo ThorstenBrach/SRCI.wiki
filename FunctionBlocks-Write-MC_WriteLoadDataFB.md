@@ -123,6 +123,41 @@ How the outputs of MC_WriteLoadDataFB follow `Execute`. Each column is one cycle
 With `ProcessingMode` *continuous* the block behaves like an Enable block while `Execute` stays TRUE: changed parameters are sent again (`ParameterAccepted`).
 
 
+## Errors, warnings and infos
+
+IDs that the library or the robot reports especially for this block. The IDs that every
+block can report are listed on [Error IDs](Reference-ErrorIDs).
+
+<details><summary>Show the 11 IDs (10 errors, 1 warnings)</summary>
+
+<table>
+<tr><th width="80">Code</th><th width="340">Meaning</th><th width="369">What to do</th></tr>
+<tr><td rowspan="2"><code>11</code></td><td colspan="2"><code>ERR_LOADNO_UNAVAILABLE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - LoadNo not available on RC.</td><td>This <code>LoadNo</code> does not exist on the robot. Use a load that exists, or write it first with <a href="FunctionBlocks-Write-MC_WriteLoadDataFB">MC_WriteLoadDataFB</a>.</td></tr>
+<tr><td rowspan="2"><code>13</code></td><td colspan="2"><code>ERR_WORKAREANO_UNAVAILABLE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - LoadNo not available on RC.</td><td>This work area does not exist on the robot. Write it first with <a href="FunctionBlocks-WorkAreas-MC_WriteWorkAreaFB">MC_WriteWorkAreaFB</a>.</td></tr>
+<tr><td rowspan="2"><code>16#7C06</code></td><td colspan="2"><code>WARN_LOAD_USED_IN_SEQUENCE</code></td></tr>
+<tr><td><i>Warning:</i> The Load is currently used in the sequence.</td><td>The load is used by buffered motions; they may still use the old values.</td></tr>
+<tr><td rowspan="2"><code>16#8602</code></td><td colspan="2"><code>ERR_PROCESSINGMODE_NOT_DEFINED</code></td></tr>
+<tr><td><i>Error:</i> Specified ProcessingMode not defined.</td><td><code>ProcessingMode</code> has an undefined value. Use a value of <a href="Enumerations-ProcessingMode">ProcessingMode</a>.</td></tr>
+<tr><td rowspan="2"><code>16#8603</code></td><td colspan="2"><code>ERR_PROCESSINGMODE_NOT_ALLOWED</code></td></tr>
+<tr><td><i>Error:</i> Specified ProcessingMode not allowed.</td><td>The block does not support this <code>ProcessingMode</code>. The parameter table of the block lists the allowed modes.</td></tr>
+<tr><td rowspan="2"><code>16#8609</code></td><td colspan="2"><code>ERR_PROCSEQFLAG_CHANGED</code></td></tr>
+<tr><td><i>Error:</i> ProcessingMode or SequenceFlag changed during execution.</td><td><code>ProcessingMode</code> or <code>SequenceFlag</code> was changed while the command runs. Change them only while the block is idle.</td></tr>
+<tr><td rowspan="2"><code>16#8616</code></td><td colspan="2"><code>ERR_SEQFLAG_NOT_ALLOWED</code></td></tr>
+<tr><td><i>Error:</i> Specified SEQ Flag not allowed.</td><td>The block does not allow this <code>SequenceFlag</code>. See its parameter table and <a href="Concepts-Sequences">Sequences</a>.</td></tr>
+<tr><td rowspan="2"><code>16#8625</code></td><td colspan="2"><code>ERR_SEQFLAG_INVALID_IN_PROC_MODE</code></td></tr>
+<tr><td><i>Error:</i> Sequence flag must be 0 in the selected ProcessingMode.</td><td><code>SequenceFlag</code> does not fit the <code>ProcessingMode</code>: parallel and continuous commands need <code>NO_SEQUENCE</code>, buffered commands a sequence.</td></tr>
+<tr><td rowspan="2"><code>16#8C17</code></td><td colspan="2"><code>ERR_WRITE_LOAD_DURING_MOVE</code></td></tr>
+<tr><td><i>Error:</i> Writing a Load during an active movement is not supported by this RC.</td><td>This robot cannot write a load while it moves. Write it while the robot stands still.</td></tr>
+<tr><td rowspan="2"><code>16#8D17</code></td><td colspan="2"><code>ERR_INVALID_PARAM_LOADNO</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - LoadNo.</td><td>The robot does not accept this value. Check the range in the parameter table of the block and the limits of your robot (vendor page); leave optional values at their default.</td></tr>
+<tr><td rowspan="2"><code>16#8F16</code></td><td colspan="2"><code>ERR_SECONDARY_SEQUENCE_NOT_ACTIVE</code></td></tr>
+<tr><td><i>Error:</i> The secondary sequence is not active. Commands may only be buffered in this sequence if it is active.</td><td>Switch to the secondary sequence first (GroupInterrupt, then a command of the secondary sequence or SetSequence).</td></tr>
+</table>
+
+</details>
+
 ## Examples
 
 ### Structured Text

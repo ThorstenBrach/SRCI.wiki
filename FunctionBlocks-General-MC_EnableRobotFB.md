@@ -120,6 +120,45 @@ How the outputs of MC_EnableRobotFB follow `Enable`. Each column is one cycle; t
 ![MC_EnableRobotFB: error](images/timing/fb/MC_EnableRobotFB_error.svg)
 
 
+## Errors, warnings and infos
+
+IDs that the library or the robot reports especially for this block. The IDs that every
+block can report are listed on [Error IDs](Reference-ErrorIDs).
+
+<details><summary>Show the 13 IDs (12 errors, 1 infos)</summary>
+
+<table>
+<tr><th width="80">Code</th><th width="340">Meaning</th><th width="369">What to do</th></tr>
+<tr><td rowspan="2"><code>16#6C19</code></td><td colspan="2"><code>INFO_MANUAL_START_IGNORED_DURING_EMPTY_SEQ</code></td></tr>
+<tr><td><i>Info:</i> Manual start is ignored when the sequence is empty.</td><td></td></tr>
+<tr><td rowspan="2"><code>16#8C03</code></td><td colspan="2"><code>ERR_ROBOT_DISABLED</code></td></tr>
+<tr><td><i>Error:</i> Robot disabled.</td><td>The drives are off. Enable the robot with <a href="FunctionBlocks-General-MC_EnableRobotFB">MC_EnableRobotFB</a>.</td></tr>
+<tr><td rowspan="2"><code>16#8C04</code></td><td colspan="2"><code>ERR_ROBOT_DISABLED_BY_ERROR</code></td></tr>
+<tr><td><i>Error:</i> Robot disabled due to an error.</td><td>An error is pending on the robot. Acknowledge it with <a href="FunctionBlocks-General-MC_GroupResetFB">MC_GroupResetFB</a>, then enable again.</td></tr>
+<tr><td rowspan="2"><code>16#8C05</code></td><td colspan="2"><code>ERR_MANDATORY_CMDS_MISSING</code></td></tr>
+<tr><td><i>Error:</i> Not all mandatory commands have been called yet.</td><td>The robot expects the mandatory commands of the start-up first. Wait until the RobotTask is <code>Initialized</code>.</td></tr>
+<tr><td rowspan="2"><code>16#8C06</code></td><td colspan="2"><code>ERR_RI_NOT_SYNCHRONIZED</code></td></tr>
+<tr><td><i>Error:</i> RI state is NOT_SYNCHRONIZED and the respective syncReaction denies enabling in this state.</td><td>The user data are not synchronized and <code>SyncReaction</code> forbids enabling. Fix the synchronization or choose another <code>SyncReaction</code>.</td></tr>
+<tr><td rowspan="2"><code>16#8C20</code></td><td colspan="2"><code>ERR_MANUAL_STEP_NOT_ALLOWED</code></td></tr>
+<tr><td><i>Error:</i> ManualStep is not allowed in Automatic External.</td><td><code>ManualStep</code> is only for the manual modes. Do not set it in Automatic External.</td></tr>
+<tr><td rowspan="2"><code>16#8C21</code></td><td colspan="2"><code>ERR_MANUAL_STEP_ONLY_IN_STEP_MODE_ALLOWED</code></td></tr>
+<tr><td><i>Error:</i> ManualStep is only allowed when StepMode is active.</td><td>Activate a <code>StepMode</code> before using <code>ManualStep</code>.</td></tr>
+<tr><td rowspan="2"><code>16#8C31</code></td><td colspan="2"><code>ERR_ENABLE_SWITCH_REQUIRED</code></td></tr>
+<tr><td><i>Error:</i> Enable switch must be active to enable the robot.</td><td>In T1/T2 press the enabling switch of the teach pendant to switch the drives on.</td></tr>
+<tr><td rowspan="2"><code>16#8C32</code></td><td colspan="2"><code>ERR_MANUAL_STEP_WHILE_DISABLED</code></td></tr>
+<tr><td><i>Error:</i> Manual step sent while robot not enabled.</td><td>Enable the robot before you send <code>ManualStep</code>.</td></tr>
+<tr><td rowspan="2"><code>16#8D42</code></td><td colspan="2"><code>ERR_INVALID_PARAM_STEP_MODE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - StepMode.</td><td>The robot does not accept this value. Check the range in the parameter table of the block and the limits of your robot (vendor page); leave optional values at their default.</td></tr>
+<tr><td rowspan="2"><code>16#8E16</code></td><td colspan="2"><code>ERR_OPTIONAL_PARAM_STEP_MODE_EXACT_STOP_NOT_SUPPORTED</code></td></tr>
+<tr><td><i>Error:</i> Optional parameter value not supported - StepMode Exact Stop.</td><td>This robot does not support the value. Leave the parameter at its default or use a value the robot supports (see its vendor page).</td></tr>
+<tr><td rowspan="2"><code>16#8E17</code></td><td colspan="2"><code>ERR_OPTIONAL_PARAM_STEP_MODE_BLENDING_NOT_SUPPORTED</code></td></tr>
+<tr><td><i>Error:</i> Optional parameter value not supported - StepMode Blending.</td><td>This robot does not support the value. Leave the parameter at its default or use a value the robot supports (see its vendor page).</td></tr>
+<tr><td rowspan="2"><code>16#8F12</code></td><td colspan="2"><code>ERR_CMD_ONLY_ONE_INSTANCE_ALLOWED</code></td></tr>
+<tr><td><i>Error:</i> Only one instance of this command is allowed.</td><td>Only one instance of this command may run (EnableRobot, GroupJog, ReturnToPrimary, ExchangeConfiguration). Use one block instance and wait until the old command has ended; after a disable some robots need a short pause.</td></tr>
+</table>
+
+</details>
+
 ## Examples
 
 ### Structured Text

@@ -125,6 +125,31 @@ How the outputs of MC_CalculateInverseKinematicFB follow `Execute`. Each column 
 ![MC_CalculateInverseKinematicFB: error](images/timing/fb/MC_CalculateInverseKinematicFB_error.svg)
 
 
+## Errors, warnings and infos
+
+IDs that the library or the robot reports especially for this block. The IDs that every
+block can report are listed on [Error IDs](Reference-ErrorIDs).
+
+<table>
+<tr><th width="80">Code</th><th width="340">Meaning</th><th width="369">What to do</th></tr>
+<tr><td rowspan="2"><code>16#8412</code></td><td colspan="2"><code>ERR_TOOLNO_RANGE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - ToolNo outside of the allowed range -1..254.</td><td>The number is outside -1 … 254. Use 0 for flange / world, 1 … 254 for defined data.</td></tr>
+<tr><td rowspan="2"><code>16#8413</code></td><td colspan="2"><code>ERR_TOOLNO_UNAVAILABLE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - ToolNo not available on RC.</td><td>This number does not exist on the robot (the robot reports its highest tool and frame numbers at the start-up). Define it on the robot first or use an existing one.</td></tr>
+<tr><td rowspan="2"><code>16#8414</code></td><td colspan="2"><code>ERR_FRAMENO_RANGE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - FrameNo outside of the allowed range -1..254.</td><td>The number is outside -1 … 254. Use 0 for flange / world, 1 … 254 for defined data.</td></tr>
+<tr><td rowspan="2"><code>16#8415</code></td><td colspan="2"><code>ERR_FRAMENO_UNAVAILABLE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - FrameNo not available on RC.</td><td>This number does not exist on the robot (the robot reports its highest tool and frame numbers at the start-up). Define it on the robot first or use an existing one.</td></tr>
+<tr><td rowspan="2"><code>16#8C62</code></td><td colspan="2"><code>ERR_INV_KINEMATIC_NO_SOLUTION</code></td></tr>
+<tr><td><i>Error:</i> No solution found for the given CartesianPosition.</td><td>No joint position reaches this Cartesian position. Check position, tool and frame.</td></tr>
+<tr><td rowspan="2"><code>16#8C63</code></td><td colspan="2"><code>ERR_INV_KINEMATIC_SOLUTION_OUTSIDE_SWLIMITS</code></td></tr>
+<tr><td><i>Error:</i> Solution is outside of the hardware limits.</td><td>The solution exists but is outside the limits of the joints. Choose another position or configuration.</td></tr>
+<tr><td rowspan="2"><code>16#8D08</code></td><td colspan="2"><code>ERR_INVALID_PARAM_FRAMENO</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - FrameNo.</td><td>The number is out of range or does not exist on the robot. Use a defined tool / frame.</td></tr>
+<tr><td rowspan="2"><code>16#8D35</code></td><td colspan="2"><code>ERR_INVALID_PARAM_TOOLNO</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - ToolNo.</td><td>The number is out of range or does not exist on the robot. Use a defined tool / frame.</td></tr>
+</table>
+
 ## Examples
 
 ### Structured Text

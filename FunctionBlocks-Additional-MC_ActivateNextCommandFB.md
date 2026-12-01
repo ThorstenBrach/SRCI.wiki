@@ -121,6 +121,29 @@ How the outputs of MC_ActivateNextCommandFB follow `Execute`. Each column is one
 With `ProcessingMode` *continuous* the block behaves like an Enable block while `Execute` stays TRUE: changed parameters are sent again (`ParameterAccepted`).
 
 
+## Errors, warnings and infos
+
+IDs that the library or the robot reports especially for this block. The IDs that every
+block can report are listed on [Error IDs](Reference-ErrorIDs).
+
+<table>
+<tr><th width="80">Code</th><th width="340">Meaning</th><th width="369">What to do</th></tr>
+<tr><td rowspan="2"><code>16#8602</code></td><td colspan="2"><code>ERR_PROCESSINGMODE_NOT_DEFINED</code></td></tr>
+<tr><td><i>Error:</i> Specified ProcessingMode not defined.</td><td><code>ProcessingMode</code> has an undefined value. Use a value of <a href="Enumerations-ProcessingMode">ProcessingMode</a>.</td></tr>
+<tr><td rowspan="2"><code>16#8603</code></td><td colspan="2"><code>ERR_PROCESSINGMODE_NOT_ALLOWED</code></td></tr>
+<tr><td><i>Error:</i> Specified ProcessingMode not allowed.</td><td>The block does not support this <code>ProcessingMode</code>. The parameter table of the block lists the allowed modes.</td></tr>
+<tr><td rowspan="2"><code>16#8605</code></td><td colspan="2"><code>ERR_LISTENERID_NOT_ALLOWED</code></td></tr>
+<tr><td><i>Error:</i> Specified Listener ID not allowed.</td><td><code>ListenerID</code> &gt; 0 needs a trigger based <code>ProcessingMode</code> (trigger once / multiple).</td></tr>
+<tr><td rowspan="2"><code>16#8609</code></td><td colspan="2"><code>ERR_PROCSEQFLAG_CHANGED</code></td></tr>
+<tr><td><i>Error:</i> ProcessingMode or SequenceFlag changed during execution.</td><td><code>ProcessingMode</code> or <code>SequenceFlag</code> was changed while the command runs. Change them only while the block is idle.</td></tr>
+<tr><td rowspan="2"><code>16#8625</code></td><td colspan="2"><code>ERR_SEQFLAG_INVALID_IN_PROC_MODE</code></td></tr>
+<tr><td><i>Error:</i> Sequence flag must be 0 in the selected ProcessingMode.</td><td><code>SequenceFlag</code> does not fit the <code>ProcessingMode</code>: parallel and continuous commands need <code>NO_SEQUENCE</code>, buffered commands a sequence.</td></tr>
+<tr><td rowspan="2"><code>16#8626</code></td><td colspan="2"><code>ERR_LISTENERID_MUST_BE_GREATER_THAN_ZERO</code></td></tr>
+<tr><td><i>Error:</i> Specified Listener ID must be &gt; 0 for selected trigger based ProcessingMode.</td><td>A trigger based <code>ProcessingMode</code> needs <code>ListenerID</code> &gt; 0 (the <code>EmitterID</code> of the trigger).</td></tr>
+<tr><td rowspan="2"><code>16#8635</code></td><td colspan="2"><code>ERR_LISTENERID_MUST_BE_POSITIVE</code></td></tr>
+<tr><td><i>Error:</i> Specified Listener ID must be a positive value (&gt;= 0).</td><td><code>ListenerID</code> must not be negative.</td></tr>
+</table>
+
 ## Examples
 
 ### Structured Text

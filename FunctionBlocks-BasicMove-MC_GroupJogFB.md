@@ -137,6 +137,67 @@ How the outputs of MC_GroupJogFB follow `Enable`. Each column is one cycle; the 
 ![MC_GroupJogFB: error](images/timing/fb/MC_GroupJogFB_error.svg)
 
 
+## Errors, warnings and infos
+
+IDs that the library or the robot reports especially for this block. The IDs that every
+block can report are listed on [Error IDs](Reference-ErrorIDs).
+
+<details><summary>Show the 24 IDs (22 errors, 2 infos)</summary>
+
+<table>
+<tr><th width="80">Code</th><th width="340">Meaning</th><th width="369">What to do</th></tr>
+<tr><td rowspan="2"><code>16#6C14</code></td><td colspan="2"><code>INFO_JOG_INTERRUPTED_BY_GROUP_STOP</code></td></tr>
+<tr><td><i>Info:</i> Jog motion was interrupted by GroupStop.</td><td></td></tr>
+<tr><td rowspan="2"><code>16#6C15</code></td><td colspan="2"><code>INFO_JOG_INTERRUPTED_BY_RA_STATE</code></td></tr>
+<tr><td><i>Info:</i> Jog motion was interrupted by RA sequence state INTERRUPTED.</td><td></td></tr>
+<tr><td rowspan="2"><code>16#8410</code></td><td colspan="2"><code>ERR_OVERRIDE_INVALID</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - Override.</td><td>The value is outside the range the library accepts; see the parameter table of the block.</td></tr>
+<tr><td rowspan="2"><code>16#8412</code></td><td colspan="2"><code>ERR_TOOLNO_RANGE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - ToolNo outside of the allowed range -1..254.</td><td>The number is outside -1 … 254. Use 0 for flange / world, 1 … 254 for defined data.</td></tr>
+<tr><td rowspan="2"><code>16#8413</code></td><td colspan="2"><code>ERR_TOOLNO_UNAVAILABLE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - ToolNo not available on RC.</td><td>This number does not exist on the robot (the robot reports its highest tool and frame numbers at the start-up). Define it on the robot first or use an existing one.</td></tr>
+<tr><td rowspan="2"><code>16#8414</code></td><td colspan="2"><code>ERR_FRAMENO_RANGE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - FrameNo outside of the allowed range -1..254.</td><td>The number is outside -1 … 254. Use 0 for flange / world, 1 … 254 for defined data.</td></tr>
+<tr><td rowspan="2"><code>16#8415</code></td><td colspan="2"><code>ERR_FRAMENO_UNAVAILABLE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - FrameNo not available on RC.</td><td>This number does not exist on the robot (the robot reports its highest tool and frame numbers at the start-up). Define it on the robot first or use an existing one.</td></tr>
+<tr><td rowspan="2"><code>16#8C33</code></td><td colspan="2"><code>ERR_JOG_NOT_ALLOWED_DURING_MOVE</code></td></tr>
+<tr><td><i>Error:</i> Jog not possible during active movement.</td><td>Interrupt or stop the motion first (GroupInterrupt / GroupStop), then jog.</td></tr>
+<tr><td rowspan="2"><code>16#8C35</code></td><td colspan="2"><code>ERR_JOG_AXIS_NOT_EXIST</code></td></tr>
+<tr><td><i>Error:</i> Jog of axis is not possible. Axis does not exist.</td><td>This axis does not exist on the robot. Jog another axis.</td></tr>
+<tr><td rowspan="2"><code>16#8C36</code></td><td colspan="2"><code>ERR_INC_JOG_ONE_AXIS_ONLY</code></td></tr>
+<tr><td><i>Error:</i> Incremental jog is only possible in one axis of rotation.</td><td>Incremental jogging works for one direction at a time. Press one direction only.</td></tr>
+<tr><td rowspan="2"><code>16#8C52</code></td><td colspan="2"><code>ERR_JOG_STOPPED_BY_ENABLE_RELEASED</code></td></tr>
+<tr><td><i>Error:</i> GroupJog motion was stopped due to the release of the enable switch.</td><td>The enabling switch was released during jogging. Press it again and jog.</td></tr>
+<tr><td rowspan="2"><code>16#8D08</code></td><td colspan="2"><code>ERR_INVALID_PARAM_FRAMENO</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - FrameNo.</td><td>The number is out of range or does not exist on the robot. Use a defined tool / frame.</td></tr>
+<tr><td rowspan="2"><code>16#8D09</code></td><td colspan="2"><code>ERR_INVALID_PARAM_INC_ROTATION</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - IncrementalRotation.</td><td>The robot does not accept this value. Check the range in the parameter table of the block and the limits of your robot (vendor page); leave optional values at their default.</td></tr>
+<tr><td rowspan="2"><code>16#8D10</code></td><td colspan="2"><code>ERR_INVALID_PARAM_INC_TRANSLATION</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - IncrementalTranslation.</td><td>The robot does not accept this value. Check the range in the parameter table of the block and the limits of your robot (vendor page); leave optional values at their default.</td></tr>
+<tr><td rowspan="2"><code>16#8D12</code></td><td colspan="2"><code>ERR_INVALID_PARAM_JOG_POS_AND_JOG_NEG</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - Control Positive and negative jog direction was active at the same time.</td><td>Positive and negative direction of one axis were set at the same time. Set only one.</td></tr>
+<tr><td rowspan="2"><code>16#8D21</code></td><td colspan="2"><code>ERR_INVALID_PARAM_MODE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - Mode.</td><td>The robot does not accept this value. Check the range in the parameter table of the block and the limits of your robot (vendor page); leave optional values at their default.</td></tr>
+<tr><td rowspan="2"><code>16#8D23</code></td><td colspan="2"><code>ERR_INVALID_PARAM_OVERRIDE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - Override.</td><td>The robot does not accept this value. Check the range in the parameter table of the block and the limits of your robot (vendor page); leave optional values at their default.</td></tr>
+<tr><td rowspan="2"><code>16#8D35</code></td><td colspan="2"><code>ERR_INVALID_PARAM_TOOLNO</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - ToolNo.</td><td>The number is out of range or does not exist on the robot. Use a defined tool / frame.</td></tr>
+<tr><td rowspan="2"><code>16#8E13</code></td><td colspan="2"><code>ERR_OPTIONAL_PARAM_INC_ROTATION_NOT_SUPPORTED</code></td></tr>
+<tr><td><i>Error:</i> Optional parameter value not supported - IncrementalRotation.</td><td>This robot does not support the value. Leave the parameter at its default or use a value the robot supports (see its vendor page).</td></tr>
+<tr><td rowspan="2"><code>16#8E14</code></td><td colspan="2"><code>ERR_OPTIONAL_PARAM_INC_TRANSLATION_NOT_SUPPORTED</code></td></tr>
+<tr><td><i>Error:</i> Optional parameter value not supported - IncrementalTranslation.</td><td>This robot does not support the value. Leave the parameter at its default or use a value the robot supports (see its vendor page).</td></tr>
+<tr><td rowspan="2"><code>16#8F12</code></td><td colspan="2"><code>ERR_CMD_ONLY_ONE_INSTANCE_ALLOWED</code></td></tr>
+<tr><td><i>Error:</i> Only one instance of this command is allowed.</td><td>Only one instance of this command may run (EnableRobot, GroupJog, ReturnToPrimary, ExchangeConfiguration). Use one block instance and wait until the old command has ended; after a disable some robots need a short pause.</td></tr>
+<tr><td rowspan="2"><code>16#8F13</code></td><td colspan="2"><code>ERR_CMD_REQUIRES_INTERRUPT_OR_IDLE_STATE</code></td></tr>
+<tr><td><i>Error:</i> Command requires an active interrupt or idle state to be executed.</td><td>Interrupt the motion (GroupInterrupt) or wait until the robot is idle, then jog or return.</td></tr>
+<tr><td rowspan="2"><code>16#8F17</code></td><td colspan="2"><code>ERR_SECONDARY_SEQUENCE_NOT_EMPTY</code></td></tr>
+<tr><td><i>Error:</i> Secondary sequence is not empty. The command requires the secondary sequence to be empty.</td><td>Wait until the commands of the secondary sequence have ended.</td></tr>
+<tr><td rowspan="2"><code>16#8F21</code></td><td colspan="2"><code>ERR_CMD_NOT_POSSIBLE_DURING_CALL_SUB_PROGRAM</code></td></tr>
+<tr><td><i>Error:</i> Execution of this CMD is not possible while CallSubprogram is in progress in the sequence.</td><td>A subprogram runs in the sequence. Wait for its end before SetSequence or GroupJog.</td></tr>
+</table>
+
+</details>
+
 ## Examples
 
 ### Structured Text

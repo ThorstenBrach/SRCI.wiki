@@ -139,6 +139,49 @@ How the outputs of MC_CallSubprogramFB follow `Execute`. Each column is one cycl
 With `ProcessingMode` *continuous* the block behaves like an Enable block while `Execute` stays TRUE: changed parameters are sent again (`ParameterAccepted`).
 
 
+## Errors, warnings and infos
+
+IDs that the library or the robot reports especially for this block. The IDs that every
+block can report are listed on [Error IDs](Reference-ErrorIDs).
+
+<details><summary>Show the 15 IDs (15 errors)</summary>
+
+<table>
+<tr><th width="80">Code</th><th width="340">Meaning</th><th width="369">What to do</th></tr>
+<tr><td rowspan="2"><code>16#8416</code></td><td colspan="2"><code>ERR_ACYCLICDATA_TOO_LARGE</code></td></tr>
+<tr><td><i>Error:</i> The array specified for AcyclicData exceeds the supported maximum length of 190 bytes.</td><td>More than 190 bytes <code>AcyclicData</code> for CallSubprogram. Send less data per call.</td></tr>
+<tr><td rowspan="2"><code>16#8417</code></td><td colspan="2"><code>ERR_RETURNACYCLICDATA_TRUNCATED</code></td></tr>
+<tr><td><i>Error:</i> The array length specified for ReturnAcyclicData is not sufficient for the returned data. The data has been truncated.</td><td>The array for the returned data is too short; the data were cut. Use a longer <code>ReturnAcyclicData</code> array.</td></tr>
+<tr><td rowspan="2"><code>16#8602</code></td><td colspan="2"><code>ERR_PROCESSINGMODE_NOT_DEFINED</code></td></tr>
+<tr><td><i>Error:</i> Specified ProcessingMode not defined.</td><td><code>ProcessingMode</code> has an undefined value. Use a value of <a href="Enumerations-ProcessingMode">ProcessingMode</a>.</td></tr>
+<tr><td rowspan="2"><code>16#8603</code></td><td colspan="2"><code>ERR_PROCESSINGMODE_NOT_ALLOWED</code></td></tr>
+<tr><td><i>Error:</i> Specified ProcessingMode not allowed.</td><td>The block does not support this <code>ProcessingMode</code>. The parameter table of the block lists the allowed modes.</td></tr>
+<tr><td rowspan="2"><code>16#8605</code></td><td colspan="2"><code>ERR_LISTENERID_NOT_ALLOWED</code></td></tr>
+<tr><td><i>Error:</i> Specified Listener ID not allowed.</td><td><code>ListenerID</code> &gt; 0 needs a trigger based <code>ProcessingMode</code> (trigger once / multiple).</td></tr>
+<tr><td rowspan="2"><code>16#8609</code></td><td colspan="2"><code>ERR_PROCSEQFLAG_CHANGED</code></td></tr>
+<tr><td><i>Error:</i> ProcessingMode or SequenceFlag changed during execution.</td><td><code>ProcessingMode</code> or <code>SequenceFlag</code> was changed while the command runs. Change them only while the block is idle.</td></tr>
+<tr><td rowspan="2"><code>16#8616</code></td><td colspan="2"><code>ERR_SEQFLAG_NOT_ALLOWED</code></td></tr>
+<tr><td><i>Error:</i> Specified SEQ Flag not allowed.</td><td>The block does not allow this <code>SequenceFlag</code>. See its parameter table and <a href="Concepts-Sequences">Sequences</a>.</td></tr>
+<tr><td rowspan="2"><code>16#8625</code></td><td colspan="2"><code>ERR_SEQFLAG_INVALID_IN_PROC_MODE</code></td></tr>
+<tr><td><i>Error:</i> Sequence flag must be 0 in the selected ProcessingMode.</td><td><code>SequenceFlag</code> does not fit the <code>ProcessingMode</code>: parallel and continuous commands need <code>NO_SEQUENCE</code>, buffered commands a sequence.</td></tr>
+<tr><td rowspan="2"><code>16#8626</code></td><td colspan="2"><code>ERR_LISTENERID_MUST_BE_GREATER_THAN_ZERO</code></td></tr>
+<tr><td><i>Error:</i> Specified Listener ID must be &gt; 0 for selected trigger based ProcessingMode.</td><td>A trigger based <code>ProcessingMode</code> needs <code>ListenerID</code> &gt; 0 (the <code>EmitterID</code> of the trigger).</td></tr>
+<tr><td rowspan="2"><code>16#8635</code></td><td colspan="2"><code>ERR_LISTENERID_MUST_BE_POSITIVE</code></td></tr>
+<tr><td><i>Error:</i> Specified Listener ID must be a positive value (&gt;= 0).</td><td><code>ListenerID</code> must not be negative.</td></tr>
+<tr><td rowspan="2"><code>16#8C37</code></td><td colspan="2"><code>ERR_JOBID_NOT_EXIST</code></td></tr>
+<tr><td><i>Error:</i> A program for the supplied JobID does not exist.</td><td>No program with this <code>JobID</code> exists on the robot. Check the program number in the robot.</td></tr>
+<tr><td rowspan="2"><code>16#8C38</code></td><td colspan="2"><code>ERR_ONLY_ALLOWED_IN_SEQ_BUFFER</code></td></tr>
+<tr><td><i>Error:</i> A program including motion commands is only allowed to be executed in a sequence buffer.</td><td>A program that moves the robot must run in a sequence: use a buffered <code>ProcessingMode</code> with a <code>SequenceFlag</code>.</td></tr>
+<tr><td rowspan="2"><code>16#8C39</code></td><td colspan="2"><code>ERR_JOB_ALREADY_RUNNING</code></td></tr>
+<tr><td><i>Error:</i> A program with the same number is already running. Multiple instances are not supported.</td><td>This program is already running; the robot runs one instance only. Wait for the end or stop it.</td></tr>
+<tr><td rowspan="2"><code>16#8C42</code></td><td colspan="2"><code>ERR_JOBID_CHANGE_PM3_NOT_ALLOWED</code></td></tr>
+<tr><td><i>Error:</i> Changing the JobID in PM 3 during runtime of this CMD is not supported.</td><td>The <code>JobID</code> cannot be changed while the program runs continuously. Stop it first.</td></tr>
+<tr><td rowspan="2"><code>16#8F16</code></td><td colspan="2"><code>ERR_SECONDARY_SEQUENCE_NOT_ACTIVE</code></td></tr>
+<tr><td><i>Error:</i> The secondary sequence is not active. Commands may only be buffered in this sequence if it is active.</td><td>Switch to the secondary sequence first (GroupInterrupt, then a command of the secondary sequence or SetSequence).</td></tr>
+</table>
+
+</details>
+
 ## Examples
 
 ### Structured Text

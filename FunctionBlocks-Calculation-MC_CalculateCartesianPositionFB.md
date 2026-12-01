@@ -123,6 +123,29 @@ How the outputs of MC_CalculateCartesianPositionFB follow `Execute`. Each column
 ![MC_CalculateCartesianPositionFB: error](images/timing/fb/MC_CalculateCartesianPositionFB_error.svg)
 
 
+## Errors, warnings and infos
+
+IDs that the library or the robot reports especially for this block. The IDs that every
+block can report are listed on [Error IDs](Reference-ErrorIDs).
+
+<table>
+<tr><th width="80">Code</th><th width="340">Meaning</th><th width="369">What to do</th></tr>
+<tr><td rowspan="2"><code>16#8414</code></td><td colspan="2"><code>ERR_FRAMENO_RANGE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - FrameNo outside of the allowed range -1..254.</td><td>The number is outside -1 … 254. Use 0 for flange / world, 1 … 254 for defined data.</td></tr>
+<tr><td rowspan="2"><code>16#8415</code></td><td colspan="2"><code>ERR_FRAMENO_UNAVAILABLE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - FrameNo not available on RC.</td><td>This number does not exist on the robot (the robot reports its highest tool and frame numbers at the start-up). Define it on the robot first or use an existing one.</td></tr>
+<tr><td rowspan="2"><code>16#8D08</code></td><td colspan="2"><code>ERR_INVALID_PARAM_FRAMENO</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - FrameNo.</td><td>The number is out of range or does not exist on the robot. Use a defined tool / frame.</td></tr>
+<tr><td rowspan="2"><code>16#8D70</code></td><td colspan="2"><code>ERR_INVALID_PARAM_FRAMENO_OUT_OF_RANGE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - FrameNo outside of the allowed range 0..254 or does not exist on the RC.</td><td>The number is out of range or does not exist on the robot. Use a defined tool / frame.</td></tr>
+<tr><td rowspan="2"><code>16#8D71</code></td><td colspan="2"><code>ERR_INVALID_PARAM_TARGET_TOOLNO_OUT_OF_RANGE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - TargetToolNo outside of the allowed range 0..254 or does not exist on the RC.</td><td>The number is out of range or does not exist on the robot. Use a defined tool / frame.</td></tr>
+<tr><td rowspan="2"><code>16#8D72</code></td><td colspan="2"><code>ERR_INVALID_PARAM_TARGET_FRAMENO_OUT_OF_RANGE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - TargetFrameNo outside of the allowed range 0..254 or does not exist on the RC.</td><td>The number is out of range or does not exist on the robot. Use a defined tool / frame.</td></tr>
+<tr><td rowspan="2"><code>16#8D73</code></td><td colspan="2"><code>ERR_INVALID_PARAM_ERR_TOOLNO_INVALID</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - ToolNo outside of the allowed range 0..254 or does not exist on the RC.</td><td>The number is out of range or does not exist on the robot. Use a defined tool / frame.</td></tr>
+</table>
+
 ## Examples
 
 ### Structured Text

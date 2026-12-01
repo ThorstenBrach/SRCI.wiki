@@ -123,6 +123,41 @@ How the outputs of MC_ShiftPositionFB follow `Execute`. Each column is one cycle
 ![MC_ShiftPositionFB: error](images/timing/fb/MC_ShiftPositionFB_error.svg)
 
 
+## Errors, warnings and infos
+
+IDs that the library or the robot reports especially for this block. The IDs that every
+block can report are listed on [Error IDs](Reference-ErrorIDs).
+
+<details><summary>Show the 11 IDs (11 errors)</summary>
+
+<table>
+<tr><th width="80">Code</th><th width="340">Meaning</th><th width="369">What to do</th></tr>
+<tr><td rowspan="2"><code>16#8414</code></td><td colspan="2"><code>ERR_FRAMENO_RANGE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - FrameNo outside of the allowed range -1..254.</td><td>The number is outside -1 … 254. Use 0 for flange / world, 1 … 254 for defined data.</td></tr>
+<tr><td rowspan="2"><code>16#8415</code></td><td colspan="2"><code>ERR_FRAMENO_UNAVAILABLE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - FrameNo not available on RC.</td><td>This number does not exist on the robot (the robot reports its highest tool and frame numbers at the start-up). Define it on the robot first or use an existing one.</td></tr>
+<tr><td rowspan="2"><code>16#8D08</code></td><td colspan="2"><code>ERR_INVALID_PARAM_FRAMENO</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - FrameNo.</td><td>The number is out of range or does not exist on the robot. Use a defined tool / frame.</td></tr>
+<tr><td rowspan="2"><code>16#8D21</code></td><td colspan="2"><code>ERR_INVALID_PARAM_MODE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - Mode.</td><td>The robot does not accept this value. Check the range in the parameter table of the block and the limits of your robot (vendor page); leave optional values at their default.</td></tr>
+<tr><td rowspan="2"><code>16#8D24</code></td><td colspan="2"><code>ERR_INVALID_PARAM_POSITION</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - Position.</td><td>The robot does not accept this value. Check the range in the parameter table of the block and the limits of your robot (vendor page); leave optional values at their default.</td></tr>
+<tr><td rowspan="2"><code>16#8D66</code></td><td colspan="2"><code>ERR_INVALID_PARAM_SHIFT_MODE_OUT_OF_RANGE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - Mode outside of the allowed range 0..4.</td><td>The parameters of ShiftPosition do not fit the selected mode. See the block page.</td></tr>
+<tr><td rowspan="2"><code>16#8D67</code></td><td colspan="2"><code>ERR_INVALID_PARAM_ROTATION_ANGLE_ONLY_MODE_3</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - RotationAngle only allowed in mode 3.</td><td>The parameters of ShiftPosition do not fit the selected mode. See the block page.</td></tr>
+<tr><td rowspan="2"><code>16#8D68</code></td><td colspan="2"><code>ERR_INVALID_PARAM_TRANSFORMATION_PARAM_2_INVALID</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - TransformationParameter_2 value does not match the selected mode.</td><td>The parameters of ShiftPosition do not fit the selected mode. See the block page.</td></tr>
+<tr><td rowspan="2"><code>16#8E07</code></td><td colspan="2"><code>ERR_OPTIONAL_PARAM_POSITION_NOT_SUPPORTED</code></td></tr>
+<tr><td><i>Error:</i> Optional parameter value not supported - Position.</td><td>This robot does not support the value. Leave the parameter at its default or use a value the robot supports (see its vendor page).</td></tr>
+<tr><td rowspan="2"><code>16#8E26</code></td><td colspan="2"><code>ERR_OPTIONAL_PARAM_TRANSFORMATION_PARAM2_NOT_SUPPORTED</code></td></tr>
+<tr><td><i>Error:</i> Optional parameter not supported - TransformationParameter_2.</td><td>This robot does not support the value. Leave the parameter at its default or use a value the robot supports (see its vendor page).</td></tr>
+<tr><td rowspan="2"><code>16#8E27</code></td><td colspan="2"><code>ERR_OPTIONAL_PARAM_ROTATION_ANGLE_NOT_SUPPORTED</code></td></tr>
+<tr><td><i>Error:</i> Optional parameter not supported - RotationAngle.</td><td>This robot does not support the value. Leave the parameter at its default or use a value the robot supports (see its vendor page).</td></tr>
+</table>
+
+</details>
+
 ## Examples
 
 ### Structured Text

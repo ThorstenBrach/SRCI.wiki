@@ -114,6 +114,17 @@ How the outputs of MC_ReadDHParameterFB follow `Execute`. Each column is one cyc
 ![MC_ReadDHParameterFB: error](images/timing/fb/MC_ReadDHParameterFB_error.svg)
 
 
+## Errors, warnings and infos
+
+IDs that the library or the robot reports especially for this block. The IDs that every
+block can report are listed on [Error IDs](Reference-ErrorIDs).
+
+<table>
+<tr><th width="80">Code</th><th width="340">Meaning</th><th width="369">What to do</th></tr>
+<tr><td rowspan="2"><code>16#8E20</code></td><td colspan="2"><code>ERR_OPTIONAL_PARAM_MODIFIED_CONVENTION_NOT_SUPPORTED</code></td></tr>
+<tr><td><i>Error:</i> Optional parameter value not supported - ModifiedConvention.</td><td>This robot does not support the value. Leave the parameter at its default or use a value the robot supports (see its vendor page).</td></tr>
+</table>
+
 ## Examples
 
 ### Structured Text

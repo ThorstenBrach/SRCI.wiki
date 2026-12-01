@@ -131,6 +131,41 @@ How the outputs of MC_MoveSuperImposedDynamicFB follow `Enable`. Each column is 
 ![MC_MoveSuperImposedDynamicFB: error](images/timing/fb/MC_MoveSuperImposedDynamicFB_error.svg)
 
 
+## Errors, warnings and infos
+
+IDs that the library or the robot reports especially for this block. The IDs that every
+block can report are listed on [Error IDs](Reference-ErrorIDs).
+
+<details><summary>Show the 11 IDs (6 errors, 5 infos)</summary>
+
+<table>
+<tr><th width="80">Code</th><th width="340">Meaning</th><th width="369">What to do</th></tr>
+<tr><td rowspan="2"><code>16#6C01</code></td><td colspan="2"><code>INFO_COLLISION_DETECTED</code></td></tr>
+<tr><td><i>Info:</i> Collision detected.</td><td></td></tr>
+<tr><td rowspan="2"><code>16#6C02</code></td><td colspan="2"><code>INFO_MOTION_ERROR</code></td></tr>
+<tr><td><i>Info:</i> Error occurred during motion. Check the message buffer for more information.</td><td></td></tr>
+<tr><td rowspan="2"><code>16#6C03</code></td><td colspan="2"><code>INFO_TARGET_POS_UNREACHABLE</code></td></tr>
+<tr><td><i>Info:</i> Target position not reachable.</td><td></td></tr>
+<tr><td rowspan="2"><code>16#6C04</code></td><td colspan="2"><code>INFO_SW_LIMITS_REACHED</code></td></tr>
+<tr><td><i>Info:</i> Software limits reached.</td><td></td></tr>
+<tr><td rowspan="2"><code>16#6C13</code></td><td colspan="2"><code>INFO_WAITING_AT_BLEND_ZONE</code></td></tr>
+<tr><td><i>Info:</i> The robot is waiting at the blending zone.</td><td></td></tr>
+<tr><td rowspan="2"><code>16#8412</code></td><td colspan="2"><code>ERR_TOOLNO_RANGE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - ToolNo outside of the allowed range -1..254.</td><td>The number is outside -1 … 254. Use 0 for flange / world, 1 … 254 for defined data.</td></tr>
+<tr><td rowspan="2"><code>16#8413</code></td><td colspan="2"><code>ERR_TOOLNO_UNAVAILABLE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - ToolNo not available on RC.</td><td>This number does not exist on the robot (the robot reports its highest tool and frame numbers at the start-up). Define it on the robot first or use an existing one.</td></tr>
+<tr><td rowspan="2"><code>16#8414</code></td><td colspan="2"><code>ERR_FRAMENO_RANGE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - FrameNo outside of the allowed range -1..254.</td><td>The number is outside -1 … 254. Use 0 for flange / world, 1 … 254 for defined data.</td></tr>
+<tr><td rowspan="2"><code>16#8415</code></td><td colspan="2"><code>ERR_FRAMENO_UNAVAILABLE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - FrameNo not available on RC.</td><td>This number does not exist on the robot (the robot reports its highest tool and frame numbers at the start-up). Define it on the robot first or use an existing one.</td></tr>
+<tr><td rowspan="2"><code>16#8D08</code></td><td colspan="2"><code>ERR_INVALID_PARAM_FRAMENO</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - FrameNo.</td><td>The number is out of range or does not exist on the robot. Use a defined tool / frame.</td></tr>
+<tr><td rowspan="2"><code>16#8D35</code></td><td colspan="2"><code>ERR_INVALID_PARAM_TOOLNO</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - ToolNo.</td><td>The number is out of range or does not exist on the robot. Use a defined tool / frame.</td></tr>
+</table>
+
+</details>
+
 ## Examples
 
 ### Structured Text

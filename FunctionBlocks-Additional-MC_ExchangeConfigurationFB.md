@@ -152,6 +152,19 @@ How the outputs of MC_ExchangeConfigurationFB follow `Enable`. Each column is on
 ![MC_ExchangeConfigurationFB: error](images/timing/fb/MC_ExchangeConfigurationFB_error.svg)
 
 
+## Errors, warnings and infos
+
+IDs that the library or the robot reports especially for this block. The IDs that every
+block can report are listed on [Error IDs](Reference-ErrorIDs).
+
+<table>
+<tr><th width="80">Code</th><th width="340">Meaning</th><th width="369">What to do</th></tr>
+<tr><td rowspan="2"><code>16#8D14</code></td><td colspan="2"><code>ERR_INVALID_PARAM_LIFE_SIGN_TIMEOUT</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - LifesignTimeout.</td><td>The robot does not accept this value. Check the range in the parameter table of the block and the limits of your robot (vendor page); leave optional values at their default.</td></tr>
+<tr><td rowspan="2"><code>16#8D18</code></td><td colspan="2"><code>ERR_INVALID_PARAM_LOG_LEVEL</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - LogLevel.</td><td>The robot does not accept this value. Check the range in the parameter table of the block and the limits of your robot (vendor page); leave optional values at their default.</td></tr>
+</table>
+
 ## Examples
 
 The RobotTask runs this block itself; the result is in the axes group:

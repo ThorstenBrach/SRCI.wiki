@@ -137,6 +137,75 @@ How the outputs of MC_ReturnToPrimaryFB follow `Enable`. Each column is one cycl
 ![MC_ReturnToPrimaryFB: error](images/timing/fb/MC_ReturnToPrimaryFB_error.svg)
 
 
+## Errors, warnings and infos
+
+IDs that the library or the robot reports especially for this block. The IDs that every
+block can report are listed on [Error IDs](Reference-ErrorIDs).
+
+<details><summary>Show the 28 IDs (28 errors)</summary>
+
+<table>
+<tr><th width="80">Code</th><th width="340">Meaning</th><th width="369">What to do</th></tr>
+<tr><td rowspan="2"><code>16#8409</code></td><td colspan="2"><code>ERR_TRAJECTORYMODE_INVALID</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - TrajectoryMode.</td><td>The value is outside the range the library accepts; see the parameter table of the block.</td></tr>
+<tr><td rowspan="2"><code>16#8412</code></td><td colspan="2"><code>ERR_TOOLNO_RANGE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - ToolNo outside of the allowed range -1..254.</td><td>The number is outside -1 … 254. Use 0 for flange / world, 1 … 254 for defined data.</td></tr>
+<tr><td rowspan="2"><code>16#8413</code></td><td colspan="2"><code>ERR_TOOLNO_UNAVAILABLE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - ToolNo not available on RC.</td><td>This number does not exist on the robot (the robot reports its highest tool and frame numbers at the start-up). Define it on the robot first or use an existing one.</td></tr>
+<tr><td rowspan="2"><code>16#8414</code></td><td colspan="2"><code>ERR_FRAMENO_RANGE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - FrameNo outside of the allowed range -1..254.</td><td>The number is outside -1 … 254. Use 0 for flange / world, 1 … 254 for defined data.</td></tr>
+<tr><td rowspan="2"><code>16#8415</code></td><td colspan="2"><code>ERR_FRAMENO_UNAVAILABLE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - FrameNo not available on RC.</td><td>This number does not exist on the robot (the robot reports its highest tool and frame numbers at the start-up). Define it on the robot first or use an existing one.</td></tr>
+<tr><td rowspan="2"><code>16#8C07</code></td><td colspan="2"><code>ERR_LIMIT_EXCEEDED_RETURN_POS</code></td></tr>
+<tr><td><i>Error:</i> Limit exceeded. Move closer to return position.</td><td>The robot is farther from its path than <code>DistanceLimit</code> allows. Jog it closer, or increase <code>DistanceLimit</code> with care.</td></tr>
+<tr><td rowspan="2"><code>16#8C14</code></td><td colspan="2"><code>ERR_TOOLID_DIFFERS_TARGET</code></td></tr>
+<tr><td><i>Error:</i> Currently used tool ID differs from the tool ID of the target position.</td><td>The robot uses another tool than at the interrupted point. Select the tool of <code>OutCmd.PrimaryPosToolNo</code> and return again.</td></tr>
+<tr><td rowspan="2"><code>16#8C22</code></td><td colspan="2"><code>ERR_TOOLDATA_DIFFERS</code></td></tr>
+<tr><td><i>Error:</i> The current ToolData has changed and differs from the one when the primary position was left. Returning is not possible.</td><td>The tool data were changed after the robot left its path; returning could end at another place. Restore the data, or use <code>AllowDifferences</code> if you are sure.</td></tr>
+<tr><td rowspan="2"><code>16#8C23</code></td><td colspan="2"><code>ERR_LOADDATA_DIFFERS</code></td></tr>
+<tr><td><i>Error:</i> The current LoadData has changed and differs from the one when the primary position was left. Returning is not possible.</td><td>The load data were changed after the robot left its path. Restore them, or use <code>AllowDifferences</code> if you are sure.</td></tr>
+<tr><td rowspan="2"><code>16#8C24</code></td><td colspan="2"><code>ERR_FRAMEDATA_DIFFERS</code></td></tr>
+<tr><td><i>Error:</i> The current FrameData has changed and differs from the one when the primary position was left. Returning is not possible.</td><td>The frame data were changed after the robot left its path. Restore them, or use <code>AllowDifferences</code> if you are sure.</td></tr>
+<tr><td rowspan="2"><code>16#8C25</code></td><td colspan="2"><code>ERR_REF_FRAMEDATA_CHANGED</code></td></tr>
+<tr><td><i>Error:</i> The current reference FrameData has changed and differs from the one when the primary position was left. Returning is not possible.</td><td>A reference frame was changed after the robot left its path. Restore it, or use <code>AllowDifferences</code> if you are sure.</td></tr>
+<tr><td rowspan="2"><code>16#8C26</code></td><td colspan="2"><code>ERR_TOOLNO_DIFFERS_TARGET</code></td></tr>
+<tr><td><i>Error:</i> The ToolNo differs from the one in the return position. Returning is not possible.</td><td>Use the <code>ToolNo</code> of the interrupted motion (<code>OutCmd.PrimaryPosToolNo</code>).</td></tr>
+<tr><td rowspan="2"><code>16#8C27</code></td><td colspan="2"><code>ERR_FRAMENO_DIFFERS_TARGET</code></td></tr>
+<tr><td><i>Error:</i> The FrameNo differs from the one in the return position. Returning is not possible.</td><td>Use the <code>FrameNo</code> of the interrupted motion (<code>OutCmd.PrimaryPosFrameNo</code>).</td></tr>
+<tr><td rowspan="2"><code>16#8D01</code></td><td colspan="2"><code>ERR_INVALID_PARAM_ACCELERATION_RATE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - AccelerationRate.</td><td>The robot does not accept this value. Check the range in the parameter table of the block and the limits of your robot (vendor page); leave optional values at their default.</td></tr>
+<tr><td rowspan="2"><code>16#8D06</code></td><td colspan="2"><code>ERR_INVALID_PARAM_DECELERATION_RATE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - DecelerationRate.</td><td>The robot does not accept this value. Check the range in the parameter table of the block and the limits of your robot (vendor page); leave optional values at their default.</td></tr>
+<tr><td rowspan="2"><code>16#8D08</code></td><td colspan="2"><code>ERR_INVALID_PARAM_FRAMENO</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - FrameNo.</td><td>The number is out of range or does not exist on the robot. Use a defined tool / frame.</td></tr>
+<tr><td rowspan="2"><code>16#8D11</code></td><td colspan="2"><code>ERR_INVALID_PARAM_JERK_RATE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - JerkRate.</td><td>The robot does not accept this value. Check the range in the parameter table of the block and the limits of your robot (vendor page); leave optional values at their default.</td></tr>
+<tr><td rowspan="2"><code>16#8D30</code></td><td colspan="2"><code>ERR_INVALID_PARAM_RETURN_MODE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - ReturnMode.</td><td>The robot does not accept this value. Check the range in the parameter table of the block and the limits of your robot (vendor page); leave optional values at their default.</td></tr>
+<tr><td rowspan="2"><code>16#8D35</code></td><td colspan="2"><code>ERR_INVALID_PARAM_TOOLNO</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - ToolNo.</td><td>The number is out of range or does not exist on the robot. Use a defined tool / frame.</td></tr>
+<tr><td rowspan="2"><code>16#8D36</code></td><td colspan="2"><code>ERR_INVALID_PARAM_TRAJECTORY_MODE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - TrajectoryMode.</td><td>The robot does not accept this value. Check the range in the parameter table of the block and the limits of your robot (vendor page); leave optional values at their default.</td></tr>
+<tr><td rowspan="2"><code>16#8D38</code></td><td colspan="2"><code>ERR_INVALID_PARAM_VELOCITY_MODE</code></td></tr>
+<tr><td><i>Error:</i> Invalid parameter value - VelocityRate.</td><td>The robot does not accept this value. Check the range in the parameter table of the block and the limits of your robot (vendor page); leave optional values at their default.</td></tr>
+<tr><td rowspan="2"><code>16#8E03</code></td><td colspan="2"><code>ERR_OPTIONAL_PARAM_DECELERATION_RATE_NOT_SUPPORTED</code></td></tr>
+<tr><td><i>Error:</i> Optional parameter value not supported - DecelerationRate.</td><td>This robot does not support the value. Leave the parameter at its default or use a value the robot supports (see its vendor page).</td></tr>
+<tr><td rowspan="2"><code>16#8E04</code></td><td colspan="2"><code>ERR_OPTIONAL_PARAM_JERK_RATE_NOT_SUPPORTED</code></td></tr>
+<tr><td><i>Error:</i> Optional parameter value not supported - JerkRate.</td><td>This robot does not support the value. Leave the parameter at its default or use a value the robot supports (see its vendor page).</td></tr>
+<tr><td rowspan="2"><code>16#8E11</code></td><td colspan="2"><code>ERR_OPTIONAL_PARAM_TRAJECTORY_MODE_NOT_SUPPORTED</code></td></tr>
+<tr><td><i>Error:</i> Optional parameter value not supported - TrajectoryMode.</td><td>This robot does not support the value. Leave the parameter at its default or use a value the robot supports (see its vendor page).</td></tr>
+<tr><td rowspan="2"><code>16#8F12</code></td><td colspan="2"><code>ERR_CMD_ONLY_ONE_INSTANCE_ALLOWED</code></td></tr>
+<tr><td><i>Error:</i> Only one instance of this command is allowed.</td><td>Only one instance of this command may run (EnableRobot, GroupJog, ReturnToPrimary, ExchangeConfiguration). Use one block instance and wait until the old command has ended; after a disable some robots need a short pause.</td></tr>
+<tr><td rowspan="2"><code>16#8F13</code></td><td colspan="2"><code>ERR_CMD_REQUIRES_INTERRUPT_OR_IDLE_STATE</code></td></tr>
+<tr><td><i>Error:</i> Command requires an active interrupt or idle state to be executed.</td><td>Interrupt the motion (GroupInterrupt) or wait until the robot is idle, then jog or return.</td></tr>
+<tr><td rowspan="2"><code>16#8F14</code></td><td colspan="2"><code>ERR_CMD_NOT_ALLOWED_DURING_ACTIVE_INTERRUPT</code></td></tr>
+<tr><td><i>Error:</i> Command cannot be executed during active interrupt.</td><td>ReturnToPrimary is not possible while the interrupt is still in progress. Wait until the robot stands.</td></tr>
+<tr><td rowspan="2"><code>16#8F17</code></td><td colspan="2"><code>ERR_SECONDARY_SEQUENCE_NOT_EMPTY</code></td></tr>
+<tr><td><i>Error:</i> Secondary sequence is not empty. The command requires the secondary sequence to be empty.</td><td>Wait until the commands of the secondary sequence have ended.</td></tr>
+</table>
+
+</details>
+
 ## Examples
 
 ### Structured Text
