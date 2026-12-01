@@ -9,7 +9,9 @@
 **Guides**
 
 - [Commissioning](Guide-Commissioning)
+- [Error handling in the application](Guide-ErrorHandling)
 - [Application example: pick and place](Guide-PickAndPlace)
+- [Updating to a new version](Guide-Upgrading)
 
 **Concepts**
 

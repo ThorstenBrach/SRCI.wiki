@@ -41,7 +41,7 @@ Pick the path that fits your role; each step builds on the one before.
 | 3. [Function block behavior](Concepts-FunctionBlockBehavior) | 3. [Python API](Python-API) | 3. [RobotTask and initialization](Concepts-RobotTask) |
 | 4. [Sequences](Concepts-Sequences) and [Motion parameters](Concepts-MotionParameters) | 4. [Function block behavior](Concepts-FunctionBlockBehavior) | 4. [Operation modes](Concepts-OperationModes) and [States](Concepts-States) |
 | 5. [Application example: pick and place](Guide-PickAndPlace) | 5. [TCP/IP bridge](Bridge-TcpIp), if the robot is on a fieldbus | 5. [Teach pendant (HMI)](HMI-Introduction) |
-| 6. [Diagnostics](Concepts-Diagnostics) | 6. [Diagnostics](Concepts-Diagnostics) | 6. [Troubleshooting](Troubleshooting) |
+| 6. [Error handling](Guide-ErrorHandling) and [Diagnostics](Concepts-Diagnostics) | 6. [Error handling](Guide-ErrorHandling) | 6. [Troubleshooting](Troubleshooting) |
 
 ## Where to start
 
@@ -56,6 +56,8 @@ Pick the path that fits your role; each step builds on the one before.
 | look up a data type | [Structures](Reference-Structures), [Enumerations](Reference-Enumerations) |
 | know what a robot brand supports | [Profiles](Concepts-Profiles) and [Robot vendors](Introduction-RobotVendors) |
 | solve a problem | [Troubleshooting](Troubleshooting), [Error IDs](Reference-ErrorIDs), [FAQ](FAQ) |
+| make the program react correctly to errors | [Error handling in the application](Guide-ErrorHandling) |
+| update to a new version | [Updating to a new version](Guide-Upgrading), [Versions](Reference-Versions) |
 | use the Python classes | [Python API](Python-API) |
 | set up and teach a robot with a tablet | [Teach pendant (HMI)](HMI-Introduction) |
 | connect Python to a PROFINET robot through a PLC | [TCP/IP bridge](Bridge-TcpIp) |

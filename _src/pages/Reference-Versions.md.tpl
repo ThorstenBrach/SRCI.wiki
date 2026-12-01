@@ -53,7 +53,8 @@ Every release lists its corrections in the changelog of the library and of the P
 
 When you update from an older library, these corrections change what your program sees. They make
 the blocks behave as the specification describes; check your program where it relies on the old
-behaviour.
+behaviour. The guide [Updating to a new version](Guide-Upgrading) turns this list into
+search terms and actions.
 
 | Since | What changed |
 |---|---|
