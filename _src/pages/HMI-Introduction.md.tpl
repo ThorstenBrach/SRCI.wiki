@@ -67,7 +67,7 @@ pip install -e ..\SRCI_CLIENT_PY[opcua]           :: only for OPC UA (package as
 srci-hmi                                     :: http://127.0.0.1:8080, gateway 192.168.2.10:5000
 srci-hmi --robot 192.168.2.10 --robot-port 5000 --length 256
 srci-hmi --lifesign 500                      :: LifeSign timeout [ms] (else the one set last)
-srci-hmi --simulator                         :: SDK simulator preselected (private package srci_sdk_sim)
+srci-hmi --simulator                         :: simulator preselected (development only, not part of the release)
 srci-hmi --opcua opc.tcp://192.168.2.10:4840 --opcua-out "ns=2;s=SRCI.PlcToRob" --opcua-in "ns=2;s=SRCI.RobToPlc" --opcua-user default
                                              :: OPC UA preselected (nodes also via "Browse server")
 srci-hmi --log hmi.log                       :: log file with the system log of all function blocks

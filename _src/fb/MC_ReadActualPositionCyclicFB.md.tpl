@@ -29,8 +29,8 @@ such request per robot, so use one instance per axes group. After `Enable` or a 
 frame of the delivered position, `OutCmd.CurrentCoordinateSystem` those of the running motion.
 
 **Disabling.** With `Enable` FALSE the outputs are cleared, but the robot keeps sending the data
-until the RobotTask is initialized again. Known open finding F125: the library does not report the
-warning `WARN_CYCLIC_DATA_DISABLED_STILL_ACTIVE` (16#7303) in this case.
+until the RobotTask is initialized again. The block reports this once with the warning
+`WARN_CYCLIC_DATA_DISABLED_STILL_ACTIVE` (16#7303) at the falling edge of `Enable`.
 
 <!-- parameters -->
 

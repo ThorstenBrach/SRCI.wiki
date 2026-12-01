@@ -87,6 +87,31 @@ def _text(el: ET.Element | None) -> str:
 
 HEADER = re.compile(r"-{20,}.*?(?:Object:|Copyright).*-{20,}\s*", re.S)
 
+# Notes about corrections of the library (`ST-FIX F35: ...`, `ST-FIX W02: ...`) are internal: the
+# public wiki shows the description only, without the note and without bare references to tables.
+_FIX = r"ST-FIX\s+[FW]\d+[a-z]?"
+_PURE_REF = re.compile(r"(?i)^\(?((see\s+)?(spec(ification)?|table|chapter|section|fig\.?)\s*[\d.\-]+[\w ,.\-]*?)\)?\.?$")
+
+
+def strip_internal(text: str) -> str:
+    """Library comment without the internal notes about corrections of the library."""
+    out = []
+    for line in text.replace("\r", "").split("\n"):
+        if re.match(r"\s*(//\s*)?ST-FIX\s+W\d+", line):  # notes for the transpiler: no user content
+            continue
+        ln = re.sub(rf"\(\s*{_FIX}[^)]*\)", "", line)  # (ST-FIX F12 ...)
+        ln = re.sub(rf"{_FIX}\s*:\s*", "", ln)  # ST-FIX F12: text -> text
+        ln = re.sub(rf"[;,]?\s*{_FIX}\b[^.\n]*\.?", "", ln)  # trailing ... ST-FIX F12
+        ln = re.sub(r"\s*\((missing|not) in the library[^)]*\)", "", ln)
+        if _PURE_REF.match(ln.strip()):  # only a reference to the specification is left
+            continue
+        out.append(re.sub(r"(?<=\S) {2,}", " ", ln).rstrip())
+    return "\n".join(out).strip()
+
+
+def _doc(el: ET.Element | None) -> str:
+    return strip_internal(_text(el))
+
 
 def clean_doc(text: str) -> str:
     """Documentation without the file header of the library sources (Object, Author, Copyright)."""
@@ -151,7 +176,7 @@ def _var(v: ET.Element, section: str) -> Var:
         name=v.get("name", ""),
         type=t,
         init=value_text(v.find(NS + "initialValue")),
-        doc=_text(v.find(NS + "documentation")),
+        doc=_doc(v.find(NS + "documentation")),
         section=section,
     )
 
@@ -205,7 +230,7 @@ class Library:
             return
         b = base[0]
         tag = b.tag.replace(NS, "")
-        doc = clean_doc(_text(dt.find(NS + "documentation")))
+        doc = clean_doc(_doc(dt.find(NS + "documentation")))
         folder = self.folders.get(name, ())
         if tag == "struct":
             members = [_var(v, "member") for v in b.findall(NS + "variable")]
@@ -221,7 +246,7 @@ class Library:
                     n = ev.find(NS + "Name")
                     d = ev.find(NS + "Documentation")
                     if n is not None:
-                        docs[(n.text or "").strip()] = _text(d)
+                        docs[(n.text or "").strip()] = _doc(d)
             values = [
                 EnumValue(v.get("name", ""), v.get("value", ""), docs.get(v.get("name", ""), ""))
                 for v in b.iter(NS + "value")
@@ -267,7 +292,7 @@ class Library:
             name,
             kind,
             self.folders.get(name, ()),
-            _text(pou.find(NS + "documentation")) or _text(iface.find(NS + "documentation") if iface is not None else None),
+            _doc(pou.find(NS + "documentation")) or _doc(iface.find(NS + "documentation") if iface is not None else None),
             (ext.text or "").strip() if ext is not None else "",
             own,
             ret,

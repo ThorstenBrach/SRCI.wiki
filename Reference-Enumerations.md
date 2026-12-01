@@ -50,6 +50,7 @@ Grouped like the folders of the library. In Python all enumerations are in `srci
 <tr><td><a href="Enumerations-TriggerModeMeasurement">TriggerModeMeasurement</a></td><td><code>USINT</code></td><td>NO_TRIGGER, POSITIVE_START_NEGATIVE_STOP, POSITIVE_START_STOP</td></tr>
 <tr><td><a href="Enumerations-TriggerReactionMode">TriggerReactionMode</a></td><td><code>SINT</code></td><td>NO_REACTION, INTERRUPT, GROUP_STOP, DISABLE_ROBOT, STOP_ACTUAL_MOTION_COMMAND</td></tr>
 <tr><td><a href="Enumerations-TurnMode">TurnMode</a></td><td><code>USINT</code></td><td>USE_TURN_NUMBER, SAME, FREE</td></tr>
+<tr><td><a href="Enumerations-TurnModeEnum">TurnModeEnum</a></td><td><code>TurnMode</code></td><td>alias of <code>TurnMode</code></td></tr>
 <tr><td><a href="Enumerations-WorkAreaReactionMode">WorkAreaReactionMode</a></td><td><code>USINT</code></td><td>NO_REACTION, ABORT, INTERRUPT</td></tr>
 </table>
 

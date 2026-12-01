@@ -108,7 +108,7 @@ The names are the same in Structured Text and in Python (`MC_WriteSystemVariable
 <tr><td><b>Data_5</b></td><td>ARRAY[0..3] OF<br><a href="Reference-ElementaryDataTypes">BYTE</a></td><td align="center">M</td><td>Parameter data addressed by input values of ParameterID&#91;5] and SubParameterID&#91;5]</td></tr>
 <tr><td><b>Data_6</b></td><td>ARRAY[0..3] OF<br><a href="Reference-ElementaryDataTypes">BYTE</a></td><td align="center">M</td><td>Parameter data addressed by input values of ParameterID&#91;6] and SubParameterID&#91;6]</td></tr>
 <tr><td><b>Data_7</b></td><td>ARRAY[0..3] OF<br><a href="Reference-ElementaryDataTypes">BYTE</a></td><td align="center">M</td><td>Parameter data addressed by input values of ParameterID&#91;7] and SubParameterID&#91;7]</td></tr>
-<tr><td><b>ListenerID</b></td><td><a href="Reference-ElementaryDataTypes">SINT</a></td><td align="center">M</td><td>ID of associated trigger function:<br>• 0: No Trigger (default)  No trigger related behavior<br>• &gt;0: Trigger - Start executing when the trigger function with the identical EmitterID is triggered. Always positive. For more information, see chapter 5.5.12 Triggers</td></tr>
+<tr><td><b>ListenerID</b></td><td><a href="Reference-ElementaryDataTypes">SINT</a></td><td align="center">M</td><td>ID of associated trigger function:<br>• 0: No Trigger (default) No trigger related behavior<br>• &gt;0: Trigger - Start executing when the trigger function with the identical EmitterID is triggered. Always positive. For more information, see chapter 5.5.12 Triggers</td></tr>
 </table>
 
 <a id="writesystemvariableoutcmd"></a>

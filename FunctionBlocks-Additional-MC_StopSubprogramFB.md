@@ -94,7 +94,7 @@ The names are the same in Structured Text and in Python (`MC_StopSubprogramFB().
 <tr><td><b>TargetID</b></td><td><a href="Reference-ElementaryDataTypes">DINT</a></td><td align="center">M</td><td>JobID or InstanceID of target subprogram according to selected StopMode<br>• Refers to StopMode 0 (Stop via JobID) and 1 (Stop via InstanceID).<br>• -1: Invalid (default)</td></tr>
 <tr><td><b>SequenceFlag</b></td><td><a href="Enumerations-SequenceFlag">SequenceFlag</a><br>= <code>NO_SEQUENCE</code>&nbsp;¹</td><td align="center">M</td><td>Defines the target sequence in which the command will be executed</td></tr>
 <tr><td><b>ListenerID</b></td><td><a href="Reference-ElementaryDataTypes">SINT</a></td><td align="center">M</td><td>ID of associated trigger function:<br>• 0: No Trigger (default) - No trigger related behavior<br>• &gt;0: Triggero - Start executing when the trigger function with the identical EmitterID is triggered. Always positive. For more information, see chapter 5.5.12 Triggers</td></tr>
-<tr><td><b>EmitterID</b></td><td>ARRAY[0..3] OF<br><a href="Reference-ElementaryDataTypes">SINT</a></td><td align="center"></td><td>ID of Action that will be executed when this command is active<br>• &gt;0: Start Action - Start executing the Action function with the identical ListenerID.<br>• &lt;0: Stop Action  -  Stop executing the Action function with the identical ListenerID.<br>• 0: No trigger (default)-  If no EmitterID is defined, the function will not trigger any Action during its execution For more information see section Triggers of this chapter or chapter 5.5.12.4.</td></tr>
+<tr><td><b>EmitterID</b></td><td>ARRAY[0..3] OF<br><a href="Reference-ElementaryDataTypes">SINT</a></td><td align="center"></td><td>ID of Action that will be executed when this command is active<br>• &gt;0: Start Action - Start executing the Action function with the identical ListenerID.<br>• &lt;0: Stop Action - Stop executing the Action function with the identical ListenerID.<br>• 0: No trigger (default)- If no EmitterID is defined, the function will not trigger any Action during its execution For more information see section Triggers of this chapter or chapter 5.5.12.4.</td></tr>
 </table>
 
 <a id="stopsubprogramoutcmd"></a>
@@ -103,7 +103,7 @@ The names are the same in Structured Text and in Python (`MC_StopSubprogramFB().
 
 <table>
 <tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
-<tr><td><b>OriginID</b></td><td><a href="Reference-ElementaryDataTypes">INT</a></td><td align="center">M</td><td>OriginID of the stopped subprogram (spec 5.5.12.4 EmitterID, ListenerID, FollowID and OriginID) (ST-FIX F46: comment missing)</td></tr>
+<tr><td><b>OriginID</b></td><td><a href="Reference-ElementaryDataTypes">INT</a></td><td align="center">M</td><td>OriginID of the stopped subprogram (spec 5.5.12.4 EmitterID, ListenerID, FollowID and OriginID)</td></tr>
 <tr><td><b>InvocationCounter</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center">M</td><td>Relates to ListenerID &gt;0 Number of successful trigger -based command invocations For more information refer to chapter 5.5.12.4.</td></tr>
 </table>
 

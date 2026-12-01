@@ -4,15 +4,23 @@
 
 [Enumerations](Reference-Enumerations) › [Types](Enumerations-Group-Type) · ← [AreaType](Enumerations-AreaType) · [AxesGroupParameterCmdEntries](Enumerations-AxesGroupParameterCmdEntries) →
 
-**Enumeration** of `AreaType`
+**Second name** of the enumeration [AreaType](Enumerations-AreaType)
+
+`AreaTypeEnum` has the same values as `AreaType`. The library needs it where a parameter has the
+name of its type: in `AreaType : AreaType := AreaTypeEnum.AXES` the name `AreaType`
+would mean the parameter, not the type. In your program you can use `AreaType` as usual.
 
 ## Values
 
 <table>
 <tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>AXES</b></td><td>0: Axes</td></tr>
+<tr><td>1</td><td><b>BOX</b></td><td>1: Box (default)</td></tr>
+<tr><td>2</td><td><b>CYLINDER</b></td><td>2: Cylinder</td></tr>
+<tr><td>3</td><td><b>SPHERE</b></td><td>3: Sphere (only DefinitionMode 1)</td></tr>
 </table>
 
-
+In Python there is only `AreaType`: `from srci.types import AreaType`.
 
 ---
 

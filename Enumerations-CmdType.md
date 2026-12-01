@@ -124,11 +124,11 @@
 <tr><td>7003</td><td><b>CollisionDetection</b></td><td>Turn on/off the collision detection</td></tr>
 <tr><td>7002</td><td><b>FreeDrive</b></td><td>Move the robot axes by hand</td></tr>
 <tr><td>7004</td><td><b>UnitMeasurement</b></td><td>Measure the length of objects in the cartesian space, execution time for specified section of a job or signal output time of a specified signal</td></tr>
-<tr><td>2109</td><td><b>MoveLinearAbsoluteJ</b></td><td>ST-FIX F35: spec 6.3.12 Type 2109 (missing in the library)</td></tr>
-<tr><td>9003</td><td><b>CreateServerLog</b></td><td>ST-FIX F108: create a server log on the RC (spec 6.2.5)</td></tr>
-<tr><td>9004</td><td><b>ReadServerLog</b></td><td>ST-FIX F108: read a server log from the RC (spec 6.2.6)</td></tr>
-<tr><td>7009</td><td><b>ReadSafeReferencePosition</b></td><td>ST-FIX F109: read the safe reference position of the RC (spec 6.5.38)</td></tr>
-<tr><td>7010</td><td><b>SafeReferencing</b></td><td>ST-FIX F109: execute the safe referencing process on the RC (spec 6.5.39)</td></tr>
+<tr><td>2109</td><td><b>MoveLinearAbsoluteJ</b></td><td></td></tr>
+<tr><td>9003</td><td><b>CreateServerLog</b></td><td>create a server log on the RC (spec 6.2.5)</td></tr>
+<tr><td>9004</td><td><b>ReadServerLog</b></td><td>read a server log from the RC (spec 6.2.6)</td></tr>
+<tr><td>7009</td><td><b>ReadSafeReferencePosition</b></td><td>read the safe reference position of the RC (spec 6.5.38)</td></tr>
+<tr><td>7010</td><td><b>SafeReferencing</b></td><td>execute the safe referencing process on the RC (spec 6.5.39)</td></tr>
 </table>
 
 In Python: `from srci.types import CmdType`, e.g. `CmdType.RobotTask`.

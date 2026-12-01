@@ -415,7 +415,7 @@
 
 **[Enumerations](Reference-Enumerations)**
 
-<details><summary>Modes (43)</summary>
+<details><summary>Modes (44)</summary>
 
 - [AbortingMode](Enumerations-AbortingMode)
 - [AbortingModeEnum](Enumerations-AbortingModeEnum)
@@ -459,6 +459,7 @@
 - [TriggerModeMeasurement](Enumerations-TriggerModeMeasurement)
 - [TriggerReactionMode](Enumerations-TriggerReactionMode)
 - [TurnMode](Enumerations-TurnMode)
+- [TurnModeEnum](Enumerations-TurnModeEnum)
 - [WorkAreaReactionMode](Enumerations-WorkAreaReactionMode)
 
 </details>

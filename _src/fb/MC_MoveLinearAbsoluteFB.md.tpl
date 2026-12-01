@@ -44,7 +44,7 @@ and {{fb MC_MoveSuperImposedDynamicFB}} to shift this motion, e.g. by a sensor c
 certain point of the path ([Triggers](Concepts-Triggers)).
 
 **One instance, one motion:** a new rising edge of `Execute` while the block is still `Busy` is
-ignored, a changed target is not used (finding F113, open). Wait for `Done`, or use one instance
+ignored, a changed target is not used (this is intended: every command gets exactly one answer). Wait for `Done`, or use one instance
 per motion as in the rectangle example below.
 
 <!-- parameters -->

@@ -28,9 +28,9 @@ them). To pause a sequence in a defined way use {{fb MC_GroupInterruptFB}}, to e
 an error before anything is sent.
 
 > [!NOTE]
-> The start value of `ParCmd.Override` is **5 %**, while the specification names 10 % as the
-> default (finding F117, open). Always set the value explicitly. Do not rely on the override the
-> robot uses after start-up either: set the value you want once the RobotTask is initialized.
+> The start value of `ParCmd.Override` is **10 %**, the default of the specification (up to library
+> 1.5.5.0 it was 5 %). Set the value explicitly anyway, and do not rely on the override the robot
+> uses after start-up either: set the value you want once the RobotTask is initialized.
 
 <!-- parameters -->
 

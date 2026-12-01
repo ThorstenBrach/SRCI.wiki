@@ -131,8 +131,10 @@ The names are the same in Structured Text and in Python (`MC_ExchangeConfigurati
 <tr><td><b>AcceleratingSupported</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Cyclic dynamics status bit Accelerating is supported by RC (see chapter 5.5.3.2)</td></tr>
 <tr><td><b>DecceleratingSupported</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Cyclic dynamics status bit Decelerating is supported by RC (see chapter 5.5.3.2)</td></tr>
 <tr><td><b>ConstantVelocitySupported</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Cyclic dynamics status bit ConstantVelocity is supported by RC (see chapter 5.5.3.2)</td></tr>
+<tr><td><b>SafeReferencingRequired</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Signals that a safe referencing is required (see chapter 6.5.39).</td></tr>
+<tr><td><b>SafeReferencingRequiredSoon</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Signals that a safe referencing is required soon (see chapter 6.5.39).</td></tr>
 <tr><td><b>RCWorkingHours</b></td><td><a href="Reference-ElementaryDataTypes">UDINT</a></td><td align="center"></td><td>Total system hours of an RA connected to the RC. Must not be modifiable by the user.<br>• 0: Invalid<br>• &gt;1: Total system hours</td></tr>
-<tr><td><b>NumberOfServerLogs</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td align="center"></td><td>Number of server log entries (ST-FIX F32)</td></tr>
+<tr><td><b>NumberOfServerLogs</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td align="center"></td><td>Number of server log entries</td></tr>
 </table>
 
 <details><summary>Internal interface</summary>

@@ -114,12 +114,12 @@ The names are the same in Structured Text and in Python (`MC_CallSubprogramFB().
 
 <table>
 <tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
-<tr><td><b>InstanceID</b></td><td><a href="Reference-ElementaryDataTypes">DINT</a></td><td align="center">M</td><td>Unique, system-generated ID of the instance of CallSubprogram. Can be used to specifically stop instance of a subprogram via the function Stop Subprogram (chapter 6.5.21) if multiinstancing  is supported by RC</td></tr>
+<tr><td><b>InstanceID</b></td><td><a href="Reference-ElementaryDataTypes">DINT</a></td><td align="center">M</td><td>Unique, system-generated ID of the instance of CallSubprogram. Can be used to specifically stop instance of a subprogram via the function Stop Subprogram (chapter 6.5.21) if multiinstancing is supported by RC</td></tr>
 <tr><td><b>OriginID</b></td><td><a href="Reference-ElementaryDataTypes">INT</a></td><td align="center">M</td><td>Unique system-generated ID of the "Action" when the function is triggered.<br>• &gt;0: The "Action" is started by the trigger function with identical FollowID.<br>• &lt;0: The "Action" is stopped by the trigger function with identical FollowID. For more information see chapter 5.5.12.4 EmitterID, ListenerID, FollowID and OriginID</td></tr>
 <tr><td><b>InvocationCounter</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center">M</td><td>Relates to ListenerID &gt;0 Number of successful trigger -based command invocations For more information refer to chapter 5.5.12.4.</td></tr>
 <tr><td><b>InProgress</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>The requested subprogram on the RC is in progress. Movement of the axes trough this subprogram is possible.</td></tr>
 <tr><td><b>ReturnData</b></td><td>ARRAY[0..SUB_PROGRAM_DATA_MAX] OF<br><a href="Reference-ElementaryDataTypes">BYTE</a></td><td align="center"></td><td>Acyclic output parameters of the subprogram Array length adjusts to transmitted data (max 190 bytes)</td></tr>
-<tr><td><b>Progress</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td align="center">M</td><td>Progress of the subprogram &#91;%] (spec output Progress) (ST-FIX F45)</td></tr>
+<tr><td><b>Progress</b></td><td><a href="Reference-ElementaryDataTypes">UINT</a></td><td align="center">M</td><td>Progress of the subprogram &#91;%] (spec output Progress)</td></tr>
 </table>
 
 <details><summary>Internal interface</summary>

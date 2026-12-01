@@ -109,7 +109,7 @@ The names are the same in Structured Text and in Python (`MC_CalculateToolFB().P
 <tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>ToolData</b></td><td><a href="Structures-ToolData">ToolData</a></td><td align="center">M</td><td>Tool data</td></tr>
 <tr><td><b>TCPMaxError</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center">O</td><td>Maximum error of deviation of the TCP position from the fix point in world coordinate system If not supported: • -1</td></tr>
-<tr><td><b>TCPMeanError</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center">O</td><td>Average error of TCP position from the fix point  in world coordinate system If not supported: • -1</td></tr>
+<tr><td><b>TCPMeanError</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center">O</td><td>Average error of TCP position from the fix point in world coordinate system If not supported: • -1</td></tr>
 </table>
 
 <details><summary>Internal interface</summary>

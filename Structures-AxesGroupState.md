@@ -48,7 +48,7 @@
 <tr><td><b>CurrentACK</b></td><td>ARRAY[0..1] OF<br><a href="Reference-ElementaryDataTypes">UINT</a></td><td align="center"></td><td>Current acknowledge ID</td></tr>
 <tr><td><b>NewSEQ</b></td><td>ARRAY[0..1] OF<br><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Current Sequence ID has changed -&gt; send new data</td></tr>
 <tr><td><b>LastACK</b></td><td>ARRAY[0..1] OF<br><a href="Reference-ElementaryDataTypes">UINT</a></td><td align="center"></td><td>Last received acknowledge ID</td></tr>
-<tr><td><b>RobotTaskId</b></td><td><a href="Reference-ElementaryDataTypes">UDINT</a></td><td align="center"></td><td>ST-FIX F132: instance of the RobotTask that uses this axes group (0 = none)</td></tr>
+<tr><td><b>RobotTaskId</b></td><td><a href="Reference-ElementaryDataTypes">UDINT</a></td><td align="center"></td><td>instance of the RobotTask that uses this axes group (0 = none)</td></tr>
 </table>
 
 ---

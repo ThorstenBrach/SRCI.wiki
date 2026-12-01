@@ -33,7 +33,7 @@ contact. Read the contact position with {{fb MC_ReadActualPositionFB}} (see the 
 
 **Pitfalls:** the search is not possible while force control, force limit, soft switch, collision
 detection or free drive is active. A new rising edge of `Execute` while the block is `Busy` is
-ignored (finding F113, open).
+ignored (this is intended: every command gets exactly one answer).
 
 <!-- parameters -->
 

@@ -23,7 +23,8 @@ use the default rates, use [MC_WriteRobotDefaultDynamicsFB](FunctionBlocks-Write
 use the speed override ([MC_ChangeSpeedOverrideFB](FunctionBlocks-BasicMove-MC_ChangeSpeedOverrideFB)).
 
 The figure shows the whole chain from the rate of a motion block to the speed of the robot, which
-block sets which step, and what the start values 0.0 of the write blocks do (F126):
+block sets which step, and what the values -1 (do not change) and 0 (minimal value) do in the
+write blocks:
 
 ![fc_dynamics_chain](images/figures/fc_dynamics_chain.svg)
 
@@ -34,11 +35,10 @@ block sets which step, and what the start values 0.0 of the write blocks do (F12
 | `< 0` | this value is not changed |
 | `≥ 0` | new reference value in [mm/s], [mm/s²] or [mm/s³] |
 
-> [!WARNING]
-> The start values of `DynamicValues` are 0.0, not a negative "do not change" (open finding F126).
-> A block written with only `VelocityReference` set therefore also sends 0 for acceleration,
-> deceleration and jerk. **Set all four values explicitly** – a negative value for each one you do
-> not want to change.
+> [!TIP]
+> The start values of `DynamicValues` are -1.0 (do not change). A block written with only
+> `VelocityReference` set therefore changes only the reference velocity; acceleration,
+> deceleration and jerk keep their values. (Up to library 1.5.5.0 the start values were 0.0.)
 
 - `OutCmd.ReferenceDynamicValues` returns the reference values that are active after the command.
 - Deceleration and jerk are not used by every robot; the robot may ignore or refuse them. The robot

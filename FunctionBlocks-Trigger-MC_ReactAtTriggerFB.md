@@ -97,7 +97,7 @@ The names are the same in Structured Text and in Python (`MC_ReactAtTriggerFB().
 <table>
 <tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>ReactionMode</b></td><td><a href="Enumerations-TriggerReactionMode">TriggerReactionMode</a><br>= <code>NO_REACTION</code>&nbsp;¹</td><td align="center">M</td><td>Defines RC’s and robot’s behavior when the"Action" is executed.</td></tr>
-<tr><td><b>ListenerID</b></td><td><a href="Reference-ElementaryDataTypes">SINT</a></td><td align="center">M</td><td>ID of associated trigger function:<br>• 0: Immediately (default) - Start executing this function immediately.<br>• &gt;0: Trigger -  Start executing, when the trigger function with the identical EmitterID is triggered. Always positive. For more information, see chapter 5.5.12 Triggers</td></tr>
+<tr><td><b>ListenerID</b></td><td><a href="Reference-ElementaryDataTypes">SINT</a></td><td align="center">M</td><td>ID of associated trigger function:<br>• 0: Immediately (default) - Start executing this function immediately.<br>• &gt;0: Trigger - Start executing, when the trigger function with the identical EmitterID is triggered. Always positive. For more information, see chapter 5.5.12 Triggers</td></tr>
 </table>
 
 <a id="reactattriggeroutcmd"></a>

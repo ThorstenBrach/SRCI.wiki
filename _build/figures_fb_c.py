@@ -5,7 +5,7 @@
 - fc_system_data_copy: read with No. -1, the answer and the PLC copy of the RobotTask; a write that
   is accepted updates the copy, a refused one leaves it.
 - fc_dynamics_chain: how a rate in % becomes a speed - motion block, default dynamics, reference
-  dynamics, speed override - and what the start values 0.0 of the write blocks do (F126).
+  dynamics, speed override - and what -1 (do not change) and 0 (minimal value) do in the write blocks.
 - fc_registers: user data registers - Index[i] selects the register, the robot program uses it.
 - fc_robot_io: analog inputs/outputs and digital outputs of the robot controller and the blocks
   that read and write them; byte/bit numbering of the digital outputs.
@@ -436,19 +436,19 @@ def fc_dynamics_chain() -> str:
             s.append(_arrow(x1 + 2, y + 15, x2 - 2, y + 15, MUTED, 1.4, head=6))
     ny = ry0 + 2 * 44 + 18
     s.append(_t(20, ny, "The rate refers to the reference: 100 % = VelocityReference. Acceleration, deceleration and jerk work the same way", 11, MUTED))
-    s.append(_t(20, ny + 15, "(AccelerationRate x AccelerationReference, ...). Start value of the override in MC_ChangeSpeedOverrideFB: 5 % (open finding F117).", 11, MUTED))
+    s.append(_t(20, ny + 15, "(AccelerationRate x AccelerationReference, ...). Start value of the override in MC_ChangeSpeedOverrideFB: 10 %.", 11, MUTED))
 
-    # F126 panel
+    # -1 / 0 panel of the write blocks
     py = ny + 34
     ph = 232
-    s.append(_box(20, py, 720, ph, WARN, PALE_RED))
-    s.append(_t(32, py + 20, "Open finding F126: the start values of ParCmd.DynamicValues are 0.0, and 0.0 is sent", 12, WARN, bold=True))
-    s.append(_t(32, py + 36, "Only VelocityRate := 30.0 set in MC_WriteRobotDefaultDynamicsFB - the other three rates go out as 0 %:", 11, INK))
+    s.append(_box(20, py, 720, ph, ACCENT2, PALE_BLUE))
+    s.append(_t(32, py + 20, "Writing dynamics: -1 keeps a value, 0 sets the robot's minimal value", 12, ACCENT2, bold=True))
+    s.append(_t(32, py + 36, "Only VelocityRate := 30.0 set in MC_WriteRobotDefaultDynamicsFB - the other three keep their start value -1.0:", 11, INK))
     gx, gw, gh = 52, 300, 90
     gy = py + 70
     panels = [
-        (gx, "AccelerationRate, DecelerationRate, JerkRate := -1.0", "unchanged: normal ramps", ACCENT2, 0.12),
-        (gx + 360, "left at the start value 0.0", "0 %: the robot's internal minimal value", WARN, 0.42),
+        (gx, "AccelerationRate, DecelerationRate, JerkRate = -1.0", "unchanged: normal ramps", ACCENT2, 0.12),
+        (gx + 360, "set to 0.0 on purpose", "0 %: the robot's internal minimal value", WARN, 0.42),
     ]
     for x, head, note, color, ramp in panels:
         s.append(_t(x, gy - 16, head, 11, color, bold=True, mono=False))
@@ -460,7 +460,7 @@ def fc_dynamics_chain() -> str:
         s.append(_t(x + 8, gy + gh + 28, note, 11, color))
     s.append(_t(gx + 360 + gw, gy + 6, "very slow ramps,", 10, WARN, "end"))
     s.append(_t(gx + 360 + gw, gy + 19, "or the robot refuses 0", 10, WARN, "end"))
-    s.append(_t(32, py + ph - 14, "MC_WriteRobotReferenceDynamicsFB alike: unset values are sent as reference 0. Set all four values; -1 = do not change.", 11, INK))
+    s.append(_t(32, py + ph - 14, "MC_WriteRobotReferenceDynamicsFB alike. The data sets of the RobotTask (the PLC copy) start with 0.0 - see RobotTask.", 11, INK))
     return card(W, py + ph + 14, "".join(s), "From rate to speed")
 
 

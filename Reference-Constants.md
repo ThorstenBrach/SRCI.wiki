@@ -46,7 +46,7 @@ srci.configure(TOOL_MAX=20, FRAME_MAX=20, LOAD_MAX=20)
 <tr><td><b>SWAP_BYTE_ORDER</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td><code>TRUE</code></td><td>Flag to indicate that the byte order must be changed</td></tr>
 <tr><td><b>INVALID_FRAMES_CHECK_TIMEOUT</b></td><td><a href="Reference-ElementaryDataTypes">TIME</a></td><td><code>TIME#1m0s0ms</code></td><td>Timeout for checking for invalid frames</td></tr>
 <tr><td><b>ACR_USAGE_WARNING_LIMIT</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td><code>80.0</code></td><td>Warning limit for ACR registers running low</td></tr>
-<tr><td><b>LOG_LINE_LEN</b></td><td><a href="Reference-ElementaryDataTypes">DINT</a></td><td><code>1023</code></td><td></td></tr>
+<tr><td><b>LOG_LINE_LEN</b></td><td><a href="Reference-ElementaryDataTypes">DINT</a></td><td><code>1023</code></td><td>maximal length of a log line of ReadServerLog / ReadClientLog (element of LogFile)</td></tr>
 </table>
 
 ## Constants
@@ -59,7 +59,7 @@ version, the return values of the internal functions and a few limits. They cann
 <table>
 <tr><th width="260">Name</th><th width="150">Type</th><th width="150">Value</th><th width="202">Description</th></tr>
 <tr><td><b>SRCIVersion</b></td><td><a href="Structures-VersionStruct">VersionStruct</a></td><td><code>(MajorVersion := 1, MinorVersion := 5, PatchVersion := 0)</code></td><td>Version of SRCI specification Bit 0-4 : Minor version = Features (0..31) Bit 5-7 : Major version = Breaking change (0..07)</td></tr>
-<tr><td><b>PLCLibraryVersion</b></td><td><a href="Structures-VersionStruct">VersionStruct</a></td><td><code>(MajorVersion := 1, MinorVersion := 5, PatchVersion := 7)</code></td><td>Version of the PLC library</td></tr>
+<tr><td><b>PLCLibraryVersion</b></td><td><a href="Structures-VersionStruct">VersionStruct</a></td><td><code>(MajorVersion := 1, MinorVersion := 5, PatchVersion := 8)</code></td><td>Version of the PLC library</td></tr>
 <tr><td><b>AXES_GROUP_ID_MIN</b></td><td><a href="Reference-ElementaryDataTypes">BYTE</a></td><td><code>0</code></td><td>Minimal axes group ID</td></tr>
 <tr><td><b>AXES_GROUP_ID_MAX</b></td><td><a href="Reference-ElementaryDataTypes">BYTE</a></td><td><code>15</code></td><td>Maximal axes groups ID</td></tr>
 <tr><td><b>OK</b></td><td><a href="Reference-ElementaryDataTypes">DINT</a></td><td><code>0</code></td><td>OK = 0</td></tr>
@@ -71,8 +71,8 @@ version, the return values of the internal functions and a few limits. They cann
 <tr><td><b>ACTIVE_CMD</b></td><td><a href="Reference-ElementaryDataTypes">UDINT</a></td><td><code>1</code></td><td>Active command</td></tr>
 <tr><td><b>BUFFER_CMD</b></td><td><a href="Reference-ElementaryDataTypes">UDINT</a></td><td><code>2</code></td><td>Buffered command</td></tr>
 <tr><td><b>MAX_ADD_TEXT_LENGTH</b></td><td><a href="Reference-ElementaryDataTypes">DINT</a></td><td><code>40</code></td><td>Maximal length of additional text</td></tr>
-<tr><td><b>SERVER_LOG_CONTENT_MAX</b></td><td><a href="Reference-ElementaryDataTypes">DINT</a></td><td><code>179</code></td><td>spec table 6-124: 187)</td></tr>
-<tr><td><b>CYCLIC_SUB_PROGRAM_DATA_MAX</b></td><td><a href="Reference-ElementaryDataTypes">DINT</a></td><td><code>25</code></td><td>Upper index of the cyclic sub program data: 26 bytes (spec table 5-88, 6-711)</td></tr>
+<tr><td><b>SERVER_LOG_CONTENT_MAX</b></td><td><a href="Reference-ElementaryDataTypes">DINT</a></td><td><code>179</code></td><td>characters of a log line per ReadServerLog response (SRCI SDK 1.1: 179; spec table 6-124: 187)</td></tr>
+<tr><td><b>CYCLIC_SUB_PROGRAM_DATA_MAX</b></td><td><a href="Reference-ElementaryDataTypes">DINT</a></td><td><code>25</code></td><td>Upper index of the cyclic sub program data: 26 bytes (spec table 5-88, 6-711) one constant for all arrays of the cyclic sub program data</td></tr>
 </table>
 
 ## Defines

@@ -19,7 +19,8 @@ the robot wait a little before it starts an empty queue, so that the PLC has tim
 motions (see [RobotTask](Concepts-RobotTask#configuration-parcfg)).
 
 To have several motions in the queue at the same time, use **one block instance per motion**. A new
-rising edge of `Execute` on an instance that is still `Busy` is ignored (open finding F113).
+rising edge of `Execute` on an instance that is still `Busy` is ignored (by design: one command,
+one answer).
 
 Read, write and I/O blocks usually do not enter the sequence: they run in parallel to the motions
 as soon as they arrive. They can be put into the sequence on purpose (see
@@ -256,8 +257,21 @@ client.start(rp, ProcessingMode=ProcessingMode.CONTINUOUS)        # values follo
 client.execute(rp, ProcessingMode=ProcessingMode.DEACTIVATE)      # new rising edge ends it
 ```
 
-`ProcessingMode` and `SequenceFlag` of a running command cannot be changed in another way
-(warning `WARN_PARAM_CHANGE_NOT_POSSIBLE_DEACTIVATE_FIRST_CTX`, `16#7606`): deactivate first.
+### Changing ProcessingMode while a command runs
+
+`ProcessingMode` and `SequenceFlag` belong to the command as the robot received it. Changing them
+on the block while the command runs does not change the running command; the block tells you so:
+
+| Situation | The block reports | What happens |
+|---|---|---|
+| A `CONTINUOUS` command runs and you change `ProcessingMode` or `SequenceFlag` | info `16#6650` (once) | the command keeps running unchanged |
+| A continuous or trigger command runs, you changed `ProcessingMode` / `SequenceFlag` and give a new rising edge | warning `16#7606` | nothing is sent: deactivate first |
+| A trigger command runs, you changed other parameters (`ParCmd`) and give a new rising edge | warning `16#7607` | nothing is sent: deactivate first |
+| A new rising edge without a change | info `16#6651` (continuous) / `16#6652` (trigger) | the command stays bound to this instance, nothing is sent |
+| A command that runs **once** (also a motion with a `SequenceFlag`) and you change `ProcessingMode` or `SequenceFlag` | error `ERR_PROCSEQFLAG_CHANGED` (`16#8609`) | the block ends with `Error`; the robot still executes the command it already received |
+
+The rule behind it: **change these inputs only while the block is not `Busy`**, and end a
+continuous or trigger command with `DEACTIVATE` before you start it with other settings.
 Continuous and trigger commands keep their entry in the command register until they end – many of
 them at the same time fill it (see [Function block behavior](Concepts-FunctionBlockBehavior)).
 

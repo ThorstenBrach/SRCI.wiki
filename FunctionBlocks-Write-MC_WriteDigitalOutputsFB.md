@@ -98,7 +98,7 @@ The names are the same in Structured Text and in Python (`MC_WriteDigitalOutputs
 <tr><td><b>OutputBitmask</b></td><td>ARRAY[0..4] OF<br><a href="Reference-ElementaryDataTypes">BYTE</a></td><td align="center">M</td><td>Specifies which outputs may be written</td></tr>
 <tr><td><b>Values</b></td><td>ARRAY[0..4] OF<br><a href="Reference-ElementaryDataTypes">BYTE</a></td><td align="center">M</td><td>Array value of Digital Output</td></tr>
 <tr><td><b>HighPriority</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>Set TRUE to prioritize the execution of this command in the defined target sequence.</td></tr>
-<tr><td><b>ListenerID</b></td><td><a href="Reference-ElementaryDataTypes">SINT</a></td><td align="center">M</td><td>ID of associated trigger function:<br>• 0: No Trigger (default)  No trigger related behavior<br>• &gt;0: Trigger - Start executing when the trigger function with the identical EmitterID is triggered. Always positive. For more information, see chapter 5.5.12 Triggers</td></tr>
+<tr><td><b>ListenerID</b></td><td><a href="Reference-ElementaryDataTypes">SINT</a></td><td align="center">M</td><td>ID of associated trigger function:<br>• 0: No Trigger (default) No trigger related behavior<br>• &gt;0: Trigger - Start executing when the trigger function with the identical EmitterID is triggered. Always positive. For more information, see chapter 5.5.12 Triggers</td></tr>
 </table>
 
 <a id="writedigitaloutputsoutcmd"></a>

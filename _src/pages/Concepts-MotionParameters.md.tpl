@@ -24,8 +24,8 @@ robot accepts differs; see the page of your robot under *Robot vendors*.
 | `BlendingMode` / `BlendingParameter` | `EXACT_STOP` / `[10, 0]` | stop at the target; the 10 only matters for a blending mode |
 | `OriMode` | `LINEAR_INTERPOLATED` | turn the tool evenly |
 | `ToolNo` / `FrameNo` | `0` / `0` | flange / world coordinate system |
-| `ConfigMode` (shoulder, elbow, wrist) | `USE_CONFIG` | use the configuration stored in the target |
-| `TurnMode` | `USE_TURN_NUMBER` | use the turn numbers stored in the target |
+| `ConfigMode` (shoulder, elbow, wrist) | `SAME` | keep the current arm configuration |
+| `TurnMode` | `FREE` | the robot chooses the turn numbers |
 
 ## Dynamics: rates in percent
 
@@ -88,11 +88,10 @@ Which value to change for which purpose:
 | adapt a whole program to a slower or faster process | the reference dynamics |
 | slow everything down for a while (test run, operator nearby) | the [override](#speed-override) |
 
-> [!WARNING]
+> [!TIP]
 > The start values of `ParCmd.DynamicValues` in {{fb MC_WriteRobotDefaultDynamicsFB}} and
-> {{fb MC_WriteRobotReferenceDynamicsFB}} are `0.0`, not a negative "do not change" (open finding
-> F126). A block written with only one value set sends 0 for the other three. Always set all four
-> values; use `-1` for each value you do not want to change.
+> {{fb MC_WriteRobotReferenceDynamicsFB}} are `-1.0` (do not change): a block written with only one
+> value set changes only that value. `0` is a real value, the robot's internal minimum.
 
 If the default or reference dynamics are synchronized by the {{fb MC_RobotTaskFB}}, the PLC copy
 and the robot are compared at start-up; see
@@ -254,9 +253,9 @@ elbow, wrist) and `TurnMode` choose how the robot picks one:
 
 | `ConfigMode.Shoulder` / `.Elbow` / `.Wrist`, `TurnMode` | Meaning |
 |---|---|
-| `SAME` | keep the current configuration / turn numbers |
-| `FREE` | the robot chooses (usually the shortest way) |
-| `USE_CONFIG` / `USE_TURN_NUMBER` (start value) | exactly the one stored in the target position (`Position.Config`, `Position.TurnNumber`) |
+| `SAME` (start value of `ConfigMode`) | keep the current configuration / turn numbers |
+| `FREE` (start value of `TurnMode`) | the robot chooses (usually the shortest way) |
+| `USE_CONFIG` / `USE_TURN_NUMBER` | exactly the one stored in the target position (`Position.Config`, `Position.TurnNumber`) |
 | `BACK`, `FRONT` / `DOWN`, `UP` / `FLIP`, `NON_FLIP` | `ConfigMode` only: this shoulder / elbow / wrist pose, whatever is stored in the position |
 
 For a robust program: teach positions with the robot, store them with their configuration
@@ -265,9 +264,11 @@ moves; use `SAME` for small moves near the current pose and `FREE` when any pose
 Joint motions ({{fb MC_MoveAxesAbsoluteFB}}) are always unambiguous.
 
 > [!NOTE]
-> Set `ConfigMode` and `TurnMode` explicitly. In the library they start with `USE_CONFIG` /
-> `USE_TURN_NUMBER` (value 0 of the enumerations), which needs a complete taught position. A
-> calculated position usually has no valid configuration; use `SAME` or `FREE` for it.
+> The start values are the defaults of the specification: `ConfigMode` `SAME` and `TurnMode`
+> `FREE`. They work for calculated positions too, which usually have no valid configuration. For a
+> taught position that must be reached with exactly its arm pose, set `USE_CONFIG` /
+> `USE_TURN_NUMBER` explicitly. (Up to library 1.5.7.0 the start values were `USE_CONFIG` /
+> `USE_TURN_NUMBER`; programs that relied on them must now set them.)
 
 - Robots must support `SAME`; the other values are optional (`16#8E09` for an unsupported
   `ConfigMode`, `16#8E10` for an unsupported `TurnMode`).
@@ -388,4 +389,4 @@ client.wait_done(second)
 | Robot moves to an unexpected arm pose | `FREE`, or a calculated target with `USE_CONFIG` | taught positions with `USE_CONFIG`, else `SAME` |
 | Robot goes to the wrong place | other `ToolNo` / `FrameNo` than at teaching | use the same tool and frame |
 | Motion much faster than set with `MoveTime` | `MoveTime` above 65.535 s | keep it below |
-| After writing default dynamics everything crawls | only one value set (F126) | write all four values, `-1` for "unchanged" |
+| After writing default dynamics everything crawls | a value was written as `0` (= minimal value) | `-1` for "unchanged"; up to library 1.5.5.0 unset values were sent as 0 |

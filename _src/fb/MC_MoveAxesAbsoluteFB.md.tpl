@@ -32,7 +32,7 @@ fast way, {{fb MC_MoveLinearAbsoluteFB}} when the path in space matters, and
 
 **Behavior over time:** like every motion block – `CommandBuffered` while waiting in the buffer,
 `Active` while moving, `Done` at the target. A new rising edge of `Execute` while the block is
-still `Busy` is ignored, a changed target is not used (finding F113, open). Wait for the end or use
+still `Busy` is ignored, a changed target is not used (this is intended: every command gets exactly one answer). Wait for the end or use
 a second instance.
 
 <!-- parameters -->

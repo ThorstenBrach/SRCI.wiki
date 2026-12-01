@@ -74,7 +74,7 @@ The names are the same in Structured Text and in Python (`MC_RobotTaskFB().ParCm
 <tr><td><b>RobotName</b></td><td><a href="Reference-ElementaryDataTypes">STRING(20)</a></td><td align="center">M</td><td>User defined robot name</td></tr>
 <tr><td><b>SystemTime</b></td><td><a href="Structures-SystemTime">SystemTime</a></td><td align="center"></td><td>Current System Time</td></tr>
 <tr><td><b>OnlineChange</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Online Change detected</td></tr>
-<tr><td><b>AxesGroupID</b></td><td><a href="Reference-ElementaryDataTypes">BYTE</a><br>= <code>0</code></td><td align="center"></td><td>Axes Group ID -&gt; is used to uniquely identify each RA on a per RC basis. The IDs start with 0: an RC with only one RA uses ID 0. ST-FIX F138: spec V1.5.9 says 1 (one RA) and 1-15 (several RAs); this is an error of the spec (confirmed by PI), the SDK uses 0 too.</td></tr>
+<tr><td><b>AxesGroupID</b></td><td><a href="Reference-ElementaryDataTypes">BYTE</a><br>= <code>0</code></td><td align="center"></td><td>Axes Group ID -&gt; is used to uniquely identify each RA on a per RC basis. The IDs start with 0: an RC with only one RA uses ID 0. spec V1.5.9 says 1 (one RA) and 1-15 (several RAs); this is an error of the spec (confirmed by PI), the SDK uses 0 too.</td></tr>
 <tr><td><b>ParCfg</b></td><td><code>RobotTaskParCfg</code></td><td align="center"></td><td>Configuration parameter</td></tr>
 </table>
 

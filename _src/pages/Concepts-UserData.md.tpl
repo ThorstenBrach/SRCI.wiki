@@ -12,7 +12,7 @@ the RobotTask; in Python it is `client.program.user_data`.
 | Robot identification | `RCManufacturer`, `RCOrderID`, `RCSerialNumber`, `RASerialNumber`, `RCFirmwareVersion`, axes and units, `RCSupportedFunctions` |
 | Connection | `Initialized`, `Synchronized`, `…Synchronizing` per data set |
 | Robot state | `Enabled`, `Idle`, `Executing`, `Interrupted`, `IsMoving`, `IsBlending`, `ErrorPending`, `OperationMode`, `ActualOverride`, `PrimarySequencePaused`, `InPrimaryPos`, `SecondarySequenceActive` |
-| Options | `BrakeTestRequired`, `PathAccuracyMode`, `AvoidSingularity`, `CollisionDetectionEnabled`, step mode, supported dynamic states |
+| Options | `BrakeTestRequired`, `SafeReferencingRequired`(`Soon`), `PathAccuracyMode`, `AvoidSingularity`, `CollisionDetectionEnabled`, step mode, supported dynamic states |
 | Position | the cyclic Cartesian and joint position, if configured (see {{fb MC_ReadActualPositionCyclicFB}}) |
 
 `UserData` is read-only for your program; the RobotTask overwrites it. To change the
@@ -84,6 +84,7 @@ After a lost connection the state bits no longer describe the robot. Always comb
 | `InPrimaryPos` | the robot stands on the path of the primary sequence |
 | `ErrorPending` | the robot reports an error; acknowledge with {{fb MC_GroupResetFB}} |
 | `BrakeTestRequired` | the safety controller asks for a brake test ({{fb MC_BrakeTestFB}}) |
+| `SafeReferencingRequiredSoon` / `SafeReferencingRequired` | the safety controller will soon ask / asks for a safe referencing ({{fb MC_SafeReferencingFB}}); plan it in a pause of the cell before it becomes required |
 | `CollisionDetected` | a collision was detected |
 | `RestartInProgress` / `RestartRequested` | the robot controller restarts or asks for a restart |
 
@@ -198,6 +199,8 @@ tell whether the matching state bit above is used at all.
 | Member | Type | Meaning |
 |---|---|---|
 | `BrakeTestRequired` | BOOL | a brake test is due ({{fb MC_BrakeTestFB}}) |
+| `SafeReferencingRequired` | BOOL | a safe referencing is due ({{fb MC_SafeReferencingFB}}) |
+| `SafeReferencingRequiredSoon` | BOOL | a safe referencing will be due soon |
 | `PathAccuracyMode` | BOOL | path accuracy mode is on ({{fb MC_PathAccuracyModeFB}}) |
 | `AvoidSingularity` | BOOL | singularity avoidance is on ({{fb MC_AvoidSingularityFB}}) |
 | `StepModeExactStopActive` | BOOL | step mode with a stop at every target is active (see {{fb MC_EnableRobotFB}}) |

@@ -86,8 +86,10 @@ the two motions but blends the corner (see
 [Motion parameters](Concepts-MotionParameters#blendingmode-corners-without-a-stop)).
 
 Every motion needs its **own block instance**. A new rising edge of `Execute` while a motion block
-is still `Busy` is ignored: no new command is sent and a changed target is not used (known issue
-F113, open). Wait for `Done`, `Error` or `CommandAborted`, or use a second instance.
+is still `Busy` is ignored: no new command is sent and a changed target is not used. This is
+intended: every command gets exactly one answer (`Done`, `Error` or `CommandAborted`), so the
+program always knows which command a result belongs to. Wait for the result, or use a second
+instance.
 
 How many motions to send ahead: enough for blending – two or three. The robot also has a limit,
 see [How many commands at once](#how-many-commands-at-once).
@@ -160,9 +162,8 @@ motions with `Error` and sets `ErrorPending` in the status word. The robot must 
 normal outputs (and in the message buffer).
 
 > [!NOTE]
-> Known open issue F116: the error `ERR_AXESGROUP_CHANGED` (`16#8614`) is not reported. A block
-> whose `AxesGroup` changes while it is `Busy` keeps running and reports the result of the first
-> axes group. Use every block instance with one axes group only.
+> A block whose `AxesGroup` input changes while it is `Busy` ends with `ERR_AXESGROUP_CHANGED`
+> (`16#8614`). Use every block instance with one axes group only.
 
 ## Enable behavior
 
@@ -188,10 +189,9 @@ Further rules:
   command; the old error is cleared.
 
 > [!NOTE]
-> Known open issue F125: when [MC_ReadActualPositionCyclicFB](FunctionBlocks-Read-MC_ReadActualPositionCyclicFB) is disabled but the robot keeps
-> sending the cyclic position, the warning `WARN_CYCLIC_DATA_DISABLED_STILL_ACTIVE` (`16#7303`) is
-> not reported. Check `UserData.ReadingCartesianPosition` / `ReadingJointPosition` if you need to
-> know.
+> When [MC_ReadActualPositionCyclicFB](FunctionBlocks-Read-MC_ReadActualPositionCyclicFB) is disabled but the robot keeps sending the cyclic
+> position, the block reports `WARN_CYCLIC_DATA_DISABLED_STILL_ACTIVE` (`16#7303`) once.
+> `UserData.ReadingCartesianPosition` / `ReadingJointPosition` show what the robot still sends.
 
 ## ProcessingMode: Execute blocks that keep running
 
@@ -344,7 +344,7 @@ Enable blocks are started with `client.enable(block)` (returns when `Enabled`) a
 
 | Symptom | Cause | Remedy |
 |---|---|---|
-| The second motion is never sent | the same instance was started again while `Busy` (F113) | one instance per motion |
+| The second motion is never sent | the same instance was started again while `Busy` (ignored by design) | one instance per motion |
 | `Done` is missed | `Execute` was reset early, `Done` was TRUE for one cycle only | keep `Execute` TRUE until `Done` is seen, or evaluate it in every cycle |
 | The robot keeps moving after `Execute` was reset | expected: the falling edge does not stop | GroupStop or GroupInterrupt |
 | Every command ends with `16#8612` | started before the RobotTask is initialized | wait for `Initialized` |

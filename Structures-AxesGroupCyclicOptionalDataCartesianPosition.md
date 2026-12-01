@@ -21,7 +21,7 @@
 <tr><td><b>E1</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center"></td><td>Position of first external axis</td></tr>
 <tr><td><b>Active</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>indicates that this optional parameter will be used</td></tr>
 <tr><td><b>CoordinateSystem</b></td><td><a href="Structures-RobotCoordinateSystemParameters">RobotCoordinateSystemParameters</a></td><td align="center"></td><td>corresponding coordinate systems</td></tr>
-<tr><td><b>CurrentCoordinateSystem</b></td><td><a href="Structures-RobotCoordinateSystemParameters">RobotCoordinateSystemParameters</a></td><td align="center"></td><td>Tool and frame currently used by the RC (bytes 36..37 of the optional cyclic Cartesian position) (ST-FIX F59: CoordinateSystem is the tool/frame of the returned position (bytes 34..35), the currently used tool/frame needs an own field (spec table 5-89, 6.1.6))</td></tr>
+<tr><td><b>CurrentCoordinateSystem</b></td><td><a href="Structures-RobotCoordinateSystemParameters">RobotCoordinateSystemParameters</a></td><td align="center"></td><td>Tool and frame currently used by the RC (bytes 36..37 of the optional cyclic Cartesian position) , the currently used tool/frame needs an own field (spec table 5-89, 6.1.6))</td></tr>
 </table>
 
 ---

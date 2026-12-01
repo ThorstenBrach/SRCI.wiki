@@ -4,15 +4,23 @@
 
 [Enumerations](Reference-Enumerations) › [Levels](Enumerations-Group-Level) · ← [MessageLevel](Enumerations-MessageLevel) · [PriorityLevel](Enumerations-PriorityLevel) →
 
-**Enumeration** of `MessageLevel`
+**Second name** of the enumeration [MessageLevel](Enumerations-MessageLevel)
+
+`MessageLevelEnum` has the same values as `MessageLevel`. The library needs it where a parameter has the
+name of its type: in `MessageLevel : MessageLevel := MessageLevelEnum.DEBUG` the name `MessageLevel`
+would mean the parameter, not the type. In your program you can use `MessageLevel` as usual.
 
 ## Values
 
 <table>
 <tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>4</td><td><b>DEBUG</b></td><td>Debugging messages, Informative messages, Warning messages, Error messages, Fatal error messages</td></tr>
+<tr><td>5</td><td><b>INFO</b></td><td>Informative messages, Warning messages, Error messages, Fatal error messages</td></tr>
+<tr><td>20</td><td><b>WARNING</b></td><td>Warning messages, Error messages, Fatal error messages</td></tr>
+<tr><td>28</td><td><b>ERROR</b></td><td>Error messages, Fatal error messages</td></tr>
 </table>
 
-
+In Python there is only `MessageLevel`: `from srci.types import MessageLevel`.
 
 ---
 

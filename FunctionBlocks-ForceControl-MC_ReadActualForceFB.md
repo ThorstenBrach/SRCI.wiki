@@ -92,7 +92,7 @@ The names are the same in Structured Text and in Python (`MC_ReadActualForceFB()
 <tr><td><b>ToolNo</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center"></td><td>Index of tool<br>• 0: Flange (default)<br>• 1..254: Tool frames</td></tr>
 <tr><td><b>FrameNo</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center"></td><td>Define the index number of the UCS that will be assigned to the conveyor. For more information refer to chapter 5.5.14</td></tr>
 <tr><td><b>CalibrationData</b></td><td><a href="Reference-ElementaryDataTypes">USINT</a></td><td align="center">M</td><td>Index of payload data containing mass, center of gravity, orientation and inertia relative to SensorFrame. Required to calibrate system for setting up gravity compensation and sensor offset.</td></tr>
-<tr><td><b>ListenerID</b></td><td><a href="Reference-ElementaryDataTypes">SINT</a></td><td align="center">M</td><td>ID of associated trigger function:<br>• 0: Immediately (default) - Start executing this function immediately.<br>• &gt;0: Trigger -  Start executing, when the trigger function with the identical EmitterID is triggered. Always positive. For more information, see chapter 5.5.12 Triggers</td></tr>
+<tr><td><b>ListenerID</b></td><td><a href="Reference-ElementaryDataTypes">SINT</a></td><td align="center">M</td><td>ID of associated trigger function:<br>• 0: Immediately (default) - Start executing this function immediately.<br>• &gt;0: Trigger - Start executing, when the trigger function with the identical EmitterID is triggered. Always positive. For more information, see chapter 5.5.12 Triggers</td></tr>
 </table>
 
 <a id="readactualforceoutcmd"></a>

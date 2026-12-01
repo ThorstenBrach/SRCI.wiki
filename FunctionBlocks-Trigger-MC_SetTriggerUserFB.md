@@ -99,7 +99,7 @@ The names are the same in Structured Text and in Python (`MC_SetTriggerUserFB().
 
 <table>
 <tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
-<tr><td><b>EmitterID</b></td><td><a href="Reference-ElementaryDataTypes">SINT</a></td><td align="center">M</td><td>ID of the Action function that will be executed when the trigger condition is met<br>• &gt;0: Start Action        - Start executing the Action function with the identical ListenerID.<br>• &lt;0: Stop Action         - Stop executing the Action function with the identical ListenerID.<br>• 0: Undefined (default) - If no EmitterID is defined, the function returns an error message For more information see chapter 5.5.12.4</td></tr>
+<tr><td><b>EmitterID</b></td><td><a href="Reference-ElementaryDataTypes">SINT</a></td><td align="center">M</td><td>ID of the Action function that will be executed when the trigger condition is met<br>• &gt;0: Start Action - Start executing the Action function with the identical ListenerID.<br>• &lt;0: Stop Action - Stop executing the Action function with the identical ListenerID.<br>• 0: Undefined (default) - If no EmitterID is defined, the function returns an error message For more information see chapter 5.5.12.4</td></tr>
 </table>
 
 <a id="settriggeruseroutcmd"></a>

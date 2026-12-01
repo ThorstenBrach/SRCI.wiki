@@ -98,7 +98,7 @@ The names are the same in Structured Text and in Python (`MC_ReadActualPositionF
 <tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>ToolNo</b></td><td><a href="Reference-ElementaryDataTypes">INT</a></td><td align="center"></td><td>Index of tool of returned position<br>• -1: Currently used tool on RC<br>• 0: Flange (default)<br>• 1..254: Tool frames</td></tr>
 <tr><td><b>FrameNo</b></td><td><a href="Reference-ElementaryDataTypes">INT</a></td><td align="center"></td><td>Index of frame of returned position<br>• -1: Currently used frame on RC<br>• 0: WCS (default)<br>• 1..254: User frames</td></tr>
-<tr><td><b>ListenerID</b></td><td><a href="Reference-ElementaryDataTypes">SINT</a></td><td align="center"></td><td>ID of associated trigger function<br>• 0: No Trigger (default) -&gt; No trigger related behavior<br>• &gt;0: Trigger              -&gt; Start executing when the trigger function with the identical EmitterID is triggered. Always positive. For more information, see chapter 5.5.12 Triggers</td></tr>
+<tr><td><b>ListenerID</b></td><td><a href="Reference-ElementaryDataTypes">SINT</a></td><td align="center"></td><td>ID of associated trigger function<br>• 0: No Trigger (default) -&gt; No trigger related behavior<br>• &gt;0: Trigger -&gt; Start executing when the trigger function with the identical EmitterID is triggered. Always positive. For more information, see chapter 5.5.12 Triggers</td></tr>
 </table>
 
 <a id="readactualpositionoutcmd"></a>

@@ -41,8 +41,8 @@ such request per robot, so use one instance per axes group. After `Enable` or a 
 frame of the delivered position, `OutCmd.CurrentCoordinateSystem` those of the running motion.
 
 **Disabling.** With `Enable` FALSE the outputs are cleared, but the robot keeps sending the data
-until the RobotTask is initialized again. Known open finding F125: the library does not report the
-warning `WARN_CYCLIC_DATA_DISABLED_STILL_ACTIVE` (16#7303) in this case.
+until the RobotTask is initialized again. The block reports this once with the warning
+`WARN_CYCLIC_DATA_DISABLED_STILL_ACTIVE` (16#7303) at the falling edge of `Enable`.
 
 ## Parameters
 
@@ -90,7 +90,7 @@ The names are the same in Structured Text and in Python (`MC_ReadActualPositionC
 <table>
 <tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>ReadCartesianPosition</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a><br>= <code>TRUE</code></td><td align="center"></td><td>Set TRUE (default) to activate cyclic transmission of cartesian position without external axes</td></tr>
-<tr><td><b>ReadCartesianPositionExt</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Set TRUE to activate cyclic transmission of external axes values of cartesian position -  Default: False</td></tr>
+<tr><td><b>ReadCartesianPositionExt</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Set TRUE to activate cyclic transmission of external axes values of cartesian position - Default: False</td></tr>
 <tr><td><b>ToolNo</b></td><td><a href="Reference-ElementaryDataTypes">INT</a></td><td align="center"></td><td>Index of tool of returned position<br>• -1: Currently used tool on RC<br>• 0: Flange (default)<br>• 1..254: Tool frames</td></tr>
 <tr><td><b>FrameNo</b></td><td><a href="Reference-ElementaryDataTypes">INT</a></td><td align="center"></td><td>Index of frame of returned position<br>• -1: Currently used frame on RC<br>• 0: WCS (default)<br>• 1..254: User frames</td></tr>
 <tr><td><b>ReadJointPosition</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a><br>= <code>TRUE</code></td><td align="center"></td><td>Set TRUE (default) to activate cyclic transmission of joint position without external axes</td></tr>

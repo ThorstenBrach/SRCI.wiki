@@ -10,7 +10,7 @@
 
 <table>
 <tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
-<tr><td>-5</td><td><b>TARGET_POSITION_TIME_MS</b></td><td>5: Time in ms  - point reference is target position</td></tr>
+<tr><td>-5</td><td><b>TARGET_POSITION_TIME_MS</b></td><td>5: Time in ms - point reference is target position</td></tr>
 <tr><td>-4</td><td><b>TARGET_POSITION_TCP_VELOCITY_ABSOLUTE</b></td><td>4: TCP velocity in mm/s - point reference is target position</td></tr>
 <tr><td>-3</td><td><b>TARGET_POSITION_TCP_VELOCITY_PERCENT</b></td><td>3: TCP velocity in % of reference velocity - point reference is target position</td></tr>
 <tr><td>-2</td><td><b>TARGET_POSITION_DISTANCE_ABSOLUTE</b></td><td>2: Distance in mm of trajectory - point reference is target position</td></tr>

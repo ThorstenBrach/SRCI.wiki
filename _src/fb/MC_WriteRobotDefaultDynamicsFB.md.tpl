@@ -11,7 +11,8 @@ block. To scale *all* motions at once, including those with their own rates, use
 override instead ({{fb MC_ChangeSpeedOverrideFB}}).
 
 The figure shows the whole chain from the rate of a motion block to the speed of the robot, which
-block sets which step, and what the start values 0.0 of the write blocks do (F126):
+block sets which step, and what the values -1 (do not change) and 0 (minimal value) do in the
+write blocks:
 
 {{figure fc_dynamics_chain}}
 
@@ -23,11 +24,11 @@ block sets which step, and what the start values 0.0 of the write blocks do (F12
 | `0` | default rate 0 %: motions that use the default move with the robot's internal minimal value |
 | `> 0` | new default rate [%], up to 655.35 |
 
-> [!WARNING]
-> The start values of `DynamicValues` are 0.0, not a negative "do not change" (open finding F126).
-> A block written with only `VelocityRate` set therefore sets acceleration, deceleration and jerk
-> to 0 %, the minimal value of the robot. **Set all four values explicitly** – a negative value
-> for each one you do not want to change.
+> [!TIP]
+> The start values of `DynamicValues` are -1.0 (do not change). A block written with only
+> `VelocityRate` set therefore changes only the default velocity; acceleration, deceleration and
+> jerk keep their values. Write 0 only on purpose: it sets the robot's internal minimal value.
+> (Up to library 1.5.5.0 the start values were 0.0.)
 
 - `OutCmd.DefaultDynamicValues` returns the defaults that are active after the command.
 - A running motion keeps its dynamics; the new values apply from the next motion on.

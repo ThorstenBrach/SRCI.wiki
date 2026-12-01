@@ -16,10 +16,10 @@
 <tr><td><b>GroupReset</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Byte 00 - Bit 3</td></tr>
 <tr><td><b>ReadActualPosition</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Byte 00 - Bit 4</td></tr>
 <tr><td><b>ReadActualPositionCyclic</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Byte 00 - Bit 5</td></tr>
-<tr><td><b>ExchangeConfiguration</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a><br>= <code>TRUE</code></td><td align="center"></td><td>Byte 00 - Bit 6  -&gt; must be initialized with true, because this command is part of the interface initialization</td></tr>
+<tr><td><b>ExchangeConfiguration</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a><br>= <code>TRUE</code></td><td align="center"></td><td>Byte 00 - Bit 6 -&gt; must be initialized with true, because this command is part of the interface initialization</td></tr>
 <tr><td><b>SetSequence</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Byte 00 - Bit 7</td></tr>
 <tr><td><b>ChangeSpeedOverride</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Byte 01 - Bit 0</td></tr>
-<tr><td><b>ReadMessages</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a><br>= <code>TRUE</code></td><td align="center"></td><td>Byte 01 - Bit 1  -&gt;  must be initialized with true, because this command is part of the interface initialization</td></tr>
+<tr><td><b>ReadMessages</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a><br>= <code>TRUE</code></td><td align="center"></td><td>Byte 01 - Bit 1 -&gt; must be initialized with true, because this command is part of the interface initialization</td></tr>
 <tr><td><b>ReadRobotReferenceDynamics</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Byte 01 - Bit 2</td></tr>
 <tr><td><b>WriteFrameData</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Byte 01 - Bit 3</td></tr>
 <tr><td><b>WriteToolData</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Byte 01 - Bit 4</td></tr>

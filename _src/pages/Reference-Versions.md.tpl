@@ -6,13 +6,27 @@
 |---|---|---|
 | SRCI specification | {{version}} | the profile all parts are built for |
 | SRCI interface (telegram) | major version 1 | compared at every connection; another major version is refused (`16#80A4`) |
-| PLC library `RobotLibrary` | 1.5.x.y | `1.5` = profile V1.5, `x.y` counts the releases of the library |
-| Python client `srci-client` | 1.5.z | generated from the PLC library; `1.5` = profile V1.5, `z` counts the releases of the client |
+| PLC library `RobotLibrary` | 1.5.x.0 | `1.5` = profile V1.5, `x` counts the releases of the library |
+| Python client `srci-client` | 1.5.x (1.5.x.n) | generated from the PLC library 1.5.x.0 and numbered like it; a fourth digit `n` counts releases of the Python part only |
 | Robot controller | interpreter of the vendor | reports its versions in `UserData` (`RCFirmwareVersion`, `RCInterpreterVersion`, `RCSRCIVersion`) |
 
 The PLC library and the Python client implement the same function blocks with the same behaviour.
-A Python client is generated from one library version and names it in its changelog; the client
-1.5.0 is generated from the library 1.5.5.0, 1.5.1 from 1.5.6.0 and 1.5.2 from 1.5.7.0.
+
+**One number for both.** Since release 1.5.8 the Python client carries the version of the PLC
+library it is generated from: `srci-client` **1.5.8** is generated from `RobotLibrary` **1.5.8.0** and
+behaves like it. A correction that only concerns Python (packaging, the runner, the TCP transport)
+is released as 1.5.8.1, 1.5.8.2, ... – the function blocks stay those of library 1.5.8.0. So the
+first three digits always tell you which library behaviour you get.
+
+| `srci-client` | generated from `RobotLibrary` |
+|---|---|
+| 1.5.8 (and 1.5.8.n) | 1.5.8.0 |
+| 1.5.2 | 1.5.7.0 |
+| 1.5.1 | 1.5.6.0 |
+| 1.5.0 | 1.5.5.0 |
+
+Up to 1.5.2 the client counted its own releases; the numbers 1.5.3 to 1.5.7 were left out when the
+two were aligned.
 
 Robots implement SRCI in different depths. What a robot offers is its **profile** (Core, Extended,
 Optional) plus the functions it reports in `RCSupportedFunctions` – see
@@ -23,6 +37,7 @@ robot does not report ends with `ERR_FUNCTION_NOT_SUPPORTED`.
 
 | Version | Date | Main content |
 |---|---|---|
+| 1.5.8.0 | 2026-12-01 | start values of `ConfigMode` / `TurnMode` from the specification; changes of `ProcessingMode` while a command runs are reported; safe referencing bits in `UserData`; clearer errors on connection loss, register reset and too many stops |
 | 1.5.7.0 | 2026-11-15 | telegram layout of SafeReferencing and ReadSafeReferencePosition as the robot controllers send them |
 | 1.5.6.0 | 2026-11-14 | start values and behaviour checked against the specification V1.5.9 (about 30 corrections) |
 | 1.5.5.0 | 2026-11-10 | restart of the RobotTask when the robot is still initialized from an earlier connection; GroupJog reports an aborted jog as `CommandAborted` |
@@ -32,8 +47,7 @@ robot does not report ends with `ERR_FUNCTION_NOT_SUPPORTED`.
 | 1.5.1.0 | 2026-10-18 | more than 100 corrections found while porting the library to Python and testing both against the SDK |
 | 1.5.0.0 | 2026-09-19 | first release for the profile V1.5; license MIT |
 
-Every correction is marked in the code with `// ST-FIX Fnn` and listed in the changelog of the
-library.
+Every release lists its corrections in the changelog of the library and of the Python client.
 
 ## Changes of behaviour you may notice
 
@@ -43,6 +57,14 @@ behaviour.
 
 | Since | What changed |
 |---|---|
+| 1.5.8.0 | **ConfigMode and TurnMode:** motion blocks start with `ConfigMode` SAME (shoulder, elbow, wrist) and `TurnMode` FREE, the defaults of the specification (before: use the configuration / turn number of the target). Set both explicitly if your taught positions rely on their configuration. See [Positions and coordinate systems](Concepts-PositionsAndFrames). |
+| 1.5.8.0 | **ProcessingMode changed while a command runs:** a continuous or trigger command reports `16#6650` (change not applied); a new rising edge reports `16#7606` / `16#7607` or `16#6651` / `16#6652`; a command that runs once ends with `16#8609`. See [Sequences](Concepts-Sequences). |
+| 1.5.8.0 | **RobotTask reset while commands run:** every block that still waits ends at once with `16#8617` (axes group cleared during execution) instead of `16#8612` or a timeout. |
+| 1.5.8.0 | **Stops:** more than 15 `GroupStop` / `GroupInterrupt` in one cycle are a fatal error `16#9001`; the RobotTask stops the connection and must be enabled again. |
+| 1.5.8.0 | **Tool, frame and load numbers** of commands are checked against what the robot reports (`HighestToolIndex`, ...), not against the PLC limits; `16#8413` / `16#8415` mean "not available on the robot". |
+| 1.5.8.0 | **Connection lost:** reported as `ERR_CONNECTION_LOST` (`16#8AAD`). Two active commands in one sequence without blending give `16#7051`, more the error `16#8009`. |
+| 1.5.8.0 | **New outputs** `SafeReferencingRequired` / `SafeReferencingRequiredSoon` in `UserData` (bit field of the configuration exchange; before, these bits were misread as `ConstantVelocitySupported`). Tool 0 (flange) and frame 0 (world) are `Available` after the initialization. |
+| 1.5.8.0 | **Cyclic data:** optional cyclic data that leave no room for a telegram sequence give `16#80A6` at the start-up (before: the start-up waited). |
 | 1.5.7.0 | **SafeReferencing:** a reserved byte follows `ToolNo` (as the robot controllers expect); `ReadSafeReferencePosition` reads the external axes directly after J6, `ReadSafeReferencePositionRecvData.CartesianPositionExt` is removed. |
 | 1.5.6.0 | **Start values from the specification:** override of ChangeSpeedOverride and GroupJog 10 % (was 5 %); tool / frame / load number of the read blocks 1 (was 0); ReadActualPositionCyclic reads Cartesian and joint position by default (set the flag of an area you do not configure to FALSE); work area type BOX; superimposed dynamics and Write…Dynamics -1 (= do not change). |
 | 1.5.6.0 | **Checks:** `MoveTime` above 65.535 s, an invalid `DistanceLimit` of ReturnToPrimary and trigger modes of ReadActualTCPVelocity are refused; `ERR_AXESGROUP_CHANGED` when the `AxesGroup` changes while a block is busy. |
@@ -59,14 +81,12 @@ behaviour.
 | 1.5.4.0 | **Motion blocks with an EmitterID:** `OutCmd.FollowID` is the ID the triggered actions report as `OriginID`. |
 | 1.5.2.0 | **Continuous and trigger commands** end with a new rising edge and `ProcessingMode` *deactivate*. |
 
-## Known open points
+## Known limitations
 
-These points are known in the current version and will be corrected in a later one:
-
-| | |
+| Topic | Behaviour |
 |---|---|
-| F113 | A new rising edge of `Execute` while a motion block is `Busy` is ignored (no new command). This is intended: every command gets its own answer; use a second instance for a second command. |
-| F167 | {{fb MC_FreeDriveFB}} runs in the primary sequence and aborts an interrupted motion; the specification wants the secondary sequence, which the robot controllers do not accept yet. |
+| New edge while `Busy` | A new rising edge of `Execute` while a motion block is `Busy` is ignored (no new command). This is intended: every command gets its own answer; use a second instance for a second command. |
+| Free drive | {{fb MC_FreeDriveFB}} runs in the primary sequence and aborts an interrupted motion; the specification wants the secondary sequence, which the robot controllers do not accept yet. |
 
 ## See also
 

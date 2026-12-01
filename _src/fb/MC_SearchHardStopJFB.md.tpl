@@ -32,8 +32,7 @@ obstacle; `Done` without `InClamping` = target reached without contact. `Progres
 `RemainingDistance` show how far the motion has come.
 
 **Pitfalls:** not possible while force control, force limit, soft switch, collision detection or
-free drive is active. A new rising edge of `Execute` while the block is `Busy` is ignored (finding
-F113, open).
+free drive is active. A new rising edge of `Execute` while the block is `Busy` is ignored (this is intended: every command gets exactly one answer).
 
 <!-- parameters -->
 

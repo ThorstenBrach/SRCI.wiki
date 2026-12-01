@@ -321,9 +321,9 @@ RobotTask.ParCfg.Plc.Parameter.SynchronizationModes.Tool[SyncTime.AFTER_START_UP
   with `LoadNo` 0). The RobotTask then reports `WARN_TOOL_SYNC_FAILED_BY_ERROR_OF_READ_OR_WRITE_CMD`,
   and after the step time of 5 s `ERR_TIMEOUT_CMD`; `Initialized` falls. Fill all entries with
   valid data, or read them from the robot first.
-- `DefaultDynamics` and `ReferenceDynamics` start with 0.0 in the library, not with "do not change"
-  (open finding F126). Do not write them to the robot with `CLIENT_TO_SERVER` before you filled
-  them.
+- The data sets `DefaultDynamics` and `ReferenceDynamics` of the RobotTask are the PLC copy of the
+  robot's values and start with 0.0. Do not write them to the robot with `CLIENT_TO_SERVER` before
+  you filled them.
 - With `SyncUserInteraction.<data set>` = TRUE the RobotTask does not copy differences found at the
   start-up. It reports a warning (`WARN_TOOL_NUMBER_SYNC_ERROR`, …), and the program resolves the
   difference itself with the read and write blocks. After 5 s the RobotTask reads the robot data

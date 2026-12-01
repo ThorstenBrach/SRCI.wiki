@@ -92,8 +92,8 @@ The names are the same in Structured Text and in Python (`MC_BrakeTestFB().ParCm
 
 <table>
 <tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
-<tr><td><b>RobotAxesActive</b></td><td><a href="Structures-RobotAxesFlags">RobotAxesFlags</a><br>= <code>(AxisJ1 := TRUE, AxisJ2 := TRUE, AxisJ3 := TRUE, AxisJ4 := TRUE, AxisJ5 := TRUE, AxisJ6 := TRUE)</code></td><td align="center"></td><td>Defines which of the robot axis should be activated for the brake test.<br>• TRUE (default): Axis activated.<br>• FALSE: Axis deactivated. See Table 6-757 for bit assignment.</td></tr>
-<tr><td><b>ExternalAxesActive</b></td><td><a href="Structures-ExternalAxesFlags">ExternalAxesFlags</a></td><td align="center"></td><td>Defines which of the external robot axis should be activated for the brake test.<br>• TRUE: Axis activated.<br>• FALSE (default): Axis deactivated. See Table 6-757 for bit assignment.</td></tr>
+<tr><td><b>RobotAxesActive</b></td><td><a href="Structures-RobotAxesFlags">RobotAxesFlags</a><br>= <code>(AxisJ1 := TRUE, AxisJ2 := TRUE, AxisJ3 := TRUE, AxisJ4 := TRUE, AxisJ5 := TRUE, AxisJ6 := TRUE)</code></td><td align="center"></td><td>Defines which of the robot axis should be activated for the brake test.<br>• TRUE (default): Axis activated.<br>• FALSE: Axis deactivated.</td></tr>
+<tr><td><b>ExternalAxesActive</b></td><td><a href="Structures-ExternalAxesFlags">ExternalAxesFlags</a></td><td align="center"></td><td>Defines which of the external robot axis should be activated for the brake test.<br>• TRUE: Axis activated.<br>• FALSE (default): Axis deactivated.</td></tr>
 </table>
 
 <a id="braketestoutcmd"></a>
@@ -102,10 +102,10 @@ The names are the same in Structured Text and in Python (`MC_BrakeTestFB().ParCm
 
 <table>
 <tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
-<tr><td><b>RobotAxesStatus</b></td><td><a href="Structures-RobotAxesFlags">RobotAxesFlags</a></td><td align="center"></td><td>Indicates the result of the brake test of the robot axes related to the brake test.<br>• TRUE: The brake test has been realized successfully.<br>• FALSE: The brake test failed. See Table 6-757 for bit assignment.</td></tr>
-<tr><td><b>ExternalAxesStatus</b></td><td><a href="Structures-ExternalAxesFlags">ExternalAxesFlags</a></td><td align="center"></td><td>Indicates the result of the brake test of the external robot axes related to the brake test.<br>• TRUE: The brake test has been realized successfully.<br>• FALSE: The brake test failed. See Table 6-757 for bit assignment.</td></tr>
-<tr><td><b>RobotAxesWarning</b></td><td><a href="Structures-RobotAxesFlags">RobotAxesFlags</a></td><td align="center"></td><td>Indicates the warning messages availability related to the brake functionality of the robot axes reported by the RC.<br>• TRUE: One or more warning messages are available.<br>• FALSE: No warning message is available. See Table 6-757 for bit assignment.</td></tr>
-<tr><td><b>ExternalAxesWarning</b></td><td><a href="Structures-ExternalAxesFlags">ExternalAxesFlags</a></td><td align="center"></td><td>Indicates the warning messages availability related to the brake functionality of the external robot axis reported by the RC.<br>• TRUE: One or more warning messages are available.<br>• FALSE: No warning message is available. See Table 6-757 for bit assignment.</td></tr>
+<tr><td><b>RobotAxesStatus</b></td><td><a href="Structures-RobotAxesFlags">RobotAxesFlags</a></td><td align="center"></td><td>Indicates the result of the brake test of the robot axes related to the brake test.<br>• TRUE: The brake test has been realized successfully.<br>• FALSE: The brake test failed.</td></tr>
+<tr><td><b>ExternalAxesStatus</b></td><td><a href="Structures-ExternalAxesFlags">ExternalAxesFlags</a></td><td align="center"></td><td>Indicates the result of the brake test of the external robot axes related to the brake test.<br>• TRUE: The brake test has been realized successfully.<br>• FALSE: The brake test failed.</td></tr>
+<tr><td><b>RobotAxesWarning</b></td><td><a href="Structures-RobotAxesFlags">RobotAxesFlags</a></td><td align="center"></td><td>Indicates the warning messages availability related to the brake functionality of the robot axes reported by the RC.<br>• TRUE: One or more warning messages are available.<br>• FALSE: No warning message is available.</td></tr>
+<tr><td><b>ExternalAxesWarning</b></td><td><a href="Structures-ExternalAxesFlags">ExternalAxesFlags</a></td><td align="center"></td><td>Indicates the warning messages availability related to the brake functionality of the external robot axis reported by the RC.<br>• TRUE: One or more warning messages are available.<br>• FALSE: No warning message is available.</td></tr>
 </table>
 
 <details><summary>Internal interface</summary>

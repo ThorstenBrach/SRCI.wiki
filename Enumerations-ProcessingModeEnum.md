@@ -4,16 +4,30 @@
 
 [Enumerations](Reference-Enumerations) › [Modes](Enumerations-Group-Mode) · ← [ProcessingMode](Enumerations-ProcessingMode) · [ResistanceForceMode](Enumerations-ResistanceForceMode) →
 
-**Enumeration** of `ProcessingMode`
+**Second name** of the enumeration [ProcessingMode](Enumerations-ProcessingMode)
+
+`ProcessingModeEnum` has the same values as `ProcessingMode`. The library needs it where a parameter has the
+name of its type: in `ProcessingMode : ProcessingMode := ProcessingModeEnum.BUFFERED` the name `ProcessingMode`
+would mean the parameter, not the type. In your program you can use `ProcessingMode` as usual.
 
 ## Values
 
 <table>
 <tr><th width="80">Value</th><th width="300">Name</th><th width="409">Description</th></tr>
+<tr><td>0</td><td><b>BUFFERED</b></td><td>Command is buffered in sequence buffer and executed once</td></tr>
+<tr><td>1</td><td><b>ABORTING</b></td><td>Command is buffered in sequence buffer, aborts and empties previous commands in sequence buffer, and is executed once</td></tr>
+<tr><td>2</td><td><b>PARALLEL</b></td><td>Command is buffered in parallel buffer and executed once</td></tr>
+<tr><td>3</td><td><b>CONTINUOUS</b></td><td>Command is buffered in parallel buffer and executed repeatedly until deliberate deactivation by user</td></tr>
+<tr><td>9</td><td><b>DEACTIVATE</b></td><td>CMD execution is stopped and/or CMD is removed from the buffer</td></tr>
+<tr><td>10</td><td><b>TRIGGER_BUFFERED</b></td><td>Command is buffered in sequence buffer and executed once (Trigger based)</td></tr>
+<tr><td>11</td><td><b>TRIGGER_ABORTING</b></td><td>Command is buffered in sequence buffer, aborts and empties previous commands in sequence buffer, and is executed once (Trigger based)</td></tr>
+<tr><td>12</td><td><b>TRIGGER_ONCE</b></td><td>Command is buffered in parallel buffer and executed once (Trigger based)</td></tr>
+<tr><td>13</td><td><b>TRIGGER_CONTINUOUS</b></td><td>Command is buffered in parallel buffer and executed repeatedly until deliberate deactivation by user (Trigger based)</td></tr>
+<tr><td>14</td><td><b>TRIGGER_MULTIPLE</b></td><td>Command is buffered and executed multiple times when triggered. The CMD remains in the buffer until removed by the user.</td></tr>
 </table>
 
-
+In Python there is only `ProcessingMode`: `from srci.types import ProcessingMode`.
 
 ---
 
-**More in [Modes](Enumerations-Group-Mode):** [AbortingMode](Enumerations-AbortingMode) · [AbortingModeEnum](Enumerations-AbortingModeEnum) · [BlendingMode](Enumerations-BlendingMode) · [CircMode](Enumerations-CircMode) · [CollisionReactionMode](Enumerations-CollisionReactionMode) · [ConnectionMode](Enumerations-ConnectionMode) · [DefinitionMode](Enumerations-DefinitionMode) · [DetectionMode](Enumerations-DetectionMode) · [ErrorTriggerMode](Enumerations-ErrorTriggerMode) · [ExecutionMode](Enumerations-ExecutionMode) · [FrameCalculationMode](Enumerations-FrameCalculationMode) · [FunctionMode](Enumerations-FunctionMode) · [InterpolationMode](Enumerations-InterpolationMode) · [JogMode](Enumerations-JogMode) · [LimitMode](Enumerations-LimitMode) · [LoadMeasurementMode](Enumerations-LoadMeasurementMode) · [LogonMode](Enumerations-LogonMode) · [MeasuringIoMode](Enumerations-MeasuringIoMode) · [MeasuringUnitMode](Enumerations-MeasuringUnitMode) · [OperationMode](Enumerations-OperationMode) · [OrientationMode](Enumerations-OrientationMode) · [OriMode](Enumerations-OriMode) · [ProcessingMode](Enumerations-ProcessingMode) · **ProcessingModeEnum** · [ResistanceForceMode](Enumerations-ResistanceForceMode) · [ReturnMode](Enumerations-ReturnMode) · [SensorConnectionMode](Enumerations-SensorConnectionMode) · [SingularityAvoidanceMode](Enumerations-SingularityAvoidanceMode) · [SplineMode](Enumerations-SplineMode) · [StepMode](Enumerations-StepMode) · [StopMode](Enumerations-StopMode) · [SyncInMode](Enumerations-SyncInMode) · [SyncMode](Enumerations-SyncMode) · [ThresholdMode](Enumerations-ThresholdMode) · [ToolCalculationMode](Enumerations-ToolCalculationMode) · [TrajectoryMode](Enumerations-TrajectoryMode) · [TransformMode](Enumerations-TransformMode) · [TriggerModeIo](Enumerations-TriggerModeIo) · [TriggerModeLimit](Enumerations-TriggerModeLimit) · [TriggerModeMeasurement](Enumerations-TriggerModeMeasurement) · [TriggerReactionMode](Enumerations-TriggerReactionMode) · [TurnMode](Enumerations-TurnMode) · [WorkAreaReactionMode](Enumerations-WorkAreaReactionMode)
+**More in [Modes](Enumerations-Group-Mode):** [AbortingMode](Enumerations-AbortingMode) · [AbortingModeEnum](Enumerations-AbortingModeEnum) · [BlendingMode](Enumerations-BlendingMode) · [CircMode](Enumerations-CircMode) · [CollisionReactionMode](Enumerations-CollisionReactionMode) · [ConnectionMode](Enumerations-ConnectionMode) · [DefinitionMode](Enumerations-DefinitionMode) · [DetectionMode](Enumerations-DetectionMode) · [ErrorTriggerMode](Enumerations-ErrorTriggerMode) · [ExecutionMode](Enumerations-ExecutionMode) · [FrameCalculationMode](Enumerations-FrameCalculationMode) · [FunctionMode](Enumerations-FunctionMode) · [InterpolationMode](Enumerations-InterpolationMode) · [JogMode](Enumerations-JogMode) · [LimitMode](Enumerations-LimitMode) · [LoadMeasurementMode](Enumerations-LoadMeasurementMode) · [LogonMode](Enumerations-LogonMode) · [MeasuringIoMode](Enumerations-MeasuringIoMode) · [MeasuringUnitMode](Enumerations-MeasuringUnitMode) · [OperationMode](Enumerations-OperationMode) · [OrientationMode](Enumerations-OrientationMode) · [OriMode](Enumerations-OriMode) · [ProcessingMode](Enumerations-ProcessingMode) · **ProcessingModeEnum** · [ResistanceForceMode](Enumerations-ResistanceForceMode) · [ReturnMode](Enumerations-ReturnMode) · [SensorConnectionMode](Enumerations-SensorConnectionMode) · [SingularityAvoidanceMode](Enumerations-SingularityAvoidanceMode) · [SplineMode](Enumerations-SplineMode) · [StepMode](Enumerations-StepMode) · [StopMode](Enumerations-StopMode) · [SyncInMode](Enumerations-SyncInMode) · [SyncMode](Enumerations-SyncMode) · [ThresholdMode](Enumerations-ThresholdMode) · [ToolCalculationMode](Enumerations-ToolCalculationMode) · [TrajectoryMode](Enumerations-TrajectoryMode) · [TransformMode](Enumerations-TransformMode) · [TriggerModeIo](Enumerations-TriggerModeIo) · [TriggerModeLimit](Enumerations-TriggerModeLimit) · [TriggerModeMeasurement](Enumerations-TriggerModeMeasurement) · [TriggerReactionMode](Enumerations-TriggerReactionMode) · [TurnMode](Enumerations-TurnMode) · [TurnModeEnum](Enumerations-TurnModeEnum) · [WorkAreaReactionMode](Enumerations-WorkAreaReactionMode)

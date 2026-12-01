@@ -32,7 +32,7 @@ with {{fb MC_MoveLinearAbsoluteFB}}) to get a defined start.
 **Behavior over time:** `CommandBuffered` – `Active` – `Done`, like every motion block.
 `OutCmd.ActualIndex` shows the active segment of the spline, `Progress` [%] and `RemainingDistance`
 [mm] how far the motion has come. If the spline is deleted while it runs, the block ends with an
-error. A new rising edge of `Execute` while the block is `Busy` is ignored (finding F113, open).
+error. A new rising edge of `Execute` while the block is `Busy` is ignored (this is intended: every command gets exactly one answer).
 
 <!-- parameters -->
 

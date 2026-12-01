@@ -303,25 +303,25 @@
 <tr><td>16#9A09</td><td><b>ERR_CMD_PAYLOAD_LENGTH_INVALID</b></td><td>Server Invalid Command payload length</td></tr>
 <tr><td>16#9A10</td><td><b>ERR_CMD_PAYLOAD_POINTER_INVALID</b></td><td>Server Error: Invalid Command payload pointer (e.g., Out of bounds)</td></tr>
 <tr><td>16#9A14</td><td><b>ERR_EXEC_MODE_CHANGE_ILLEGAL</b></td><td>Server Illegal Execution Mode change</td></tr>
-<tr><td>16#8D52</td><td><b>ERR_INVALID_PARAM_EMITTERID_EQUALS_LISTENERID</b></td><td>ST-FIX F75: table 7-1 (missing in the library)</td></tr>
-<tr><td>16#8D53</td><td><b>ERR_INVALID_PARAM_EMITTERID_INCOMPATIBLE_ACTION</b></td><td>ST-FIX F75: table 7-1 (missing in the library)</td></tr>
-<tr><td>16#8D54</td><td><b>ERR_INVALID_PARAM_TRIGGER_MODE_UNKNOWN</b></td><td>ST-FIX F75: table 7-1 (missing in the library)</td></tr>
-<tr><td>16#8D55</td><td><b>ERR_INVALID_PARAM_BIT_INDEX_OUT_OF_RANGE</b></td><td>ST-FIX F75: table 7-1 (missing in the library)</td></tr>
-<tr><td>16#8D56</td><td><b>ERR_INVALID_PARAM_LISTENERID_INCOMPATIBLE_TRIGGER</b></td><td>ST-FIX F75: table 7-1 (missing in the library)</td></tr>
-<tr><td>16#8D57</td><td><b>ERR_INVALID_PARAM_TRIGGER_PARAMETER_OUT_OF_RANGE</b></td><td>ST-FIX F75: table 7-1 (missing in the library)</td></tr>
-<tr><td>16#8D58</td><td><b>ERR_INVALID_PARAM_TRIGGER_START_BEHIND_END</b></td><td>ST-FIX F75: table 7-1 (missing in the library)</td></tr>
-<tr><td>16#8D59</td><td><b>ERR_INVALID_PARAM_TRIGGER_ERROR_MODE_UNKNOWN</b></td><td>ST-FIX F75: table 7-1 (missing in the library)</td></tr>
-<tr><td>16#8D60</td><td><b>ERR_INVALID_PARAM_REACTION_MODE_UNKNOWN</b></td><td>ST-FIX F75: table 7-1 (missing in the library)</td></tr>
-<tr><td>16#8D89</td><td><b>ERR_INVALID_PARAM_LOAD_IX_OUT_OF_RANGE</b></td><td>ST-FIX F75: table 7-1 (missing in the library)</td></tr>
-<tr><td>16#8D90</td><td><b>ERR_INVALID_PARAM_LOAD_IY_OUT_OF_RANGE</b></td><td>ST-FIX F75: table 7-1 (missing in the library)</td></tr>
-<tr><td>16#8D91</td><td><b>ERR_INVALID_PARAM_LOAD_IZ_OUT_OF_RANGE</b></td><td>ST-FIX F75: table 7-1 (missing in the library)</td></tr>
-<tr><td>16#8D92</td><td><b>ERR_INVALID_PARAM_LOAD_RX_OUT_OF_RANGE</b></td><td>ST-FIX F75: table 7-1 (missing in the library)</td></tr>
-<tr><td>16#8D93</td><td><b>ERR_INVALID_PARAM_LOAD_RY_OUT_OF_RANGE</b></td><td>ST-FIX F75: table 7-1 (missing in the library)</td></tr>
-<tr><td>16#8D94</td><td><b>ERR_INVALID_PARAM_LOAD_RZ_OUT_OF_RANGE</b></td><td>ST-FIX F75: table 7-1 (missing in the library)</td></tr>
-<tr><td>16#8D95</td><td><b>ERR_INVALID_PARAM_SERVER_LOG_ID_UNKNOWN</b></td><td>ST-FIX F75: table 7-1 (missing in the library)</td></tr>
-<tr><td>16#8D96</td><td><b>ERR_INVALID_PARAM_SERVER_LOG_START_LINE_UNKNOWN</b></td><td>ST-FIX F75: table 7-1 (missing in the library)</td></tr>
-<tr><td>16#8D97</td><td><b>ERR_INVALID_PARAM_SERVER_LOG_CONTEXT_FILTER_UNKNOWN</b></td><td>ST-FIX F75: table 7-1 (missing in the library)</td></tr>
-<tr><td>16#8D98</td><td><b>ERR_INVALID_PARAM_CIRCMODE_UNKNOWN</b></td><td>ST-FIX F75: table 7-1 (missing in the library)</td></tr>
+<tr><td>16#8D52</td><td><b>ERR_INVALID_PARAM_EMITTERID_EQUALS_LISTENERID</b></td><td></td></tr>
+<tr><td>16#8D53</td><td><b>ERR_INVALID_PARAM_EMITTERID_INCOMPATIBLE_ACTION</b></td><td></td></tr>
+<tr><td>16#8D54</td><td><b>ERR_INVALID_PARAM_TRIGGER_MODE_UNKNOWN</b></td><td></td></tr>
+<tr><td>16#8D55</td><td><b>ERR_INVALID_PARAM_BIT_INDEX_OUT_OF_RANGE</b></td><td></td></tr>
+<tr><td>16#8D56</td><td><b>ERR_INVALID_PARAM_LISTENERID_INCOMPATIBLE_TRIGGER</b></td><td></td></tr>
+<tr><td>16#8D57</td><td><b>ERR_INVALID_PARAM_TRIGGER_PARAMETER_OUT_OF_RANGE</b></td><td></td></tr>
+<tr><td>16#8D58</td><td><b>ERR_INVALID_PARAM_TRIGGER_START_BEHIND_END</b></td><td></td></tr>
+<tr><td>16#8D59</td><td><b>ERR_INVALID_PARAM_TRIGGER_ERROR_MODE_UNKNOWN</b></td><td></td></tr>
+<tr><td>16#8D60</td><td><b>ERR_INVALID_PARAM_REACTION_MODE_UNKNOWN</b></td><td></td></tr>
+<tr><td>16#8D89</td><td><b>ERR_INVALID_PARAM_LOAD_IX_OUT_OF_RANGE</b></td><td></td></tr>
+<tr><td>16#8D90</td><td><b>ERR_INVALID_PARAM_LOAD_IY_OUT_OF_RANGE</b></td><td></td></tr>
+<tr><td>16#8D91</td><td><b>ERR_INVALID_PARAM_LOAD_IZ_OUT_OF_RANGE</b></td><td></td></tr>
+<tr><td>16#8D92</td><td><b>ERR_INVALID_PARAM_LOAD_RX_OUT_OF_RANGE</b></td><td></td></tr>
+<tr><td>16#8D93</td><td><b>ERR_INVALID_PARAM_LOAD_RY_OUT_OF_RANGE</b></td><td></td></tr>
+<tr><td>16#8D94</td><td><b>ERR_INVALID_PARAM_LOAD_RZ_OUT_OF_RANGE</b></td><td></td></tr>
+<tr><td>16#8D95</td><td><b>ERR_INVALID_PARAM_SERVER_LOG_ID_UNKNOWN</b></td><td></td></tr>
+<tr><td>16#8D96</td><td><b>ERR_INVALID_PARAM_SERVER_LOG_START_LINE_UNKNOWN</b></td><td></td></tr>
+<tr><td>16#8D97</td><td><b>ERR_INVALID_PARAM_SERVER_LOG_CONTEXT_FILTER_UNKNOWN</b></td><td></td></tr>
+<tr><td>16#8D98</td><td><b>ERR_INVALID_PARAM_CIRCMODE_UNKNOWN</b></td><td></td></tr>
 </table>
 
 In Python: `from srci.types import RobotLibraryErrorIdEnum`, e.g. `RobotLibraryErrorIdEnum.NO_ERROR`.

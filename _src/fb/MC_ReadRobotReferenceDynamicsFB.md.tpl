@@ -18,7 +18,8 @@ Cartesian path motions; for joint motions the robot uses the maximum of each axi
 at 250 mm/s (before the speed override).
 
 The figure shows the whole chain from the rate of a motion block to the speed of the robot, which
-block sets which step, and what the start values 0.0 of the write blocks do (F126):
+block sets which step, and what the values -1 (do not change) and 0 (minimal value) do in the
+write blocks:
 
 {{figure fc_dynamics_chain}}
 

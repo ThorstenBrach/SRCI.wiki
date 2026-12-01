@@ -31,7 +31,7 @@ path is free of obstacles: it is not obvious from the start and target alone.
   the robot controller does not report them).
 
 **Behavior over time:** `CommandBuffered` – `Active` – `Done`. A new rising edge of `Execute` while
-the block is still `Busy` is ignored, a changed target is not used (finding F113, open). Wait for
+the block is still `Busy` is ignored, a changed target is not used (this is intended: every command gets exactly one answer). Wait for
 the end or use a second instance.
 
 <!-- parameters -->

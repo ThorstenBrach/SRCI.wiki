@@ -231,6 +231,6 @@ client.execute(move)
 | The robot goes to a point far away from the taught one | moved with another `ToolNo` or `FrameNo` than at teaching | store tool and frame with every position |
 | After moving a fixture all positions are wrong | positions taught in the world frame | teach in a user frame and write only the frame again |
 | A calculated orientation turns the tool the wrong way | the robot uses another rotation convention | teach the orientation, check calculations at low speed |
-| The robot turns a wrist joint by a full turn | `TurnMode` `FREE` or positions from different turns | use `USE_TURN_NUMBER` with taught positions, or `SAME` |
+| The robot turns a wrist joint by a full turn | `TurnMode` `FREE` (the start value) or positions from different turns | use `USE_TURN_NUMBER` with taught positions, or `SAME` |
 | The arm flips its elbow on a short move | `ConfigMode` `FREE` | `SAME`, or `USE_CONFIG` with a taught position |
 | Tool data written, but the TCP is still wrong | the running motion keeps its old values, or the PLC copy overwrote the robot at the next synchronization | check the synchronization mode of the tools |

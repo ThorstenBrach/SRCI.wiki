@@ -253,8 +253,8 @@ and what to do is in [Error IDs](Reference-ErrorIDs).
 
 ## Known limitations
 
-- `WARN_CYCLIC_DATA_DISABLED_STILL_ACTIVE` (`16#7303`) is not reported: when you disable
-  [MC_ReadActualPositionCyclicFB](FunctionBlocks-Read-MC_ReadActualPositionCyclicFB), the robot keeps sending the cyclic data until the next
-  initialization, without a warning (known issue F125, open).
+- When you disable [MC_ReadActualPositionCyclicFB](FunctionBlocks-Read-MC_ReadActualPositionCyclicFB), the robot keeps sending the cyclic data
+  until the next initialization. The block reports this once with
+  `WARN_CYCLIC_DATA_DISABLED_STILL_ACTIVE` (`16#7303`).
 - With `LogLevel` `WARNING` or `ERROR`, block messages of exactly that severity are not stored in
   the message buffer (see the filters above).

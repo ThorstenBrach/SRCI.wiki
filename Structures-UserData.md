@@ -36,7 +36,7 @@
 <tr><td><b>RCFirmwareVersion</b></td><td><a href="Reference-ElementaryDataTypes">STRING(12)</a></td><td align="center"></td><td>Robot firmware version in manufacturer-specific format</td></tr>
 <tr><td><b>RCInterpreterVersion</b></td><td><a href="Structures-VersionStruct">VersionStruct</a></td><td align="center"></td><td>Version of server implementation in format (X.X.X)</td></tr>
 <tr><td><b>RCSRCIVersion</b></td><td><a href="Structures-VersionStruct">VersionStruct</a></td><td align="center"></td><td>Version of SRCI specification on which server implementation is based in format (X.X.X)</td></tr>
-<tr><td><b>AxisJointUsed</b></td><td><a href="Structures-AxisJointUsed">AxisJointUsed</a></td><td align="center"></td><td>TRUE  = Axis used in Robot, FALSE = Axis NOT used. See Table 6-13 for bit assignment.</td></tr>
+<tr><td><b>AxisJointUsed</b></td><td><a href="Structures-AxisJointUsed">AxisJointUsed</a></td><td align="center"></td><td>TRUE = Axis used in Robot, FALSE = Axis NOT used. See Table 6-13 for bit assignment.</td></tr>
 <tr><td><b>AxisExternalUsed</b></td><td><a href="Structures-AxisExternalUsed">AxisExternalUsed</a></td><td align="center"></td><td>TRUE = Axis used by Robot, FALSE = Axis NOT used. See Table 6-13 for bit assignment.</td></tr>
 <tr><td><b>AxisJointUnit</b></td><td><a href="Structures-AxisJointUnit">AxisJointUnit</a></td><td align="center"></td><td>TRUE = mm, FALSE = °. See Table 6-13 for bit assignment.</td></tr>
 <tr><td><b>AxisExternalUnit</b></td><td><a href="Structures-AxisExternalUnit">AxisExternalUnit</a></td><td align="center"></td><td>TRUE = mm, FALSE = °. See Table 6-13 for bit assignment.</td></tr>
@@ -56,6 +56,8 @@
 <tr><td><b>ErrorPending</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Shows that an error acknowledgement by the client is necessary. Default: FALSE</td></tr>
 <tr><td><b>RestartInProgress</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE, when RC is restarting. Default: FALSE</td></tr>
 <tr><td><b>BrakeTestRequired</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Signals that a brake test is required in the defined monitoring time (see chapter 6.5.27).</td></tr>
+<tr><td><b>SafeReferencingRequired</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Signals that a safe referencing is required (see chapter 6.5.39).</td></tr>
+<tr><td><b>SafeReferencingRequiredSoon</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>Signals that a safe referencing is required soon (see chapter 6.5.39).</td></tr>
 <tr><td><b>Enabled</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>RA power state. Default: FALSE</td></tr>
 <tr><td><b>Idle</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE, while RA sequence states returns Idle. Default: FALSE</td></tr>
 <tr><td><b>Executing</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>TRUE, while RA sequence states returns Executing. Default: FALSE</td></tr>
@@ -84,7 +86,7 @@
 <tr><td><b>ExtCartesianPosition</b></td><td><a href="Structures-RobotCartesianPositionExt">RobotCartesianPositionExt</a></td><td align="center"></td><td>Cyclically returned, absolute cartesian position of the external axes of the robot in selected coordinate systems (see input parameters ToolNo and FrameNo of function ReadActualPositionCyclic 6.1.6)</td></tr>
 <tr><td><b>JointPosition</b></td><td><a href="Structures-RobotJointPositionShort">RobotJointPositionShort</a></td><td align="center"></td><td>Cyclically returned, absolute position of the robot in Joint position</td></tr>
 <tr><td><b>ExtJointPosition</b></td><td><a href="Structures-RobotJointPositionExt">RobotJointPositionExt</a></td><td align="center"></td><td>Cyclically returned, absolute joint position of the external axes of the robot</td></tr>
-<tr><td><b>RCSupportedFunctions</b></td><td><a href="Structures-RCSupportedFunctions">RCSupportedFunctions</a></td><td align="center"></td><td>TRUE: Function is supported by RC FALSE: Function is not supported by RC See Table 6-14 for bit assignment.</td></tr>
+<tr><td><b>RCSupportedFunctions</b></td><td><a href="Structures-RCSupportedFunctions">RCSupportedFunctions</a></td><td align="center"></td><td>TRUE: Function is supported by RC FALSE: Function is not supported by RC</td></tr>
 </table>
 
 ## Used by

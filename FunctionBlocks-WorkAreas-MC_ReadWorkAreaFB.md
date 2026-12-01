@@ -45,7 +45,7 @@ The names are the same in Structured Text and in Python (`MC_ReadWorkAreaFB().Pa
 <tr><td><b>Name</b></td><td><a href="Reference-ElementaryDataTypes">STRING(80)</a></td><td align="center">M</td><td>User defined command name</td></tr>
 <tr><td><b>ExecMode</b></td><td><a href="Enumerations-ExecutionMode">ExecutionMode</a><br>= <code>PARALLEL</code></td><td align="center"></td><td>Execution Mode</td></tr>
 <tr><td><b>Priority</b></td><td><a href="Enumerations-PriorityLevel">PriorityLevel</a><br>= <code>NORMAL</code></td><td align="center"></td><td>Priority</td></tr>
-<tr><td><b>UpdateSystemData</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a><br>= <code>TRUE</code></td><td align="center"></td><td>ST-FIX F16: FALSE for the internal instances of MC_RobotTaskFB (synchronisation)</td></tr>
+<tr><td><b>UpdateSystemData</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a><br>= <code>TRUE</code></td><td align="center"></td><td>FALSE for the internal instances of MC_RobotTaskFB (synchronisation)</td></tr>
 <tr><td><b>ParCmd</b></td><td><a href="FunctionBlocks-WorkAreas-MC_ReadWorkAreaFB#readworkareaparcmd">ReadWorkAreaParCmd</a></td><td align="center"></td><td>Parameters of the command, see <a href="#readworkareaparcmd">ParCmd</a></td></tr>
 </table>
 

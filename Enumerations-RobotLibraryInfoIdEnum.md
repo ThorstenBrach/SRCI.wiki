@@ -59,8 +59,8 @@
 <tr><td>16#6A13</td><td><b>INFO_EXCESSIVE_LOGGING</b></td><td>Server Excessive logging may degrade system performance.</td></tr>
 <tr><td>16#6C08</td><td><b>INFO_FIRST_MOTION_REDUCED_VELOCITY</b></td><td>Server The first motion is executed with reduced velocity.</td></tr>
 <tr><td>16#8FFF</td><td><b>INFO_INTERNAL_ERROR_DURING_CMD</b></td><td>Server An RC internal error occurred during execution of this command. Check the message log for additional information</td></tr>
-<tr><td>16#6C70</td><td><b>INFO_SERVER_LOG_OLDEST_OVERWRITTEN</b></td><td>ST-FIX F75: table 7-4</td></tr>
-<tr><td>16#6D54</td><td><b>INFO_TRIGGER_PARAMETERS_NOT_USED</b></td><td>ST-FIX F75: table 7-4</td></tr>
+<tr><td>16#6C70</td><td><b>INFO_SERVER_LOG_OLDEST_OVERWRITTEN</b></td><td></td></tr>
+<tr><td>16#6D54</td><td><b>INFO_TRIGGER_PARAMETERS_NOT_USED</b></td><td></td></tr>
 </table>
 
 In Python: `from srci.types import RobotLibraryInfoIdEnum`, e.g. `RobotLibraryInfoIdEnum.NO_INFO`.

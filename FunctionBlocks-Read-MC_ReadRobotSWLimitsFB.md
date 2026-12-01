@@ -51,7 +51,7 @@ The names are the same in Structured Text and in Python (`MC_ReadRobotSWLimitsFB
 <tr><td><b>Name</b></td><td><a href="Reference-ElementaryDataTypes">STRING(80)</a></td><td align="center">M</td><td>User defined command name</td></tr>
 <tr><td><b>ExecMode</b></td><td><a href="Enumerations-ExecutionMode">ExecutionMode</a><br>= <code>PARALLEL</code></td><td align="center"></td><td>Execution Mode</td></tr>
 <tr><td><b>Priority</b></td><td><a href="Enumerations-PriorityLevel">PriorityLevel</a><br>= <code>NORMAL</code></td><td align="center"></td><td>Priority</td></tr>
-<tr><td><b>UpdateSystemData</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a><br>= <code>TRUE</code></td><td align="center"></td><td>ST-FIX F16: FALSE for the internal instances of MC_RobotTaskFB (synchronisation)</td></tr>
+<tr><td><b>UpdateSystemData</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a><br>= <code>TRUE</code></td><td align="center"></td><td>FALSE for the internal instances of MC_RobotTaskFB (synchronisation)</td></tr>
 <tr><td><b>ParCmd</b></td><td><a href="FunctionBlocks-Read-MC_ReadRobotSWLimitsFB#readrobotswlimitsparcmd">ReadRobotSWLimitsParCmd</a></td><td align="center"></td><td>Parameters of the command, see <a href="#readrobotswlimitsparcmd">ParCmd</a></td></tr>
 </table>
 
@@ -93,7 +93,7 @@ The names are the same in Structured Text and in Python (`MC_ReadRobotSWLimitsFB
 <table>
 <tr><th width="180">Name</th><th width="235">Type = default</th><th width="40">M/O</th><th width="307">Description</th></tr>
 <tr><td><b>LimitValues</b></td><td><a href="Structures-SWLimits">SWLimits</a></td><td align="center">M</td><td>DLimits for joints and external axes according to Table 6-197.</td></tr>
-<tr><td><b>DataChanged</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>The limits were changed on the RC since the last synchronization (ST-FIX F32: byte 106 of the response)</td></tr>
+<tr><td><b>DataChanged</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center"></td><td>The limits were changed on the RC since the last synchronization</td></tr>
 </table>
 
 <details><summary>Internal interface</summary>

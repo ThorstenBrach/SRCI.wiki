@@ -94,7 +94,7 @@ The names are the same in Structured Text and in Python (`MC_WriteAnalogOutputFB
 <tr><td><b>Value</b></td><td><a href="Reference-ElementaryDataTypes">REAL</a></td><td align="center">M</td><td>Value of analog output</td></tr>
 <tr><td><b>Unit</b></td><td><a href="Enumerations-UnitType">UnitType</a><br>= <code>VOLT</code>&nbsp;¹</td><td align="center"></td><td>Unit of set Value:</td></tr>
 <tr><td><b>HighPriority</b></td><td><a href="Reference-ElementaryDataTypes">BOOL</a></td><td align="center">M</td><td>Set TRUE to prioritize the execution of this command in the defined target sequence.</td></tr>
-<tr><td><b>ListenerID</b></td><td><a href="Reference-ElementaryDataTypes">SINT</a></td><td align="center">M</td><td>ID of associated trigger function:<br>• 0: No Trigger (default)  No trigger related behavior<br>• &gt;0: Trigger - Start executing when the trigger function with the identical EmitterID is triggered. Always positive. For more information, see chapter 5.5.12 Triggers</td></tr>
+<tr><td><b>ListenerID</b></td><td><a href="Reference-ElementaryDataTypes">SINT</a></td><td align="center">M</td><td>ID of associated trigger function:<br>• 0: No Trigger (default) No trigger related behavior<br>• &gt;0: Trigger - Start executing when the trigger function with the identical EmitterID is triggered. Always positive. For more information, see chapter 5.5.12 Triggers</td></tr>
 </table>
 
 <a id="writeanalogoutputoutcmd"></a>
