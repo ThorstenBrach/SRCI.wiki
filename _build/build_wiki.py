@@ -1291,8 +1291,9 @@ def check_links(root: Path) -> list[str]:
 
 
 # The wiki is public: no internal finding numbers, fix markers, private test suites or repositories.
+# The vendor names are written with a character class so that this file does not contain them itself.
 INTERNAL = re.compile(
-    r"ST-FIX|(?<![#\w])F\d{2,3}\b(?![-\d])|Siemens|Simatic|SRCI_INTERNAL|SRCI_CLIENT_PY_DEV|SRCI_CLIENT_PLC_DEV"
+    r"ST-FIX|(?<![#\w])F\d{2,3}\b(?![-\d])|Si[e]mens|Si[m]atic|SRCI_INTERNAL|SRCI_CLIENT_PY_DEV|SRCI_CLIENT_PLC_DEV"
     r"|SRCI[-_]SDK[-_]Private|srci_sdk_sim|SRCI_TEST_CASES|SRCI_ROBOT_ACCEPTANCE|SDK-[A-Z]{2,4}-\d{3}"
 )
 
