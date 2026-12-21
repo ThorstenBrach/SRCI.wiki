@@ -37,7 +37,7 @@ or parameters only for a certain user level – for example writing system param
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_UserLoginFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_UserLoginFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -173,6 +173,17 @@ login.ParCmd.Mode = LogonMode.USERNAME_AND_PASSWORD
 login.ParCmd.Username, login.ParCmd.Password = "service", password
 client.execute(login)
 login.ParCmd.Password = ""
+```
+
+### C++
+
+```cpp
+MC_UserLoginFB login;
+login.ParCmd.Mode = LogonMode::USERNAME_AND_PASSWORD;
+login.ParCmd.Username = "service";
+login.ParCmd.Password = password;
+client.execute(login);
+login.ParCmd.Password = "";
 ```
 
 ## See also

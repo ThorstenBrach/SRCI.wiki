@@ -19,7 +19,7 @@ would mean the parameter, not the type. In your program you can use `TurnMode` a
 <tr><td>2</td><td><b>FREE</b></td><td>TurnNumber in position is not used but the Robot is free to change TurnNumber</td></tr>
 </table>
 
-In Python there is only `TurnMode`: `from srci.types import TurnMode`.
+In Python and C++ there is only `TurnMode`: `from srci.types import TurnMode` or `srci::TurnMode`.
 
 ---
 

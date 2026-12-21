@@ -341,6 +341,37 @@ except CommandError as e:
 Enable blocks are started with `client.enable(block)` (returns when `Enabled`) and ended with
 `client.disable(block)`.
 
+## The same in C++
+
+The C++ client works like the Python client; `SrciClient` does the edge handling in the background
+thread:
+
+```cpp
+auto& move = client.create<MC_MoveLinearAbsoluteFB>();   // belongs to the client
+move.ParCmd.Position = target;
+
+client.execute(move);                     // rising edge, wait for Done, falling edge
+// or, without waiting:
+client.start(move);                       // rising edge only - the next motion can follow
+client.wait_done(move);                   // wait for Done (throws on Error), then falling edge
+```
+
+`execute` and `wait_done` throw `CommandError` if the block ends with `Error` or `CommandAborted`,
+and `WaitTimeoutError` after the timeout (second argument, in seconds):
+
+```cpp
+try {
+    client.execute(move, 60.0);
+} catch (const CommandError& e) {
+    std::printf("%s failed: ErrorID 16#%04X\n", e.block.c_str(), unsigned(e.error_id));
+}
+```
+
+Enable blocks are started with `client.enable(block)` and ended with `client.disable(block)`. A block
+that keeps running (`start`, `enable`) must stay alive – create it with `client.create<FB>()` – and
+is read and changed in `client.call(...)`, see
+[Getting started: C++](GettingStarted-Cpp#4-two-rules-for-the-background-thread).
+
 ## Typical mistakes
 
 | Symptom | Cause | Remedy |

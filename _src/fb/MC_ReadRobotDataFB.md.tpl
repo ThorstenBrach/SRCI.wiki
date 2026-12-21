@@ -46,6 +46,14 @@ print(rd.RCManufacturer, rd.RobotID, rd.InterpreterCycleTime)
 print("jog supported:", rd.RCSupportedFunctions.GroupJog)
 ```
 
+### C++
+
+```cpp
+const auto& rd = client.program().axes_group.State.RobotData;
+std::printf("%s, cycle time %d\n", rd.RCManufacturer.c_str(), int(rd.InterpreterCycleTime));
+std::printf("jog supported: %s\n", rd.RCSupportedFunctions.GroupJog ? "yes" : "no");
+```
+
 ## See also
 
 {{fb MC_RobotTaskFB}} · {{fb MC_ExchangeConfigurationFB}} · [Profiles](Concepts-Profiles) · [RobotTask and initialization](Concepts-RobotTask#the-start-up-sequence)

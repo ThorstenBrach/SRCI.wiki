@@ -44,7 +44,7 @@ the same buffer; see [Diagnostics](Concepts-Diagnostics#the-message-buffer).
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_ReadMessagesFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_ReadMessagesFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -152,6 +152,19 @@ END_FOR
 log = client.program.axes_group.MessageLog
 for msg in log.Messages[:log.MessagesEntries]:              # newest first
     print(msg.Severity.name, hex(msg.MessageCode), msg.MessageText)
+```
+
+### C++
+
+```cpp
+client.call([&] {
+    const auto& log = client.program().axes_group.MessageLog;
+    for (int i = 0; i < log.MessagesEntries; ++i) {             // newest first
+        const AlarmMessage& msg = log.Messages[i];
+        std::printf("%s 16#%08X %s\n", SEVERITY_TO_STRING(msg.Severity, false).c_str(), unsigned(msg.MessageCode),
+                    msg.MessageText.c_str());
+    }
+});
 ```
 
 ## See also

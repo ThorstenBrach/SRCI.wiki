@@ -16,7 +16,7 @@
 <tr><td>3</td><td><b>AUTOMATIC</b></td><td>Server or client data will be overwritten immediately by changed data</td></tr>
 </table>
 
-In Python: `from srci.types import SyncDirection`, e.g. `SyncDirection.NO_SYNC`.
+In Python: `from srci.types import SyncDirection`, e.g. `SyncDirection.NO_SYNC`. In C++: `srci::SyncDirection` (`srci/enums.hpp`), e.g. `SyncDirection::NO_SYNC`.
 
 ---
 

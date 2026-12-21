@@ -15,7 +15,7 @@
 <tr><td>2</td><td><b>FREE</b></td><td>TurnNumber in position is not used but the Robot is free to change TurnNumber</td></tr>
 </table>
 
-In Python: `from srci.types import TurnMode`, e.g. `TurnMode.USE_TURN_NUMBER`.
+In Python: `from srci.types import TurnMode`, e.g. `TurnMode.USE_TURN_NUMBER`. In C++: `srci::TurnMode` (`srci/enums.hpp`), e.g. `TurnMode::USE_TURN_NUMBER`.
 
 ---
 

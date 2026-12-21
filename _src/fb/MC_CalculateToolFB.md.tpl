@@ -66,6 +66,21 @@ wr.ParCmd.ToolNo, wr.ParCmd.ToolData = 1, out.ToolData
 client.execute(wr)
 ```
 
+### C++
+
+```cpp
+MC_CalculateToolFB calc;
+calc.ParCmd.Mode = ToolCalculationMode::FOUR_POINT_METHOD;
+for (int i = 0; i < 4; ++i) calc.ParCmd.PositionsArray[i] = taught[i];
+const auto& out = client.execute(calc).OutCmd;
+std::printf("%.2f mm, mean error %.2f\n", out.ToolData.Z, out.TCPMeanError);
+
+MC_WriteToolDataFB wr;
+wr.ParCmd.ToolNo = 1;
+wr.ParCmd.ToolData = out.ToolData;
+client.execute(wr);
+```
+
 ## See also
 
 {{fb MC_WriteToolDataFB}} · {{fb MC_CalculateFrameFB}} · [Positions and coordinate systems](Concepts-PositionsAndFrames)

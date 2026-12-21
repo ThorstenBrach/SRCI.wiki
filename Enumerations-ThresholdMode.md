@@ -14,7 +14,7 @@
 <tr><td>1</td><td><b>MANUAL</b></td><td>Manual (according to LimitAxis)</td></tr>
 </table>
 
-In Python: `from srci.types import ThresholdMode`, e.g. `ThresholdMode.AUTOMATIC`.
+In Python: `from srci.types import ThresholdMode`, e.g. `ThresholdMode.AUTOMATIC`. In C++: `srci::ThresholdMode` (`srci/enums.hpp`), e.g. `ThresholdMode::AUTOMATIC`.
 
 ---
 

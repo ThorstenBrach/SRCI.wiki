@@ -53,7 +53,7 @@ Points to watch:
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_SetTriggerMotionFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_SetTriggerMotionFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -229,6 +229,19 @@ trig.ParCmd.TriggerMode_2 = TriggerCondition.TARGET_POSITION_DISTANCE_ABSOLUTE
 trig.ParCmd.TriggerParameter_2 = 20.0          # 20 mm before the target
 trig.ParCmd.EmitterID[0] = 8                   # starts the action with ListenerID 8
 client.start(trig)
+```
+
+### C++
+
+```cpp
+auto& trig = client.create<MC_SetTriggerMotionFB>();
+trig.ParCmd.ListenerID = 3;                    // the motion has EmitterID[0] = 3
+trig.ParCmd.TriggerMode_1 = TriggerCondition::START_POSITION_DISTANCE_PERCENT;
+trig.ParCmd.TriggerParameter_1 = 30.0F;
+trig.ParCmd.TriggerMode_2 = TriggerCondition::TARGET_POSITION_DISTANCE_ABSOLUTE;
+trig.ParCmd.TriggerParameter_2 = 20.0F;        // 20 mm before the target
+trig.ParCmd.EmitterID[0] = 8;                  // starts the action with ListenerID 8
+client.start(trig);
 ```
 
 ## See also

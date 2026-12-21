@@ -56,6 +56,19 @@ if client.execute(wr).OutCmd.RestartRequested:
     print("restart the robot controller to apply")
 ```
 
+### C++
+
+```cpp
+MC_ReadRobotSWLimitsFB rd;
+SWLimits limits = client.execute(rd).OutCmd.LimitValues;
+limits.J1UpperLimit = 120.0F;
+MC_WriteRobotSWLimitsFB wr;
+wr.ParCmd.LimitValues = limits;
+if (client.execute(wr).OutCmd.RestartRequested) {
+    std::printf("restart the robot controller to apply\n");
+}
+```
+
 ## See also
 
 {{fb MC_ReadRobotSWLimitsFB}} · {{fb MC_RestartControllerFB}} · {{fb MC_WriteWorkAreaFB}}

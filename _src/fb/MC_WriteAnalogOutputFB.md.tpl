@@ -48,6 +48,16 @@ aout.ParCmd.Index, aout.ParCmd.Value, aout.ParCmd.Unit = 1, 4.5, UnitType.VOLT
 client.execute(aout)
 ```
 
+### C++
+
+```cpp
+MC_WriteAnalogOutputFB aout;
+aout.ParCmd.Index = 1;
+aout.ParCmd.Value = 4.5F;
+aout.ParCmd.Unit = UnitType::VOLT;
+client.execute(aout);
+```
+
 ## See also
 
 {{fb MC_ReadAnalogOutputFB}} · {{fb MC_ReadAnalogInputFB}} · [Triggers](Concepts-Triggers)

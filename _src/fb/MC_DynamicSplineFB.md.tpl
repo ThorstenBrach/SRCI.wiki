@@ -61,6 +61,22 @@ client.run_until(lambda: dyn.OutCmd.TrajectoryCompleted, timeout=120.0)
 client.disable(dyn)
 ```
 
+### C++
+
+```cpp
+auto& dyn = client.create<MC_DynamicSplineFB>();
+dyn.ParCmd.StartPosition = 3;
+int i = 1;
+for (const RobotCartesianPosition& pos : first_points) {
+    auto& p = dyn.ParCmd.SplineData[i++];
+    p.Position = pos;
+    p.VelocityRate = p.AccelerationRate = p.DecelerationRate = p.JerkRate = -1.0F;
+}
+client.enable(dyn);
+client.run_until([&] { return dyn.OutCmd.TrajectoryCompleted; }, 120.0);
+client.disable(dyn);
+```
+
 ## See also
 
 {{fb MC_CreateSplineFB}} · {{fb MC_MoveSplineFB}}

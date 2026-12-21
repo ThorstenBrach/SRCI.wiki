@@ -32,7 +32,7 @@ at once; `BUFFERED` / `ABORTING` with `PRIMARY_SEQUENCE` or `SECONDARY_SEQUENCE`
 after the motions before it – useful when a tool change happens inside a buffered program. Other
 modes are refused.
 
-**PLC copy:** when the robot has accepted the tool, the block also updates the PLC copy (`ToolData[n]` of the {{fb MC_RobotTaskFB}}, in Python `client.program.tools[n]`), so PLC and robot stay in step. A refused write leaves the PLC copy unchanged. How the copy is compared with the robot at the start-up and later is set with the synchronization modes, see [RobotTask and initialization](Concepts-RobotTask#synchronization-of-data).
+**PLC copy:** when the robot has accepted the tool, the block also updates the PLC copy (`ToolData[n]` of the {{fb MC_RobotTaskFB}}, in Python `client.program.tools[n]`, in C++ `client.program().tools[n]`), so PLC and robot stay in step. A refused write leaves the PLC copy unchanged. How the copy is compared with the robot at the start-up and later is set with the synchronization modes, see [RobotTask and initialization](Concepts-RobotTask#synchronization-of-data).
 
 How a read (also with `-1`) and a write keep the PLC copy in step – shown for tools; frames and
 loads work the same way:
@@ -60,6 +60,17 @@ d.X, d.Y, d.Z = 0.0, 0.0, 150.0        # TCP 150 mm in front of the flange
 d.Rx, d.Ry, d.Rz = 0.0, 0.0, 0.0
 d.LoadNo = 1                            # load data of the gripper
 client.execute(block)
+```
+
+### C++
+
+```cpp
+MC_WriteToolDataFB block;
+block.ParCmd.ToolNo = 1;
+auto& d = block.ParCmd.ToolData;
+d.Z = 150.0F;             // TCP 150 mm in front of the flange, everything else stays 0
+d.LoadNo = 1;             // load data of the gripper
+client.execute(block);
 ```
 
 ## See also

@@ -59,7 +59,7 @@ Points to watch:
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_SetTriggerRegisterFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_SetTriggerRegisterFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -232,6 +232,17 @@ trig.ParCmd.TriggerMode = TriggerModeIo.DIGITAL_INPUT_RISING_EDGE
 trig.ParCmd.Index, trig.ParCmd.BitIndex = 1, 2
 trig.ParCmd.EmitterID = 7          # starts all actions with ListenerID 7
 client.start(trig)
+```
+
+### C++
+
+```cpp
+auto& trig = client.create<MC_SetTriggerRegisterFB>();
+trig.ParCmd.TriggerMode = TriggerModeIo::DIGITAL_INPUT_RISING_EDGE;
+trig.ParCmd.Index = 1;
+trig.ParCmd.BitIndex = 2;
+trig.ParCmd.EmitterID = 7;         // starts all actions with ListenerID 7
+client.start(trig);
 ```
 
 ## See also

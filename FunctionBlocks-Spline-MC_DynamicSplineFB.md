@@ -48,7 +48,7 @@ measurement of the part, or from a contour that is streamed in pieces.
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_DynamicSplineFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_DynamicSplineFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -227,6 +227,22 @@ for i, pos in enumerate(first_points, start=1):
 client.enable(dyn)
 client.run_until(lambda: dyn.OutCmd.TrajectoryCompleted, timeout=120.0)
 client.disable(dyn)
+```
+
+### C++
+
+```cpp
+auto& dyn = client.create<MC_DynamicSplineFB>();
+dyn.ParCmd.StartPosition = 3;
+int i = 1;
+for (const RobotCartesianPosition& pos : first_points) {
+    auto& p = dyn.ParCmd.SplineData[i++];
+    p.Position = pos;
+    p.VelocityRate = p.AccelerationRate = p.DecelerationRate = p.JerkRate = -1.0F;
+}
+client.enable(dyn);
+client.run_until([&] { return dyn.OutCmd.TrajectoryCompleted; }, 120.0);
+client.disable(dyn);
 ```
 
 ## See also

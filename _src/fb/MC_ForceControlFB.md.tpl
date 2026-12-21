@@ -69,6 +69,17 @@ client.enable(force)
 client.disable(force)
 ```
 
+### C++
+
+```cpp
+auto& force = client.create<MC_ForceControlFB>();
+force.ParCmd.TargetValue[2] = 20.0F;          // 20 N along Z of the tool
+force.ParCmd.CompliantAxes = 0b000100;
+client.enable(force);
+// ... motion with Manipulation = true ...
+client.disable(force);
+```
+
 ## See also
 
 {{fb MC_ForceLimitFB}} · {{fb MC_ReadActualForceFB}}

@@ -15,7 +15,7 @@
 <tr><td>2</td><td><b>POSITIVE_START_STOP</b></td><td>2: Starts and stops the measurement with the positive trigger event when the trigger function with the identical EmitterID is activated.</td></tr>
 </table>
 
-In Python: `from srci.types import TriggerModeMeasurement`, e.g. `TriggerModeMeasurement.NO_TRIGGER`.
+In Python: `from srci.types import TriggerModeMeasurement`, e.g. `TriggerModeMeasurement.NO_TRIGGER`. In C++: `srci::TriggerModeMeasurement` (`srci/enums.hpp`), e.g. `TriggerModeMeasurement::NO_TRIGGER`.
 
 ---
 

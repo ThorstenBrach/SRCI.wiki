@@ -44,7 +44,7 @@ the command; some robots still do not support them and answer with an error (see
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_CreateServerLogFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_CreateServerLogFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -198,6 +198,13 @@ END_CASE
 from srci.fb import MC_CreateServerLogFB
 
 log_id = client.execute(MC_CreateServerLogFB()).OutCmd.ServerLogID
+```
+
+### C++
+
+```cpp
+MC_CreateServerLogFB create;
+const auto log_id = client.execute(create).OutCmd.ServerLogID;
 ```
 
 ## See also

@@ -58,6 +58,15 @@ react.ParCmd.ListenerID = 3       # e.g. the EmitterID of a SetTriggerLimit
 client.start(react)
 ```
 
+### C++
+
+```cpp
+auto& react = client.create<MC_ReactAtTriggerFB>();
+react.ParCmd.ReactionMode = TriggerReactionMode::GROUP_STOP;
+react.ParCmd.ListenerID = 3;      // e.g. the EmitterID of a SetTriggerLimit
+client.start(react);
+```
+
 ## See also
 
 {{fb MC_SetTriggerLimitFB}} · {{fb MC_GroupStopFB}} · [Triggers](Concepts-Triggers)

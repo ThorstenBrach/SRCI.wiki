@@ -39,6 +39,18 @@ client.disable(free)
 taught = client.execute(MC_ReadActualPositionFB()).OutCmd
 ```
 
+### C++
+
+```cpp
+auto& free_drive = client.create<MC_FreeDriveFB>();
+client.enable(free_drive);   // T1 External, enabling switch pressed
+std::printf("guide the robot, then press Enter\n");
+std::cin.get();
+client.disable(free_drive);
+MC_ReadActualPositionFB read;
+const auto taught = client.execute(read).OutCmd;
+```
+
 ## See also
 
 {{fb MC_GroupJogFB}} · {{fb MC_SoftSwitchTcpFB}} · [Operation modes](Concepts-OperationModes)

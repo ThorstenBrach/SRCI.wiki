@@ -15,7 +15,7 @@
 <tr><td>2</td><td><b>XY_PLANE</b></td><td>x-y-plane</td></tr>
 </table>
 
-In Python: `from srci.types import CircPlane`, e.g. `CircPlane.XZ_PLANE`.
+In Python: `from srci.types import CircPlane`, e.g. `CircPlane.XZ_PLANE`. In C++: `srci::CircPlane` (`srci/enums.hpp`), e.g. `CircPlane::XZ_PLANE`.
 
 ---
 

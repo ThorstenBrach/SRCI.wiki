@@ -57,6 +57,16 @@ conv.ParCmd.FrameNo, conv.ParCmd.TargetFrameNo = 0, 1
 in_table = client.execute(conv).OutCmd.CartesianPositionReturn
 ```
 
+### C++
+
+```cpp
+MC_CalculateCartesianPositionFB conv;
+conv.ParCmd.CartesianPosition = taught;
+conv.ParCmd.FrameNo = 0;
+conv.ParCmd.TargetFrameNo = 1;
+const auto in_table = client.execute(conv).OutCmd.CartesianPositionReturn;
+```
+
 ## See also
 
 {{fb MC_CalculateFrameFB}} · {{fb MC_CalculateForwardKinematicFB}} · [Positions and coordinate systems](Concepts-PositionsAndFrames)

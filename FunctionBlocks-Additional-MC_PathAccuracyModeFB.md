@@ -37,7 +37,7 @@ Other ways to influence the path: blending and lower dynamics in the motion para
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_PathAccuracyModeFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_PathAccuracyModeFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -165,6 +165,15 @@ acc = MC_PathAccuracyModeFB()
 client.enable(acc)
 # ... accurate motions, e.g. the glue path ...
 client.disable(acc)
+```
+
+### C++
+
+```cpp
+auto& acc = client.create<MC_PathAccuracyModeFB>();
+client.enable(acc);
+// ... accurate motions, e.g. the glue path ...
+client.disable(acc);
 ```
 
 ## See also

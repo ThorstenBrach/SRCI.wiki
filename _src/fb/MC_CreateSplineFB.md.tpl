@@ -55,6 +55,21 @@ for i, pos in enumerate(points, start=1):
 client.execute(sp, timeout=30.0)
 ```
 
+### C++
+
+```cpp
+MC_CreateSplineFB sp;
+sp.ParCmd.SplineID = 1;
+sp.ParCmd.Mode = SplineMode::C_SPLINES;
+int i = 1;
+for (const RobotCartesianPosition& pos : points) {
+    auto& p = sp.ParCmd.SplineData[i++];
+    p.Position = pos;
+    p.VelocityRate = p.AccelerationRate = p.DecelerationRate = p.JerkRate = -1.0F;
+}
+client.execute(sp, 30.0);
+```
+
 ## See also
 
 {{fb MC_MoveSplineFB}} · {{fb MC_DeleteSplineFB}} · {{fb MC_DynamicSplineFB}}

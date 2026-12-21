@@ -64,6 +64,19 @@ client.execute(block)
 print(block.OutCmd.DefaultDynamicValues)
 ```
 
+### C++
+
+```cpp
+MC_WriteRobotDefaultDynamicsFB block;
+auto& d = block.ParCmd.DynamicValues;
+d.VelocityRate = 30.0F;       // % - all motions with VelocityRate = -1
+d.AccelerationRate = -1.0F;   // unchanged
+d.DecelerationRate = -1.0F;
+d.JerkRate = -1.0F;
+client.execute(block);
+std::printf("velocity %.1f %%\n", block.OutCmd.DefaultDynamicValues.VelocityRate);
+```
+
 ## See also
 
 {{fb MC_ReadRobotDefaultDynamicsFB}} · {{fb MC_WriteRobotReferenceDynamicsFB}} ·

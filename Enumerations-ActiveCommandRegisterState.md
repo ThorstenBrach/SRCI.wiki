@@ -15,7 +15,7 @@
 <tr><td>2</td><td><b>IS_FINAL</b></td><td>IS_FINAL states are reached on CMD termination. Execution of this Task has been finished and its results can be examined.</td></tr>
 </table>
 
-In Python: `from srci.types import ActiveCommandRegisterState`, e.g. `ActiveCommandRegisterState.IS_FREE`.
+In Python: `from srci.types import ActiveCommandRegisterState`, e.g. `ActiveCommandRegisterState.IS_FREE`. In C++: `srci::ActiveCommandRegisterState` (`srci/enums.hpp`), e.g. `ActiveCommandRegisterState::IS_FREE`.
 
 ---
 

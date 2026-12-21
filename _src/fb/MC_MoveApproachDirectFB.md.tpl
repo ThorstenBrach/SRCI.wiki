@@ -55,6 +55,16 @@ app.ParCmd.VelocityCoefficient = 0.3
 client.execute(app, timeout=60.0)
 ```
 
+### C++
+
+```cpp
+MC_MoveApproachDirectFB app;
+app.ParCmd.TargetPosition = pick;
+app.ParCmd.Offset.Z = -100.0F;
+app.ParCmd.VelocityCoefficient = 0.3F;
+client.execute(app, 60.0);
+```
+
 ## See also
 
 {{fb MC_MoveApproachLinearFB}} · {{fb MC_MoveDepartDirectFB}} · {{fb MC_MovePickPlaceDirectFB}}

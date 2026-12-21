@@ -22,7 +22,7 @@
 <tr><td>15</td><td><b>ERROR</b></td><td>Encountered an error during execution</td></tr>
 </table>
 
-In Python: `from srci.types import CmdMessageState`, e.g. `CmdMessageState.EMPTY`.
+In Python: `from srci.types import CmdMessageState`, e.g. `CmdMessageState.EMPTY`. In C++: `srci::CmdMessageState` (`srci/enums.hpp`), e.g. `CmdMessageState::EMPTY`.
 
 ---
 

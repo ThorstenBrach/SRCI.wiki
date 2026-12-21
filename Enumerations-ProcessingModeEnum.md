@@ -26,7 +26,7 @@ would mean the parameter, not the type. In your program you can use `ProcessingM
 <tr><td>14</td><td><b>TRIGGER_MULTIPLE</b></td><td>Command is buffered and executed multiple times when triggered. The CMD remains in the buffer until removed by the user.</td></tr>
 </table>
 
-In Python there is only `ProcessingMode`: `from srci.types import ProcessingMode`.
+In Python and C++ there is only `ProcessingMode`: `from srci.types import ProcessingMode` or `srci::ProcessingMode`.
 
 ---
 

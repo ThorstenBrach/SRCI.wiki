@@ -28,7 +28,7 @@ The opposite direction is {{fb MC_CalculateForwardKinematicFB}}.
 Behaviour: an Execute block outside the sequence; it runs in parallel to the motions and ends with
 `Done` or `Error` (see [Function block behavior](Concepts-FunctionBlockBehavior)). For a check, take
 the result with `Error` as an answer, not as a fault of the program: in Python use
-`execute(..., check=False)`.
+`execute(..., check=False)`, in C++ `execute(ik, 30.0, false)`.
 
 Points to watch:
 
@@ -60,6 +60,17 @@ ik.ParCmd.CartesianPosition = target
 ik.ParCmd.ToolNo, ik.ParCmd.FrameNo = 1, 1
 result = client.execute(ik, check=False)
 reachable = not result.Error
+```
+
+### C++
+
+```cpp
+MC_CalculateInverseKinematicFB ik;
+ik.ParCmd.CartesianPosition = target;
+ik.ParCmd.ToolNo = 1;
+ik.ParCmd.FrameNo = 1;
+client.execute(ik, 30.0, false);        // check = false: no exception on Error
+const bool reachable = !ik.Error;
 ```
 
 ## See also

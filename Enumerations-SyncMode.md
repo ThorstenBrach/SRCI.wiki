@@ -16,7 +16,7 @@
 <tr><td>3</td><td><b>AUTOMATIC</b></td><td>Server or client data will be overwritten immediately by changed data</td></tr>
 </table>
 
-In Python: `from srci.types import SyncMode`, e.g. `SyncMode.NO_SYNCHRONIZATION`.
+In Python: `from srci.types import SyncMode`, e.g. `SyncMode.NO_SYNCHRONIZATION`. In C++: `srci::SyncMode` (`srci/enums.hpp`), e.g. `SyncMode::NO_SYNCHRONIZATION`.
 
 ---
 

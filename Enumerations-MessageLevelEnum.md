@@ -20,7 +20,7 @@ would mean the parameter, not the type. In your program you can use `MessageLeve
 <tr><td>28</td><td><b>ERROR</b></td><td>Error messages, Fatal error messages</td></tr>
 </table>
 
-In Python there is only `MessageLevel`: `from srci.types import MessageLevel`.
+In Python and C++ there is only `MessageLevel`: `from srci.types import MessageLevel` or `srci::MessageLevel`.
 
 ---
 

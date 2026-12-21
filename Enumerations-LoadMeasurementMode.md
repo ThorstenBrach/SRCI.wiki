@@ -16,7 +16,7 @@
 <tr><td>3</td><td><b>TWO_POSITIONS</b></td><td>3: Two Positions Use defined positions for the measurement</td></tr>
 </table>
 
-In Python: `from srci.types import LoadMeasurementMode`, e.g. `LoadMeasurementMode.ONE_POSITION`.
+In Python: `from srci.types import LoadMeasurementMode`, e.g. `LoadMeasurementMode.ONE_POSITION`. In C++: `srci::LoadMeasurementMode` (`srci/enums.hpp`), e.g. `LoadMeasurementMode::ONE_POSITION`.
 
 ---
 

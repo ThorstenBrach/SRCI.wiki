@@ -65,6 +65,28 @@ fd.ReferenceFrame = out.ReferenceFrame
 client.execute(wr)
 ```
 
+### C++
+
+```cpp
+MC_CalculateFrameFB calc;
+calc.ParCmd.Origin = p0;
+calc.ParCmd.Position_X = p1;
+calc.ParCmd.Position_XY = p2;
+const auto& out = client.execute(calc).OutCmd;
+
+MC_WriteFrameDataFB wr;
+wr.ParCmd.FrameNo = 3;
+auto& fd = wr.ParCmd.FrameData;
+fd.X = out.Position.X;
+fd.Y = out.Position.Y;
+fd.Z = out.Position.Z;
+fd.Rx = out.Position.Rx;
+fd.Ry = out.Position.Ry;
+fd.Rz = out.Position.Rz;
+fd.ReferenceFrame = out.ReferenceFrame;
+client.execute(wr);
+```
+
 ## See also
 
 {{fb MC_WriteFrameDataFB}} · {{fb MC_CalculateToolFB}} · [Positions and coordinate systems](Concepts-PositionsAndFrames)

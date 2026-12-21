@@ -48,6 +48,13 @@ client.execute(MC_RestartControllerFB())
 client.wait_initialized(timeout=180.0)       # wait until the robot is back
 ```
 
+### C++
+
+```cpp
+client.execute<MC_RestartControllerFB>();
+client.wait_initialized(180.0);             // wait until the robot is back
+```
+
 ## See also
 
 {{fb MC_WriteSystemVariableFB}} · {{fb MC_WriteRobotSWLimitsFB}} ·

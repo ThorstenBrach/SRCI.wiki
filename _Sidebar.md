@@ -3,6 +3,7 @@
 **Getting started**
 
 - [Getting started: CODESYS](GettingStarted-CODESYS)
+- [Getting started: C++](GettingStarted-Cpp)
 - [Getting started: Python](GettingStarted-Python)
 - [Getting started: TwinCAT](GettingStarted-TwinCAT)
 
@@ -557,6 +558,10 @@
 **Python**
 
 - [Python API](Python-API)
+
+**C++**
+
+- [C++ API](Cpp-API)
 
 **Teach pendant (HMI)**
 

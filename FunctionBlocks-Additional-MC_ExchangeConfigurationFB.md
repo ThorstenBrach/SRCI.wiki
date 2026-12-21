@@ -47,7 +47,7 @@ communication errors – leave a margin of several cycles.
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_ExchangeConfigurationFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_ExchangeConfigurationFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -180,6 +180,13 @@ NeedBrakeTest := AxesGroup.State.ConfigurationData.BrakeTestRequired;
 ```python
 cfg = client.program.axes_group.State.ConfigurationData
 print("tools on the robot:", cfg.HighestToolIndex, " ACR entries:", cfg.LengthACR)
+```
+
+### C++
+
+```cpp
+const auto& cfg = client.program().axes_group.State.ConfigurationData;
+std::printf("tools on the robot: %d  ACR entries: %d\n", int(cfg.HighestToolIndex), int(cfg.LengthACR));
 ```
 
 ## See also

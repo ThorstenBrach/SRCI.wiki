@@ -48,7 +48,7 @@ the end or use a second instance.
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_MoveDirectAbsoluteFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_MoveDirectAbsoluteFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -289,6 +289,20 @@ move.ParCmd.Position = target
 move.ParCmd.TurnMode = TurnMode.FREE
 move.ParCmd.VelocityRate = 50.0
 client.execute(move, timeout=60.0)
+```
+
+### C++
+
+```cpp
+MC_ReadActualPositionFB read;
+RobotCartesianPosition target = client.execute(read).OutCmd.ActualCartesianPosition;
+target.Z += 100.0F;
+
+MC_MoveDirectAbsoluteFB move;
+move.ParCmd.Position = target;
+move.ParCmd.TurnMode = TurnMode::FREE;
+move.ParCmd.VelocityRate = 50.0F;
+client.execute(move, 60.0);
 ```
 
 ## Notes

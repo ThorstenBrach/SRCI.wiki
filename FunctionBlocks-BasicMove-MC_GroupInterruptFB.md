@@ -42,7 +42,7 @@ GroupInterrupt is not a safety function. For a safe stop use the safety system o
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_GroupInterruptFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_GroupInterruptFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -160,6 +160,14 @@ from srci.fb import MC_GroupContinueFB, MC_GroupInterruptFB
 client.execute(MC_GroupInterruptFB())    # robot pauses on its path
 # ... e.g. jog away and back with GroupJog / ReturnToPrimary ...
 client.execute(MC_GroupContinueFB())     # the motion is completed
+```
+
+### C++
+
+```cpp
+client.execute<MC_GroupInterruptFB>();   // robot pauses on its path
+// ... e.g. jog away and back with GroupJog / ReturnToPrimary ...
+client.execute<MC_GroupContinueFB>();    // the motion is completed
 ```
 
 ## See also

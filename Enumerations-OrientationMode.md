@@ -16,7 +16,7 @@
 <tr><td>4</td><td><b>PATH</b></td><td>No change of orientation in relation to trajectory</td></tr>
 </table>
 
-In Python: `from srci.types import OrientationMode`, e.g. `OrientationMode.LINEAR_INTERPOLATED`.
+In Python: `from srci.types import OrientationMode`, e.g. `OrientationMode.LINEAR_INTERPOLATED`. In C++: `srci::OrientationMode` (`srci/enums.hpp`), e.g. `OrientationMode::LINEAR_INTERPOLATED`.
 
 ---
 

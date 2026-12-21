@@ -62,6 +62,20 @@ move.ParCmd.VelocityRate = 50.0
 client.execute(move, timeout=60.0)
 ```
 
+### C++
+
+```cpp
+MC_ReadActualPositionFB read;
+RobotCartesianPosition target = client.execute(read).OutCmd.ActualCartesianPosition;
+target.Z += 100.0F;
+
+MC_MoveDirectAbsoluteFB move;
+move.ParCmd.Position = target;
+move.ParCmd.TurnMode = TurnMode::FREE;
+move.ParCmd.VelocityRate = 50.0F;
+client.execute(move, 60.0);
+```
+
 ## Notes
 
 - `TurnMode` starts with *use turn number* in the library; the specification names *free* as the

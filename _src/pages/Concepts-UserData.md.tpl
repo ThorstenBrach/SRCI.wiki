@@ -3,7 +3,8 @@
 `UserData` ({{type UserData}}) is a summary of everything an operator panel or a higher-level
 program usually wants to know about the robot – in one structure, updated by the
 {{fb MC_RobotTaskFB}} in every cycle. Connect a variable of this type to the in-out `UserData` of
-the RobotTask; in Python it is `client.program.user_data`.
+the RobotTask; in Python it is `client.program.user_data`, in C++
+`client.program().user_data`.
 
 | Group | Members (examples) |
 |---|---|
@@ -23,6 +24,14 @@ ud = client.program.user_data
 print(ud.RCManufacturer, ud.OperationMode.name, f"override {ud.ActualOverride} %")
 if ud.ErrorPending:
     print("robot reports an error - see the message log")
+```
+
+```cpp
+client.call([&] {                       // the cycle writes user_data: read it between two cycles
+    const auto& ud = client.program().user_data;
+    std::printf("%s, override %.0f %%\n", ud.RCManufacturer.c_str(), double(ud.ActualOverride));
+    if (ud.ErrorPending) std::printf("robot reports an error - see the message log\n");
+});
 ```
 
 ## Typical uses

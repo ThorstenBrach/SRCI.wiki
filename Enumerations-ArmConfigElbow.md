@@ -19,7 +19,7 @@
 <tr><td>4</td><td><b>UP</b></td><td>Set elbow configuration in position to up</td></tr>
 </table>
 
-In Python: `from srci.types import ArmConfigElbow`, e.g. `ArmConfigElbow.USE_CONFIG`.
+In Python: `from srci.types import ArmConfigElbow`, e.g. `ArmConfigElbow.USE_CONFIG`. In C++: `srci::ArmConfigElbow` (`srci/enums.hpp`), e.g. `ArmConfigElbow::USE_CONFIG`.
 
 ---
 

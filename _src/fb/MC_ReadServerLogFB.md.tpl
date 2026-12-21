@@ -63,6 +63,17 @@ for line in read.LogFile[: read.OutCmd.ReceivedLogLines]:
     print(line)
 ```
 
+### C++
+
+```cpp
+std::vector<STRING<1023>> lines(200);              // must live until the block is done
+MC_ReadServerLogFB read;
+read.ParCmd.ServerLogID = log_id;
+read.LogFile = {lines.data(), 0, 199};
+client.execute(read, 60.0);
+for (unsigned i = 0; i < read.OutCmd.ReceivedLogLines; ++i) std::printf("%s\n", lines[i].c_str());
+```
+
 ## See also
 
 {{fb MC_CreateServerLogFB}} · {{fb MC_ReadMessagesFB}} · [Diagnostics](Concepts-Diagnostics)

@@ -53,7 +53,7 @@
 <tr><td>67</td><td><b>REAL_REGISTER_ENTERING_OR_LEAVING_DEFINED_RANGE_INVERTED</b></td><td>Real Register Entering or Leaving Defined Range (Inverted)</td></tr>
 </table>
 
-In Python: `from srci.types import TriggerModeIo`, e.g. `TriggerModeIo.INVALID`.
+In Python: `from srci.types import TriggerModeIo`, e.g. `TriggerModeIo.INVALID`. In C++: `srci::TriggerModeIo` (`srci/enums.hpp`), e.g. `TriggerModeIo::INVALID`.
 
 ---
 

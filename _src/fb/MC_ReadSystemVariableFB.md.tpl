@@ -57,6 +57,15 @@ out = client.execute(rd).OutCmd
 print(out.DataType[0], bytes(out.Data_0))
 ```
 
+### C++
+
+```cpp
+MC_ReadSystemVariableFB rd;
+rd.ParCmd.ParameterID[0] = my_parameter_id;    // from the list of the specification
+const auto& out = client.execute(rd).OutCmd;
+std::printf("type %d, first byte %02X\n", int(out.DataType[0]), out.Data_0[0]);
+```
+
 ## See also
 
 {{fb MC_WriteSystemVariableFB}} · {{fb MC_ReadRobotDataFB}}

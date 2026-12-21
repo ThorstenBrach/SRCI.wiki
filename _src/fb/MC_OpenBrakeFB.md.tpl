@@ -47,6 +47,16 @@ client.enable(brake)       # brake of J3 open
 client.disable(brake)      # brake closed
 ```
 
+### C++
+
+```cpp
+auto& brake = client.create<MC_OpenBrakeFB>();
+brake.ParCmd.RobotAxesBrakeRelease.AxisJ3 = true;
+client.enable(brake);      // brake of J3 open
+// ... move the axis by hand ...
+client.disable(brake);     // brake closed
+```
+
 ## See also
 
 {{fb MC_BrakeTestFB}} · {{fb MC_EnableRobotFB}} · [Operation modes](Concepts-OperationModes)

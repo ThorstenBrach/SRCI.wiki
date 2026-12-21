@@ -50,7 +50,7 @@ write blocks:
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_WriteRobotReferenceDynamicsFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_WriteRobotReferenceDynamicsFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -185,6 +185,19 @@ d.DecelerationReference = -1.0     # not changed
 d.JerkReference = -1.0
 client.execute(block)
 print(block.OutCmd.ReferenceDynamicValues)
+```
+
+### C++
+
+```cpp
+MC_WriteRobotReferenceDynamicsFB block;
+auto& d = block.ParCmd.DynamicValues;
+d.VelocityReference = 500.0F;        // mm/s at 100 %
+d.AccelerationReference = 2000.0F;   // mm/s^2
+d.DecelerationReference = -1.0F;     // not changed
+d.JerkReference = -1.0F;
+client.execute(block);
+std::printf("%.1f mm/s\n", block.OutCmd.ReferenceDynamicValues.VelocityReference);
 ```
 
 ## See also

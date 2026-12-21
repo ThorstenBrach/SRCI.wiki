@@ -48,6 +48,15 @@ stop.ParCmd.StopMode, stop.ParCmd.TargetID = StopMode.STOP_JOB_ID, 12    # all r
 client.execute(stop)
 ```
 
+### C++
+
+```cpp
+MC_StopSubprogramFB stop;
+stop.ParCmd.StopMode = StopMode::STOP_JOB_ID;
+stop.ParCmd.TargetID = 12;                    // all runs of JobID 12
+client.execute(stop);
+```
+
 ## See also
 
 {{fb MC_CallSubprogramFB}} · [Sequences](Concepts-Sequences)

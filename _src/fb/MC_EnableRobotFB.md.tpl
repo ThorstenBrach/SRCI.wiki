@@ -124,6 +124,22 @@ enable.ParCmd.HoldToRun = True             # sent to the robot as a parameter up
 enable.ParCmd.ManualStep = True            # rising edge: next motion
 ```
 
+### C++
+
+```cpp
+client.execute<MC_GroupResetFB>();                      // acknowledge what is pending
+auto& enable = client.create<MC_EnableRobotFB>();
+client.enable(enable);                                  // returns when Enabled (throws on Error)
+// ... motions ...
+client.disable(enable);                                 // drives off
+
+// T1 External: release the buffered motions one by one
+enable.ParCmd.StepMode = StepMode::EXACT_STOP;
+client.enable(enable);
+client.call([&] { enable.ParCmd.HoldToRun = true; });   // sent to the robot as a parameter update
+client.call([&] { enable.ParCmd.ManualStep = true; });  // rising edge: next motion
+```
+
 ## See also
 
 [States](Concepts-States) · [Operation modes](Concepts-OperationModes) · {{fb MC_GroupResetFB}} ·

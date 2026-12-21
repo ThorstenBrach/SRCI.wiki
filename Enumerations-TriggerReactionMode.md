@@ -17,7 +17,7 @@
 <tr><td>4</td><td><b>STOP_ACTUAL_MOTION_COMMAND</b></td><td>Stop actual motion command: Robot movement is paused. Movement can be continued by the next motion command.</td></tr>
 </table>
 
-In Python: `from srci.types import TriggerReactionMode`, e.g. `TriggerReactionMode.NO_REACTION`.
+In Python: `from srci.types import TriggerReactionMode`, e.g. `TriggerReactionMode.NO_REACTION`. In C++: `srci::TriggerReactionMode` (`srci/enums.hpp`), e.g. `TriggerReactionMode::NO_REACTION`.
 
 ---
 

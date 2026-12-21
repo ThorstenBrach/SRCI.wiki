@@ -14,7 +14,7 @@
 <tr><td>1</td><td><b>MM</b></td><td>Axis unit is in milli meter &#91;mm]</td></tr>
 </table>
 
-In Python: `from srci.types import AxisUnit`, e.g. `AxisUnit.DEG`.
+In Python: `from srci.types import AxisUnit`, e.g. `AxisUnit.DEG`. In C++: `srci::AxisUnit` (`srci/enums.hpp`), e.g. `AxisUnit::DEG`.
 
 ---
 

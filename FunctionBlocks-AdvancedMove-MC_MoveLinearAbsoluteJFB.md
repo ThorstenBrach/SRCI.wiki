@@ -47,7 +47,7 @@ motion or stops with an error. Use [MC_MoveAxesAbsoluteFB](FunctionBlocks-BasicM
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_MoveLinearAbsoluteJFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_MoveLinearAbsoluteJFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -259,6 +259,18 @@ target.J1 += 10.0
 move = MC_MoveLinearAbsoluteJFB()
 move.ParCmd.JointPosition = target
 client.execute(move, timeout=30.0)
+```
+
+### C++
+
+```cpp
+MC_ReadActualPositionFB read;
+RobotJointPosition target = client.execute(read).OutCmd.ActualJointPosition;
+target.J1 += 10.0F;
+
+MC_MoveLinearAbsoluteJFB move;
+move.ParCmd.JointPosition = target;
+client.execute(move, 30.0);
 ```
 
 ## See also

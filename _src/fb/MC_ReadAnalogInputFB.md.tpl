@@ -46,6 +46,15 @@ out = client.execute(ain).OutCmd
 print(out.Value, out.Unit.name)
 ```
 
+### C++
+
+```cpp
+MC_ReadAnalogInputFB ain;
+ain.ParCmd.Index = 1;
+const auto& out = client.execute(ain).OutCmd;
+std::printf("%.3f%s\n", out.Value, out.Unit == UnitType::VOLT ? " V" : "");
+```
+
 ## See also
 
 {{fb MC_ReadAnalogOutputFB}} · {{fb MC_WriteAnalogOutputFB}} · {{fb MC_ReadDigitalInputsFB}} · {{fb MC_SetTriggerRegisterFB}}

@@ -14,7 +14,7 @@
 <tr><td>1</td><td><b>Direct_interpolation</b></td><td>Direct interpolation (PTP)</td></tr>
 </table>
 
-In Python: `from srci.types import InterpolationMode`, e.g. `InterpolationMode.Linear_interpolation`.
+In Python: `from srci.types import InterpolationMode`, e.g. `InterpolationMode.Linear_interpolation`. In C++: `srci::InterpolationMode` (`srci/enums.hpp`), e.g. `InterpolationMode::Linear_interpolation`.
 
 ---
 

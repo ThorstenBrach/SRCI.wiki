@@ -44,7 +44,7 @@ controller; `Done` comes after the last point. This takes a few cycles per point
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_CreateSplineFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_CreateSplineFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -180,6 +180,21 @@ for i, pos in enumerate(points, start=1):
     p.Position = pos
     p.VelocityRate = p.AccelerationRate = p.DecelerationRate = p.JerkRate = -1.0
 client.execute(sp, timeout=30.0)
+```
+
+### C++
+
+```cpp
+MC_CreateSplineFB sp;
+sp.ParCmd.SplineID = 1;
+sp.ParCmd.Mode = SplineMode::C_SPLINES;
+int i = 1;
+for (const RobotCartesianPosition& pos : points) {
+    auto& p = sp.ParCmd.SplineData[i++];
+    p.Position = pos;
+    p.VelocityRate = p.AccelerationRate = p.DecelerationRate = p.JerkRate = -1.0F;
+}
+client.execute(sp, 30.0);
 ```
 
 ## See also

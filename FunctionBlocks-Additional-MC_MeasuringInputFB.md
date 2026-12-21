@@ -56,7 +56,7 @@ depends on the speed and on how the robot latches the input – measure slowly w
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_MeasuringInputFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_MeasuringInputFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -195,6 +195,21 @@ client.execute(pass_sensor, timeout=60.0)      # motion that carries the part th
 client.wait_done(probe, timeout=5.0)
 m = probe.OutCmd.Measurings
 print("part length:", abs(m[2].MeasuredCartesianPosition.X - m[1].MeasuredCartesianPosition.X), "mm")
+```
+
+### C++
+
+```cpp
+auto& probe = client.create<MC_MeasuringInputFB>();
+probe.ParCmd.MeasuringMode = MeasuringIoMode::MEASUREMENT_AT_TWO_EDGES_BEGIN_WITH_RISING;
+probe.ParCmd.Index = 1;
+probe.ParCmd.BitNumber = 0;
+client.start(probe);                           // armed before the robot moves
+client.execute(pass_sensor, 60.0);             // motion that carries the part through the sensor
+client.wait_done(probe, 5.0);
+const auto& m = probe.OutCmd.Measurings;
+std::printf("part length: %.2f mm\n",
+            std::abs(m[2].MeasuredCartesianPosition.X - m[1].MeasuredCartesianPosition.X));
 ```
 
 ## See also

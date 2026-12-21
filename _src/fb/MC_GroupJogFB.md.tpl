@@ -72,6 +72,21 @@ client.set(jog.ParCmd.Control, Z_J3_Pos=False)
 client.disable(jog)
 ```
 
+### C++
+
+```cpp
+auto& jog = client.create<MC_GroupJogFB>();
+jog.ParCmd.Mode = JogMode::JOG_TOOL;
+jog.ParCmd.IncrementalTranslation = 10.0F;                  // 10 mm per step
+client.enable(jog);
+
+client.call([&] { jog.ParCmd.Control.Z_J3_Pos = true; });   // one step in +Z of the tool
+client.run_until([&] { return jog.OutCmd.DistanceReached; }, 10.0);
+client.call([&] { jog.ParCmd.Control.Z_J3_Pos = false; });
+
+client.disable(jog);
+```
+
 ## Notes
 
 - In T1 the robot limits the TCP speed to 250 mm/s anyway.

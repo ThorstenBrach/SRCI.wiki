@@ -65,6 +65,18 @@ half.ParCmd.EndPoint.X = 100.0
 client.execute(half, timeout=60.0)
 ```
 
+### C++
+
+```cpp
+MC_MoveCircularRelativeFB half;                  // half circle, diameter 100 mm, in the frame
+half.ParCmd.ReferenceType = ReferenceType::FRAME;
+half.ParCmd.CircMode = CircMode::BORDER;
+half.ParCmd.AuxPoint.X = 50.0F;
+half.ParCmd.AuxPoint.Y = 50.0F;
+half.ParCmd.EndPoint.X = 100.0F;
+client.execute(half, 60.0);
+```
+
 ## See also
 
 {{fb MC_MoveCircularAbsoluteFB}} · {{fb MC_MoveCircularCamFB}} · {{fb MC_MoveLinearRelativeFB}}

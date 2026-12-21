@@ -46,6 +46,14 @@ f = client.execute(MC_ReadActualForceFB()).OutCmd.ActualForce
 print(f"Fz = {f[2]:.1f} N")
 ```
 
+### C++
+
+```cpp
+MC_ReadActualForceFB read;
+const auto& f = client.execute(read).OutCmd.ActualForce;
+std::printf("Fz = %.1f N\n", f[2]);
+```
+
 ## See also
 
 {{fb MC_ForceControlFB}} · {{fb MC_ForceLimitFB}} · {{fb MC_SetTriggerLimitFB}}

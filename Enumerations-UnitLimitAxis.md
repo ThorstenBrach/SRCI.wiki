@@ -15,7 +15,7 @@
 <tr><td>2</td><td><b>MILLIAMPERE</b></td><td>Milliampere (mA)</td></tr>
 </table>
 
-In Python: `from srci.types import UnitLimitAxis`, e.g. `UnitLimitAxis.PERCENTAGE`.
+In Python: `from srci.types import UnitLimitAxis`, e.g. `UnitLimitAxis.PERCENTAGE`. In C++: `srci::UnitLimitAxis` (`srci/enums.hpp`), e.g. `UnitLimitAxis::PERCENTAGE`.
 
 ---
 

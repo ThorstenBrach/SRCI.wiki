@@ -13,7 +13,7 @@ it opens the brakes on purpose.
 **Over time:** the test is a command of the sequence like a motion: `AbortingMode` (`BUFFER` or
 `ABORT`) and `SequenceFlag` (default `PRIMARY_SEQUENCE`) apply, `Active` is TRUE while it runs and
 `Done` when all selected axes are tested. It can take a while – give your step chain (and the
-Python `timeout`) enough time. An interrupted or aborted test (`CommandInterrupted`,
+Python and C++ `timeout`) enough time. An interrupted or aborted test (`CommandInterrupted`,
 `CommandAborted`) has no valid result and must be repeated.
 
 **Parameters and results:**
@@ -52,6 +52,19 @@ if client.program.axes_group.State.ConfigurationData.BrakeTestRequired:
         setattr(test.ParCmd.RobotAxesActive, j, True)
     st = client.execute(test, timeout=300.0).OutCmd.RobotAxesStatus
     print("passed" if all(getattr(st, f"AxisJ{i}") for i in range(1, 7)) else "brake failed")
+```
+
+### C++
+
+```cpp
+if (client.program().axes_group.State.ConfigurationData.BrakeTestRequired) {
+    MC_BrakeTestFB test;
+    auto& axes = test.ParCmd.RobotAxesActive;
+    axes.AxisJ1 = axes.AxisJ2 = axes.AxisJ3 = axes.AxisJ4 = axes.AxisJ5 = axes.AxisJ6 = true;
+    const auto& st = client.execute(test, 300.0).OutCmd.RobotAxesStatus;
+    const bool passed = st.AxisJ1 && st.AxisJ2 && st.AxisJ3 && st.AxisJ4 && st.AxisJ5 && st.AxisJ6;
+    std::printf("%s\n", passed ? "passed" : "brake failed");
+}
 ```
 
 ## See also

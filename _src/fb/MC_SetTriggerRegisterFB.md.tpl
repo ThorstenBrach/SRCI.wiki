@@ -69,6 +69,17 @@ trig.ParCmd.EmitterID = 7          # starts all actions with ListenerID 7
 client.start(trig)
 ```
 
+### C++
+
+```cpp
+auto& trig = client.create<MC_SetTriggerRegisterFB>();
+trig.ParCmd.TriggerMode = TriggerModeIo::DIGITAL_INPUT_RISING_EDGE;
+trig.ParCmd.Index = 1;
+trig.ParCmd.BitIndex = 2;
+trig.ParCmd.EmitterID = 7;         // starts all actions with ListenerID 7
+client.start(trig);
+```
+
 ## See also
 
 {{fb MC_ReactAtTriggerFB}} · {{fb MC_WaitForTriggerFB}} · [Triggers](Concepts-Triggers)

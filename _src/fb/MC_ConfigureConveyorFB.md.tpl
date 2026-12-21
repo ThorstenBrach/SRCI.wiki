@@ -62,6 +62,18 @@ cfg.ParCmd.SyncOutLength, cfg.ParCmd.EndDistance = 100.0, 1500.0
 client.execute(cfg)
 ```
 
+### C++
+
+```cpp
+MC_ConfigureConveyorFB cfg;
+cfg.ParCmd.ConveyorNo = 1;
+cfg.ParCmd.StartDistance = 200.0F;
+cfg.ParCmd.SyncInLength = 100.0F;
+cfg.ParCmd.SyncOutLength = 100.0F;
+cfg.ParCmd.EndDistance = 1500.0F;
+client.execute(cfg);
+```
+
 ## See also
 
 {{fb MC_ActivateConveyorTrackingFB}} · {{fb MC_SyncToConveyorFB}} · {{fb MC_CalculateFrameFB}}

@@ -1,7 +1,7 @@
 # Operation modes
 
 The operation mode of the robot controller decides who may move the robot and how fast. SRCI
-works in the **external** modes, in which the PLC (or the Python client) is in control. The local
+works in the **external** modes, in which the PLC (or the Python or C++ client) is in control. The local
 modes belong to the teach pendant of the robot; in them the robot reports its state, but it does
 not execute the motions of the PLC.
 
@@ -215,6 +215,25 @@ client.enable(enable)
 # ... start motions with client.start(...), then:
 enable.ParCmd.HoldToRun = True                  # the robot moves while the enabling switch is pressed
 enable.ParCmd.ManualStep = True                 # rising edge: next motion
+```
+
+C++:
+
+```cpp
+MC_SetOperationModeFB mode;
+mode.ParCmd.OperationMode = OperationMode::T1_EXT;
+client.execute(mode);
+client.run_until([&] { return client.program().user_data.OperationMode == OperationMode::T1_EXT; }, 5.0);
+
+client.execute<MC_GroupResetFB>();              // the mode change switched the drives off
+auto& enable = client.create<MC_EnableRobotFB>();
+enable.ParCmd.StepMode = StepMode::EXACT_STOP;
+client.enable(enable);
+// ... start motions with client.start(...), then:
+client.call([&] {
+    enable.ParCmd.HoldToRun = true;             // the robot moves while the enabling switch is pressed
+    enable.ParCmd.ManualStep = true;            // rising edge: next motion
+});
 ```
 
 ## Typical mistakes

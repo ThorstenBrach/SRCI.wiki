@@ -63,7 +63,7 @@
 <tr><td>16#6D54</td><td><b>INFO_TRIGGER_PARAMETERS_NOT_USED</b></td><td>Trigger parameters not used</td></tr>
 </table>
 
-In Python: `from srci.types import RobotLibraryInfoIdEnum`, e.g. `RobotLibraryInfoIdEnum.NO_INFO`.
+In Python: `from srci.types import RobotLibraryInfoIdEnum`, e.g. `RobotLibraryInfoIdEnum.NO_INFO`. In C++: `srci::RobotLibraryInfoIdEnum` (`srci/enums.hpp`), e.g. `RobotLibraryInfoIdEnum::NO_INFO`.
 
 ---
 

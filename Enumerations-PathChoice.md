@@ -14,7 +14,7 @@
 <tr><td>1</td><td><b>COUNTERCLOCKWISE</b></td><td>Counterclockwise movement of the circular path</td></tr>
 </table>
 
-In Python: `from srci.types import PathChoice`, e.g. `PathChoice.CLOCKWISE`.
+In Python: `from srci.types import PathChoice`, e.g. `PathChoice.CLOCKWISE`. In C++: `srci::PathChoice` (`srci/enums.hpp`), e.g. `PathChoice::CLOCKWISE`.
 
 ---
 

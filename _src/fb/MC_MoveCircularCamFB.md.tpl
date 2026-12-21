@@ -61,6 +61,20 @@ arc.ParCmd.TriggerDistance = 10.0        # ... 10 % before it
 client.execute(arc, timeout=60.0)
 ```
 
+### C++
+
+```cpp
+MC_MoveCircularCamFB arc;
+arc.ParCmd.AuxPoint = middle;
+arc.ParCmd.EndPoint = end;
+arc.ParCmd.Index = 1;
+arc.ParCmd.OutputBitmask = 0b1;
+arc.ParCmd.Value = 0b0;
+arc.ParCmd.RelativePosition = true;      // counted from the end of the arc ...
+arc.ParCmd.TriggerDistance = 10.0F;      // ... 10 % before it
+client.execute(arc, 60.0);
+```
+
 ## See also
 
 {{fb MC_MoveLinearCamFB}} · {{fb MC_MoveDirectCamFB}} · {{fb MC_MoveCircularAbsoluteFB}}

@@ -14,7 +14,7 @@
 <tr><td>1</td><td><b>AFTER_START_UP</b></td><td>Synchronization after startup</td></tr>
 </table>
 
-In Python: `from srci.types import SyncTime`, e.g. `SyncTime.DURING_START_UP`.
+In Python: `from srci.types import SyncTime`, e.g. `SyncTime.DURING_START_UP`. In C++: `srci::SyncTime` (`srci/enums.hpp`), e.g. `SyncTime::DURING_START_UP`.
 
 ---
 

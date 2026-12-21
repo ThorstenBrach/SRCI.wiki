@@ -42,6 +42,20 @@ for index in range(2, out.NumberOfPositions + 1):
     positions.append(client.execute(read).OutCmd.Position)
 ```
 
+### C++
+
+```cpp
+MC_ReadSafeReferencePositionFB read;
+read.ParCmd.Index = 1;
+client.execute(read);
+const int count = read.OutCmd.NumberOfPositions;
+std::vector<RobotJointPosition> positions{read.OutCmd.Position};
+for (int index = 2; index <= count; ++index) {
+    read.ParCmd.Index = static_cast<USINT>(index);
+    positions.push_back(client.execute(read).OutCmd.Position);
+}
+```
+
 ## See also
 
 {{fb MC_SafeReferencingFB}} · {{fb MC_BrakeTestFB}} · [Operation modes and safety](Concepts-OperationModes)

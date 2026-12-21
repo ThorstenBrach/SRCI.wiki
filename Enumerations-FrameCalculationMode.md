@@ -15,7 +15,7 @@
 <tr><td>2</td><td><b>ONE_POINT_METHOD</b></td><td>2: One-Point-method</td></tr>
 </table>
 
-In Python: `from srci.types import FrameCalculationMode`, e.g. `FrameCalculationMode.THREE_POINT_METHOD`.
+In Python: `from srci.types import FrameCalculationMode`, e.g. `FrameCalculationMode.THREE_POINT_METHOD`. In C++: `srci::FrameCalculationMode` (`srci/enums.hpp`), e.g. `FrameCalculationMode::THREE_POINT_METHOD`.
 
 ---
 

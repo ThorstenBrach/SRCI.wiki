@@ -40,7 +40,7 @@ GroupStop is not a safety function. For a safe stop use the safety system of the
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_GroupStopFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_GroupStopFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -157,6 +157,12 @@ END_CASE
 from srci.fb import MC_GroupStopFB
 
 client.execute(MC_GroupStopFB())
+```
+
+### C++
+
+```cpp
+client.execute<MC_GroupStopFB>();
 ```
 
 ## Notes

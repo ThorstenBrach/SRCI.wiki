@@ -30,7 +30,7 @@ The figure shows this sequence with two reference positions:
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_ReadSafeReferencePositionFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_ReadSafeReferencePositionFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -162,6 +162,20 @@ for index in range(2, out.NumberOfPositions + 1):
     read = MC_ReadSafeReferencePositionFB()
     read.ParCmd.Index = index
     positions.append(client.execute(read).OutCmd.Position)
+```
+
+### C++
+
+```cpp
+MC_ReadSafeReferencePositionFB read;
+read.ParCmd.Index = 1;
+client.execute(read);
+const int count = read.OutCmd.NumberOfPositions;
+std::vector<RobotJointPosition> positions{read.OutCmd.Position};
+for (int index = 2; index <= count; ++index) {
+    read.ParCmd.Index = static_cast<USINT>(index);
+    positions.push_back(client.execute(read).OutCmd.Position);
+}
 ```
 
 ## See also

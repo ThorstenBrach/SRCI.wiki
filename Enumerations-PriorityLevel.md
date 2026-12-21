@@ -16,7 +16,7 @@
 <tr><td>4</td><td><b>LOW</b></td><td>priority level is low</td></tr>
 </table>
 
-In Python: `from srci.types import PriorityLevel`, e.g. `PriorityLevel.VERY_HIGH`.
+In Python: `from srci.types import PriorityLevel`, e.g. `PriorityLevel.VERY_HIGH`. In C++: `srci::PriorityLevel` (`srci/enums.hpp`), e.g. `PriorityLevel::VERY_HIGH`.
 
 ---
 

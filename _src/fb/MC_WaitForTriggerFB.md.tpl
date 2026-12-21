@@ -55,6 +55,16 @@ client.start(wait)                 # the robot waits here ...
 client.start(move_on)              # ... until a trigger with EmitterID 7 fires
 ```
 
+### C++
+
+```cpp
+client.start(move_to_station);     // motion blocks prepared before
+auto& wait = client.create<MC_WaitForTriggerFB>();
+wait.ParCmd.ListenerID = 7;
+client.start(wait);                // the robot waits here ...
+client.start(move_on);             // ... until a trigger with EmitterID 7 fires
+```
+
 ## See also
 
 {{fb MC_SetTriggerRegisterFB}} · {{fb MC_WaitTimeFB}} · [Triggers](Concepts-Triggers)

@@ -62,6 +62,17 @@ client.enable(track)
 client.disable(track)
 ```
 
+### C++
+
+```cpp
+auto& track = client.create<MC_ActivateConveyorTrackingFB>();
+track.ParCmd.ConveyorNo = 1;
+track.ParCmd.ConnectionMode = ConnectionMode::RC_CONNECTED;
+client.enable(track);
+// ... parts are tracked ...
+client.disable(track);
+```
+
 ## See also
 
 {{fb MC_ConfigureConveyorFB}} · {{fb MC_RedefineTrackingPosFB}} · {{fb MC_SyncToConveyorFB}}

@@ -41,7 +41,7 @@ interrupted, GroupContinue ends with `Done` at once.
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_GroupContinueFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_GroupContinueFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -172,6 +172,12 @@ END_CASE
 from srci.fb import MC_GroupContinueFB
 
 client.execute(MC_GroupContinueFB())
+```
+
+### C++
+
+```cpp
+client.execute<MC_GroupContinueFB>();
 ```
 
 ## Notes

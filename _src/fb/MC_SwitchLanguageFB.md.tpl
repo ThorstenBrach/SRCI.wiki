@@ -35,6 +35,14 @@ lang.ParCmd.LanguageCode = "en"
 print(client.execute(lang).OutCmd.ActualLanguageCode)
 ```
 
+### C++
+
+```cpp
+MC_SwitchLanguageFB lang;
+lang.ParCmd.LanguageCode = "en";
+std::printf("%s\n", client.execute(lang).OutCmd.ActualLanguageCode.c_str());
+```
+
 ## See also
 
 [Diagnostics](Concepts-Diagnostics) · {{fb MC_ReadMessagesFB}}

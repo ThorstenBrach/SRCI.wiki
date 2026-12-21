@@ -48,6 +48,15 @@ block.ParCmd.Values[0] = 12.5
 client.execute(block)
 ```
 
+### C++
+
+```cpp
+MC_WriteRealsFB block;
+block.ParCmd.Index[0] = 1;
+block.ParCmd.Values[0] = 12.5F;
+client.execute(block);
+```
+
 ## See also
 
 {{fb MC_ReadRealsFB}} · {{fb MC_WriteIntegersFB}} · [Sequences](Concepts-Sequences#where-other-commands-go-processingmode)

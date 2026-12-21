@@ -46,7 +46,7 @@ until the RobotTask is initialized again. The block reports this once with the w
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_ReadActualPositionCyclicFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_ReadActualPositionCyclicFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -221,6 +221,20 @@ pos.ParCmd.ToolNo = pos.ParCmd.FrameNo = -1
 client.enable(pos)
 print(pos.OutCmd.CartesianPosition.X)          # updated in every cycle from now on
 client.disable(pos)
+```
+
+### C++
+
+```cpp
+client.program().ParCfg.Rob.OptionalCyclic.UseCartesianPosition = true;  // before connecting
+client.wait_initialized();
+
+auto& pos = client.create<MC_ReadActualPositionCyclicFB>();
+pos.ParCmd.ReadCartesianPosition = true;
+pos.ParCmd.ToolNo = pos.ParCmd.FrameNo = -1;
+client.enable(pos);
+client.call([&] { std::printf("X = %.1f\n", pos.OutCmd.CartesianPosition.X); });  // new in every cycle
+client.disable(pos);
 ```
 
 ## See also

@@ -41,7 +41,7 @@ with a joint target use [MC_SearchHardStopJFB](FunctionBlocks-SearchHardstop-MC_
 
 **Result:** the block ends with `Done` in both cases. `OutCmd.InClamping` TRUE means: contact found,
 the robot stands at the obstacle. `Done` without `InClamping` means: the target was reached without
-contact. Read the contact position with [MC_ReadActualPositionFB](FunctionBlocks-Read-MC_ReadActualPositionFB) (see the Python example).
+contact. Read the contact position with [MC_ReadActualPositionFB](FunctionBlocks-Read-MC_ReadActualPositionFB) (see the Python and C++ examples).
 
 **Pitfalls:** the search is not possible while force control, force limit, soft switch, collision
 detection or free drive is active. A new rising edge of `Execute` while the block is `Busy` is
@@ -49,7 +49,7 @@ ignored (this is intended: every command gets exactly one answer).
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_SearchHardStopFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_SearchHardStopFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -269,6 +269,20 @@ s.ParCmd.DetectionVector = [20.0] * 6
 client.execute(s, timeout=60.0)
 if s.OutCmd.InClamping:
     print("surface at", client.execute(MC_ReadActualPositionFB()).OutCmd.ActualCartesianPosition.Z)
+```
+
+### C++
+
+```cpp
+MC_SearchHardStopFB s;
+s.ParCmd.Position = below_surface;
+s.ParCmd.DetectionMode = DetectionMode::FORCE;
+s.ParCmd.DetectionVector.fill(20.0F);
+client.execute(s, 60.0);
+if (s.OutCmd.InClamping) {
+    MC_ReadActualPositionFB read;
+    std::printf("surface at %.2f\n", client.execute(read).OutCmd.ActualCartesianPosition.Z);
+}
 ```
 
 ## See also

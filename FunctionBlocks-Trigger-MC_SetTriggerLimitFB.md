@@ -55,7 +55,7 @@ Points to watch:
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_SetTriggerLimitFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_SetTriggerLimitFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -230,6 +230,19 @@ lim.ParCmd.Data_2 = [999999.0] * 12
 lim.ParCmd.Data_1[1], lim.ParCmd.Data_2[1] = 8000.0, 6000.0   # J2: fire above 8 A, reset below 6 A
 lim.ParCmd.EmitterID = 3
 client.start(lim)
+```
+
+### C++
+
+```cpp
+auto& lim = client.create<MC_SetTriggerLimitFB>();
+lim.ParCmd.TriggerMode = TriggerModeLimit::JOINT_CURRENT;
+lim.ParCmd.Data_1.fill(999999.0F);
+lim.ParCmd.Data_2.fill(999999.0F);
+lim.ParCmd.Data_1[1] = 8000.0F;       // J2: fire above 8 A ...
+lim.ParCmd.Data_2[1] = 6000.0F;       // ... reset below 6 A
+lim.ParCmd.EmitterID = 3;
+client.start(lim);
 ```
 
 ## See also

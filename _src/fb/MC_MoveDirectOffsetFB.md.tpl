@@ -49,6 +49,15 @@ above.ParCmd.Offset.Z = -150.0
 client.execute(above, timeout=30.0)
 ```
 
+### C++
+
+```cpp
+MC_MoveDirectOffsetFB above;
+above.ParCmd.ReferencePosition = pick;
+above.ParCmd.Offset.Z = -150.0F;
+client.execute(above, 30.0);
+```
+
 ## See also
 
 {{fb MC_MoveLinearOffsetFB}} · {{fb MC_MoveDirectAbsoluteFB}} · {{fb MC_MoveDirectRelativeFB}}

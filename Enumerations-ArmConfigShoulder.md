@@ -19,7 +19,7 @@
 <tr><td>4</td><td><b>FRONT</b></td><td>Set shoulder configuration in position to Front</td></tr>
 </table>
 
-In Python: `from srci.types import ArmConfigShoulder`, e.g. `ArmConfigShoulder.USE_CONFIG`.
+In Python: `from srci.types import ArmConfigShoulder`, e.g. `ArmConfigShoulder.USE_CONFIG`. In C++: `srci::ArmConfigShoulder` (`srci/enums.hpp`), e.g. `ArmConfigShoulder::USE_CONFIG`.
 
 ---
 

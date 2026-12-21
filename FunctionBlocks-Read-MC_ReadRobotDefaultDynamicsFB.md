@@ -31,7 +31,7 @@ them, they are `-1`. What 100 % means in mm/s, mm/s², mm/s³ is read with
 
 **PLC copy.** With `UpdateSystemData = TRUE` (default) a successful read also stores the values in
 the PLC copy (`DefaultDynamics` of the [MC_RobotTaskFB](FunctionBlocks-General-MC_RobotTaskFB), in Python
-`client.program.default_dynamics`). The RobotTask reads them by itself during the synchronization
+`client.program.default_dynamics`, in C++ `client.program().default_dynamics`). The RobotTask reads them by itself during the synchronization
 (if configured, see [RobotTask and initialization](Concepts-RobotTask#synchronization-of-data)).
 
 **When to use it.** Check the default speed before the first automatic run, show it on a service
@@ -41,7 +41,7 @@ speed override ([MC_ChangeSpeedOverrideFB](FunctionBlocks-BasicMove-MC_ChangeSpe
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_ReadRobotDefaultDynamicsFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_ReadRobotDefaultDynamicsFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -162,6 +162,14 @@ from srci.fb import MC_ReadRobotDefaultDynamicsFB
 
 d = client.execute(MC_ReadRobotDefaultDynamicsFB()).OutCmd.DynamicValues
 print(f"default velocity {d.VelocityRate} %, acceleration {d.AccelerationRate} %")
+```
+
+### C++
+
+```cpp
+MC_ReadRobotDefaultDynamicsFB read;
+const auto& d = client.execute(read).OutCmd.DynamicValues;
+std::printf("default velocity %.1f %%, acceleration %.1f %%\n", d.VelocityRate, d.AccelerationRate);
 ```
 
 ## See also

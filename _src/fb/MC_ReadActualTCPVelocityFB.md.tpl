@@ -46,6 +46,14 @@ v = client.execute(MC_ReadActualTCPVelocityFB()).OutCmd.ActualTCPVelocity
 print(f"{v:.1f} mm/s")
 ```
 
+### C++
+
+```cpp
+MC_ReadActualTCPVelocityFB v;
+client.execute(v);
+std::printf("%.1f mm/s\n", v.OutCmd.ActualTCPVelocity);
+```
+
 ## See also
 
 {{fb MC_ReadActualPositionFB}} · [Motion parameters](Concepts-MotionParameters) · [Sequences](Concepts-Sequences#where-other-commands-go-processingmode)

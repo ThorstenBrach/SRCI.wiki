@@ -20,7 +20,7 @@ highest frame index of the robot ends with `ERR_FRAMENO_UNAVAILABLE`, a number o
 
 **PLC copy.** With `UpdateSystemData = TRUE` (default) a successful read also stores the values in
 the PLC copy of the frames (`FrameData` array of the {{fb MC_RobotTaskFB}}, in Python
-`client.program.frames[n]`) in the element with the index `FrameNoReturn` and sets its
+`client.program.frames[n]`, in C++ `client.program().frames[n]`) in the element with the index `FrameNoReturn` and sets its
 `Available`. If the array has no such element, the block reports the warning
 `WARN_SAVE_FRAME_FAILED`. The RobotTask reads the frames by itself during
 the synchronization (if configured, see
@@ -56,6 +56,18 @@ block.ParCmd.FrameNo = 1
 data = client.execute(block).OutCmd.FrameData
 print(f"origin X={data.X} Y={data.Y} Z={data.Z}, relative to frame {data.ReferenceFrame}")
 print(client.program.frames[1].Data.X)    # PLC copy, updated by the read
+```
+
+### C++
+
+```cpp
+MC_ReadFrameDataFB block;
+block.ParCmd.FrameNo = 1;
+const auto& data = client.execute(block).OutCmd.FrameData;
+std::printf("origin X=%.1f Y=%.1f Z=%.1f, relative to frame %d\n", data.X, data.Y, data.Z, data.ReferenceFrame);
+client.call([&] {                                  // PLC copy, updated by the read
+    std::printf("%.1f\n", client.program().frames[1].Data.X);
+});
 ```
 
 ## See also

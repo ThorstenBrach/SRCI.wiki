@@ -69,6 +69,24 @@ a.Z.LowerLimit, a.Z.UpperLimit = 300.0, 300.0
 client.execute(wr)
 ```
 
+### C++
+
+```cpp
+MC_WriteWorkAreaFB wr;
+wr.ParCmd.WorkAreaNo = 1;
+auto& a = wr.ParCmd.WorkAreaData;
+a.AreaType = AreaType::BOX;
+a.AreaMode = true;                                  // must not enter
+a.ReactionMode = WorkAreaReactionMode::INTERRUPT;
+a.ZeroPointX = 500.0F;                              // middle of the box (DefinitionMode Center)
+a.ZeroPointY = 0.0F;
+a.ZeroPointZ = 300.0F;
+a.X.LowerLimit = a.X.UpperLimit = 300.0F;
+a.Y.LowerLimit = a.Y.UpperLimit = 400.0F;
+a.Z.LowerLimit = a.Z.UpperLimit = 300.0F;
+client.execute(wr);
+```
+
 ## See also
 
 {{fb MC_ActivateWorkAreaFB}} · {{fb MC_MonitorWorkAreaFB}} · {{fb MC_ReadWorkAreaFB}} · [RobotTask](Concepts-RobotTask)

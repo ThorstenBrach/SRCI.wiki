@@ -51,7 +51,7 @@ vendor pages.
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_SoftSwitchTcpFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_SoftSwitchTcpFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -207,6 +207,17 @@ soft.ParCmd.ResistanceForceTCP = 100.0
 client.start(soft)                            # active until the next command takes over
 # ... close the gripper while the robot yields ...
 client.execute(MC_ActivateNextCommandFB())    # end the compliance, go on with the program
+```
+
+### C++
+
+```cpp
+auto& soft = client.create<MC_SoftSwitchTcpFB>();
+soft.ParCmd.CompliantAxes = 0b000011;         // compliant in X and Y of the tool
+soft.ParCmd.ResistanceForceTCP = 100.0F;
+client.start(soft);                           // active until the next command takes over
+// ... close the gripper while the robot yields ...
+client.execute<MC_ActivateNextCommandFB>();   // end the compliance, go on with the program
 ```
 
 ## See also

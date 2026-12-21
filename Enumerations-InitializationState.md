@@ -28,7 +28,7 @@
 <tr><td>255</td><td><b>INITIALIZED</b></td><td>Initialized: The RC state is Initialized</td></tr>
 </table>
 
-In Python: `from srci.types import InitializationState`, e.g. `InitializationState.DEFAULT`.
+In Python: `from srci.types import InitializationState`, e.g. `InitializationState.DEFAULT`. In C++: `srci::InitializationState` (`srci/enums.hpp`), e.g. `InitializationState::DEFAULT`.
 
 ---
 

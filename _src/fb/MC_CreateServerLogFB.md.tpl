@@ -47,6 +47,13 @@ from srci.fb import MC_CreateServerLogFB
 log_id = client.execute(MC_CreateServerLogFB()).OutCmd.ServerLogID
 ```
 
+### C++
+
+```cpp
+MC_CreateServerLogFB create;
+const auto log_id = client.execute(create).OutCmd.ServerLogID;
+```
+
 ## See also
 
 {{fb MC_ReadServerLogFB}} · {{fb MC_ReadMessagesFB}} · [Diagnostics](Concepts-Diagnostics)

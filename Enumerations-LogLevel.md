@@ -22,7 +22,7 @@ would mean the parameter, not the type. In your program you can use `Severity` a
 <tr><td>29</td><td><b>FATAL_ERROR</b></td><td>Fatal error message<br>• User action required immediately<br>• Reinitialization OF RI required</td></tr>
 </table>
 
-In Python there is only `Severity`: `from srci.types import Severity`.
+In Python and C++ there is only `Severity`: `from srci.types import Severity` or `srci::Severity`.
 
 ---
 

@@ -15,7 +15,7 @@
 <tr><td>2</td><td><b>INTERRUPTED</b></td><td>Interrupt is active. Robot is waiting for Continue</td></tr>
 </table>
 
-In Python: `from srci.types import RaSequenceState`, e.g. `RaSequenceState.IDLE`.
+In Python: `from srci.types import RaSequenceState`, e.g. `RaSequenceState.IDLE`. In C++: `srci::RaSequenceState` (`srci/enums.hpp`), e.g. `RaSequenceState::IDLE`.
 
 ---
 

@@ -142,6 +142,35 @@ client.wait_done(valve)
 print(valve.OutCmd.InvocationCounter, valve.OutCmd.OriginID)   # 1, FollowID of at_thirty
 ```
 
+And in C++:
+
+```cpp
+auto& valve = client.create<MC_WriteDigitalOutputsFB>();
+valve.ProcessingMode = ProcessingMode::TRIGGER_ONCE;
+valve.SequenceFlag = SequenceFlag::NO_SEQUENCE;
+valve.ParCmd.ListenerID = 8;
+valve.ParCmd.Index[0] = 1;
+valve.ParCmd.OutputBitmask[0] = 0b0000'0001;
+valve.ParCmd.Values[0] = 0b0000'0001;
+client.start(valve);
+client.run_until([&] { return valve.CommandBuffered; });       // waits in the robot
+
+auto& at_thirty = client.create<MC_SetTriggerMotionFB>();
+at_thirty.ParCmd.ListenerID = 3;
+at_thirty.ParCmd.TriggerMode_1 = TriggerCondition::START_POSITION_DISTANCE_PERCENT;
+at_thirty.ParCmd.TriggerParameter_1 = 30.0F;
+at_thirty.ParCmd.EmitterID[0] = 8;
+client.start(at_thirty);
+client.run_until([&] { return at_thirty.CommandBuffered; });
+
+MC_MoveLinearAbsoluteFB move;
+move.ParCmd.Position = glue_end;                             // a RobotCartesianPosition
+move.ParCmd.EmitterID[0] = 3;
+client.execute(move);
+client.wait_done(valve);
+std::printf("%d\n", int(valve.OutCmd.InvocationCounter));      // 1
+```
+
 ## Processing modes for actions
 
 The `ProcessingMode` of an action decides how often it reacts and where it waits. For an action,

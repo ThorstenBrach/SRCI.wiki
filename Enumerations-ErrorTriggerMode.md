@@ -22,7 +22,7 @@
 <tr><td>9</td><td><b>ANY_RC_OR_RA_MESSAGE_CODE</b></td><td>Any RC or RA message code</td></tr>
 </table>
 
-In Python: `from srci.types import ErrorTriggerMode`, e.g. `ErrorTriggerMode.ANY_COMMAND`.
+In Python: `from srci.types import ErrorTriggerMode`, e.g. `ErrorTriggerMode.ANY_COMMAND`. In C++: `srci::ErrorTriggerMode` (`srci/enums.hpp`), e.g. `ErrorTriggerMode::ANY_COMMAND`.
 
 ---
 

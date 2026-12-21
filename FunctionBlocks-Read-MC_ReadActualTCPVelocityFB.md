@@ -40,7 +40,7 @@ position with a trigger instead.
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_ReadActualTCPVelocityFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_ReadActualTCPVelocityFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -218,6 +218,14 @@ from srci.fb import MC_ReadActualTCPVelocityFB
 
 v = client.execute(MC_ReadActualTCPVelocityFB()).OutCmd.ActualTCPVelocity
 print(f"{v:.1f} mm/s")
+```
+
+### C++
+
+```cpp
+MC_ReadActualTCPVelocityFB v;
+client.execute(v);
+std::printf("%.1f mm/s\n", v.OutCmd.ActualTCPVelocity);
 ```
 
 ## See also

@@ -15,7 +15,7 @@
 <tr><td>2</td><td><b>SECONDARY_SEQUENCE</b></td><td>• Command will be handled by secondary sequence</td></tr>
 </table>
 
-In Python: `from srci.types import SequenceFlag`, e.g. `SequenceFlag.NO_SEQUENCE`.
+In Python: `from srci.types import SequenceFlag`, e.g. `SequenceFlag.NO_SEQUENCE`. In C++: `srci::SequenceFlag` (`srci/enums.hpp`), e.g. `SequenceFlag::NO_SEQUENCE`.
 
 ---
 

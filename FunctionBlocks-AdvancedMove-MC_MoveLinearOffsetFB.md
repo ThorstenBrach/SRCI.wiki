@@ -47,7 +47,7 @@ axis points into the part, "above" is a negative Z. Check the direction once at 
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_MoveLinearOffsetFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_MoveLinearOffsetFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -296,6 +296,26 @@ for n in range(5):
     place.ParCmd.FrameNo = 1
     place.ParCmd.Offset.X = n * 40.0
     client.execute(place, timeout=30.0)
+```
+
+### C++
+
+```cpp
+MC_MoveLinearOffsetFB above;
+above.ParCmd.ReferencePosition = pick;      // taught position
+above.ParCmd.Offset.Z = -100.0F;
+above.ParCmd.ToolNo = 1;
+client.execute(above, 30.0);
+
+// a row of places, 40 mm apart along X of the tray frame, from one taught corner
+for (int n = 0; n < 5; ++n) {
+    MC_MoveLinearOffsetFB place;
+    place.ParCmd.ReferencePosition = tray_corner;
+    place.ParCmd.ReferenceType = ReferenceType::FRAME;
+    place.ParCmd.FrameNo = 1;
+    place.ParCmd.Offset.X = static_cast<REAL>(n) * 40.0F;
+    client.execute(place, 30.0);
+}
 ```
 
 ## See also

@@ -49,7 +49,7 @@ Points to watch:
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_CalculateForwardKinematicFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_CalculateForwardKinematicFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -201,6 +201,15 @@ fk = MC_CalculateForwardKinematicFB()
 fk.ParCmd.JointPosition = joints
 fk.ParCmd.ToolNo = 1
 tcp = client.execute(fk).OutCmd.CartesianPosition
+```
+
+### C++
+
+```cpp
+MC_CalculateForwardKinematicFB fk;
+fk.ParCmd.JointPosition = joints;
+fk.ParCmd.ToolNo = 1;
+const auto tcp = client.execute(fk).OutCmd.CartesianPosition;
 ```
 
 ## See also

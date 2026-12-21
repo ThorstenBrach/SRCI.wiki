@@ -165,4 +165,5 @@ When you ask the vendor of the robot or open an issue, these help most:
 3. `RobotData` of the axes group (manufacturer, firmware, interpreter version) and the library
    version,
 4. the block, its parameters and the codes it reported,
-5. with Python: a log with level DEBUG (see [Getting started: Python](GettingStarted-Python)).
+5. with Python or C++: a log with level DEBUG (see [Python](Concepts-Diagnostics#logging-in-python),
+   [C++](Concepts-Diagnostics#logging-in-c)).

@@ -58,7 +58,7 @@ Points to watch:
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_SetTriggerErrorFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_SetTriggerErrorFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -226,6 +226,16 @@ trig.ParCmd.Mode = ErrorTriggerMode.MOVE_COMMANDS
 trig.ParCmd.EmitterID = 9
 trig.ProcessingMode = ProcessingMode.TRIGGER_MULTIPLE
 client.start(trig)
+```
+
+### C++
+
+```cpp
+auto& trig = client.create<MC_SetTriggerErrorFB>();
+trig.ParCmd.Mode = ErrorTriggerMode::MOVE_COMMANDS;
+trig.ParCmd.EmitterID = 9;
+trig.ProcessingMode = ProcessingMode::TRIGGER_MULTIPLE;
+client.start(trig);
 ```
 
 ## See also

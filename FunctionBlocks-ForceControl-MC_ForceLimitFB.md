@@ -54,7 +54,7 @@ Points to watch:
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_ForceLimitFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_ForceLimitFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -225,6 +225,18 @@ client.enable(lim)
 # ... motions ...
 at_limit = lim.OutCmd.ForceStatus.SpecifiedForceLimitReached
 client.disable(lim)
+```
+
+### C++
+
+```cpp
+auto& lim = client.create<MC_ForceLimitFB>();
+lim.ParCmd.ForceLimit[2] = 50.0F;
+client.enable(lim);
+// ... motions ...
+bool at_limit = false;
+client.call([&] { at_limit = lim.OutCmd.ForceStatus.SpecifiedForceLimitReached; });
+client.disable(lim);
 ```
 
 ## See also

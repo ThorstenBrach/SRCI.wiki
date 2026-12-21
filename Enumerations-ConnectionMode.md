@@ -14,7 +14,7 @@
 <tr><td>1</td><td><b>PLC_CONNECTED</b></td><td>Encoder is connected to PLC</td></tr>
 </table>
 
-In Python: `from srci.types import ConnectionMode`, e.g. `ConnectionMode.RC_CONNECTED`.
+In Python: `from srci.types import ConnectionMode`, e.g. `ConnectionMode.RC_CONNECTED`. In C++: `srci::ConnectionMode` (`srci/enums.hpp`), e.g. `ConnectionMode::RC_CONNECTED`.
 
 ---
 

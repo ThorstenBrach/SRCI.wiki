@@ -32,7 +32,7 @@ ends with `ERR_LOADNO_UNAVAILABLE`.
 
 **PLC copy.** With `UpdateSystemData = TRUE` (default) a successful read also stores the values in
 the PLC copy of the loads (`LoadData` array of the [MC_RobotTaskFB](FunctionBlocks-General-MC_RobotTaskFB), in Python
-`client.program.loads[n]`) in the element with the index `LoadNoReturn`. If the array has no such
+`client.program.loads[n]`, in C++ `client.program().loads[n]`) in the element with the index `LoadNoReturn`. If the array has no such
 element, the block reports the warning `WARN_SAVE_LOAD_FAILED`. The RobotTask reads the loads by
 itself during the synchronization (if configured, see
 [RobotTask and initialization](Concepts-RobotTask#synchronization-of-data)); use this block when
@@ -49,7 +49,7 @@ collision detection, or read a load, adapt the mass for a heavier part and write
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_ReadLoadDataFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_ReadLoadDataFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -187,6 +187,15 @@ block = MC_ReadLoadDataFB()
 block.ParCmd.LoadNo = 1
 data = client.execute(block).OutCmd.LoadData
 print(f"mass {data.Mass} kg, centre of gravity Z={data.Z} mm")
+```
+
+### C++
+
+```cpp
+MC_ReadLoadDataFB block;
+block.ParCmd.LoadNo = 1;
+const auto& data = client.execute(block).OutCmd.LoadData;
+std::printf("mass %.2f kg, centre of gravity Z=%.1f mm\n", data.Mass, data.Z);
 ```
 
 ## See also

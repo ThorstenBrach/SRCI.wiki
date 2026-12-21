@@ -45,6 +45,14 @@ client.execute(MC_GroupInterruptFB())    # robot pauses on its path
 client.execute(MC_GroupContinueFB())     # the motion is completed
 ```
 
+### C++
+
+```cpp
+client.execute<MC_GroupInterruptFB>();   // robot pauses on its path
+// ... e.g. jog away and back with GroupJog / ReturnToPrimary ...
+client.execute<MC_GroupContinueFB>();    // the motion is completed
+```
+
 ## See also
 
 {{fb MC_GroupContinueFB}} · {{fb MC_GroupStopFB}} · [Sequences](Concepts-Sequences) · [States](Concepts-States)

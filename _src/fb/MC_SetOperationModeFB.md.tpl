@@ -48,6 +48,14 @@ mode.ParCmd.OperationMode = OperationMode.AUTO_EXT
 client.execute(mode)
 ```
 
+### C++
+
+```cpp
+MC_SetOperationModeFB mode;
+mode.ParCmd.OperationMode = OperationMode::AUTO_EXT;
+client.execute(mode);
+```
+
 ## See also
 
 [Operation modes](Concepts-OperationModes) · {{fb MC_EnableRobotFB}} · [States](Concepts-States)

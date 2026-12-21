@@ -48,7 +48,7 @@ Points to watch:
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_CalculateFrameFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_CalculateFrameFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -227,6 +227,28 @@ fd.X, fd.Y, fd.Z = out.Position.X, out.Position.Y, out.Position.Z
 fd.Rx, fd.Ry, fd.Rz = out.Position.Rx, out.Position.Ry, out.Position.Rz
 fd.ReferenceFrame = out.ReferenceFrame
 client.execute(wr)
+```
+
+### C++
+
+```cpp
+MC_CalculateFrameFB calc;
+calc.ParCmd.Origin = p0;
+calc.ParCmd.Position_X = p1;
+calc.ParCmd.Position_XY = p2;
+const auto& out = client.execute(calc).OutCmd;
+
+MC_WriteFrameDataFB wr;
+wr.ParCmd.FrameNo = 3;
+auto& fd = wr.ParCmd.FrameData;
+fd.X = out.Position.X;
+fd.Y = out.Position.Y;
+fd.Z = out.Position.Z;
+fd.Rx = out.Position.Rx;
+fd.Ry = out.Position.Ry;
+fd.Rz = out.Position.Rz;
+fd.ReferenceFrame = out.ReferenceFrame;
+client.execute(wr);
 ```
 
 ## See also

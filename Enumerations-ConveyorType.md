@@ -14,7 +14,7 @@
 <tr><td>1</td><td><b>CIRCULAR_CONVEYOR_TRACKING</b></td><td>Circular Conveyor Tracking</td></tr>
 </table>
 
-In Python: `from srci.types import ConveyorType`, e.g. `ConveyorType.LINEAR_CONVEYOR_TRACKING`.
+In Python: `from srci.types import ConveyorType`, e.g. `ConveyorType.LINEAR_CONVEYOR_TRACKING`. In C++: `srci::ConveyorType` (`srci/enums.hpp`), e.g. `ConveyorType::LINEAR_CONVEYOR_TRACKING`.
 
 ---
 

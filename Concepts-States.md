@@ -172,6 +172,16 @@ print(ud.Idle, ud.Executing, ud.Interrupted, ud.InPrimaryPos, ud.ActualOverride)
 
 (`from srci.types import OperationMode`.)
 
+```cpp
+client.call([&] {
+    const auto& ud = client.program().user_data;
+    const bool ready = client.program().robot_task.Initialized && ud.Enabled && !ud.ErrorPending &&
+                       ud.OperationMode == OperationMode::AUTO_EXT;
+    std::printf("ready %d, idle %d, executing %d, interrupted %d, override %.0f %%\n",
+                ready, ud.Idle, ud.Executing, ud.Interrupted, double(ud.ActualOverride));
+});
+```
+
 ## Typical mistakes
 
 | Symptom | Cause |

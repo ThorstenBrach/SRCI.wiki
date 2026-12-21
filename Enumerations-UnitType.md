@@ -14,7 +14,7 @@
 <tr><td>1</td><td><b>AMPERE</b></td><td>Ampere</td></tr>
 </table>
 
-In Python: `from srci.types import UnitType`, e.g. `UnitType.VOLT`.
+In Python: `from srci.types import UnitType`, e.g. `UnitType.VOLT`. In C++: `srci::UnitType` (`srci/enums.hpp`), e.g. `UnitType::VOLT`.
 
 ---
 

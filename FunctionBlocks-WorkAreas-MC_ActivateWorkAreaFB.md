@@ -38,7 +38,7 @@ controller watches it and reacts as defined in the area (here `ABORT`).
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_ActivateWorkAreaFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_ActivateWorkAreaFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -167,6 +167,15 @@ from srci.fb import MC_ActivateWorkAreaFB
 act = MC_ActivateWorkAreaFB()
 act.ParCmd.WorkAreaNo, act.ParCmd.ActivateArea = 1, True
 client.execute(act)
+```
+
+### C++
+
+```cpp
+MC_ActivateWorkAreaFB act;
+act.ParCmd.WorkAreaNo = 1;
+act.ParCmd.ActivateArea = true;
+client.execute(act);
 ```
 
 ## See also

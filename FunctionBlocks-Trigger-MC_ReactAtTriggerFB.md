@@ -51,7 +51,7 @@ Points to watch:
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_ReactAtTriggerFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_ReactAtTriggerFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -201,6 +201,15 @@ react = MC_ReactAtTriggerFB()
 react.ParCmd.ReactionMode = TriggerReactionMode.GROUP_STOP
 react.ParCmd.ListenerID = 3       # e.g. the EmitterID of a SetTriggerLimit
 client.start(react)
+```
+
+### C++
+
+```cpp
+auto& react = client.create<MC_ReactAtTriggerFB>();
+react.ParCmd.ReactionMode = TriggerReactionMode::GROUP_STOP;
+react.ParCmd.ListenerID = 3;      // e.g. the EmitterID of a SetTriggerLimit
+client.start(react);
 ```
 
 ## See also

@@ -53,7 +53,7 @@ If work area synchronization is switched on, the RobotTask keeps the PLC copy an
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_WriteWorkAreaFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_WriteWorkAreaFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -204,6 +204,24 @@ a.X.LowerLimit, a.X.UpperLimit = 300.0, 300.0
 a.Y.LowerLimit, a.Y.UpperLimit = 400.0, 400.0
 a.Z.LowerLimit, a.Z.UpperLimit = 300.0, 300.0
 client.execute(wr)
+```
+
+### C++
+
+```cpp
+MC_WriteWorkAreaFB wr;
+wr.ParCmd.WorkAreaNo = 1;
+auto& a = wr.ParCmd.WorkAreaData;
+a.AreaType = AreaType::BOX;
+a.AreaMode = true;                                  // must not enter
+a.ReactionMode = WorkAreaReactionMode::INTERRUPT;
+a.ZeroPointX = 500.0F;                              // middle of the box (DefinitionMode Center)
+a.ZeroPointY = 0.0F;
+a.ZeroPointZ = 300.0F;
+a.X.LowerLimit = a.X.UpperLimit = 300.0F;
+a.Y.LowerLimit = a.Y.UpperLimit = 400.0F;
+a.Z.LowerLimit = a.Z.UpperLimit = 300.0F;
+client.execute(wr);
 ```
 
 ## See also

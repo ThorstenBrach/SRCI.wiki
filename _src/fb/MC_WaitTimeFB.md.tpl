@@ -49,6 +49,17 @@ client.start(move_away)
 client.wait_done(move_away, timeout=60.0)
 ```
 
+### C++
+
+```cpp
+client.start(move_to_pick);     // motion blocks prepared before
+auto& wait = client.create<MC_WaitTimeFB>();
+wait.ParCmd.WaitTime = 500;
+client.start(wait);             // buffered behind the motion
+client.start(move_away);
+client.wait_done(move_away, 60.0);
+```
+
 ## See also
 
 [Sequences](Concepts-Sequences) · {{fb MC_WaitForTriggerFB}} · {{fb MC_GroupInterruptFB}}

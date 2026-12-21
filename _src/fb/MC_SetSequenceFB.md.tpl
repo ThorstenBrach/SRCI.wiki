@@ -63,6 +63,23 @@ client.execute(seq)                              # back; the primary sequence is
 client.execute(MC_GroupContinueFB())             # the program goes on
 ```
 
+### C++
+
+```cpp
+MC_SetSequenceFB seq;
+seq.ParCmd.TargetSequence = SequenceFlag::SECONDARY_SEQUENCE;
+client.execute(seq);                             // primary sequence interrupted
+
+MC_MoveLinearAbsoluteFB away;                    // set its position as usual
+away.SequenceFlag = SequenceFlag::SECONDARY_SEQUENCE;
+client.execute(away);
+// ... and back to the interruption point in the same way ...
+
+seq.ParCmd.TargetSequence = SequenceFlag::PRIMARY_SEQUENCE;
+client.execute(seq);                             // back; the primary sequence is still interrupted
+client.execute<MC_GroupContinueFB>();            // the program goes on
+```
+
 ## See also
 
 [Sequences](Concepts-Sequences) · {{fb MC_GroupInterruptFB}} · {{fb MC_GroupContinueFB}} ·

@@ -47,6 +47,15 @@ client.execute(MC_GroupResetFB())       # acknowledge what is left from before
 client.enable(MC_EnableRobotFB())       # then switch the robot on
 ```
 
+### C++
+
+```cpp
+client.wait_initialized(15.0);
+client.execute<MC_GroupResetFB>();                  // acknowledge what is left from before
+auto& enable = client.create<MC_EnableRobotFB>();
+client.enable(enable);                              // then switch the robot on
+```
+
 ## Notes
 
 - {{fb MC_GroupStopFB}} empties the buffer and needs no reset by itself. Some robot controllers

@@ -20,7 +20,7 @@ would mean the parameter, not the type. In your program you can use `AreaType` a
 <tr><td>3</td><td><b>SPHERE</b></td><td>3: Sphere (only DefinitionMode 1)</td></tr>
 </table>
 
-In Python there is only `AreaType`: `from srci.types import AreaType`.
+In Python and C++ there is only `AreaType`: `from srci.types import AreaType` or `srci::AreaType`.
 
 ---
 

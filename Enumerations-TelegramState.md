@@ -29,7 +29,7 @@
 <tr><td>255</td><td><b>INITIALIZED</b></td><td>The RC state is Initialized</td></tr>
 </table>
 
-In Python: `from srci.types import TelegramState`, e.g. `TelegramState.UNDEFINED`.
+In Python: `from srci.types import TelegramState`, e.g. `TelegramState.UNDEFINED`. In C++: `srci::TelegramState` (`srci/enums.hpp`), e.g. `TelegramState::UNDEFINED`.
 
 ---
 

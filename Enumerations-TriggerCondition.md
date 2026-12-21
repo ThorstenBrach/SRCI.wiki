@@ -23,7 +23,7 @@
 <tr><td>5</td><td><b>START_POSITION_TIME_MS</b></td><td>5: Time in ms - point reference is start position</td></tr>
 </table>
 
-In Python: `from srci.types import TriggerCondition`, e.g. `TriggerCondition.TARGET_POSITION_TIME_MS`.
+In Python: `from srci.types import TriggerCondition`, e.g. `TriggerCondition.TARGET_POSITION_TIME_MS`. In C++: `srci::TriggerCondition` (`srci/enums.hpp`), e.g. `TriggerCondition::TARGET_POSITION_TIME_MS`.
 
 ---
 

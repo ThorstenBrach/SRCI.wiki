@@ -49,7 +49,7 @@ on their own. To only pause the program, use [MC_GroupInterruptFB](FunctionBlock
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_SetSequenceFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_SetSequenceFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -189,6 +189,23 @@ client.execute(away)
 seq.ParCmd.TargetSequence = SequenceFlag.PRIMARY_SEQUENCE
 client.execute(seq)                              # back; the primary sequence is still interrupted
 client.execute(MC_GroupContinueFB())             # the program goes on
+```
+
+### C++
+
+```cpp
+MC_SetSequenceFB seq;
+seq.ParCmd.TargetSequence = SequenceFlag::SECONDARY_SEQUENCE;
+client.execute(seq);                             // primary sequence interrupted
+
+MC_MoveLinearAbsoluteFB away;                    // set its position as usual
+away.SequenceFlag = SequenceFlag::SECONDARY_SEQUENCE;
+client.execute(away);
+// ... and back to the interruption point in the same way ...
+
+seq.ParCmd.TargetSequence = SequenceFlag::PRIMARY_SEQUENCE;
+client.execute(seq);                             // back; the primary sequence is still interrupted
+client.execute<MC_GroupContinueFB>();            // the program goes on
 ```
 
 ## See also

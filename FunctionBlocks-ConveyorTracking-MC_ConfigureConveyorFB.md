@@ -51,7 +51,7 @@ Points to watch:
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_ConfigureConveyorFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_ConfigureConveyorFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -186,6 +186,18 @@ cfg.ParCmd.ConveyorNo = 1
 cfg.ParCmd.StartDistance, cfg.ParCmd.SyncInLength = 200.0, 100.0
 cfg.ParCmd.SyncOutLength, cfg.ParCmd.EndDistance = 100.0, 1500.0
 client.execute(cfg)
+```
+
+### C++
+
+```cpp
+MC_ConfigureConveyorFB cfg;
+cfg.ParCmd.ConveyorNo = 1;
+cfg.ParCmd.StartDistance = 200.0F;
+cfg.ParCmd.SyncInLength = 100.0F;
+cfg.ParCmd.SyncOutLength = 100.0F;
+cfg.ParCmd.EndDistance = 1500.0F;
+client.execute(cfg);
 ```
 
 ## See also

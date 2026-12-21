@@ -58,7 +58,7 @@ see the vendor pages.
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_MoveCircularAbsoluteFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_MoveCircularAbsoluteFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -328,6 +328,24 @@ full.ParCmd.Angle = 360.0
 full.ParCmd.CircPlane = CircPlane.XY_PLANE
 full.ParCmd.PathChoice = PathChoice.COUNTERCLOCKWISE
 client.execute(full, timeout=60.0)
+```
+
+### C++
+
+```cpp
+MC_MoveCircularAbsoluteFB arc;
+arc.ParCmd.CircMode = CircMode::BORDER;
+arc.ParCmd.AuxPoint = middle;        // RobotCartesianPosition, e.g. taught
+arc.ParCmd.EndPoint = end;
+client.execute(arc, 60.0);
+
+MC_MoveCircularAbsoluteFB full;      // full circle around a centre, in the XY plane of the frame
+full.ParCmd.CircMode = CircMode::CENTER_WITH_ANGLE;
+full.ParCmd.AuxPoint = centre;
+full.ParCmd.Angle = 360.0F;
+full.ParCmd.CircPlane = CircPlane::XY_PLANE;
+full.ParCmd.PathChoice = PathChoice::COUNTERCLOCKWISE;
+client.execute(full, 60.0);
 ```
 
 ## See also

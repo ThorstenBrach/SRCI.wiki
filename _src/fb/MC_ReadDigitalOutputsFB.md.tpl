@@ -48,6 +48,16 @@ values = client.execute(block).OutCmd.Values
 print(f"byte 1: {values[0]:08b}")
 ```
 
+### C++
+
+```cpp
+MC_ReadDigitalOutputsFB block;
+block.ParCmd.Index[0] = 1;
+block.ParCmd.Index[1] = 2;
+const auto& values = client.execute(block).OutCmd.Values;
+std::printf("byte 1: %02X\n", values[0]);
+```
+
 ## See also
 
 {{fb MC_WriteDigitalOutputsFB}} · {{fb MC_ReadDigitalInputsFB}} · {{fb MC_ReadAnalogOutputFB}}

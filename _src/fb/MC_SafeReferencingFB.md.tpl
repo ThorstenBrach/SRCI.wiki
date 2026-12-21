@@ -45,6 +45,10 @@ CASE SafeRef.OutCmd.Status OF
 END_CASE
 <!-- /st -->
 
+> [!CAUTION]
+> The robot moves. Check the reference position and the way to it before the first run, and use
+> a low speed.
+
 ### Python
 
 ```python
@@ -60,9 +64,17 @@ for position in positions:                    # from MC_ReadSafeReferencePositio
         break
 ```
 
-> [!CAUTION]
-> The robot moves. Check the reference position and the way to it before the first run, and use
-> a low speed.
+### C++
+
+```cpp
+for (const auto& position : positions) {      // from MC_ReadSafeReferencePositionFB
+    MC_SafeReferencingFB ref;
+    ref.ParCmd.JointPosition = position;
+    ref.ParCmd.MaximumDistance = 200.0F;
+    ref.ParCmd.VelocityRate = 20.0F;
+    if (int(client.execute(ref, 120.0).OutCmd.Status) == 2) break;
+}
+```
 
 ## See also
 

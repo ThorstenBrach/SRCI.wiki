@@ -14,7 +14,7 @@
 <tr><td>1</td><td><b>REVERSED_MOVEMENT</b></td><td>Reversed movement</td></tr>
 </table>
 
-In Python: `from srci.types import CollisionReactionMode`, e.g. `CollisionReactionMode.STANDING_STILL`.
+In Python: `from srci.types import CollisionReactionMode`, e.g. `CollisionReactionMode.STANDING_STILL`. In C++: `srci::CollisionReactionMode` (`srci/enums.hpp`), e.g. `CollisionReactionMode::STANDING_STILL`.
 
 ---
 

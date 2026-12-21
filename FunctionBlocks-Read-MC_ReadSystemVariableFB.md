@@ -49,7 +49,7 @@ documentation and the vendor pages.
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_ReadSystemVariableFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_ReadSystemVariableFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -232,6 +232,15 @@ rd = MC_ReadSystemVariableFB()
 rd.ParCmd.ParameterID[0] = my_parameter_id    # from the list of the specification
 out = client.execute(rd).OutCmd
 print(out.DataType[0], bytes(out.Data_0))
+```
+
+### C++
+
+```cpp
+MC_ReadSystemVariableFB rd;
+rd.ParCmd.ParameterID[0] = my_parameter_id;    // from the list of the specification
+const auto& out = client.execute(rd).OutCmd;
+std::printf("type %d, first byte %02X\n", int(out.DataType[0]), out.Data_0[0]);
 ```
 
 ## See also

@@ -15,7 +15,7 @@
 <tr><td>2</td><td><b>TOOL_ORIENTATION</b></td><td>2: ToolOrientation Allow a small movement of the tool orientation to avoid singularities</td></tr>
 </table>
 
-In Python: `from srci.types import SingularityAvoidanceMode`, e.g. `SingularityAvoidanceMode.NO_CHANGE`.
+In Python: `from srci.types import SingularityAvoidanceMode`, e.g. `SingularityAvoidanceMode.NO_CHANGE`. In C++: `srci::SingularityAvoidanceMode` (`srci/enums.hpp`), e.g. `SingularityAvoidanceMode::NO_CHANGE`.
 
 ---
 

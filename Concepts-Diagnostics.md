@@ -16,6 +16,7 @@ procedure that leads to the cause in most cases.
 | [UserData](Concepts-UserData) / status word | `ErrorPending`, `Enabled`, `OperationMode`, ... - the state of the robot now | always current |
 | Server log on the robot | the robot's own detailed record | on the robot; read with [MC_ReadServerLogFB](FunctionBlocks-General-MC_ReadServerLogFB) |
 | Python `logging` | the system log and the messages, if you connect them | as configured |
+| C++ `IMessageLogger` | the system log, if you connect your own logger | as you program it |
 
 The block outputs tell you **that** something failed. The message buffer often tells you **why**:
 a motion that ends with a generic error of the robot is usually accompanied by a message of the
@@ -151,6 +152,16 @@ for m in log.Messages[:log.MessagesEntries]:             # newest first
     print(m.MessageType.name, m.Severity.name, hex(m.MessageCode), m.MessageText)
 ```
 
+```cpp
+// #include "srci/functions/Convert/TO_STRING/ALARM_MESSAGE_TO_STRING.hpp"
+client.call([&] {                                       // between two cycles
+    const auto& log = client.program().axes_group.MessageLog;
+    for (int i = 0; i < log.MessagesEntries; ++i) {     // newest first
+        std::printf("%s\n", ALARM_MESSAGE_TO_STRING(log.Messages[i]).c_str());
+    }
+});
+```
+
 ### The system log
 
 `AxesGroup.MessageLog.SystemLogs` (also the in-out `SystemLog` of the RobotTask) holds the last
@@ -215,6 +226,39 @@ telegram and slows the cycle down - use it only to find a problem. A block that 
 raises an exception in `client.execute(...)`; use `check=False` to get the block back and look at
 its outputs yourself.
 
+## Logging in C++
+
+The C++ client has the same message buffer and system log, too. To write the system log to a file
+or into the log of your application, derive a class from `IMessageLogger` and connect it **before**
+the first block is added:
+
+```cpp
+class FileLogger : public IMessageLogger {
+public:
+    void AddMessageLog(const AlarmMessage&) override {}      // not called for the system log
+    void AddSystemLog(const STRING<255>& Message) override {  // one line of the system log
+        std::fprintf(file_, "%s\n", Message.c_str());
+    }
+
+private:
+    std::FILE* file_ = std::fopen("srci.log", "w");
+};
+
+int main() {
+    FileLogger logger;                                       // must live longer than the client
+    TcpTransport transport("192.168.2.10", 5000, 256, 256);
+    SrciClient client(transport);
+    client.program().external_logger = &logger;
+    client.program().log_level = Severity::INFO;             // DEBUG logs every telegram: slow
+    client.wait_initialized(15.0);
+}
+```
+
+The logger is called in the cycle thread: keep it short and do not call the client in it. The
+messages of the robot are not sent to the logger; read them from the message buffer as shown
+[above](#the-message-buffer). A block that ends with an error throws `CommandError` in
+`client.execute(...)`; pass `false` as third argument to look at its outputs yourself.
+
 ## A diagnosis procedure
 
 1. **Read the block.** `ErrorID`, `ErrorIdEnum`, `ErrorAddTxt`. Use the table
@@ -250,6 +294,7 @@ and what to do is in [Error IDs](Reference-ErrorIDs).
 | blocks report `ERR_FUNCTION_NOT_SUPPORTED` (5) | not in `RCSupportedFunctions` of the robot | check the [profile](Concepts-Profiles) of your robot |
 | the message buffer is empty although the robot shows messages | `MessageLevel` too high, `LogLevel` too high or `DEACTIVATE`, or a GroupReset just cleared it | lower the levels; copy messages before GroupReset |
 | robot messages are missing in Python `logging` | `forward_rc_messages` not called | see [Logging in Python](#logging-in-python) |
+| robot messages are missing in the C++ logger | it only receives the system log | read `axes_group.MessageLog`, see [Logging in C++](#logging-in-c) |
 
 ## Known limitations
 

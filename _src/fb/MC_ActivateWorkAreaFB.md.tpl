@@ -43,6 +43,15 @@ act.ParCmd.WorkAreaNo, act.ParCmd.ActivateArea = 1, True
 client.execute(act)
 ```
 
+### C++
+
+```cpp
+MC_ActivateWorkAreaFB act;
+act.ParCmd.WorkAreaNo = 1;
+act.ParCmd.ActivateArea = true;
+client.execute(act);
+```
+
 ## See also
 
 {{fb MC_WriteWorkAreaFB}} · {{fb MC_MonitorWorkAreaFB}} · {{fb MC_ReadWorkAreaFB}}

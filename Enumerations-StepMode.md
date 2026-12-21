@@ -15,7 +15,7 @@
 <tr><td>2</td><td><b>EXACT_STOP</b></td><td>Exact stop<br>• The robot moves to the defined target positions without blending<br>• The movement is interrupted when the defined target position is reached</td></tr>
 </table>
 
-In Python: `from srci.types import StepMode`, e.g. `StepMode.DEACTIVATE`.
+In Python: `from srci.types import StepMode`, e.g. `StepMode.DEACTIVATE`. In C++: `srci::StepMode` (`srci/enums.hpp`), e.g. `StepMode::DEACTIVATE`.
 
 ---
 

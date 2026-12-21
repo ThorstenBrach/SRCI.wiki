@@ -16,7 +16,7 @@
 <tr><td>3</td><td><b>FOLLOWING_ERROR</b></td><td>Following Error</td></tr>
 </table>
 
-In Python: `from srci.types import DetectionMode`, e.g. `DetectionMode.TORQUE`.
+In Python: `from srci.types import DetectionMode`, e.g. `DetectionMode.TORQUE`. In C++: `srci::DetectionMode` (`srci/enums.hpp`), e.g. `DetectionMode::TORQUE`.
 
 ---
 

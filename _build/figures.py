@@ -135,7 +135,7 @@ def command_flow() -> str:
     xp, xr = 150, 570
     s = [
         f'<rect x="{xp - 90}" y="20" width="180" height="40" rx="6" fill="{FILL}" stroke="{ACCENT}"/>',
-        f'<text x="{xp}" y="45" text-anchor="middle" font-size="13" font-weight="600" fill="{INK}">PLC / Python (client)</text>',
+        f'<text x="{xp}" y="45" text-anchor="middle" font-size="13" font-weight="600" fill="{INK}">PLC / Python / C++ (client)</text>',
         f'<rect x="{xr - 90}" y="20" width="180" height="40" rx="6" fill="{FILL}" stroke="{ACCENT2}"/>',
         f'<text x="{xr}" y="45" text-anchor="middle" font-size="13" font-weight="600" fill="{INK}">Robot controller (server)</text>',
         f'<line x1="{xp}" y1="60" x2="{xp}" y2="{h - 16}" stroke="{LINE}" stroke-width="2"/>',

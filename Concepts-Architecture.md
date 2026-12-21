@@ -10,7 +10,7 @@ SRCI splits the work between two partners:
 
 | | Client | Server |
 |---|---|---|
-| Who | the PLC with the SRCI Robot Library, or a Python program with `srci` | the robot controller (RC) of the robot vendor |
+| Who | the PLC with the SRCI Robot Library, or a Python or C++ program with the client `srci` | the robot controller (RC) of the robot vendor |
 | Role | decides **what** the robot shall do: sends commands with their parameters | decides **how**: plans the path, drives the axes, watches the safety |
 | Software | function blocks of this library | the **robot interpreter** (RI) of the vendor, an add-on of the robot controller |
 
@@ -160,8 +160,8 @@ acknowledged the previous sequence. Leave it FALSE unless the page of your robot
 
 SRCI only needs a way to exchange a block of bytes consistently in both directions. PROFINET is the
 most common carrier (the robot controller is an IO device of the PLC), but the same telegrams can
-travel over other fieldbuses or over TCP/IP. The Python client uses TCP: either directly to a robot
-that offers SRCI over TCP, or to a PLC that forwards the telegrams to the fieldbus
+travel over other fieldbuses or over TCP/IP. The Python and the C++ client use TCP: either directly to a
+robot that offers SRCI over TCP, or to a PLC that forwards the telegrams to the fieldbus
 ([SRCI_SERVER_BRIDGE_TCP_IP](https://github.com/ThorstenBrach/SRCI_SERVER_BRIDGE_TCP_IP)).
 
 ```mermaid
@@ -170,8 +170,8 @@ flowchart LR
     A[Your program] --> B[Function blocks]
     B --> C[MC_RobotTaskFB]
   end
-  subgraph Python
-    P[Your script] --> Q[srci function blocks]
+  subgraph PC["PC: Python or C++"]
+    P[Your program] --> Q[srci function blocks]
     Q --> R[SrciClient / RobotProgram]
   end
   C -- "fieldbus, e.g. PROFINET" --> RC[(Robot controller<br>robot interpreter)]
@@ -184,24 +184,24 @@ area of one module is consistent; with other carriers check that the driver does
 frame. An inconsistent frame shows up as a difference between header and footer LifeSign and is
 ignored.
 
-| | PLC library | Python client | PLC as bridge |
-|---|---|---|---|
-| Runs in | a cyclic PLC task (TwinCAT, CODESYS) | a Python program on a PC | a PLC task with the bridge block |
-| Cycle | the task cycle, deterministic | `SrciClient(cycle_time=0.01)`, a thread of the PC, with jitter | the task cycle |
-| Carrier to the robot | the fieldbus of the PLC | TCP/IP | TCP/IP to the PC, fieldbus to the robot |
-| Typical use | production | tests, tools, teach pendant, research | to use Python with a robot that only offers a fieldbus |
-| Logic | the same blocks | the same blocks, translated 1:1 | none: copies the telegrams |
+| | PLC library | Python client | C++ client | PLC as bridge |
+|---|---|---|---|---|
+| Runs in | a cyclic PLC task (TwinCAT, CODESYS) | a Python program on a PC | a C++ program on a PC or industrial PC | a PLC task with the bridge block |
+| Cycle | the task cycle, deterministic | `SrciClient(cycle_time=0.01)`, a thread of the PC, with jitter | the same, or `RobotProgram::step` in a task of your own | the task cycle |
+| Carrier to the robot | the fieldbus of the PLC | TCP/IP | TCP/IP, or a transport of your own | TCP/IP to the PC, fieldbus to the robot |
+| Typical use | production | tests, tools, teach pendant, research | robot in an existing C++ application, e.g. machine control on a PC, vision | to use a PC client with a robot that only offers a fieldbus |
+| Logic | the same blocks | the same blocks, translated 1:1 | the same blocks, translated 1:1 | none: copies the telegrams |
 
-Because the Python client runs the same logic, a program behaves the same in both; only the timing
+Because the clients run the same logic, a program behaves the same in all of them; only the timing
 differs. Give a PC program a larger `LifeSignTimeOut`.
 
 ## What runs where
 
 | Part | Runs in | Called |
 |---|---|---|
-| Your command blocks (`MC_Move...`, `MC_Read...`) | PLC task / Python program | every cycle while in use |
+| Your command blocks (`MC_Move...`, `MC_Read...`) | PLC task / Python or C++ program | every cycle while in use |
 | [MC_RobotTaskFB](FunctionBlocks-General-MC_RobotTaskFB) | the same PLC task, **after** the command blocks | every cycle, always |
-| `AxesGroup` | a global variable of the PLC / an attribute of the Python program | passed to every block of this robot |
+| `AxesGroup` | a global variable of the PLC / a member of the `RobotProgram` in Python and C++ | passed to every block of this robot |
 | Robot interpreter | robot controller | by the vendor's software |
 
 One `AxesGroup` and one `MC_RobotTaskFB` belong to each robot. Several robots on one PLC each get

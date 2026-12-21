@@ -61,7 +61,7 @@ per motion as in the rectangle example below.
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_MoveLinearAbsoluteFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_MoveLinearAbsoluteFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -319,7 +319,25 @@ client.execute(move, timeout=60.0)                      # returns at Done, raise
 
 A rectangle with blended corners: start four instances one after the other with
 `client.start(...)` and `BlendingMode.MAX_CORNER_DEVIATION`, then wait for each with
-`client.wait_done(...)` - see `examples/quickstart` of the Python client.
+`client.wait_done(...)` - see `examples/quickstart` of the Python client (the C++ client has the same example).
+
+### C++
+
+```cpp
+MC_ReadActualPositionFB read;
+RobotCartesianPosition target = client.execute(read).OutCmd.ActualCartesianPosition;
+target.Z += 100.0F;                                     // 100 mm up
+
+MC_MoveLinearAbsoluteFB move;
+move.ParCmd.Position = target;
+move.ParCmd.VelocityRate = 30.0F;
+move.ParCmd.ConfigMode.Shoulder = ArmConfigShoulder::SAME;
+move.ParCmd.ConfigMode.Elbow = ArmConfigElbow::SAME;
+move.ParCmd.ConfigMode.Wrist = ArmConfigWrist::SAME;
+move.ParCmd.TurnMode = TurnMode::FREE;
+move.ParCmd.BlendingMode = BlendingMode::EXACT_STOP;
+client.execute(move, 60.0);                             // returns at Done, throws on Error
+```
 
 ## Notes
 

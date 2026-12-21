@@ -47,7 +47,7 @@ restart:
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_WriteRobotSWLimitsFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_WriteRobotSWLimitsFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -184,6 +184,19 @@ wr = MC_WriteRobotSWLimitsFB()
 wr.ParCmd.LimitValues = limits
 if client.execute(wr).OutCmd.RestartRequested:
     print("restart the robot controller to apply")
+```
+
+### C++
+
+```cpp
+MC_ReadRobotSWLimitsFB rd;
+SWLimits limits = client.execute(rd).OutCmd.LimitValues;
+limits.J1UpperLimit = 120.0F;
+MC_WriteRobotSWLimitsFB wr;
+wr.ParCmd.LimitValues = limits;
+if (client.execute(wr).OutCmd.RestartRequested) {
+    std::printf("restart the robot controller to apply\n");
+}
 ```
 
 ## See also

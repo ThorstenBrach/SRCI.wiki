@@ -50,7 +50,7 @@ when the robot has arrived; `OutCmd.Progress` and `OutCmd.RemainingDistance` sho
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_ReturnToPrimaryFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_ReturnToPrimaryFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -263,6 +263,19 @@ client.run_until(lambda: ret.Done, timeout=30.0)
 client.disable(ret)
 
 client.execute(MC_GroupContinueFB())
+```
+
+### C++
+
+```cpp
+auto& ret = client.create<MC_ReturnToPrimaryFB>();
+ret.ParCmd.TrajectoryMode = TrajectoryMode::LINEAR_MOVEMENT;
+ret.ParCmd.DistanceLimit = 200.0F;
+client.enable(ret);
+client.run_until([&] { return ret.Done; }, 30.0);
+client.disable(ret);
+
+client.execute<MC_GroupContinueFB>();
 ```
 
 ## See also

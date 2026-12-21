@@ -16,7 +16,7 @@
 <tr><td>3</td><td><b>PROCESSED</b></td><td></td></tr>
 </table>
 
-In Python: `from srci.types import BufferStateRsp`, e.g. `BufferStateRsp.EMPTY`.
+In Python: `from srci.types import BufferStateRsp`, e.g. `BufferStateRsp.EMPTY`. In C++: `srci::BufferStateRsp` (`srci/enums.hpp`), e.g. `BufferStateRsp::EMPTY`.
 
 ---
 

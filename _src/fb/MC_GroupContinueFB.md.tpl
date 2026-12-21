@@ -42,6 +42,12 @@ from srci.fb import MC_GroupContinueFB
 client.execute(MC_GroupContinueFB())
 ```
 
+### C++
+
+```cpp
+client.execute<MC_GroupContinueFB>();
+```
+
 ## Notes
 
 - After an error: {{fb MC_GroupResetFB}} → {{fb MC_EnableRobotFB}} → GroupContinue.

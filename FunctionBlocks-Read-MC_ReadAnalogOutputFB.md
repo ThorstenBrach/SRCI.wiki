@@ -38,7 +38,7 @@ to it, and the PLC reads both through the robot.
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_ReadAnalogOutputFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_ReadAnalogOutputFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -199,6 +199,15 @@ aout = MC_ReadAnalogOutputFB()
 aout.ParCmd.Index = 1
 out = client.execute(aout).OutCmd
 print(out.Value, out.Unit.name)
+```
+
+### C++
+
+```cpp
+MC_ReadAnalogOutputFB aout;
+aout.ParCmd.Index = 1;
+const auto& out = client.execute(aout).OutCmd;
+std::printf("%.3f%s\n", out.Value, out.Unit == UnitType::VOLT ? " V" : "");
 ```
 
 ## See also

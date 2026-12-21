@@ -15,7 +15,7 @@
 <tr><td>2</td><td><b>NO_REACTION</b></td><td>2: No reaction Error event is ignored by active move command</td></tr>
 </table>
 
-In Python: `from srci.types import ErrorReaction`, e.g. `ErrorReaction.ABORT_AND_MOVE`.
+In Python: `from srci.types import ErrorReaction`, e.g. `ErrorReaction.ABORT_AND_MOVE`. In C++: `srci::ErrorReaction` (`srci/enums.hpp`), e.g. `ErrorReaction::ABORT_AND_MOVE`.
 
 ---
 

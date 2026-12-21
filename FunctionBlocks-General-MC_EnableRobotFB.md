@@ -49,7 +49,7 @@ under *Robot vendors* list what is known. See also [Operation modes](Concepts-Op
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_EnableRobotFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_EnableRobotFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -244,6 +244,22 @@ enable.ParCmd.StepMode = StepMode.EXACT_STOP
 client.enable(enable)
 enable.ParCmd.HoldToRun = True             # sent to the robot as a parameter update
 enable.ParCmd.ManualStep = True            # rising edge: next motion
+```
+
+### C++
+
+```cpp
+client.execute<MC_GroupResetFB>();                      // acknowledge what is pending
+auto& enable = client.create<MC_EnableRobotFB>();
+client.enable(enable);                                  // returns when Enabled (throws on Error)
+// ... motions ...
+client.disable(enable);                                 // drives off
+
+// T1 External: release the buffered motions one by one
+enable.ParCmd.StepMode = StepMode::EXACT_STOP;
+client.enable(enable);
+client.call([&] { enable.ParCmd.HoldToRun = true; });   // sent to the robot as a parameter update
+client.call([&] { enable.ParCmd.ManualStep = true; });  // rising edge: next motion
 ```
 
 ## See also

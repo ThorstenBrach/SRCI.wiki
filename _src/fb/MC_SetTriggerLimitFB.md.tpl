@@ -67,6 +67,19 @@ lim.ParCmd.EmitterID = 3
 client.start(lim)
 ```
 
+### C++
+
+```cpp
+auto& lim = client.create<MC_SetTriggerLimitFB>();
+lim.ParCmd.TriggerMode = TriggerModeLimit::JOINT_CURRENT;
+lim.ParCmd.Data_1.fill(999999.0F);
+lim.ParCmd.Data_2.fill(999999.0F);
+lim.ParCmd.Data_1[1] = 8000.0F;       // J2: fire above 8 A ...
+lim.ParCmd.Data_2[1] = 6000.0F;       // ... reset below 6 A
+lim.ParCmd.EmitterID = 3;
+client.start(lim);
+```
+
 ## See also
 
 {{fb MC_ReactAtTriggerFB}} · {{fb MC_ForceLimitFB}} · [Triggers](Concepts-Triggers)

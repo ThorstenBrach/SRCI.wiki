@@ -41,6 +41,12 @@ from srci.fb import MC_GroupStopFB
 client.execute(MC_GroupStopFB())
 ```
 
+### C++
+
+```cpp
+client.execute<MC_GroupStopFB>();
+```
+
 ## Notes
 
 - Some robot controllers (e.g. JAKA) accept the next motion after GroupStop only after a

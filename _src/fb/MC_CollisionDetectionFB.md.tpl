@@ -64,6 +64,15 @@ coll.ParCmd.Sensitivity = 100.0
 client.execute(coll)                     # PARALLEL: at once
 ```
 
+### C++
+
+```cpp
+MC_CollisionDetectionFB coll;
+coll.ParCmd.ActivateMonitoring = true;
+coll.ParCmd.Sensitivity = 100.0F;
+client.execute(coll);                    // PARALLEL: at once
+```
+
 ## See also
 
 {{fb MC_ForceLimitFB}} · {{fb MC_GroupResetFB}} · [Diagnostics](Concepts-Diagnostics) · [User data](Concepts-UserData)

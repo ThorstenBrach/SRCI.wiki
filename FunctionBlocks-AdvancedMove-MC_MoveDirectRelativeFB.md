@@ -48,7 +48,7 @@ see the picture below. Use it only where the space around is free.
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_MoveDirectRelativeFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_MoveDirectRelativeFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -276,6 +276,14 @@ from srci.fb import MC_MoveDirectRelativeFB
 away = MC_MoveDirectRelativeFB()
 away.ParCmd.Distance.X = -200.0
 client.execute(away, timeout=30.0)
+```
+
+### C++
+
+```cpp
+MC_MoveDirectRelativeFB away;
+away.ParCmd.Distance.X = -200.0F;
+client.execute(away, 30.0);
 ```
 
 ## See also

@@ -44,7 +44,7 @@ For the position at a sensor edge use [MC_MeasuringInputFB](FunctionBlocks-Addit
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_UnitMeasurementFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_UnitMeasurementFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -204,6 +204,20 @@ client.execute(path_motion, timeout=60.0)
 client.set(m.ParCmd, NewMeasurement=False)
 client.set(m.ParCmd, NewMeasurement=True)      # next edge: stop and read
 print(m.OutCmd.Result, "mm")
+```
+
+### C++
+
+```cpp
+auto& m = client.create<MC_UnitMeasurementFB>();
+m.ParCmd.MeasuringMode = MeasuringUnitMode::SEGMENT_LENGTH;
+client.enable(m);
+client.call([&] { m.ParCmd.NewMeasurement = true; });   // start
+client.execute(path_motion, 60.0);
+client.call([&] { m.ParCmd.NewMeasurement = false; });
+client.run();                                           // one cycle, so that the block sees the change
+client.call([&] { m.ParCmd.NewMeasurement = true; });   // next edge: stop and read
+client.call([&] { std::printf("%.2f mm\n", m.OutCmd.Result); });
 ```
 
 ## See also

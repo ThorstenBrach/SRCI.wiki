@@ -48,7 +48,7 @@ and the target free. Check the sign of the offset once at low speed.
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_MoveDepartDirectFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_MoveDepartDirectFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -288,6 +288,16 @@ dep.ParCmd.TargetPosition = next_pos
 dep.ParCmd.Offset.Z = -100.0
 dep.ParCmd.VelocityCoefficient = 0.3
 client.execute(dep, timeout=60.0)
+```
+
+### C++
+
+```cpp
+MC_MoveDepartDirectFB dep;
+dep.ParCmd.TargetPosition = next_pos;
+dep.ParCmd.Offset.Z = -100.0F;
+dep.ParCmd.VelocityCoefficient = 0.3F;
+client.execute(dep, 60.0);
 ```
 
 ## See also

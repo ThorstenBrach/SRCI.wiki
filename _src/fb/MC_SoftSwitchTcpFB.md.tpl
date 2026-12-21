@@ -60,6 +60,17 @@ client.start(soft)                            # active until the next command ta
 client.execute(MC_ActivateNextCommandFB())    # end the compliance, go on with the program
 ```
 
+### C++
+
+```cpp
+auto& soft = client.create<MC_SoftSwitchTcpFB>();
+soft.ParCmd.CompliantAxes = 0b000011;         // compliant in X and Y of the tool
+soft.ParCmd.ResistanceForceTCP = 100.0F;
+client.start(soft);                           // active until the next command takes over
+// ... close the gripper while the robot yields ...
+client.execute<MC_ActivateNextCommandFB>();   // end the compliance, go on with the program
+```
+
 ## See also
 
 {{fb MC_ActivateNextCommandFB}} · {{fb MC_FreeDriveFB}} · {{fb MC_ForceLimitFB}}

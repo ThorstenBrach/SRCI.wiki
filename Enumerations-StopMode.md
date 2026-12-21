@@ -15,7 +15,7 @@
 <tr><td>2</td><td><b>STOP_ALL_SUBPROGRAMS</b></td><td>2: Stop all subprograms All subprograms independent of the input parameter value of TargetID are stopped</td></tr>
 </table>
 
-In Python: `from srci.types import StopMode`, e.g. `StopMode.STOP_JOB_ID`.
+In Python: `from srci.types import StopMode`, e.g. `StopMode.STOP_JOB_ID`. In C++: `srci::StopMode` (`srci/enums.hpp`), e.g. `StopMode::STOP_JOB_ID`.
 
 ---
 

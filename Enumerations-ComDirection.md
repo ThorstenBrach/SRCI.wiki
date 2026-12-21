@@ -14,7 +14,7 @@
 <tr><td>1</td><td><b>ROB_TO_PLC</b></td><td>communication direction Robot to PLC</td></tr>
 </table>
 
-In Python: `from srci.types import ComDirection`, e.g. `ComDirection.PLC_TO_ROB`.
+In Python: `from srci.types import ComDirection`, e.g. `ComDirection.PLC_TO_ROB`. In C++: `srci::ComDirection` (`srci/enums.hpp`), e.g. `ComDirection::PLC_TO_ROB`.
 
 ---
 

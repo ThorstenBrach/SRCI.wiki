@@ -49,7 +49,7 @@ depends on the mode:
 <tr><td>12</td><td><b>CORNER_DISTANCE_1R</b></td><td>Define blending sphere with starting radius</td></tr>
 </table>
 
-In Python: `from srci.types import BlendingMode`, e.g. `BlendingMode.EXACT_STOP`.
+In Python: `from srci.types import BlendingMode`, e.g. `BlendingMode.EXACT_STOP`. In C++: `srci::BlendingMode` (`srci/enums.hpp`), e.g. `BlendingMode::EXACT_STOP`.
 
 ---
 

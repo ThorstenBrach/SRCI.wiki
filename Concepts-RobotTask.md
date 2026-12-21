@@ -86,7 +86,8 @@ RobotTask(Enable            := RobotEnable,
 The declarations of these variables are shown in
 [Getting started: TwinCAT](GettingStarted-TwinCAT#3-declare-the-robot).
 
-In Python the [`SrciClient`](GettingStarted-Python) or a `RobotProgram` does this for you: it
+In Python and C++ the `SrciClient` ([Python](GettingStarted-Python), [C++](GettingStarted-Cpp)) or a
+`RobotProgram` does this for you: it
 calls all added blocks and then the RobotTask in a fixed cycle (default 10 ms).
 
 ## Configuration: ParCfg
@@ -456,6 +457,37 @@ if task.Error:
 
 `client.program` is the `RobotProgram`: `ParCfg`, `robot_task`, `axes_group`, `user_data`, the
 data lists `tools`, `frames`, `loads`, … and the `enable` flag are its attributes.
+
+## C++
+
+```cpp
+TcpTransport transport("192.168.2.10", 5000, 256, 256);
+SrciClient client(transport);
+RobotProgram& program = client.program();
+program.ParCfg.Com.LifeSignTimeOut = 500;       // [ms], before the first wait: configure
+auto& modes = program.ParCfg.Plc.Parameter.SynchronizationModes;
+modes.Tool[SyncTime::DURING_START_UP] = SyncMode::SERVER_TO_CLIENT;
+modes.Tool[SyncTime::AFTER_START_UP] = SyncMode::AUTOMATIC;
+program.ParCfg.Rob.Parameter.MessageLevel = MessageLevel::WARNING;
+
+client.wait_initialized(15.0);                  // starts the cycle, waits for Initialized
+MC_RobotTaskFB& task = program.robot_task;      // the MC_RobotTaskFB instance
+client.run_until([&] { return task.Synchronized; }, 15.0);
+client.call([&] { std::printf("%s\n", program.user_data.RCManufacturer.c_str()); });
+
+// reconnect after an error: Enable FALSE for some cycles, then TRUE again
+bool error = false;
+client.call([&] { error = task.Error; });
+if (error) {
+    client.call([&] { task.Enable = false; });
+    client.run(5);
+    client.call([&] { task.Enable = true; });
+    client.wait_initialized(15.0);
+}
+```
+
+`client.program()` is the `RobotProgram` with the same members as in Python; `Enable` is the input
+of `robot_task` itself. All members are listed in the [C++ API](Cpp-API#robotprogram).
 
 ## Typical mistakes
 

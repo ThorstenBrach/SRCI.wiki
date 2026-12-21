@@ -19,7 +19,7 @@
 <tr><td>6</td><td><b>ABC_TWO_POINT_METHOD</b></td><td>6: ABC-Two-Point-Method</td></tr>
 </table>
 
-In Python: `from srci.types import ToolCalculationMode`, e.g. `ToolCalculationMode.TWO_POINT_Z_METHOD`.
+In Python: `from srci.types import ToolCalculationMode`, e.g. `ToolCalculationMode.TWO_POINT_Z_METHOD`. In C++: `srci::ToolCalculationMode` (`srci/enums.hpp`), e.g. `ToolCalculationMode::TWO_POINT_Z_METHOD`.
 
 ---
 

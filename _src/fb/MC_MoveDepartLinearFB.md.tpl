@@ -58,6 +58,16 @@ dep.ParCmd.VelocityCoefficient = 0.3
 client.execute(dep, timeout=60.0)
 ```
 
+### C++
+
+```cpp
+MC_MoveDepartLinearFB dep;
+dep.ParCmd.TargetPosition = next_pos;
+dep.ParCmd.Offset.Z = -100.0F;
+dep.ParCmd.VelocityCoefficient = 0.3F;
+client.execute(dep, 60.0);
+```
+
 ## See also
 
 {{fb MC_MoveApproachLinearFB}} · {{fb MC_MoveDepartDirectFB}} · {{fb MC_MovePickPlaceLinearFB}}

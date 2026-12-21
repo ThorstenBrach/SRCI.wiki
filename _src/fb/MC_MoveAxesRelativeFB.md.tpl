@@ -51,6 +51,14 @@ turn.ParCmd.JointDistance.J6 = 90.0
 client.execute(turn, timeout=30.0)
 ```
 
+### C++
+
+```cpp
+MC_MoveAxesRelativeFB turn;
+turn.ParCmd.JointDistance.J6 = 90.0F;
+client.execute(turn, 30.0);
+```
+
 ## See also
 
 {{fb MC_MoveAxesAbsoluteFB}} · {{fb MC_MoveDirectRelativeFB}} · {{fb MC_GroupJogFB}}

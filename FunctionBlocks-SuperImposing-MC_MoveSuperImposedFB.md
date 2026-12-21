@@ -49,7 +49,7 @@ a trigger action was started.
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_MoveSuperImposedFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_MoveSuperImposedFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -241,6 +241,14 @@ from srci.fb import MC_MoveSuperImposedFB
 sup = MC_MoveSuperImposedFB()
 sup.ParCmd.Offset.Y = 2.5
 client.execute(sup, timeout=30.0)
+```
+
+### C++
+
+```cpp
+MC_MoveSuperImposedFB sup;
+sup.ParCmd.Offset.Y = 2.5F;
+client.execute(sup, 30.0);
 ```
 
 ## See also

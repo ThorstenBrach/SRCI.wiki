@@ -52,7 +52,7 @@ Points to watch:
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_ActivateConveyorTrackingFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_ActivateConveyorTrackingFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -195,6 +195,17 @@ track.ParCmd.ConnectionMode = ConnectionMode.RC_CONNECTED
 client.enable(track)
 # ... parts are tracked ...
 client.disable(track)
+```
+
+### C++
+
+```cpp
+auto& track = client.create<MC_ActivateConveyorTrackingFB>();
+track.ParCmd.ConveyorNo = 1;
+track.ParCmd.ConnectionMode = ConnectionMode::RC_CONNECTED;
+client.enable(track);
+// ... parts are tracked ...
+client.disable(track);
 ```
 
 ## See also

@@ -51,7 +51,7 @@ depends on the vendor. Note the unit: here mm, in the circular and the PTP cam b
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_MoveLinearCamFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_MoveLinearCamFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -293,6 +293,18 @@ move.ParCmd.Position = glue_end
 move.ParCmd.Index, move.ParCmd.OutputBitmask, move.ParCmd.Value = 1, 0b1, 0b1
 move.ParCmd.TriggerDistance = 20.0
 client.execute(move, timeout=60.0)
+```
+
+### C++
+
+```cpp
+MC_MoveLinearCamFB move;
+move.ParCmd.Position = glue_end;
+move.ParCmd.Index = 1;
+move.ParCmd.OutputBitmask = 0b1;
+move.ParCmd.Value = 0b1;
+move.ParCmd.TriggerDistance = 20.0F;
+client.execute(move, 60.0);
 ```
 
 ## See also

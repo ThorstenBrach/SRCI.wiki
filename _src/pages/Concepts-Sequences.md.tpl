@@ -257,6 +257,19 @@ client.start(rp, ProcessingMode=ProcessingMode.CONTINUOUS)        # values follo
 client.execute(rp, ProcessingMode=ProcessingMode.DEACTIVATE)      # new rising edge ends it
 ```
 
+```cpp
+auto& rp = client.create<MC_ReadActualPositionFB>();
+rp.ProcessingMode = ProcessingMode::CONTINUOUS;
+client.start(rp);                                                 // values follow the robot
+// ...
+client.call([&] {
+    rp.Execute = false;                                           // falling edge ...
+    rp.ProcessingMode = ProcessingMode::DEACTIVATE;
+});
+client.run(1);
+client.execute(rp);                                               // ... new rising edge ends it
+```
+
 ### Changing ProcessingMode while a command runs
 
 `ProcessingMode` and `SequenceFlag` belong to the command as the robot received it. Changing them

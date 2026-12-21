@@ -155,9 +155,9 @@ in `AxisExternalUsed`. The short types used in the cyclic data ([RobotCartesianP
 
 ## Data in PLC and robot
 
-Tools, frames and loads are stored in the robot. The PLC (or the Python program) can keep a copy
+Tools, frames and loads are stored in the robot. The PLC (or the Python or C++ program) can keep a copy
 in the arrays of the [MC_RobotTaskFB](FunctionBlocks-General-MC_RobotTaskFB) (`ToolData`, `FrameData`, `LoadData`; in Python
-`client.program.tools`, `frames`, `loads`). Which side is the master and when the data are compared
+`client.program.tools`, `frames`, `loads`, in C++ `client.program().tools`, ...). Which side is the master and when the data are compared
 is set with the synchronization modes, see
 [RobotTask and initialization](Concepts-RobotTask#synchronization-of-data). Single entries are read
 and written with [MC_ReadToolDataFB](FunctionBlocks-Read-MC_ReadToolDataFB) / [MC_WriteToolDataFB](FunctionBlocks-Write-MC_WriteToolDataFB),
@@ -222,6 +222,35 @@ move.ParCmd.ConfigMode.Elbow = ArmConfigElbow.SAME
 move.ParCmd.ConfigMode.Wrist = ArmConfigWrist.SAME
 move.ParCmd.TurnMode = TurnMode.SAME
 client.execute(move)
+```
+
+C++:
+
+```cpp
+MC_WriteFrameDataFB frame;
+frame.ParCmd.FrameNo = 2;
+auto& d = frame.ParCmd.FrameData;
+d.ReferenceFrame = 0;                                   // relative to the world
+d.X = 800.0F;
+d.Rz = 30.0F;                                           // the other values stay 0
+client.execute(frame);
+
+MC_ReadActualPositionFB read;
+read.ParCmd.ToolNo = 1;
+read.ParCmd.FrameNo = 2;
+client.execute(read);
+
+RobotCartesianPosition above = read.OutCmd.ActualCartesianPosition;   // a copy
+above.Z += 50.0F;
+MC_MoveLinearAbsoluteFB up;
+up.ParCmd.Position = above;
+up.ParCmd.ToolNo = 1;
+up.ParCmd.FrameNo = 2;
+up.ParCmd.ConfigMode.Shoulder = ArmConfigShoulder::SAME;
+up.ParCmd.ConfigMode.Elbow = ArmConfigElbow::SAME;
+up.ParCmd.ConfigMode.Wrist = ArmConfigWrist::SAME;
+up.ParCmd.TurnMode = TurnMode::SAME;
+client.execute(up);
 ```
 
 ## Typical mistakes

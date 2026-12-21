@@ -47,7 +47,7 @@ the status word shows it as well (`UserData.RestartRequested`).
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_WriteSystemVariableFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_WriteSystemVariableFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -255,6 +255,19 @@ wr.ParCmd.DataType[0] = DataType.TYPE_UINT
 wr.ParCmd.Data_0 = list((1234).to_bytes(4, "little"))   # byte order: see the vendor documentation
 if client.execute(wr).OutCmd.RestartRequested:
     print("restart the robot controller to apply")
+```
+
+### C++
+
+```cpp
+MC_WriteSystemVariableFB wr;
+wr.ParCmd.ParameterID[0] = my_parameter;
+wr.ParCmd.DataType[0] = DataType::TYPE_UINT;
+const UDINT value = 1234;       // byte order: see the vendor documentation
+for (int i = 0; i < 4; ++i) wr.ParCmd.Data_0[i] = static_cast<BYTE>(value >> (8 * i));
+if (client.execute(wr).OutCmd.RestartRequested) {
+    std::printf("restart the robot controller to apply\n");
+}
 ```
 
 ## See also

@@ -15,7 +15,7 @@
 <tr><td>2</td><td><b>SYNCHRONIZED</b></td><td>Data between RC and PLC has been synchronized</td></tr>
 </table>
 
-In Python: `from srci.types import RiState`, e.g. `RiState.NOT_INITIALIZED`.
+In Python: `from srci.types import RiState`, e.g. `RiState.NOT_INITIALIZED`. In C++: `srci::RiState` (`srci/enums.hpp`), e.g. `RiState::NOT_INITIALIZED`.
 
 ---
 

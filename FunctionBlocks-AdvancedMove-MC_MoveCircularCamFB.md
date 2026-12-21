@@ -48,7 +48,7 @@ cannot start trigger actions. Support differs between robots; see the vendor pag
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_MoveCircularCamFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_MoveCircularCamFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -313,6 +313,20 @@ arc.ParCmd.Index, arc.ParCmd.OutputBitmask, arc.ParCmd.Value = 1, 0b1, 0b0
 arc.ParCmd.RelativePosition = True       # counted from the end of the arc ...
 arc.ParCmd.TriggerDistance = 10.0        # ... 10 % before it
 client.execute(arc, timeout=60.0)
+```
+
+### C++
+
+```cpp
+MC_MoveCircularCamFB arc;
+arc.ParCmd.AuxPoint = middle;
+arc.ParCmd.EndPoint = end;
+arc.ParCmd.Index = 1;
+arc.ParCmd.OutputBitmask = 0b1;
+arc.ParCmd.Value = 0b0;
+arc.ParCmd.RelativePosition = true;      // counted from the end of the arc ...
+arc.ParCmd.TriggerDistance = 10.0F;      // ... 10 % before it
+client.execute(arc, 60.0);
 ```
 
 ## See also

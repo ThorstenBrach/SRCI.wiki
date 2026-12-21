@@ -16,7 +16,7 @@
 <tr><td>4</td><td><b>CMD</b></td><td>Command related messages</td></tr>
 </table>
 
-In Python: `from srci.types import MessageType`, e.g. `MessageType.RI`.
+In Python: `from srci.types import MessageType`, e.g. `MessageType.RI`. In C++: `srci::MessageType` (`srci/enums.hpp`), e.g. `MessageType::RI`.
 
 ---
 

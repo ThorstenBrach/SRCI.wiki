@@ -43,7 +43,7 @@ obstacles. Check the direction of the offset once at low speed.
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_MoveDirectOffsetFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_MoveDirectOffsetFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -279,6 +279,15 @@ above = MC_MoveDirectOffsetFB()
 above.ParCmd.ReferencePosition = pick
 above.ParCmd.Offset.Z = -150.0
 client.execute(above, timeout=30.0)
+```
+
+### C++
+
+```cpp
+MC_MoveDirectOffsetFB above;
+above.ParCmd.ReferencePosition = pick;
+above.ParCmd.Offset.Z = -150.0F;
+client.execute(above, 30.0);
 ```
 
 ## See also

@@ -62,6 +62,19 @@ client.disable(ret)
 client.execute(MC_GroupContinueFB())
 ```
 
+### C++
+
+```cpp
+auto& ret = client.create<MC_ReturnToPrimaryFB>();
+ret.ParCmd.TrajectoryMode = TrajectoryMode::LINEAR_MOVEMENT;
+ret.ParCmd.DistanceLimit = 200.0F;
+client.enable(ret);
+client.run_until([&] { return ret.Done; }, 30.0);
+client.disable(ret);
+
+client.execute<MC_GroupContinueFB>();
+```
+
 ## See also
 
 {{fb MC_GroupJogFB}} · {{fb MC_GroupInterruptFB}} · {{fb MC_GroupContinueFB}} · [Sequences](Concepts-Sequences)

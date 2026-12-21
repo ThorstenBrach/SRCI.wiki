@@ -31,7 +31,7 @@ described in the robot documentation.
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_DeleteSplineFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_DeleteSplineFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -152,6 +152,14 @@ from srci.fb import MC_DeleteSplineFB
 d = MC_DeleteSplineFB()
 d.ParCmd.SplineID = -1          # all
 client.execute(d)
+```
+
+### C++
+
+```cpp
+MC_DeleteSplineFB del;
+del.ParCmd.SplineID = -1;       // all
+client.execute(del);
 ```
 
 ## See also

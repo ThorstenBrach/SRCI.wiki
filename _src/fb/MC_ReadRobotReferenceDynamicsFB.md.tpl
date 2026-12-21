@@ -25,7 +25,7 @@ write blocks:
 
 **PLC copy.** With `UpdateSystemData = TRUE` (default) a successful read also stores the values in
 the PLC copy (`ReferenceDynamics` of the {{fb MC_RobotTaskFB}}, in Python
-`client.program.reference_dynamics`). The RobotTask reads them by itself during the
+`client.program.reference_dynamics`, in C++ `client.program().reference_dynamics`). The RobotTask reads them by itself during the
 synchronization (if configured, see
 [RobotTask and initialization](Concepts-RobotTask#synchronization-of-data)).
 
@@ -53,6 +53,15 @@ from srci.fb import MC_ReadRobotReferenceDynamicsFB
 d = client.execute(MC_ReadRobotReferenceDynamicsFB()).OutCmd.DynamicValues
 print(f"100 % = {d.VelocityReference} mm/s")
 rate = 100.0 * 250.0 / d.VelocityReference      # rate [%] for 250 mm/s
+```
+
+### C++
+
+```cpp
+MC_ReadRobotReferenceDynamicsFB read;
+const auto& d = client.execute(read).OutCmd.DynamicValues;
+std::printf("100 %% = %.1f mm/s\n", d.VelocityReference);
+const REAL rate = 100.0F * 250.0F / d.VelocityReference;    // rate [%] for 250 mm/s
 ```
 
 ## See also

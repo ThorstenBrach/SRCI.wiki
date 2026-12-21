@@ -62,6 +62,19 @@ client.execute(block)
 print(block.OutCmd.ReferenceDynamicValues)
 ```
 
+### C++
+
+```cpp
+MC_WriteRobotReferenceDynamicsFB block;
+auto& d = block.ParCmd.DynamicValues;
+d.VelocityReference = 500.0F;        // mm/s at 100 %
+d.AccelerationReference = 2000.0F;   // mm/s^2
+d.DecelerationReference = -1.0F;     // not changed
+d.JerkReference = -1.0F;
+client.execute(block);
+std::printf("%.1f mm/s\n", block.OutCmd.ReferenceDynamicValues.VelocityReference);
+```
+
 ## See also
 
 {{fb MC_ReadRobotReferenceDynamicsFB}} · {{fb MC_WriteRobotDefaultDynamicsFB}} ·

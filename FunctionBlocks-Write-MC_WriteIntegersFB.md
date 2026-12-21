@@ -43,7 +43,7 @@ puts the command at the front of its buffer.
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_WriteIntegersFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_WriteIntegersFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -215,6 +215,15 @@ block = MC_WriteIntegersFB()
 block.ParCmd.Index[0] = 1
 block.ParCmd.Values[0] = 42
 client.execute(block)
+```
+
+### C++
+
+```cpp
+MC_WriteIntegersFB block;
+block.ParCmd.Index[0] = 1;
+block.ParCmd.Values[0] = 42;
+client.execute(block);
 ```
 
 ## See also

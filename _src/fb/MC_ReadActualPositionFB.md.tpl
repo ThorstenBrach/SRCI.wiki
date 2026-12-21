@@ -76,6 +76,28 @@ print(rp.OutCmd.ActualCartesianPosition.X)
 client.execute(rp, ProcessingMode=ProcessingMode.DEACTIVATE)   # new rising edge ends it
 ```
 
+### C++
+
+```cpp
+MC_ReadActualPositionFB pos;
+client.execute(pos);
+const auto& tcp = pos.OutCmd.ActualCartesianPosition;
+std::printf("X=%.1f Y=%.1f Z=%.1f  J1=%.1f\n", tcp.X, tcp.Y, tcp.Z, pos.OutCmd.ActualJointPosition.J1);
+
+// continuous: values follow the robot until DEACTIVATE
+auto& rp = client.create<MC_ReadActualPositionFB>();
+rp.ProcessingMode = ProcessingMode::CONTINUOUS;
+client.start(rp);
+client.run_until([&] { return rp.Valid; });
+client.call([&] { std::printf("X = %.1f\n", rp.OutCmd.ActualCartesianPosition.X); });
+client.call([&] {
+    rp.Execute = false;
+    rp.ProcessingMode = ProcessingMode::DEACTIVATE;
+});
+client.run();                                      // one cycle with Execute = false
+client.execute(rp);                                // the new rising edge ends it
+```
+
 ## See also
 
 {{fb MC_ReadActualPositionCyclicFB}} · {{fb MC_ReadActualTCPVelocityFB}} · [Positions and coordinate systems](Concepts-PositionsAndFrames) · [Function block behavior](Concepts-FunctionBlockBehavior)

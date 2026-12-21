@@ -3,7 +3,7 @@
 A robot cell that runs for months will meet every kind of error: a wrong parameter after a
 program change, a target the robot cannot reach, an operator who opens the safety door, a
 fieldbus cable that is pulled. This guide shows how to structure the PLC program (or the Python
-script) so that every error ends in a **defined state** and the cell can be restarted with one
+or C++ program) so that every error ends in a **defined state** and the cell can be restarted with one
 button – without reading the code of every block.
 
 It builds on [Diagnostics](Concepts-Diagnostics) (where errors show up) and on the step chain of
@@ -198,6 +198,62 @@ while True:
         print(f"class {cls}, no result in time: {error}")
         input("Remove the cause and press Enter to restart ...")
         recover(client, cls)
+```
+
+### C++
+
+The same in C++: `CommandError` carries the name of the block and its `error_id`; the text says
+whether the block ended with an error or was aborted.
+
+```cpp
+bool connection_lost(SrciClient& client) {
+    bool lost = false;
+    client.call([&] {
+        const auto& task = client.program().robot_task;
+        lost = task.Error || !task.Initialized;
+    });
+    return lost;
+}
+
+int error_class(SrciClient& client, const CommandError& error) {
+    if (connection_lost(client)) return 4;
+    if (std::string(error.what()).find("aborted") != std::string::npos) return 3;
+    const unsigned code = error.error_id;
+    if (code < 0x100 || (code >= 0x8400 && code <= 0x86FF)) return 1;   // found by the library: a program error
+    return 2;
+}
+
+void recover(SrciClient& client, int cls) {
+    std::printf("Remove the cause and press Enter to restart ...\n");
+    std::getchar();
+    if (cls == 4) {                                                     // restart the connection
+        client.call([&] { client.program().robot_task.Enable = false; });
+        client.run(5);
+        client.call([&] { client.program().robot_task.Enable = true; });
+        client.wait_initialized(15.0);
+    } else {
+        client.execute<MC_GroupStopFB>(5.0, false);
+    }
+    client.execute<MC_GroupResetFB>(30.0, false);
+}
+
+void run_with_recovery(SrciClient& client, const std::function<void()>& run_cell) {
+    for (;;) {
+        try {
+            run_cell();                                                 // see the pick-and-place guide
+            return;
+        } catch (const CommandError& error) {
+            const int cls = error_class(client, error);
+            std::printf("class %d: %s\n", cls, error.what());
+            if (cls == 1) throw;                                        // a bug: do not retry
+            recover(client, cls);
+        } catch (const WaitTimeoutError& error) {                       // e.g. interrupted by the safety door
+            const int cls = connection_lost(client) ? 4 : 3;
+            std::printf("class %d, no result in time: %s\n", cls, error.what());
+            recover(client, cls);
+        }
+    }
+}
 ```
 
 ## Retry or not?

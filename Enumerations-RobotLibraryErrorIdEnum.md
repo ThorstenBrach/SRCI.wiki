@@ -324,7 +324,7 @@
 <tr><td>16#8D98</td><td><b>ERR_INVALID_PARAM_CIRCMODE_UNKNOWN</b></td><td>Invalid param circmode unknown</td></tr>
 </table>
 
-In Python: `from srci.types import RobotLibraryErrorIdEnum`, e.g. `RobotLibraryErrorIdEnum.NO_ERROR`.
+In Python: `from srci.types import RobotLibraryErrorIdEnum`, e.g. `RobotLibraryErrorIdEnum.NO_ERROR`. In C++: `srci::RobotLibraryErrorIdEnum` (`srci/enums.hpp`), e.g. `RobotLibraryErrorIdEnum::NO_ERROR`.
 
 ---
 

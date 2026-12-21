@@ -55,6 +55,17 @@ for correction in corrections:          # e.g. from a sensor
 client.disable(dyn)
 ```
 
+### C++
+
+```cpp
+auto& dyn = client.create<MC_MoveSuperImposedDynamicFB>();
+client.enable(dyn);
+for (const REAL correction : corrections) {     // e.g. from a sensor
+    client.call([&] { dyn.ParCmd.Offset.Z = correction; });
+}
+client.disable(dyn);
+```
+
 ## See also
 
 {{fb MC_MoveSuperImposedFB}} · [Motion parameters](Concepts-MotionParameters)

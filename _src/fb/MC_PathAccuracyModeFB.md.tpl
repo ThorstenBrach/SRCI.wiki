@@ -41,6 +41,15 @@ client.enable(acc)
 client.disable(acc)
 ```
 
+### C++
+
+```cpp
+auto& acc = client.create<MC_PathAccuracyModeFB>();
+client.enable(acc);
+// ... accurate motions, e.g. the glue path ...
+client.disable(acc);
+```
+
 ## See also
 
 [Motion parameters](Concepts-MotionParameters) · {{fb MC_AvoidSingularityFB}}

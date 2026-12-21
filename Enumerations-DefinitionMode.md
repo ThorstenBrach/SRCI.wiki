@@ -14,7 +14,7 @@
 <tr><td>2</td><td><b>Face</b></td><td>ZeroPoint describes point on face of body. Parameter values for X2, Y2, Z2 will be ignored</td></tr>
 </table>
 
-In Python: `from srci.types import DefinitionMode`, e.g. `DefinitionMode.Center`.
+In Python: `from srci.types import DefinitionMode`, e.g. `DefinitionMode.Center`. In C++: `srci::DefinitionMode` (`srci/enums.hpp`), e.g. `DefinitionMode::Center`.
 
 ---
 

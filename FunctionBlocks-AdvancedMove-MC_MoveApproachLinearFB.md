@@ -52,7 +52,7 @@ speed. Not every robot supports this block or all reference types; see the vendo
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_MoveApproachLinearFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_MoveApproachLinearFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -294,6 +294,17 @@ app.ParCmd.Offset.Z = -100.0
 app.ParCmd.AuxCornerDistance = 20.0     # no stop at the auxiliary point
 app.ParCmd.VelocityCoefficient = 0.3
 client.execute(app, timeout=60.0)
+```
+
+### C++
+
+```cpp
+MC_MoveApproachLinearFB app;
+app.ParCmd.TargetPosition = pick;
+app.ParCmd.Offset.Z = -100.0F;
+app.ParCmd.AuxCornerDistance = 20.0F;   // no stop at the auxiliary point
+app.ParCmd.VelocityCoefficient = 0.3F;
+client.execute(app, 60.0);
 ```
 
 ## See also

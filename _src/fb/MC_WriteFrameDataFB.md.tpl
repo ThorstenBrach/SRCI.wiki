@@ -28,7 +28,7 @@ with an error.
 at once; `BUFFERED` / `ABORTING` with `PRIMARY_SEQUENCE` or `SECONDARY_SEQUENCE` in the sequence,
 after the motions before it. Other modes are refused.
 
-**PLC copy:** when the robot has accepted the frame, the block also updates the PLC copy (`FrameData[n]` of the {{fb MC_RobotTaskFB}}, in Python `client.program.frames[n]`), so PLC and robot stay in step. A refused write leaves the PLC copy unchanged. How the copy is compared with the robot at the start-up and later is set with the synchronization modes, see [RobotTask and initialization](Concepts-RobotTask#synchronization-of-data).
+**PLC copy:** when the robot has accepted the frame, the block also updates the PLC copy (`FrameData[n]` of the {{fb MC_RobotTaskFB}}, in Python `client.program.frames[n]`, in C++ `client.program().frames[n]`), so PLC and robot stay in step. A refused write leaves the PLC copy unchanged. How the copy is compared with the robot at the start-up and later is set with the synchronization modes, see [RobotTask and initialization](Concepts-RobotTask#synchronization-of-data).
 
 <!-- parameters -->
 
@@ -51,6 +51,20 @@ d.ReferenceFrame = 0                    # relative to the world
 d.X, d.Y, d.Z = 400.0, -200.0, 50.0     # corner of the table
 d.Rx, d.Ry, d.Rz = 0.0, 0.0, 90.0
 client.execute(block)
+```
+
+### C++
+
+```cpp
+MC_WriteFrameDataFB block;
+block.ParCmd.FrameNo = 1;
+auto& d = block.ParCmd.FrameData;
+d.ReferenceFrame = 0;     // relative to the world
+d.X = 400.0F;             // corner of the table
+d.Y = -200.0F;
+d.Z = 50.0F;
+d.Rz = 90.0F;             // Rx and Ry stay 0
+client.execute(block);
 ```
 
 ## See also

@@ -16,7 +16,7 @@
 <tr><td>3</td><td><b>SPHERE</b></td><td>3: Sphere (only DefinitionMode 1)</td></tr>
 </table>
 
-In Python: `from srci.types import AreaType`, e.g. `AreaType.AXES`.
+In Python: `from srci.types import AreaType`, e.g. `AreaType.AXES`. In C++: `srci::AreaType` (`srci/enums.hpp`), e.g. `AreaType::AXES`.
 
 ---
 

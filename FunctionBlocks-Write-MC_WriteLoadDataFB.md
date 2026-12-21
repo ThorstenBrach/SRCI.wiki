@@ -39,7 +39,7 @@ at once; `BUFFERED` / `ABORTING` with `PRIMARY_SEQUENCE` or `SECONDARY_SEQUENCE`
 after the motions before it – e.g. switch to the heavier load right after the gripper has closed.
 Other modes are refused.
 
-**PLC copy:** when the robot has accepted the load, the block also updates the PLC copy (`LoadData[n]` of the [MC_RobotTaskFB](FunctionBlocks-General-MC_RobotTaskFB), in Python `client.program.loads[n]`), so PLC and robot stay in step. A refused write leaves the PLC copy unchanged. How the copy is compared with the robot at the start-up and later is set with the synchronization modes, see [RobotTask and initialization](Concepts-RobotTask#synchronization-of-data).
+**PLC copy:** when the robot has accepted the load, the block also updates the PLC copy (`LoadData[n]` of the [MC_RobotTaskFB](FunctionBlocks-General-MC_RobotTaskFB), in Python `client.program.loads[n]`, in C++ `client.program().loads[n]`), so PLC and robot stay in step. A refused write leaves the PLC copy unchanged. How the copy is compared with the robot at the start-up and later is set with the synchronization modes, see [RobotTask and initialization](Concepts-RobotTask#synchronization-of-data).
 
 How a read (also with `-1`) and a write keep the PLC copy in step – shown for tools; frames and
 loads work the same way:
@@ -48,7 +48,7 @@ loads work the same way:
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_WriteLoadDataFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_WriteLoadDataFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -211,6 +211,17 @@ d = block.ParCmd.LoadData
 d.Mass = 2.5                            # kg, gripper + part
 d.X, d.Y, d.Z = 0.0, 0.0, 80.0          # centre of gravity from the flange [mm]
 client.execute(block)
+```
+
+### C++
+
+```cpp
+MC_WriteLoadDataFB block;
+block.ParCmd.LoadNo = 1;
+auto& d = block.ParCmd.LoadData;
+d.Mass = 2.5F;            // kg, gripper + part
+d.Z = 80.0F;              // centre of gravity from the flange [mm]; X and Y stay 0
+client.execute(block);
 ```
 
 ## See also

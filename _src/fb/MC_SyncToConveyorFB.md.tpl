@@ -61,6 +61,17 @@ client.run_until(lambda: sync.OutCmd.InSync, timeout=30.0)
 # ... motions with FrameNo = 5 ...
 ```
 
+### C++
+
+```cpp
+auto& sync = client.create<MC_SyncToConveyorFB>();
+sync.ParCmd.ConveyorNo = 1;
+sync.ParCmd.FrameNo = 5;
+client.enable(sync);
+client.run_until([&] { return sync.OutCmd.InSync; }, 30.0);
+// ... motions with FrameNo = 5 ...
+```
+
 ## See also
 
 {{fb MC_ActivateConveyorTrackingFB}} · {{fb MC_RedefineTrackingPosFB}} · {{fb MC_ConfigureConveyorFB}}

@@ -58,6 +58,15 @@ fk.ParCmd.ToolNo = 1
 tcp = client.execute(fk).OutCmd.CartesianPosition
 ```
 
+### C++
+
+```cpp
+MC_CalculateForwardKinematicFB fk;
+fk.ParCmd.JointPosition = joints;
+fk.ParCmd.ToolNo = 1;
+const auto tcp = client.execute(fk).OutCmd.CartesianPosition;
+```
+
 ## See also
 
 {{fb MC_CalculateInverseKinematicFB}} · {{fb MC_CalculateCartesianPositionFB}} · [Positions and coordinate systems](Concepts-PositionsAndFrames)

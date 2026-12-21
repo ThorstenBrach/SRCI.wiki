@@ -2,7 +2,7 @@
 
 A complete robot cell from start to end: connect, switch on, move home, then pick a part at one
 station and place it at another – in a loop, with pause and continue, and with a recovery after an
-error. The same cell is shown in Structured Text (TwinCAT / CODESYS) and in Python.
+error. The same cell is shown in Structured Text (TwinCAT / CODESYS), in Python and in C++.
 
 ![pick_and_place](images/figures/pick_and_place.svg)
 
@@ -359,6 +359,99 @@ with SrciClient(TcpTransport("192.168.2.10", 5000, 256, 256)) as client:
 script reads like the step chain without the CASE. The `finally` switches the drives off in every
 case, also on Ctrl+C. For a pause in Python, run the cycle in a thread and call
 [MC_GroupInterruptFB](FunctionBlocks-BasicMove-MC_GroupInterruptFB) / [MC_GroupContinueFB](FunctionBlocks-BasicMove-MC_GroupContinueFB) from the user interface.
+
+## The same cell in C++
+
+```cpp
+#include <cstdio>
+#include <exception>
+
+#include "srci/api.hpp"
+#include "srci/fb.hpp"
+
+using namespace srci;
+
+void gripper(SrciClient& client, bool closed) {
+    MC_WriteDigitalOutputsFB out;
+    out.ParCmd.Index[0] = 1;
+    out.ParCmd.OutputBitmask[0] = 0b1;
+    out.ParCmd.Values[0] = closed ? 0b1 : 0b0;
+    client.execute(out);
+}
+
+void above(SrciClient& client, const RobotCartesianPosition& position, int tool = 1) {
+    MC_MoveDirectOffsetFB m;
+    m.ParCmd.ReferencePosition = position;
+    m.ParCmd.Offset.Z = -100.0F;
+    m.ParCmd.ToolNo = tool;
+    client.execute(m, 60.0);
+}
+
+void down(SrciClient& client, const RobotCartesianPosition& position, int tool = 1) {
+    MC_MoveLinearAbsoluteFB m;
+    m.ParCmd.Position = position;
+    m.ParCmd.VelocityRate = 20.0F;
+    m.ParCmd.ToolNo = tool;
+    client.execute(m, 60.0);
+}
+
+void up(SrciClient& client, int tool = 1) {
+    MC_MoveLinearRelativeFB m;
+    m.ParCmd.Distance.Z = -100.0F;
+    m.ParCmd.ToolNo = tool;
+    client.execute(m, 60.0);
+}
+
+void run_cell(SrciClient& client, const RobotJointPosition& home_joints, const RobotCartesianPosition& pick_pos,
+              const RobotCartesianPosition& place_pos, int cycles) {
+    client.execute<MC_GroupResetFB>();
+    auto& enable = client.create<MC_EnableRobotFB>();
+    client.enable(enable);
+    try {
+        MC_MoveAxesAbsoluteFB home;
+        home.ParCmd.JointPosition = home_joints;
+        home.ParCmd.VelocityRate = 30.0F;
+        client.execute(home, 60.0);
+        gripper(client, false);
+        for (int i = 0; i < cycles; ++i) {
+            above(client, pick_pos);
+            down(client, pick_pos);
+            gripper(client, true);
+            client.idle(0.3);                                // time to close
+            up(client);
+            above(client, place_pos);
+            down(client, place_pos);
+            gripper(client, false);
+            up(client);
+        }
+    } catch (const std::exception& error) {
+        std::printf("cycle stopped: %s\n", error.what());    // ErrorID and block in the message
+        client.execute<MC_GroupStopFB>(5.0, false);
+        client.disable(enable);
+        throw;
+    }
+    client.disable(enable);
+}
+
+int main() {
+    RobotJointPosition home_joints;                          // fill in your taught positions
+    RobotCartesianPosition pick_pos, place_pos;
+    try {
+        TcpTransport transport("192.168.2.10", 5000, 256, 256);
+        SrciClient client(transport);
+        client.wait_initialized(15.0);
+        run_cell(client, home_joints, pick_pos, place_pos, 10);
+    } catch (const std::exception& error) {
+        std::printf("ERROR: %s\n", error.what());
+        return 1;
+    }
+}
+```
+
+The moves are local variables: `execute` returns when the block is finished and out of the program.
+Only `enable` keeps running, so it is created with `client.create`. C++ has no `finally`; the drives are
+switched off in both ways out of the function. Ctrl+C ends a C++ program without this, see
+[Errors and stopping](GettingStarted-Cpp#6-errors-and-stopping).
 
 ## See also
 

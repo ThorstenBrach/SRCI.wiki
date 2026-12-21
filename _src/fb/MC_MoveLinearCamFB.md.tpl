@@ -61,6 +61,18 @@ move.ParCmd.TriggerDistance = 20.0
 client.execute(move, timeout=60.0)
 ```
 
+### C++
+
+```cpp
+MC_MoveLinearCamFB move;
+move.ParCmd.Position = glue_end;
+move.ParCmd.Index = 1;
+move.ParCmd.OutputBitmask = 0b1;
+move.ParCmd.Value = 0b1;
+move.ParCmd.TriggerDistance = 20.0F;
+client.execute(move, 60.0);
+```
+
 ## See also
 
 {{fb MC_MoveCircularCamFB}} · {{fb MC_MoveDirectCamFB}} · {{fb MC_WriteDigitalOutputsFB}} · [Triggers](Concepts-Triggers)

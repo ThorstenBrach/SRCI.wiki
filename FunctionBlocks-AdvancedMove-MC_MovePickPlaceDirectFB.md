@@ -51,7 +51,7 @@ the part has left the fixture before the robot turns away.
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_MovePickPlaceDirectFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_MovePickPlaceDirectFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -296,6 +296,17 @@ pp.ParCmd.TargetPosition = place
 pp.ParCmd.DepartOffset.Z = pp.ParCmd.ApproachOffset.Z = -100.0
 pp.ParCmd.VelocityCoefficient, pp.ParCmd.ReductionRate = 1.0, 30.0
 client.execute(pp, timeout=60.0)
+```
+
+### C++
+
+```cpp
+MC_MovePickPlaceDirectFB pp;
+pp.ParCmd.TargetPosition = place;
+pp.ParCmd.DepartOffset.Z = pp.ParCmd.ApproachOffset.Z = -100.0F;
+pp.ParCmd.VelocityCoefficient = 1.0F;
+pp.ParCmd.ReductionRate = 30.0F;
+client.execute(pp, 60.0);
 ```
 
 ## See also

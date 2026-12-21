@@ -17,7 +17,7 @@ restart:
 {{figure fc_sw_limits}}
 
 **PLC copy.** With `UpdateSystemData = TRUE` (default) a successful read also stores the values in
-the PLC copy (`SWLimits` of the {{fb MC_RobotTaskFB}}, in Python `client.program.sw_limits`). The
+the PLC copy (`SWLimits` of the {{fb MC_RobotTaskFB}}, in Python `client.program.sw_limits`, in C++ `client.program().sw_limits`). The
 RobotTask reads them by itself during the synchronization (if configured, see
 [RobotTask and initialization](Concepts-RobotTask#synchronization-of-data)).
 
@@ -45,6 +45,14 @@ from srci.fb import MC_ReadRobotSWLimitsFB
 
 lim = client.execute(MC_ReadRobotSWLimitsFB()).OutCmd.LimitValues
 print(f"J1: {lim.J1LowerLimit} … {lim.J1UpperLimit} °")
+```
+
+### C++
+
+```cpp
+MC_ReadRobotSWLimitsFB read;
+const auto& lim = client.execute(read).OutCmd.LimitValues;
+std::printf("J1: %.1f ... %.1f deg\n", lim.J1LowerLimit, lim.J1UpperLimit);
 ```
 
 ## See also

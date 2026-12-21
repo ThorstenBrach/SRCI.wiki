@@ -29,7 +29,7 @@ restart:
 ![fc_sw_limits](images/figures/fc_sw_limits.svg)
 
 **PLC copy.** With `UpdateSystemData = TRUE` (default) a successful read also stores the values in
-the PLC copy (`SWLimits` of the [MC_RobotTaskFB](FunctionBlocks-General-MC_RobotTaskFB), in Python `client.program.sw_limits`). The
+the PLC copy (`SWLimits` of the [MC_RobotTaskFB](FunctionBlocks-General-MC_RobotTaskFB), in Python `client.program.sw_limits`, in C++ `client.program().sw_limits`). The
 RobotTask reads them by itself during the synchronization (if configured, see
 [RobotTask and initialization](Concepts-RobotTask#synchronization-of-data)).
 
@@ -41,7 +41,7 @@ The block has no `ProcessingMode`; it runs at once, next to the motions.
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_ReadRobotSWLimitsFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_ReadRobotSWLimitsFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -171,6 +171,14 @@ from srci.fb import MC_ReadRobotSWLimitsFB
 
 lim = client.execute(MC_ReadRobotSWLimitsFB()).OutCmd.LimitValues
 print(f"J1: {lim.J1LowerLimit} … {lim.J1UpperLimit} °")
+```
+
+### C++
+
+```cpp
+MC_ReadRobotSWLimitsFB read;
+const auto& lim = client.execute(read).OutCmd.LimitValues;
+std::printf("J1: %.1f ... %.1f deg\n", lim.J1LowerLimit, lim.J1UpperLimit);
 ```
 
 ## See also

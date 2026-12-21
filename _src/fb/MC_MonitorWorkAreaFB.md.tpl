@@ -44,6 +44,18 @@ print("active" if mon.OutCmd.ActivationState else "inactive",
       "violated" if mon.OutCmd.MonitoringState else "ok")
 ```
 
+### C++
+
+```cpp
+auto& mon = client.create<MC_MonitorWorkAreaFB>();
+mon.ParCmd.WorkAreaNo = 1;
+client.enable(mon);
+client.call([&] {
+    std::printf("%s, %s\n", mon.OutCmd.ActivationState ? "active" : "inactive",
+                mon.OutCmd.MonitoringState ? "violated" : "ok");
+});
+```
+
 ## See also
 
 {{fb MC_ActivateWorkAreaFB}} · {{fb MC_WriteWorkAreaFB}} · {{fb MC_ReadWorkAreaFB}}

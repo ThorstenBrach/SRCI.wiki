@@ -76,6 +76,24 @@ full.ParCmd.PathChoice = PathChoice.COUNTERCLOCKWISE
 client.execute(full, timeout=60.0)
 ```
 
+### C++
+
+```cpp
+MC_MoveCircularAbsoluteFB arc;
+arc.ParCmd.CircMode = CircMode::BORDER;
+arc.ParCmd.AuxPoint = middle;        // RobotCartesianPosition, e.g. taught
+arc.ParCmd.EndPoint = end;
+client.execute(arc, 60.0);
+
+MC_MoveCircularAbsoluteFB full;      // full circle around a centre, in the XY plane of the frame
+full.ParCmd.CircMode = CircMode::CENTER_WITH_ANGLE;
+full.ParCmd.AuxPoint = centre;
+full.ParCmd.Angle = 360.0F;
+full.ParCmd.CircPlane = CircPlane::XY_PLANE;
+full.ParCmd.PathChoice = PathChoice::COUNTERCLOCKWISE;
+client.execute(full, 60.0);
+```
+
 ## See also
 
 {{fb MC_MoveCircularRelativeFB}} · {{fb MC_MoveCircularCamFB}} · {{fb MC_MoveLinearAbsoluteFB}}

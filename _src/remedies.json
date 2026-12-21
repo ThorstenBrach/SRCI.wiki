@@ -14,7 +14,7 @@
     "ERR_WORKAREANO_UNAVAILABLE": "This work area does not exist on the robot. Write it first with {{fb MC_WriteWorkAreaFB}}.",
     "ERR_TRIGGERMODE_NOT_ALLOWED": "The block does not accept this `TriggerMode`. See its parameter table.",
     "ERR_FRAMECALCULATIONMODE_INVALID": "Undefined `FrameCalculationMode`. Use a value of the enumeration.",
-    "ERR_SYNC_TOOL_COUNT_RC_HIGHER_THAN_PLC": "The robot has more tools than the PLC array can hold. Increase `TOOL_MAX` of the library (or the Python array) to at least the highest tool index of the robot + 1.",
+    "ERR_SYNC_TOOL_COUNT_RC_HIGHER_THAN_PLC": "The robot has more tools than the PLC array can hold. Increase `TOOL_MAX` of the library (in C++ the CMake variable `SRCI_TOOL_MAX`) to at least the highest tool index of the robot + 1.",
     "ERR_SYNC_LOAD_COUNT_RC_HIGHER_THAN_PLC": "The robot has more loads than the PLC array can hold. Increase `LOAD_MAX`.",
     "ERR_SYNC_FRAME_COUNT_RC_HIGHER_THAN_PLC": "The robot has more frames than the PLC array can hold. Increase `FRAME_MAX`.",
     "ERR_SYNC_WORKAREA_COUNT_RC_HIGHER_THAN_PLC": "The robot has more work areas than the PLC array can hold. Increase `WORK_AREAS_MAX`.",

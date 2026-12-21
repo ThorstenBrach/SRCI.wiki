@@ -31,7 +31,7 @@ language.
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_SwitchLanguageFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_SwitchLanguageFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -155,6 +155,14 @@ from srci.fb import MC_SwitchLanguageFB
 lang = MC_SwitchLanguageFB()
 lang.ParCmd.LanguageCode = "en"
 print(client.execute(lang).OutCmd.ActualLanguageCode)
+```
+
+### C++
+
+```cpp
+MC_SwitchLanguageFB lang;
+lang.ParCmd.LanguageCode = "en";
+std::printf("%s\n", client.execute(lang).OutCmd.ActualLanguageCode.c_str());
 ```
 
 ## See also

@@ -65,6 +65,18 @@ out = client.execute(sub, timeout=120.0).OutCmd
 print(out.ReturnData[0])
 ```
 
+### C++
+
+```cpp
+MC_CallSubprogramFB sub;
+sub.ProcessingMode = ProcessingMode::BUFFERED;
+sub.SequenceFlag = SequenceFlag::PRIMARY_SEQUENCE;
+sub.ParCmd.JobID = 12;
+sub.ParCmd.Data[0] = 3;             // e.g. part type
+const auto& out = client.execute(sub, 120.0).OutCmd;
+std::printf("%d\n", out.ReturnData[0]);
+```
+
 ## See also
 
 {{fb MC_StopSubprogramFB}} · {{fb MC_WriteCallSubprogramCyclicFB}} · {{fb MC_ReadCallSubprogramCyclicFB}} · [Sequences](Concepts-Sequences)

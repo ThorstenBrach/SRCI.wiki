@@ -40,7 +40,7 @@ axis units. `InterpreterCycleTime` tells how often the robot works on new comman
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_ReadRobotDataFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_ReadRobotDataFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -142,6 +142,14 @@ CanJog       := AxesGroup.State.RobotData.RCSupportedFunctions.GroupJog;
 rd = client.program.axes_group.State.RobotData
 print(rd.RCManufacturer, rd.RobotID, rd.InterpreterCycleTime)
 print("jog supported:", rd.RCSupportedFunctions.GroupJog)
+```
+
+### C++
+
+```cpp
+const auto& rd = client.program().axes_group.State.RobotData;
+std::printf("%s, cycle time %d\n", rd.RCManufacturer.c_str(), int(rd.InterpreterCycleTime));
+std::printf("jog supported: %s\n", rd.RCSupportedFunctions.GroupJog ? "yes" : "no");
 ```
 
 ## See also

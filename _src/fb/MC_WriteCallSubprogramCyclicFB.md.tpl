@@ -44,6 +44,15 @@ client.enable(w)
 client.set(w.ParCmd, Data=[5] + [0] * 25)
 ```
 
+### C++
+
+```cpp
+client.program().ParCfg.Plc.OptionalCyclic.UseCallSubprogram = true;  // before connecting
+auto& w = client.create<MC_WriteCallSubprogramCyclicFB>();
+client.enable(w);
+client.call([&] { w.ParCmd.Data[0] = 5; });
+```
+
 ## See also
 
 {{fb MC_ReadCallSubprogramCyclicFB}} · {{fb MC_CallSubprogramFB}} · [RobotTask](Concepts-RobotTask)

@@ -48,7 +48,7 @@ free drive is active. A new rising edge of `Execute` while the block is `Busy` i
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_SearchHardStopJFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_SearchHardStopJFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -225,6 +225,16 @@ s.ParCmd.JointPosition = target
 s.ParCmd.DetectionMode = DetectionMode.TORQUE
 s.ParCmd.DetectionVector = [15.0] * 6
 client.execute(s, timeout=60.0)
+```
+
+### C++
+
+```cpp
+MC_SearchHardStopJFB s;
+s.ParCmd.JointPosition = target;
+s.ParCmd.DetectionMode = DetectionMode::TORQUE;
+s.ParCmd.DetectionVector.fill(15.0F);
+client.execute(s, 60.0);
 ```
 
 ## See also

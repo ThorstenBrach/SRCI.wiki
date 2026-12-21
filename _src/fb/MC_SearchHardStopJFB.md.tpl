@@ -59,6 +59,16 @@ s.ParCmd.DetectionVector = [15.0] * 6
 client.execute(s, timeout=60.0)
 ```
 
+### C++
+
+```cpp
+MC_SearchHardStopJFB s;
+s.ParCmd.JointPosition = target;
+s.ParCmd.DetectionMode = DetectionMode::TORQUE;
+s.ParCmd.DetectionVector.fill(15.0F);
+client.execute(s, 60.0);
+```
+
 ## See also
 
 {{fb MC_SearchHardStopFB}} · {{fb MC_ForceLimitFB}}

@@ -15,7 +15,7 @@
 <tr><td>2</td><td><b>JOG_AXES</b></td><td>• Jog joints manually without referring to a given frame or tool<br>• Movement of several axes simultaneously possible.</td></tr>
 </table>
 
-In Python: `from srci.types import JogMode`, e.g. `JogMode.JOG_FRAME`.
+In Python: `from srci.types import JogMode`, e.g. `JogMode.JOG_FRAME`. In C++: `srci::JogMode` (`srci/enums.hpp`), e.g. `JogMode::JOG_FRAME`.
 
 ---
 

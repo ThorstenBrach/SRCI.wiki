@@ -12,7 +12,7 @@
 
 ## How it works
 
-MC_RobotTaskFB connects the PLC (or the Python program) with one robot and keeps the connection
+MC_RobotTaskFB connects the PLC (or the Python or C++ program) with one robot and keeps the connection
 alive. It is **not** a command to the robot: in every cycle it reads the telegram from the robot,
 distributes the responses to the blocks of the same `AxesGroup`, collects their new commands and
 parameter updates, and writes the next telegram. On the way it supervises the LifeSign of the robot
@@ -64,7 +64,7 @@ in [RobotTask and initialization](Concepts-RobotTask).
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_RobotTaskFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_RobotTaskFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -179,6 +179,19 @@ client.program.ParCfg.Com.LifeSignTimeOut = 500     # [ms], before the first wai
 client.wait_initialized(timeout=15.0)              # runs MC_RobotTaskFB cyclically in the background
 task = client.program.robot_task                   # the MC_RobotTaskFB instance
 print(task.Initialized, task.Synchronized)
+```
+
+### C++
+
+```cpp
+TcpTransport transport("192.168.2.10", 5000, 256, 256);
+SrciClient client(transport);
+client.program().ParCfg.Com.LifeSignTimeOut = 500;   // [ms], before the first wait
+client.wait_initialized(15.0);                       // runs MC_RobotTaskFB cyclically in the background
+client.call([&] {
+    const auto& task = client.program().robot_task;  // the MC_RobotTaskFB instance
+    std::printf("%d %d\n", task.Initialized, task.Synchronized);
+});
 ```
 
 ## Notes

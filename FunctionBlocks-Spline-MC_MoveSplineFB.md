@@ -47,7 +47,7 @@ error. A new rising edge of `Execute` while the block is `Busy` is ignored (this
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_MoveSplineFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_MoveSplineFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -216,6 +216,14 @@ from srci.fb import MC_MoveSplineFB
 run = MC_MoveSplineFB()
 run.ParCmd.SplineID = 1
 client.execute(run, timeout=120.0)
+```
+
+### C++
+
+```cpp
+MC_MoveSplineFB run;
+run.ParCmd.SplineID = 1;
+client.execute(run, 120.0);
 ```
 
 ## See also

@@ -45,7 +45,7 @@ buffer. `OutCmd.InvocationCounter` counts how often a trigger has executed the c
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_WriteDigitalOutputsFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_WriteDigitalOutputsFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -239,6 +239,22 @@ block.ProcessingMode = ProcessingMode.BUFFERED
 block.SequenceFlag = SequenceFlag.PRIMARY_SEQUENCE
 block.ParCmd.Values[0] = 0b0000_0000          # switch it off
 client.execute(block)
+```
+
+### C++
+
+```cpp
+MC_WriteDigitalOutputsFB block;
+block.ParCmd.Index[0] = 1;
+block.ParCmd.OutputBitmask[0] = 0b0000'0001;  // only output 1 of byte 1
+block.ParCmd.Values[0] = 0b0000'0001;         // switch it on
+client.execute(block);
+
+// in the sequence, after the motions sent before
+block.ProcessingMode = ProcessingMode::BUFFERED;
+block.SequenceFlag = SequenceFlag::PRIMARY_SEQUENCE;
+block.ParCmd.Values[0] = 0b0000'0000;         // switch it off
+client.execute(block);
 ```
 
 ## See also

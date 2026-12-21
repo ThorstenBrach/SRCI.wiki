@@ -17,7 +17,7 @@
 <tr><td>4</td><td><b>C_SPLINES</b></td><td>4: C-Splines</td></tr>
 </table>
 
-In Python: `from srci.types import SplineMode`, e.g. `SplineMode.DISCRETE_POINTS`.
+In Python: `from srci.types import SplineMode`, e.g. `SplineMode.DISCRETE_POINTS`. In C++: `srci::SplineMode` (`srci/enums.hpp`), e.g. `SplineMode::DISCRETE_POINTS`.
 
 ---
 

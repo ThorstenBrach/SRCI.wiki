@@ -35,7 +35,7 @@ robot does not stop. Work areas are **not a safety function**.
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_MonitorWorkAreaFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_MonitorWorkAreaFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -171,6 +171,18 @@ mon.ParCmd.WorkAreaNo = 1
 client.enable(mon)
 print("active" if mon.OutCmd.ActivationState else "inactive",
       "violated" if mon.OutCmd.MonitoringState else "ok")
+```
+
+### C++
+
+```cpp
+auto& mon = client.create<MC_MonitorWorkAreaFB>();
+mon.ParCmd.WorkAreaNo = 1;
+client.enable(mon);
+client.call([&] {
+    std::printf("%s, %s\n", mon.OutCmd.ActivationState ? "active" : "inactive",
+                mon.OutCmd.MonitoringState ? "violated" : "ok");
+});
 ```
 
 ## See also

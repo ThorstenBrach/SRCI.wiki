@@ -43,7 +43,7 @@ different order, so the numbers differ). Use the convention your kinematics code
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_ReadDHParameterFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_ReadDHParameterFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -174,6 +174,16 @@ from srci.fb import MC_ReadDHParameterFB
 dh = client.execute(MC_ReadDHParameterFB()).OutCmd.DHParameter
 for j in range(6):
     print(f"J{j + 1}: a={dh.A[j]} d={dh.D[j]} alpha={dh.Alpha[j]} theta={dh.Theta[j]}")
+```
+
+### C++
+
+```cpp
+MC_ReadDHParameterFB read;
+const auto& dh = client.execute(read).OutCmd.DHParameter;
+for (int j = 0; j < 6; ++j) {
+    std::printf("J%d: a=%.2f d=%.2f alpha=%.2f theta=%.2f\n", j + 1, dh.A[j], dh.D[j], dh.Alpha[j], dh.Theta[j]);
+}
 ```
 
 ## See also

@@ -14,7 +14,7 @@
 <tr><td>1</td><td><b>ABORT</b></td><td>The current movement command is aborted. All buffered motion movements are discarded. The new target position is approached, depending on the motion command.</td></tr>
 </table>
 
-In Python: `from srci.types import AbortingMode`, e.g. `AbortingMode.BUFFER`.
+In Python: `from srci.types import AbortingMode`, e.g. `AbortingMode.BUFFER`. In C++: `srci::AbortingMode` (`srci/enums.hpp`), e.g. `AbortingMode::BUFFER`.
 
 ---
 

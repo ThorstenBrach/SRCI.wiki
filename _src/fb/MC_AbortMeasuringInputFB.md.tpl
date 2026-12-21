@@ -40,6 +40,19 @@ if not probe.Done:                                     # the sensor did not swit
     client.execute(abort)                              # probe reports CommandAborted
 ```
 
+### C++
+
+```cpp
+client.execute(search_motion, 60.0);
+bool switched = false;
+client.call([&] { switched = probe.Done; });
+if (!switched) {                                        // the sensor did not switch
+    MC_AbortMeasuringInputFB abort;
+    client.call([&] { abort.ParCmd.MeasuringID = probe.OutCmd.MeasuringID; });
+    client.execute(abort);                              // probe reports CommandAborted
+}
+```
+
 ## See also
 
 {{fb MC_MeasuringInputFB}} · {{fb MC_UnitMeasurementFB}}

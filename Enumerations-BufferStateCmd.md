@@ -17,7 +17,7 @@
 <tr><td>4</td><td><b>PROCESSED</b></td><td></td></tr>
 </table>
 
-In Python: `from srci.types import BufferStateCmd`, e.g. `BufferStateCmd.EMPTY`.
+In Python: `from srci.types import BufferStateCmd`, e.g. `BufferStateCmd.EMPTY`. In C++: `srci::BufferStateCmd` (`srci/enums.hpp`), e.g. `BufferStateCmd::EMPTY`.
 
 ---
 

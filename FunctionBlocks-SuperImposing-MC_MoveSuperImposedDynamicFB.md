@@ -48,7 +48,7 @@ superimposition and the robot returns to the original path.
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_MoveSuperImposedDynamicFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_MoveSuperImposedDynamicFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -216,6 +216,17 @@ client.enable(dyn)
 for correction in corrections:          # e.g. from a sensor
     client.set(dyn.ParCmd.Offset, Z=correction)
 client.disable(dyn)
+```
+
+### C++
+
+```cpp
+auto& dyn = client.create<MC_MoveSuperImposedDynamicFB>();
+client.enable(dyn);
+for (const REAL correction : corrections) {     // e.g. from a sensor
+    client.call([&] { dyn.ParCmd.Offset.Z = correction; });
+}
+client.disable(dyn);
 ```
 
 ## See also

@@ -19,7 +19,7 @@
 <tr><td>4</td><td><b>NON_FLIP</b></td><td>Set wrist configuration in position to Non-Flip</td></tr>
 </table>
 
-In Python: `from srci.types import ArmConfigWrist`, e.g. `ArmConfigWrist.USE_CONFIG`.
+In Python: `from srci.types import ArmConfigWrist`, e.g. `ArmConfigWrist.USE_CONFIG`. In C++: `srci::ArmConfigWrist` (`srci/enums.hpp`), e.g. `ArmConfigWrist::USE_CONFIG`.
 
 ---
 

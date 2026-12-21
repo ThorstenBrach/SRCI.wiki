@@ -18,7 +18,7 @@
 <tr><td>5</td><td><b>CLIENT_ERROR</b></td><td>Signaling that a client error occurred. The Server must respond by setting its RI state to NOT_INITIALIZED</td></tr>
 </table>
 
-In Python: `from srci.types import ControlHalfByte`, e.g. `ControlHalfByte.NONE`.
+In Python: `from srci.types import ControlHalfByte`, e.g. `ControlHalfByte.NONE`. In C++: `srci::ControlHalfByte` (`srci/enums.hpp`), e.g. `ControlHalfByte::NONE`.
 
 ---
 

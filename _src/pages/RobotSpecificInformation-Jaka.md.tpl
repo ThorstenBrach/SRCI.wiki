@@ -1,7 +1,7 @@
 # JAKA
 
 Results with a **JAKA MiniCobo** on PROFINET, tested with the PLC library (TwinCAT) and with the
-Python client behind a TwinCAT bridge. Other JAKA robots and firmware versions may behave
+Python and the C++ client behind a TwinCAT bridge. Other JAKA robots and firmware versions may behave
 differently – please report your results.
 
 ## Tested setup
@@ -71,6 +71,24 @@ client.program.ParCfg.Com.LifeSignTimeOut = 500
 client.program.ParCfg.Rob.Parameter.WaitAtBlendingZone = False
 client.wait_initialized(timeout=15.0)
 client.execute(MC_GroupResetFB())          # always before EnableRobot
+```
+
+## C++
+
+The SRCI_CLIENT_CPP repository contains the same example:
+[examples/jaka_minicobo](https://github.com/ThorstenBrach/SRCI_CLIENT_CPP/tree/main/examples/jaka_minicobo),
+with the additional command `tour` (linear and joint moves). With firmware 3.3.15 start it with
+`--force-core`, because the robot reports no supported functions, and in T1 External with
+`--hold-to-run` (see below). Tested in December 2026 with firmware 3.3.15 in T1 External: `info`,
+`move` and `tour`.
+
+```cpp
+TcpTransport transport("192.168.2.10", 5000, 256, 256);
+SrciClient client(transport);
+client.program().ParCfg.Com.LifeSignTimeOut = 500;
+client.program().ParCfg.Rob.Parameter.WaitAtBlendingZone = false;
+client.wait_initialized(15.0);
+client.execute<MC_GroupResetFB>();         // always before EnableRobot
 ```
 
 ## Tested firmware versions

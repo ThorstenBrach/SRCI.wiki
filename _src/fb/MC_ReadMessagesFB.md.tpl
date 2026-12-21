@@ -51,6 +51,19 @@ for msg in log.Messages[:log.MessagesEntries]:              # newest first
     print(msg.Severity.name, hex(msg.MessageCode), msg.MessageText)
 ```
 
+### C++
+
+```cpp
+client.call([&] {
+    const auto& log = client.program().axes_group.MessageLog;
+    for (int i = 0; i < log.MessagesEntries; ++i) {             // newest first
+        const AlarmMessage& msg = log.Messages[i];
+        std::printf("%s 16#%08X %s\n", SEVERITY_TO_STRING(msg.Severity, false).c_str(), unsigned(msg.MessageCode),
+                    msg.MessageText.c_str());
+    }
+});
+```
+
 ## See also
 
 {{fb MC_RobotTaskFB}} · {{fb MC_GroupResetFB}} · [Diagnostics](Concepts-Diagnostics) · [RobotTask and initialization](Concepts-RobotTask#the-start-up-sequence)

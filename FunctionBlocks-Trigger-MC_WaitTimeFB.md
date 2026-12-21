@@ -42,7 +42,7 @@ Points to watch:
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_WaitTimeFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_WaitTimeFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -189,6 +189,17 @@ wait.ParCmd.WaitTime = 500
 client.start(wait)              # buffered behind the motion
 client.start(move_away)
 client.wait_done(move_away, timeout=60.0)
+```
+
+### C++
+
+```cpp
+client.start(move_to_pick);     // motion blocks prepared before
+auto& wait = client.create<MC_WaitTimeFB>();
+wait.ParCmd.WaitTime = 500;
+client.start(wait);             // buffered behind the motion
+client.start(move_away);
+client.wait_done(move_away, 60.0);
 ```
 
 ## See also

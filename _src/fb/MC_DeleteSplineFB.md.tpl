@@ -35,6 +35,14 @@ d.ParCmd.SplineID = -1          # all
 client.execute(d)
 ```
 
+### C++
+
+```cpp
+MC_DeleteSplineFB del;
+del.ParCmd.SplineID = -1;       // all
+client.execute(del);
+```
+
 ## See also
 
 {{fb MC_CreateSplineFB}} · {{fb MC_MoveSplineFB}}

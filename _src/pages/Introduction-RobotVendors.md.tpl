@@ -63,7 +63,7 @@ to look when a parameter that works on one robot is refused by another.
 > [!NOTE]
 > The release states come from the SRCI website and other sources and may be out of date; there is
 > no guarantee that they are complete or correct. *Tested with this library* means that the Core
-> profile has been run with the PLC library or the Python client.
+> profile has been run with the PLC library, the Python client or the C++ client.
 
 Your experience with a robot helps others: please report it as an
 [issue in the SRCI repository](https://github.com/ThorstenBrach/SRCI_CLIENT_PLC/issues).

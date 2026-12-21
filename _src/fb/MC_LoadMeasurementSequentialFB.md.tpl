@@ -65,6 +65,27 @@ for mode in (LoadMeasurementSteps.FIRST_POSITION, LoadMeasurementSteps.SECOND_PO
 print(step(LoadMeasurementSteps.LOAD_CALCULATION).OutCmd.LoadData)
 ```
 
+### C++
+
+```cpp
+MC_LoadMeasurementSequentialFB meas;
+auto step = [&](LoadMeasurementSteps mode) {
+    meas.ParCmd.Mode = mode;
+    client.execute(meas, 120.0);
+};
+
+step(LoadMeasurementSteps::RESET);
+int pose = 1;
+for (auto mode : {LoadMeasurementSteps::FIRST_POSITION, LoadMeasurementSteps::SECOND_POSITION,
+                  LoadMeasurementSteps::THIRD_POSITION, LoadMeasurementSteps::FOURTH_POSITION}) {
+    std::printf("move the robot to pose %d and press Enter\n", pose++);
+    std::cin.get();
+    step(mode);
+}
+step(LoadMeasurementSteps::LOAD_CALCULATION);
+std::printf("mass %.2f kg\n", meas.OutCmd.LoadData.Mass);
+```
+
 ## See also
 
 {{fb MC_LoadMeasurementAutomaticFB}} · {{fb MC_WriteLoadDataFB}} · {{fb MC_GroupJogFB}}

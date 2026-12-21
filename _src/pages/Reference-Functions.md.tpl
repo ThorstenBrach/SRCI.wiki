@@ -16,6 +16,17 @@ from srci.types import AbortingMode
 ABORTING_MODE_TO_STRING(Value=AbortingMode.BUFFER)   # 'BUFFER (0)'
 ```
 
+- **C++:** the functions have the same names, with one header each in the same folders
+  (`srci/functions/...`). Texts are returned as `STRING<n>`:
+
+```cpp
+#include "srci/functions/Convert/TO_STRING/ABORTING_MODE_TO_STRING.hpp"
+
+int main() {
+    std::printf("%s\n", ABORTING_MODE_TO_STRING(AbortingMode::BUFFER).c_str());   // BUFFER (0)
+}
+```
+
 ## Check
 
 <a id="check"></a>

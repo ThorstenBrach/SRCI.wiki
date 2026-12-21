@@ -34,7 +34,7 @@ until the abort ends it.
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_AbortMeasuringInputFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_AbortMeasuringInputFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -157,6 +157,19 @@ if not probe.Done:                                     # the sensor did not swit
     abort = MC_AbortMeasuringInputFB()
     abort.ParCmd.MeasuringID = probe.OutCmd.MeasuringID
     client.execute(abort)                              # probe reports CommandAborted
+```
+
+### C++
+
+```cpp
+client.execute(search_motion, 60.0);
+bool switched = false;
+client.call([&] { switched = probe.Done; });
+if (!switched) {                                        // the sensor did not switch
+    MC_AbortMeasuringInputFB abort;
+    client.call([&] { abort.ParCmd.MeasuringID = probe.OutCmd.MeasuringID; });
+    client.execute(abort);                              // probe reports CommandAborted
+}
 ```
 
 ## See also

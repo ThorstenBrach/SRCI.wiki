@@ -15,7 +15,7 @@
 <tr><td>2</td><td><b>PTP_MOVEMENT</b></td><td>PTP movement</td></tr>
 </table>
 
-In Python: `from srci.types import TrajectoryMode`, e.g. `TrajectoryMode.INVALID`.
+In Python: `from srci.types import TrajectoryMode`, e.g. `TrajectoryMode.INVALID`. In C++: `srci::TrajectoryMode` (`srci/enums.hpp`), e.g. `TrajectoryMode::INVALID`.
 
 ---
 

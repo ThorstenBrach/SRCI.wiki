@@ -50,6 +50,14 @@ override.ParCmd.Override = 50.0
 client.execute(override)
 ```
 
+### C++
+
+```cpp
+MC_ChangeSpeedOverrideFB speed;
+speed.ParCmd.Override = 50;
+client.execute(speed);
+```
+
 ## See also
 
 [Motion parameters](Concepts-MotionParameters#speed-override) · {{fb MC_GroupJogFB}} · {{fb MC_GroupInterruptFB}}

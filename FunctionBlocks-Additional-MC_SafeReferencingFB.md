@@ -44,7 +44,7 @@ The figure shows this with two reference positions, read before with
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_SafeReferencingFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_SafeReferencingFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -217,6 +217,10 @@ CASE Step OF
 END_CASE
 ```
 
+> [!CAUTION]
+> The robot moves. Check the reference position and the way to it before the first run, and use
+> a low speed.
+
 ### Python
 
 ```python
@@ -232,9 +236,17 @@ for position in positions:                    # from MC_ReadSafeReferencePositio
         break
 ```
 
-> [!CAUTION]
-> The robot moves. Check the reference position and the way to it before the first run, and use
-> a low speed.
+### C++
+
+```cpp
+for (const auto& position : positions) {      // from MC_ReadSafeReferencePositionFB
+    MC_SafeReferencingFB ref;
+    ref.ParCmd.JointPosition = position;
+    ref.ParCmd.MaximumDistance = 200.0F;
+    ref.ParCmd.VelocityRate = 20.0F;
+    if (int(client.execute(ref, 120.0).OutCmd.Status) == 2) break;
+}
+```
 
 ## See also
 

@@ -51,7 +51,7 @@ Points to watch:
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_SetTriggerUserFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_SetTriggerUserFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -213,6 +213,20 @@ between.ProcessingMode = ProcessingMode.TRIGGER_BUFFERED
 between.SequenceFlag = SequenceFlag.PRIMARY_SEQUENCE
 between.ParCmd.EmitterID = 7
 client.start(between)
+```
+
+### C++
+
+```cpp
+MC_SetTriggerUserFB fire;
+fire.ParCmd.EmitterID = 7;
+client.execute(fire);                                  // fires at once
+
+auto& between = client.create<MC_SetTriggerUserFB>();  // fires after the motions sent before it
+between.ProcessingMode = ProcessingMode::TRIGGER_BUFFERED;
+between.SequenceFlag = SequenceFlag::PRIMARY_SEQUENCE;
+between.ParCmd.EmitterID = 7;
+client.start(between);
 ```
 
 ## See also

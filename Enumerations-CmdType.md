@@ -131,7 +131,7 @@
 <tr><td>7010</td><td><b>SafeReferencing</b></td><td>execute the safe referencing process on the RC (spec 6.5.39)</td></tr>
 </table>
 
-In Python: `from srci.types import CmdType`, e.g. `CmdType.RobotTask`.
+In Python: `from srci.types import CmdType`, e.g. `CmdType.RobotTask`. In C++: `srci::CmdType` (`srci/enums.hpp`), e.g. `CmdType::RobotTask`.
 
 ---
 

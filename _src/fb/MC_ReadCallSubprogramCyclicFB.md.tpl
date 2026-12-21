@@ -41,6 +41,15 @@ client.enable(r)
 print(r.OutCmd.Data[0])
 ```
 
+### C++
+
+```cpp
+client.program().ParCfg.Rob.OptionalCyclic.UseCallSubprogram = true;  // before connecting
+auto& r = client.create<MC_ReadCallSubprogramCyclicFB>();
+client.enable(r);
+client.call([&] { std::printf("%d\n", r.OutCmd.Data[0]); });
+```
+
 ## See also
 
 {{fb MC_WriteCallSubprogramCyclicFB}} · {{fb MC_CallSubprogramFB}} · [RobotTask](Concepts-RobotTask)

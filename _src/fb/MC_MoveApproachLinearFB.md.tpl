@@ -62,6 +62,17 @@ app.ParCmd.VelocityCoefficient = 0.3
 client.execute(app, timeout=60.0)
 ```
 
+### C++
+
+```cpp
+MC_MoveApproachLinearFB app;
+app.ParCmd.TargetPosition = pick;
+app.ParCmd.Offset.Z = -100.0F;
+app.ParCmd.AuxCornerDistance = 20.0F;   // no stop at the auxiliary point
+app.ParCmd.VelocityCoefficient = 0.3F;
+client.execute(app, 60.0);
+```
+
 ## See also
 
 {{fb MC_MoveDepartLinearFB}} · {{fb MC_MoveApproachDirectFB}} · {{fb MC_MovePickPlaceLinearFB}}

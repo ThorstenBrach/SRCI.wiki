@@ -22,7 +22,7 @@
 <tr><td>14</td><td><b>TRIGGER_MULTIPLE</b></td><td>Command is buffered and executed multiple times when triggered. The CMD remains in the buffer until removed by the user.</td></tr>
 </table>
 
-In Python: `from srci.types import ProcessingMode`, e.g. `ProcessingMode.BUFFERED`.
+In Python: `from srci.types import ProcessingMode`, e.g. `ProcessingMode.BUFFERED`. In C++: `srci::ProcessingMode` (`srci/enums.hpp`), e.g. `ProcessingMode::BUFFERED`.
 
 ---
 

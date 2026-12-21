@@ -1,6 +1,6 @@
 # Updating to a new version
 
-New versions of the PLC library and the Python client correct errors and follow the
+New versions of the PLC library and of the Python and C++ clients correct errors and follow the
 specification more closely. Some corrections change what your program sees – a start value, an
 error code, the moment an output changes. This guide shows how to update safely and lists, per
 version, what to check in your program.
@@ -12,16 +12,20 @@ The complete list of changes per version is on [Versions](Reference-Versions).
 The PLC library `RobotLibrary` and the Python client `srci-client` have **the same version
 number**: `srci-client` 1.5.8 is generated from `RobotLibrary` 1.5.8.0 and
 behaves like it. A release that only concerns Python gets a fourth digit (1.5.8.1,
-1.5.8.2, ...); its function blocks are still those of the library 1.5.8.0.
+1.5.8.2, ...); its function blocks are still those of the library 1.5.8.0. The C++
+client follows the same rule and counts its fourth digit on its own; the current release is
+1.5.8.1.
 
 - Use library and client **of the same first three digits** in one plant, for example a PLC cell
-  and a Python test script for the same robot. Then both behave the same.
+  and a Python or C++ test program for the same robot. Then both behave the same.
 - In Python, pin the behaviour of the library version and still get the Python-only fixes
   (1.5.8, 1.5.8.1, ..., but not the next library version):
 
   ```text
   srci-client~=1.5.8.0
   ```
+- In C++ the version is fixed by the tag in `FetchContent` (`GIT_TAG v1.5.8.1`) or by the
+  package you unpacked; nothing changes until you change it.
 
 ## Five steps
 
@@ -41,7 +45,9 @@ behaves like it. A release that only concerns Python gets a fourth digit (1.5.8.
 **Installing.** PLC: install the new `RobotLibrary` (and the matching `RobotLibrarySysDep`) in the
 library repository and select the version in the Library Manager of your project (see
 [TwinCAT](GettingStarted-TwinCAT#1-install-the-library) / [CODESYS](GettingStarted-CODESYS#1-install-the-library)).
-Python: `pip install --upgrade srci-client`.
+Python: `pip install --upgrade srci-client`. C++: change `GIT_TAG` in your `CMakeLists.txt`, or unpack
+the new package and set `CMAKE_PREFIX_PATH` to it, then configure and build your program completely
+again (headers and library must be of the same version; with the DLL also copy the new DLL).
 
 ## What to check, per version
 

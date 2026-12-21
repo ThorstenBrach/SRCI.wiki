@@ -52,6 +52,14 @@ away.ParCmd.Distance.X = -200.0
 client.execute(away, timeout=30.0)
 ```
 
+### C++
+
+```cpp
+MC_MoveDirectRelativeFB away;
+away.ParCmd.Distance.X = -200.0F;
+client.execute(away, 30.0);
+```
+
 ## See also
 
 {{fb MC_MoveLinearRelativeFB}} · {{fb MC_MoveDirectAbsoluteFB}} · {{fb MC_MoveDirectOffsetFB}}

@@ -66,6 +66,16 @@ trig.ProcessingMode = ProcessingMode.TRIGGER_MULTIPLE
 client.start(trig)
 ```
 
+### C++
+
+```cpp
+auto& trig = client.create<MC_SetTriggerErrorFB>();
+trig.ParCmd.Mode = ErrorTriggerMode::MOVE_COMMANDS;
+trig.ParCmd.EmitterID = 9;
+trig.ProcessingMode = ProcessingMode::TRIGGER_MULTIPLE;
+client.start(trig);
+```
+
 ## See also
 
 {{fb MC_ReactAtTriggerFB}} · [Diagnostics](Concepts-Diagnostics) · [Triggers](Concepts-Triggers)

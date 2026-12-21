@@ -25,7 +25,7 @@
 <tr><td>13</td><td><b>TYPE_CHAR_ARRAY</b></td><td>CHAR_ARRAY</td></tr>
 </table>
 
-In Python: `from srci.types import DataType`, e.g. `DataType.TYPE_BOOL`.
+In Python: `from srci.types import DataType`, e.g. `DataType.TYPE_BOOL`. In C++: `srci::DataType` (`srci/enums.hpp`), e.g. `DataType::TYPE_BOOL`.
 
 ---
 

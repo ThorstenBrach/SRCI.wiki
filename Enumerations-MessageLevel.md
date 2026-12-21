@@ -16,7 +16,7 @@
 <tr><td>28</td><td><b>ERROR</b></td><td>Error messages, Fatal error messages</td></tr>
 </table>
 
-In Python: `from srci.types import MessageLevel`, e.g. `MessageLevel.DEBUG`.
+In Python: `from srci.types import MessageLevel`, e.g. `MessageLevel.DEBUG`. In C++: `srci::MessageLevel` (`srci/enums.hpp`), e.g. `MessageLevel::DEBUG`.
 
 ---
 

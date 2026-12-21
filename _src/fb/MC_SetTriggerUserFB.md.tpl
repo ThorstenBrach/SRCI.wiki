@@ -62,6 +62,20 @@ between.ParCmd.EmitterID = 7
 client.start(between)
 ```
 
+### C++
+
+```cpp
+MC_SetTriggerUserFB fire;
+fire.ParCmd.EmitterID = 7;
+client.execute(fire);                                  // fires at once
+
+auto& between = client.create<MC_SetTriggerUserFB>();  // fires after the motions sent before it
+between.ProcessingMode = ProcessingMode::TRIGGER_BUFFERED;
+between.SequenceFlag = SequenceFlag::PRIMARY_SEQUENCE;
+between.ParCmd.EmitterID = 7;
+client.start(between);
+```
+
 ## See also
 
 {{fb MC_ReactAtTriggerFB}} · {{fb MC_WaitForTriggerFB}} · [Triggers](Concepts-Triggers)

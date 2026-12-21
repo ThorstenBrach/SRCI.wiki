@@ -56,6 +56,18 @@ move.ParCmd.JointPosition = target
 client.execute(move, timeout=30.0)
 ```
 
+### C++
+
+```cpp
+MC_ReadActualPositionFB read;
+RobotJointPosition target = client.execute(read).OutCmd.ActualJointPosition;
+target.J1 += 10.0F;
+
+MC_MoveLinearAbsoluteJFB move;
+move.ParCmd.JointPosition = target;
+client.execute(move, 30.0);
+```
+
 ## See also
 
 {{fb MC_MoveLinearAbsoluteFB}} · {{fb MC_MoveAxesAbsoluteFB}} · {{fb MC_ReadActualPositionFB}}

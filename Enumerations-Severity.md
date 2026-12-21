@@ -18,7 +18,7 @@
 <tr><td>29</td><td><b>FATAL_ERROR</b></td><td>Fatal error message<br>• User action required immediately<br>• Reinitialization OF RI required</td></tr>
 </table>
 
-In Python: `from srci.types import Severity`, e.g. `Severity.DEACTIVATE`.
+In Python: `from srci.types import Severity`, e.g. `Severity.DEACTIVATE`. In C++: `srci::Severity` (`srci/enums.hpp`), e.g. `Severity::DEACTIVATE`.
 
 ---
 

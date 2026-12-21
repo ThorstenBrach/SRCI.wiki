@@ -56,7 +56,7 @@ a wrong load – set the tool and load data correctly first. The current state i
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_CollisionDetectionFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_CollisionDetectionFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -212,6 +212,15 @@ coll = MC_CollisionDetectionFB()
 coll.ParCmd.ActivateMonitoring = True
 coll.ParCmd.Sensitivity = 100.0
 client.execute(coll)                     # PARALLEL: at once
+```
+
+### C++
+
+```cpp
+MC_CollisionDetectionFB coll;
+coll.ParCmd.ActivateMonitoring = true;
+coll.ParCmd.Sensitivity = 100.0F;
+client.execute(coll);                    // PARALLEL: at once
 ```
 
 ## See also

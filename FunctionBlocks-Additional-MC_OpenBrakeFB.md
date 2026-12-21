@@ -39,7 +39,7 @@ the arm must be supported.
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_OpenBrakeFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_OpenBrakeFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -179,6 +179,16 @@ brake.ParCmd.RobotAxesBrakeRelease.AxisJ3 = True
 client.enable(brake)       # brake of J3 open
 # ... move the axis by hand ...
 client.disable(brake)      # brake closed
+```
+
+### C++
+
+```cpp
+auto& brake = client.create<MC_OpenBrakeFB>();
+brake.ParCmd.RobotAxesBrakeRelease.AxisJ3 = true;
+client.enable(brake);      // brake of J3 open
+// ... move the axis by hand ...
+client.disable(brake);     // brake closed
 ```
 
 ## See also

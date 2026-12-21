@@ -13,7 +13,7 @@
 <tr><td>0</td><td><b>enum_member</b></td><td></td></tr>
 </table>
 
-In Python: `from srci.types import FunctionMode`, e.g. `FunctionMode.enum_member`.
+In Python: `from srci.types import FunctionMode`, e.g. `FunctionMode.enum_member`. In C++: `srci::FunctionMode` (`srci/enums.hpp`), e.g. `FunctionMode::enum_member`.
 
 ---
 

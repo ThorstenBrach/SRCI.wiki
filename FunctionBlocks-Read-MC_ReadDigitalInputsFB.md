@@ -41,7 +41,7 @@ A wrong combination of `ProcessingMode` and `SequenceFlag` ends with
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_ReadDigitalInputsFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_ReadDigitalInputsFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -223,6 +223,16 @@ block.ParCmd.Index[0] = 1
 block.ParCmd.Index[1] = 2
 values = client.execute(block).OutCmd.Values
 print(f"byte 1: {values[0]:08b}, byte 2: {values[1]:08b}")
+```
+
+### C++
+
+```cpp
+MC_ReadDigitalInputsFB block;
+block.ParCmd.Index[0] = 1;
+block.ParCmd.Index[1] = 2;
+const auto& values = client.execute(block).OutCmd.Values;
+std::printf("byte 1: %02X, byte 2: %02X\n", values[0], values[1]);
 ```
 
 ## See also

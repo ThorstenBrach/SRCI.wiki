@@ -14,7 +14,7 @@
 <tr><td>1</td><td><b>RESISTANCE_FORCE_AXIS</b></td><td>1: ResistanceForceAxis. Set "1" to set the resistance of the RA against the external force for each axis independently.</td></tr>
 </table>
 
-In Python: `from srci.types import ResistanceForceMode`, e.g. `ResistanceForceMode.RESISTANCE_FORCE_TCP`.
+In Python: `from srci.types import ResistanceForceMode`, e.g. `ResistanceForceMode.RESISTANCE_FORCE_TCP`. In C++: `srci::ResistanceForceMode` (`srci/enums.hpp`), e.g. `ResistanceForceMode::RESISTANCE_FORCE_TCP`.
 
 ---
 

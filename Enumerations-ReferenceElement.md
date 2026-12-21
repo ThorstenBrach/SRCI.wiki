@@ -19,7 +19,7 @@
 <tr><td>6</td><td><b>YZ_PLANE</b></td><td>6: YZ-Plane</td></tr>
 </table>
 
-In Python: `from srci.types import ReferenceElement`, e.g. `ReferenceElement.NOT_USED`.
+In Python: `from srci.types import ReferenceElement`, e.g. `ReferenceElement.NOT_USED`. In C++: `srci::ReferenceElement` (`srci/enums.hpp`), e.g. `ReferenceElement::NOT_USED`.
 
 ---
 

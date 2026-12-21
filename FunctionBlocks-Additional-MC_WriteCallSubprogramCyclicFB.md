@@ -37,7 +37,7 @@ The opposite direction is [MC_ReadCallSubprogramCyclicFB](FunctionBlocks-Additio
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_WriteCallSubprogramCyclicFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_WriteCallSubprogramCyclicFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -168,6 +168,15 @@ client.program.ParCfg.Plc.OptionalCyclic.UseCallSubprogram = True   # before con
 w = MC_WriteCallSubprogramCyclicFB()
 client.enable(w)
 client.set(w.ParCmd, Data=[5] + [0] * 25)
+```
+
+### C++
+
+```cpp
+client.program().ParCfg.Plc.OptionalCyclic.UseCallSubprogram = true;  // before connecting
+auto& w = client.create<MC_WriteCallSubprogramCyclicFB>();
+client.enable(w);
+client.call([&] { w.ParCmd.Data[0] = 5; });
 ```
 
 ## See also

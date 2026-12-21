@@ -60,6 +60,16 @@ values = client.execute(block).OutCmd.Values
 print(f"byte 1: {values[0]:08b}, byte 2: {values[1]:08b}")
 ```
 
+### C++
+
+```cpp
+MC_ReadDigitalInputsFB block;
+block.ParCmd.Index[0] = 1;
+block.ParCmd.Index[1] = 2;
+const auto& values = client.execute(block).OutCmd.Values;
+std::printf("byte 1: %02X, byte 2: %02X\n", values[0], values[1]);
+```
+
 ## See also
 
 {{fb MC_ReadDigitalOutputsFB}} · {{fb MC_WriteDigitalOutputsFB}} · {{fb MC_SetTriggerRegisterFB}} · [Sequences](Concepts-Sequences#where-other-commands-go-processingmode)

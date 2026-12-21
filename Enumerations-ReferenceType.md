@@ -14,7 +14,7 @@
 <tr><td>1</td><td><b>FRAME</b></td><td>Distance is applied in the Frame coordinate system. The settings of the ToolNo are also effective and must be considered.</td></tr>
 </table>
 
-In Python: `from srci.types import ReferenceType`, e.g. `ReferenceType.TOOL`.
+In Python: `from srci.types import ReferenceType`, e.g. `ReferenceType.TOOL`. In C++: `srci::ReferenceType` (`srci/enums.hpp`), e.g. `ReferenceType::TOOL`.
 
 ---
 

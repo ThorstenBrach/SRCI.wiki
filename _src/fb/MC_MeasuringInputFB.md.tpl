@@ -71,6 +71,21 @@ m = probe.OutCmd.Measurings
 print("part length:", abs(m[2].MeasuredCartesianPosition.X - m[1].MeasuredCartesianPosition.X), "mm")
 ```
 
+### C++
+
+```cpp
+auto& probe = client.create<MC_MeasuringInputFB>();
+probe.ParCmd.MeasuringMode = MeasuringIoMode::MEASUREMENT_AT_TWO_EDGES_BEGIN_WITH_RISING;
+probe.ParCmd.Index = 1;
+probe.ParCmd.BitNumber = 0;
+client.start(probe);                           // armed before the robot moves
+client.execute(pass_sensor, 60.0);             // motion that carries the part through the sensor
+client.wait_done(probe, 5.0);
+const auto& m = probe.OutCmd.Measurings;
+std::printf("part length: %.2f mm\n",
+            std::abs(m[2].MeasuredCartesianPosition.X - m[1].MeasuredCartesianPosition.X));
+```
+
 ## See also
 
 {{fb MC_AbortMeasuringInputFB}} · {{fb MC_UnitMeasurementFB}} · {{fb MC_SearchHardStopFB}} · [Triggers](Concepts-Triggers)

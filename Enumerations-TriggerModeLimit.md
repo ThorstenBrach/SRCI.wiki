@@ -17,7 +17,7 @@
 <tr><td>4</td><td><b>TEMPERATURE</b></td><td>Temperature in °C</td></tr>
 </table>
 
-In Python: `from srci.types import TriggerModeLimit`, e.g. `TriggerModeLimit.INVALID`.
+In Python: `from srci.types import TriggerModeLimit`, e.g. `TriggerModeLimit.INVALID`. In C++: `srci::TriggerModeLimit` (`srci/enums.hpp`), e.g. `TriggerModeLimit::INVALID`.
 
 ---
 

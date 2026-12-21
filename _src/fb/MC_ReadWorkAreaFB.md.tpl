@@ -13,7 +13,7 @@ on the teach pendant – or to copy a definition, change it and write it back wi
 - Whether the area is active is not part of the definition – read it with
   {{fb MC_MonitorWorkAreaFB}} (`OutCmd.ActivationState`).
 - With `UpdateSystemData` = TRUE (default) the result is also stored in the `WorkAreas` array that
-  is connected to the {{fb MC_RobotTaskFB}} (Python: `client.program.work_areas`), so that the PLC
+  is connected to the {{fb MC_RobotTaskFB}} (Python: `client.program.work_areas`, C++: `client.program().work_areas`), so that the PLC
   copy matches the robot.
 - `WorkAreaNo` must not be higher than the highest work area number the robot reports; otherwise the
   block reports an error.
@@ -40,6 +40,15 @@ rd = MC_ReadWorkAreaFB()
 rd.ParCmd.WorkAreaNo = 1
 area = client.execute(rd).OutCmd.WorkAreaData
 print(area.AreaType.name, area.X.LowerLimit, area.X.UpperLimit)
+```
+
+### C++
+
+```cpp
+MC_ReadWorkAreaFB rd;
+rd.ParCmd.WorkAreaNo = 1;
+const auto& area = client.execute(rd).OutCmd.WorkAreaData;
+std::printf("type %d, X %.1f ... %.1f\n", int(area.AreaType), area.X.LowerLimit, area.X.UpperLimit);
 ```
 
 ## See also

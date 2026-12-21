@@ -54,6 +54,14 @@ sup.ParCmd.Offset.Y = 2.5
 client.execute(sup, timeout=30.0)
 ```
 
+### C++
+
+```cpp
+MC_MoveSuperImposedFB sup;
+sup.ParCmd.Offset.Y = 2.5F;
+client.execute(sup, 30.0);
+```
+
 ## See also
 
 {{fb MC_MoveSuperImposedDynamicFB}} · [Motion parameters](Concepts-MotionParameters) · [Triggers](Concepts-Triggers)

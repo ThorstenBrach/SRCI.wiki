@@ -41,7 +41,7 @@ The sensor must be configured on the robot controller. See
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_ReadActualForceFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_ReadActualForceFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -210,6 +210,14 @@ from srci.fb import MC_ReadActualForceFB
 
 f = client.execute(MC_ReadActualForceFB()).OutCmd.ActualForce
 print(f"Fz = {f[2]:.1f} N")
+```
+
+### C++
+
+```cpp
+MC_ReadActualForceFB read;
+const auto& f = client.execute(read).OutCmd.ActualForce;
+std::printf("Fz = %.1f N\n", f[2]);
 ```
 
 ## See also

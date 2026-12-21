@@ -18,7 +18,7 @@
 <tr><td>6</td><td><b>T2_EXT</b></td><td>External Test mode 2:<br>• Robot is operated remotely only<br>• Maximum velocity of TCP not restricted (100%)<br>• Robot can only be moved while enable switch is active<br>• Designed for jogging, program verification (step mode)<br>• Safety door can be opened</td></tr>
 </table>
 
-In Python: `from srci.types import OperationMode`, e.g. `OperationMode.T1_LOCAL`.
+In Python: `from srci.types import OperationMode`, e.g. `OperationMode.T1_LOCAL`. In C++: `srci::OperationMode` (`srci/enums.hpp`), e.g. `OperationMode::T1_LOCAL`.
 
 ---
 

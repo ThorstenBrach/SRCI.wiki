@@ -17,7 +17,7 @@
 <tr><td>4</td><td><b>MEASUREMENT_AT_TWO_EDGES_BEGIN_WITH_FALLING</b></td><td>Measurement at two edges, beginning with the falling edge:<br>• Falling edge = " MeasuredPosition_1 "<br>• Rising edge = "MeasuredPosition_2 "</td></tr>
 </table>
 
-In Python: `from srci.types import MeasuringIoMode`, e.g. `MeasuringIoMode.MEASUREMENT_AT_NEXT_RISING_EDGE`.
+In Python: `from srci.types import MeasuringIoMode`, e.g. `MeasuringIoMode.MEASUREMENT_AT_NEXT_RISING_EDGE`. In C++: `srci::MeasuringIoMode` (`srci/enums.hpp`), e.g. `MeasuringIoMode::MEASUREMENT_AT_NEXT_RISING_EDGE`.
 
 ---
 

@@ -15,7 +15,7 @@
 <tr><td>2</td><td><b>LEVEL_ID_AND_PASSWORD</b></td><td>Level ID and Password</td></tr>
 </table>
 
-In Python: `from srci.types import LogonMode`, e.g. `LogonMode.PASSWORD_ONLY`.
+In Python: `from srci.types import LogonMode`, e.g. `LogonMode.PASSWORD_ONLY`. In C++: `srci::LogonMode` (`srci/enums.hpp`), e.g. `LogonMode::PASSWORD_ONLY`.
 
 ---
 

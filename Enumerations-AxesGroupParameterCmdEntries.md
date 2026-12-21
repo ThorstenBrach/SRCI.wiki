@@ -127,7 +127,7 @@
 <tr><td>113</td><td><b>MAX_ENTRY</b></td><td>Maximum entry</td></tr>
 </table>
 
-In Python: `from srci.types import AxesGroupParameterCmdEntries`, e.g. `AxesGroupParameterCmdEntries.RobotTask`.
+In Python: `from srci.types import AxesGroupParameterCmdEntries`, e.g. `AxesGroupParameterCmdEntries.RobotTask`. In C++: `srci::AxesGroupParameterCmdEntries` (`srci/enums.hpp`), e.g. `AxesGroupParameterCmdEntries::RobotTask`.
 
 ---
 

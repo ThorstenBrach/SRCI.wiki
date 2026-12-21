@@ -52,6 +52,13 @@ cfg = client.program.axes_group.State.ConfigurationData
 print("tools on the robot:", cfg.HighestToolIndex, " ACR entries:", cfg.LengthACR)
 ```
 
+### C++
+
+```cpp
+const auto& cfg = client.program().axes_group.State.ConfigurationData;
+std::printf("tools on the robot: %d  ACR entries: %d\n", int(cfg.HighestToolIndex), int(cfg.LengthACR));
+```
+
 ## See also
 
 {{fb MC_RobotTaskFB}} · [RobotTask and initialization](Concepts-RobotTask)

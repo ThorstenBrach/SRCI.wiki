@@ -55,7 +55,7 @@ Points to watch:
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_LoadMeasurementAutomaticFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_LoadMeasurementAutomaticFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -218,6 +218,20 @@ load = client.execute(meas, timeout=300.0).OutCmd.LoadData
 wr = MC_WriteLoadDataFB()
 wr.ParCmd.LoadNo, wr.ParCmd.LoadData = 1, load
 client.execute(wr)
+```
+
+### C++
+
+```cpp
+MC_LoadMeasurementAutomaticFB meas;
+meas.ParCmd.Position_1 = measure_pose;
+meas.ParCmd.Mass = 2.5F;
+client.execute(meas, 300.0);
+
+MC_WriteLoadDataFB wr;
+wr.ParCmd.LoadNo = 1;
+wr.ParCmd.LoadData = meas.OutCmd.LoadData;
+client.execute(wr);
 ```
 
 ## See also

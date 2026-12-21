@@ -60,6 +60,20 @@ print(pos.OutCmd.CartesianPosition.X)          # updated in every cycle from now
 client.disable(pos)
 ```
 
+### C++
+
+```cpp
+client.program().ParCfg.Rob.OptionalCyclic.UseCartesianPosition = true;  // before connecting
+client.wait_initialized();
+
+auto& pos = client.create<MC_ReadActualPositionCyclicFB>();
+pos.ParCmd.ReadCartesianPosition = true;
+pos.ParCmd.ToolNo = pos.ParCmd.FrameNo = -1;
+client.enable(pos);
+client.call([&] { std::printf("X = %.1f\n", pos.OutCmd.CartesianPosition.X); });  // new in every cycle
+client.disable(pos);
+```
+
 ## See also
 
 {{fb MC_ReadActualPositionFB}} · {{fb MC_RobotTaskFB}} · [Architecture: the telegram](Concepts-Architecture#the-telegram) · [RobotTask and initialization](Concepts-RobotTask#configuration-parcfg)

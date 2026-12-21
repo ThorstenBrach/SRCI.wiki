@@ -2,7 +2,8 @@
 
 The library has three global variable lists. In Structured Text you use their names with the list
 as prefix, e.g. `RobotLibraryParameter.TOOL_MAX`; in Python they are in `srci.types`
-(`from srci.types import RobotLibraryParameter`).
+(`from srci.types import RobotLibraryParameter`), in C++ they are written
+`RobotLibraryParameter::TOOL_MAX`.
 
 ## Library parameters
 
@@ -25,6 +26,24 @@ srci.configure(TOOL_MAX=20, FRAME_MAX=20, LOAD_MAX=20)
 ```
 
 `MESSAGE_TEXT_LEN` is a string length and cannot be changed in Python.
+
+- **C++:** the parameters set the size of the data types, so they are fixed when the library is
+  compiled. Set them as CMake variables with the prefix `SRCI_`, either on the command line or
+  before `FetchContent_MakeAvailable`:
+
+```cmake
+set(SRCI_TOOL_MAX 20)
+set(SRCI_FRAME_MAX 20)
+set(SRCI_LOAD_MAX 20)
+FetchContent_MakeAvailable(srci_client)
+```
+
+```bash
+cmake -S . -B build -DSRCI_TOOL_MAX=20 -DSRCI_FRAME_MAX=20 -DSRCI_LOAD_MAX=20
+```
+
+  The target `srci::client` passes the values on to your program. The ready-made packages are built
+  with the defaults; use the source code for other values.
 
 {{constants RobotLibraryParameter}}
 

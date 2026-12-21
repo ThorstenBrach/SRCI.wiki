@@ -52,7 +52,7 @@ Points to watch:
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_SyncToConveyorFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_SyncToConveyorFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -217,6 +217,17 @@ sync.ParCmd.ConveyorNo, sync.ParCmd.FrameNo = 1, 5
 client.enable(sync)
 client.run_until(lambda: sync.OutCmd.InSync, timeout=30.0)
 # ... motions with FrameNo = 5 ...
+```
+
+### C++
+
+```cpp
+auto& sync = client.create<MC_SyncToConveyorFB>();
+sync.ParCmd.ConveyorNo = 1;
+sync.ParCmd.FrameNo = 5;
+client.enable(sync);
+client.run_until([&] { return sync.OutCmd.InSync; }, 30.0);
+// ... motions with FrameNo = 5 ...
 ```
 
 ## See also

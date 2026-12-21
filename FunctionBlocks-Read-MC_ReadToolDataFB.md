@@ -32,7 +32,7 @@ above the highest tool index of the robot ends with `ERR_TOOLNO_UNAVAILABLE`, a 
 
 **PLC copy.** With `UpdateSystemData = TRUE` (default) a successful read also stores the values in
 the PLC copy of the tools (`ToolData` array of the [MC_RobotTaskFB](FunctionBlocks-General-MC_RobotTaskFB), in Python
-`client.program.tools[n]`) in the element with the index `ToolNoReturn`. If the array has no such
+`client.program.tools[n]`, in C++ `client.program().tools[n]`) in the element with the index `ToolNoReturn`. If the array has no such
 element, the block reports the warning `WARN_SAVE_TOOL_FAILED`. The RobotTask reads the tools by
 itself during the synchronization (if configured, see
 [RobotTask and initialization](Concepts-RobotTask#synchronization-of-data)); use this block when
@@ -50,7 +50,7 @@ next to the motions.
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_ReadToolDataFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_ReadToolDataFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -189,6 +189,16 @@ block.ParCmd.ToolNo = -1                       # the active tool
 out = client.execute(block).OutCmd
 data = out.ToolData
 print(f"tool {out.ToolNoReturn}: X={data.X} Y={data.Y} Z={data.Z}  load {data.LoadNo}")
+```
+
+### C++
+
+```cpp
+MC_ReadToolDataFB block;
+block.ParCmd.ToolNo = -1;                      // the active tool
+const auto& out = client.execute(block).OutCmd;
+const auto& data = out.ToolData;
+std::printf("tool %d: X=%.1f Y=%.1f Z=%.1f  load %d\n", out.ToolNoReturn, data.X, data.Y, data.Z, data.LoadNo);
 ```
 
 ## See also

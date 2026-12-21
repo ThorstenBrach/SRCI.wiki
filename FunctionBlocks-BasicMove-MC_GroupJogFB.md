@@ -56,7 +56,7 @@ GroupJog answers with an error. The typical pattern:
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_GroupJogFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_GroupJogFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -266,6 +266,21 @@ client.run_until(lambda: jog.OutCmd.DistanceReached, timeout=10.0)
 client.set(jog.ParCmd.Control, Z_J3_Pos=False)
 
 client.disable(jog)
+```
+
+### C++
+
+```cpp
+auto& jog = client.create<MC_GroupJogFB>();
+jog.ParCmd.Mode = JogMode::JOG_TOOL;
+jog.ParCmd.IncrementalTranslation = 10.0F;                  // 10 mm per step
+client.enable(jog);
+
+client.call([&] { jog.ParCmd.Control.Z_J3_Pos = true; });   // one step in +Z of the tool
+client.run_until([&] { return jog.OutCmd.DistanceReached; }, 10.0);
+client.call([&] { jog.ParCmd.Control.Z_J3_Pos = false; });
+
+client.disable(jog);
 ```
 
 ## Notes

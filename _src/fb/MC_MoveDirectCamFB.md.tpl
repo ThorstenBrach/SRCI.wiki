@@ -60,6 +60,19 @@ move.ParCmd.TriggerDistance = 5.0       # 5 % before the target
 client.execute(move, timeout=60.0)
 ```
 
+### C++
+
+```cpp
+MC_MoveDirectCamFB move;
+move.ParCmd.Position = place_pos;
+move.ParCmd.Index = 1;
+move.ParCmd.OutputBitmask = 0b10;
+move.ParCmd.Value = 0b00;
+move.ParCmd.RelativePosition = true;
+move.ParCmd.TriggerDistance = 5.0F;     // 5 % before the target
+client.execute(move, 60.0);
+```
+
 ## See also
 
 {{fb MC_MoveLinearCamFB}} · {{fb MC_MoveCircularCamFB}} · {{fb MC_MoveDirectAbsoluteFB}} · [Triggers](Concepts-Triggers)

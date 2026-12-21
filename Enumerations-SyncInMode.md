@@ -16,7 +16,7 @@
 <tr><td>3</td><td><b>IMMEDIATELY</b></td><td>• As soon as possible within defined acceleration and velocity limits<br>• "SynInZone" ignored</td></tr>
 </table>
 
-In Python: `from srci.types import SyncInMode`, e.g. `SyncInMode.IN_SYNC_IN_ZONE`.
+In Python: `from srci.types import SyncInMode`, e.g. `SyncInMode.IN_SYNC_IN_ZONE`. In C++: `srci::SyncInMode` (`srci/enums.hpp`), e.g. `SyncInMode::IN_SYNC_IN_ZONE`.
 
 ---
 

@@ -51,6 +51,16 @@ client.enable(sing)
 client.disable(sing)
 ```
 
+### C++
+
+```cpp
+auto& sing = client.create<MC_AvoidSingularityFB>();
+sing.ParCmd.Mode = SingularityAvoidanceMode::TOOL_ORIENTATION;
+client.enable(sing);
+// ... linear motions near the wrist singularity ...
+client.disable(sing);
+```
+
 ## See also
 
 {{fb MC_PathAccuracyModeFB}} · [Positions and coordinate systems](Concepts-PositionsAndFrames) · [Motion parameters](Concepts-MotionParameters)

@@ -5,7 +5,7 @@
 | **ACR** | *Active command register*: the list of all open commands of one robot, managed by the RobotTask. Its size is the library parameter `ACTIVE_CMD_REGISTER_ENTRIES_MAX`. |
 | **AxesGroup** | The variable that connects the RobotTask and all blocks of one robot: state, robot data, messages, command register. |
 | **Blending** | Rounding the transition between two motions, so that the robot does not stop at the point in between. See [Motion parameters](Concepts-MotionParameters). |
-| **Client** | The side that sends the commands: the PLC with this library, or the Python program. |
+| **Client** | The side that sends the commands: the PLC with this library, or the Python or C++ program. |
 | **CmdType** | The number of a command in the telegram, shown as *Command type* on every block page. |
 | **Core / Extended / Optional** | The [profiles](Concepts-Profiles): which functions a robot must or may offer. |
 | **Emitter / Listener** | IDs that connect a trigger function (emitter) with the actions that react to it (listener). See [Triggers](Concepts-Triggers). |

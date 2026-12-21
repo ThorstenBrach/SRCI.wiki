@@ -34,7 +34,7 @@ use [MC_ReadActualPositionFB](FunctionBlocks-Read-MC_ReadActualPositionFB).
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_FreeDriveFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_FreeDriveFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -166,6 +166,18 @@ client.enable(free)          # T1 External, enabling switch pressed
 input("guide the robot, then press Enter")
 client.disable(free)
 taught = client.execute(MC_ReadActualPositionFB()).OutCmd
+```
+
+### C++
+
+```cpp
+auto& free_drive = client.create<MC_FreeDriveFB>();
+client.enable(free_drive);   // T1 External, enabling switch pressed
+std::printf("guide the robot, then press Enter\n");
+std::cin.get();
+client.disable(free_drive);
+MC_ReadActualPositionFB read;
+const auto taught = client.execute(read).OutCmd;
 ```
 
 ## See also

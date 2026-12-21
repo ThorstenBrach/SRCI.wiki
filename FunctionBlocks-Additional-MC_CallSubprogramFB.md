@@ -52,7 +52,7 @@ The figure shows which data travel when, together with the cyclic data of the tw
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_CallSubprogramFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_CallSubprogramFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -239,6 +239,18 @@ sub.ParCmd.JobID = 12
 sub.ParCmd.Data[0] = 3              # e.g. part type
 out = client.execute(sub, timeout=120.0).OutCmd
 print(out.ReturnData[0])
+```
+
+### C++
+
+```cpp
+MC_CallSubprogramFB sub;
+sub.ProcessingMode = ProcessingMode::BUFFERED;
+sub.SequenceFlag = SequenceFlag::PRIMARY_SEQUENCE;
+sub.ParCmd.JobID = 12;
+sub.ParCmd.Data[0] = 3;             // e.g. part type
+const auto& out = client.execute(sub, 120.0).OutCmd;
+std::printf("%d\n", out.ReturnData[0]);
 ```
 
 ## See also

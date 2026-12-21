@@ -14,7 +14,7 @@
 <tr><td>1</td><td><b>END_POSITION</b></td><td>End position</td></tr>
 </table>
 
-In Python: `from srci.types import ReturnMode`, e.g. `ReturnMode.INTERRUPT_POSITION`.
+In Python: `from srci.types import ReturnMode`, e.g. `ReturnMode.INTERRUPT_POSITION`. In C++: `srci::ReturnMode` (`srci/enums.hpp`), e.g. `ReturnMode::INTERRUPT_POSITION`.
 
 ---
 

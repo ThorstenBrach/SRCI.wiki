@@ -67,6 +67,17 @@ redef.ParCmd.ListenerID = 4          # EmitterID of a SetTriggerRegister on the 
 client.start(redef)
 ```
 
+### C++
+
+```cpp
+auto& redef = client.create<MC_RedefineTrackingPosFB>();
+redef.ProcessingMode = ProcessingMode::TRIGGER_MULTIPLE;
+redef.ParCmd.ConveyorNo = 1;
+redef.ParCmd.FrameNo = 5;
+redef.ParCmd.ListenerID = 4;         // EmitterID of a SetTriggerRegister on the part sensor
+client.start(redef);
+```
+
 ## See also
 
 {{fb MC_SyncToConveyorFB}} · {{fb MC_SetTriggerRegisterFB}} · [Triggers](Concepts-Triggers)

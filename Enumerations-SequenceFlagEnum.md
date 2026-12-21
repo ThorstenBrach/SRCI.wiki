@@ -19,7 +19,7 @@ would mean the parameter, not the type. In your program you can use `SequenceFla
 <tr><td>2</td><td><b>SECONDARY_SEQUENCE</b></td><td>• Command will be handled by secondary sequence</td></tr>
 </table>
 
-In Python there is only `SequenceFlag`: `from srci.types import SequenceFlag`.
+In Python and C++ there is only `SequenceFlag`: `from srci.types import SequenceFlag` or `srci::SequenceFlag`.
 
 ---
 

@@ -48,7 +48,7 @@ it cannot reach.
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_MoveLinearRelativeFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_MoveLinearRelativeFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -285,6 +285,15 @@ up = MC_MoveLinearRelativeFB()
 up.ParCmd.Distance.Z = 100.0
 up.ParCmd.ReferenceType = ReferenceType.FRAME      # 100 mm up in frame FrameNo
 client.execute(up, timeout=30.0)
+```
+
+### C++
+
+```cpp
+MC_MoveLinearRelativeFB up;
+up.ParCmd.Distance.Z = 100.0F;
+up.ParCmd.ReferenceType = ReferenceType::FRAME;     // 100 mm up in frame FrameNo
+client.execute(up, 30.0);
 ```
 
 ## See also

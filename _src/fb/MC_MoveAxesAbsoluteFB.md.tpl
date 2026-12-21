@@ -17,7 +17,7 @@ fast way, {{fb MC_MoveLinearAbsoluteFB}} when the path in space matters, and
 
 - `JointPosition`: degrees for rotary axes, mm for linear axes (see
   `AxesGroup.State.RobotData.AxisJointUnit`). Start from the actual joint position
-  ({{fb MC_ReadActualPositionFB}}) and change the joints you need, as in the Python example.
+  ({{fb MC_ReadActualPositionFB}}) and change the joints you need, as in the Python and C++ examples.
 - Speed: `VelocityRate`, `AccelerationRate`, `DecelerationRate`, `JerkRate` in % of the reference
   values of the robot; a negative value (default) takes the default of the robot controller. Or a
   fixed duration with `MoveTime` (> 0; the rates are then not used). The speed override scales
@@ -57,6 +57,24 @@ move = MC_MoveAxesAbsoluteFB()
 move.ParCmd.JointPosition = home
 move.ParCmd.VelocityRate = 20.0
 client.execute(move, timeout=60.0)
+```
+
+### C++
+
+```cpp
+MC_ReadActualPositionFB read;
+RobotJointPosition home = client.execute(read).OutCmd.ActualJointPosition;  // keeps the external axes
+home.J1 = 0.0F;
+home.J2 = 30.0F;
+home.J3 = 60.0F;
+home.J4 = 0.0F;
+home.J5 = 90.0F;
+home.J6 = 0.0F;
+
+MC_MoveAxesAbsoluteFB move;
+move.ParCmd.JointPosition = home;
+move.ParCmd.VelocityRate = 20.0F;
+client.execute(move, 60.0);
 ```
 
 ## See also

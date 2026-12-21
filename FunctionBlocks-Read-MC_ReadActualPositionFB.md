@@ -46,7 +46,7 @@ ones were used. A number above the highest index of the robot ends with `ERR_TOO
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_ReadActualPositionFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_ReadActualPositionFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -249,6 +249,28 @@ client.start(rp, ProcessingMode=ProcessingMode.CONTINUOUS)
 client.run_until(lambda: rp.Valid)
 print(rp.OutCmd.ActualCartesianPosition.X)
 client.execute(rp, ProcessingMode=ProcessingMode.DEACTIVATE)   # new rising edge ends it
+```
+
+### C++
+
+```cpp
+MC_ReadActualPositionFB pos;
+client.execute(pos);
+const auto& tcp = pos.OutCmd.ActualCartesianPosition;
+std::printf("X=%.1f Y=%.1f Z=%.1f  J1=%.1f\n", tcp.X, tcp.Y, tcp.Z, pos.OutCmd.ActualJointPosition.J1);
+
+// continuous: values follow the robot until DEACTIVATE
+auto& rp = client.create<MC_ReadActualPositionFB>();
+rp.ProcessingMode = ProcessingMode::CONTINUOUS;
+client.start(rp);
+client.run_until([&] { return rp.Valid; });
+client.call([&] { std::printf("X = %.1f\n", rp.OutCmd.ActualCartesianPosition.X); });
+client.call([&] {
+    rp.Execute = false;
+    rp.ProcessingMode = ProcessingMode::DEACTIVATE;
+});
+client.run();                                      // one cycle with Execute = false
+client.execute(rp);                                // the new rising edge ends it
 ```
 
 ## See also

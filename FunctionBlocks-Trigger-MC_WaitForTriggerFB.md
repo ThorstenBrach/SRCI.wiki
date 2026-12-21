@@ -49,7 +49,7 @@ Points to watch:
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_WaitForTriggerFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_WaitForTriggerFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -207,6 +207,16 @@ wait = MC_WaitForTriggerFB()
 wait.ParCmd.ListenerID = 7
 client.start(wait)                 # the robot waits here ...
 client.start(move_on)              # ... until a trigger with EmitterID 7 fires
+```
+
+### C++
+
+```cpp
+client.start(move_to_station);     // motion blocks prepared before
+auto& wait = client.create<MC_WaitForTriggerFB>();
+wait.ParCmd.ListenerID = 7;
+client.start(wait);                // the robot waits here ...
+client.start(move_on);             // ... until a trigger with EmitterID 7 fires
 ```
 
 ## See also

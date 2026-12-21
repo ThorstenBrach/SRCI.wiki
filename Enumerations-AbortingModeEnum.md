@@ -18,7 +18,7 @@ would mean the parameter, not the type. In your program you can use `AbortingMod
 <tr><td>1</td><td><b>ABORT</b></td><td>The current movement command is aborted. All buffered motion movements are discarded. The new target position is approached, depending on the motion command.</td></tr>
 </table>
 
-In Python there is only `AbortingMode`: `from srci.types import AbortingMode`.
+In Python and C++ there is only `AbortingMode`: `from srci.types import AbortingMode` or `srci::AbortingMode`.
 
 ---
 

@@ -47,7 +47,7 @@ In the animation the log has 12 lines and `LogFile` has room for 8: the block en
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_ReadServerLogFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_ReadServerLogFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -159,6 +159,17 @@ read.LogFile = [""] * 200
 client.execute(read, timeout=60.0)
 for line in read.LogFile[: read.OutCmd.ReceivedLogLines]:
     print(line)
+```
+
+### C++
+
+```cpp
+std::vector<STRING<1023>> lines(200);              // must live until the block is done
+MC_ReadServerLogFB read;
+read.ParCmd.ServerLogID = log_id;
+read.LogFile = {lines.data(), 0, 199};
+client.execute(read, 60.0);
+for (unsigned i = 0; i < read.OutCmd.ReceivedLogLines; ++i) std::printf("%s\n", lines[i].c_str());
 ```
 
 ## See also

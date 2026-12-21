@@ -70,6 +70,22 @@ block.ParCmd.Values[0] = 0b0000_0000          # switch it off
 client.execute(block)
 ```
 
+### C++
+
+```cpp
+MC_WriteDigitalOutputsFB block;
+block.ParCmd.Index[0] = 1;
+block.ParCmd.OutputBitmask[0] = 0b0000'0001;  // only output 1 of byte 1
+block.ParCmd.Values[0] = 0b0000'0001;         // switch it on
+client.execute(block);
+
+// in the sequence, after the motions sent before
+block.ProcessingMode = ProcessingMode::BUFFERED;
+block.SequenceFlag = SequenceFlag::PRIMARY_SEQUENCE;
+block.ParCmd.Values[0] = 0b0000'0000;         // switch it off
+client.execute(block);
+```
+
 ## See also
 
 {{fb MC_ReadDigitalOutputsFB}} · [Triggers](Concepts-Triggers) ·

@@ -48,6 +48,17 @@ client.execute(login)
 login.ParCmd.Password = ""
 ```
 
+### C++
+
+```cpp
+MC_UserLoginFB login;
+login.ParCmd.Mode = LogonMode::USERNAME_AND_PASSWORD;
+login.ParCmd.Username = "service";
+login.ParCmd.Password = password;
+client.execute(login);
+login.ParCmd.Password = "";
+```
+
 ## See also
 
 {{fb MC_ReadSystemVariableFB}} · {{fb MC_WriteSystemVariableFB}}

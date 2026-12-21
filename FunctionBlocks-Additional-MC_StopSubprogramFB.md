@@ -42,7 +42,7 @@ CallSubprogram block again with `DEACTIVATE` ([Function block behavior](Concepts
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_StopSubprogramFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_StopSubprogramFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -228,6 +228,15 @@ from srci.types import StopMode
 stop = MC_StopSubprogramFB()
 stop.ParCmd.StopMode, stop.ParCmd.TargetID = StopMode.STOP_JOB_ID, 12    # all runs of JobID 12
 client.execute(stop)
+```
+
+### C++
+
+```cpp
+MC_StopSubprogramFB stop;
+stop.ParCmd.StopMode = StopMode::STOP_JOB_ID;
+stop.ParCmd.TargetID = 12;                    // all runs of JobID 12
+client.execute(stop);
 ```
 
 ## See also

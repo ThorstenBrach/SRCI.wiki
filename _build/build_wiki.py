@@ -21,6 +21,7 @@ Placeholders in hand-written text
   {{version}}           "specification V1.5.9" (the version of the SRCI specification)
   {{libversion}}        version of the PLC library, e.g. 1.5.8.0 (from PLCLibraryVersion)
   {{clientversion}}     version of the Python client generated from it, e.g. 1.5.8
+  {{cppversion}}        current release of the C++ client (CPP_VERSION below)
   {{constants GVL}}     table of a global variable list of the library (constants, library parameters)
   {{functions FOLDER}}  table of the library functions of a folder (Check, Common, Convert, String, Swap)
   {{errors KIND R...}}  table of the error / warning / info IDs (KIND error|warning|info) whose code
@@ -54,6 +55,7 @@ import svg  # noqa: E402
 from library import DataType, Library, Pou, Var  # noqa: E402
 
 SPEC_VERSION = "1.5.9"
+CPP_VERSION = "1.5.8.1"  # C++ client: library version + own fourth digit; update with each C++ release
 ELEMENTARY = {
     "BOOL", "BYTE", "WORD", "DWORD", "LWORD", "SINT", "USINT", "INT", "UINT", "DINT", "UDINT", "LINT", "ULINT",
     "REAL", "LREAL", "TIME", "LTIME", "DATE", "TOD", "DT", "STRING", "WSTRING",
@@ -406,6 +408,8 @@ class Wiki:
                 return f"specification V{SPEC_VERSION}"
             if kind == "libversion":  # RobotLibrary 1.5.8.0
                 return f"{self.lib.version()}.0"
+            if kind == "cppversion":
+                return CPP_VERSION
             if kind == "clientversion":  # srci-client 1.5.8: the version of the library it is generated from
                 return self.lib.version()
             if kind == "constants":
@@ -416,7 +420,7 @@ class Wiki:
                 return self.errors_table(*arg.split())
             raise ValueError(f"unknown placeholder {m.group(0)}")
 
-        return re.sub(r"\{\{(timing|figure|fb|type|version|libversion|clientversion|profiles|constants|functions|errors)\s*([^}]*)\}\}", repl, text)
+        return re.sub(r"\{\{(timing|figure|fb|type|version|libversion|clientversion|cppversion|profiles|constants|functions|errors)\s*([^}]*)\}\}", repl, text)
 
     def profile_tables(self) -> str:
         by_spec = {self.spec_name(fb.name).lower(): fb for fb in self.fbs}
@@ -948,7 +952,7 @@ class Wiki:
         lines += [
             "## Parameters",
             "",
-            "The names are the same in Structured Text and in Python "
+            "The names are the same in Structured Text, Python and C++ "
             f"(`{name}().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without "
             "initial value starts with its value 0). M/O: mandatory or optional for the robot controller "
             "according to the specification.",
@@ -1062,7 +1066,7 @@ class Wiki:
                 *html_table([("Value", 80), ("Name", 300), ("Description", None)],
                             [[e.value, f"**{e.name}**", cell(e.doc)] for e in target.values]),  # fmt: skip
                 "",
-                f"In Python there is only `{t.base}`: `from srci.types import {t.base}`.",
+                f"In Python and C++ there is only `{t.base}`: `from srci.types import {t.base}` or `srci::{t.base}`.",
                 "",
                 *self.nav_bottom(self.type_page[t.name]),
             ])
@@ -1085,7 +1089,8 @@ class Wiki:
             *html_table([("Value", 80), ("Name", 300), ("Description", None)],
                         [[e.value, f"**{e.name}**", self.value_doc(t, e)] for e in t.values]),  # fmt: skip
             "",
-            f"In Python: `from srci.types import {t.name}`, e.g. `{t.name}.{t.values[0].name}`."
+            f"In Python: `from srci.types import {t.name}`, e.g. `{t.name}.{t.values[0].name}`. "
+            f"In C++: `srci::{t.name}` (`srci/enums.hpp`), e.g. `{t.name}::{t.values[0].name}`."
             if t.values
             else "",
             "",
@@ -1136,6 +1141,7 @@ class Wiki:
             lines.append(f"- [{first.lstrip('# ').strip()}]({p})")
         lines.append("")
         section("Python", "Python-")
+        section("C++", "Cpp-")
         section("Teach pendant (HMI)", "HMI-")
         section("TCP/IP bridge", "Bridge-")
         helps = [p for p in ("Troubleshooting", "FAQ", "Glossary") if p in pages]
@@ -1177,7 +1183,7 @@ class Wiki:
                 "Grouped like the folders of the library. Groups marked *internal* are used by the library itself "
                 "(telegram, command register); an application does not need them."
                 if kind == "Structures"
-                else "Grouped like the folders of the library. In Python all enumerations are in `srci.types`."
+                else "Grouped like the folders of the library. In Python all enumerations are in `srci.types`, in C++ in `srci/enums.hpp`."
             )
             index.append("")
             for cat, title in cats.items():

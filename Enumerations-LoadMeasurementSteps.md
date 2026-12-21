@@ -18,7 +18,7 @@
 <tr><td>99</td><td><b>LOAD_CALCULATION</b></td><td>• 99: Load calculation Start the load calculation with the data saved in the four positions</td></tr>
 </table>
 
-In Python: `from srci.types import LoadMeasurementSteps`, e.g. `LoadMeasurementSteps.RESET`.
+In Python: `from srci.types import LoadMeasurementSteps`, e.g. `LoadMeasurementSteps.RESET`. In C++: `srci::LoadMeasurementSteps` (`srci/enums.hpp`), e.g. `LoadMeasurementSteps::RESET`.
 
 ---
 

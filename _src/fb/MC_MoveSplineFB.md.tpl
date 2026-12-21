@@ -51,6 +51,14 @@ run.ParCmd.SplineID = 1
 client.execute(run, timeout=120.0)
 ```
 
+### C++
+
+```cpp
+MC_MoveSplineFB run;
+run.ParCmd.SplineID = 1;
+client.execute(run, 120.0);
+```
+
 ## See also
 
 {{fb MC_CreateSplineFB}} · {{fb MC_DeleteSplineFB}} · {{fb MC_DynamicSplineFB}}

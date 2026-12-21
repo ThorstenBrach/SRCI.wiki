@@ -49,6 +49,16 @@ for j in range(6):
     print(f"J{j + 1}: a={dh.A[j]} d={dh.D[j]} alpha={dh.Alpha[j]} theta={dh.Theta[j]}")
 ```
 
+### C++
+
+```cpp
+MC_ReadDHParameterFB read;
+const auto& dh = client.execute(read).OutCmd.DHParameter;
+for (int j = 0; j < 6; ++j) {
+    std::printf("J%d: a=%.2f d=%.2f alpha=%.2f theta=%.2f\n", j + 1, dh.A[j], dh.D[j], dh.Alpha[j], dh.Theta[j]);
+}
+```
+
 ## See also
 
 {{fb MC_CalculateForwardKinematicFB}} · {{fb MC_CalculateInverseKinematicFB}} · {{fb MC_ReadRobotDataFB}} · [Positions and coordinate systems](Concepts-PositionsAndFrames)

@@ -63,6 +63,18 @@ at_limit = lim.OutCmd.ForceStatus.SpecifiedForceLimitReached
 client.disable(lim)
 ```
 
+### C++
+
+```cpp
+auto& lim = client.create<MC_ForceLimitFB>();
+lim.ParCmd.ForceLimit[2] = 50.0F;
+client.enable(lim);
+// ... motions ...
+bool at_limit = false;
+client.call([&] { at_limit = lim.OutCmd.ForceStatus.SpecifiedForceLimitReached; });
+client.disable(lim);
+```
+
 ## See also
 
 {{fb MC_ForceControlFB}} · {{fb MC_SetTriggerLimitFB}} · {{fb MC_ReactAtTriggerFB}}

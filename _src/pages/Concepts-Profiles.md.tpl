@@ -80,6 +80,15 @@ Before you plan a cell, find out what the robot offers:
    print("not supported:", [n for n in names if not getattr(f, n)])
    ```
 
+   In C++ look at the bits you need:
+
+   ```cpp
+   client.wait_initialized(15.0);
+   const auto& f = client.program().axes_group.State.RobotData.RCSupportedFunctions;
+   std::printf("MoveCircularAbsolute: %s\n", f.MoveCircularAbsolute ? "yes" : "no");
+   std::printf("WriteDigitalOutputs:  %s\n", f.WriteDigitalOutputs ? "yes" : "no");
+   ```
+
 3. **Compare with the profile tables** below: a robot with the Core profile must have all Core
    bits set (the start-up functions and the server logs have no bit).
 4. **Try the parameter values you need.** A supported function can still refuse single values
@@ -109,6 +118,14 @@ if client.program.user_data.RCSupportedFunctions.MoveCircularAbsolute:
     ...   # MC_MoveCircularAbsoluteFB
 else:
     ...   # two MC_MoveLinearAbsoluteFB
+```
+
+```cpp
+if (client.program().user_data.RCSupportedFunctions.MoveCircularAbsolute) {
+    // MC_MoveCircularAbsoluteFB
+} else {
+    // two MC_MoveLinearAbsoluteFB
+}
 ```
 
 Do this after `Initialized`; before, the bits are still FALSE.

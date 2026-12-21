@@ -44,7 +44,7 @@ blocks.
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_GroupResetFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_GroupResetFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -161,6 +161,15 @@ from srci.fb import MC_EnableRobotFB, MC_GroupResetFB
 client.wait_initialized(timeout=15.0)
 client.execute(MC_GroupResetFB())       # acknowledge what is left from before
 client.enable(MC_EnableRobotFB())       # then switch the robot on
+```
+
+### C++
+
+```cpp
+client.wait_initialized(15.0);
+client.execute<MC_GroupResetFB>();                  // acknowledge what is left from before
+auto& enable = client.create<MC_EnableRobotFB>();
+client.enable(enable);                              // then switch the robot on
 ```
 
 ## Notes

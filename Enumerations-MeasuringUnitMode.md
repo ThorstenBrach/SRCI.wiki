@@ -15,7 +15,7 @@
 <tr><td>2</td><td><b>TIME_DURATION</b></td><td>2: Time Defines the duration in milliseconds between the start and end point.</td></tr>
 </table>
 
-In Python: `from srci.types import MeasuringUnitMode`, e.g. `MeasuringUnitMode.VECTOR_LENGTH`.
+In Python: `from srci.types import MeasuringUnitMode`, e.g. `MeasuringUnitMode.VECTOR_LENGTH`. In C++: `srci::MeasuringUnitMode` (`srci/enums.hpp`), e.g. `MeasuringUnitMode::VECTOR_LENGTH`.
 
 ---
 

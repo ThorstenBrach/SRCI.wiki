@@ -57,6 +57,20 @@ client.set(m.ParCmd, NewMeasurement=True)      # next edge: stop and read
 print(m.OutCmd.Result, "mm")
 ```
 
+### C++
+
+```cpp
+auto& m = client.create<MC_UnitMeasurementFB>();
+m.ParCmd.MeasuringMode = MeasuringUnitMode::SEGMENT_LENGTH;
+client.enable(m);
+client.call([&] { m.ParCmd.NewMeasurement = true; });   // start
+client.execute(path_motion, 60.0);
+client.call([&] { m.ParCmd.NewMeasurement = false; });
+client.run();                                           // one cycle, so that the block sees the change
+client.call([&] { m.ParCmd.NewMeasurement = true; });   // next edge: stop and read
+client.call([&] { std::printf("%.2f mm\n", m.OutCmd.Result); });
+```
+
 ## See also
 
 {{fb MC_MeasuringInputFB}} · {{fb MC_SetTriggerMotionFB}} · [Triggers](Concepts-Triggers)

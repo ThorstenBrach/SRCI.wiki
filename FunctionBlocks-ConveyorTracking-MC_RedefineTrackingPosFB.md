@@ -55,7 +55,7 @@ Points to watch:
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_RedefineTrackingPosFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_RedefineTrackingPosFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -222,6 +222,17 @@ redef.ProcessingMode = ProcessingMode.TRIGGER_MULTIPLE
 redef.ParCmd.ConveyorNo, redef.ParCmd.FrameNo = 1, 5
 redef.ParCmd.ListenerID = 4          # EmitterID of a SetTriggerRegister on the part sensor
 client.start(redef)
+```
+
+### C++
+
+```cpp
+auto& redef = client.create<MC_RedefineTrackingPosFB>();
+redef.ProcessingMode = ProcessingMode::TRIGGER_MULTIPLE;
+redef.ParCmd.ConveyorNo = 1;
+redef.ParCmd.FrameNo = 5;
+redef.ParCmd.ListenerID = 4;         // EmitterID of a SetTriggerRegister on the part sensor
+client.start(redef);
 ```
 
 ## See also

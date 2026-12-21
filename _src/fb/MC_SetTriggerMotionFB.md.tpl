@@ -68,6 +68,19 @@ trig.ParCmd.EmitterID[0] = 8                   # starts the action with Listener
 client.start(trig)
 ```
 
+### C++
+
+```cpp
+auto& trig = client.create<MC_SetTriggerMotionFB>();
+trig.ParCmd.ListenerID = 3;                    // the motion has EmitterID[0] = 3
+trig.ParCmd.TriggerMode_1 = TriggerCondition::START_POSITION_DISTANCE_PERCENT;
+trig.ParCmd.TriggerParameter_1 = 30.0F;
+trig.ParCmd.TriggerMode_2 = TriggerCondition::TARGET_POSITION_DISTANCE_ABSOLUTE;
+trig.ParCmd.TriggerParameter_2 = 20.0F;        // 20 mm before the target
+trig.ParCmd.EmitterID[0] = 8;                  // starts the action with ListenerID 8
+client.start(trig);
+```
+
 ## See also
 
 [Triggers](Concepts-Triggers) · {{fb MC_WriteDigitalOutputsFB}} · {{fb MC_MoveLinearCamFB}}

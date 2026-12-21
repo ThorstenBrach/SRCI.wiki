@@ -378,6 +378,43 @@ client.wait_done(first)                               # ... the robot blends the
 client.wait_done(second)
 ```
 
+C++:
+
+```cpp
+MC_ChangeSpeedOverrideFB override_speed;
+override_speed.ParCmd.Override = 30.0F;                // %
+client.execute(override_speed);
+
+MC_ReadRobotReferenceDynamicsFB ref;
+MC_ReadRobotDefaultDynamicsFB dflt;
+client.execute(ref);
+client.execute(dflt);
+std::printf("100 %% = %.0f mm/s, default rate %.0f %%\n", double(ref.OutCmd.DynamicValues.VelocityReference),
+            double(dflt.OutCmd.DynamicValues.VelocityRate));
+
+auto move_to = [&](const RobotCartesianPosition& position, float blend_mm) -> MC_MoveLinearAbsoluteFB& {
+    auto& m = client.create<MC_MoveLinearAbsoluteFB>();   // keeps running after start: belongs to the client
+    m.ParCmd.Position = position;
+    m.ParCmd.VelocityRate = 40.0F;
+    m.ParCmd.ConfigMode.Shoulder = ArmConfigShoulder::SAME;
+    m.ParCmd.ConfigMode.Elbow = ArmConfigElbow::SAME;
+    m.ParCmd.ConfigMode.Wrist = ArmConfigWrist::SAME;
+    m.ParCmd.TurnMode = TurnMode::SAME;
+    if (blend_mm > 0.0F) {
+        m.ParCmd.BlendingMode = BlendingMode::CORNER_DISTANCE;
+        m.ParCmd.BlendingParameter[0] = blend_mm;
+    }
+    return m;
+};
+
+auto& first = move_to(corner1, 20.0F);
+auto& second = move_to(corner2, 0.0F);
+client.start(first);                                      // both in the buffer ...
+client.start(second);                                     // ... before the first one ends
+client.wait_done(first, 60.0);
+client.wait_done(second, 60.0);
+```
+
 ## Typical mistakes
 
 | Symptom | Cause | Remedy |

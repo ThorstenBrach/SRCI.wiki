@@ -46,7 +46,7 @@ by the block with an error. `OutCmd.InvocationCounter` counts how often the acti
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_ActivateNextCommandFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_ActivateNextCommandFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -215,6 +215,34 @@ client.start(trig)
 client.start(search)                           # motion down to below the expected stack
 client.start(lift)                             # buffered behind the search
 client.wait_done(nxt, timeout=60.0)            # the sensor has switched
+```
+
+### C++
+
+Immediately:
+
+```cpp
+client.execute<MC_ActivateNextCommandFB>();  // the running motion ends, the next one starts
+```
+
+Exactly when a sensor switches – a search downwards, then the lift motion behind it:
+
+```cpp
+auto& next = client.create<MC_ActivateNextCommandFB>();
+next.ProcessingMode = ProcessingMode::TRIGGER_ONCE;
+next.ParCmd.ListenerID = 7;
+client.start(next);                            // waits in the robot for ID 7
+
+auto& trig = client.create<MC_SetTriggerRegisterFB>();
+trig.ParCmd.TriggerMode = TriggerModeIo::DIGITAL_INPUT_RISING_EDGE;
+trig.ParCmd.Index = 1;
+trig.ParCmd.BitIndex = 2;
+trig.ParCmd.EmitterID = 7;
+client.start(trig);
+
+client.start(search);                          // motion down to below the expected stack
+client.start(lift);                            // buffered behind the search
+client.wait_done(next, 60.0);                  // the sensor has switched
 ```
 
 ## See also

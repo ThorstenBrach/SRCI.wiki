@@ -67,6 +67,20 @@ wr.ParCmd.LoadNo, wr.ParCmd.LoadData = 1, load
 client.execute(wr)
 ```
 
+### C++
+
+```cpp
+MC_LoadMeasurementAutomaticFB meas;
+meas.ParCmd.Position_1 = measure_pose;
+meas.ParCmd.Mass = 2.5F;
+client.execute(meas, 300.0);
+
+MC_WriteLoadDataFB wr;
+wr.ParCmd.LoadNo = 1;
+wr.ParCmd.LoadData = meas.OutCmd.LoadData;
+client.execute(wr);
+```
+
 ## See also
 
 {{fb MC_LoadMeasurementSequentialFB}} · {{fb MC_WriteLoadDataFB}}

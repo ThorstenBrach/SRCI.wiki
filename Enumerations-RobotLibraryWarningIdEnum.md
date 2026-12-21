@@ -73,7 +73,7 @@
 <tr><td>16#7A01</td><td><b>WARN_ACR_ALMOST_FULL</b></td><td><i>Server:</i> The ACR is almost full. Filling it completely disables the robot. Make sure to limit the number of commands in the system.</td></tr>
 </table>
 
-In Python: `from srci.types import RobotLibraryWarningIdEnum`, e.g. `RobotLibraryWarningIdEnum.NO_WARNING`.
+In Python: `from srci.types import RobotLibraryWarningIdEnum`, e.g. `RobotLibraryWarningIdEnum.NO_WARNING`. In C++: `srci::RobotLibraryWarningIdEnum` (`srci/enums.hpp`), e.g. `RobotLibraryWarningIdEnum::NO_WARNING`.
 
 ---
 

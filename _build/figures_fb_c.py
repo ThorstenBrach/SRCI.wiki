@@ -342,7 +342,7 @@ def fc_system_data_copy() -> str:
     # PLC copy
     cy = 250
     s.append(_box(20, cy, 720, 104, MUTED, FILL))
-    s.append(_t(32, cy + 20, "PLC copy: ToolData of MC_RobotTaskFB (in Python client.program.tools)", 12, INK, bold=True))
+    s.append(_t(32, cy + 20, "PLC copy: ToolData of MC_RobotTaskFB (Python: client.program.tools, C++: client.program().tools)", 12, INK, bold=True))
     cw, cg = 128, 10
     cells_y = cy + 34
     for i in range(1, 6):

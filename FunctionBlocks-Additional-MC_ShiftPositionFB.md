@@ -46,7 +46,7 @@ move by an offset without calculating the position first, use [MC_MoveLinearOffs
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_ShiftPositionFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_ShiftPositionFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -229,6 +229,31 @@ mirror.ParCmd.Mode = TransformMode.MIRROR_AT_PLANE
 mirror.ParCmd.Position = left_pos
 mirror.ParCmd.TransformationParameter_2 = ReferenceElement.YZ_PLANE
 right_pos = client.execute(mirror).OutCmd.TransformedPosition
+```
+
+### C++
+
+A row of five slots, 50 mm apart:
+
+```cpp
+std::vector<RobotCartesianPosition> slots;
+MC_ShiftPositionFB shift;
+shift.ParCmd.Mode = TransformMode::SHIFT_BY_VECTOR;
+shift.ParCmd.Position = pick;
+for (int i = 0; i < 5; ++i) {
+    shift.ParCmd.TransformationParameter_1.Y = 50.0F * static_cast<REAL>(i);
+    slots.push_back(client.execute(shift).OutCmd.TransformedPosition);
+}
+```
+
+Mirror at the YZ plane of frame 0 (left part → right part):
+
+```cpp
+MC_ShiftPositionFB mirror;
+mirror.ParCmd.Mode = TransformMode::MIRROR_AT_PLANE;
+mirror.ParCmd.Position = left_pos;
+mirror.ParCmd.TransformationParameter_2 = ReferenceElement::YZ_PLANE;
+const auto right_pos = client.execute(mirror).OutCmd.TransformedPosition;
 ```
 
 ## See also

@@ -115,7 +115,7 @@ def ca_layers() -> str:
     xl, xr, bw, bh, gap, y0 = 40, 450, 270, 50, 12, 70
     s = [
         _text(20, 28, "A command passes four layers - on the client and on the robot controller", 14, weight="600"),
-        _text(xl + bw / 2, 56, "Client: PLC or Python", 13, ACCENT, "middle", "600"),
+        _text(xl + bw / 2, 56, "Client: PLC, Python or C++", 13, ACCENT, "middle", "600"),
         _text(xr + bw / 2, 56, "Server: robot controller", 13, ACCENT2, "middle", "600"),
     ]
     centers_l, centers_r = [], []

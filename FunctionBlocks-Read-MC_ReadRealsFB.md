@@ -41,7 +41,7 @@ The behaviour over time is the same as for [MC_ReadIntegersFB](FunctionBlocks-Re
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_ReadRealsFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_ReadRealsFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -212,6 +212,16 @@ block.ParCmd.Index[0] = 1
 block.ParCmd.Index[1] = 2
 values = client.execute(block).OutCmd.Values
 print(values[:2])
+```
+
+### C++
+
+```cpp
+MC_ReadRealsFB block;
+block.ParCmd.Index[0] = 1;
+block.ParCmd.Index[1] = 2;
+const auto& values = client.execute(block).OutCmd.Values;
+std::printf("%.3f %.3f\n", values[0], values[1]);
 ```
 
 ## See also

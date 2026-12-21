@@ -49,6 +49,16 @@ values = client.execute(block).OutCmd.Values
 print(values[:2])
 ```
 
+### C++
+
+```cpp
+MC_ReadRealsFB block;
+block.ParCmd.Index[0] = 1;
+block.ParCmd.Index[1] = 2;
+const auto& values = client.execute(block).OutCmd.Values;
+std::printf("%.3f %.3f\n", values[0], values[1]);
+```
+
 ## See also
 
 {{fb MC_WriteRealsFB}} · {{fb MC_ReadIntegersFB}}

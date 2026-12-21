@@ -14,7 +14,7 @@
 <tr><td>1</td><td><b>ENABLED</b></td><td>Robot drives powered on. Robot can be moved according to sequence state</td></tr>
 </table>
 
-In Python: `from srci.types import RaPowerState`, e.g. `RaPowerState.NOT_ENABLED`.
+In Python: `from srci.types import RaPowerState`, e.g. `RaPowerState.NOT_ENABLED`. In C++: `srci::RaPowerState` (`srci/enums.hpp`), e.g. `RaPowerState::NOT_ENABLED`.
 
 ---
 

@@ -48,7 +48,7 @@ Points to watch:
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_CalculateCartesianPositionFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_CalculateCartesianPositionFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -198,6 +198,16 @@ conv = MC_CalculateCartesianPositionFB()
 conv.ParCmd.CartesianPosition = taught
 conv.ParCmd.FrameNo, conv.ParCmd.TargetFrameNo = 0, 1
 in_table = client.execute(conv).OutCmd.CartesianPositionReturn
+```
+
+### C++
+
+```cpp
+MC_CalculateCartesianPositionFB conv;
+conv.ParCmd.CartesianPosition = taught;
+conv.ParCmd.FrameNo = 0;
+conv.ParCmd.TargetFrameNo = 1;
+const auto in_table = client.execute(conv).OutCmd.CartesianPositionReturn;
 ```
 
 ## See also

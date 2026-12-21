@@ -50,7 +50,7 @@ Points to watch:
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_CalculateToolFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_CalculateToolFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -229,6 +229,21 @@ print(out.ToolData.Z, "mm, mean error", out.TCPMeanError)
 wr = MC_WriteToolDataFB()
 wr.ParCmd.ToolNo, wr.ParCmd.ToolData = 1, out.ToolData
 client.execute(wr)
+```
+
+### C++
+
+```cpp
+MC_CalculateToolFB calc;
+calc.ParCmd.Mode = ToolCalculationMode::FOUR_POINT_METHOD;
+for (int i = 0; i < 4; ++i) calc.ParCmd.PositionsArray[i] = taught[i];
+const auto& out = client.execute(calc).OutCmd;
+std::printf("%.2f mm, mean error %.2f\n", out.ToolData.Z, out.TCPMeanError);
+
+MC_WriteToolDataFB wr;
+wr.ParCmd.ToolNo = 1;
+wr.ParCmd.ToolData = out.ToolData;
+client.execute(wr);
 ```
 
 ## See also

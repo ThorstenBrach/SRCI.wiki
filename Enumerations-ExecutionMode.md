@@ -20,7 +20,7 @@
 <tr><td>9</td><td><b>STOP_PARALLEL_CONTINUOUS_TRIGGER</b></td><td>CMD execution is stopped and/or CMD is removed from the buffer.</td></tr>
 </table>
 
-In Python: `from srci.types import ExecutionMode`, e.g. `ExecutionMode.SEQUENCE_PRIMARY`.
+In Python: `from srci.types import ExecutionMode`, e.g. `ExecutionMode.SEQUENCE_PRIMARY`. In C++: `srci::ExecutionMode` (`srci/enums.hpp`), e.g. `ExecutionMode::SEQUENCE_PRIMARY`.
 
 ---
 

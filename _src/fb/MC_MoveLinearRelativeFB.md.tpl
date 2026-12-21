@@ -56,6 +56,15 @@ up.ParCmd.ReferenceType = ReferenceType.FRAME      # 100 mm up in frame FrameNo
 client.execute(up, timeout=30.0)
 ```
 
+### C++
+
+```cpp
+MC_MoveLinearRelativeFB up;
+up.ParCmd.Distance.Z = 100.0F;
+up.ParCmd.ReferenceType = ReferenceType::FRAME;     // 100 mm up in frame FrameNo
+client.execute(up, 30.0);
+```
+
 ## See also
 
 {{fb MC_MoveDirectRelativeFB}} · {{fb MC_MoveLinearOffsetFB}} · {{fb MC_MoveLinearAbsoluteFB}}

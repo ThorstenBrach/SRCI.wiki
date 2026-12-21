@@ -57,6 +57,19 @@ if client.execute(wr).OutCmd.RestartRequested:
     print("restart the robot controller to apply")
 ```
 
+### C++
+
+```cpp
+MC_WriteSystemVariableFB wr;
+wr.ParCmd.ParameterID[0] = my_parameter;
+wr.ParCmd.DataType[0] = DataType::TYPE_UINT;
+const UDINT value = 1234;       // byte order: see the vendor documentation
+for (int i = 0; i < 4; ++i) wr.ParCmd.Data_0[i] = static_cast<BYTE>(value >> (8 * i));
+if (client.execute(wr).OutCmd.RestartRequested) {
+    std::printf("restart the robot controller to apply\n");
+}
+```
+
 ## See also
 
 {{fb MC_ReadSystemVariableFB}} · {{fb MC_UserLoginFB}} · {{fb MC_RestartControllerFB}}

@@ -48,7 +48,7 @@ speed. A point outside the motion is not switched; the block reports a warning (
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_MoveDirectCamFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_MoveDirectCamFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -287,6 +287,19 @@ move.ParCmd.Index, move.ParCmd.OutputBitmask, move.ParCmd.Value = 1, 0b10, 0b00
 move.ParCmd.RelativePosition = True
 move.ParCmd.TriggerDistance = 5.0       # 5 % before the target
 client.execute(move, timeout=60.0)
+```
+
+### C++
+
+```cpp
+MC_MoveDirectCamFB move;
+move.ParCmd.Position = place_pos;
+move.ParCmd.Index = 1;
+move.ParCmd.OutputBitmask = 0b10;
+move.ParCmd.Value = 0b00;
+move.ParCmd.RelativePosition = true;
+move.ParCmd.TriggerDistance = 5.0F;     // 5 % before the target
+client.execute(move, 60.0);
 ```
 
 ## See also

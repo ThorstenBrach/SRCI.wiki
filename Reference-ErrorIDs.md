@@ -67,7 +67,7 @@ synchronization of tools, frames, loads and work areas between PLC and robot.
 <tr><td rowspan="2"><code>15</code></td><td colspan="2"><code>ERR_FRAMECALCULATIONMODE_INVALID</code></td></tr>
 <tr><td><i>Client:</i> Specified Frame calculation mode not valid.<br><i>blocks with "FrameCalculationMode"</i></td><td>Undefined <code>FrameCalculationMode</code>. Use a value of the enumeration.</td></tr>
 <tr><td rowspan="2"><code>16</code></td><td colspan="2"><code>ERR_SYNC_TOOL_COUNT_RC_HIGHER_THAN_PLC</code></td></tr>
-<tr><td>RC tool count higher than PLC tool count -&gt; Synchronization not possible.</td><td>The robot has more tools than the PLC array can hold. Increase <code>TOOL_MAX</code> of the library (or the Python array) to at least the highest tool index of the robot + 1.</td></tr>
+<tr><td>RC tool count higher than PLC tool count -&gt; Synchronization not possible.</td><td>The robot has more tools than the PLC array can hold. Increase <code>TOOL_MAX</code> of the library (in C++ the CMake variable <code>SRCI_TOOL_MAX</code>) to at least the highest tool index of the robot + 1.</td></tr>
 <tr><td rowspan="2"><code>17</code></td><td colspan="2"><code>ERR_SYNC_LOAD_COUNT_RC_HIGHER_THAN_PLC</code></td></tr>
 <tr><td>RC load count higher than PLC load count -&gt; Synchronization not possible.</td><td>The robot has more loads than the PLC array can hold. Increase <code>LOAD_MAX</code>.</td></tr>
 <tr><td rowspan="2"><code>18</code></td><td colspan="2"><code>ERR_SYNC_FRAME_COUNT_RC_HIGHER_THAN_PLC</code></td></tr>

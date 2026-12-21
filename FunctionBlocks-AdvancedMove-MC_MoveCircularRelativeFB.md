@@ -53,7 +53,7 @@ tool gives a tilted circle. For a contour on a flat part `FRAME` is usually what
 
 ## Parameters
 
-The names are the same in Structured Text and in Python (`MC_MoveCircularRelativeFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
+The names are the same in Structured Text, Python and C++ (`MC_MoveCircularRelativeFB().ParCmd.…`). Below the type: the start value of the block (¹ an enumeration without initial value starts with its value 0). M/O: mandatory or optional for the robot controller according to the specification.
 
 ### Inputs
 
@@ -318,6 +318,18 @@ half.ParCmd.CircMode = CircMode.BORDER
 half.ParCmd.AuxPoint.X, half.ParCmd.AuxPoint.Y = 50.0, 50.0
 half.ParCmd.EndPoint.X = 100.0
 client.execute(half, timeout=60.0)
+```
+
+### C++
+
+```cpp
+MC_MoveCircularRelativeFB half;                  // half circle, diameter 100 mm, in the frame
+half.ParCmd.ReferenceType = ReferenceType::FRAME;
+half.ParCmd.CircMode = CircMode::BORDER;
+half.ParCmd.AuxPoint.X = 50.0F;
+half.ParCmd.AuxPoint.Y = 50.0F;
+half.ParCmd.EndPoint.X = 100.0F;
+client.execute(half, 60.0);
 ```
 
 ## See also
