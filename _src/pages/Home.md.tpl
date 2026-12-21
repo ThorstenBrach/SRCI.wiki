@@ -1,6 +1,6 @@
 # SRCI Robot Library
 
-<p align="center"><img src="images/SRCI_Logo.png" width="260" alt="SRCI"></p>
+<img src="images/SRCI_Logo.png" align="left" width="170" alt="SRCI">
 
 The **Standard Robot Command Interface (SRCI)** lets a machine controller command an industrial or
 collaborative robot through one vendor-neutral interface. Instead of learning the programming
@@ -9,6 +9,8 @@ TwinCAT or CODESYS, a Python script or a C++ program. The robot controller runs 
 vendor that receives the commands and executes them.
 
 This wiki is the **user manual of the SRCI Robot Library**. It covers all three implementations:
+
+<br clear="all">
 
 | | PLC library | Python client | C++ client |
 |---|---|---|---|
