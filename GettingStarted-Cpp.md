@@ -46,7 +46,7 @@ project(my_robot_program LANGUAGES CXX)
 include(FetchContent)
 FetchContent_Declare(srci_client
     GIT_REPOSITORY https://github.com/ThorstenBrach/SRCI_CLIENT_CPP.git
-    GIT_TAG v1.5.8.1)
+    GIT_TAG v1.5.8)
 FetchContent_MakeAvailable(srci_client)
 
 add_executable(my_robot_program main.cpp)
@@ -64,8 +64,8 @@ configuration:
 
 | Package | Compiler | Content |
 |---|---|---|
-| `srci_client-1.5.8.1-win-x64.zip` | Visual Studio 2022 or newer, runtime `/MD` or `/MDd` | `.lib` and `.dll`, Release and Debug |
-| `srci_client-1.5.8.1-linux-x64.tar.gz` | GCC, Ubuntu 22.04 or newer | `.a` and `.so`, Release |
+| `srci_client-1.5.8-win-x64.zip` | Visual Studio 2022 or newer, runtime `/MD` or `/MDd` | `.lib` and `.dll`, Release and Debug |
+| `srci_client-1.5.8-linux-x64.tar.gz` | GCC, Ubuntu 22.04 or newer | `.a` and `.so`, Release |
 
 Unpack it, then use it in your `CMakeLists.txt`:
 
@@ -79,7 +79,7 @@ target_link_libraries(my_robot_program PRIVATE srci::client)   # or srci::client
 Tell CMake where the package is when you configure the project:
 
 ```bash
-cmake -S . -B build -DCMAKE_PREFIX_PATH=C:/srci_client-1.5.8.1-win-x64
+cmake -S . -B build -DCMAKE_PREFIX_PATH=C:/srci_client-1.5.8-win-x64
 cmake --build build --config Release
 ```
 

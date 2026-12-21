@@ -21,7 +21,7 @@ All three use the **same function blocks with the same names, parameters and dat
 page of this wiki applies to all of them. Where they differ, the page shows the variants.
 
 This manual is valid for the SRCI {{version}}, the PLC library `RobotLibrary` {{libversion}} and the
-Python client `srci-client` {{clientversion}} and the C++ client {{cppversion}} (the first three digits are the same, see
+Python client `srci-client` {{clientversion}} and the C++ client {{cppversion}} (the same version number, see
 [Versions](Reference-Versions)).
 
 > [!NOTE]

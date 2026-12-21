@@ -14,7 +14,7 @@ number**: `srci-client` 1.5.8 is generated from `RobotLibrary` 1.5.8.0 and
 behaves like it. A release that only concerns Python gets a fourth digit (1.5.8.1,
 1.5.8.2, ...); its function blocks are still those of the library 1.5.8.0. The C++
 client follows the same rule and counts its fourth digit on its own; the current release is
-1.5.8.1.
+1.5.8.
 
 - Use library and client **of the same first three digits** in one plant, for example a PLC cell
   and a Python or C++ test program for the same robot. Then both behave the same.
@@ -24,7 +24,7 @@ client follows the same rule and counts its fourth digit on its own; the current
   ```text
   srci-client~=1.5.8.0
   ```
-- In C++ the version is fixed by the tag in `FetchContent` (`GIT_TAG v1.5.8.1`) or by the
+- In C++ the version is fixed by the tag in `FetchContent` (`GIT_TAG v1.5.8`) or by the
   package you unpacked; nothing changes until you change it.
 
 ## Five steps

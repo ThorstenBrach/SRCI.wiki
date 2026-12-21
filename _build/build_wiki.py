@@ -55,7 +55,7 @@ import svg  # noqa: E402
 from library import DataType, Library, Pou, Var  # noqa: E402
 
 SPEC_VERSION = "1.5.9"
-CPP_VERSION = "1.5.8.1"  # C++ client: library version + own fourth digit; update with each C++ release
+CPP_VERSION = "1.5.8"  # C++ client: library version + own fourth digit; update with each C++ release
 ELEMENTARY = {
     "BOOL", "BYTE", "WORD", "DWORD", "LWORD", "SINT", "USINT", "INT", "UINT", "DINT", "UDINT", "LINT", "ULINT",
     "REAL", "LREAL", "TIME", "LTIME", "DATE", "TOD", "DT", "STRING", "WSTRING",

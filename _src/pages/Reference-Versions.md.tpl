@@ -28,10 +28,6 @@ library behaviour you get; the fourth digit is counted by each client on its own
 | 1.5.6.0 | 1.5.1 | – |
 | 1.5.5.0 | 1.5.0 | – |
 
-> [!IMPORTANT]
-> With C++ use **1.5.8.1** or newer. In 1.5.8, blocks without parameters (for example
-> {{fb MC_GroupResetFB}} and {{fb MC_GroupStopFB}}) could send their command again and again.
-
 Up to 1.5.2 the Python client counted its own releases; the numbers 1.5.3 to 1.5.7 were left out when the
 two were aligned.
 

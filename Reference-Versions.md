@@ -8,7 +8,7 @@
 | SRCI interface (telegram) | major version 1 | compared at every connection; another major version is refused (`16#80A4`) |
 | PLC library `RobotLibrary` | 1.5.x.0 | `1.5` = profile V1.5, `x` counts the releases of the library |
 | Python client `srci-client` | 1.5.x (1.5.x.n) | generated from the PLC library 1.5.x.0 and numbered like it; a fourth digit `n` counts releases of the Python part only |
-| C++ client `srci_client` | 1.5.x (1.5.x.n) | the same rule as for Python; available from 1.5.8 on, 1.5.8.1 is the current release |
+| C++ client `srci_client` | 1.5.x (1.5.x.n) | the same rule as for Python; available from 1.5.8 on, 1.5.8 is the current release |
 | Robot controller | interpreter of the vendor | reports its versions in `UserData` (`RCFirmwareVersion`, `RCInterpreterVersion`, `RCSRCIVersion`) |
 
 The PLC library, the Python client and the C++ client implement the same function blocks with the
@@ -27,10 +27,6 @@ library behaviour you get; the fourth digit is counted by each client on its own
 | 1.5.7.0 | 1.5.2 | – |
 | 1.5.6.0 | 1.5.1 | – |
 | 1.5.5.0 | 1.5.0 | – |
-
-> [!IMPORTANT]
-> With C++ use **1.5.8.1** or newer. In 1.5.8, blocks without parameters (for example
-> [MC_GroupResetFB](FunctionBlocks-General-MC_GroupResetFB) and [MC_GroupStopFB](FunctionBlocks-BasicMove-MC_GroupStopFB)) could send their command again and again.
 
 Up to 1.5.2 the Python client counted its own releases; the numbers 1.5.3 to 1.5.7 were left out when the
 two were aligned.
